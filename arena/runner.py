@@ -166,6 +166,63 @@ def run_tournament(
     return stats
 
 
+def run_showdown_tournament(
+    challenger: BaseAgent,
+    benchmark: BaseAgent,
+    matches: int = 10,
+    battle_format: str = "gen9randombattle",
+    server_host: str = "localhost",
+    server_port: int = 8000,
+) -> ArenaStatistics:
+    """Runs a series of matches on a Pokémon Showdown server via poke-env."""
+    import asyncio
+    from arena.server import ShowdownServerManager
+    from pkmn_engine.agent import PokeEnvAgentAdapter
+
+    server = ShowdownServerManager(host=server_host, port=server_port)
+    server.check_or_raise()
+
+    server_config = server.get_server_configuration()
+    challenger_adapter = PokeEnvAgentAdapter(
+        agent=challenger,
+        server_configuration=server_config,
+        battle_format=battle_format,
+    )
+    benchmark_adapter = PokeEnvAgentAdapter(
+        agent=benchmark,
+        server_configuration=server_config,
+        battle_format=battle_format,
+    )
+
+    async def _play_all():
+        await challenger_adapter.player.battle_against(benchmark_adapter.player, n_battles=matches)
+
+    asyncio.run(_play_all())
+
+    challenger_wins = challenger_adapter.player.n_won_battles
+    benchmark_wins = benchmark_adapter.player.n_won_battles
+    draws = matches - (challenger_wins + benchmark_wins)
+
+    avg_latency = (
+        sum(challenger_adapter.turn_latencies_ms) / len(challenger_adapter.turn_latencies_ms)
+        if challenger_adapter.turn_latencies_ms
+        else 0.0
+    )
+
+    return ArenaStatistics(
+        challenger_name=challenger.name,
+        benchmark_name=benchmark.name,
+        total_matches=matches,
+        challenger_wins=challenger_wins,
+        benchmark_wins=benchmark_wins,
+        draws=max(0, draws),
+        avg_turns=0.0,
+        avg_challenger_latency_ms=avg_latency,
+        challenger_timeouts=challenger_adapter.timeout_count,
+    )
+
+
+
 def print_scorecard(stats: ArenaStatistics) -> None:
     """Pretty prints the benchmark results table."""
     table_data = [
