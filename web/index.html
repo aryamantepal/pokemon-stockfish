@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Red 🔴 — The Pokémon Stockfish Daily Challenge</title>
+  <meta name="description" content="Face Champion Red in a deterministic daily puzzle. Draft 6 of 12 Pokémon and test your strategic mastery against the engine.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="logo-icon">🔴</span>
+        <div>
+          <h1 class="logo-title">Daily Red</h1>
+          <p class="logo-subtitle">Pokémon Stockfish Engine Challenge</p>
+        </div>
+      </div>
+      <div class="daily-meta">
+        <div class="meta-badge" id="daily-date-badge">📅 Today</div>
+        <div class="meta-badge odds-badge" id="daily-odds-badge">⚡ Odds: 14% (Hard)</div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+      <!-- Section 1: Draft Phase -->
+      <section id="draft-section" class="screen-section active">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <h2>Draft Your Squad</h2>
+            <p>Pick exactly 6 of today's 12 rolled Pokémon to battle Champion Red.</p>
+          </div>
+          <div class="draft-status-pill">
+            <span id="draft-counter">0 / 6 Selected</span>
+          </div>
+        </div>
+
+        <div class="draft-grid" id="draft-grid">
+          <!-- Dynamically populated 12 Pokémon cards -->
+        </div>
+
+        <div class="draft-actions">
+          <button id="start-battle-btn" class="primary-btn" disabled>
+            Lock Team & Battle Red ⚔️
+          </button>
+        </div>
+      </section>
+
+      <!-- Section 2: Battle Phase (Placeholder for Battle Issue) -->
+      <section id="battle-section" class="screen-section hidden">
+        <div class="battle-placeholder">
+          <h3>Arena Ready</h3>
+          <p>Preparing match against Champion Red...</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>Powered by <strong>Pokémon Stockfish</strong> &bull; Open Source AI Battle Engine</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
