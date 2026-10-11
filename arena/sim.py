@@ -1,0 +1,246 @@
+"""Fast, self-contained battle simulator for testing and local benchmarking.
+
+Allows running thousands of match simulations per second without external dependencies.
+"""
+
+from __future__ import annotations
+
+import copy
+import random
+from dataclasses import dataclass
+from typing import List, Optional, Tuple
+
+from pkmn_engine.action import Action, ActionType
+from pkmn_engine.agent import BaseAgent
+from pkmn_engine.damage_calc import calculate_expected_damage
+from pkmn_engine.data.type_chart import TYPE_CHART
+from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
+
+
+@dataclass
+class MatchResult:
+    winner: str  # Name of winning agent or "draw"
+    turns: int
+    p1_fainted: int
+    p2_fainted: int
+    log: List[str]
+
+
+def create_sample_team(prefix: str = "P") -> List[PokemonState]:
+    """Generates a balanced sample 3-mon team for Gen 9 battle testing."""
+    # 1. Fire-type fast attacker
+    cinderace = PokemonState(
+        species=f"{prefix}-Cinderace",
+        types=("fire",),
+        current_hp=301,
+        max_hp=301,
+        stats={"hp": 301, "atk": 331, "def": 186, "spa": 165, "spd": 186, "spe": 337},
+        moves=[
+            MoveInfo(id="pyroball", name="Pyro Ball", type="fire", base_power=120, accuracy=0.90, category="physical"),
+            MoveInfo(id="highjumpkick", name="High Jump Kick", type="fighting", base_power=130, accuracy=0.90, category="physical"),
+            MoveInfo(id="gunkshot", name="Gunk Shot", type="poison", base_power=120, accuracy=0.80, category="physical"),
+            MoveInfo(id="uturn", name="U-turn", type="bug", base_power=70, accuracy=1.00, category="physical"),
+        ],
+        tera_type="fire",
+    )
+
+    # 2. Water/Ground bulky attacker
+    swampert = PokemonState(
+        species=f"{prefix}-Swampert",
+        types=("water", "ground"),
+        current_hp=341,
+        max_hp=341,
+        stats={"hp": 341, "atk": 319, "def": 216, "spa": 185, "spd": 216, "spe": 156},
+        moves=[
+            MoveInfo(id="earthquake", name="Earthquake", type="ground", base_power=100, accuracy=1.00, category="physical"),
+            MoveInfo(id="waterfall", name="Waterfall", type="water", base_power=80, accuracy=1.00, category="physical"),
+            MoveInfo(id="icepunch", name="Ice Punch", type="ice", base_power=75, accuracy=1.00, category="physical"),
+            MoveInfo(id="stealthrock", name="Stealth Rock", type="rock", base_power=0, accuracy=1.00, category="status"),
+        ],
+        tera_type="water",
+    )
+
+    # 3. Electric/Flying special speedster
+    zapdos = PokemonState(
+        species=f"{prefix}-Zapdos",
+        types=("electric", "flying"),
+        current_hp=321,
+        max_hp=321,
+        stats={"hp": 321, "atk": 194, "def": 206, "spa": 349, "spd": 216, "spe": 299},
+        moves=[
+            MoveInfo(id="thunderbolt", name="Thunderbolt", type="electric", base_power=90, accuracy=1.00, category="special"),
+            MoveInfo(id="hurricane", name="Hurricane", type="flying", base_power=110, accuracy=0.70, category="special"),
+            MoveInfo(id="heatwave", name="Heat Wave", type="fire", base_power=95, accuracy=0.90, category="special"),
+            MoveInfo(id="roost", name="Roost", type="flying", base_power=0, accuracy=1.00, category="status"),
+        ],
+        tera_type="electric",
+    )
+
+    return [cinderace, swampert, zapdos]
+
+
+class BattleSimulator:
+    """Executes deterministic or stochastic Pokémon matches between two agents."""
+
+    def __init__(self, max_turns: int = 100):
+        self.max_turns = max_turns
+
+    def run_battle(
+        self,
+        agent1: BaseAgent,
+        agent2: BaseAgent,
+        team1: Optional[List[PokemonState]] = None,
+        team2: Optional[List[PokemonState]] = None,
+        battle_id: str = "sim-battle-0",
+    ) -> MatchResult:
+        t1 = copy.deepcopy(team1 if team1 is not None else create_sample_team("P1"))
+        t2 = copy.deepcopy(team2 if team2 is not None else create_sample_team("P2"))
+
+        p1_active = t1[0]
+        p2_active = t2[0]
+
+        agent1.reset(battle_id)
+        agent2.reset(battle_id)
+
+        field1 = BattleField()
+        field2 = BattleField()
+
+        log: List[str] = [f"Battle {battle_id} started: {agent1.name} vs {agent2.name}"]
+        turn = 0
+
+        while turn < self.max_turns:
+            turn += 1
+
+            # Check win condition before turn
+            p1_alive = [p for p in t1 if not p.is_fainted]
+            p2_alive = [p for p in t2 if not p.is_fainted]
+
+            if not p1_alive or not p2_alive:
+                break
+
+            # Handle forced switches if active fainted
+            if p1_active.is_fainted:
+                state1 = BattleState(
+                    battle_id=battle_id,
+                    turn_number=turn,
+                    active_pokemon=None,
+                    team=t1,
+                    opponent_active=p2_active,
+                    opponent_revealed_team=[p for p in t2 if p.species == p2_active.species],
+                    field=field1,
+                    force_switch=True,
+                )
+                act1 = agent1.choose_action(state1)
+                chosen = next((p for p in p1_alive if p.species.lower() == act1.choice), p1_alive[0])
+                p1_active = chosen
+                log.append(f"Turn {turn}: {agent1.name} sent out {p1_active.species}")
+
+            if p2_active.is_fainted:
+                state2 = BattleState(
+                    battle_id=battle_id,
+                    turn_number=turn,
+                    active_pokemon=None,
+                    team=t2,
+                    opponent_active=p1_active,
+                    opponent_revealed_team=[p for p in t1 if p.species == p1_active.species],
+                    field=field2,
+                    force_switch=True,
+                )
+                act2 = agent2.choose_action(state2)
+                chosen = next((p for p in p2_alive if p.species.lower() == act2.choice), p2_alive[0])
+                p2_active = chosen
+                log.append(f"Turn {turn}: {agent2.name} sent out {p2_active.species}")
+
+            # Build states for current turn
+            state1 = BattleState(
+                battle_id=battle_id,
+                turn_number=turn,
+                active_pokemon=p1_active,
+                team=t1,
+                opponent_active=p2_active,
+                opponent_revealed_team=[p for p in t2 if p.species == p2_active.species],
+                field=field1,
+                can_terastallize=True,
+            )
+            state2 = BattleState(
+                battle_id=battle_id,
+                turn_number=turn,
+                active_pokemon=p2_active,
+                team=t2,
+                opponent_active=p1_active,
+                opponent_revealed_team=[p for p in t1 if p.species == p1_active.species],
+                field=field2,
+                can_terastallize=True,
+            )
+
+            act1 = agent1.choose_action(state1)
+            act2 = agent2.choose_action(state2)
+
+            # Resolve switches first
+            if act1.is_switch:
+                target = next((p for p in p1_alive if p.species.lower() == act1.choice), None)
+                if target:
+                    p1_active = target
+                    log.append(f"Turn {turn}: {agent1.name} switched to {p1_active.species}")
+
+            if act2.is_switch:
+                target = next((p for p in p2_alive if p.species.lower() == act2.choice), None)
+                if target:
+                    p2_active = target
+                    log.append(f"Turn {turn}: {agent2.name} switched to {p2_active.species}")
+
+            # Resolve moves by speed priority
+            p1_spe = p1_active.stats.get("spe", 100)
+            p2_spe = p2_active.stats.get("spe", 100)
+
+            # Move orders: (agent, actor_mon, target_mon, action)
+            first_is_p1 = p1_spe >= p2_spe
+            order = (
+                [(1, p1_active, p2_active, act1), (2, p2_active, p1_active, act2)]
+                if first_is_p1
+                else [(2, p2_active, p1_active, act2), (1, p1_active, p2_active, act1)]
+            )
+
+            for pid, attacker, defender, act in order:
+                if attacker.is_fainted or not act.is_move:
+                    continue
+
+                move_info = next((m for m in attacker.moves if m.id == act.choice), None)
+                if not move_info and attacker.moves:
+                    move_info = attacker.moves[0]
+
+                if not move_info:
+                    continue
+
+                # Tera handling
+                if act.terastallize and not attacker.terastallized:
+                    attacker.terastallized = True
+
+                dmg = calculate_expected_damage(attacker, defender, move_info, field1.weather)
+                defender.current_hp = max(0, int(defender.current_hp - dmg))
+
+                actor_name = agent1.name if pid == 1 else agent2.name
+                log.append(f"Turn {turn}: {actor_name}'s {attacker.species} used {move_info.name} ({int(dmg)} dmg -> {defender.current_hp}/{defender.max_hp} HP)")
+
+                if defender.is_fainted:
+                    log.append(f"{defender.species} fainted!")
+                    break  # Defender fainted, cannot act this turn
+
+        # Final victory assessment
+        p1_fainted = sum(1 for p in t1 if p.is_fainted)
+        p2_fainted = sum(1 for p in t2 if p.is_fainted)
+
+        if p1_fainted < p2_fainted:
+            winner = agent1.name
+        elif p2_fainted < p1_fainted:
+            winner = agent2.name
+        else:
+            winner = "draw"
+
+        return MatchResult(
+            winner=winner,
+            turns=turn,
+            p1_fainted=p1_fainted,
+            p2_fainted=p2_fainted,
+            log=log,
+        )
