@@ -82,9 +82,14 @@ def load_agent_from_path(agent_path_or_keyword: str) -> BaseAgent:
         from agents.random.agent import RandomBot
         return RandomBot()
 
+    if keyword in ("max-power", "max_power", "maxpower", "maxpowerbot"):
+        from agents.max_power.agent import MaxPowerBot
+        return MaxPowerBot()
+
     if keyword in ("v0-heuristic", "v0_heuristic", "heuristic", "heuristicbot"):
         from agents.v0_heuristic.agent import HeuristicBot
         return HeuristicBot()
+
 
     path = Path(agent_path_or_keyword).resolve()
     if not path.exists():
