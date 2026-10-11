@@ -52,13 +52,81 @@
         </div>
       </section>
 
-      <!-- Section 2: Battle Phase (Placeholder for Battle Issue) -->
+      <!-- Section 2: Battle Phase -->
       <section id="battle-section" class="screen-section hidden">
-        <div class="battle-placeholder">
-          <h3>Arena Ready</h3>
-          <p>Preparing match against Champion Red...</p>
+        <div class="battle-arena">
+          <!-- Stage: Opponent & Player Pokémon -->
+          <div class="battle-stage">
+            <!-- Opponent Panel (Top Right) -->
+            <div class="combatant-panel opp-panel" id="opp-panel">
+              <div class="combatant-header">
+                <div>
+                  <h3 id="opp-name" class="combatant-name">Red's Pikachu</h3>
+                  <div id="opp-type-tags" class="type-tags"></div>
+                </div>
+                <div class="level-badge" id="opp-level">Lv. 88</div>
+              </div>
+              <div class="team-dots" id="opp-team-dots"></div>
+              <div class="hp-wrap">
+                <div class="hp-bar-outer">
+                  <div class="hp-bar-inner" id="opp-hp-bar" style="width: 100%;"></div>
+                </div>
+                <div class="hp-text" id="opp-hp-text">211 / 211 HP</div>
+              </div>
+            </div>
+
+            <!-- Player Panel (Bottom Left) -->
+            <div class="combatant-panel player-panel" id="player-panel">
+              <div class="combatant-header">
+                <div>
+                  <h3 id="player-name" class="combatant-name">Garchomp</h3>
+                  <div id="player-type-tags" class="type-tags"></div>
+                </div>
+                <div class="level-badge" id="player-level">Lv. 100</div>
+              </div>
+              <div class="team-dots" id="player-team-dots"></div>
+              <div class="hp-wrap">
+                <div class="hp-bar-outer">
+                  <div class="hp-bar-inner" id="player-hp-bar" style="width: 100%;"></div>
+                </div>
+                <div class="hp-text" id="player-hp-text">357 / 357 HP</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Combat Log Window -->
+          <div class="battle-log-card">
+            <div class="log-header">Battle Log (Turn <span id="current-turn-num">1</span>)</div>
+            <div class="log-body" id="battle-log"></div>
+          </div>
+
+          <!-- Battle Action Controls -->
+          <div class="battle-controls">
+            <div class="moves-grid" id="move-buttons-grid">
+              <!-- Dynamically populated 4 move buttons -->
+            </div>
+            <div class="controls-side">
+              <button id="open-switch-btn" class="secondary-btn">
+                🔄 Switch Pokémon
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bench Switch Drawer (Modal) -->
+        <div id="switch-modal" class="modal-backdrop hidden">
+          <div class="modal-card">
+            <div class="modal-header">
+              <h3>Switch Active Pokémon</h3>
+              <button id="close-switch-btn" class="close-icon-btn">&times;</button>
+            </div>
+            <div class="bench-grid" id="bench-grid">
+              <!-- Dynamically populated bench candidates -->
+            </div>
+          </div>
         </div>
       </section>
+
     </main>
 
     <!-- Footer -->
