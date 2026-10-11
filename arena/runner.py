@@ -90,6 +90,11 @@ def load_agent_from_path(agent_path_or_keyword: str) -> BaseAgent:
         from agents.v0_heuristic.agent import HeuristicBot
         return HeuristicBot()
 
+    if keyword in ("v1-search", "v1_search", "search", "searchbot"):
+        from agents.v1_search.agent import SearchBot
+        return SearchBot()
+
+
 
     path = Path(agent_path_or_keyword).resolve()
     if not path.exists():
