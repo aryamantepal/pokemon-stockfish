@@ -33,11 +33,18 @@ def main() -> None:
         default="gen9randombattle",
         help="Battle format (default: 'gen9randombattle').",
     )
+    parser.add_argument(
+        "--engine",
+        type=str,
+        choices=["fast-sim", "showdown"],
+        default="fast-sim",
+        help="Simulation backend ('fast-sim' for built-in fast simulator, 'showdown' for live Showdown server). Default: 'fast-sim'.",
+    )
 
     args = parser.parse_args()
 
     print(f"🚀 Initializing arena: Challenger '{args.challenger}' vs Benchmark '{args.benchmark}'")
-    print(f"🎮 Format: {args.format} | Matches: {args.matches}")
+    print(f"🎮 Format: {args.format} | Engine: {args.engine} | Matches: {args.matches}")
 
     try:
         challenger_agent = load_agent_from_path(args.challenger)
@@ -46,14 +53,24 @@ def main() -> None:
         print(f"❌ Error loading agent: {e}", file=sys.stderr)
         sys.exit(1)
 
-    stats = run_tournament(
-        challenger=challenger_agent,
-        benchmark=benchmark_agent,
-        matches=args.matches,
-        battle_format=args.format,
-    )
+    if args.engine == "showdown":
+        from arena.runner import run_showdown_tournament
+        stats = run_showdown_tournament(
+            challenger=challenger_agent,
+            benchmark=benchmark_agent,
+            matches=args.matches,
+            battle_format=args.format,
+        )
+    else:
+        stats = run_tournament(
+            challenger=challenger_agent,
+            benchmark=benchmark_agent,
+            matches=args.matches,
+            battle_format=args.format,
+        )
 
     print_scorecard(stats)
+
 
 
 if __name__ == "__main__":
