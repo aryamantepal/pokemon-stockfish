@@ -9,7 +9,7 @@ from typing import List, Optional
 from agents.v0_heuristic.agent import HeuristicBot
 from arena.sim import BattleSimulator
 from pkmn_engine.agent import BaseAgent
-from pkmn_engine.daily import generate_daily_draft_pool, get_boss_team
+from pkmn_engine.daily import auto_draft, generate_daily_draft_pool, get_boss_team
 
 
 @dataclass
@@ -45,9 +45,7 @@ def calculate_daily_odds(
     bot = agent if agent is not None else HeuristicBot(name="Stockfish-Draft")
     boss_bot = HeuristicBot(name="Champion-Red")
 
-    draft_pool = generate_daily_draft_pool(date_str)
-    # Draft top 6 Pokémon by total stats / HP
-    drafted_team = sorted(draft_pool, key=lambda p: p.stats.get("hp", 0) + p.stats.get("atk", 0) + p.stats.get("spa", 0), reverse=True)[:6]
+    drafted_team = auto_draft(generate_daily_draft_pool(date_str))
     boss_team = get_boss_team("red")
 
     sim = BattleSimulator(max_turns=100)
