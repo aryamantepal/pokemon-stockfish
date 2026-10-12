@@ -72,7 +72,7 @@ class MyCustomAgent(Agent):
         return legal_actions[0]
 ```
 
-See [AGENTS.md](file:///Users/aryamantepal/Documents/pokemon-stockfish/AGENTS.md) for full submission guidelines, evaluation criteria, and reference architectures.
+See [AGENTS.md](AGENTS.md) for full submission guidelines and evaluation criteria, and [docs/AGENT_DESIGN.md](docs/AGENT_DESIGN.md) for the research-backed design of the reference agent.
 
 ---
 
