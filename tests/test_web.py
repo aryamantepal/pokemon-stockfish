@@ -33,3 +33,44 @@ def test_app_js_candidate_pool():
     assert "SeededPRNG" in content
     assert "getDailyCandidates" in content
     assert "toggleSelect" in content
+
+
+def test_index_html_3ds_battle_console():
+    content = (Path(__file__).parent.parent / "web" / "index.html").read_text()
+
+    for element_id in (
+        'id="battlefield"',
+        'id="opp-sprite"',
+        'id="player-sprite"',
+        'id="opp-trainer"',
+        'id="ds-message"',
+        'id="ds-menu"',
+        'id="fight-btn"',
+        'id="ds-fight"',
+        'id="move-buttons-grid"',
+        'id="switch-modal"',
+        'id="result-overlay"',
+    ):
+        assert element_id in content, element_id
+    assert 'class="ds-console"' in content
+    assert "play.pokemonshowdown.com/sprites/trainers/red.png" in content
+
+
+def test_app_js_uses_showdown_sprites_with_fallback():
+    content = (Path(__file__).parent.parent / "web" / "app.js").read_text()
+
+    assert "https://play.pokemonshowdown.com" in content
+    assert "function toShowdownId" in content
+    assert "function spriteUrl" in content
+    # Animated X/Y sprites first, static gen5 sprites as the fallback
+    for sprite_dir in ('"ani-back"', '"ani"', '"gen5-back"', '"gen5"'):
+        assert sprite_dir in content, sprite_dir
+    assert "sprite-missing" in content
+    assert "prefers-reduced-motion" in content
+
+
+def test_style_css_respects_reduced_motion_and_phone_width():
+    content = (Path(__file__).parent.parent / "web" / "style.css").read_text()
+
+    assert "@media (prefers-reduced-motion: reduce)" in content
+    assert "@media (max-width: 640px)" in content

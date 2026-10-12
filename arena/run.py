@@ -2,7 +2,7 @@
 
 import argparse
 import sys
-from arena.runner import load_agent_from_path, print_scorecard, run_tournament
+from arena.runner import load_agent_from_path, print_scorecard, run_red_challenge, run_tournament
 
 
 def main() -> None:
@@ -41,19 +41,50 @@ def main() -> None:
         help="Simulation backend ('fast-sim' for built-in fast simulator, 'showdown' for live Showdown server). Default: 'fast-sim'.",
     )
 
+    parser.add_argument(
+        "--vs-red",
+        action="store_true",
+        help="Daily Red mode: challenger drafts from the day's pool and battles Champion Red's team.",
+    )
+    parser.add_argument(
+        "--date",
+        type=str,
+        default=None,
+        help="Daily Red date (YYYY-MM-DD) used with --vs-red. Default: today.",
+    )
+    parser.add_argument(
+        "--replay-dir",
+        type=str,
+        default=None,
+        help="Save each fast-sim match as a Pokémon Showdown replay (.html) in this directory.",
+    )
+
     args = parser.parse_args()
 
-    print(f"🚀 Initializing arena: Challenger '{args.challenger}' vs Benchmark '{args.benchmark}'")
+    if args.vs_red and args.engine != "fast-sim":
+        parser.error("--vs-red is only supported with --engine fast-sim")
+    if args.replay_dir and args.engine != "fast-sim":
+        parser.error("--replay-dir is only supported with --engine fast-sim")
+
+    opponent = "Champion Red" if args.vs_red else args.benchmark
+    print(f"🚀 Initializing arena: Challenger '{args.challenger}' vs Benchmark '{opponent}'")
     print(f"🎮 Format: {args.format} | Engine: {args.engine} | Matches: {args.matches}")
 
     try:
         challenger_agent = load_agent_from_path(args.challenger)
-        benchmark_agent = load_agent_from_path(args.benchmark)
+        benchmark_agent = None if args.vs_red else load_agent_from_path(args.benchmark)
     except Exception as e:
         print(f"❌ Error loading agent: {e}", file=sys.stderr)
         sys.exit(1)
 
-    if args.engine == "showdown":
+    if args.vs_red:
+        stats = run_red_challenge(
+            challenger=challenger_agent,
+            matches=args.matches,
+            date_str=args.date,
+            replay_dir=args.replay_dir,
+        )
+    elif args.engine == "showdown":
         from arena.runner import run_showdown_tournament
         stats = run_showdown_tournament(
             challenger=challenger_agent,
@@ -67,9 +98,12 @@ def main() -> None:
             benchmark=benchmark_agent,
             matches=args.matches,
             battle_format=args.format,
+            replay_dir=args.replay_dir,
         )
 
     print_scorecard(stats)
+    if args.replay_dir:
+        print(f"🎬 Showdown replays saved to {args.replay_dir}/ (open any .html file in a browser)")
 
 
 

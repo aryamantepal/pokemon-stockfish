@@ -132,7 +132,7 @@ CANDIDATE_POOL: List[PokemonState] = [
     PokemonState(species="Metagross", types=("steel", "psychic"), current_hp=301, max_hp=301, stats={"hp": 301, "atk": 369, "def": 296, "spa": 206, "spd": 216, "spe": 176}, moves=[MoveInfo(id="meteormash", name="Meteor Mash", type="steel", base_power=90, accuracy=0.9, category="physical"), MoveInfo(id="zenheadbutt", name="Zen Headbutt", type="psychic", base_power=80, accuracy=0.9, category="physical")]),
     PokemonState(species="Salamence", types=("dragon", "flying"), current_hp=331, max_hp=331, stats={"hp": 331, "atk": 369, "def": 196, "spa": 256, "spd": 196, "spe": 299}, moves=[MoveInfo(id="dracometeor", name="Draco Meteor", type="dragon", base_power=130, accuracy=0.9, category="special"), MoveInfo(id="flamethrower", name="Flamethrower", type="fire", base_power=90, accuracy=1.0, category="special")]),
     PokemonState(species="Scizor", types=("bug", "steel"), current_hp=281, max_hp=281, stats={"hp": 281, "atk": 359, "def": 236, "spa": 131, "spd": 196, "spe": 166}, moves=[MoveInfo(id="bulletpunch", name="Bullet Punch", type="steel", base_power=40, accuracy=1.0, category="physical"), MoveInfo(id="xscissor", name="X-Scissor", type="bug", base_power=80, accuracy=1.0, category="physical")]),
-    PokemonState(species="Gyraods", types=("water", "flying"), current_hp=331, max_hp=331, stats={"hp": 331, "atk": 349, "def": 194, "spa": 140, "spd": 236, "spe": 201}, moves=[MoveInfo(id="waterfall", name="Waterfall", type="water", base_power=80, accuracy=1.0, category="physical"), MoveInfo(id="icefang", name="Ice Fang", type="ice", base_power=65, accuracy=0.95, category="physical")]),
+    PokemonState(species="Gyarados", types=("water", "flying"), current_hp=331, max_hp=331, stats={"hp": 331, "atk": 349, "def": 194, "spa": 140, "spd": 236, "spe": 201}, moves=[MoveInfo(id="waterfall", name="Waterfall", type="water", base_power=80, accuracy=1.0, category="physical"), MoveInfo(id="icefang", name="Ice Fang", type="ice", base_power=65, accuracy=0.95, category="physical")]),
     PokemonState(species="Garchomp-Alt", types=("dragon", "ground"), current_hp=357, max_hp=357, stats={"hp": 357, "atk": 359, "def": 226, "spa": 176, "spd": 206, "spe": 303}, moves=[MoveInfo(id="earthquake", name="Earthquake", type="ground", base_power=100, accuracy=1.0, category="physical")]),
     PokemonState(species="Gardevoir", types=("psychic", "fairy"), current_hp=277, max_hp=277, stats={"hp": 277, "atk": 149, "def": 166, "spa": 349, "spd": 266, "spe": 196}, moves=[MoveInfo(id="moonblast", name="Moonblast", type="fairy", base_power=95, accuracy=1.0, category="special"), MoveInfo(id="psychic", name="Psychic", type="psychic", base_power=90, accuracy=1.0, category="special")]),
     PokemonState(species="Milotic", types=("water",), current_hp=331, max_hp=331, stats={"hp": 331, "atk": 140, "def": 194, "spa": 236, "spd": 286, "spe": 198}, moves=[MoveInfo(id="surf", name="Surf", type="water", base_power=90, accuracy=1.0, category="special"), MoveInfo(id="icebeam", name="Ice Beam", type="ice", base_power=90, accuracy=1.0, category="special")]),
@@ -152,6 +152,16 @@ def generate_daily_draft_pool(date_str: str, pool_size: int = 12) -> List[Pokemo
     # Sample without replacement
     candidates = rng.sample(CANDIDATE_POOL, min(pool_size, len(CANDIDATE_POOL)))
     return [copy.deepcopy(c) for c in candidates]
+
+
+def auto_draft(pool: List[PokemonState], team_size: int = 6) -> List[PokemonState]:
+    """Default bot draft: the ``team_size`` candidates with the highest HP + Atk + SpA."""
+    ranked = sorted(
+        pool,
+        key=lambda p: p.stats.get("hp", 0) + p.stats.get("atk", 0) + p.stats.get("spa", 0),
+        reverse=True,
+    )
+    return [copy.deepcopy(p) for p in ranked[:team_size]]
 
 
 def validate_draft_selection(pool: List[PokemonState], chosen_species: List[str]) -> List[PokemonState]:

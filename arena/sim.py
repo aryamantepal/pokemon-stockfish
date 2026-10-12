@@ -7,14 +7,15 @@ from __future__ import annotations
 
 import copy
 import random
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import List, Optional, Tuple
 
 from pkmn_engine.action import Action, ActionType
 from pkmn_engine.agent import BaseAgent
 from pkmn_engine.damage_calc import calculate_expected_damage
-from pkmn_engine.data.type_chart import TYPE_CHART
+from pkmn_engine.data.type_chart import TYPE_CHART, get_type_multiplier
 from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
+from arena.replay import DEFAULT_AVATARS, DEFAULT_FORMAT, ProtocolLog
 
 
 @dataclass
@@ -24,6 +25,8 @@ class MatchResult:
     p1_fainted: int
     p2_fainted: int
     log: List[str]
+    # Pokémon Showdown battle protocol, renderable with arena.replay.render_replay_html
+    protocol: List[str] = field(default_factory=list)
 
 
 def create_sample_team(prefix: str = "P") -> List[PokemonState]:
@@ -92,12 +95,22 @@ class BattleSimulator:
         team1: Optional[List[PokemonState]] = None,
         team2: Optional[List[PokemonState]] = None,
         battle_id: str = "sim-battle-0",
+        p1_avatar: str = DEFAULT_AVATARS[0],
+        p2_avatar: str = DEFAULT_AVATARS[1],
+        battle_format: str = DEFAULT_FORMAT,
     ) -> MatchResult:
         t1 = copy.deepcopy(team1 if team1 is not None else create_sample_team("P1"))
         t2 = copy.deepcopy(team2 if team2 is not None else create_sample_team("P2"))
 
         p1_active = t1[0]
         p2_active = t2[0]
+
+        proto = ProtocolLog(
+            agent1.name, agent2.name, t1, t2,
+            battle_format=battle_format, p1_avatar=p1_avatar, p2_avatar=p2_avatar,
+        )
+        proto.switch("p1", p1_active)
+        proto.switch("p2", p2_active)
 
         agent1.reset(battle_id)
         agent2.reset(battle_id)
@@ -134,6 +147,7 @@ class BattleSimulator:
                 chosen = next((p for p in p1_alive if p.species.lower() == act1.choice), p1_alive[0])
                 p1_active = chosen
                 log.append(f"Turn {turn}: {agent1.name} sent out {p1_active.species}")
+                proto.switch("p1", p1_active)
 
             if p2_active.is_fainted:
                 state2 = BattleState(
@@ -150,6 +164,9 @@ class BattleSimulator:
                 chosen = next((p for p in p2_alive if p.species.lower() == act2.choice), p2_alive[0])
                 p2_active = chosen
                 log.append(f"Turn {turn}: {agent2.name} sent out {p2_active.species}")
+                proto.switch("p2", p2_active)
+
+            proto.turn(turn)
 
             # Build states for current turn
             state1 = BattleState(
@@ -182,12 +199,14 @@ class BattleSimulator:
                 if target:
                     p1_active = target
                     log.append(f"Turn {turn}: {agent1.name} switched to {p1_active.species}")
+                    proto.switch("p1", p1_active)
 
             if act2.is_switch:
                 target = next((p for p in p2_alive if p.species.lower() == act2.choice), None)
                 if target:
                     p2_active = target
                     log.append(f"Turn {turn}: {agent2.name} switched to {p2_active.species}")
+                    proto.switch("p2", p2_active)
 
             # Resolve moves by speed priority
             p1_spe = p1_active.stats.get("spe", 100)
@@ -213,11 +232,24 @@ class BattleSimulator:
                     continue
 
                 # Tera handling
+                side, target_side = ("p1", "p2") if pid == 1 else ("p2", "p1")
                 if act.terastallize and not attacker.terastallized:
                     attacker.terastallized = True
+                    proto.terastallize(side, attacker)
 
                 dmg = calculate_expected_damage(attacker, defender, move_info, field1.weather)
+                hp_before = defender.current_hp
                 defender.current_hp = max(0, int(defender.current_hp - dmg))
+                proto.move(
+                    side,
+                    attacker,
+                    move_info.name,
+                    target_side,
+                    defender,
+                    damage=hp_before - defender.current_hp,
+                    type_multiplier=get_type_multiplier(move_info.type, defender.effective_types),
+                    is_status=move_info.category == "status" or move_info.base_power <= 0,
+                )
 
                 actor_name = agent1.name if pid == 1 else agent2.name
                 log.append(f"Turn {turn}: {actor_name}'s {attacker.species} used {move_info.name} ({int(dmg)} dmg -> {defender.current_hp}/{defender.max_hp} HP)")
@@ -236,6 +268,7 @@ class BattleSimulator:
             winner = agent2.name
         else:
             winner = "draw"
+        proto.win(winner)
 
         return MatchResult(
             winner=winner,
@@ -243,4 +276,5 @@ class BattleSimulator:
             p1_fainted=p1_fainted,
             p2_fainted=p2_fainted,
             log=log,
+            protocol=proto.lines,
         )

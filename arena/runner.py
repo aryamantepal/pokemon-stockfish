@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import importlib.util
-import os
+import copy
+import datetime
 import sys
 import time
 from dataclasses import dataclass
@@ -15,6 +16,7 @@ from tabulate import tabulate
 from pkmn_engine.action import Action
 from pkmn_engine.agent import BaseAgent
 from pkmn_engine.state import BattleState
+from arena.replay import BOSS_AVATARS, write_replay
 from arena.sim import BattleSimulator, MatchResult
 
 
@@ -118,62 +120,93 @@ def load_agent_from_path(agent_path_or_keyword: str) -> BaseAgent:
     raise ValueError(f"No BaseAgent subclass found in {path}")
 
 
+def _summarize(
+    challenger: TimedAgentWrapper,
+    benchmark_name: str,
+    results: List[MatchResult],
+) -> ArenaStatistics:
+    challenger_wins = sum(1 for r in results if r.winner == challenger.name)
+    draws = sum(1 for r in results if r.winner == "draw")
+    latencies = challenger.latencies_ms
+    return ArenaStatistics(
+        challenger_name=challenger.name,
+        benchmark_name=benchmark_name,
+        total_matches=len(results),
+        challenger_wins=challenger_wins,
+        benchmark_wins=len(results) - challenger_wins - draws,
+        draws=draws,
+        avg_turns=sum(r.turns for r in results) / max(1, len(results)),
+        avg_challenger_latency_ms=sum(latencies) / len(latencies) if latencies else 0.0,
+        challenger_timeouts=challenger.timeout_count,
+    )
+
+
 def run_tournament(
     challenger: BaseAgent,
     benchmark: BaseAgent,
     matches: int = 10,
     battle_format: str = "gen9randombattle",
+    replay_dir: Optional[str] = None,
 ) -> ArenaStatistics:
-    """Runs a series of matches between challenger and benchmark agents."""
+    """Runs a series of matches between challenger and benchmark agents.
+
+    If ``replay_dir`` is set, every match is also saved there as a Pokémon Showdown replay.
+    """
     sim = BattleSimulator(max_turns=100)
     timed_challenger = TimedAgentWrapper(challenger, timeout_seconds=0.500)
     timed_benchmark = TimedAgentWrapper(benchmark, timeout_seconds=0.500)
 
-    challenger_wins = 0
-    benchmark_wins = 0
-    draws = 0
-    total_turns = 0
-
+    results: List[MatchResult] = []
     for i in range(matches):
         # Alternate sides (player 1 / player 2) to prevent side-advantage bias
-        if i % 2 == 0:
-            res = sim.run_battle(timed_challenger, timed_benchmark, battle_id=f"battle-{i+1}")
-            if res.winner == timed_challenger.name:
-                challenger_wins += 1
-            elif res.winner == timed_benchmark.name:
-                benchmark_wins += 1
-            else:
-                draws += 1
-        else:
-            res = sim.run_battle(timed_benchmark, timed_challenger, battle_id=f"battle-{i+1}")
-            if res.winner == timed_challenger.name:
-                challenger_wins += 1
-            elif res.winner == timed_benchmark.name:
-                benchmark_wins += 1
-            else:
-                draws += 1
+        p1, p2 = (timed_challenger, timed_benchmark) if i % 2 == 0 else (timed_benchmark, timed_challenger)
+        res = sim.run_battle(p1, p2, battle_id=f"battle-{i+1}")
+        results.append(res)
+        if replay_dir:
+            write_replay(replay_dir, f"battle-{i+1}", res.protocol, p1.name, p2.name)
 
-        total_turns += res.turns
+    return _summarize(timed_challenger, benchmark.name, results)
 
-    avg_latency = (
-        sum(timed_challenger.latencies_ms) / len(timed_challenger.latencies_ms)
-        if timed_challenger.latencies_ms
-        else 0.0
-    )
 
-    stats = ArenaStatistics(
-        challenger_name=challenger.name,
-        benchmark_name=benchmark.name,
-        total_matches=matches,
-        challenger_wins=challenger_wins,
-        benchmark_wins=benchmark_wins,
-        draws=draws,
-        avg_turns=total_turns / max(1, matches),
-        avg_challenger_latency_ms=avg_latency,
-        challenger_timeouts=timed_challenger.timeout_count,
-    )
+def run_red_challenge(
+    challenger: BaseAgent,
+    matches: int = 10,
+    date_str: Optional[str] = None,
+    replay_dir: Optional[str] = None,
+) -> ArenaStatistics:
+    """Daily Red: challenger auto-drafts from the day's pool and battles Champion Red's team."""
+    from agents.v0_heuristic.agent import HeuristicBot
+    from pkmn_engine.daily import auto_draft, generate_daily_draft_pool, get_boss_team
 
-    return stats
+    date_str = date_str or datetime.date.today().isoformat()
+    drafted_team = auto_draft(generate_daily_draft_pool(date_str))
+    boss_team = get_boss_team("red")
+
+    sim = BattleSimulator(max_turns=100)
+    timed_challenger = TimedAgentWrapper(challenger, timeout_seconds=0.500)
+    red = HeuristicBot(name="Champion Red")
+
+    results: List[MatchResult] = []
+    for i in range(matches):
+        battle_id = f"daily-red-{date_str}-{i+1}"
+        battle_format = f"[Gen 9] Daily Red {date_str}"
+        res = sim.run_battle(
+            timed_challenger,
+            red,
+            team1=copy.deepcopy(drafted_team),
+            team2=copy.deepcopy(boss_team),
+            battle_id=battle_id,
+            p2_avatar=BOSS_AVATARS["red"],
+            battle_format=battle_format,
+        )
+        results.append(res)
+        if replay_dir:
+            write_replay(
+                replay_dir, battle_id, res.protocol, timed_challenger.name, red.name,
+                battle_format=battle_format,
+            )
+
+    return _summarize(timed_challenger, red.name, results)
 
 
 def run_showdown_tournament(
