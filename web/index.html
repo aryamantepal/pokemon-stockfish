@@ -54,77 +54,108 @@
 
       <!-- Section 2: Battle Phase -->
       <section id="battle-section" class="screen-section hidden">
-        <div class="battle-arena">
-          <!-- Stage: Opponent & Player Pokémon -->
-          <div class="battle-stage">
-            <!-- Opponent Panel (Top Right) -->
-            <div class="combatant-panel opp-panel" id="opp-panel">
-              <div class="combatant-header">
-                <div>
-                  <h3 id="opp-name" class="combatant-name">Red's Pikachu</h3>
-                  <div id="opp-type-tags" class="type-tags"></div>
-                </div>
-                <div class="level-badge" id="opp-level">Lv. 88</div>
-              </div>
-              <div class="team-dots" id="opp-team-dots"></div>
-              <div class="hp-wrap">
-                <div class="hp-bar-outer">
-                  <div class="hp-bar-inner" id="opp-hp-bar" style="width: 100%;"></div>
-                </div>
-                <div class="hp-text" id="opp-hp-text">211 / 211 HP</div>
-              </div>
-            </div>
+        <!-- 3DS-style console: battle on the top screen, commands on the touch screen -->
+        <div class="ds-console">
+          <div class="ds-top-shell">
+            <div class="ds-speaker" aria-hidden="true"></div>
+            <div class="ds-screen ds-top">
+              <div class="battlefield" id="battlefield">
+                <div class="snowfall" aria-hidden="true"></div>
+                <img class="trainer trainer-opp" id="opp-trainer" alt="Champion Red" src="https://play.pokemonshowdown.com/sprites/trainers/red.png" onerror="this.classList.add('sprite-missing')">
+                <img class="trainer trainer-player" id="player-trainer" alt="You" src="https://play.pokemonshowdown.com/sprites/trainers/lyra.png" onerror="this.classList.add('sprite-missing')">
 
-            <!-- Player Panel (Bottom Left) -->
-            <div class="combatant-panel player-panel" id="player-panel">
-              <div class="combatant-header">
-                <div>
-                  <h3 id="player-name" class="combatant-name">Garchomp</h3>
-                  <div id="player-type-tags" class="type-tags"></div>
+                <div class="platform platform-opp"></div>
+                <div class="platform platform-player"></div>
+
+                <div class="sprite-slot sprite-slot-opp">
+                  <img class="battle-sprite" id="opp-sprite" alt="">
                 </div>
-                <div class="level-badge" id="player-level">Lv. 100</div>
-              </div>
-              <div class="team-dots" id="player-team-dots"></div>
-              <div class="hp-wrap">
-                <div class="hp-bar-outer">
-                  <div class="hp-bar-inner" id="player-hp-bar" style="width: 100%;"></div>
+                <div class="sprite-slot sprite-slot-player">
+                  <img class="battle-sprite back" id="player-sprite" alt="">
                 </div>
-                <div class="hp-text" id="player-hp-text">357 / 357 HP</div>
+
+                <!-- X/Y-style HUD plates -->
+                <div class="hud hud-opp" id="opp-panel">
+                  <div class="hud-row">
+                    <span id="opp-name" class="hud-name">Red's Pikachu</span>
+                    <span class="hud-level" id="opp-level">Lv. 88</span>
+                  </div>
+                  <div class="hud-hp">
+                    <span class="hp-label">HP</span>
+                    <div class="hp-bar-outer"><div class="hp-bar-inner" id="opp-hp-bar" style="width: 100%;"></div></div>
+                  </div>
+                  <div class="hud-row hud-sub">
+                    <div class="team-dots" id="opp-team-dots"></div>
+                    <span class="hp-text" id="opp-hp-text">211 / 211 HP</span>
+                  </div>
+                  <div id="opp-type-tags" class="type-tags hud-types"></div>
+                </div>
+
+                <div class="hud hud-player" id="player-panel">
+                  <div class="hud-row">
+                    <span id="player-name" class="hud-name">Garchomp</span>
+                    <span class="hud-level" id="player-level">Lv. 100</span>
+                  </div>
+                  <div class="hud-hp">
+                    <span class="hp-label">HP</span>
+                    <div class="hp-bar-outer"><div class="hp-bar-inner" id="player-hp-bar" style="width: 100%;"></div></div>
+                  </div>
+                  <div class="hud-row hud-sub">
+                    <div class="team-dots" id="player-team-dots"></div>
+                    <span class="hp-text" id="player-hp-text">357 / 357 HP</span>
+                  </div>
+                  <div id="player-type-tags" class="type-tags hud-types"></div>
+                </div>
+
+                <div class="fx-banner" id="fx-banner" aria-live="polite"></div>
+                <div class="turn-chip">Turn <span id="current-turn-num">1</span></div>
+
+                <div class="result-overlay hidden" id="result-overlay">
+                  <div class="result-card">
+                    <div class="result-title" id="result-title">Victory!</div>
+                    <p class="result-detail" id="result-detail"></p>
+                    <button class="ds-btn ds-btn-red" id="play-again-btn">Back to Draft</button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Combat Log Window -->
-          <div class="battle-log-card">
-            <div class="log-header">Battle Log (Turn <span id="current-turn-num">1</span>)</div>
-            <div class="log-body" id="battle-log"></div>
-          </div>
+          <div class="ds-hinge" aria-hidden="true"></div>
 
-          <!-- Battle Action Controls -->
-          <div class="battle-controls">
-            <div class="moves-grid" id="move-buttons-grid">
-              <!-- Dynamically populated 4 move buttons -->
-            </div>
-            <div class="controls-side">
-              <button id="open-switch-btn" class="secondary-btn">
-                🔄 Switch Pokémon
-              </button>
+          <div class="ds-bottom-shell">
+            <div class="ds-screen ds-bottom">
+              <div class="touch-screen">
+                <div class="ds-message" id="ds-message" aria-live="polite">What will you do?</div>
+
+                <!-- Main command menu -->
+                <div class="ds-panel ds-menu" id="ds-menu">
+                  <button class="ds-btn ds-btn-red ds-btn-fight" id="fight-btn">FIGHT</button>
+                  <button class="ds-btn ds-btn-green" id="open-switch-btn">POKéMON</button>
+                  <button class="ds-btn ds-btn-blue" id="run-btn">RUN</button>
+                </div>
+
+                <!-- Move selection -->
+                <div class="ds-panel ds-fight hidden" id="ds-fight">
+                  <div class="moves-grid" id="move-buttons-grid"></div>
+                  <button class="ds-btn ds-btn-back" id="fight-back-btn">BACK</button>
+                </div>
+
+                <!-- Party / switch -->
+                <div class="ds-panel ds-party hidden" id="switch-modal">
+                  <div class="bench-grid" id="bench-grid"></div>
+                  <button class="ds-btn ds-btn-back" id="close-switch-btn">BACK</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Bench Switch Drawer (Modal) -->
-        <div id="switch-modal" class="modal-backdrop hidden">
-          <div class="modal-card">
-            <div class="modal-header">
-              <h3>Switch Active Pokémon</h3>
-              <button id="close-switch-btn" class="close-icon-btn">&times;</button>
-            </div>
-            <div class="bench-grid" id="bench-grid">
-              <!-- Dynamically populated bench candidates -->
-            </div>
-          </div>
-        </div>
+        <!-- Full battle log -->
+        <details class="battle-log-card">
+          <summary class="log-header">Battle Log</summary>
+          <div class="log-body" id="battle-log"></div>
+        </details>
       </section>
 
     </main>
@@ -132,6 +163,7 @@
     <!-- Footer -->
     <footer class="app-footer">
       <p>Powered by <strong>Pokémon Stockfish</strong> &bull; Open Source AI Battle Engine</p>
+      <p class="footer-credits">Sprites &amp; backgrounds from <a href="https://play.pokemonshowdown.com" target="_blank" rel="noopener">Pokémon Showdown</a>. Pokémon &copy; Nintendo / Game Freak / Creatures.</p>
     </footer>
   </div>
 
