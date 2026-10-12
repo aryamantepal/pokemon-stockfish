@@ -7,120 +7,13 @@ import hashlib
 import random
 from typing import List, Optional
 
+from pkmn_engine.bosses import get_boss
 from pkmn_engine.state import MoveInfo, PokemonState
 
 
 def get_boss_team(boss_name: str = "red") -> List[PokemonState]:
-    """Returns Champion Red's iconic 6-Pokémon endgame boss team."""
-    # 1. Pikachu (Lead speedster)
-    pikachu = PokemonState(
-        species="Red-Pikachu",
-        types=("electric",),
-        current_hp=211,
-        max_hp=211,
-        level=88,
-        stats={"hp": 211, "atk": 250, "def": 120, "spa": 240, "spd": 140, "spe": 290},
-        moves=[
-            MoveInfo(id="volttackle", name="Volt Tackle", type="electric", base_power=120, accuracy=1.00, category="physical"),
-            MoveInfo(id="irontail", name="Iron Tail", type="steel", base_power=100, accuracy=0.75, category="physical"),
-            MoveInfo(id="quickattack", name="Quick Attack", type="normal", base_power=40, accuracy=1.00, category="physical"),
-            MoveInfo(id="thunderbolt", name="Thunderbolt", type="electric", base_power=90, accuracy=1.00, category="special"),
-        ],
-        item="light ball",
-        tera_type="electric",
-    )
-
-    # 2. Charizard (Special Fire/Flying Sweeper)
-    charizard = PokemonState(
-        species="Red-Charizard",
-        types=("fire", "flying"),
-        current_hp=260,
-        max_hp=260,
-        level=84,
-        stats={"hp": 260, "atk": 180, "def": 178, "spa": 280, "spd": 190, "spe": 270},
-        moves=[
-            MoveInfo(id="flamethrower", name="Flamethrower", type="fire", base_power=90, accuracy=1.00, category="special"),
-            MoveInfo(id="airslash", name="Air Slash", type="flying", base_power=75, accuracy=0.95, category="special"),
-            MoveInfo(id="solarbeam", name="Solar Beam", type="grass", base_power=120, accuracy=1.00, category="special"),
-            MoveInfo(id="focusblast", name="Focus Blast", type="fighting", base_power=120, accuracy=0.70, category="special"),
-        ],
-        item="charcoal",
-        tera_type="fire",
-    )
-
-    # 3. Blastoise (Bulky Water Tank)
-    blastoise = PokemonState(
-        species="Red-Blastoise",
-        types=("water",),
-        current_hp=270,
-        max_hp=270,
-        level=84,
-        stats={"hp": 270, "atk": 185, "def": 240, "spa": 220, "spd": 245, "spe": 180},
-        moves=[
-            MoveInfo(id="hydrocannon", name="Hydro Cannon", type="water", base_power=150, accuracy=0.90, category="special"),
-            MoveInfo(id="blizzard", name="Blizzard", type="ice", base_power=110, accuracy=0.70, category="special"),
-            MoveInfo(id="flashcannon", name="Flash Cannon", type="steel", base_power=80, accuracy=1.00, category="special"),
-            MoveInfo(id="focusblast", name="Focus Blast", type="fighting", base_power=120, accuracy=0.70, category="special"),
-        ],
-        item="mystic water",
-        tera_type="water",
-    )
-
-    # 4. Venusaur (Bulky Grass/Poison Tank)
-    venusaur = PokemonState(
-        species="Red-Venusaur",
-        types=("grass", "poison"),
-        current_hp=275,
-        max_hp=275,
-        level=84,
-        stats={"hp": 275, "atk": 175, "def": 200, "spa": 260, "spd": 240, "spe": 195},
-        moves=[
-            MoveInfo(id="gigadrain", name="Giga Drain", type="grass", base_power=75, accuracy=1.00, category="special"),
-            MoveInfo(id="sludgebomb", name="Sludge Bomb", type="poison", base_power=90, accuracy=1.00, category="special"),
-            MoveInfo(id="sleeppowder", name="Sleep Powder", type="grass", base_power=0, accuracy=0.75, category="status"),
-            MoveInfo(id="earthpower", name="Earth Power", type="ground", base_power=90, accuracy=1.00, category="special"),
-        ],
-        item="black sludge",
-        tera_type="grass",
-    )
-
-    # 5. Snorlax (Immense HP Wall)
-    snorlax = PokemonState(
-        species="Red-Snorlax",
-        types=("normal",),
-        current_hp=420,
-        max_hp=420,
-        level=82,
-        stats={"hp": 420, "atk": 280, "def": 160, "spa": 140, "spd": 280, "spe": 110},
-        moves=[
-            MoveInfo(id="bodyslam", name="Body Slam", type="normal", base_power=85, accuracy=1.00, category="physical"),
-            MoveInfo(id="heavyslam", name="Heavy Slam", type="steel", base_power=100, accuracy=1.00, category="physical"),
-            MoveInfo(id="crunch", name="Crunch", type="dark", base_power=80, accuracy=1.00, category="physical"),
-            MoveInfo(id="rest", name="Rest", type="psychic", base_power=0, accuracy=1.00, category="status"),
-        ],
-        item="leftovers",
-        tera_type="normal",
-    )
-
-    # 6. Lapras (Water/Ice Bulky Anchor)
-    lapras = PokemonState(
-        species="Red-Lapras",
-        types=("water", "ice"),
-        current_hp=370,
-        max_hp=370,
-        level=80,
-        stats={"hp": 370, "atk": 170, "def": 180, "spa": 220, "spd": 215, "spe": 145},
-        moves=[
-            MoveInfo(id="icebeam", name="Ice Beam", type="ice", base_power=90, accuracy=1.00, category="special"),
-            MoveInfo(id="surf", name="Surf", type="water", base_power=90, accuracy=1.00, category="special"),
-            MoveInfo(id="thunderbolt", name="Thunderbolt", type="electric", base_power=90, accuracy=1.00, category="special"),
-            MoveInfo(id="psychic", name="Psychic", type="psychic", base_power=90, accuracy=1.00, category="special"),
-        ],
-        item="sitrus berry",
-        tera_type="water",
-    )
-
-    return [pikachu, charizard, blastoise, venusaur, snorlax, lapras]
+    """Returns a canonical boss team; "red" is Champion Red's HGSS Mt. Silver team."""
+    return get_boss(boss_name).team
 
 
 CANDIDATE_POOL: List[PokemonState] = [

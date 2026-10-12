@@ -233,10 +233,20 @@ Each one becomes an issue and a PR:
 6. **Learned prior and value (Tier 2):** imitation learning on public datasets, then search-distillation self-play.
 7. **Human modeling:** opt-in Daily Red decision logs feed an opponent prior.
 
-## 6. Open questions
+## 6. Decisions and open questions
 
-- **Gen 9 OU vs Gen 3 for Daily Red:** our boss team is Gen-agnostic today, while [dailyred](https://github.com/amoi-builds/dailyred) uses Gen 3 FireRed mechanics. Choose before Milestone 2, since poke-engine is compiled per generation.
-- **Red's team:** align with dailyred's HGSS Mt. Silver team (Espeon instead of Lapras, all level 100)?
+**Decided:**
+- **Boss teams are canonical game data.** "Red" is the HGSS Mt. Silver team, transcribed from the [pret/pokeheartgold](https://github.com/pret/pokeheartgold) decompilation. It has **Lapras, not Espeon**; Espeon is from the GSC/Crystal team, which ships as `red-crystal`.
+- **Bosses rotate through a registry** (`pkmn_engine/bosses.py`, `pkmn_engine/data/bosses/*.json`, #34). Cynthia, Ash's teams and others are added as data files.
+  - Each file cites its source.
+  - Ash's teams are anime-only, with no game data, so they need a documented convention for levels and movesets.
+- **Canonical teams run under Gen 9 rules.** Every move on both Red teams exists unchanged in Gen 9, and one rule set and one compiled poke-engine can serve every champion, including Ash's Gen 8 Pokémon. The data still records each team's source generation.
+
+**Open:**
+- **Balance.** Canonical Red is level 80–88 with untrained stats (IV 30, 0 EVs), about 1,100 total stats per Pokémon. The Daily Red draft is level 100 with trained stats, about 1,500. In the fast sim, even a random-move player beats him 19 of 24 times. Options:
+  - **(a)** Scale the *draft* to the boss's level, the way your team is in the real game. This keeps the boss canonical.
+  - **(b)** Keep canonical species, moves and items, but give the boss level 100 and perfect stats.
+  - **(c)** Leave stats alone and let the agent supply all the difficulty.
 - **Consent and storage** for Daily Red decision logs (§3.8).
 
 ## Sources

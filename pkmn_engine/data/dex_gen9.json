@@ -1,0 +1,428 @@
+{
+ "_source": "Pokémon Showdown Gen 9 dex via @pkmn/dex 0.10.11. Subset covering boss teams; regenerate rather than hand-edit.",
+ "species": {
+  "Pikachu": {
+   "num": 25,
+   "types": [
+    "electric"
+   ],
+   "baseStats": {
+    "hp": 35,
+    "atk": 55,
+    "def": 40,
+    "spa": 50,
+    "spd": 50,
+    "spe": 90
+   }
+  },
+  "Lapras": {
+   "num": 131,
+   "types": [
+    "water",
+    "ice"
+   ],
+   "baseStats": {
+    "hp": 130,
+    "atk": 85,
+    "def": 80,
+    "spa": 85,
+    "spd": 95,
+    "spe": 60
+   }
+  },
+  "Snorlax": {
+   "num": 143,
+   "types": [
+    "normal"
+   ],
+   "baseStats": {
+    "hp": 160,
+    "atk": 110,
+    "def": 65,
+    "spa": 65,
+    "spd": 110,
+    "spe": 30
+   }
+  },
+  "Venusaur": {
+   "num": 3,
+   "types": [
+    "grass",
+    "poison"
+   ],
+   "baseStats": {
+    "hp": 80,
+    "atk": 82,
+    "def": 83,
+    "spa": 100,
+    "spd": 100,
+    "spe": 80
+   }
+  },
+  "Charizard": {
+   "num": 6,
+   "types": [
+    "fire",
+    "flying"
+   ],
+   "baseStats": {
+    "hp": 78,
+    "atk": 84,
+    "def": 78,
+    "spa": 109,
+    "spd": 85,
+    "spe": 100
+   }
+  },
+  "Blastoise": {
+   "num": 9,
+   "types": [
+    "water"
+   ],
+   "baseStats": {
+    "hp": 79,
+    "atk": 83,
+    "def": 100,
+    "spa": 85,
+    "spd": 105,
+    "spe": 78
+   }
+  },
+  "Espeon": {
+   "num": 196,
+   "types": [
+    "psychic"
+   ],
+   "baseStats": {
+    "hp": 65,
+    "atk": 65,
+    "def": 60,
+    "spa": 130,
+    "spd": 95,
+    "spe": 110
+   }
+  }
+ },
+ "moves": {
+  "Volt Tackle": {
+   "id": "volttackle",
+   "type": "electric",
+   "basePower": 120,
+   "accuracy": 1,
+   "category": "physical",
+   "pp": 15
+  },
+  "Iron Tail": {
+   "id": "irontail",
+   "type": "steel",
+   "basePower": 100,
+   "accuracy": 0.75,
+   "category": "physical",
+   "pp": 15
+  },
+  "Quick Attack": {
+   "id": "quickattack",
+   "type": "normal",
+   "basePower": 40,
+   "accuracy": 1,
+   "category": "physical",
+   "pp": 30
+  },
+  "Thunderbolt": {
+   "id": "thunderbolt",
+   "type": "electric",
+   "basePower": 90,
+   "accuracy": 1,
+   "category": "special",
+   "pp": 15
+  },
+  "Blizzard": {
+   "id": "blizzard",
+   "type": "ice",
+   "basePower": 110,
+   "accuracy": 0.7,
+   "category": "special",
+   "pp": 5
+  },
+  "Brine": {
+   "id": "brine",
+   "type": "water",
+   "basePower": 65,
+   "accuracy": 1,
+   "category": "special",
+   "pp": 10
+  },
+  "Psychic": {
+   "id": "psychic",
+   "type": "psychic",
+   "basePower": 90,
+   "accuracy": 1,
+   "category": "special",
+   "pp": 10
+  },
+  "Body Slam": {
+   "id": "bodyslam",
+   "type": "normal",
+   "basePower": 85,
+   "accuracy": 1,
+   "category": "physical",
+   "pp": 15
+  },
+  "Shadow Ball": {
+   "id": "shadowball",
+   "type": "ghost",
+   "basePower": 80,
+   "accuracy": 1,
+   "category": "special",
+   "pp": 15
+  },
+  "Crunch": {
+   "id": "crunch",
+   "type": "dark",
+   "basePower": 80,
+   "accuracy": 1,
+   "category": "physical",
+   "pp": 15
+  },
+  "Giga Impact": {
+   "id": "gigaimpact",
+   "type": "normal",
+   "basePower": 150,
+   "accuracy": 0.9,
+   "category": "physical",
+   "pp": 5
+  },
+  "Sludge Bomb": {
+   "id": "sludgebomb",
+   "type": "poison",
+   "basePower": 90,
+   "accuracy": 1,
+   "category": "special",
+   "pp": 10
+  },
+  "Giga Drain": {
+   "id": "gigadrain",
+   "type": "grass",
+   "basePower": 75,
+   "accuracy": 1,
+   "category": "special",
+   "pp": 10
+  },
+  "Sleep Powder": {
+   "id": "sleeppowder",
+   "type": "grass",
+   "basePower": 0,
+   "accuracy": 0.75,
+   "category": "status",
+   "pp": 15
+  },
+  "Frenzy Plant": {
+   "id": "frenzyplant",
+   "type": "grass",
+   "basePower": 150,
+   "accuracy": 0.9,
+   "category": "special",
+   "pp": 5
+  },
+  "Flare Blitz": {
+   "id": "flareblitz",
+   "type": "fire",
+   "basePower": 120,
+   "accuracy": 1,
+   "category": "physical",
+   "pp": 15
+  },
+  "Air Slash": {
+   "id": "airslash",
+   "type": "flying",
+   "basePower": 75,
+   "accuracy": 0.95,
+   "category": "special",
+   "pp": 15
+  },
+  "Blast Burn": {
+   "id": "blastburn",
+   "type": "fire",
+   "basePower": 150,
+   "accuracy": 0.9,
+   "category": "special",
+   "pp": 5
+  },
+  "Dragon Pulse": {
+   "id": "dragonpulse",
+   "type": "dragon",
+   "basePower": 85,
+   "accuracy": 1,
+   "category": "special",
+   "pp": 10
+  },
+  "Focus Blast": {
+   "id": "focusblast",
+   "type": "fighting",
+   "basePower": 120,
+   "accuracy": 0.7,
+   "category": "special",
+   "pp": 5
+  },
+  "Hydro Cannon": {
+   "id": "hydrocannon",
+   "type": "water",
+   "basePower": 150,
+   "accuracy": 0.9,
+   "category": "special",
+   "pp": 5
+  },
+  "Flash Cannon": {
+   "id": "flashcannon",
+   "type": "steel",
+   "basePower": 80,
+   "accuracy": 1,
+   "category": "special",
+   "pp": 10
+  },
+  "Charm": {
+   "id": "charm",
+   "type": "fairy",
+   "basePower": 0,
+   "accuracy": 1,
+   "category": "status",
+   "pp": 20
+  },
+  "Thunder": {
+   "id": "thunder",
+   "type": "electric",
+   "basePower": 110,
+   "accuracy": 0.7,
+   "category": "special",
+   "pp": 10
+  },
+  "Mud-Slap": {
+   "id": "mudslap",
+   "type": "ground",
+   "basePower": 20,
+   "accuracy": 1,
+   "category": "special",
+   "pp": 10
+  },
+  "Reflect": {
+   "id": "reflect",
+   "type": "psychic",
+   "basePower": 0,
+   "accuracy": 1,
+   "category": "status",
+   "pp": 20
+  },
+  "Swift": {
+   "id": "swift",
+   "type": "normal",
+   "basePower": 60,
+   "accuracy": 1,
+   "category": "special",
+   "pp": 20
+  },
+  "Amnesia": {
+   "id": "amnesia",
+   "type": "psychic",
+   "basePower": 0,
+   "accuracy": 1,
+   "category": "status",
+   "pp": 20
+  },
+  "Snore": {
+   "id": "snore",
+   "type": "normal",
+   "basePower": 50,
+   "accuracy": 1,
+   "category": "special",
+   "pp": 15
+  },
+  "Rest": {
+   "id": "rest",
+   "type": "psychic",
+   "basePower": 0,
+   "accuracy": 1,
+   "category": "status",
+   "pp": 5
+  },
+  "Sunny Day": {
+   "id": "sunnyday",
+   "type": "fire",
+   "basePower": 0,
+   "accuracy": 1,
+   "category": "status",
+   "pp": 5
+  },
+  "Synthesis": {
+   "id": "synthesis",
+   "type": "grass",
+   "basePower": 0,
+   "accuracy": 1,
+   "category": "status",
+   "pp": 5
+  },
+  "Solar Beam": {
+   "id": "solarbeam",
+   "type": "grass",
+   "basePower": 120,
+   "accuracy": 1,
+   "category": "special",
+   "pp": 10
+  },
+  "Flamethrower": {
+   "id": "flamethrower",
+   "type": "fire",
+   "basePower": 90,
+   "accuracy": 1,
+   "category": "special",
+   "pp": 15
+  },
+  "Wing Attack": {
+   "id": "wingattack",
+   "type": "flying",
+   "basePower": 60,
+   "accuracy": 1,
+   "category": "physical",
+   "pp": 35
+  },
+  "Slash": {
+   "id": "slash",
+   "type": "normal",
+   "basePower": 70,
+   "accuracy": 1,
+   "category": "physical",
+   "pp": 20
+  },
+  "Fire Spin": {
+   "id": "firespin",
+   "type": "fire",
+   "basePower": 35,
+   "accuracy": 0.85,
+   "category": "special",
+   "pp": 15
+  },
+  "Rain Dance": {
+   "id": "raindance",
+   "type": "water",
+   "basePower": 0,
+   "accuracy": 1,
+   "category": "status",
+   "pp": 5
+  },
+  "Surf": {
+   "id": "surf",
+   "type": "water",
+   "basePower": 90,
+   "accuracy": 1,
+   "category": "special",
+   "pp": 15
+  },
+  "Whirlpool": {
+   "id": "whirlpool",
+   "type": "water",
+   "basePower": 35,
+   "accuracy": 0.85,
+   "category": "special",
+   "pp": 15
+  }
+ }
+}
