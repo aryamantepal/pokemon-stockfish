@@ -12,17 +12,37 @@
     "url": "https://github.com/pret/pokecrystal/blob/master/data/trainers/parties.asm"
   },
   "bag": [],
-  "dvs": {"atk": 15, "def": 13, "spe": 13, "spc": 14},
-  "ivs": {"hp": 29, "atk": 31, "def": 27, "spa": 29, "spd": 29, "spe": 27},
-  "evs": 0,
-  "nature": "neutral",
-  "notes": "Gen 2 DVs converted to IVs as 2*DV+1 (HP DV 14 is derived from the other DVs' low bits). Gen 2 had no natures.",
+  "canonical_stats": {
+    "dvs": {
+      "atk": 15,
+      "def": 13,
+      "spe": 13,
+      "spc": 14
+    },
+    "ivs": {
+      "hp": 29,
+      "atk": 31,
+      "def": 27,
+      "spa": 29,
+      "spd": 29,
+      "spe": 27
+    },
+    "evs": 0,
+    "nature": "neutral"
+  },
+  "battle": {
+    "ivs": 31,
+    "evs": "focused",
+    "nature": "neutral",
+    "draft_level": 81
+  },
+  "notes": "Gen 2 DVs converted to IVs as 2*DV+1 (HP DV 14 is derived from the other DVs' low bits). Gen 2 had no natures. Daily Red battles use the 'battle' block (perfect IVs and focused EVs on the canonical sets); 'canonical_stats' records the game's own values.",
   "party": [
-    {"species": "Pikachu", "level": 81, "item": null, "moves": ["Charm", "Quick Attack", "Thunderbolt", "Thunder"]},
-    {"species": "Espeon", "level": 73, "item": null, "moves": ["Mud-Slap", "Reflect", "Swift", "Psychic"]},
-    {"species": "Snorlax", "level": 75, "item": null, "moves": ["Amnesia", "Snore", "Rest", "Body Slam"]},
-    {"species": "Venusaur", "level": 77, "item": null, "moves": ["Sunny Day", "Giga Drain", "Synthesis", "Solar Beam"]},
-    {"species": "Charizard", "level": 77, "item": null, "moves": ["Flamethrower", "Wing Attack", "Slash", "Fire Spin"]},
-    {"species": "Blastoise", "level": 77, "item": null, "moves": ["Rain Dance", "Surf", "Blizzard", "Whirlpool"]}
+    {"species": "Pikachu", "level": 81, "item": null, "moves": [ "Charm", "Quick Attack", "Thunderbolt", "Thunder" ]},
+    {"species": "Espeon", "level": 73, "item": null, "moves": [ "Mud-Slap", "Reflect", "Swift", "Psychic" ]},
+    {"species": "Snorlax", "level": 75, "item": null, "moves": [ "Amnesia", "Snore", "Rest", "Body Slam" ]},
+    {"species": "Venusaur", "level": 77, "item": null, "moves": [ "Sunny Day", "Giga Drain", "Synthesis", "Solar Beam" ]},
+    {"species": "Charizard", "level": 77, "item": null, "moves": [ "Flamethrower", "Wing Attack", "Slash", "Fire Spin" ]},
+    {"species": "Blastoise", "level": 77, "item": null, "moves": [ "Rain Dance", "Surf", "Blizzard", "Whirlpool" ]}
   ]
 }

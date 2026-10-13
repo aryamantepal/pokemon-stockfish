@@ -1,0 +1,19 @@
+{
+  "_notes": "Daily Red draft candidates. Stats are computed at the active boss's draft_level with the shared battle rules (see pkmn_engine/bosses.py). Movesets are Gen 9 legal (checked against Pokémon Showdown learnsets).",
+  "pool": [
+    {"species": "Garchomp", "moves": ["Earthquake", "Outrage", "Stone Edge", "Crunch"]},
+    {"species": "Tyranitar", "moves": ["Stone Edge", "Crunch", "Earthquake", "Ice Fang"]},
+    {"species": "Lucario", "moves": ["Aura Sphere", "Flash Cannon", "Psychic", "Close Combat"]},
+    {"species": "Gengar", "moves": ["Shadow Ball", "Sludge Bomb", "Thunderbolt", "Psychic"]},
+    {"species": "Dragonite", "moves": ["Extreme Speed", "Outrage", "Earthquake", "Flamethrower"]},
+    {"species": "Metagross", "moves": ["Meteor Mash", "Zen Headbutt", "Earthquake", "Bullet Punch"]},
+    {"species": "Salamence", "moves": ["Draco Meteor", "Flamethrower", "Earthquake", "Outrage"]},
+    {"species": "Scizor", "moves": ["Bullet Punch", "X-Scissor", "Close Combat", "Night Slash"]},
+    {"species": "Gyarados", "moves": ["Waterfall", "Ice Fang", "Earthquake", "Outrage"]},
+    {"species": "Gardevoir", "moves": ["Moonblast", "Psychic", "Shadow Ball", "Thunderbolt"]},
+    {"species": "Milotic", "moves": ["Surf", "Ice Beam", "Recover", "Scald"]},
+    {"species": "Infernape", "moves": ["Flare Blitz", "Close Combat", "Stone Edge", "Flamethrower"]},
+    {"species": "Weavile", "moves": ["Ice Shard", "Night Slash", "Ice Beam", "X-Scissor"]},
+    {"species": "Magnezone", "moves": ["Thunderbolt", "Flash Cannon", "Volt Switch", "Body Slam"]}
+  ]
+}
