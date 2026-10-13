@@ -1,3 +1,4 @@
+import random
 import time
 from agents.random.agent import RandomBot
 from agents.v1_search.agent import SearchBot
@@ -68,7 +69,8 @@ def test_search_bot_vs_random_bot():
     searcher = SearchBot()
     random_bot = RandomBot()
 
-    stats = run_tournament(searcher, random_bot, matches=10)
+    random.seed(0)  # RandomBot draws from the global RNG
+    stats = run_tournament(searcher, random_bot, matches=10, seed=0)
     assert stats.total_matches == 10
     assert stats.challenger_wins > stats.benchmark_wins
     assert stats.challenger_timeouts == 0

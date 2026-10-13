@@ -1,3 +1,4 @@
+import random
 from agents.max_power.agent import MaxPowerBot
 from agents.random.agent import RandomBot
 from arena.runner import load_agent_from_path, run_tournament
@@ -44,6 +45,7 @@ def test_max_power_bot_vs_random_bot():
     max_power = MaxPowerBot()
     random_bot = RandomBot()
 
-    stats = run_tournament(max_power, random_bot, matches=10)
+    random.seed(0)  # RandomBot draws from the global RNG
+    stats = run_tournament(max_power, random_bot, matches=10, seed=0)
     assert stats.total_matches == 10
     assert stats.challenger_wins > stats.benchmark_wins  # MaxPowerBot should consistently beat RandomBot

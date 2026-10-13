@@ -141,6 +141,19 @@ class ProtocolLog:
         if defender.is_fainted:
             self.lines.append(f"|faint|{target}")
 
+    def miss(
+        self,
+        side: str,
+        attacker: PokemonState,
+        move_name: str,
+        target_side: str,
+        defender: PokemonState,
+    ) -> None:
+        target = self._ident(target_side, defender)
+        source = self._ident(side, attacker)
+        self.lines.append(f"|move|{source}|{_clean(move_name)}|{target}|[miss]")
+        self.lines.append(f"|-miss|{source}|{target}")
+
     def win(self, winner_name: Optional[str]) -> None:
         self.lines.append("|")
         if winner_name in self.names.values():
