@@ -163,7 +163,9 @@ function updateUI() {
   const counter = document.getElementById("draft-counter");
   const battleBtn = document.getElementById("start-battle-btn");
 
-  counter.textContent = `${count} / 6 Selected`;
+  // Your first pick leads the battle
+  const lead = appState.selectedSpecies.values().next().value;
+  counter.textContent = lead ? `${count} / 6 Selected · Lead: ${lead}` : `${count} / 6 Selected`;
   battleBtn.disabled = count !== 6 || !appState.daily;
 }
 
@@ -329,6 +331,8 @@ function setBusy(busy) {
   });
   if (locked) {
     showPanel(null);
+  } else if (appState.battle.mustSwitch) {
+    openSwitchModal();
   } else {
     showPanel("menu");
     setMessage(`What will ${activeMon("player").species} do?`);
@@ -429,6 +433,10 @@ async function playEvent(event, turn) {
     const prefix = event.target === "player" ? "player" : "opp";
     updateHpBar(`${prefix}-hp-bar`, `${prefix}-hp-text`, target.hp, target.maxHp);
     await sleep(350);
+  } else if (event.type === "tera") {
+    logEvent(`Turn ${turn}: ${event.species} terastallized into the ${capitalize(event.teraType)} type!`);
+    showBanner("Terastallized!", "super");
+    await sleep(350);
   } else if (event.type === "faint") {
     view[event.side].team[event.index].fainted = true;
     logEvent(`💥 ${event.species} fainted!`, "faint");
@@ -451,7 +459,7 @@ async function submitAction(action) {
     return;
   }
 
-  if (action.type === "switch") {
+  if (action.type === "switch" && !appState.battle.mustSwitch) {
     logEvent(`Turn ${turn}: You recalled ${activeMon("player").species}!`);
   }
   appState.battle = result.state;
@@ -471,6 +479,8 @@ async function submitAction(action) {
 
 function openSwitchModal() {
   if (appState.busy || battleOver()) return;
+  const forced = appState.battle.mustSwitch;
+  document.getElementById("close-switch-btn").classList.toggle("hidden", forced);
   const grid = document.getElementById("bench-grid");
   grid.innerHTML = "";
   const legal = new Set(appState.battle.legal.switches);
@@ -498,11 +508,11 @@ function openSwitchModal() {
   });
 
   showPanel("party");
-  setMessage("Choose a Pokémon.");
+  setMessage(forced ? `${activeMon("player").species} fainted! Choose your next Pokémon.` : "Choose a Pokémon.");
 }
 
 function closeSwitchModal() {
-  if (appState.busy || battleOver()) return;
+  if (appState.busy || battleOver() || appState.battle.mustSwitch) return;
   setBusy(false);
 }
 
@@ -534,6 +544,7 @@ function backToDraft() {
   document.getElementById("result-overlay").classList.add("hidden");
   document.getElementById("battle-section").classList.add("hidden");
   document.getElementById("draft-section").classList.remove("hidden");
+  updateUI();
 }
 
 // ----------------------------------------------------

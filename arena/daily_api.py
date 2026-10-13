@@ -40,6 +40,8 @@ def parse_date(date_str: Optional[str]) -> str:
     """Validates a YYYY-MM-DD date (default: today) and returns it normalized."""
     if not date_str:
         return datetime.date.today().isoformat()
+    if not isinstance(date_str, str):
+        raise ValueError("'date' must be a YYYY-MM-DD string.")
     try:
         return datetime.date.fromisoformat(date_str.strip()).isoformat()
     except ValueError:
@@ -139,14 +141,15 @@ class DailyRedService:
         battle = _Battle(
             id=uuid.uuid4().hex,
             date=date,
-            engine=DeterministicEngine(seed=_seed(date, *[s.strip().lower() for s in draft])),
+            # Seed from the drafted set plus the lead, so click order beyond the lead doesn't matter
+            engine=DeterministicEngine(seed=_seed(date, team[0].species.lower(), *sorted(m.species.lower() for m in team))),
             player=player,
             red=red,
         )
         player.battle_id = red.battle_id = battle.id
-        self.red_ai.reset(battle.id)
 
         with self._lock:
+            self.red_ai.reset(battle.id)
             self._battles[battle.id] = battle
             while len(self._battles) > self.max_sessions:
                 self._battles.popitem(last=False)
@@ -164,6 +167,16 @@ class DailyRedService:
                 raise ValueError("This battle is already over.")
 
             player_action = self._parse_action(battle, action)
+
+            if battle.player.force_switch:
+                # Replacing a fainted Pokémon is a free action: Red doesn't move
+                target = next(m for m in battle.player.team if m.species.lower() == player_action.choice)
+                battle.player.active_pokemon = target
+                battle.player.force_switch = False
+                self._sync_views(battle)
+                event = self._ui_event(battle, {"type": "switch", "side": "p1", "species": target.species})
+                return {"events": [event], "state": self._serialize(battle)}
+
             red_action = self.red_ai.choose_action(self._red_view(battle))
 
             result = battle.engine.step(battle.player, battle.red, player_action, red_action)
@@ -172,7 +185,7 @@ class DailyRedService:
 
             if result.is_game_over:
                 battle.over = True
-                battle.winner = {"p1": "player", "p2": "red"}.get(result.winner or "", "draw")
+                battle.winner = SIDES.get(result.winner or "", "draw")
             else:
                 events += self._replace_fainted(battle)
                 if battle.player.turn_number >= MAX_TURNS:
@@ -222,7 +235,7 @@ class DailyRedService:
             view.opponent_revealed_team = [m for m in source if m.species in seen]
 
     def _replace_fainted(self, battle: _Battle) -> List[Dict[str, Any]]:
-        """Sends in replacements after a faint: Red picks with its AI, the player gets the next healthy Pokémon."""
+        """Red picks its replacement with its AI; a fainted player Pokémon waits for the player's switch."""
         events = []
         if battle.red.active_pokemon.is_fainted:
             view = self._red_view(battle)
@@ -236,11 +249,7 @@ class DailyRedService:
             battle.red.force_switch = False
             events.append(self._ui_event(battle, {"type": "switch", "side": "p2", "species": target.species}))
 
-        if battle.player.active_pokemon.is_fainted:
-            target = next(m for m in battle.player.team if not m.is_fainted)
-            battle.player.active_pokemon = target
-            battle.player.force_switch = False
-            events.append(self._ui_event(battle, {"type": "switch", "side": "p1", "species": target.species}))
+        battle.player.force_switch = battle.player.active_pokemon.is_fainted
         return events
 
     def _end_on_turn_limit(self, battle: _Battle) -> None:
@@ -259,13 +268,15 @@ class DailyRedService:
         side = detail["side"]
         trainer = self.boss.trainer if side == "p2" else None
         team = (battle.player if side == "p1" else battle.red).team
-        mon = team[self._team_index(battle, side, detail["species"])]
+        index = self._team_index(battle, side, detail["species"])
         event = {
             "type": detail["type"],
             "side": SIDES[side],
-            "index": self._team_index(battle, side, detail["species"]),
-            "species": _display_name(mon, trainer),
+            "index": index,
+            "species": _display_name(team[index], trainer),
         }
+        if detail["type"] == "tera":
+            event["teraType"] = detail["tera_type"]
         if detail["type"] in ("move", "miss"):
             event["move"] = detail["move"]
         if detail["type"] == "move":
@@ -288,6 +299,7 @@ class DailyRedService:
             "turn": p.turn_number + 1,
             "over": battle.over,
             "winner": battle.winner,
+            "mustSwitch": not battle.over and battle.player.force_switch,
             "player": {"active": p.team.index(p.active_pokemon), "team": [serialize_mon(m) for m in p.team]},
             "red": {
                 "active": r.team.index(r.active_pokemon),

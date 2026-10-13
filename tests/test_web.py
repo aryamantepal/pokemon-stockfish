@@ -77,3 +77,10 @@ def test_style_css_respects_reduced_motion_and_phone_width():
 
     assert "@media (prefers-reduced-motion: reduce)" in content
     assert "@media (max-width: 640px)" in content
+
+
+def test_app_js_forced_switch_and_replay_flow():
+    content = (Path(__file__).parent.parent / "web" / "app.js").read_text()
+    assert "mustSwitch" in content  # player picks their replacement after a faint
+    back = content[content.index("function backToDraft"):]
+    assert "updateUI()" in back[: back.index("\n}\n")]  # Start button re-enabled on Play Again

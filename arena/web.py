@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import re
 from functools import partial
 from http import HTTPStatus
@@ -23,6 +24,8 @@ from pathlib import Path
 from typing import Any, Optional, Tuple
 
 from arena.daily_api import BattleNotFound, DailyRedService
+
+logger = logging.getLogger(__name__)
 
 WEB_DIR = Path(__file__).resolve().parent.parent / "web"
 MAX_BODY_BYTES = 16 * 1024
@@ -75,6 +78,9 @@ class DailyRedHandler(SimpleHTTPRequestHandler):
             self._send_json(HTTPStatus.NOT_FOUND, {"error": "Battle not found (it may have expired)."})
         except ValueError as e:
             self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(e)})
+        except Exception:
+            logger.exception("Unhandled error for %s %s", self.command, self.path)
+            self._send_json(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "Internal server error."})
 
     def _read_json(self) -> Tuple[dict, Optional[str]]:
         try:

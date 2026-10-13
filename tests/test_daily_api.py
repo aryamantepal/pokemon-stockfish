@@ -21,7 +21,13 @@ def _draft(service, date=DATE):
     return [m["species"] for m in service.get_daily(date)["pool"][:6]]
 
 
-def _play_out(service, state, pick=lambda s: {"type": "move", "id": s["legal"]["moves"][0]}):
+def _first_legal(state):
+    if state["mustSwitch"]:
+        return {"type": "switch", "index": state["legal"]["switches"][0]}
+    return {"type": "move", "id": state["legal"]["moves"][0]}
+
+
+def _play_out(service, state, pick=_first_legal):
     history = []
     for _ in range(300):
         if state["over"]:
@@ -54,6 +60,8 @@ def test_daily_is_deterministic_per_date(service):
 def test_invalid_date_rejected(service):
     with pytest.raises(ValueError, match="YYYY-MM-DD"):
         service.get_daily("not-a-date")
+    with pytest.raises(ValueError, match="YYYY-MM-DD"):
+        service.start_battle(20261013, _draft(service))
 
 
 @pytest.mark.parametrize(
@@ -210,3 +218,59 @@ def test_http_serves_web_app_but_not_outside_it(base_url):
     with pytest.raises(urllib.error.HTTPError) as e:
         urllib.request.urlopen(f"{base_url}/../arena/web.py")
     assert e.value.code == 404
+
+
+def _until_player_faints(service, state):
+    for _ in range(300):
+        if state["over"] or state["mustSwitch"]:
+            return state
+        state = service.act(state["battleId"], _first_legal(state))["state"]
+    raise AssertionError("player never fainted")
+
+
+def test_player_chooses_replacement_after_faint(service):
+    state = _until_player_faints(service, service.start_battle(DATE, _draft(service)))
+    assert state["mustSwitch"] and not state["over"]
+    assert state["legal"]["moves"] == []
+    fainted = state["player"]["active"]
+    assert state["player"]["team"][fainted]["fainted"]
+    assert fainted not in state["legal"]["switches"]
+
+    with pytest.raises(ValueError, match="Illegal"):
+        service.act(state["battleId"], {"type": "move", "id": state["player"]["team"][fainted]["moves"][0]["id"]})
+
+    choice = state["legal"]["switches"][-1]  # not just "the next healthy one"
+    result = service.act(state["battleId"], {"type": "switch", "index": choice})
+    after = result["state"]
+    assert after["player"]["active"] == choice and not after["mustSwitch"]
+    assert [e["type"] for e in result["events"]] == ["switch"]  # free switch: Red doesn't move
+    assert after["turn"] == state["turn"]
+    assert after["red"] == state["red"]
+
+
+def test_seed_ignores_click_order_after_lead(service):
+    draft = _draft(service)
+    shuffled = [draft[0]] + list(reversed(draft[1:]))
+    a = service.start_battle(DATE, draft)
+    b = service.start_battle(DATE, shuffled)
+    ra = service.act(a["battleId"], _first_legal(a))
+    rb = service.act(b["battleId"], _first_legal(b))
+    assert ra["events"] == rb["events"]
+
+
+def test_red_tera_events_carry_type(service):
+    state = service.start_battle(DATE, _draft(service))
+    battle = service._battles[state["battleId"]]
+    event = service._ui_event(battle, {"type": "tera", "side": "p2", "species": battle.red.team[0].species, "tera_type": "electric"})
+    assert event == {"type": "tera", "side": "red", "index": 0, "species": "Red's Pikachu", "teraType": "electric"}
+
+
+def test_http_bad_types_and_unexpected_errors(base_url, service, monkeypatch):
+    assert _request(f"{base_url}/api/battle", {"date": 20261013, "draft": ["X"] * 6})[0] == 400
+
+    def boom(*args, **kwargs):
+        raise RuntimeError("kaboom")
+
+    monkeypatch.setattr(service, "get_daily", boom)
+    status, body = _request(f"{base_url}/api/daily/{DATE}")
+    assert status == 500 and body == {"error": "Internal server error."}
