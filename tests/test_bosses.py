@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from pkmn_engine.bosses import calculate_stats, get_boss, list_bosses
-from pkmn_engine.daily import get_boss_team
+from pkmn_engine.bosses import build_draft_pool, calculate_stats, focused_evs, get_boss, list_bosses
+from pkmn_engine.daily import CANDIDATE_POOL, generate_daily_draft_pool, get_boss_team
 
 # Transcribed from pret/pokeheartgold trainers.json (trainer 260) and pret/pokecrystal parties.asm (RedGroup)
 HGSS_RED = [
@@ -49,17 +49,58 @@ def test_crystal_red_matches_game_data():
     ]
 
 
-def test_stats_use_gen3_formula():
-    # HGSS trainer IVs are 30 (difficulty 250), EVs 0, neutral nature
+STAT_KEYS = ("hp", "atk", "def", "spa", "spd", "spe")
+
+
+def test_red_is_perfect_on_canonical_sets():
+    # Battle rules: IV 31 everywhere + focused EVs. Pikachu's moves are 3 physical + Thunderbolt,
+    # so its two best relevant stats are Spe (90) and Atk (55); the last 4 EVs go to HP.
     pikachu = get_boss("red-hgss").team[0]
+    evs = {"hp": 4, "atk": 252, "def": 0, "spa": 0, "spd": 0, "spe": 252}
     assert pikachu.stats == calculate_stats(
-        {"hp": 35, "atk": 55, "def": 40, "spa": 50, "spd": 50, "spe": 90},
-        88,
-        dict.fromkeys(("hp", "atk", "def", "spa", "spd", "spe"), 30),
-        dict.fromkeys(("hp", "atk", "def", "spa", "spd", "spe"), 0),
+        {"hp": 35, "atk": 55, "def": 40, "spa": 50, "spd": 50, "spe": 90}, 88, dict.fromkeys(STAT_KEYS, 31), evs
     )
-    assert pikachu.stats["hp"] == 186 and pikachu.max_hp == 186
-    assert pikachu.stats["spe"] == 189
+    assert (pikachu.stats["hp"], pikachu.stats["atk"], pikachu.stats["spe"]) == (187, 184, 246)
+    assert pikachu.max_hp == 187 and pikachu.level == 88
+
+
+def test_canonical_stats_are_still_recorded():
+    import json
+
+    raw = json.loads((Path(__file__).parent.parent / "pkmn_engine/data/bosses/red-hgss.json").read_text())
+    assert raw["canonical_stats"] == {"ivs": 30, "evs": 0, "nature": "neutral"}
+    assert raw["battle"]["ivs"] == 31 and raw["battle"]["evs"] == "focused"
+
+
+def test_focused_evs_rule():
+    from pkmn_engine.state import MoveInfo
+
+    special = [MoveInfo(id="surf", name="Surf", type="water", base_power=90, accuracy=1.0, category="special")]
+    # Snorlax-like spread with only special attacks: HP 160 and SpD 110 win (Atk 110 is ignored);
+    # HP is maxed, so the last 4 EVs go to the next-best stat, Def 65.
+    evs = focused_evs({"hp": 160, "atk": 110, "def": 65, "spa": 65, "spd": 110, "spe": 30}, special)
+    assert evs == {"hp": 252, "atk": 0, "def": 4, "spa": 0, "spd": 252, "spe": 0}
+    assert sum(evs.values()) == 508
+
+
+def test_draft_pool_scaled_to_reds_level():
+    boss = get_boss("red")
+    assert boss.draft_level == 88 == max(m.level for m in boss.team)
+    pool = build_draft_pool("red")
+    assert len(pool) == 14 and all(m.level == 88 for m in pool)
+    assert [m.species for m in CANDIDATE_POOL] == [m.species for m in pool]
+    assert "Garchomp-Alt" not in {m.species for m in pool}
+    assert all(len(m.moves) == 4 for m in pool)
+    # Gen 9 legality fixes
+    movesets = {m.species: {mv.name for mv in m.moves} for m in pool}
+    assert "Moonblast" not in movesets["Milotic"] and "Scald" in movesets["Milotic"]
+    assert "Volt Tackle" not in movesets["Magnezone"] and "Volt Switch" in movesets["Magnezone"]
+
+
+def test_daily_draft_uses_scaled_pool():
+    picks = generate_daily_draft_pool("2026-10-13")
+    assert len(picks) == 12 and all(m.level == 88 for m in picks)
+    assert generate_daily_draft_pool("2026-10-13")[0].species == picks[0].species
 
 
 def test_move_data_comes_from_dex():
@@ -73,8 +114,8 @@ def test_move_data_comes_from_dex():
 def test_get_boss_returns_independent_copies():
     first = get_boss("red")
     first.team[0].current_hp = 0
-    assert get_boss("red").team[0].current_hp == 186
-    assert get_boss_team("red")[0].current_hp == 186
+    assert get_boss("red").team[0].current_hp == 187
+    assert get_boss_team("red")[0].current_hp == 187
 
 
 def test_unknown_boss_raises():
@@ -89,5 +130,5 @@ def test_web_boss_data_is_fresh():
     spec = importlib.util.spec_from_file_location("export_web_data", script)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    committed = (Path(__file__).parent.parent / "web" / "data" / "bosses.js").read_text(encoding="utf-8")
+    committed = (Path(__file__).parent.parent / "web" / "data" / "gamedata.js").read_text(encoding="utf-8")
     assert committed == module.render(), "Run: python scripts/export_web_data.py"

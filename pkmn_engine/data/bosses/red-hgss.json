@@ -1,6 +1,8 @@
 {
   "id": "red-hgss",
-  "aliases": ["red"],
+  "aliases": [
+    "red"
+  ],
   "trainer": "Red",
   "title": "Champion Red",
   "avatar": "red",
@@ -11,17 +13,30 @@
     "reference": "pret/pokeheartgold files/poketool/trainer/trainers.json, trainer 260 (TRAINERCLASS_PKMN_TRAINER_RED); IVs from src/trainer_data.c (difficulty 250 * 31 / 255 = 30)",
     "url": "https://github.com/pret/pokeheartgold/blob/master/files/poketool/trainer/trainers.json"
   },
-  "bag": ["Full Restore", "Full Restore", "Full Restore", "Full Restore"],
-  "ivs": 30,
-  "evs": 0,
-  "nature": "neutral",
-  "notes": "Natures in HGSS come from a seeded PID algorithm and are approximated as neutral until reproduced. Bag items are not modelled yet.",
+  "bag": [
+    "Full Restore",
+    "Full Restore",
+    "Full Restore",
+    "Full Restore"
+  ],
+  "canonical_stats": {
+    "ivs": 30,
+    "evs": 0,
+    "nature": "neutral"
+  },
+  "battle": {
+    "ivs": 31,
+    "evs": "focused",
+    "nature": "neutral",
+    "draft_level": 88
+  },
+  "notes": "Natures in HGSS come from a seeded PID algorithm and are approximated as neutral until reproduced. Bag items are not modelled yet. Daily Red battles use the 'battle' block (perfect IVs and focused EVs on the canonical sets); 'canonical_stats' records the game's own values.",
   "party": [
-    {"species": "Pikachu", "level": 88, "item": "Light Ball", "moves": ["Volt Tackle", "Iron Tail", "Quick Attack", "Thunderbolt"]},
-    {"species": "Lapras", "level": 80, "item": null, "moves": ["Blizzard", "Brine", "Psychic", "Body Slam"]},
-    {"species": "Snorlax", "level": 82, "item": null, "moves": ["Shadow Ball", "Crunch", "Blizzard", "Giga Impact"]},
-    {"species": "Venusaur", "level": 84, "item": null, "moves": ["Sludge Bomb", "Giga Drain", "Sleep Powder", "Frenzy Plant"]},
-    {"species": "Charizard", "level": 84, "item": null, "moves": ["Flare Blitz", "Air Slash", "Blast Burn", "Dragon Pulse"]},
-    {"species": "Blastoise", "level": 84, "item": null, "moves": ["Focus Blast", "Hydro Cannon", "Blizzard", "Flash Cannon"]}
+    {"species": "Pikachu", "level": 88, "item": "Light Ball", "moves": [ "Volt Tackle", "Iron Tail", "Quick Attack", "Thunderbolt" ]},
+    {"species": "Lapras", "level": 80, "item": null, "moves": [ "Blizzard", "Brine", "Psychic", "Body Slam" ]},
+    {"species": "Snorlax", "level": 82, "item": null, "moves": [ "Shadow Ball", "Crunch", "Blizzard", "Giga Impact" ]},
+    {"species": "Venusaur", "level": 84, "item": null, "moves": [ "Sludge Bomb", "Giga Drain", "Sleep Powder", "Frenzy Plant" ]},
+    {"species": "Charizard", "level": 84, "item": null, "moves": [ "Flare Blitz", "Air Slash", "Blast Burn", "Dragon Pulse" ]},
+    {"species": "Blastoise", "level": 84, "item": null, "moves": [ "Focus Blast", "Hydro Cannon", "Blizzard", "Flash Cannon" ]}
   ]
 }

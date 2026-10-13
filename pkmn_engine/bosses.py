@@ -1,9 +1,12 @@
 """Canonical boss trainers (Champion Red, and future rotations such as Cynthia).
 
 Each boss is a JSON file in ``pkmn_engine/data/bosses/`` holding a team exactly as
-it appears in a source game, plus a citation of where it came from. Stats are
-derived from Gen 9 base stats (``data/dex_gen9.json``, from Pokémon Showdown's dex)
-with the set's level, IVs and EVs, so every boss plays under the same rules.
+it appears in a source game, plus a citation of where it came from. The file keeps
+the game's own IVs/EVs under ``canonical_stats``; battles use its ``battle`` block
+(perfect IVs and focused EVs on the canonical species, levels, moves and items).
+Stats are derived from Gen 9 base stats (``data/dex_gen9.json``, from Pokémon
+Showdown's dex), and the Daily Red draft pool is built with the same rules at the
+boss's ``draft_level``.
 """
 
 from __future__ import annotations
@@ -20,6 +23,8 @@ from pkmn_engine.state import MoveInfo, PokemonState
 DATA_DIR = Path(__file__).parent / "data"
 BOSS_DIR = DATA_DIR / "bosses"
 STAT_KEYS = ("hp", "atk", "def", "spa", "spd", "spe")
+MAX_EVS = 252
+EV_TOTAL = 508  # 252 + 252 + 4
 
 
 @dataclass
@@ -33,6 +38,7 @@ class Boss:
     team: List[PokemonState] = field(default_factory=list)
     aliases: List[str] = field(default_factory=list)
     notes: str = ""
+    draft_level: int = 100
 
 
 @lru_cache(maxsize=None)
@@ -55,6 +61,24 @@ def calculate_stats(base: Dict[str, int], level: int, ivs: Dict[str, int], evs: 
     return stats
 
 
+def focused_evs(base: Dict[str, int], moves: List[MoveInfo]) -> Dict[str, int]:
+    """252 EVs in each of the two highest relevant base stats, the last 4 in HP.
+
+    Atk only counts if the Pokémon has a physical attack and SpA only if it has a
+    special one. If HP is one of the two, the leftover goes to the next-best stat.
+    """
+    damaging = {m.category for m in moves if m.category != "status" and m.base_power > 0}
+    candidates = [k for k in STAT_KEYS if k not in ("atk", "spa")]
+    candidates += [k for k, cat in (("atk", "physical"), ("spa", "special")) if cat in damaging]
+    ranked = sorted(candidates, key=lambda k: (-base[k], STAT_KEYS.index(k)))
+    evs = dict.fromkeys(STAT_KEYS, 0)
+    for key in ranked[:2]:
+        evs[key] = MAX_EVS
+    leftover = "hp" if "hp" not in ranked[:2] else ranked[2]
+    evs[leftover] += EV_TOTAL - 2 * MAX_EVS
+    return evs
+
+
 def _build_move(name: str) -> MoveInfo:
     data = _dex()["moves"].get(name)
     if data is None:
@@ -71,20 +95,24 @@ def _build_move(name: str) -> MoveInfo:
     )
 
 
-def _build_pokemon(entry: Dict[str, Any], ivs: Dict[str, int], evs: Dict[str, int], owner: str) -> PokemonState:
+def build_pokemon(entry: Dict[str, Any], level: int, rules: Dict[str, Any], owner: Optional[str] = None) -> PokemonState:
+    """Builds a battle-ready Pokémon from a set (species, moves, item) and stat rules."""
     species = _dex()["species"].get(entry["species"])
     if species is None:
         raise KeyError(f"Species '{entry['species']}' is missing from data/dex_gen9.json")
-    stats = calculate_stats(species["baseStats"], entry["level"], ivs, evs)
+    moves = [_build_move(m) for m in entry["moves"]]
+    ivs = _per_stat(rules.get("ivs"), 31)
+    evs = focused_evs(species["baseStats"], moves) if rules.get("evs") == "focused" else _per_stat(rules.get("evs"), 0)
+    stats = calculate_stats(species["baseStats"], level, ivs, evs)
     return PokemonState(
-        species=f"{owner}-{entry['species']}",
+        species=f"{owner}-{entry['species']}" if owner else entry["species"],
         types=tuple(species["types"]),
         current_hp=stats["hp"],
         max_hp=stats["hp"],
         stats=stats,
-        moves=[_build_move(m) for m in entry["moves"]],
+        moves=moves,
         item=(entry.get("item") or None) and entry["item"].lower(),
-        level=entry["level"],
+        level=level,
         tera_type=species["types"][0],
     )
 
@@ -94,8 +122,7 @@ def _load_all() -> Dict[str, Boss]:
     bosses: Dict[str, Boss] = {}
     for path in sorted(BOSS_DIR.glob("*.json")):
         raw = json.loads(path.read_text(encoding="utf-8"))
-        ivs = _per_stat(raw.get("ivs"), 31)
-        evs = _per_stat(raw.get("evs"), 0)
+        rules = raw.get("battle") or raw["canonical_stats"]
         boss = Boss(
             id=raw["id"],
             trainer=raw["trainer"],
@@ -103,9 +130,10 @@ def _load_all() -> Dict[str, Boss]:
             avatar=raw["avatar"],
             location=raw["location"],
             source=raw["source"],
-            team=[_build_pokemon(e, ivs, evs, raw["trainer"]) for e in raw["party"]],
+            team=[build_pokemon(e, e["level"], rules, owner=raw["trainer"]) for e in raw["party"]],
             aliases=list(raw.get("aliases", [])),
             notes=raw.get("notes", ""),
+            draft_level=int(rules.get("draft_level", max(e["level"] for e in raw["party"]))),
         )
         bosses[boss.id] = boss
     return bosses
@@ -124,3 +152,18 @@ def get_boss(boss_id: str = "red") -> Boss:
     if boss is None:
         raise KeyError(f"Unknown boss '{boss_id}'. Available: {', '.join(list_bosses())}")
     return copy.deepcopy(boss)
+
+
+def battle_rules(boss_id: str = "red") -> Dict[str, Any]:
+    """The stat rules a boss's battles use; the draft pool is built with the same ones."""
+    boss = get_boss(boss_id)
+    raw = json.loads((BOSS_DIR / f"{boss.id}.json").read_text(encoding="utf-8"))
+    return raw.get("battle") or raw["canonical_stats"]
+
+
+def build_draft_pool(boss_id: str = "red") -> List[PokemonState]:
+    """Every Daily Red draft candidate, scaled to the boss's draft level."""
+    boss = get_boss(boss_id)
+    rules = battle_rules(boss.id)
+    pool = json.loads((DATA_DIR / "draft_pool.json").read_text(encoding="utf-8"))["pool"]
+    return [build_pokemon(entry, boss.draft_level, rules) for entry in pool]

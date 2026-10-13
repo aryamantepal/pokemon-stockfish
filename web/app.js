@@ -103,68 +103,8 @@ async function playAnimation(el, className, ms) {
   el.classList.remove(className);
 }
 
-// Full move dictionary
-const MOVE_DATA = {
-  "Earthquake": { type: "ground", power: 100, acc: 1.0, cat: "physical" },
-  "Outrage": { type: "dragon", power: 120, acc: 1.0, cat: "physical" },
-  "Stone Edge": { type: "rock", power: 100, acc: 0.8, cat: "physical" },
-  "Crunch": { type: "dark", power: 80, acc: 1.0, cat: "physical" },
-  "Aura Sphere": { type: "fighting", power: 80, acc: 1.0, cat: "special" },
-  "Flash Cannon": { type: "steel", power: 80, acc: 1.0, cat: "special" },
-  "Shadow Ball": { type: "ghost", power: 80, acc: 1.0, cat: "special" },
-  "Sludge Bomb": { type: "poison", power: 90, acc: 1.0, cat: "special" },
-  "Extreme Speed": { type: "normal", power: 80, acc: 1.0, cat: "physical" },
-  "Meteor Mash": { type: "steel", power: 90, acc: 0.9, cat: "physical" },
-  "Zen Headbutt": { type: "psychic", power: 80, acc: 0.9, cat: "physical" },
-  "Draco Meteor": { type: "dragon", power: 130, acc: 0.9, cat: "special" },
-  "Flamethrower": { type: "fire", power: 90, acc: 1.0, cat: "special" },
-  "Bullet Punch": { type: "steel", power: 40, acc: 1.0, cat: "physical" },
-  "X-Scissor": { type: "bug", power: 80, acc: 1.0, cat: "physical" },
-  "Waterfall": { type: "water", power: 80, acc: 1.0, cat: "physical" },
-  "Ice Fang": { type: "ice", power: 65, acc: 0.95, cat: "physical" },
-  "Moonblast": { type: "fairy", power: 95, acc: 1.0, cat: "special" },
-  "Psychic": { type: "psychic", power: 90, acc: 1.0, cat: "special" },
-  "Surf": { type: "water", power: 90, acc: 1.0, cat: "special" },
-  "Ice Beam": { type: "ice", power: 90, acc: 1.0, cat: "special" },
-  "Flare Blitz": { type: "fire", power: 120, acc: 1.0, cat: "physical" },
-  "Close Combat": { type: "fighting", power: 120, acc: 1.0, cat: "physical" },
-  "Ice Shard": { type: "ice", power: 40, acc: 1.0, cat: "physical" },
-  "Night Slash": { type: "dark", power: 70, acc: 1.0, cat: "physical" },
-  "Thunderbolt": { type: "electric", power: 90, acc: 1.0, cat: "special" },
-  // Red's Moves
-  "Volt Tackle": { type: "electric", power: 120, acc: 1.0, cat: "physical" },
-  "Iron Tail": { type: "steel", power: 100, acc: 0.75, cat: "physical" },
-  "Quick Attack": { type: "normal", power: 40, acc: 1.0, cat: "physical" },
-  "Air Slash": { type: "flying", power: 75, acc: 0.95, cat: "special" },
-  "Solar Beam": { type: "grass", power: 120, acc: 1.0, cat: "special" },
-  "Focus Blast": { type: "fighting", power: 120, acc: 0.70, cat: "special" },
-  "Hydro Cannon": { type: "water", power: 150, acc: 0.90, cat: "special" },
-  "Blizzard": { type: "ice", power: 110, acc: 0.70, cat: "special" },
-  "Giga Drain": { type: "grass", power: 75, acc: 1.0, cat: "special" },
-  "Earth Power": { type: "ground", power: 90, acc: 1.0, cat: "special" },
-  "Body Slam": { type: "normal", power: 85, acc: 1.0, cat: "physical" },
-  "Heavy Slam": { type: "steel", power: 100, acc: 1.0, cat: "physical" },
-};
-
-// Candidate Pokémon roster matching pkmn_engine/daily.py
-const CANDIDATE_POOL = [
-  { species: "Garchomp", types: ["dragon", "ground"], hp: 357, atk: 359, def: 226, spa: 176, spd: 206, spe: 303, moves: ["Earthquake", "Outrage", "Stone Edge", "Crunch"] },
-  { species: "Tyranitar", types: ["rock", "dark"], hp: 341, atk: 367, def: 256, spa: 206, spd: 236, spe: 141, moves: ["Stone Edge", "Crunch", "Earthquake", "Ice Fang"] },
-  { species: "Lucario", types: ["fighting", "steel"], hp: 281, atk: 319, def: 176, spa: 329, spd: 176, spe: 279, moves: ["Aura Sphere", "Flash Cannon", "Psychic", "Close Combat"] },
-  { species: "Gengar", types: ["ghost", "poison"], hp: 261, atk: 149, def: 156, spa: 359, spd: 186, spe: 319, moves: ["Shadow Ball", "Sludge Bomb", "Thunderbolt", "Psychic"] },
-  { species: "Dragonite", types: ["dragon", "flying"], hp: 323, atk: 367, def: 226, spa: 216, spd: 236, spe: 196, moves: ["Extreme Speed", "Outrage", "Earthquake", "Flamethrower"] },
-  { species: "Metagross", types: ["steel", "psychic"], hp: 301, atk: 369, def: 296, spa: 206, spd: 216, spe: 176, moves: ["Meteor Mash", "Zen Headbutt", "Earthquake", "Bullet Punch"] },
-  { species: "Salamence", types: ["dragon", "flying"], hp: 331, atk: 369, def: 196, spa: 256, spd: 196, spe: 299, moves: ["Draco Meteor", "Flamethrower", "Earthquake", "Outrage"] },
-  { species: "Scizor", types: ["bug", "steel"], hp: 281, atk: 359, def: 236, spa: 131, spd: 196, spe: 166, moves: ["Bullet Punch", "X-Scissor", "Close Combat", "Night Slash"] },
-  { species: "Gyarados", types: ["water", "flying"], hp: 331, atk: 349, def: 194, spa: 140, spd: 236, spe: 201, moves: ["Waterfall", "Ice Fang", "Earthquake", "Outrage"] },
-  { species: "Gardevoir", types: ["psychic", "fairy"], hp: 277, atk: 149, def: 166, spa: 349, spd: 266, spe: 196, moves: ["Moonblast", "Psychic", "Shadow Ball", "Thunderbolt"] },
-  { species: "Milotic", types: ["water"], hp: 331, atk: 140, def: 194, spa: 236, spd: 286, spe: 198, moves: ["Surf", "Ice Beam", "Recover", "Moonblast"] },
-  { species: "Infernape", types: ["fire", "fighting"], hp: 293, atk: 287, def: 178, spa: 287, spd: 178, spe: 315, moves: ["Flare Blitz", "Close Combat", "Stone Edge", "Flamethrower"] },
-  { species: "Weavile", types: ["dark", "ice"], hp: 281, atk: 339, def: 166, spa: 112, spd: 206, spe: 349, moves: ["Ice Shard", "Night Slash", "Ice Beam", "X-Scissor"] },
-  { species: "Magnezone", types: ["electric", "steel"], hp: 281, atk: 158, def: 266, spa: 359, spd: 216, spe: 140, moves: ["Thunderbolt", "Flash Cannon", "Volt Tackle", "Body Slam"] },
-];
-
-// Canonical boss teams come from pkmn_engine/data/bosses via web/data/bosses.js
+// Game data (boss teams, draft pool, move data) comes from pkmn_engine/data via
+// web/data/gamedata.js, generated by scripts/export_web_data.py.
 const BOSS_ID = "red-hgss";
 
 function getBoss(bossId = BOSS_ID) {
@@ -172,12 +112,17 @@ function getBoss(bossId = BOSS_ID) {
   return bosses[bossId] || Object.values(bosses).find(b => (b.aliases || []).includes(bossId));
 }
 
+// Move dictionary, filled from every set in the game data
+const MOVE_DATA = {};
+for (const boss of Object.values(window.DAILY_RED_BOSSES || {})) {
+  for (const mon of [...boss.team, ...boss.draftPool]) Object.assign(MOVE_DATA, mon.moveData);
+}
+
+// Draft candidates, already scaled to the boss's level
+const CANDIDATE_POOL = getBoss().draftPool;
+
 function getChampionRedTeam() {
-  const boss = getBoss();
-  return boss.team.map(mon => {
-    Object.assign(MOVE_DATA, mon.moveData);
-    return { ...mon, maxHp: mon.hp };
-  });
+  return getBoss().team.map(mon => ({ ...mon, maxHp: mon.hp }));
 }
 
 class SeededPRNG {
@@ -257,7 +202,7 @@ function renderCard(mon) {
   card.innerHTML = `
     <div class="card-top">
       <div class="card-sprite-wrap"></div>
-      <h3 class="mon-name">${mon.species}</h3>
+      <h3 class="mon-name">${mon.species} <span class="mon-level">Lv. ${mon.level}</span></h3>
       <div class="select-indicator">✓</div>
     </div>
     <div class="type-tags">
@@ -317,7 +262,6 @@ function startBattle() {
       ...proto,
       maxHp: proto.hp,
       currentHp: proto.hp,
-      level: 100,
       isFainted: false,
     };
   });
