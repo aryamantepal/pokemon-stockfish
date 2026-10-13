@@ -122,13 +122,3 @@ def test_unknown_boss_raises():
     with pytest.raises(KeyError, match="Available"):
         get_boss("gary")
 
-
-def test_web_boss_data_is_fresh():
-    import importlib.util
-
-    script = Path(__file__).parent.parent / "scripts" / "export_web_data.py"
-    spec = importlib.util.spec_from_file_location("export_web_data", script)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    committed = (Path(__file__).parent.parent / "web" / "data" / "gamedata.js").read_text(encoding="utf-8")
-    assert committed == module.render(), "Run: python scripts/export_web_data.py"

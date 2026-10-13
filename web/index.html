@@ -23,7 +23,7 @@
       </div>
       <div class="daily-meta">
         <div class="meta-badge" id="daily-date-badge">📅 Today</div>
-        <div class="meta-badge odds-badge" id="daily-odds-badge">⚡ Odds: 14% (Hard)</div>
+        <div class="meta-badge odds-badge" id="daily-odds-badge">⚡ Odds: …</div>
       </div>
     </header>
 
@@ -42,7 +42,7 @@
         </div>
 
         <div class="draft-grid" id="draft-grid">
-          <!-- Dynamically populated 12 Pokémon cards -->
+          <!-- Populated from GET /api/daily/{date} (python -m arena.web) -->
         </div>
 
         <div class="draft-actions">
@@ -167,7 +167,6 @@
     </footer>
   </div>
 
-  <script src="data/gamedata.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

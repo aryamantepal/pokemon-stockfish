@@ -25,13 +25,14 @@ def test_index_html_structure():
     assert 'id="start-battle-btn"' in content
 
 
-def test_app_js_candidate_pool():
-    base_dir = Path(__file__).parent.parent / "web"
-    content = (base_dir / "app.js").read_text()
+def test_app_js_is_render_only():
+    content = (Path(__file__).parent.parent / "web" / "app.js").read_text()
 
-    assert "CANDIDATE_POOL" in content
-    assert "SeededPRNG" in content
-    assert "getDailyCandidates" in content
+    # Game rules and data live in the Python engine, reached through the API
+    for duplicated in ("TYPE_CHART", "SeededPRNG", "calculateDamage", "chooseRedMove", "CANDIDATE_POOL", "Math.random", "DAILY_RED_BOSSES"):
+        assert duplicated not in content, duplicated
+    for route in ("/api/daily/", "/api/battle"):
+        assert route in content, route
     assert "toggleSelect" in content
 
 
@@ -53,7 +54,8 @@ def test_index_html_3ds_battle_console():
     ):
         assert element_id in content, element_id
     assert 'class="ds-console"' in content
-    assert content.index('src="data/gamedata.js"') < content.index('src="app.js"')
+    assert "gamedata.js" not in content
+    assert "Odds: 14%" not in content  # Odds come from the engine, not hardcoded
     assert "play.pokemonshowdown.com/sprites/trainers/red.png" in content
 
 

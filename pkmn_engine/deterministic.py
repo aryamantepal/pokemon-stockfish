@@ -8,8 +8,8 @@ from __future__ import annotations
 
 import copy
 import random
-from dataclasses import dataclass
-from typing import List, Optional, Tuple
+from dataclasses import dataclass, field
+from typing import Any, Dict, List, Optional, Tuple
 
 from pkmn_engine.action import Action
 from pkmn_engine.damage_calc import calculate_stat_with_boost
@@ -24,6 +24,8 @@ class StepResult:
     events: List[str]
     is_game_over: bool
     winner: Optional[str] = None  # "p1", "p2", or "draw"
+    # Machine-readable twin of ``events`` (switch/tera/move/miss/faint dicts), e.g. for UI animation
+    details: List[Dict[str, Any]] = field(default_factory=list)
 
 
 class DeterministicEngine:
@@ -120,6 +122,7 @@ class DeterministicEngine:
         st1 = copy.deepcopy(s1)
         st2 = copy.deepcopy(s2)
         events: List[str] = []
+        details: List[Dict[str, Any]] = []
 
         turn_num = max(st1.turn_number, st2.turn_number) + 1
         st1.turn_number = turn_num
@@ -132,6 +135,7 @@ class DeterministicEngine:
                 st1.active_pokemon = target
                 st1.force_switch = False
                 events.append(f"P1 switched to {target.species}")
+                details.append({"type": "switch", "side": "p1", "species": target.species})
 
         if action2.is_switch:
             target = next((p for p in st2.team if p.species.lower() == action2.choice and not p.is_fainted), None)
@@ -139,6 +143,7 @@ class DeterministicEngine:
                 st2.active_pokemon = target
                 st2.force_switch = False
                 events.append(f"P2 switched to {target.species}")
+                details.append({"type": "switch", "side": "p2", "species": target.species})
 
         # Update opponent active views
         st1.opponent_active = st2.active_pokemon
@@ -181,11 +186,13 @@ class DeterministicEngine:
                 if act.terastallize and not attacker.terastallized:
                     attacker.terastallized = True
                     events.append(f"P{pid}'s {attacker.species} terastallized into {attacker.tera_type}!")
+                    details.append({"type": "tera", "side": f"p{pid}", "species": attacker.species, "tera_type": attacker.tera_type})
 
                 # Accuracy check
                 acc_roll = self.rng.random()
                 if acc_roll > move_info.accuracy:
                     events.append(f"P{pid}'s {attacker.species} used {move_info.name} but it missed!")
+                    details.append({"type": "miss", "side": f"p{pid}", "species": attacker.species, "move": move_info.name})
                     continue
 
                 # Damage
@@ -194,9 +201,22 @@ class DeterministicEngine:
 
                 eff_str = " (Super effective!)" if mult > 1.0 else (" (Not very effective...)" if 0 < mult < 1.0 else (" (No effect!)" if mult == 0 else ""))
                 events.append(f"P{pid}'s {attacker.species} used {move_info.name}{eff_str} dealing {dmg} dmg ({defender.current_hp}/{defender.max_hp} HP left)")
+                details.append({
+                    "type": "move",
+                    "side": f"p{pid}",
+                    "species": attacker.species,
+                    "move": move_info.name,
+                    "category": move_info.category,
+                    "target": f"p{3 - pid}",
+                    "damage": dmg,
+                    "multiplier": mult,
+                    "hp": defender.current_hp,
+                    "max_hp": defender.max_hp,
+                })
 
                 if defender.is_fainted:
                     events.append(f"P{3 - pid}'s {defender.species} fainted!")
+                    details.append({"type": "faint", "side": f"p{3 - pid}", "species": defender.species})
                     opp_state.force_switch = True
                     break
 
@@ -220,4 +240,5 @@ class DeterministicEngine:
             events=events,
             is_game_over=is_game_over,
             winner=winner,
+            details=details,
         )

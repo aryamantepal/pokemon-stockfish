@@ -49,6 +49,23 @@ Pokémon is an imperfect-information, simultaneous-turn, stochastic game with ma
 
 ---
 
+## 🔴 Play Daily Red Locally
+
+The browser UI is render-only: drafts, damage, Red's AI and the odds all come from the Python engine through a small JSON API.
+
+```bash
+python -m arena.web            # then open http://127.0.0.1:8080/
+```
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /api/daily/{YYYY-MM-DD}` | The day's 12-Pokémon draft pool, Red's team, and engine odds |
+| `POST /api/battle` | `{"date", "draft": [6 species]}` → new battle (seeded from date + draft) |
+| `GET /api/battle/{id}` | Current battle state |
+| `POST /api/battle/{id}/action` | `{"type": "move", "id"}` or `{"type": "switch", "index"}` → events + new state |
+
+---
+
 ## 🚀 Agent API Quickstart
 
 Agents implement a standard interface that receives the current battle state and returns an action.
