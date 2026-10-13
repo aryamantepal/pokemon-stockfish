@@ -58,6 +58,12 @@ def main() -> None:
         default=None,
         help="Save each fast-sim match as a Pokémon Showdown replay (.html) in this directory.",
     )
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=None,
+        help="RNG seed for reproducible fast-sim battles (damage rolls, accuracy, speed ties). Default: random.",
+    )
 
     args = parser.parse_args()
 
@@ -83,6 +89,7 @@ def main() -> None:
             matches=args.matches,
             date_str=args.date,
             replay_dir=args.replay_dir,
+            seed=args.seed,
         )
     elif args.engine == "showdown":
         from arena.runner import run_showdown_tournament
@@ -99,6 +106,7 @@ def main() -> None:
             matches=args.matches,
             battle_format=args.format,
             replay_dir=args.replay_dir,
+            seed=args.seed,
         )
 
     print_scorecard(stats)

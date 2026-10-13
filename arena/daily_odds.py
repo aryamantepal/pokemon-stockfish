@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 from dataclasses import dataclass
 from typing import List, Optional
 
@@ -48,7 +49,9 @@ def calculate_daily_odds(
     drafted_team = auto_draft(generate_daily_draft_pool(date_str))
     boss_team = get_boss_team("red")
 
-    sim = BattleSimulator(max_turns=100)
+    # Seed from the date so a given day's odds are stable across runs
+    seed = int(hashlib.sha256(date_str.strip().encode("utf-8")).hexdigest()[:8], 16)
+    sim = BattleSimulator(max_turns=100, seed=seed)
     wins = 0
     total_turns = 0
 

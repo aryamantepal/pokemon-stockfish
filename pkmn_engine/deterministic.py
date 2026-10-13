@@ -37,7 +37,7 @@ class DeterministicEngine:
         self.seed = seed
         self.rng = random.Random(seed)
 
-    def _get_effective_speed(self, pokemon: PokemonState) -> float:
+    def get_effective_speed(self, pokemon: PokemonState) -> float:
         spe = pokemon.stats.get("spe", 100)
         boost = pokemon.boosts.get("spe", 0)
         eff = calculate_stat_with_boost(spe, boost)
@@ -149,8 +149,8 @@ class DeterministicEngine:
         p2_mon = st2.active_pokemon
 
         if p1_mon and p2_mon and not p1_mon.is_fainted and not p2_mon.is_fainted:
-            p1_spe = self._get_effective_speed(p1_mon)
-            p2_spe = self._get_effective_speed(p2_mon)
+            p1_spe = self.get_effective_speed(p1_mon)
+            p2_spe = self.get_effective_speed(p2_mon)
 
             if p1_spe > p2_spe:
                 p1_first = True
