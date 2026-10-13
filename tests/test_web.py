@@ -53,6 +53,7 @@ def test_index_html_3ds_battle_console():
     ):
         assert element_id in content, element_id
     assert 'class="ds-console"' in content
+    assert content.index('src="data/bosses.js"') < content.index('src="app.js"')
     assert "play.pokemonshowdown.com/sprites/trainers/red.png" in content
 
 

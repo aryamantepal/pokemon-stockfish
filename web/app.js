@@ -164,15 +164,20 @@ const CANDIDATE_POOL = [
   { species: "Magnezone", types: ["electric", "steel"], hp: 281, atk: 158, def: 266, spa: 359, spd: 216, spe: 140, moves: ["Thunderbolt", "Flash Cannon", "Volt Tackle", "Body Slam"] },
 ];
 
+// Canonical boss teams come from pkmn_engine/data/bosses via web/data/bosses.js
+const BOSS_ID = "red-hgss";
+
+function getBoss(bossId = BOSS_ID) {
+  const bosses = window.DAILY_RED_BOSSES || {};
+  return bosses[bossId] || Object.values(bosses).find(b => (b.aliases || []).includes(bossId));
+}
+
 function getChampionRedTeam() {
-  return [
-    { species: "Red's Pikachu", types: ["electric"], hp: 211, maxHp: 211, level: 88, atk: 250, def: 120, spa: 240, spd: 140, spe: 290, moves: ["Volt Tackle", "Iron Tail", "Quick Attack", "Thunderbolt"] },
-    { species: "Red's Charizard", types: ["fire", "flying"], hp: 260, maxHp: 260, level: 84, atk: 180, def: 178, spa: 280, spd: 190, spe: 270, moves: ["Flamethrower", "Air Slash", "Solar Beam", "Focus Blast"] },
-    { species: "Red's Blastoise", types: ["water"], hp: 270, maxHp: 270, level: 84, atk: 185, def: 240, spa: 220, spd: 245, spe: 180, moves: ["Hydro Cannon", "Blizzard", "Flash Cannon", "Focus Blast"] },
-    { species: "Red's Venusaur", types: ["grass", "poison"], hp: 275, maxHp: 275, level: 84, atk: 175, def: 200, spa: 260, spd: 240, spe: 195, moves: ["Giga Drain", "Sludge Bomb", "Earth Power", "Solar Beam"] },
-    { species: "Red's Snorlax", types: ["normal"], hp: 420, maxHp: 420, level: 82, atk: 280, def: 160, spa: 140, spd: 280, spe: 110, moves: ["Body Slam", "Heavy Slam", "Crunch", "Earthquake"] },
-    { species: "Red's Lapras", types: ["water", "ice"], hp: 370, maxHp: 370, level: 80, atk: 170, def: 180, spa: 220, spd: 215, spe: 145, moves: ["Ice Beam", "Surf", "Thunderbolt", "Psychic"] },
-  ];
+  const boss = getBoss();
+  return boss.team.map(mon => {
+    Object.assign(MOVE_DATA, mon.moveData);
+    return { ...mon, maxHp: mon.hp };
+  });
 }
 
 class SeededPRNG {
