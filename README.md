@@ -29,6 +29,7 @@ The goal is an arena where you battle famous trainers' lineups piloted by our ag
 | Reference agents: Random, MaxPower, Heuristic (v0), Search (v1) | ✅ Measured on Showdown: [`docs/showdown-baselines.md`](docs/showdown-baselines.md) |
 | Benchmark CLI on the fast sim or on Showdown (`arena.run`, `arena.round_robin`) | ✅ |
 | Serve an agent on Showdown so humans and bots can challenge it (`arena.serve`) | ✅ Local only |
+| Host the server, web client and our bots on one machine ([`deploy/`](deploy/README.md)) | ✅ Scripts ready; not public yet |
 | Trainer lineups: Red (Crystal, HGSS) in `pkmn_engine/data/bosses/` | ✅ Data only; nothing battles them yet |
 
 ### Planned

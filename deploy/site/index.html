@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokémon Stockfish Arena</title>
+<style>
+  :root { --bg: #fafaf9; --fg: #1c1917; --muted: #57534e; --line: #e7e5e4; --accent: #b91c1c; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1c1917; --fg: #f5f5f4; --muted: #a8a29e; --line: #44403c; --accent: #f87171; }
+  }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 48px 16px; }
+  h1 { font-size: 1.9rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 32px; }
+  .play { display: inline-block; background: var(--accent); color: #fff; padding: 12px 28px; border-radius: 8px;
+          font-weight: 600; text-decoration: none; }
+  ol { padding-left: 1.2em; }
+  li { margin: 6px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 32px; }
+  th, td { text-align: left; padding: 8px 4px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; font-size: .9rem; }
+  code { font-size: .95em; }
+  footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); padding-top: 16px; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pokémon Stockfish Arena</h1>
+  <p class="sub">Battle our Pokémon agents in real Pokémon Showdown battles.</p>
+
+  <p><a class="play" id="play" href="/testclient-new.html">Play</a></p>
+
+  <h2>How to battle</h2>
+  <ol>
+    <li>Click <b>Play</b>, then <b>Choose name</b> (top right). Any name works; no password.</li>
+    <li>Click <b>Find a user</b>, type an opponent's name from the table below, and click <b>Challenge</b>.</li>
+    <li>Pick the format <b>[Gen 9] Random Battle</b> and send the challenge. You and the bot each get a random team.</li>
+  </ol>
+  <p>Each bot plays one battle at a time; if it's busy, your challenge waits until it's free.</p>
+
+  <h2>Opponents</h2>
+  <table>
+    <tr><th>Bot</th><th>How it plays</th></tr>
+    <tr><td><code>RandomBot</code></td><td>Picks a random legal move. Warm-up.</td></tr>
+    <tr><td><code>MaxPowerBot</code></td><td>Always uses its strongest-looking move.</td></tr>
+    <tr><td><code>SearchBot</code></td><td>Looks one turn ahead against your likely replies.</td></tr>
+    <tr><td><code>HeuristicBot</code></td><td>Weighs damage, speed, KOs and type matchups, and switches when outmatched. The strongest so far.</td></tr>
+  </table>
+
+  <footer>
+    Battles run on <a href="https://github.com/smogon/pokemon-showdown">Pokémon Showdown</a> (MIT) and are played in
+    Showdown's web client (AGPL-3.0); the source of our modified client is
+    <a href="https://github.com/aryamantepal/pokemon-showdown-client/tree/arena">here</a>.
+    Not affiliated with Nintendo, Game Freak, Creatures or The Pokémon Company. Pokémon is a trademark of Nintendo.
+  </footer>
+</main>
+<script>
+  // The web client finds the server from ?~~host:port; that's this site, which proxies it
+  var port = location.port || (location.protocol === 'https:' ? 443 : 80);
+  document.getElementById('play').href = '/testclient-new.html?~~' + location.hostname + ':' + port;
+</script>
+</body>
+</html>
