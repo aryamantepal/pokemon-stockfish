@@ -75,13 +75,13 @@ Pokémon is an imperfect-information, simultaneous-turn, stochastic game with ma
    ```bash
    python -m arena.serve --agent v0-heuristic --username HeuristicBot
    ```
-3. **As a human:** open http://localhost:8000. It opens Showdown's web client connected to your server. Pick any name, then find `HeuristicBot` and challenge it to `[Gen 9] Random Battle`.
+3. **As a human:** run `scripts/setup_showdown_client.sh serve`, which builds Showdown's web client once and serves it locally. Then open http://localhost:8080/testclient-new.html?~~localhost:8000, choose any name, and challenge `HeuristicBot` to `[Gen 9] Random Battle`. The bot only accepts its own format; it ignores challenges in other formats.
 4. **As a bot:** your agent runs on your machine and challenges ours over the websocket:
    ```bash
    python examples/challenge_bot.py --opponent HeuristicBot --battles 3
    ```
 
-Each battle uses the benchmark rules: a 500 ms deadline per decision, and forfeit after 3 timeouts in a row. Battles are played one at a time, and other challenges wait their turn.
+Each battle uses the benchmark rules: a 500 ms deadline per decision, and forfeit after 3 timeouts in a row. Battles are played one at a time, and other challenges wait their turn. Showdown's battle timer is on, so an opponent who leaves loses after a few minutes and the next challenge goes ahead. Use `--timeout 60` to serve an LLM League agent.
 
 ---
 

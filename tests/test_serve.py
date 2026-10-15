@@ -23,3 +23,14 @@ def test_fixed_team_format_needs_team():
 def test_bad_server_address():
     with pytest.raises(SystemExit):
         serve.main(["--server", "host:abc"])
+
+
+@pytest.mark.parametrize("name", ["", "has space", "x" * 19, "bad!"])
+def test_invalid_username(name):
+    with pytest.raises(SystemExit):
+        serve.main(["--username", name])
+
+
+def test_missing_team_file():
+    with pytest.raises(SystemExit):
+        serve.main(["--format", "gen9ou", "--team", "does/not/exist.txt"])
