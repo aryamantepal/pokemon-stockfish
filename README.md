@@ -127,4 +127,6 @@ See [AGENTS.md](AGENTS.md) for full submission guidelines, evaluation criteria, 
 
 ## 📜 License
 
-MIT License. See `LICENSE` for details.
+MIT License. See [`LICENSE`](LICENSE) for details.
+
+Third-party data, dependencies and the Pokémon trademark disclaimer are listed in [`NOTICE.md`](NOTICE.md). Pokémon Stockfish Arena is an unofficial, non-commercial fan project; see `NOTICE.md` for the full disclaimer.

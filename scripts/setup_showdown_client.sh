@@ -46,5 +46,5 @@ fi
 
 echo "Client ready. Open http://localhost:$PORT/testclient-new.html?~~localhost:8000"
 if [ "${1:-}" = "serve" ]; then
-  cd "$DEST/play.pokemonshowdown.com" && exec npx --yes http-server -p "$PORT" -c-1 -s
+  cd "$DEST/play.pokemonshowdown.com" && exec npx --yes http-server -a 127.0.0.1 -p "$PORT" -c-1 -s
 fi
