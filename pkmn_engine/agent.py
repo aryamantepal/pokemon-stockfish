@@ -1,8 +1,6 @@
 from __future__ import annotations
 
 import logging
-import random
-import time
 from abc import ABC, abstractmethod
 from typing import Any, Optional
 
@@ -36,90 +34,106 @@ Agent = BaseAgent
 
 
 class PokeEnvAgentAdapter:
-    """Adapts a BaseAgent to run within poke-env's Player interface.
+    """Runs a BaseAgent as a poke-env Player on a Pokémon Showdown server.
 
-    Enforces the strict 500ms turn execution limit, tracking timeouts and defaulting
-    to random legal moves on violation as specified in AGENTS.md.
+    Applies the same policy as the fast sim's ``TimedAgentWrapper``: a hard per-action
+    deadline (a miss plays a random legal move), forfeit after
+    ``max_consecutive_timeouts`` misses in a row, and ``reset()`` once per battle.
+    Agent calls run on a worker thread so a slow agent never blocks the websocket loop.
     """
 
     def __init__(
         self,
         agent: BaseAgent,
         timeout_seconds: float = 0.500,
+        max_consecutive_timeouts: int = 3,
+        reset_timeout_seconds: float = 10.0,
         **player_kwargs: Any,
     ):
+        from arena.runner import TimedAgentWrapper  # arena.runner imports this module
+
         self.agent = agent
-        self.timeout_seconds = timeout_seconds
-        self.timeout_count = 0
-        self.turn_latencies_ms: list[float] = []
+        self.timed = TimedAgentWrapper(
+            agent,
+            timeout_seconds=timeout_seconds,
+            max_consecutive_timeouts=max_consecutive_timeouts,
+            reset_timeout_seconds=reset_timeout_seconds,
+        )
+        self.invalid_action_count = 0
+        self._forfeited: set[str] = set()
+        self._started: set[str] = set()
 
         try:
             from poke_env.player import Player
-
-            class _InternalPlayer(Player):
-                def __init__(self, outer: PokeEnvAgentAdapter, **kwargs: Any):
-                    super().__init__(**kwargs)
-                    self.outer = outer
-
-                def choose_move(self, battle: Any) -> Any:
-                    return self.outer.handle_choose_move(self, battle)
-
-            self.player = _InternalPlayer(self, **player_kwargs)
         except ImportError:
             self.player = None
+            return
 
-    def handle_choose_move(self, player_instance: Any, battle: Any) -> Any:
-        state = BattleState.from_poke_env(battle)
+        class _InternalPlayer(Player):
+            def __init__(self, outer: PokeEnvAgentAdapter, **kwargs: Any):
+                super().__init__(**kwargs)
+                self.outer = outer
 
-        # High-resolution timing
-        start_time = time.perf_counter()
-        action: Optional[Action] = None
-        timed_out = False
+            async def choose_move(self, battle: Any) -> Any:
+                return await self.outer.handle_choose_move(battle)
+
+        self.player = _InternalPlayer(self, **player_kwargs)
+
+    @property
+    def timeout_seconds(self) -> float:
+        return self.timed.timeout_seconds
+
+    @property
+    def timeout_count(self) -> int:
+        return self.timed.timeout_count
+
+    @property
+    def forfeit_count(self) -> int:
+        return self.timed.forfeit_count
+
+    @property
+    def turn_latencies_ms(self) -> list[float]:
+        return self.timed.latencies_ms
+
+    def forfeited(self, battle_tag: str) -> bool:
+        return battle_tag in self._forfeited
+
+    async def handle_choose_move(self, battle: Any) -> Any:
+        import asyncio
+
+        from arena.sim import AgentForfeit
+        from poke_env.player import ForfeitBattleOrder, Player
 
         try:
-            action = self.agent.choose_action(state)
-        except Exception as e:
-            logger.error("Agent %s raised an exception: %s", self.agent.name, e, exc_info=True)
+            if battle.battle_tag not in self._started:
+                self._started.add(battle.battle_tag)
+                await asyncio.to_thread(self.timed.reset, battle.battle_tag)
+            state = BattleState.from_poke_env(battle)
+            action = await asyncio.to_thread(self.timed.choose_action, state)
+        except AgentForfeit:
+            self._forfeited.add(battle.battle_tag)
+            return ForfeitBattleOrder()
 
-        elapsed = time.perf_counter() - start_time
-        latency_ms = elapsed * 1000.0
-        self.turn_latencies_ms.append(latency_ms)
+        order = self.action_to_order(action, battle)
+        if order is None:
+            self.invalid_action_count += 1
+            logger.warning("Agent %s chose %r, which is not legal here; playing a random move.", self.agent.name, action)
+            legal = state.get_legal_actions()
+            order = self.action_to_order(self.timed.rng.choice(legal), battle) if legal else None
+        return order if order is not None else Player.choose_default_move()
 
-        if elapsed > self.timeout_seconds:
-            self.timeout_count += 1
-            timed_out = True
-            logger.warning(
-                "Agent %s exceeded timeout budget (%.1fms > %.1fms). Turn defaulted to random move.",
-                self.agent.name,
-                latency_ms,
-                self.timeout_seconds * 1000.0,
-            )
+    @staticmethod
+    def action_to_order(action: Action, battle: Any) -> Any:
+        """Maps an Action to a poke-env order, or None if it isn't legal in this request."""
+        from poke_env.player import Player
 
-        if timed_out or action is None:
-            return player_instance.choose_random_move(battle)
-
-        # Map Action to poke-env Order
         if action.is_move:
             for move in battle.available_moves:
-                clean_id = move.id.lower().replace(" ", "")
-                if clean_id == action.choice:
-                    can_tera = getattr(battle, "can_tera", False)
-                    tera = action.terastallize and can_tera
-                    return player_instance.create_order(move, terastallize=tera)
-
-            # If specified move is not in available moves, fallback
-            if battle.available_moves:
-                return player_instance.create_order(battle.available_moves[0])
-
+                if move.id == action.choice:
+                    tera = action.terastallize and bool(getattr(battle, "can_tera", False))
+                    return Player.create_order(move, terastallize=tera)
         elif action.is_switch:
             for mon in battle.available_switches:
-                clean_species = mon.species.lower().replace(" ", "")
-                if clean_species == action.choice:
-                    return player_instance.create_order(mon)
-
-            # If specified switch is not valid, fallback to first available
-            if battle.available_switches:
-                return player_instance.create_order(battle.available_switches[0])
-
-        # If nothing matched, choose random legal move
-        return player_instance.choose_random_move(battle)
+                if mon.species == action.choice:
+                    return Player.create_order(mon)
+        return None

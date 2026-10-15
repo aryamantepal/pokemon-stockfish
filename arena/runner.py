@@ -37,6 +37,8 @@ class ArenaStatistics:
     avg_challenger_latency_ms: float
     challenger_timeouts: int
     challenger_forfeits: int = 0
+    benchmark_timeouts: int = 0
+    benchmark_forfeits: int = 0
 
     @property
     def challenger_win_rate(self) -> float:
@@ -312,6 +314,19 @@ def run_red_challenge(
     return _summarize(timed_challenger, red.name, results)
 
 
+def showdown_username(agent_name: str, tag: str) -> str:
+    """A valid, collision-resistant Showdown username (letters/digits, at most 18 chars)."""
+    base = "".join(c for c in agent_name if c.isalnum())[:12] or "Agent"
+    return f"{base}{tag}"[:18]
+
+
+def load_team(path: Optional[str]) -> Optional[str]:
+    """Reads a team file in Showdown export (or packed) format."""
+    if path is None:
+        return None
+    return Path(path).read_text(encoding="utf-8")
+
+
 def run_showdown_tournament(
     challenger: BaseAgent,
     benchmark: BaseAgent,
@@ -319,54 +334,74 @@ def run_showdown_tournament(
     battle_format: str = "gen9randombattle",
     server_host: str = "localhost",
     server_port: int = 8000,
+    timeout_seconds: float = 0.500,
+    challenger_team: Optional[str] = None,
+    benchmark_team: Optional[str] = None,
+    battle_timeout_seconds: float = 600.0,
 ) -> ArenaStatistics:
-    """Runs a series of matches on a Pokémon Showdown server via poke-env."""
+    """Runs ``matches`` battles between two agents on a Pokémon Showdown server via poke-env.
+
+    Showdown is the referee: it resolves every turn with the real rules. Both agents get
+    the same hard deadline / forfeit policy as the fast sim. Fixed-team formats (e.g.
+    ``gen9ou``) need ``challenger_team`` and ``benchmark_team`` (Showdown export text).
+    ``battle_timeout_seconds`` bounds each battle so a stuck battle fails loudly instead of hanging.
+    """
     import asyncio
+    import uuid
+
+    from poke_env import AccountConfiguration
+
     from arena.server import ShowdownServerManager
     from pkmn_engine.agent import PokeEnvAgentAdapter
 
     server = ShowdownServerManager(host=server_host, port=server_port)
     server.check_or_raise()
-
     server_config = server.get_server_configuration()
-    challenger_adapter = PokeEnvAgentAdapter(
-        agent=challenger,
-        server_configuration=server_config,
-        battle_format=battle_format,
-    )
-    benchmark_adapter = PokeEnvAgentAdapter(
-        agent=benchmark,
-        server_configuration=server_config,
-        battle_format=battle_format,
-    )
 
-    async def _play_all():
-        await challenger_adapter.player.battle_against(benchmark_adapter.player, n_battles=matches)
+    tag = uuid.uuid4().hex[:4]
+    adapters = []
+    for side, (agent, team) in enumerate(((challenger, challenger_team), (benchmark, benchmark_team))):
+        adapters.append(
+            PokeEnvAgentAdapter(
+                agent=agent,
+                timeout_seconds=timeout_seconds,
+                account_configuration=AccountConfiguration(showdown_username(agent.name, f"{tag}{side}"), None),
+                server_configuration=server_config,
+                battle_format=battle_format,
+                team=team,
+                max_concurrent_battles=1,
+            )
+        )
+    challenger_adapter, benchmark_adapter = adapters
+
+    async def _play_all() -> None:
+        # One battle at a time keeps each agent's latency budget honest (no CPU contention)
+        for _ in range(matches):
+            await asyncio.wait_for(
+                challenger_adapter.player.battle_against(benchmark_adapter.player, n_battles=1),
+                timeout=battle_timeout_seconds,
+            )
 
     asyncio.run(_play_all())
 
-    challenger_wins = challenger_adapter.player.n_won_battles
-    benchmark_wins = benchmark_adapter.player.n_won_battles
-    draws = matches - (challenger_wins + benchmark_wins)
-
-    avg_latency = (
-        sum(challenger_adapter.turn_latencies_ms) / len(challenger_adapter.turn_latencies_ms)
-        if challenger_adapter.turn_latencies_ms
-        else 0.0
-    )
-
+    battles = list(challenger_adapter.player.battles.values())
+    challenger_wins = sum(1 for b in battles if b.won)
+    benchmark_wins = sum(1 for b in battles if b.lost)
+    latencies = challenger_adapter.turn_latencies_ms
     return ArenaStatistics(
         challenger_name=challenger.name,
         benchmark_name=benchmark.name,
-        total_matches=matches,
+        total_matches=len(battles),
         challenger_wins=challenger_wins,
         benchmark_wins=benchmark_wins,
-        draws=max(0, draws),
-        avg_turns=0.0,
-        avg_challenger_latency_ms=avg_latency,
+        draws=len(battles) - challenger_wins - benchmark_wins,
+        avg_turns=sum(b.turn for b in battles) / max(1, len(battles)),
+        avg_challenger_latency_ms=sum(latencies) / len(latencies) if latencies else 0.0,
         challenger_timeouts=challenger_adapter.timeout_count,
+        challenger_forfeits=challenger_adapter.forfeit_count,
+        benchmark_timeouts=benchmark_adapter.timeout_count,
+        benchmark_forfeits=benchmark_adapter.forfeit_count,
     )
-
 
 
 def print_scorecard(stats: ArenaStatistics) -> None:

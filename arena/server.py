@@ -49,9 +49,8 @@ class ShowdownServerManager:
         """Returns instructions for launching a local Pokémon Showdown server."""
         return (
             "To start a local Pokémon Showdown server:\n"
-            "  1. Clone: git clone https://github.com/smogon/pokemon-showdown.git\n"
-            "  2. Install: cd pokemon-showdown && npm install\n"
-            "  3. Launch: node pokemon-showdown start --no-security"
+            "  1. Install (once): scripts/setup_showdown.sh\n"
+            "  2. Launch: cd .showdown && node pokemon-showdown start --no-security"
         )
 
     def check_or_raise(self) -> None:

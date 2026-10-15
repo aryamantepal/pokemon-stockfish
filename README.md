@@ -62,7 +62,7 @@ Pokémon is an imperfect-information, simultaneous-turn, stochastic game with ma
 | Benchmark CLI (`python -m arena.run`, `--seed`, `--replay-dir`) | ✅ On `main` |
 | Bots: Random, MaxPower, Heuristic (v0), Search (v1) | ✅ On `main` |
 | Trainer data: Red (Crystal, HGSS) in `pkmn_engine/data/bosses/` | ✅ On `main`; more trainers needed |
-| Self-hosted Showdown server + bots playing real battles on it | 🚧 Next up |
+| Self-hosted Showdown server + bots playing real battles on it (`scripts/setup_showdown.sh`, `python -m arena.round_robin`) | ✅ First baselines in [`docs/showdown-baselines.md`](docs/showdown-baselines.md) |
 | ChampBot (LLM-guided minimax reference agent) | 📋 Planned |
 | Public Arena site, human play, connect-your-bot, leaderboard | 📋 Planned (the prototype web API in [#40](https://github.com/aryamantepal/pokemon-stockfish/pull/40) is parked) |
 

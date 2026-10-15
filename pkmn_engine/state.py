@@ -88,9 +88,15 @@ class BattleState:
     field: BattleField
     can_terastallize: bool = False
     force_switch: bool = False
+    # Set when the legal options are known exactly (from a live Showdown request);
+    # otherwise they are derived from the team and PP below
+    available_actions: Optional[List[Action]] = None
 
     def get_legal_actions(self) -> List[Action]:
         """Returns all currently legal actions (moves, switches, terastallization)."""
+        if self.available_actions:
+            return list(self.available_actions)
+
         actions: List[Action] = []
 
         # If a switch is forced (e.g. after a faint), only switches to non-fainted bench Pokémon are legal
@@ -121,156 +127,124 @@ class BattleState:
 
     @classmethod
     def from_poke_env(cls, battle: Any) -> BattleState:
-        """Adapts a poke-env Battle instance into a clean BattleState."""
-        # Convert active pokemon
-        active_mon = None
-        if battle.active_pokemon:
-            p = battle.active_pokemon
-            moves = [
-                MoveInfo(
-                    id=m.id,
-                    name=m.id,
-                    type=m.type.name.lower() if m.type else "normal",
-                    base_power=m.base_power or 0,
-                    accuracy=m.accuracy or 1.0,
-                    category=m.category.name.lower() if m.category else "physical",
-                    current_pp=m.current_pp,
-                    max_pp=m.max_pp,
-                )
-                for m in p.moves.values()
-            ]
-            types = tuple(t.name.lower() for t in p.types if t)
-            active_mon = PokemonState(
-                species=p.species,
-                types=types,
-                current_hp=p.current_hp or 0,
-                max_hp=p.max_hp or 100,
-                status=p.status.name.lower() if p.status else None,
-                stats=p.stats or {},
-                boosts=dict(p.boosts) if p.boosts else {},
-                moves=moves,
-                ability=p.ability,
-                item=p.item,
-                terastallized=getattr(p, "terastallized", False),
-                tera_type=p.tera_type.name.lower() if getattr(p, "tera_type", None) else None,
-                level=p.level or 100,
-            )
+        """Adapts a poke-env Battle (our side's view of a live Showdown battle) into a BattleState.
 
-        # Convert team
-        team_mons = []
-        for p in battle.team.values():
-            moves = [
-                MoveInfo(
-                    id=m.id,
-                    name=m.id,
-                    type=m.type.name.lower() if m.type else "normal",
-                    base_power=m.base_power or 0,
-                    accuracy=m.accuracy or 1.0,
-                    category=m.category.name.lower() if m.category else "physical",
-                    current_pp=m.current_pp,
-                    max_pp=m.max_pp,
-                )
-                for m in p.moves.values()
-            ]
-            types = tuple(t.name.lower() for t in p.types if t)
-            team_mons.append(
-                PokemonState(
-                    species=p.species,
-                    types=types,
-                    current_hp=p.current_hp or 0,
-                    max_hp=p.max_hp or 100,
-                    status=p.status.name.lower() if p.status else None,
-                    stats=p.stats or {},
-                    boosts=dict(p.boosts) if p.boosts else {},
-                    moves=moves,
-                    ability=p.ability,
-                    item=p.item,
-                    terastallized=getattr(p, "terastallized", False),
-                    tera_type=p.tera_type.name.lower() if getattr(p, "tera_type", None) else None,
-                    level=p.level or 100,
-                )
-            )
+        Legal actions come from the server's request (``available_moves`` /
+        ``available_switches``), so disabled moves, Choice locks, trapping and
+        recharge turns are respected. Opponent stats and HP are hidden on Showdown
+        (HP arrives as a percentage), so they are estimated from base stats and level
+        with Random Battle spreads; see ``_pokemon_from_poke_env``.
+        """
+        active = battle.active_pokemon
+        team = [_pokemon_from_poke_env(p, own=True) for p in battle.team.values()]
+        # Reuse the same object for the active mon so `mon != active_pokemon` checks work
+        active_mon = next((m for p, m in zip(battle.team.values(), team) if p is active), None)
+        if active is not None and active_mon is None:
+            active_mon = _pokemon_from_poke_env(active, own=True)
 
-        # Convert opponent active
-        opp_active = None
-        if battle.opponent_active_pokemon:
-            op = battle.opponent_active_pokemon
-            opp_moves = [
-                MoveInfo(
-                    id=m.id,
-                    name=m.id,
-                    type=m.type.name.lower() if m.type else "normal",
-                    base_power=m.base_power or 0,
-                    accuracy=m.accuracy or 1.0,
-                    category=m.category.name.lower() if m.category else "physical",
-                    current_pp=m.current_pp,
-                    max_pp=m.max_pp,
-                )
-                for m in op.moves.values()
-            ]
-            types = tuple(t.name.lower() for t in op.types if t)
-            # In poke-env, opponent hp is sometimes given as percentage (0 to 100)
-            opp_active = PokemonState(
-                species=op.species,
-                types=types,
-                current_hp=op.current_hp or 0,
-                max_hp=op.max_hp or 100,
-                status=op.status.name.lower() if op.status else None,
-                stats=op.stats or {},
-                boosts=dict(op.boosts) if op.boosts else {},
-                moves=opp_moves,
-                ability=op.ability,
-                item=op.item,
-                terastallized=getattr(op, "terastallized", False),
-                tera_type=op.tera_type.name.lower() if getattr(op, "tera_type", None) else None,
-                level=op.level or 100,
-            )
+        opp_revealed = [_pokemon_from_poke_env(p, own=False) for p in battle.opponent_team.values()]
+        opp = battle.opponent_active_pokemon
+        opp_active = next((m for p, m in zip(battle.opponent_team.values(), opp_revealed) if p is opp), None)
+        if opp is not None and opp_active is None:
+            opp_active = _pokemon_from_poke_env(opp, own=False)
 
-        # Convert opponent revealed team
-        opp_revealed = []
-        for op in battle.opponent_team.values():
-            types = tuple(t.name.lower() for t in op.types if t)
-            opp_revealed.append(
-                PokemonState(
-                    species=op.species,
-                    types=types,
-                    current_hp=op.current_hp or 0,
-                    max_hp=op.max_hp or 100,
-                    status=op.status.name.lower() if op.status else None,
-                    stats=op.stats or {},
-                    boosts=dict(op.boosts) if op.boosts else {},
-                    moves=[],
-                    ability=op.ability,
-                    item=op.item,
-                    terastallized=getattr(op, "terastallized", False),
-                    tera_type=op.tera_type.name.lower() if getattr(op, "tera_type", None) else None,
-                    level=op.level or 100,
-                )
-            )
-
-        # Convert field
-        weather = battle.weather.name.lower() if battle.weather else None
-        side_conds = {k.name.lower(): v for k, v in battle.side_conditions.items()} if hasattr(battle, "side_conditions") else {}
-        opp_side_conds = {k.name.lower(): v for k, v in battle.opponent_side_conditions.items()} if hasattr(battle, "opponent_side_conditions") else {}
-
+        weather = next(iter(battle.weather), None) if battle.weather else None
+        terrain = next((f for f in battle.fields if f.name.lower().endswith("_terrain")), None)
         field_state = BattleField(
-            weather=weather,
-            terrain=None,
-            side_conditions=side_conds,
-            opponent_side_conditions=opp_side_conds,
+            weather=_enum_id(weather),
+            terrain=_enum_id(terrain),
+            side_conditions={_enum_id(k): v for k, v in battle.side_conditions.items()},
+            opponent_side_conditions={_enum_id(k): v for k, v in battle.opponent_side_conditions.items()},
         )
 
-        can_tera = getattr(battle, "can_tera", False)
-        force_switch = getattr(battle, "force_switch", False)
+        can_tera = bool(getattr(battle, "can_tera", False))
+        available: List[Action] = []
+        for move in battle.available_moves:
+            available.append(Action.create_move(move.id))
+            if can_tera:
+                available.append(Action.create_move(move.id, terastallize=True))
+        for mon in battle.available_switches:
+            available.append(Action.create_switch(mon.species))
 
         return cls(
             battle_id=battle.battle_tag,
             turn_number=battle.turn,
             active_pokemon=active_mon,
-            team=team_mons,
+            team=team,
             opponent_active=opp_active,
             opponent_revealed_team=opp_revealed,
             field=field_state,
             can_terastallize=can_tera,
-            force_switch=force_switch,
+            force_switch=bool(battle.force_switch),
+            available_actions=available or None,
         )
+
+
+# Random Battles give every Pokémon 84 EVs and 31 IVs in each stat with a neutral nature
+_RANDBATS_EV = 84
+_RANDBATS_IV = 31
+
+
+def estimate_stat(base: int, level: int, stat: str) -> int:
+    """Estimates an unseen stat from its base value and level (Random Battle spread)."""
+    core = (2 * base + _RANDBATS_IV + _RANDBATS_EV // 4) * level // 100
+    return core + level + 10 if stat == "hp" else core + 5
+
+
+def _enum_id(value: Any) -> Optional[str]:
+    """poke-env enums (Weather.SUNNYDAY, SideCondition.STEALTH_ROCK) -> 'sunnyday', 'stealthrock'."""
+    if value is None:
+        return None
+    return value.name.lower().replace("_", "")
+
+
+def _move_from_poke_env(m: Any) -> MoveInfo:
+    return MoveInfo(
+        id=m.id,
+        name=m.id,
+        type=m.type.name.lower() if m.type else "normal",
+        base_power=m.base_power or 0,
+        accuracy=float(m.accuracy) if m.accuracy is not True else 1.0,
+        category=m.category.name.lower() if m.category else "physical",
+        current_pp=m.current_pp,
+        max_pp=m.max_pp,
+    )
+
+
+def _pokemon_from_poke_env(p: Any, own: bool) -> PokemonState:
+    """Converts a poke-env Pokemon. ``own`` is False for opponent Pokémon, whose stats are hidden."""
+    level = p.level or 100
+    known = p.stats or {}
+    stats = {}
+    for stat in ("hp", "atk", "def", "spa", "spd", "spe"):
+        value = known.get(stat)
+        if value is None:
+            value = estimate_stat(p.base_stats.get(stat, 80), level, stat)
+        stats[stat] = int(value)
+
+    if own and p.max_hp:
+        max_hp, current_hp = p.max_hp, p.current_hp or 0
+        stats["hp"] = max_hp
+    else:
+        # Opponent HP is a percentage; scale it to estimated real HP so damage numbers compare
+        max_hp = stats["hp"]
+        current_hp = 0 if p.fainted else round(p.current_hp_fraction * max_hp)
+
+    boosts = {"atk": 0, "def": 0, "spa": 0, "spd": 0, "spe": 0, "accuracy": 0, "evasion": 0}
+    boosts.update(p.boosts or {})
+
+    return PokemonState(
+        species=p.species,
+        types=tuple(t.name.lower() for t in p.types if t),
+        current_hp=current_hp,
+        max_hp=max_hp,
+        status=p.status.name.lower() if p.status else None,
+        stats=stats,
+        boosts=boosts,
+        moves=[_move_from_poke_env(m) for m in p.moves.values()],
+        ability=p.ability,
+        item=p.item or None,
+        terastallized=bool(p.is_terastallized),
+        tera_type=p.tera_type.name.lower() if p.tera_type else None,
+        level=level,
+    )

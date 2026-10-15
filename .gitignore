@@ -42,3 +42,6 @@ yarn-error.log*
 .idea/
 .vscode/
 replays/
+
+# Local Pokémon Showdown server (scripts/setup_showdown.sh)
+.showdown/

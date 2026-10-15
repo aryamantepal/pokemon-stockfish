@@ -42,6 +42,31 @@ def main() -> None:
     )
 
     parser.add_argument(
+        "--team",
+        type=str,
+        default=None,
+        help="Showdown team file (export format) for both sides in fixed-team formats like gen9ou (--engine showdown).",
+    )
+    parser.add_argument(
+        "--challenger-team",
+        type=str,
+        default=None,
+        help="Team file for the challenger only (overrides --team).",
+    )
+    parser.add_argument(
+        "--benchmark-team",
+        type=str,
+        default=None,
+        help="Team file for the benchmark only (overrides --team).",
+    )
+    parser.add_argument(
+        "--server",
+        type=str,
+        default="localhost:8000",
+        help="Pokémon Showdown server host:port for --engine showdown. Default: localhost:8000.",
+    )
+
+    parser.add_argument(
         "--vs-red",
         action="store_true",
         help="Daily Red mode: challenger drafts from the day's pool and battles Champion Red's team.",
@@ -71,6 +96,9 @@ def main() -> None:
         parser.error("--vs-red is only supported with --engine fast-sim")
     if args.replay_dir and args.engine != "fast-sim":
         parser.error("--replay-dir is only supported with --engine fast-sim")
+    team_args = (args.team, args.challenger_team, args.benchmark_team)
+    if any(team_args) and args.engine != "showdown":
+        parser.error("--team/--challenger-team/--benchmark-team are only supported with --engine showdown")
 
     opponent = "Champion Red" if args.vs_red else args.benchmark
     print(f"🚀 Initializing arena: Challenger '{args.challenger}' vs Benchmark '{opponent}'")
@@ -92,12 +120,17 @@ def main() -> None:
             seed=args.seed,
         )
     elif args.engine == "showdown":
-        from arena.runner import run_showdown_tournament
+        from arena.runner import load_team, run_showdown_tournament
+        host, _, port = args.server.rpartition(":")
         stats = run_showdown_tournament(
             challenger=challenger_agent,
             benchmark=benchmark_agent,
             matches=args.matches,
             battle_format=args.format,
+            server_host=host or "localhost",
+            server_port=int(port),
+            challenger_team=load_team(args.challenger_team or args.team),
+            benchmark_team=load_team(args.benchmark_team or args.team),
         )
     else:
         stats = run_tournament(
