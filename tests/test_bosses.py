@@ -2,8 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from pkmn_engine.bosses import build_draft_pool, calculate_stats, focused_evs, get_boss, list_bosses
-from pkmn_engine.daily import CANDIDATE_POOL, generate_daily_draft_pool, get_boss_team
+from pkmn_engine.bosses import calculate_stats, focused_evs, get_boss, list_bosses
 
 # Transcribed from pret/pokeheartgold trainers.json (trainer 260) and pret/pokecrystal parties.asm (RedGroup)
 HGSS_RED = [
@@ -83,26 +82,6 @@ def test_focused_evs_rule():
     assert sum(evs.values()) == 508
 
 
-def test_draft_pool_scaled_to_reds_level():
-    boss = get_boss("red")
-    assert boss.draft_level == 88 == max(m.level for m in boss.team)
-    pool = build_draft_pool("red")
-    assert len(pool) == 14 and all(m.level == 88 for m in pool)
-    assert [m.species for m in CANDIDATE_POOL] == [m.species for m in pool]
-    assert "Garchomp-Alt" not in {m.species for m in pool}
-    assert all(len(m.moves) == 4 for m in pool)
-    # Gen 9 legality fixes
-    movesets = {m.species: {mv.name for mv in m.moves} for m in pool}
-    assert "Moonblast" not in movesets["Milotic"] and "Scald" in movesets["Milotic"]
-    assert "Volt Tackle" not in movesets["Magnezone"] and "Volt Switch" in movesets["Magnezone"]
-
-
-def test_daily_draft_uses_scaled_pool():
-    picks = generate_daily_draft_pool("2026-10-13")
-    assert len(picks) == 12 and all(m.level == 88 for m in picks)
-    assert generate_daily_draft_pool("2026-10-13")[0].species == picks[0].species
-
-
 def test_move_data_comes_from_dex():
     blastoise = get_boss("red-hgss").team[5]
     hydro_cannon = next(m for m in blastoise.moves if m.name == "Hydro Cannon")
@@ -115,20 +94,8 @@ def test_get_boss_returns_independent_copies():
     first = get_boss("red")
     first.team[0].current_hp = 0
     assert get_boss("red").team[0].current_hp == 187
-    assert get_boss_team("red")[0].current_hp == 187
 
 
 def test_unknown_boss_raises():
     with pytest.raises(KeyError, match="Available"):
         get_boss("gary")
-
-
-def test_web_boss_data_is_fresh():
-    import importlib.util
-
-    script = Path(__file__).parent.parent / "scripts" / "export_web_data.py"
-    spec = importlib.util.spec_from_file_location("export_web_data", script)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    committed = (Path(__file__).parent.parent / "web" / "data" / "gamedata.js").read_text(encoding="utf-8")
-    assert committed == module.render(), "Run: python scripts/export_web_data.py"

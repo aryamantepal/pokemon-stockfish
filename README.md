@@ -66,8 +66,6 @@ Pokémon is an imperfect-information, simultaneous-turn, stochastic game with ma
 | ChampBot (LLM-guided minimax reference agent) | 📋 Planned |
 | Public Arena site, human play, connect-your-bot, leaderboard | 📋 Planned (the prototype web API in [#40](https://github.com/aryamantepal/pokemon-stockfish/pull/40) is parked) |
 
-> **Legacy naming:** some code still says "Daily Red" / "daily" (`pkmn_engine/daily.py`, `arena/daily_odds.py`, `--vs-red`, the current `web/` UI). That was an earlier daily-puzzle prototype and is being replaced; don't extend it.
-
 ---
 
 ## 🚀 Agent API Quickstart

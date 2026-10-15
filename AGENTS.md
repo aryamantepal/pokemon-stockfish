@@ -2,7 +2,7 @@
 
 Welcome to **Pokémon Stockfish Arena**. This document describes how agents are structured, evaluated, and ranked, the rules governing competitive submissions, and (at the end) the product direction and naming that every contributor, human or AI, should follow.
 
-> **Read first if you are a coding agent working in this repo:** see [Project Direction & Terminology](#-project-direction--terminology-for-contributors). The web app is **not** "Daily Red".
+> **Read first if you are a coding agent working in this repo:** see [Project Direction & Terminology](#-project-direction--terminology-for-contributors). The web app is **not** a daily puzzle.
 
 ---
 
@@ -199,7 +199,7 @@ The reference opponents in this repo should be calibrated against published work
 
 This section is the shared source of truth for humans and coding agents. If code or older docs disagree with it, this section wins; fix the code/docs, not this section, unless the maintainer changes the direction.
 
-**Product name:** **Pokémon Stockfish Arena**. Do not use "Daily Red" for anything new.
+**Product name:** **Pokémon Stockfish Arena**. Do not use the old daily-puzzle name for anything new.
 
 **What the web app is:** a place to battle **famous trainers** (Red, Cynthia, Ash, …) with their **prime lineups**, choosing:
 1. **Trainer + era lineup:** the same trainer can have several lineups from different games/eras (e.g. Red: Gen 1 / HGSS; Ash: Kanto / Alola / World Champion).
@@ -207,7 +207,7 @@ This section is the shared source of truth for humans and coding agents. If code
 3. **Difficulty:** which opponent agent plays the trainer's team (table above).
 4. **Your team:** the player picks **any 6** Pokémon from the pool (team builder). There is no daily seed, no 6-of-12 draft, and no Wordle-style share card.
 
-**What it is not:** a daily puzzle. Don't add date-seeded pools, daily odds, streaks, or "Daily Red" branding.
+**What it is not:** a daily puzzle. Don't add date-seeded pools, daily odds, streaks, or daily-puzzle branding.
 
 **Where things live:**
 
@@ -218,8 +218,8 @@ This section is the shared source of truth for humans and coding agents. If code
 | Real battles (the referee) | Self-hosted Pokémon Showdown server; bots connect via `poke-env` |
 | Fast internal battle model for search (validated against Showdown) | `pkmn_engine/deterministic.py` (`DeterministicEngine.step`) and `arena/sim.py` |
 | Opponent agents | `agents/*/agent.py` (all subclass `BaseAgent`) |
-| Web UI | `web/`: render-only. Battles come from the Showdown server and data/AI from Python; never re-implement battle logic in JavaScript. |
+| Web UI (planned, [#45](https://github.com/aryamantepal/pokemon-stockfish/issues/45)) | Render-only. Battles come from the Showdown server and data/AI from Python; never re-implement battle logic in JavaScript. |
 
-**Legacy names still in the code** (being replaced; don't extend them): `pkmn_engine/daily.py`, `arena/daily_odds.py`, `arena.run --vs-red`, and the "Daily Red" copy in `web/`. PR [#40](https://github.com/aryamantepal/pokemon-stockfish/pull/40) (a web API on our own engine) is parked: real battles will run on the Showdown server.
+PR [#40](https://github.com/aryamantepal/pokemon-stockfish/pull/40) (a web API on our own engine) is parked: real battles will run on the Showdown server.
 
 **Adding a trainer:** add `pkmn_engine/data/bosses/<trainer>-<era>.json` (id, trainer, title, avatar, location, `source` citation, `party` with species/level/moves/items, and stat rules), make sure every species and move exists in `dex_gen9.json`, and add a test in `tests/test_bosses.py`.
