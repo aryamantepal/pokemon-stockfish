@@ -42,7 +42,7 @@ Pokémon is an imperfect-information, simultaneous-turn, stochastic game with ma
 | Champion *(planned)* | `ChampBot` | LLM-guided minimax (LLM League reference agent) |
 
 ### 2. The Agent Benchmark ("Defeat the Bot")
-- **Standardized API:** Anyone can submit an agent conforming to a clean, decoupled `Agent` interface.
+- **Standardized API:** Anyone can submit an agent conforming to a clean, decoupled `BaseAgent` interface.
 - **Two leagues:** a **CPU League** (500 ms per decision, 2 vCPU, 4 GB RAM, no network) that rewards algorithmic quality, and an **LLM League** (60 s per decision, any model or API, disclose what you used) for language-model agents.
 - **Reference LLM agent:** a PokéChamp-style LLM-guided minimax agent (`ChampBot`, planned) that aims to set the bar for the LLM League.
 - **Leagues & Leaderboards:**
@@ -73,9 +73,9 @@ Pokémon is an imperfect-information, simultaneous-turn, stochastic game with ma
 Agents implement a standard interface that receives the current battle state and returns an action.
 
 ```python
-from pkmn_engine import Agent, BattleState, Action
+from pkmn_engine import BaseAgent, BattleState, Action
 
-class MyCustomAgent(Agent):
+class MyCustomAgent(BaseAgent):
     def __init__(self, name: str = "PikaBot"):
         super().__init__(name=name)
 

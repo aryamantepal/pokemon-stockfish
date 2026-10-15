@@ -1,8 +1,6 @@
-from pkmn_engine.damage_calc import (
-    calculate_expected_damage,
-    calculate_stat_with_boost,
-    is_guaranteed_ko,
-)
+import random
+
+from pkmn_engine.damage_calc import AVG_ROLL, MIN_ROLL, calculate_damage, calculate_stat_with_boost
 from pkmn_engine.state import MoveInfo, PokemonState
 
 
@@ -41,32 +39,21 @@ def test_damage_calc_super_effective_stab():
         category="special",
     )
 
-    damage = calculate_expected_damage(attacker, defender, surf)
+    damage = calculate_damage(attacker, defender, surf)
     # Kyogre special attack into ground defender is super effective (2x) + STAB (1.5x)
     assert damage > 200.0
 
+    # Rolled mode draws a roll in [0.85, 1.00] from the RNG
+    rolled = [calculate_damage(attacker, defender, surf, rng=random.Random(s)) for s in range(20)]
+    assert all(damage * MIN_ROLL / AVG_ROLL <= r <= damage / AVG_ROLL for r in rolled)
+    assert len(set(rolled)) > 1
 
-def test_guaranteed_ko():
-    attacker = PokemonState(
-        species="Mewtwo",
-        types=("psychic",),
-        current_hp=300,
-        max_hp=300,
-        stats={"hp": 300, "atk": 250, "def": 200, "spa": 400, "spd": 200, "spe": 350},
-    )
-    defender = PokemonState(
-        species="LowHpMon",
-        types=("normal",),
-        current_hp=20,  # only 20 HP left
-        max_hp=200,
-        stats={"hp": 200, "atk": 100, "def": 100, "spa": 100, "spd": 100, "spe": 100},
-    )
-    psystrike = MoveInfo(
-        id="psystrike",
-        name="Psystrike",
-        type="psychic",
-        base_power=100,
-        accuracy=1.0,
-        category="special",
-    )
-    assert is_guaranteed_ko(attacker, defender, psystrike) is True
+
+def test_status_moves_and_immunities_deal_no_damage():
+    mon = PokemonState(species="Gengar", types=("ghost",), current_hp=100, max_hp=100)
+    tackle = MoveInfo(id="tackle", name="Tackle", type="normal", base_power=40, accuracy=1.0, category="physical")
+    growl = MoveInfo(id="growl", name="Growl", type="normal", base_power=0, accuracy=1.0, category="status")
+    rng = random.Random(0)
+    assert calculate_damage(mon, mon, tackle, rng=rng) == 0.0
+    assert calculate_damage(mon, mon, growl, rng=rng) == 0.0
+    assert rng.random() == random.Random(0).random()  # no roll was drawn

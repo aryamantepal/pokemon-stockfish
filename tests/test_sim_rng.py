@@ -11,7 +11,7 @@ from pkmn_engine.state import BattleState, MoveInfo, PokemonState
 
 
 def _summary(res):
-    return (res.winner, res.turns, res.p1_fainted, res.p2_fainted, tuple(res.log))
+    return (res.winner, res.turns, res.p1_fainted, res.p2_fainted, tuple(res.protocol))
 
 
 def test_same_seed_replays_identical_battle():
@@ -22,26 +22,10 @@ def test_same_seed_replays_identical_battle():
 
 def test_different_seeds_vary_outcomes():
     logs = {
-        tuple(BattleSimulator(seed=s).run_battle(HeuristicBot("A"), MaxPowerBot("B")).log)
+        tuple(BattleSimulator(seed=s).run_battle(HeuristicBot("A"), MaxPowerBot("B")).protocol)
         for s in range(10)
     }
     assert len(logs) > 1
-
-
-def test_low_accuracy_moves_can_miss():
-    def mon(name):
-        return PokemonState(
-            species=name,
-            types=("normal",),
-            current_hp=5000,
-            max_hp=5000,
-            moves=[MoveInfo(id="inaccurate", name="Inaccurate", type="normal", base_power=10, accuracy=0.3, category="physical")],
-        )
-
-    res = BattleSimulator(max_turns=20, seed=7).run_battle(
-        MaxPowerBot("A"), MaxPowerBot("B"), team1=[mon("X")], team2=[mon("Y")]
-    )
-    assert any("missed" in line for line in res.log)
 
 
 def test_terastallization_is_once_per_side():

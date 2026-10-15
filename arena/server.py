@@ -1,9 +1,9 @@
-"""Local Pokémon Showdown server manager and health check utilities."""
+"""Connecting to a local Pokémon Showdown server."""
 
 from __future__ import annotations
 
 import socket
-from typing import Any, Optional
+from typing import Any
 
 
 def is_showdown_running(host: str = "localhost", port: int = 8000, timeout: float = 0.5) -> bool:
@@ -11,7 +11,7 @@ def is_showdown_running(host: str = "localhost", port: int = 8000, timeout: floa
     try:
         with socket.create_connection((host, port), timeout=timeout):
             return True
-    except (socket.error, OSError):
+    except OSError:
         return False
 
 
@@ -25,48 +25,19 @@ def parse_server_address(address: str, default_port: int = 8000) -> tuple[str, i
     return host or "localhost", int(port)
 
 
-class ShowdownServerManager:
-    """Manages connections and configuration for a local Pokémon Showdown server."""
+def server_configuration(host: str, port: int) -> Any:
+    """poke-env ServerConfiguration for a running server; raises ConnectionError if it is offline."""
+    from poke_env import ServerConfiguration
 
-    def __init__(self, host: str = "localhost", port: int = 8000):
-        self.host = host
-        self.port = port
-
-    def is_running(self, timeout: float = 0.5) -> bool:
-        """Returns True if the Showdown server is reachable."""
-        return is_showdown_running(self.host, self.port, timeout=timeout)
-
-    def get_server_configuration(self) -> Any:
-        """Returns poke-env ServerConfiguration for connecting to this server."""
-        try:
-            from poke_env import LocalhostServerConfiguration, ServerConfiguration
-
-            if self.host in ("localhost", "127.0.0.1") and self.port == 8000:
-                return LocalhostServerConfiguration
-
-            # Custom host/port
-            server_url = f"{self.host}:{self.port}"
-            return ServerConfiguration(
-                websocket_url=f"ws://{server_url}/showdown/websocket",
-                authentication_url=f"http://{server_url}/action.php?",
-            )
-
-        except ImportError:
-            return None
-
-    @staticmethod
-    def get_start_instructions() -> str:
-        """Returns instructions for launching a local Pokémon Showdown server."""
-        return (
+    if not is_showdown_running(host, port):
+        raise ConnectionError(
+            f"Pokémon Showdown server is not running on {host}:{port}.\n\n"
             "To start a local Pokémon Showdown server:\n"
             "  1. Install (once): scripts/setup_showdown.sh\n"
             "  2. Launch: cd .showdown && node pokemon-showdown start --no-security"
         )
-
-    def check_or_raise(self) -> None:
-        """Raises ConnectionError with clear instructions if server is offline."""
-        if not self.is_running():
-            raise ConnectionError(
-                f"Pokémon Showdown server is not running on {self.host}:{self.port}.\n\n"
-                f"{self.get_start_instructions()}"
-            )
+    return ServerConfiguration(
+        websocket_url=f"ws://{host}:{port}/showdown/websocket",
+        # Showdown servers verify logins with the main login server, as in poke-env's own configs
+        authentication_url="https://play.pokemonshowdown.com/action.php?",
+    )

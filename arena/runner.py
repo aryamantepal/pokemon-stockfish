@@ -321,15 +321,12 @@ def run_showdown_tournament(
 
     from poke_env import AccountConfiguration
 
-    from arena.server import ShowdownServerManager
+    from arena.server import server_configuration
     from pkmn_engine.agent import PokeEnvAgentAdapter
 
     if is_fixed_team_format(battle_format) and not (challenger_team and benchmark_team):
         raise ValueError(f"{battle_format} needs a team for both sides (Showdown export format)")
-
-    server = ShowdownServerManager(host=server_host, port=server_port)
-    server.check_or_raise()
-    server_config = server.get_server_configuration()
+    server_config = server_configuration(server_host, server_port)
 
     tag = uuid.uuid4().hex[:4]
     adapters = []

@@ -4,7 +4,7 @@ import sys
 
 from agents.random.agent import RandomBot
 from agents.v0_heuristic.agent import HeuristicBot
-from arena.replay import ProtocolLog, render_replay_html, showdown_species, to_showdown_id, write_replay
+from arena.replay import ProtocolLog, render_replay_html, showdown_species, write_replay
 from arena.runner import run_tournament
 from arena.sim import BattleSimulator
 from pkmn_engine.bosses import get_boss, list_bosses
@@ -22,12 +22,6 @@ def test_showdown_species_strips_engine_tags():
     assert showdown_species("Red's Charizard") == "Charizard"
     assert showdown_species("P1-Cinderace") == "Cinderace"
     assert showdown_species("Garchomp") == "Garchomp"
-
-
-def test_to_showdown_id():
-    assert to_showdown_id("Mr. Mime") == "mrmime"
-    assert to_showdown_id("Farfetch’d") == "farfetchd"
-    assert to_showdown_id("Ho-Oh") == "hooh"
 
 
 def test_all_engine_species_map_to_plain_names():

@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Tuple
 
-from pkmn_engine.action import Action, ActionType
+from pkmn_engine.action import Action
 
 
 @dataclass
@@ -16,19 +16,6 @@ class MoveInfo:
     category: str  # "physical", "special", "status"
     current_pp: int = 10
     max_pp: int = 10
-
-    @classmethod
-    def from_dict(cls, data: Dict[str, Any]) -> MoveInfo:
-        return cls(
-            id=str(data.get("id", "")).lower().replace(" ", ""),
-            name=str(data.get("name", "")),
-            type=str(data.get("type", "normal")).lower(),
-            base_power=int(data.get("base_power", 0) or 0),
-            accuracy=float(data.get("accuracy", 100) or 100) / 100.0 if float(data.get("accuracy", 100) or 100) > 1 else float(data.get("accuracy", 1.0) or 1.0),
-            category=str(data.get("category", "physical")).lower(),
-            current_pp=int(data.get("current_pp", 10)),
-            max_pp=int(data.get("max_pp", 10)),
-        )
 
 
 @dataclass

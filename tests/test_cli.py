@@ -4,7 +4,6 @@ import pytest
 from unittest.mock import patch
 
 from arena.runner import load_agent_from_path, run_showdown_tournament
-from arena.server import ShowdownServerManager
 
 
 def test_cli_fast_sim_execution():
@@ -34,7 +33,7 @@ def test_showdown_tournament_offline_error():
     challenger = load_agent_from_path("v0-heuristic")
     benchmark = load_agent_from_path("random")
 
-    with patch.object(ShowdownServerManager, "is_running", return_value=False):
+    with patch("arena.server.is_showdown_running", return_value=False):
         with pytest.raises(ConnectionError) as exc_info:
             run_showdown_tournament(
                 challenger=challenger,
