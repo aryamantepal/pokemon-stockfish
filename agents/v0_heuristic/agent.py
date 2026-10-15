@@ -1,7 +1,7 @@
 """HeuristicBot (v0): Rule-based baseline agent.
 
 Evaluates type effectiveness, speed tiers, expected damage calculations,
-KO-range greedy checks, and defensive/tactical switches as specified in AGENTS.md.
+KO-range greedy checks, and defensive/tactical switches.
 """
 
 from __future__ import annotations
