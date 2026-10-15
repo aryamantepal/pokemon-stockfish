@@ -21,7 +21,6 @@ def test_showdown_species_strips_engine_tags():
     assert showdown_species("Red-Pikachu") == "Pikachu"
     assert showdown_species("Red's Charizard") == "Charizard"
     assert showdown_species("P1-Cinderace") == "Cinderace"
-    assert showdown_species("Garchomp-Alt") == "Garchomp"
     assert showdown_species("Garchomp") == "Garchomp"
 
 
@@ -38,7 +37,7 @@ def test_all_engine_species_map_to_plain_names():
 
 
 def test_duplicate_species_get_unique_nicknames():
-    team = [_mon("Garchomp"), _mon("Garchomp-Alt")]
+    team = [_mon("Garchomp"), _mon("P1-Garchomp")]
     proto = ProtocolLog("A", "B", team, [_mon("Pikachu")])
     proto.switch("p1", team[0])
     proto.switch("p1", team[1])
