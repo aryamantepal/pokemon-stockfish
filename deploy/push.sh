@@ -15,6 +15,7 @@ SSH="ssh ${ARENA_SSH_KEY:+-i $ARENA_SSH_KEY}"
 [ -z "$(git -C "$ROOT" status --porcelain)" ] || echo "Note: uncommitted changes are not deployed." >&2
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
+chmod 755 "$STAGE"  # rsync copies it onto /opt/arena, which Caddy must be able to read
 git -C "$ROOT" archive HEAD | tar -x -C "$STAGE"
 
 # The excluded dirs are built on the server; --delete must leave them alone

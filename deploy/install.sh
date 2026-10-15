@@ -26,9 +26,8 @@ fi
 
 # The code stays root-owned: the internet-facing services (user arena) can write
 # only their own checkouts, venv and home (npm/pip caches), never what root installs
-id arena >/dev/null 2>&1 || useradd --system --shell /usr/sbin/nologin arena
+id arena >/dev/null 2>&1 || useradd --system --home-dir /var/lib/arena --shell /usr/sbin/nologin arena
 install -d -o arena -g arena /var/lib/arena
-usermod --home /var/lib/arena arena
 chown root:root /opt/arena
 for d in .venv .showdown .showdown-client; do install -d -o arena -g arena "$d"; done
 as_arena() { sudo -u arena HOME=/var/lib/arena "$@"; }
