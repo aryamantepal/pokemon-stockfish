@@ -12,7 +12,7 @@ Instead of building an unconstrained black-box model, the goal of this benchmark
 
 > **Design an agent that achieves the highest win rate against the Benchmark Agent under strict, reproducible resource constraints.**
 
-To keep comparisons fair, agents compete in one of two **leagues**, each with its own sandboxed budget: a **CPU League** for classical, search, RL and small neural agents, and an **LLM League** for agents that call large language models. Results are only ranked against agents in the same league; cross-league exhibition matches are encouraged.
+To keep comparisons fair, agents compete in one of two **leagues**, each with its own budget: a **CPU League** for classical, search, RL and small neural agents, and an **LLM League** for agents that use large language models (any model, local or via API). Results are only ranked against agents in the same league; cross-league exhibition matches are encouraged.
 
 ---
 
@@ -20,12 +20,12 @@ To keep comparisons fair, agents compete in one of two **leagues**, each with it
 
 | Parameter | CPU League | LLM League *(provisional)* |
 |---|---|---|
-| **Time per Action** | 500 ms hard timeout | 60 s per decision |
-| **CPU Budget** | 2 vCPU cores | 2 vCPU cores |
-| **Memory Budget** | 4 GB RAM | 4 GB RAM |
-| **Network Access** | Completely disabled during battle (`--network none`) | LLM API endpoints only (allowlisted); no other network |
-| **Model Size Cap** | Max 150 MB local weights (CPU/quantized) | No cap on the hosted LLM; local weights still max 150 MB |
-| **Disclosure** | — | Model name/version, decoding settings, and average tokens + cost per battle must be reported |
+| **Time per Action** (clock-enforced by the server) | 500 ms hard timeout | 60 s per decision |
+| **CPU Budget** | 2 vCPU cores | No limit: anything on your machine |
+| **Memory Budget** | 4 GB RAM | No limit |
+| **Network Access** | Completely disabled during battle (`--network none`) | Allowed: use any LLM, local or via any API |
+| **Model Size Cap** | Max 150 MB local weights (CPU/quantized) | No cap |
+| **Disclosure** | — | Required for leaderboard entries: the model(s) used and a short description of the approach |
 | **Format** | Gen 9 OU (Standard 6v6) / Gen 9 Random Battles / Arena trainer battles (famous trainers' lineups) | Same |
 
 > ⚠️ **Timeout Policy:** If an agent exceeds its league's time budget on a turn, the battle harness defaults to a random legal move. Multiple consecutive timeouts result in a forfeit.
@@ -159,7 +159,7 @@ An agent that conforms to `BaseAgent` and stays within the resource budget can b
 2. Point it at the Arena server (URL published at launch) and log in with your username.
 3. Challenge `ChampBot` (or any reference bot). The server records the result and the leaderboard updates.
 
-The server can enforce the per-move clock but not CPU, memory or network limits on your machine, so league budgets for remote play are honour-system plus clock-enforced.
+The server enforces the per-move clock for everyone. It cannot see your machine, so the CPU League's compute and no-network limits are honour-system for remote play (and enforced for agents run in this repo's harness). The LLM League has no compute or network limits, only the clock and the disclosure requirement.
 
 **Local validation (works today):**
 ```bash
