@@ -7,12 +7,12 @@ Randomness (damage rolls, accuracy, speed ties) comes from a seeded Deterministi
 from __future__ import annotations
 
 import copy
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import List, Optional
 
 from pkmn_engine.agent import BaseAgent
 from pkmn_engine.data.type_chart import get_type_multiplier
-from pkmn_engine.deterministic import DeterministicEngine
+from pkmn_engine.deterministic import DeterministicEngine, select_move
 from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
 from arena.replay import DEFAULT_AVATARS, DEFAULT_FORMAT, ProtocolLog
 
@@ -23,10 +23,12 @@ class MatchResult:
     turns: int
     p1_fainted: int
     p2_fainted: int
-    log: List[str]
     # Pokémon Showdown battle protocol, renderable with arena.replay.render_replay_html
-    protocol: List[str] = field(default_factory=list)
+    protocol: List[str]
     forfeited_by: Optional[str] = None  # Name of the agent that forfeited, if any
+
+
+SIDES = {1: "p1", 2: "p2"}
 
 
 class AgentForfeit(Exception):
@@ -124,189 +126,102 @@ class BattleSimulator:
         p1_avatar: str = DEFAULT_AVATARS[0],
         p2_avatar: str = DEFAULT_AVATARS[1],
         battle_format: str = DEFAULT_FORMAT,
-        seed: Optional[int] = None,
     ) -> MatchResult:
-        if seed is not None:
-            self.engine.set_seed(seed)
-
-        t1 = copy.deepcopy(team1 if team1 is not None else create_sample_team("P1"))
-        t2 = copy.deepcopy(team2 if team2 is not None else create_sample_team("P2"))
-
-        p1_active = t1[0]
-        p2_active = t2[0]
+        agents = {1: agent1, 2: agent2}
+        teams = {
+            1: copy.deepcopy(team1 if team1 is not None else create_sample_team("P1")),
+            2: copy.deepcopy(team2 if team2 is not None else create_sample_team("P2")),
+        }
+        active = {1: teams[1][0], 2: teams[2][0]}
         tera_used = {1: False, 2: False}
+        field = BattleField()
+        turn = 0
 
         proto = ProtocolLog(
-            agent1.name, agent2.name, t1, t2,
+            agent1.name, agent2.name, teams[1], teams[2],
             battle_format=battle_format, p1_avatar=p1_avatar, p2_avatar=p2_avatar,
         )
-        proto.switch("p1", p1_active)
-        proto.switch("p2", p2_active)
+        for pid in (1, 2):
+            proto.switch(SIDES[pid], active[pid])
 
-        field1 = BattleField()
-        field2 = BattleField()
+        def view(pid: int, force_switch: bool = False) -> BattleState:
+            opp = active[3 - pid]
+            return BattleState(
+                battle_id=battle_id,
+                turn_number=turn,
+                active_pokemon=None if force_switch else active[pid],
+                team=teams[pid],
+                opponent_active=opp,
+                opponent_revealed_team=[p for p in teams[3 - pid] if p.species == opp.species],
+                field=field,
+                can_terastallize=not force_switch and not tera_used[pid],
+                force_switch=force_switch,
+            )
 
-        log: List[str] = [f"Battle {battle_id} started: {agent1.name} vs {agent2.name}"]
-        turn = 0
         forfeited_by: Optional[BaseAgent] = None
-
         try:
             self._reset_agents(battle_id, agent1, agent2)
 
             while turn < self.max_turns:
                 turn += 1
-
-                # Check win condition before turn
-                p1_alive = [p for p in t1 if not p.is_fainted]
-                p2_alive = [p for p in t2 if not p.is_fainted]
-
-                if not p1_alive or not p2_alive:
+                alive = {pid: [p for p in teams[pid] if not p.is_fainted] for pid in (1, 2)}
+                if not alive[1] or not alive[2]:
                     break
 
-                # Handle forced switches if active fainted
-                if p1_active.is_fainted:
-                    state1 = BattleState(
-                        battle_id=battle_id,
-                        turn_number=turn,
-                        active_pokemon=None,
-                        team=t1,
-                        opponent_active=p2_active,
-                        opponent_revealed_team=[p for p in t2 if p.species == p2_active.species],
-                        field=field1,
-                        force_switch=True,
-                    )
-                    act1 = agent1.choose_action(state1)
-                    chosen = next((p for p in p1_alive if p.species.lower() == act1.choice), p1_alive[0])
-                    p1_active = chosen
-                    log.append(f"Turn {turn}: {agent1.name} sent out {p1_active.species}")
-                    proto.switch("p1", p1_active)
-
-                if p2_active.is_fainted:
-                    state2 = BattleState(
-                        battle_id=battle_id,
-                        turn_number=turn,
-                        active_pokemon=None,
-                        team=t2,
-                        opponent_active=p1_active,
-                        opponent_revealed_team=[p for p in t1 if p.species == p1_active.species],
-                        field=field2,
-                        force_switch=True,
-                    )
-                    act2 = agent2.choose_action(state2)
-                    chosen = next((p for p in p2_alive if p.species.lower() == act2.choice), p2_alive[0])
-                    p2_active = chosen
-                    log.append(f"Turn {turn}: {agent2.name} sent out {p2_active.species}")
-                    proto.switch("p2", p2_active)
+                # Replace fainted actives
+                for pid in (1, 2):
+                    if active[pid].is_fainted:
+                        act = agents[pid].choose_action(view(pid, force_switch=True))
+                        active[pid] = next((p for p in alive[pid] if p.species.lower() == act.choice), alive[pid][0])
+                        proto.switch(SIDES[pid], active[pid])
 
                 proto.turn(turn)
+                actions = {pid: agents[pid].choose_action(view(pid)) for pid in (1, 2)}
 
-                # Build states for current turn
-                state1 = BattleState(
-                    battle_id=battle_id,
-                    turn_number=turn,
-                    active_pokemon=p1_active,
-                    team=t1,
-                    opponent_active=p2_active,
-                    opponent_revealed_team=[p for p in t2 if p.species == p2_active.species],
-                    field=field1,
-                    can_terastallize=not tera_used[1],
-                )
-                state2 = BattleState(
-                    battle_id=battle_id,
-                    turn_number=turn,
-                    active_pokemon=p2_active,
-                    team=t2,
-                    opponent_active=p1_active,
-                    opponent_revealed_team=[p for p in t1 if p.species == p1_active.species],
-                    field=field2,
-                    can_terastallize=not tera_used[2],
-                )
+                # Switches resolve first
+                for pid in (1, 2):
+                    if actions[pid].is_switch:
+                        target = next((p for p in alive[pid] if p.species.lower() == actions[pid].choice), None)
+                        if target:
+                            active[pid] = target
+                            proto.switch(SIDES[pid], target)
 
-                act1 = agent1.choose_action(state1)
-                act2 = agent2.choose_action(state2)
-
-                # Resolve switches first
-                if act1.is_switch:
-                    target = next((p for p in p1_alive if p.species.lower() == act1.choice), None)
-                    if target:
-                        p1_active = target
-                        log.append(f"Turn {turn}: {agent1.name} switched to {p1_active.species}")
-                        proto.switch("p1", p1_active)
-
-                if act2.is_switch:
-                    target = next((p for p in p2_alive if p.species.lower() == act2.choice), None)
-                    if target:
-                        p2_active = target
-                        log.append(f"Turn {turn}: {agent2.name} switched to {p2_active.species}")
-                        proto.switch("p2", p2_active)
-
-                # Resolve moves by effective speed; ties are broken by the seeded RNG
-                p1_spe = self.engine.get_effective_speed(p1_active)
-                p2_spe = self.engine.get_effective_speed(p2_active)
-                if p1_spe != p2_spe:
-                    first_is_p1 = p1_spe > p2_spe
-                else:
-                    first_is_p1 = self.engine.rng.random() < 0.5
-
-                # Move orders: (agent, actor_mon, target_mon, action)
-                order = (
-                    [(1, p1_active, p2_active, act1), (2, p2_active, p1_active, act2)]
-                    if first_is_p1
-                    else [(2, p2_active, p1_active, act2), (1, p1_active, p2_active, act1)]
-                )
-
-                for pid, attacker, defender, act in order:
+                order = (1, 2) if self.engine.p1_moves_first(active[1], active[2]) else (2, 1)
+                for pid in order:
+                    attacker, defender, act = active[pid], active[3 - pid], actions[pid]
                     if attacker.is_fainted or not act.is_move:
                         continue
+                    move = select_move(attacker, act)
+                    side, target_side = SIDES[pid], SIDES[3 - pid]
 
-                    move_info = next((m for m in attacker.moves if m.id == act.choice), None)
-                    if not move_info and attacker.moves:
-                        move_info = attacker.moves[0]
-
-                    if not move_info:
-                        continue
-
-                    # Tera handling: once per side per battle
-                    side, target_side = ("p1", "p2") if pid == 1 else ("p2", "p1")
+                    # Tera: once per side per battle
                     if act.terastallize and not tera_used[pid] and not attacker.terastallized:
                         attacker.terastallized = True
                         tera_used[pid] = True
                         proto.terastallize(side, attacker)
 
-                    actor_name = agent1.name if pid == 1 else agent2.name
-
-                    if self.engine.rng.random() > move_info.accuracy:
-                        log.append(f"Turn {turn}: {actor_name}'s {attacker.species} used {move_info.name} but it missed!")
-                        proto.miss(side, attacker, move_info.name, target_side, defender)
+                    damage = self.engine.attack(attacker, defender, move, field.weather)
+                    if damage is None:
+                        proto.miss(side, attacker, move.name, target_side, defender)
                         continue
-
-                    dmg, _ = self.engine.calculate_damage(attacker, defender, move_info, field1.weather)
-                    hp_before = defender.current_hp
-                    defender.current_hp = max(0, defender.current_hp - dmg)
                     proto.move(
                         side,
                         attacker,
-                        move_info.name,
+                        move.name,
                         target_side,
                         defender,
-                        damage=hp_before - defender.current_hp,
-                        type_multiplier=get_type_multiplier(move_info.type, defender.effective_types),
-                        is_status=move_info.category == "status" or move_info.base_power <= 0,
+                        damage=damage,
+                        type_multiplier=get_type_multiplier(move.type, defender.effective_types),
+                        is_status=move.category == "status" or move.base_power <= 0,
                     )
-                    log.append(f"Turn {turn}: {actor_name}'s {attacker.species} used {move_info.name} ({dmg} dmg -> {defender.current_hp}/{defender.max_hp} HP)")
-
                     if defender.is_fainted:
-                        log.append(f"{defender.species} fainted!")
                         break  # Defender fainted, cannot act this turn
         except AgentForfeit as e:
             forfeited_by = e.agent
-            log.append(f"Turn {turn}: {e}")
             proto.lines.append(f"|-message|{e}")
 
-        # Final victory assessment
-        p1_fainted = sum(1 for p in t1 if p.is_fainted)
-        p2_fainted = sum(1 for p in t2 if p.is_fainted)
-
+        p1_fainted = sum(1 for p in teams[1] if p.is_fainted)
+        p2_fainted = sum(1 for p in teams[2] if p.is_fainted)
         if forfeited_by is agent1:
             winner = agent2.name
         elif forfeited_by is agent2:
@@ -324,7 +239,6 @@ class BattleSimulator:
             turns=turn,
             p1_fainted=p1_fainted,
             p2_fainted=p2_fainted,
-            log=log,
             protocol=proto.lines,
             forfeited_by=forfeited_by.name if forfeited_by else None,
         )

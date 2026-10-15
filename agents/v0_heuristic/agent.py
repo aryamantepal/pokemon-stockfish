@@ -6,20 +6,13 @@ KO-range greedy checks, and defensive/tactical switches as specified in AGENTS.m
 
 from __future__ import annotations
 
-import logging
 from typing import Optional
 
 from pkmn_engine.action import Action
 from pkmn_engine.agent import BaseAgent
-from pkmn_engine.damage_calc import (
-    calculate_expected_damage,
-    calculate_stat_with_boost,
-    is_guaranteed_ko,
-)
+from pkmn_engine.damage_calc import AVG_ROLL, MIN_ROLL, calculate_damage, effective_speed
 from pkmn_engine.data.type_chart import get_type_multiplier
 from pkmn_engine.state import BattleState, PokemonState
-
-logger = logging.getLogger(__name__)
 
 
 class HeuristicBot(BaseAgent):
@@ -27,14 +20,6 @@ class HeuristicBot(BaseAgent):
 
     def __init__(self, name: str = "HeuristicBot-v0"):
         super().__init__(name=name)
-
-    def _get_effective_speed(self, pokemon: PokemonState) -> float:
-        spe = pokemon.stats.get("spe", 100)
-        boost = pokemon.boosts.get("spe", 0)
-        eff = calculate_stat_with_boost(spe, boost)
-        if pokemon.status == "par":
-            eff *= 0.5
-        return eff
 
     def _score_switch(self, candidate: PokemonState, opp: PokemonState) -> float:
         """Score switching into a bench Pokémon candidate."""
@@ -62,8 +47,8 @@ class HeuristicBot(BaseAgent):
         score += (best_offense_mult - 1.0) * 25.0
 
         # Speed comparison
-        cand_spe = self._get_effective_speed(candidate)
-        opp_spe = self._get_effective_speed(opp)
+        cand_spe = effective_speed(candidate)
+        opp_spe = effective_speed(opp)
         if cand_spe > opp_spe:
             score += 15.0
 
@@ -103,8 +88,8 @@ class HeuristicBot(BaseAgent):
             move_actions = [a for a in legal_actions if a.is_move]
             return move_actions[0] if move_actions else legal_actions[0]
 
-        active_spe = self._get_effective_speed(active)
-        opp_spe = self._get_effective_speed(opp)
+        active_spe = effective_speed(active)
+        opp_spe = effective_speed(opp)
         we_outspeed = active_spe >= opp_spe
 
         # 1. Evaluate Damaging / Legal Moves
@@ -117,18 +102,14 @@ class HeuristicBot(BaseAgent):
             if not move_info:
                 continue
 
-            expected_dmg = calculate_expected_damage(
-                attacker=active,
-                defender=opp,
-                move=move_info,
-                weather=state.field.weather,
-            )
+            # Expected damage counts misses; the guaranteed-KO check uses the lowest roll
+            expected_dmg = calculate_damage(active, opp, move_info, state.field.weather) * move_info.accuracy
             dmg_fraction = expected_dmg / max(1.0, opp.current_hp)
 
             score = dmg_fraction * 100.0
 
             # Massive priority bonus for guaranteed or expected KO
-            guaranteed_ko = is_guaranteed_ko(active, opp, move_info, state.field.weather)
+            guaranteed_ko = expected_dmg * MIN_ROLL / AVG_ROLL >= opp.current_hp
             if guaranteed_ko or expected_dmg >= opp.current_hp:
                 if we_outspeed:
                     score += 500.0  # Safe KO

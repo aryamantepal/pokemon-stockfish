@@ -12,7 +12,7 @@ def test_battle_simulator_runs_to_completion():
     result = sim.run_battle(bot1, bot2, battle_id="test-sim")
     assert result.turns > 0
     assert result.winner in ("Bot1", "Bot2", "draw")
-    assert len(result.log) > 0
+    assert len(result.protocol) > 0
 
 
 def test_load_agent_by_keyword():
