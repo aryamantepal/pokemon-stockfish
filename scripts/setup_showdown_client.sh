@@ -20,7 +20,10 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEST="${SHOWDOWN_CLIENT_DIR:-$ROOT/.showdown-client}"
 PORT="${PORT:-8080}"
 
-if [ ! -f "$DEST/play.pokemonshowdown.com/js/client-main.js" ]; then
+# Rebuild when the client isn't built yet or was built with an older login patch
+PATCH_MARK="Our --no-security server"
+if [ ! -f "$DEST/play.pokemonshowdown.com/js/client-main.js" ] ||
+   ! grep -qs "$PATCH_MARK" "$DEST/play.pokemonshowdown.com/src/client-main.ts"; then
   command -v node >/dev/null || { echo "node is required (https://nodejs.org)" >&2; exit 1; }
   [ -d "$DEST/.git" ] || git clone --filter=blob:none "$CLIENT_REPO" "$DEST"
   git -C "$DEST" fetch --quiet origin "$CLIENT_COMMIT" 2>/dev/null || git -C "$DEST" fetch --quiet origin

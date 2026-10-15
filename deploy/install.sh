@@ -24,9 +24,14 @@ if [ ! -f /swapfile ]; then
   echo '/swapfile none swap sw 0 0' >> /etc/fstab
 fi
 
-id arena >/dev/null 2>&1 || useradd --system --home-dir /opt/arena --shell /usr/sbin/nologin arena
-chown -R arena:arena /opt/arena
-as_arena() { sudo -u arena HOME=/opt/arena "$@"; }
+# The code stays root-owned: the internet-facing services (user arena) can write
+# only their own checkouts, venv and home (npm/pip caches), never what root installs
+id arena >/dev/null 2>&1 || useradd --system --shell /usr/sbin/nologin arena
+install -d -o arena -g arena /var/lib/arena
+usermod --home /var/lib/arena arena
+chown root:root /opt/arena
+for d in .venv .showdown .showdown-client; do install -d -o arena -g arena "$d"; done
+as_arena() { sudo -u arena HOME=/var/lib/arena "$@"; }
 
 as_arena python3 -m venv .venv
 as_arena .venv/bin/pip install --quiet -r requirements.txt
@@ -40,6 +45,11 @@ systemctl daemon-reload
 systemctl enable showdown
 systemctl restart showdown
 source deploy/arena.env
+for unit in /etc/systemd/system/multi-user.target.wants/arena-bot@*.service; do
+  [ -e "$unit" ] || continue
+  bot="${unit##*@}"; bot="${bot%.service}"
+  [[ " $ARENA_BOTS " == *" $bot "* ]] || systemctl disable --now "arena-bot@$bot"
+done
 for bot in $ARENA_BOTS; do
   systemctl enable "arena-bot@$bot"
   systemctl restart "arena-bot@$bot"

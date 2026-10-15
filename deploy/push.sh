@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Copies this checkout to the Arena server and (re)installs it there.
+# Copies this checkout's last commit to the Arena server and (re)installs it there.
+# Only committed, tracked files go: no local secrets, scratch files or work in progress.
 #
 #   deploy/push.sh ubuntu@<server IP>
 #   ARENA_SSH_KEY=~/.ssh/lightsail.pem deploy/push.sh ubuntu@<server IP>
@@ -11,8 +12,13 @@ HOST="$1"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SSH="ssh ${ARENA_SSH_KEY:+-i $ARENA_SSH_KEY}"
 
+[ -z "$(git -C "$ROOT" status --porcelain)" ] || echo "Note: uncommitted changes are not deployed." >&2
+STAGE="$(mktemp -d)"
+trap 'rm -rf "$STAGE"' EXIT
+git -C "$ROOT" archive HEAD | tar -x -C "$STAGE"
+
+# The excluded dirs are built on the server; --delete must leave them alone
 rsync -rlptz --delete --rsync-path="sudo rsync" -e "$SSH" \
-  --exclude .git --exclude .venv --exclude .showdown --exclude .showdown-client \
-  --exclude __pycache__ --exclude .pytest_cache \
-  "$ROOT/" "$HOST:/opt/arena/"
+  --exclude /.venv --exclude /.showdown --exclude /.showdown-client \
+  "$STAGE/" "$HOST:/opt/arena/"
 $SSH "$HOST" sudo bash /opt/arena/deploy/install.sh

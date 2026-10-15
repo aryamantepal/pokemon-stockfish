@@ -90,12 +90,15 @@ async def serve(
         handle_threaded_coroutines(_accept_loop(player, username, max_battles), player.ps_client.loop)
     )
     # poke-env stops listening quietly when the server goes away; stop too, so a
-    # supervisor (systemd on the hosted Arena) can restart us
-    listening = asyncio.wrap_future(player.ps_client._listening_coroutine)
-    await asyncio.wait({accepting, listening}, return_when=asyncio.FIRST_COMPLETED)
-    if not accepting.done():
-        accepting.cancel()
-        raise ConnectionError(f"Lost the connection to the Showdown server at {server_host}:{server_port}")
+    # supervisor (systemd on the hosted Arena) can restart us. The listener is
+    # private to poke-env, so do without the check if a release renames it.
+    listener = getattr(player.ps_client, "_listening_coroutine", None)
+    if listener is not None:
+        listening = asyncio.wrap_future(listener)
+        await asyncio.wait({accepting, listening}, return_when=asyncio.FIRST_COMPLETED)
+        if listening.done():
+            accepting.cancel()
+            raise ConnectionError(f"Lost the connection to the Showdown server at {server_host}:{server_port}")
     await accepting
 
 
