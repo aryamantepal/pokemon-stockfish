@@ -6,23 +6,21 @@ opponent candidate responses as specified in AGENTS.md.
 
 from __future__ import annotations
 
-import copy
 import time
-from typing import List, Optional, Tuple
+from typing import List, Optional
 
 from pkmn_engine.action import Action
 from pkmn_engine.agent import BaseAgent
 from pkmn_engine.data.type_chart import get_type_multiplier
 from pkmn_engine.deterministic import DeterministicEngine
-from pkmn_engine.state import BattleField, BattleState, PokemonState
+from pkmn_engine.state import BattleState
 
 
 class SearchBot(BaseAgent):
     """Tier 1 reference bot performing lookahead rollouts over candidate action matrices."""
 
-    def __init__(self, name: str = "SearchBot-v1", depth: int = 1, timeout_ms: float = 200.0):
+    def __init__(self, name: str = "SearchBot-v1", timeout_ms: float = 200.0):
         super().__init__(name=name)
-        self.depth = depth
         self.timeout_ms = timeout_ms
         self.engine = DeterministicEngine(seed=42)
 
@@ -50,7 +48,6 @@ class SearchBot(BaseAgent):
             opp_act = opp_state.active_pokemon
 
             # Type advantage
-            defensive_leverage = 1.0
             for ot in opp_act.effective_types:
                 mult = get_type_multiplier(ot, my_act.effective_types)
                 if mult < 1.0:
