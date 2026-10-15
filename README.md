@@ -129,4 +129,4 @@ See [AGENTS.md](AGENTS.md) for full submission guidelines, evaluation criteria, 
 
 MIT License. See [`LICENSE`](LICENSE) for details.
 
-Third-party data, dependencies and the Pokémon trademark disclaimer are listed in [`NOTICE.md`](NOTICE.md). This is an unofficial, non-commercial fan project, not affiliated with or endorsed by Nintendo, Game Freak or Creatures Inc.
+Third-party data, dependencies and the Pokémon trademark disclaimer are listed in [`NOTICE.md`](NOTICE.md). Pokémon Stockfish Arena is an unofficial, non-commercial fan project; see `NOTICE.md` for the full disclaimer.
