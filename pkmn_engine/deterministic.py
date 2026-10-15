@@ -1,7 +1,7 @@
 """Seeded, reproducible deterministic battle simulation engine.
 
 Provides pure step transitions without side-effects, suitable for tree search (MCTS,
-Expectimax) and deterministic daily challenge seeds.
+Expectimax).
 """
 
 from __future__ import annotations

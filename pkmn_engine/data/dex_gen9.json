@@ -30,21 +30,6 @@
     "spe": 100
    }
   },
-  "Dragonite": {
-   "num": 149,
-   "types": [
-    "dragon",
-    "flying"
-   ],
-   "baseStats": {
-    "hp": 91,
-    "atk": 134,
-    "def": 95,
-    "spa": 100,
-    "spd": 100,
-    "spe": 80
-   }
-  },
   "Espeon": {
    "num": 196,
    "types": [
@@ -57,81 +42,6 @@
     "spa": 130,
     "spd": 95,
     "spe": 110
-   }
-  },
-  "Garchomp": {
-   "num": 445,
-   "types": [
-    "dragon",
-    "ground"
-   ],
-   "baseStats": {
-    "hp": 108,
-    "atk": 130,
-    "def": 95,
-    "spa": 80,
-    "spd": 85,
-    "spe": 102
-   }
-  },
-  "Gardevoir": {
-   "num": 282,
-   "types": [
-    "psychic",
-    "fairy"
-   ],
-   "baseStats": {
-    "hp": 68,
-    "atk": 65,
-    "def": 65,
-    "spa": 125,
-    "spd": 115,
-    "spe": 80
-   }
-  },
-  "Gengar": {
-   "num": 94,
-   "types": [
-    "ghost",
-    "poison"
-   ],
-   "baseStats": {
-    "hp": 60,
-    "atk": 65,
-    "def": 60,
-    "spa": 130,
-    "spd": 75,
-    "spe": 110
-   }
-  },
-  "Gyarados": {
-   "num": 130,
-   "types": [
-    "water",
-    "flying"
-   ],
-   "baseStats": {
-    "hp": 95,
-    "atk": 125,
-    "def": 79,
-    "spa": 60,
-    "spd": 100,
-    "spe": 81
-   }
-  },
-  "Infernape": {
-   "num": 392,
-   "types": [
-    "fire",
-    "fighting"
-   ],
-   "baseStats": {
-    "hp": 76,
-    "atk": 104,
-    "def": 71,
-    "spa": 104,
-    "spd": 71,
-    "spe": 108
    }
   },
   "Lapras": {
@@ -149,65 +59,6 @@
     "spe": 60
    }
   },
-  "Lucario": {
-   "num": 448,
-   "types": [
-    "fighting",
-    "steel"
-   ],
-   "baseStats": {
-    "hp": 70,
-    "atk": 110,
-    "def": 70,
-    "spa": 115,
-    "spd": 70,
-    "spe": 90
-   }
-  },
-  "Magnezone": {
-   "num": 462,
-   "types": [
-    "electric",
-    "steel"
-   ],
-   "baseStats": {
-    "hp": 70,
-    "atk": 70,
-    "def": 115,
-    "spa": 130,
-    "spd": 90,
-    "spe": 60
-   }
-  },
-  "Metagross": {
-   "num": 376,
-   "types": [
-    "steel",
-    "psychic"
-   ],
-   "baseStats": {
-    "hp": 80,
-    "atk": 135,
-    "def": 130,
-    "spa": 95,
-    "spd": 90,
-    "spe": 70
-   }
-  },
-  "Milotic": {
-   "num": 350,
-   "types": [
-    "water"
-   ],
-   "baseStats": {
-    "hp": 95,
-    "atk": 60,
-    "def": 79,
-    "spa": 100,
-    "spd": 125,
-    "spe": 81
-   }
-  },
   "Pikachu": {
    "num": 25,
    "types": [
@@ -220,36 +71,6 @@
     "spa": 50,
     "spd": 50,
     "spe": 90
-   }
-  },
-  "Salamence": {
-   "num": 373,
-   "types": [
-    "dragon",
-    "flying"
-   ],
-   "baseStats": {
-    "hp": 95,
-    "atk": 135,
-    "def": 80,
-    "spa": 110,
-    "spd": 80,
-    "spe": 100
-   }
-  },
-  "Scizor": {
-   "num": 212,
-   "types": [
-    "bug",
-    "steel"
-   ],
-   "baseStats": {
-    "hp": 70,
-    "atk": 130,
-    "def": 100,
-    "spa": 55,
-    "spd": 80,
-    "spe": 65
    }
   },
   "Snorlax": {
@@ -266,21 +87,6 @@
     "spe": 30
    }
   },
-  "Tyranitar": {
-   "num": 248,
-   "types": [
-    "rock",
-    "dark"
-   ],
-   "baseStats": {
-    "hp": 100,
-    "atk": 134,
-    "def": 110,
-    "spa": 95,
-    "spd": 100,
-    "spe": 61
-   }
-  },
   "Venusaur": {
    "num": 3,
    "types": [
@@ -294,21 +100,6 @@
     "spa": 100,
     "spd": 100,
     "spe": 80
-   }
-  },
-  "Weavile": {
-   "num": 461,
-   "types": [
-    "dark",
-    "ice"
-   ],
-   "baseStats": {
-    "hp": 70,
-    "atk": 120,
-    "def": 65,
-    "spa": 45,
-    "spd": 85,
-    "spe": 125
    }
   }
  },
@@ -327,14 +118,6 @@
    "basePower": 0,
    "accuracy": 1,
    "category": "status",
-   "pp": 20
-  },
-  "Aura Sphere": {
-   "id": "aurasphere",
-   "type": "fighting",
-   "basePower": 80,
-   "accuracy": 1,
-   "category": "special",
    "pp": 20
   },
   "Blast Burn": {
@@ -369,14 +152,6 @@
    "category": "special",
    "pp": 10
   },
-  "Bullet Punch": {
-   "id": "bulletpunch",
-   "type": "steel",
-   "basePower": 40,
-   "accuracy": 1,
-   "category": "physical",
-   "pp": 30
-  },
   "Charm": {
    "id": "charm",
    "type": "fairy",
@@ -384,14 +159,6 @@
    "accuracy": 1,
    "category": "status",
    "pp": 20
-  },
-  "Close Combat": {
-   "id": "closecombat",
-   "type": "fighting",
-   "basePower": 120,
-   "accuracy": 1,
-   "category": "physical",
-   "pp": 5
   },
   "Crunch": {
    "id": "crunch",
@@ -401,14 +168,6 @@
    "category": "physical",
    "pp": 15
   },
-  "Draco Meteor": {
-   "id": "dracometeor",
-   "type": "dragon",
-   "basePower": 130,
-   "accuracy": 0.9,
-   "category": "special",
-   "pp": 5
-  },
   "Dragon Pulse": {
    "id": "dragonpulse",
    "type": "dragon",
@@ -416,22 +175,6 @@
    "accuracy": 1,
    "category": "special",
    "pp": 10
-  },
-  "Earthquake": {
-   "id": "earthquake",
-   "type": "ground",
-   "basePower": 100,
-   "accuracy": 1,
-   "category": "physical",
-   "pp": 10
-  },
-  "Extreme Speed": {
-   "id": "extremespeed",
-   "type": "normal",
-   "basePower": 80,
-   "accuracy": 1,
-   "category": "physical",
-   "pp": 5
   },
   "Fire Spin": {
    "id": "firespin",
@@ -505,30 +248,6 @@
    "category": "special",
    "pp": 5
   },
-  "Ice Beam": {
-   "id": "icebeam",
-   "type": "ice",
-   "basePower": 90,
-   "accuracy": 1,
-   "category": "special",
-   "pp": 10
-  },
-  "Ice Fang": {
-   "id": "icefang",
-   "type": "ice",
-   "basePower": 65,
-   "accuracy": 0.95,
-   "category": "physical",
-   "pp": 15
-  },
-  "Ice Shard": {
-   "id": "iceshard",
-   "type": "ice",
-   "basePower": 40,
-   "accuracy": 1,
-   "category": "physical",
-   "pp": 30
-  },
   "Iron Tail": {
    "id": "irontail",
    "type": "steel",
@@ -537,44 +256,12 @@
    "category": "physical",
    "pp": 15
   },
-  "Meteor Mash": {
-   "id": "meteormash",
-   "type": "steel",
-   "basePower": 90,
-   "accuracy": 0.9,
-   "category": "physical",
-   "pp": 10
-  },
-  "Moonblast": {
-   "id": "moonblast",
-   "type": "fairy",
-   "basePower": 95,
-   "accuracy": 1,
-   "category": "special",
-   "pp": 15
-  },
   "Mud-Slap": {
    "id": "mudslap",
    "type": "ground",
    "basePower": 20,
    "accuracy": 1,
    "category": "special",
-   "pp": 10
-  },
-  "Night Slash": {
-   "id": "nightslash",
-   "type": "dark",
-   "basePower": 70,
-   "accuracy": 1,
-   "category": "physical",
-   "pp": 15
-  },
-  "Outrage": {
-   "id": "outrage",
-   "type": "dragon",
-   "basePower": 120,
-   "accuracy": 1,
-   "category": "physical",
    "pp": 10
   },
   "Psychic": {
@@ -601,14 +288,6 @@
    "category": "status",
    "pp": 5
   },
-  "Recover": {
-   "id": "recover",
-   "type": "normal",
-   "basePower": 0,
-   "accuracy": 1,
-   "category": "status",
-   "pp": 5
-  },
   "Reflect": {
    "id": "reflect",
    "type": "psychic",
@@ -624,14 +303,6 @@
    "accuracy": 1,
    "category": "status",
    "pp": 5
-  },
-  "Scald": {
-   "id": "scald",
-   "type": "water",
-   "basePower": 80,
-   "accuracy": 1,
-   "category": "special",
-   "pp": 15
   },
   "Shadow Ball": {
    "id": "shadowball",
@@ -681,14 +352,6 @@
    "category": "special",
    "pp": 10
   },
-  "Stone Edge": {
-   "id": "stoneedge",
-   "type": "rock",
-   "basePower": 100,
-   "accuracy": 0.8,
-   "category": "physical",
-   "pp": 5
-  },
   "Sunny Day": {
    "id": "sunnyday",
    "type": "fire",
@@ -737,26 +400,10 @@
    "category": "special",
    "pp": 15
   },
-  "Volt Switch": {
-   "id": "voltswitch",
-   "type": "electric",
-   "basePower": 70,
-   "accuracy": 1,
-   "category": "special",
-   "pp": 20
-  },
   "Volt Tackle": {
    "id": "volttackle",
    "type": "electric",
    "basePower": 120,
-   "accuracy": 1,
-   "category": "physical",
-   "pp": 15
-  },
-  "Waterfall": {
-   "id": "waterfall",
-   "type": "water",
-   "basePower": 80,
    "accuracy": 1,
    "category": "physical",
    "pp": 15
@@ -776,22 +423,6 @@
    "accuracy": 1,
    "category": "physical",
    "pp": 35
-  },
-  "X-Scissor": {
-   "id": "xscissor",
-   "type": "bug",
-   "basePower": 80,
-   "accuracy": 1,
-   "category": "physical",
-   "pp": 15
-  },
-  "Zen Headbutt": {
-   "id": "zenheadbutt",
-   "type": "psychic",
-   "basePower": 80,
-   "accuracy": 0.9,
-   "category": "physical",
-   "pp": 15
   }
  }
 }

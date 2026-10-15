@@ -18,13 +18,11 @@ from typing import Dict, List, Optional, Sequence
 
 from pkmn_engine.state import PokemonState
 
-# Prefixes/suffixes the engine uses to tag a Pokémon's owner or variant, which are
-# not part of the real species name (e.g. "Red-Pikachu", "P1-Cinderace", "Garchomp-Alt").
+# Prefixes the engine uses to tag a Pokémon's owner, which are not part of the real
+# species name (e.g. "Red-Pikachu", "P1-Cinderace").
 _OWNER_PREFIX = re.compile(r"^(?:Red's\s+|Red-|P\d+-)", re.IGNORECASE)
-_VARIANT_SUFFIX = re.compile(r"-Alt$", re.IGNORECASE)
 
 DEFAULT_AVATARS = ("scientist", "scientistf")
-BOSS_AVATARS = {"red": "red"}
 
 DEFAULT_FORMAT = "[Gen 9] Pokémon Stockfish Arena"
 REPLAY_EMBED_URL = "https://play.pokemonshowdown.com/js/replay-embed.js"
@@ -37,7 +35,7 @@ def to_showdown_id(name: str) -> str:
 
 def showdown_species(name: str) -> str:
     """Maps an engine species label to the real Showdown species name."""
-    return _VARIANT_SUFFIX.sub("", _OWNER_PREFIX.sub("", name.strip()))
+    return _OWNER_PREFIX.sub("", name.strip())
 
 
 def _clean(text: str) -> str:

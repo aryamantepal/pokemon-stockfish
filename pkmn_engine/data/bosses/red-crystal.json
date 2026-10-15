@@ -33,10 +33,9 @@
   "battle": {
     "ivs": 31,
     "evs": "focused",
-    "nature": "neutral",
-    "draft_level": 81
+    "nature": "neutral"
   },
-  "notes": "Gen 2 DVs converted to IVs as 2*DV+1 (HP DV 14 is derived from the other DVs' low bits). Gen 2 had no natures. Daily Red battles use the 'battle' block (perfect IVs and focused EVs on the canonical sets); 'canonical_stats' records the game's own values.",
+  "notes": "Gen 2 DVs converted to IVs as 2*DV+1 (HP DV 14 is derived from the other DVs' low bits). Gen 2 had no natures. Battles use the 'battle' block (perfect IVs and focused EVs on the canonical sets); 'canonical_stats' records the game's own values.",
   "party": [
     {"species": "Pikachu", "level": 81, "item": null, "moves": [ "Charm", "Quick Attack", "Thunderbolt", "Thunder" ]},
     {"species": "Espeon", "level": 73, "item": null, "moves": [ "Mud-Slap", "Reflect", "Swift", "Psychic" ]},

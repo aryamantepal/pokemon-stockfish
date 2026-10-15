@@ -1,12 +1,11 @@
-"""Canonical boss trainers (Champion Red, and future rotations such as Cynthia).
+"""Famous trainers' lineups (Champion Red, and future trainers such as Cynthia).
 
 Each boss is a JSON file in ``pkmn_engine/data/bosses/`` holding a team exactly as
 it appears in a source game, plus a citation of where it came from. The file keeps
 the game's own IVs/EVs under ``canonical_stats``; battles use its ``battle`` block
 (perfect IVs and focused EVs on the canonical species, levels, moves and items).
 Stats are derived from Gen 9 base stats (``data/dex_gen9.json``, from Pokémon
-Showdown's dex), and the Daily Red draft pool is built with the same rules at the
-boss's ``draft_level``.
+Showdown's dex).
 """
 
 from __future__ import annotations
@@ -38,7 +37,6 @@ class Boss:
     team: List[PokemonState] = field(default_factory=list)
     aliases: List[str] = field(default_factory=list)
     notes: str = ""
-    draft_level: int = 100
 
 
 @lru_cache(maxsize=None)
@@ -133,7 +131,6 @@ def _load_all() -> Dict[str, Boss]:
             team=[build_pokemon(e, e["level"], rules, owner=raw["trainer"]) for e in raw["party"]],
             aliases=list(raw.get("aliases", [])),
             notes=raw.get("notes", ""),
-            draft_level=int(rules.get("draft_level", max(e["level"] for e in raw["party"]))),
         )
         bosses[boss.id] = boss
     return bosses
@@ -152,18 +149,3 @@ def get_boss(boss_id: str = "red") -> Boss:
     if boss is None:
         raise KeyError(f"Unknown boss '{boss_id}'. Available: {', '.join(list_bosses())}")
     return copy.deepcopy(boss)
-
-
-def battle_rules(boss_id: str = "red") -> Dict[str, Any]:
-    """The stat rules a boss's battles use; the draft pool is built with the same ones."""
-    boss = get_boss(boss_id)
-    raw = json.loads((BOSS_DIR / f"{boss.id}.json").read_text(encoding="utf-8"))
-    return raw.get("battle") or raw["canonical_stats"]
-
-
-def build_draft_pool(boss_id: str = "red") -> List[PokemonState]:
-    """Every Daily Red draft candidate, scaled to the boss's draft level."""
-    boss = get_boss(boss_id)
-    rules = battle_rules(boss.id)
-    pool = json.loads((DATA_DIR / "draft_pool.json").read_text(encoding="utf-8"))["pool"]
-    return [build_pokemon(entry, boss.draft_level, rules) for entry in pool]
