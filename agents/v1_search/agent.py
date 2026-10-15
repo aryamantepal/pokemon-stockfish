@@ -1,7 +1,7 @@
-"""SearchBot (Tier 1): Lookahead Expectimax/Minimax agent.
+"""SearchBot (Tier 1): one-turn maximin lookahead.
 
-Uses DeterministicEngine step rollouts to evaluate turn outcomes against
-opponent candidate responses as specified in AGENTS.md.
+For each legal action, steps the fast sim (DeterministicEngine) against a few
+candidate opponent replies and picks the action with the best worst-case score.
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ from pkmn_engine.state import BattleState
 
 
 class SearchBot(BaseAgent):
-    """Tier 1 reference bot performing lookahead rollouts over candidate action matrices."""
+    """Tier 1 reference bot: one turn of lookahead, best worst case over opponent replies."""
 
     def __init__(self, name: str = "SearchBot-v1", timeout_ms: float = 200.0):
         super().__init__(name=name)

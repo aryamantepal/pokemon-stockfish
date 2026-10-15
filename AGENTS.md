@@ -1,171 +1,98 @@
 # Agent Submission & Architecture Guide (`AGENTS.md`)
 
-Welcome to **Pokémon Stockfish Arena**. This document describes how agents are structured, evaluated, and ranked, the rules governing competitive submissions, and (at the end) the product direction and naming that every contributor, human or AI, should follow.
+Welcome to **Pokémon Stockfish Arena**. This document describes how agents are built, run and measured, the leagues they compete in, and (at the end) the product direction and naming that every contributor, human or AI, should follow.
 
 > **Read first if you are a coding agent working in this repo:** see [Project Direction & Terminology](#-project-direction--terminology-for-contributors). The web app is **not** a daily puzzle.
 
 ---
 
-## 🎯 Competition Philosophy: "Beat the Benchmark"
+## 🎯 Goal: "Beat the Benchmark"
 
-Instead of building an unconstrained black-box model, the goal of this benchmark is:
+> **Design an agent that achieves the highest win rate against the reference agents under a fixed, reproducible time budget.**
 
-> **Design an agent that achieves the highest win rate against the Benchmark Agent under strict, reproducible resource constraints.**
-
-To keep comparisons fair, agents compete in one of two **leagues**, each with its own budget: a **CPU League** for classical, search, RL and small neural agents, and an **LLM League** for agents that use large language models (any model, local or via API). Results are only ranked against agents in the same league; cross-league exhibition matches are encouraged.
+Agents compete in one of two **leagues**: a **CPU League** for classical, search, RL and small neural agents, and an **LLM League** (planned) for agents that use large language models. Results are compared within a league; cross-league exhibition matches are welcome.
 
 ---
 
-## ⚙️ Submission Rules & Constraints
+## ⚙️ League Rules
 
-| Parameter | CPU League | LLM League *(provisional)* |
+Only the **per-decision clock** is enforced today, by the harness (`arena.run`, `arena.round_robin`) and by `arena.serve`. A decision that misses the deadline plays a random legal move, and 3 misses in a row forfeit the battle. The other limits below are the intended rules and are **not yet enforced** (no sandbox, Docker or resource caps).
+
+| Parameter | CPU League | LLM League *(planned, provisional)* |
 |---|---|---|
-| **Time per Action** (clock-enforced by the server) | 500 ms hard timeout | 60 s per decision |
-| **CPU Budget** | 2 vCPU cores | No limit: anything on your machine |
-| **Memory Budget** | 4 GB RAM | No limit |
-| **Network Access** | Completely disabled during battle (`--network none`) | Allowed: use any LLM, local or via any API |
-| **Model Size Cap** | Max 150 MB local weights (CPU/quantized) | No cap |
-| **Disclosure** | — | Required for leaderboard entries: the model(s) used and a short description of the approach |
-| **Format** | Gen 9 OU (Standard 6v6) / Gen 9 Random Battles / Arena trainer battles (famous trainers' lineups) | Same |
+| **Time per decision** (enforced) | 500 ms | 60 s (`arena.serve --timeout 60`) |
+| **CPU / memory** (not enforced) | 2 vCPU, 4 GB RAM | No limit |
+| **Network** (not enforced) | None during battle | Allowed: any LLM, local or via API |
+| **Model size** (not enforced) | Max 150 MB local weights | No cap |
+| **Disclosure** | — | The model(s) used and a short description of the approach |
+| **Formats** | `gen9randombattle`; `gen9ou` on Showdown with a team file (`--team`) | Same |
 
-> ⚠️ **Timeout Policy:** If an agent exceeds its league's time budget on a turn, the battle harness defaults to a random legal move. Multiple consecutive timeouts result in a forfeit.
->
-> The LLM League budget is provisional and will be tuned after the first reference LLM agent is measured. For context, PokéChamp lost about a third of its ladder games to Showdown's 150 s + 15 s/turn clock (see Prior Art).
+The LLM League clock will be tuned once the first reference LLM agent ([#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)) is measured. For context, PokéChamp lost about a third of its ladder games to Showdown's 150 s + 15 s/turn clock (see Prior Art).
 
 ---
 
 ## 🧠 Core Agent Interface
 
-Every submitted agent must inherit from `BaseAgent` and implement `choose_action`:
+Every agent subclasses `BaseAgent` (`pkmn_engine/agent.py`) and implements `choose_action`:
 
 ```python
-from abc import ABC, abstractmethod
-from typing import Dict, Any
+from pkmn_engine import Action, BaseAgent, BattleState
 
-class Action:
-    """Represents either a Move or a Switch action."""
-    pass
+class MyAgent(BaseAgent):
+    def reset(self, battle_id: str) -> None:
+        """Optional: called once at the start of each battle."""
 
-class BattleState:
-    """Read-only view of the current game state from the agent's perspective."""
-    active_pokemon: Any
-    team: list
-    opponent_active: Any
-    opponent_revealed_team: list
-    field: Dict[str, Any]
-    turn_number: int
-    
-    def get_legal_actions(self) -> list[Action]:
-        """Returns all currently legal actions (moves, switches, terastallization)."""
-        pass
-
-class BaseAgent(ABC):
-    def __init__(self, name: str):
-        self.name = name
-
-    def reset(self, battle_id: str):
-        """Called at the start of a new battle to reset internal state or beliefs."""
-        pass
-
-    @abstractmethod
     def choose_action(self, state: BattleState) -> Action:
-        """
-        Evaluate the game state and return an Action within the allotted time.
-        """
-        pass
+        """Return one of state.get_legal_actions() within the time budget."""
+        return state.get_legal_actions()[0]
 ```
 
----
-
-## 🏆 Benchmark Evolution Tiers
-
-We maintain progressive versions of the reference engine so agents have clear milestones to surpass:
-
-> **Expected ELO figures below are unvalidated targets**, not measurements. See *Prior Art & References* for published numbers.
-
-### Tier 0: `HeuristicBot` (Rule-Based Baseline)
-* **Mechanisms:** Type effectiveness matrices, base speed comparison, expected damage calculations, and KO-range greedy checks.
-* **Switching Logic:** Switches out if current matchup is heavily disfavored (e.g. 4x weakness, wall matchup).
-* **Expected ELO:** ~1300–1400
-
-### Tier 1: `SearchBot` (Simultaneous-Move MCTS / Expectimax)
-* **Mechanisms:** Lookahead search exploring turns ahead.
-* **Simultaneous-Move Resolution:** Solves $2 \times 2$ or $N \times M$ matrix games at search nodes using Nash equilibrium approximations / Double Oracle algorithm.
-* **Branching Factor Handling:** Prunes low-probability RNG events (critical hits, low-roll damage).
-* **Expected ELO:** ~1600–1750
-
-### Tier 2: `NeuralBot` (Learned Value & Policy Evaluator)
-* **Mechanisms:** Compact neural network evaluating $P(\text{win} \mid \text{state})$ as the leaf evaluation function in search.
-* **Opponent Modeling:** Bayesian belief tracker predicting unrevealed moves, items, and abilities based on usage statistics.
-* **Expected ELO:** ~1900+
-
-### LLM League reference: `ChampBot` (LLM-guided minimax, planned)
-* **Mechanisms:** PokéChamp-style depth-limited minimax where an LLM proposes candidate actions, predicts opponent actions, and scores leaf positions, grounded by the engine's damage calculator and one-step "turns to KO" lookahead.
-* **Goals:** beat PokéChamp's published results while staying inside the LLM League clock. Fix its known weaknesses: timeouts, over-switching, stall/chip-damage blind spots, and static opponent modelling (track beliefs as described in *Hidden Information* below, plus usage stats).
-* **Target:** first measured against the CPU-League tiers on real Showdown (Gen 9 OU), then on the PokéAgent ladder.
+- `BattleState` (`pkmn_engine/state.py`) is the agent's view: `active_pokemon`, `team`, `opponent_active`, `opponent_revealed_team`, `field` (weather, terrain, side conditions), `turn_number`, `force_switch`, `can_terastallize`, and `get_legal_actions()`.
+- `Action` (`pkmn_engine/action.py`) is a move or a switch: `Action.create_move("earthquake", terastallize=False)`, `Action.create_switch("garchomp")`.
+- The same agent runs on the fast sim and on Showdown; `pkmn_engine.PokeEnvAgentAdapter` converts between `BattleState`/`Action` and poke-env.
 
 ---
 
-## 🕵️ Hidden Information & Belief Tracking
+## 🏆 Reference Agents
 
-In competitive Pokémon, the opponent's full team, movesets, EVs, and held items are concealed until revealed. Advanced agents are encouraged to maintain a **Bayesian Belief State**. The repo does not ship one yet; this is the suggested shape:
+Measured strength comes from real Showdown battles in [`docs/showdown-baselines.md`](docs/showdown-baselines.md), which is the source of truth. Overall win rates in `gen9randombattle` (100 battles per pair):
 
-```python
-class BeliefState:
-    def __init__(self):
-        # Probability distributions over possible items, movesets, abilities
-        self.pokemon_beliefs = {}
+| Agent (CLI name) | What it does | Win rate |
+|---|---|---|
+| `RandomBot` (`random`) | A random legal action. | 6% |
+| `MaxPowerBot` (`max-power`) | The move with the highest base power. | 39% |
+| `HeuristicBot`, Tier 0 (`v0-heuristic`) | Scores each move by expected damage (accuracy, STAB, type, weather, burn), with a large bonus for a KO and more if it moves first. Switches out when outsped and either weak to the opponent or dealing little damage, if a bench Pokémon scores clearly better on type matchup, HP and speed. | **86%** |
+| `SearchBot`, Tier 1 (`v1-search`) | One turn of lookahead on the fast sim: for each of its legal actions, tries up to 4 opponent moves and 2 switches and picks the action with the best worst-case score (material, HP, type matchup). | 69% |
 
-    def update(self, observed_event: str):
-        # e.g., opponent took Stealth Rock damage -> infer item != Heavy-Duty Boots
-        # e.g., opponent outsped a 100 Base Speed mon -> infer speed EVs/Nature/Choice Scarf
-        pass
-```
+SearchBot loses to HeuristicBot head to head (31–69 in Random Battles). A likely cause is that its lookahead runs on the fast sim, which ignores abilities, most items, status moves, priority, crits and hazards ([#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44)).
 
----
-
-## 📊 Leaderboard & Scoring
-
-1. **Round-Robin Swiss Tournament:** Every submission plays $N$ matches against each benchmark tier and competitor bots.
-2. **Metrics Tracked:**
-   - **ELO Rating** (Glicko-2)
-   - **Win Rate vs. Stockfish Baseline**
-   - **Average Turn Time**
-   - **Turn Efficiency** (Average turns to victory)
-
----
-
-## 🎮 Your Agent as an Arena Opponent
-
-In the web Arena, players pick a famous trainer's lineup and choose **which agent pilots it**; that choice *is* the difficulty. The benchmark tiers above double as the built-in opponents:
-
-| Arena difficulty | Agent |
-|---|---|
-| Easy | `RandomBot` |
-| Normal | `MaxPowerBot` |
-| Hard | `HeuristicBot` (Tier 0) |
-| Expert | `SearchBot` (Tier 1) |
-| (future) | `NeuralBot` (Tier 2) and accepted community submissions |
-
-An agent that conforms to `BaseAgent` and stays within the resource budget can be offered as an Arena opponent with no extra code: the Arena calls `reset()` once per battle and `choose_action()` once per decision, exactly like the benchmark harness.
+### Planned
+- **`ChampBot`** (LLM League reference, [#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)): PokéChamp-style depth-limited minimax where an LLM proposes candidate actions, predicts the opponent's, and scores leaf positions, grounded by our damage calculator and "turns to KO" lookahead. It should fix PokéChamp's known weaknesses: timeouts, over-switching, stall/chip-damage blind spots and static opponent modelling (track what the opponent has revealed, plus usage stats).
+- **Deeper search:** multi-turn search with simultaneous-move solving (Nash / Double Oracle) at each node.
+- **`NeuralBot`:** a small learned value/policy network as the leaf evaluation, with opponent modelling from usage statistics.
 
 ---
 
 ## 📦 How to Submit
 
-**Challenge the Arena (planned, primary path):** your agent runs on **your own machine** and connects to the Arena's Pokémon Showdown server over a websocket, the same way PokéAgent Challenge entries do. Nothing you write runs on Arena infrastructure, and LLM agents pay for their own API calls.
-
-1. Write your agent with [`poke-env`](https://github.com/hsahovic/poke-env), or subclass `BaseAgent` and wrap it with `pkmn_engine.PokeEnvAgentAdapter`.
-2. Point it at the Arena server (URL published at launch) and log in with your username.
-3. Challenge `ChampBot` (or any reference bot). The server records the result and the leaderboard updates.
-
-The server enforces the per-move clock for everyone. It cannot see your machine, so the CPU League's compute and no-network limits are honour-system for remote play (and enforced for agents run in this repo's harness). The LLM League has no compute or network limits, only the clock and the disclosure requirement.
-
-**Local validation (works today):**
+**Today (local):**
 ```bash
+# Fast sim
 python -m arena.run --challenger agents/<your_username>/agent.py --benchmark v0-heuristic --matches 100
+# Real Showdown battles (start the server first; see README)
+python -m arena.run --challenger agents/<your_username>/agent.py --benchmark v0-heuristic --matches 100 --engine showdown
 ```
-Adding a reference agent to this repo still goes through a Pull Request under `agents/<your_username>/agent.py`.
+You can also serve our agent with `python -m arena.serve` and challenge it from your own bot over the websocket, the same way a public submission will work (see README and `examples/challenge_bot.py`). Adding a reference agent to this repo goes through a Pull Request under `agents/<your_username>/agent.py`.
+
+**Planned ([#45](https://github.com/aryamantepal/pokemon-stockfish/issues/45)):** a public Arena Showdown server. Your agent runs on **your own machine** and connects over a websocket, the way PokéAgent Challenge entries do, so nothing you write runs on Arena infrastructure and LLM agents pay for their own API calls. Write it with [`poke-env`](https://github.com/hsahovic/poke-env), or subclass `BaseAgent` and wrap it with `pkmn_engine.PokeEnvAgentAdapter`; log in, challenge `ChampBot` or any reference bot, and the server records the result on a leaderboard. The server can enforce the clock but cannot see your machine, so the CPU League's compute and network limits are honour-system for remote play.
+
+**Planned ranking:** a full-history Bradley–Terry fit over all recorded battles, plus win rate against each reference agent, average decision time and average turns to win. Today the harness reports win rates, turns, decision latency, timeouts, forfeits and illegal actions.
+
+---
+
+## 🎮 Agents as Arena Opponents (planned)
+
+In the planned web Arena, players pick a famous trainer's lineup and choose **which agent pilots it**; that choice *is* the difficulty, ordered by measured strength (today: `RandomBot` < `MaxPowerBot` < `SearchBot` < `HeuristicBot`, then `ChampBot`). Any agent that conforms to `BaseAgent` and meets its league's clock can be an opponent with no extra code: the Arena calls `reset()` once per battle and `choose_action()` once per decision, exactly like the harness.
 
 ---
 
@@ -187,11 +114,11 @@ The reference opponents in this repo should be calibrated against published work
 - Datasets: 2.4M + 2M raw replays, 4M+ parsed human trajectories, 18M self-play trajectories, and **200K+ teams** (`metamon-teams`).
 
 **Implications for this repo:**
-1. The "Expected ELO" figures in the Benchmark Evolution Tiers above are **unvalidated** and look optimistic next to the published numbers: a strong heuristic bot sits around 1100 Elo, and an LLM minimax agent around 1270. Treat them as aspirations until measured.
-2. Our tiers already mirror PokéChamp's baseline ladder (Random → MaxPower → one-step lookahead / heuristic → minimax). A **PokéChamp-style minimax with a heuristic (non-LLM) evaluator** is the natural next reference agent. A Metamon checkpoint is a candidate top-tier opponent (check its licence and the 150 MB / CPU limits first).
-3. ~~The 500 ms / no-network budget excludes LLM agents.~~ **Decided:** LLM agents compete in a separate **LLM League** with a longer clock (see Submission Rules). Building a reference LLM agent that beats PokéChamp is a project goal.
+1. Expect modest absolute numbers: in PokéChamp's measurements a strong heuristic bot sits around 1100 Elo and an LLM minimax agent around 1270. We have not measured Elo for our agents; compare them by head-to-head win rates on Showdown.
+2. Our reference agents mirror PokéChamp's baseline ladder (Random → MaxPower → heuristic / one-step lookahead → minimax). A Metamon checkpoint is a candidate top-tier CPU League opponent (check its licence and the 150 MB / CPU limits first).
+3. LLM agents compete in a separate **LLM League** with a longer clock (see League Rules). Building a reference LLM agent that beats PokéChamp is a project goal ([#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)).
 4. For offline round-robins, a full-history **Bradley–Terry** fit is a better ranking than sequential Elo/Glicko. There is no rating code yet; round-robins report win rates.
-5. Our fast sim does not yet model abilities, most items, status moves, priority, crits or hazards. Results that should be comparable to published numbers must run on real Showdown (`python -m arena.run --engine showdown`).
+5. Our fast sim does not model abilities, most items, status moves, priority, crits or hazards. Results that should be comparable to published numbers must run on real Showdown (`python -m arena.run --engine showdown`, `python -m arena.round_robin`).
 
 ---
 
@@ -201,10 +128,10 @@ This section is the shared source of truth for humans and coding agents. If code
 
 **Product name:** **Pokémon Stockfish Arena**. Do not use the old daily-puzzle name for anything new.
 
-**What the web app is:** a place to battle **famous trainers** (Red, Cynthia, Ash, …) with their **prime lineups**, choosing:
+**What the web app will be** ([#45](https://github.com/aryamantepal/pokemon-stockfish/issues/45)): a place to battle **famous trainers** (Red, Cynthia, Ash, …) with their **prime lineups**, choosing:
 1. **Trainer + era lineup:** the same trainer can have several lineups from different games/eras (e.g. Red: Gen 1 / HGSS; Ash: Kanto / Alola / World Champion).
 2. **Level rule:** canon levels from the source, or a flat Lv. 50 / Lv. 100.
-3. **Difficulty:** which opponent agent plays the trainer's team (table above).
+3. **Difficulty:** which agent plays the trainer's team (see *Agents as Arena Opponents*).
 4. **Your team:** the player picks **any 6** Pokémon from the pool (team builder). There is no daily seed, no 6-of-12 draft, and no Wordle-style share card.
 
 **What it is not:** a daily puzzle. Don't add date-seeded pools, daily odds, streaks, or daily-puzzle branding.
@@ -213,13 +140,16 @@ This section is the shared source of truth for humans and coding agents. If code
 
 | Concern | Location |
 |---|---|
-| Trainer lineups (one JSON per trainer + era, with a source citation) | `pkmn_engine/data/bosses/*.json`, loaded by `pkmn_engine/bosses.py` |
+| Real battles (the referee) | Self-hosted Pokémon Showdown server (`scripts/setup_showdown.sh`); agents connect via `poke-env` |
+| Benchmark harness | `arena/run.py`, `arena/round_robin.py`, `arena/runner.py` (deadline/forfeit policy in `TimedAgentWrapper`) |
+| Serving an agent for challenges | `arena/serve.py`; example challenger: `examples/challenge_bot.py`; browser client: `scripts/setup_showdown_client.sh` |
+| Fast battle model for lookahead and quick benchmarks (not yet validated against Showdown, [#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44)) | `pkmn_engine/deterministic.py` (`DeterministicEngine.step`), `pkmn_engine/damage_calc.py`, `arena/sim.py` |
+| Agents | `agents/*/agent.py` (all subclass `BaseAgent`) |
+| Measured results | `docs/showdown-baselines.md` |
+| Trainer lineups (one JSON per trainer + era, with a source citation; not yet battled) | `pkmn_engine/data/bosses/*.json`, loaded by `pkmn_engine/bosses.py` |
 | Species/move data (from Pokémon Showdown's dex) | `pkmn_engine/data/dex_gen9.json` |
-| Real battles (the referee) | Self-hosted Pokémon Showdown server; bots connect via `poke-env` |
-| Fast internal battle model for search (validated against Showdown) | `pkmn_engine/deterministic.py` (`DeterministicEngine.step`) and `arena/sim.py` |
-| Opponent agents | `agents/*/agent.py` (all subclass `BaseAgent`) |
 | Web UI (planned, [#45](https://github.com/aryamantepal/pokemon-stockfish/issues/45)) | Render-only. Battles come from the Showdown server and data/AI from Python; never re-implement battle logic in JavaScript. |
 
-PR [#40](https://github.com/aryamantepal/pokemon-stockfish/pull/40) (a web API on our own engine) is parked: real battles will run on the Showdown server.
+PR [#40](https://github.com/aryamantepal/pokemon-stockfish/pull/40) (a web API on our own engine) is parked: real battles run on the Showdown server.
 
 **Adding a trainer:** add `pkmn_engine/data/bosses/<trainer>-<era>.json` (id, trainer, title, avatar, location, `source` citation, `party` with species/level/moves/items, and stat rules), make sure every species and move exists in `dex_gen9.json`, and add a test in `tests/test_bosses.py`.

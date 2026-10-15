@@ -1,76 +1,71 @@
 # Pokémon Stockfish Arena ⚔️
 
-> An open-source Pokémon battle engine, AI benchmark, and arena where you take on famous trainers and the bots that play them.
+> Pokémon battle agents, a benchmark harness to measure them, and a self-hosted Pokémon Showdown server as the referee, where people and bots can battle them.
 
-Pokémon is an imperfect-information, simultaneous-turn, stochastic game with massive state complexity (abilities, items, switching, predictions). **Pokémon Stockfish** aims to be the reference evaluation engine and competition benchmark for Pokémon AI. The **Arena** puts that engine in front of people: pick a famous trainer's prime lineup, pick which bot plays it, build your own team, and battle.
+The goal is an arena where you battle famous trainers' lineups piloted by our agents, and where anyone can submit an agent to take them on. Today that works **locally**; the public site is planned ([#45](https://github.com/aryamantepal/pokemon-stockfish/issues/45)).
 
 ---
 
-## 🏗️ System Architecture
+## 🏗️ How it fits together
 
 ```text
-  Human (browser) ──────┐                                  ┌── ChampBot & reference bots
-  via the Arena site    │     ┌──────────────────────────┐ │   (log in, accept challenges)
-                        ├────►│  Arena Showdown server   │◄┤
-  Submitted bot ────────┘     │  (self-hosted Pokémon    │ └── Leaderboard
-  (runs on the submitter's    │   Showdown: the referee, │     ("who beat ChampBot")
-   machine, via poke-env)     │   full real mechanics)   │
-                              └──────────────────────────┘
+  You, in a browser ───────┐     ┌──────────────────────────┐
+  (Showdown web client)    ├────►│ Pokémon Showdown server  │◄──── Our agent
+  Your bot (poke-env, on   │     │ (self-hosted, local):    │      (python -m arena.serve)
+  your machine) ───────────┘     │ the referee              │
+                                 └──────────────────────────┘
 ```
 
-- **Referee:** a self-hosted [Pokémon Showdown](https://github.com/smogon/pokemon-showdown) server runs every real battle with the full game rules.
-- **The brain:** ChampBot and the reference bots in `agents/`. Our Python engine (`pkmn_engine/`) is their **fast internal model** for searching ahead, validated against Showdown. It is not the referee.
-- **Challengers:** humans play from the Arena site, and bots connect from their own machines with [`poke-env`](https://github.com/hsahovic/poke-env), so no third-party code runs on Arena infrastructure.
+- **Referee:** a self-hosted [Pokémon Showdown](https://github.com/smogon/pokemon-showdown) server plays every real battle with the full game rules.
+- **Agents:** the reference bots in `agents/`. They connect to Showdown through [`poke-env`](https://github.com/hsahovic/poke-env).
+- **Fast sim:** `pkmn_engine/deterministic.py` and `arena/sim.py` are a small, seeded battle model that agents use to look ahead and that runs quick local benchmarks. It is not the referee: it has no abilities, most items, status moves, priority, crits or hazards ([#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44)).
 
 ---
 
-## 🌟 Key Features
-
-### 1. Play the Arena (vs. famous trainers)
-- **Trainer roster:** Battle iconic trainers (Red, Cynthia, Ash, Steven, Lance, …), each with their **prime lineup** taken from the games/anime and cited in the data.
-- **Era lineups:** The same trainer across eras, e.g. Red in Gen 1 vs. HGSS Mt. Silver, or Ash in Kanto vs. Alola vs. World Champion.
-- **Level rules:** Canon levels as they appear in the source, or everyone at a flat Lv. 50 / Lv. 100 for a fair fight.
-- **Difficulty = opponent bot:** Choose which agent pilots the trainer's team, from the benchmark tiers below (Random → MaxPower → Heuristic → Search → future Neural bots). Any submitted agent can become an opponent.
-- **Build your team:** Pick any 6 Pokémon from the pool.
-
-| Difficulty | Opponent agent | Notes |
-|---|---|---|
-| Easy | `RandomBot` | Random legal moves |
-| Normal | `MaxPowerBot` | Always picks the strongest-looking move |
-| Hard | `HeuristicBot` (v0) | Damage calc, type matchups, KO checks, defensive switching |
-| Expert | `SearchBot` (v1) | Lookahead search over both sides' actions |
-| Champion *(planned)* | `ChampBot` | LLM-guided minimax (LLM League reference agent) |
-
-### 2. The Agent Benchmark ("Defeat the Bot")
-- **Standardized API:** Anyone can submit an agent conforming to a clean, decoupled `BaseAgent` interface.
-- **Two leagues:** a **CPU League** (500 ms per decision, 2 vCPU, 4 GB RAM, no network) that rewards algorithmic quality, and an **LLM League** (60 s per decision, any model or API, disclose what you used) for language-model agents.
-- **Reference LLM agent:** a PokéChamp-style LLM-guided minimax agent (`ChampBot`, planned) that aims to set the bar for the LLM League.
-- **Leagues & Leaderboards:**
-  - 🧠 Classical Search & Heuristics (Minimax, Expectimax)
-  - 🎲 Monte Carlo Tree Search (MCTS / Simultaneous-move matrix solvers)
-  - 🤖 Neural & Reinforcement Learning (Self-play, value networks)
-  - 🔀 Hybrid & Bayesian Opponent-Modeling Agents
-- **Prior art:** reference agents are calibrated against [PokéChamp](https://arxiv.org/abs/2503.04094) and the [PokéAgent Challenge](https://pokeagentchallenge.com/); see *Prior Art & References* in [AGENTS.md](AGENTS.md).
-
----
-
-## 🧭 Project Status
+## 🧭 Status
 
 | Area | State |
 |---|---|
-| Engine, damage calc, seeded fast sim, replays | ✅ On `main` |
-| Benchmark CLI (`python -m arena.run`, `--seed`, `--replay-dir`) | ✅ On `main` |
-| Bots: Random, MaxPower, Heuristic (v0), Search (v1) | ✅ On `main` |
-| Trainer data: Red (Crystal, HGSS) in `pkmn_engine/data/bosses/` | ✅ On `main`; more trainers needed |
-| Self-hosted Showdown server + bots playing real battles on it (`scripts/setup_showdown.sh`, `python -m arena.round_robin`) | ✅ First baselines in [`docs/showdown-baselines.md`](docs/showdown-baselines.md) |
-| ChampBot (LLM-guided minimax reference agent) | 📋 Planned |
-| Public Arena site, human play, connect-your-bot, leaderboard | 📋 Planned (the prototype web API in [#40](https://github.com/aryamantepal/pokemon-stockfish/pull/40) is parked) |
+| Reference agents: Random, MaxPower, Heuristic (v0), Search (v1) | ✅ Measured on Showdown: [`docs/showdown-baselines.md`](docs/showdown-baselines.md) |
+| Benchmark CLI on the fast sim or on Showdown (`arena.run`, `arena.round_robin`) | ✅ |
+| Serve an agent on Showdown so humans and bots can challenge it (`arena.serve`) | ✅ Local only |
+| Trainer lineups: Red (Crystal, HGSS) in `pkmn_engine/data/bosses/` | ✅ Data only; nothing battles them yet |
+
+### Planned
+- **ChampBot**, an LLM-guided minimax agent (LLM League reference): [#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)
+- **Engine fidelity**, so the fast sim matches Showdown where it matters: [#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44)
+- **Public Arena**: hosting, play in the browser, connect-your-bot, leaderboard: [#45](https://github.com/aryamantepal/pokemon-stockfish/issues/45)
+- Trainer battles, a learned agent (NeuralBot), ratings and CPU League resource limits: see the roadmap, [#46](https://github.com/aryamantepal/pokemon-stockfish/issues/46)
+
+---
+
+## 🚀 Quickstart
+
+```bash
+pip install -r requirements.txt
+python -m arena.run --challenger v0-heuristic --benchmark v1-search --matches 100 --seed 1
+PYTHONPATH=. pytest -q
+```
+
+`--challenger` and `--benchmark` take an agent name (`random`, `max-power`, `v0-heuristic`, `v1-search`) or a path to an agent file. Add `--replay-dir replays` to save each fast-sim battle as a Showdown replay you can open in a browser.
+
+### Real battles on Showdown
+Needs Node.js. Set up the server once, then start it in another terminal:
+
+```bash
+scripts/setup_showdown.sh
+(cd .showdown && node pokemon-showdown start --no-security)
+
+python -m arena.run --challenger v0-heuristic --benchmark v1-search --engine showdown --matches 100
+python -m arena.round_robin --matches 100
+python -m arena.round_robin --matches 100 --format gen9ou --team arena/teams/gen9ou-sample.txt
+```
 
 ---
 
 ## ⚔️ Battle our agent (locally, today)
 
-1. Start a Showdown server: `scripts/setup_showdown.sh` once, then `cd .showdown && node pokemon-showdown start --no-security`.
+1. Start the Showdown server as above.
 2. Serve an agent. It stays logged in and accepts any challenge:
    ```bash
    python -m arena.serve --agent v0-heuristic --username HeuristicBot
@@ -85,43 +80,22 @@ Each battle uses the benchmark rules: a 500 ms deadline per decision, and forfei
 
 ---
 
-## 🚀 Agent API Quickstart
+## 🤖 Write an agent
 
-Agents implement a standard interface that receives the current battle state and returns an action.
+Subclass `BaseAgent` and return one of the legal actions:
 
 ```python
-from pkmn_engine import BaseAgent, BattleState, Action
+from pkmn_engine import Action, BaseAgent, BattleState
 
-class MyCustomAgent(BaseAgent):
-    def __init__(self, name: str = "PikaBot"):
+class MyAgent(BaseAgent):
+    def __init__(self, name: str = "MyAgent"):
         super().__init__(name=name)
 
     def choose_action(self, state: BattleState) -> Action:
-        # 1. Inspect active pokemon, team status, and opponent visible state
-        active = state.active_pokemon
-        opponent = state.opponent_active
-
-        # 2. Score legal moves or switches
-        legal_actions = state.get_legal_actions()
-        
-        # 3. Return best action within time limit
-        return legal_actions[0]
+        return state.get_legal_actions()[0]
 ```
 
-See [AGENTS.md](AGENTS.md) for full submission guidelines, evaluation criteria, and reference architectures.
-
----
-
-## 🗺️ Roadmap
-
-- [ ] **Phase 0: Environment Harness:** Integrate with Showdown engine (`poke-env` / `@pkmn/sim`) and build local battle runner.
-- [ ] **Phase 1: Baseline Bots:**
-  - `RandomBot`: Baseline lower bound.
-  - `HeuristicBot (v0)`: Damage calculation, type matchups, speed tiers, KO priority.
-  - `SearchBot (v1)`: Expectimax / Simultaneous-move MCTS with heuristic leaf evaluation.
-- [ ] **Phase 2: Arena MVP:** Web app with a trainer roster (prime lineups, era lineups, level rules), a team builder (any 6), and a choice of opponent bot as the difficulty.
-- [ ] **Phase 3: Automated Ladder & Submissions:** Dockerized runner evaluating submitted agents in a round-robin tournament against the benchmark engine; submitted agents selectable as Arena opponents.
-- [ ] **Phase 4: Value Network & Self-Play (v2/v3):** Neural evaluation model ($P(\text{win} \mid \text{state})$) trained via self-play.
+Test it with `python -m arena.run --challenger path/to/agent.py --benchmark v0-heuristic`. See [AGENTS.md](AGENTS.md) for the interface, the leagues and the reference agents.
 
 ---
 
