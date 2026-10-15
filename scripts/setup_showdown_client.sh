@@ -33,7 +33,7 @@ const file = process.argv[2];
 const old = "\t\tif (!assertion) {\n\t\t\tPS.alert(TL`Error logging in.`);\n\t\t\treturn;\n\t\t}";
 const fallback = "\t\tif (!assertion) {\n" +
   "\t\t\t// Our --no-security server: log in without the public login server\n" +
-  "\t\t\tthis.loggingIn = null;\n\t\t\tPS.send(`/trn ${name},0,`);\n\t\t\tthis.update({success: true});\n\t\t\treturn;\n\t\t}";
+  "\t\t\tthis.loggingIn = null;\n\t\t\tPS.send(`/trn ${name},0,`);\n\t\t\tthis.update({success: true});\n\t\t\treturn;\n\t\t}\n" + old; // keep the original: the build fails if a UI string disappears
 const src = fs.readFileSync(file, 'utf8');
 if (!src.includes(old)) throw new Error('client source changed; update the login patch in setup_showdown_client.sh');
 fs.writeFileSync(file, src.replace(old, fallback));
