@@ -1,4 +1,4 @@
-"""Battle Arena Runner: Executes matches, tracks ELO/winrates, and enforces turn budgets."""
+"""Battle Arena Runner: executes matches, tracks win rates, and enforces turn budgets."""
 
 from __future__ import annotations
 
