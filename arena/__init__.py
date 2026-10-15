@@ -6,7 +6,6 @@ from arena.daily_odds import (
     generate_share_card,
     get_difficulty_label,
 )
-from arena.elo import EloRatingTracker, calculate_elo_update, calculate_expected_score
 from arena.replay import ProtocolLog, render_replay_html, showdown_species, to_showdown_id, write_replay
 from arena.runner import (
     ArenaStatistics,
@@ -34,9 +33,6 @@ __all__ = [
     "MatchResult",
     "ShowdownServerManager",
     "is_showdown_running",
-    "EloRatingTracker",
-    "calculate_elo_update",
-    "calculate_expected_score",
     "DailyOddsReport",
     "calculate_daily_odds",
     "generate_share_card",

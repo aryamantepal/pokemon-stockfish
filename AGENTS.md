@@ -190,7 +190,7 @@ The reference opponents in this repo should be calibrated against published work
 1. The "Expected ELO" figures in the Benchmark Evolution Tiers above are **unvalidated** and look optimistic next to the published numbers: a strong heuristic bot sits around 1100 Elo, and an LLM minimax agent around 1270. Treat them as aspirations until measured.
 2. Our tiers already mirror PokéChamp's baseline ladder (Random → MaxPower → one-step lookahead / heuristic → minimax). A **PokéChamp-style minimax with a heuristic (non-LLM) evaluator** is the natural next reference agent. A Metamon checkpoint is a candidate top-tier opponent (check its licence and the 150 MB / CPU limits first).
 3. ~~The 500 ms / no-network budget excludes LLM agents.~~ **Decided:** LLM agents compete in a separate **LLM League** with a longer clock (see Submission Rules). Building a reference LLM agent that beats PokéChamp is a project goal.
-4. For offline round-robins, a full-history **Bradley–Terry** fit is a better ranking than sequential Elo/Glicko (the current `arena/elo.py` is plain Elo).
+4. For offline round-robins, a full-history **Bradley–Terry** fit is a better ranking than sequential Elo/Glicko. There is no rating code yet; round-robins report win rates.
 5. Our fast sim does not yet model abilities, most items, status moves, priority, crits or hazards. Results that should be comparable to published numbers must run on real Showdown (`python -m arena.run --engine showdown`).
 
 ---
