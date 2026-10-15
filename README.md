@@ -9,23 +9,18 @@ Pokémon is an imperfect-information, simultaneous-turn, stochastic game with ma
 ## 🏗️ System Architecture
 
 ```text
-                     ┌────────────────────────────────┐
-                     │   Core Pokémon Engine / Bots   │
-                     │  (Search + Damage Calc + Sim)  │
-                     └───────────────┬────────────────┘
-                                     │
-           ┌─────────────────────────┴─────────────────────────┐
-           ▼                                                   ▼
-┌───────────────────────────────┐               ┌───────────────────────────────┐
-│        Play the Arena         │               │       Agent Benchmark         │
-│       (Browser / Humans)      │               │     (AI vs AI ladder)         │
-├───────────────────────────────┤               ├───────────────────────────────┤
-│ • Famous trainers' lineups    │               │ • Standardized Agent API      │
-│ • Era lineups & level rules   │               │ • Fixed compute budget        │
-│ • Difficulty = opponent bot   │               │ • Simultaneous-turn MCTS / RL │
-│ • Build your own team of 6    │               │ • Automated ELO tournament    │
-└───────────────────────────────┘               └───────────────────────────────┘
+  Human (browser) ──────┐                                  ┌── ChampBot & reference bots
+  via the Arena site    │     ┌──────────────────────────┐ │   (log in, accept challenges)
+                        ├────►│  Arena Showdown server   │◄┤
+  Submitted bot ────────┘     │  (self-hosted Pokémon    │ └── Leaderboard
+  (runs on the submitter's    │   Showdown: the referee, │     ("who beat ChampBot")
+   machine, via poke-env)     │   full real mechanics)   │
+                              └──────────────────────────┘
 ```
+
+- **Referee:** a self-hosted [Pokémon Showdown](https://github.com/smogon/pokemon-showdown) server runs every real battle with the full game rules.
+- **The brain:** ChampBot and the reference bots in `agents/`. Our Python engine (`pkmn_engine/`) is their **fast internal model** for searching ahead, validated against Showdown. It is not the referee.
+- **Challengers:** humans play from the Arena site, and bots connect from their own machines with [`poke-env`](https://github.com/hsahovic/poke-env), so no third-party code runs on Arena infrastructure.
 
 ---
 
@@ -67,7 +62,9 @@ Pokémon is an imperfect-information, simultaneous-turn, stochastic game with ma
 | Benchmark CLI (`python -m arena.run`, `--seed`, `--replay-dir`) | ✅ On `main` |
 | Bots: Random, MaxPower, Heuristic (v0), Search (v1) | ✅ On `main` |
 | Trainer data: Red (Crystal, HGSS) in `pkmn_engine/data/bosses/` | ✅ On `main`; more trainers needed |
-| Web arena (engine-backed API, trainer/mode/bot picker, team builder) | 🚧 In progress: [#40](https://github.com/aryamantepal/pokemon-stockfish/pull/40) is being reshaped from the old "Daily Red" prototype |
+| Self-hosted Showdown server + bots playing real battles on it | 🚧 Next up |
+| ChampBot (LLM-guided minimax reference agent) | 📋 Planned |
+| Public Arena site, human play, connect-your-bot, leaderboard | 📋 Planned (the prototype web API in [#40](https://github.com/aryamantepal/pokemon-stockfish/pull/40) is parked) |
 
 > **Legacy naming:** some code still says "Daily Red" / "daily" (`pkmn_engine/daily.py`, `arena/daily_odds.py`, `--vs-red`, the current `web/` UI). That was an earlier daily-puzzle prototype and is being replaced; don't extend it.
 

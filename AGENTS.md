@@ -153,14 +153,19 @@ An agent that conforms to `BaseAgent` and stays within the resource budget can b
 
 ## 📦 How to Submit
 
-1. Clone this repository.
-2. Create your agent file under `agents/<your_username>/agent.py`.
-3. Include any dependencies in `requirements.txt` (must conform to the standard environment).
-4. Run local validation against the baseline:
-   ```bash
-   python -m arena.run --challenger agents/<your_username>/agent.py --benchmark v0-heuristic --matches 100
-   ```
-5. Open a Pull Request with your agent and local benchmark results!
+**Challenge the Arena (planned, primary path):** your agent runs on **your own machine** and connects to the Arena's Pokémon Showdown server over a websocket, the same way PokéAgent Challenge entries do. Nothing you write runs on Arena infrastructure, and LLM agents pay for their own API calls.
+
+1. Write your agent with [`poke-env`](https://github.com/hsahovic/poke-env), or subclass `BaseAgent` and wrap it with `pkmn_engine.PokeEnvAgentAdapter`.
+2. Point it at the Arena server (URL published at launch) and log in with your username.
+3. Challenge `ChampBot` (or any reference bot). The server records the result and the leaderboard updates.
+
+The server can enforce the per-move clock but not CPU, memory or network limits on your machine, so league budgets for remote play are honour-system plus clock-enforced.
+
+**Local validation (works today):**
+```bash
+python -m arena.run --challenger agents/<your_username>/agent.py --benchmark v0-heuristic --matches 100
+```
+Adding a reference agent to this repo still goes through a Pull Request under `agents/<your_username>/agent.py`.
 
 ---
 
@@ -210,10 +215,11 @@ This section is the shared source of truth for humans and coding agents. If code
 |---|---|
 | Trainer lineups (one JSON per trainer + era, with a source citation) | `pkmn_engine/data/bosses/*.json`, loaded by `pkmn_engine/bosses.py` |
 | Species/move data (from Pokémon Showdown's dex) | `pkmn_engine/data/dex_gen9.json` |
-| Battle rules / turn resolution | `pkmn_engine/deterministic.py` (`DeterministicEngine.step`) and `arena/sim.py` |
+| Real battles (the referee) | Self-hosted Pokémon Showdown server; bots connect via `poke-env` |
+| Fast internal battle model for search (validated against Showdown) | `pkmn_engine/deterministic.py` (`DeterministicEngine.step`) and `arena/sim.py` |
 | Opponent agents | `agents/*/agent.py` (all subclass `BaseAgent`) |
-| Web UI | `web/`: render-only. Game rules, data and AI live in Python and are reached through the API; never re-implement them in JavaScript. |
+| Web UI | `web/`: render-only. Battles come from the Showdown server and data/AI from Python; never re-implement battle logic in JavaScript. |
 
-**Legacy names still in the code** (being replaced; don't extend them): `pkmn_engine/daily.py`, `arena/daily_odds.py`, `arena.run --vs-red`, and the "Daily Red" copy in `web/`. PR [#40](https://github.com/aryamantepal/pokemon-stockfish/pull/40) is reshaping the web API from "date → Red" to "trainer + era + level rule + opponent agent".
+**Legacy names still in the code** (being replaced; don't extend them): `pkmn_engine/daily.py`, `arena/daily_odds.py`, `arena.run --vs-red`, and the "Daily Red" copy in `web/`. PR [#40](https://github.com/aryamantepal/pokemon-stockfish/pull/40) (a web API on our own engine) is parked: real battles will run on the Showdown server.
 
 **Adding a trainer:** add `pkmn_engine/data/bosses/<trainer>-<era>.json` (id, trainer, title, avatar, location, `source` citation, `party` with species/level/moves/items, and stat rules), make sure every species and move exists in `dex_gen9.json`, and add a test in `tests/test_bosses.py`.
