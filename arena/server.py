@@ -38,5 +38,6 @@ def server_configuration(host: str, port: int) -> Any:
         )
     return ServerConfiguration(
         websocket_url=f"ws://{host}:{port}/showdown/websocket",
-        authentication_url=f"http://{host}:{port}/action.php?",
+        # Showdown servers verify logins with the main login server, as in poke-env's own configs
+        authentication_url="https://play.pokemonshowdown.com/action.php?",
     )

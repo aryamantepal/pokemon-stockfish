@@ -101,7 +101,8 @@ class HeuristicBot(BaseAgent):
             if not move_info:
                 continue
 
-            # Expected damage counts misses; the guaranteed-KO check uses the lowest roll
+            # Expected damage counts misses. The KO check scales it to the lowest roll (accuracy
+            # included, as before the damage formulas were unified)
             expected_dmg = calculate_damage(active, opp, move_info, state.field.weather) * move_info.accuracy
             dmg_fraction = expected_dmg / max(1.0, opp.current_hp)
 

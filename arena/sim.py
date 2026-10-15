@@ -133,7 +133,7 @@ class BattleSimulator:
         }
         active = {1: teams[1][0], 2: teams[2][0]}
         tera_used = {1: False, 2: False}
-        field = BattleField()
+        fields = {1: BattleField(), 2: BattleField()}  # each side's own view
         turn = 0
 
         proto = ProtocolLog(
@@ -152,7 +152,7 @@ class BattleSimulator:
                 team=teams[pid],
                 opponent_active=opp,
                 opponent_revealed_team=[p for p in teams[3 - pid] if p.species == opp.species],
-                field=field,
+                field=fields[pid],
                 can_terastallize=not force_switch and not tera_used[pid],
                 force_switch=force_switch,
             )
@@ -199,7 +199,7 @@ class BattleSimulator:
                         tera_used[pid] = True
                         proto.terastallize(side, attacker)
 
-                    damage = self.engine.attack(attacker, defender, move, field.weather)
+                    damage = self.engine.attack(attacker, defender, move, fields[1].weather)
                     if damage is None:
                         proto.miss(side, attacker, move.name, target_side, defender)
                         continue

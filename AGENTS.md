@@ -101,14 +101,14 @@ We maintain progressive versions of the reference engine so agents have clear mi
 
 ### LLM League reference: `ChampBot` (LLM-guided minimax, planned)
 * **Mechanisms:** PokéChamp-style depth-limited minimax where an LLM proposes candidate actions, predicts opponent actions, and scores leaf positions, grounded by the engine's damage calculator and one-step "turns to KO" lookahead.
-* **Goals:** beat PokéChamp's published results while staying inside the LLM League clock. Fix its known weaknesses: timeouts, over-switching, stall/chip-damage blind spots, and static opponent modelling (use `BeliefState` + usage stats).
+* **Goals:** beat PokéChamp's published results while staying inside the LLM League clock. Fix its known weaknesses: timeouts, over-switching, stall/chip-damage blind spots, and static opponent modelling (track beliefs as described in *Hidden Information* below, plus usage stats).
 * **Target:** first measured against the CPU-League tiers on real Showdown (Gen 9 OU), then on the PokéAgent ladder.
 
 ---
 
 ## 🕵️ Hidden Information & Belief Tracking
 
-In competitive Pokémon, the opponent's full team, movesets, EVs, and held items are concealed until revealed. Advanced agents are encouraged to maintain a **Bayesian Belief State**:
+In competitive Pokémon, the opponent's full team, movesets, EVs, and held items are concealed until revealed. Advanced agents are encouraged to maintain a **Bayesian Belief State**. The repo does not ship one yet; this is the suggested shape:
 
 ```python
 class BeliefState:
