@@ -30,11 +30,6 @@ DEFAULT_FORMAT = "[Gen 9] Pokémon Stockfish Arena"
 REPLAY_EMBED_URL = "https://play.pokemonshowdown.com/js/replay-embed.js"
 
 
-def to_showdown_id(name: str) -> str:
-    """Showdown's ``toID``: lowercase alphanumerics only ("Mr. Mime" -> "mrmime")."""
-    return re.sub(r"[^a-z0-9]", "", name.lower())
-
-
 def showdown_species(name: str) -> str:
     """Maps an engine species label to the real Showdown species name."""
     return _VARIANT_SUFFIX.sub("", _OWNER_PREFIX.sub("", name.strip()))

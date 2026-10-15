@@ -37,7 +37,6 @@ class AgentForfeit(Exception):
     def __init__(self, agent: BaseAgent, reason: str):
         super().__init__(f"{agent.name} forfeited: {reason}")
         self.agent = agent
-        self.reason = reason
 
 
 def create_sample_team(prefix: str = "P") -> List[PokemonState]:
