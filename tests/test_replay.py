@@ -5,9 +5,9 @@ import sys
 from agents.random.agent import RandomBot
 from agents.v0_heuristic.agent import HeuristicBot
 from arena.replay import ProtocolLog, render_replay_html, showdown_species, to_showdown_id, write_replay
-from arena.runner import run_red_challenge, run_tournament
+from arena.runner import run_tournament
 from arena.sim import BattleSimulator
-from pkmn_engine.daily import CANDIDATE_POOL, auto_draft, generate_daily_draft_pool, get_boss_team
+from pkmn_engine.bosses import get_boss, list_bosses
 from pkmn_engine.state import PokemonState
 
 HP_RE = re.compile(r"^(?:\d+/\d+(?: \w+)?|0 fnt)$")
@@ -32,7 +32,7 @@ def test_to_showdown_id():
 
 
 def test_all_engine_species_map_to_plain_names():
-    for mon in CANDIDATE_POOL + get_boss_team("red"):
+    for mon in (mon for boss_id in list_bosses() for mon in get_boss(boss_id).team):
         name = showdown_species(mon.species)
         assert re.fullmatch(r"[A-Z][a-z]+", name), (mon.species, name)
 
@@ -116,37 +116,6 @@ def test_run_tournament_writes_replays(tmp_path):
     assert stats.total_matches == 2
     files = sorted(p.name for p in tmp_path.iterdir())
     assert files == ["battle-1.html", "battle-2.html"]
-
-
-def test_run_red_challenge(tmp_path):
-    stats = run_red_challenge(HeuristicBot("Challenger"), matches=2, date_str="2026-10-12", replay_dir=str(tmp_path))
-    assert stats.benchmark_name == "Champion Red"
-    assert stats.challenger_wins + stats.benchmark_wins + stats.draws == 2
-
-    page = (tmp_path / "daily-red-2026-10-12-1.html").read_text(encoding="utf-8")
-    assert "|player|p2|Champion Red|red|" in page
-    assert "|tier|[Gen 9] Daily Red 2026-10-12" in page
-    assert "|teamsize|p2|6" in page
-
-
-def test_auto_draft_picks_six_strongest():
-    pool = generate_daily_draft_pool("2026-10-12")
-    team = auto_draft(pool)
-    assert len(team) == 6
-    score = lambda p: p.stats["hp"] + p.stats["atk"] + p.stats["spa"]
-    assert min(score(p) for p in team) >= max(score(p) for p in pool if p.species not in {t.species for t in team})
-
-
-def test_cli_vs_red_with_replays(tmp_path):
-    result = subprocess.run(
-        [sys.executable, "-m", "arena.run", "--challenger", "v0-heuristic", "--vs-red",
-         "--date", "2026-10-12", "--matches", "1", "--replay-dir", str(tmp_path)],
-        capture_output=True,
-        text=True,
-    )
-    assert result.returncode == 0, result.stderr
-    assert "Champion Red" in result.stdout
-    assert (tmp_path / "daily-red-2026-10-12-1.html").exists()
 
 
 def test_cli_rejects_replays_with_showdown_engine(tmp_path):

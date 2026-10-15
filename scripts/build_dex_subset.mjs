@@ -1,7 +1,6 @@
 // Regenerates pkmn_engine/data/dex_gen9.json from Pokémon Showdown's dex.
-//   npm install @pkmn/dex @pkmn/data && node scripts/build_dex_subset.mjs
-// Includes every species and move used by the boss teams and the draft pool,
-// and fails if any draft moveset is not Gen 9 legal.
+//   npm install @pkmn/dex && node scripts/build_dex_subset.mjs
+// Includes every species and move used by the trainer lineups in data/bosses/.
 import fs from 'fs';
 import path from 'path';
 import {fileURLToPath} from 'url';
@@ -9,7 +8,6 @@ import {createRequire} from 'module';
 
 const require = createRequire(import.meta.url);
 const {Dex} = require('@pkmn/dex');
-const {Generations} = require('@pkmn/data');
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dataDir = path.join(root, 'pkmn_engine', 'data');
@@ -18,15 +16,6 @@ const readJson = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const sets = [];
 for (const f of fs.readdirSync(path.join(dataDir, 'bosses')).filter(f => f.endsWith('.json'))) {
   sets.push(...readJson(path.join(dataDir, 'bosses', f)).party);
-}
-const pool = readJson(path.join(dataDir, 'draft_pool.json')).pool;
-sets.push(...pool);
-
-const gen = new Generations(Dex).get(9);
-for (const {species, moves} of pool) {
-  for (const move of moves) {
-    if (!(await gen.learnsets.canLearn(species, move))) throw new Error(`${species} cannot learn ${move} in Gen 9`);
-  }
 }
 
 const dex = Dex.forGen(9);

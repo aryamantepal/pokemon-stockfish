@@ -24,7 +24,6 @@ _OWNER_PREFIX = re.compile(r"^(?:Red's\s+|Red-|P\d+-)", re.IGNORECASE)
 _VARIANT_SUFFIX = re.compile(r"-Alt$", re.IGNORECASE)
 
 DEFAULT_AVATARS = ("scientist", "scientistf")
-BOSS_AVATARS = {"red": "red"}
 
 DEFAULT_FORMAT = "[Gen 9] Pokémon Stockfish Arena"
 REPLAY_EMBED_URL = "https://play.pokemonshowdown.com/js/replay-embed.js"

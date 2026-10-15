@@ -3,7 +3,6 @@ import time
 
 from agents.max_power.agent import MaxPowerBot
 from agents.v0_heuristic.agent import HeuristicBot
-from arena.daily_odds import calculate_daily_odds
 from arena.runner import TimedAgentWrapper, run_tournament
 from arena.sim import AgentForfeit, BattleSimulator
 from pkmn_engine.action import Action
@@ -159,12 +158,6 @@ def test_agent_exceptions_are_logged(caplog):
     assert act.choice == "struggle"
     assert timed.error_count == 1
     assert "boom" in caplog.text
-
-
-def test_daily_odds_are_deterministic_per_date():
-    a = calculate_daily_odds("2026-10-11", matches=4)
-    b = calculate_daily_odds("2026-10-11", matches=4)
-    assert (a.wins, a.avg_turns) == (b.wins, b.avg_turns)
 
 
 def _switch_state():

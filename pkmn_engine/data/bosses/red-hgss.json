@@ -27,10 +27,9 @@
   "battle": {
     "ivs": 31,
     "evs": "focused",
-    "nature": "neutral",
-    "draft_level": 88
+    "nature": "neutral"
   },
-  "notes": "Natures in HGSS come from a seeded PID algorithm and are approximated as neutral until reproduced. Bag items are not modelled yet. Daily Red battles use the 'battle' block (perfect IVs and focused EVs on the canonical sets); 'canonical_stats' records the game's own values.",
+  "notes": "Natures in HGSS come from a seeded PID algorithm and are approximated as neutral until reproduced. Bag items are not modelled yet. Battles use the 'battle' block (perfect IVs and focused EVs on the canonical sets); 'canonical_stats' records the game's own values.",
   "party": [
     {"species": "Pikachu", "level": 88, "item": "Light Ball", "moves": [ "Volt Tackle", "Iron Tail", "Quick Attack", "Thunderbolt" ]},
     {"species": "Lapras", "level": 80, "item": null, "moves": [ "Blizzard", "Brine", "Psychic", "Body Slam" ]},
