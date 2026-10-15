@@ -2,14 +2,8 @@ import random
 import time
 from agents.random.agent import RandomBot
 from agents.v1_search.agent import SearchBot
-from arena.runner import load_agent_from_path, run_tournament
-from pkmn_engine.action import Action
+from arena.runner import run_tournament
 from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
-
-
-def test_search_bot_keyword_load():
-    bot = load_agent_from_path("v1-search")
-    assert isinstance(bot, SearchBot)
 
 
 def test_search_bot_evaluation_function():

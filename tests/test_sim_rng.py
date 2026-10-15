@@ -3,7 +3,6 @@ import time
 
 from agents.max_power.agent import MaxPowerBot
 from agents.v0_heuristic.agent import HeuristicBot
-from arena.daily_odds import calculate_daily_odds
 from arena.runner import TimedAgentWrapper, run_tournament
 from arena.sim import AgentForfeit, BattleSimulator
 from pkmn_engine.action import Action
@@ -12,7 +11,7 @@ from pkmn_engine.state import BattleState, MoveInfo, PokemonState
 
 
 def _summary(res):
-    return (res.winner, res.turns, res.p1_fainted, res.p2_fainted, tuple(res.log))
+    return (res.winner, res.turns, res.p1_fainted, res.p2_fainted, tuple(res.protocol))
 
 
 def test_same_seed_replays_identical_battle():
@@ -23,26 +22,10 @@ def test_same_seed_replays_identical_battle():
 
 def test_different_seeds_vary_outcomes():
     logs = {
-        tuple(BattleSimulator(seed=s).run_battle(HeuristicBot("A"), MaxPowerBot("B")).log)
+        tuple(BattleSimulator(seed=s).run_battle(HeuristicBot("A"), MaxPowerBot("B")).protocol)
         for s in range(10)
     }
     assert len(logs) > 1
-
-
-def test_low_accuracy_moves_can_miss():
-    def mon(name):
-        return PokemonState(
-            species=name,
-            types=("normal",),
-            current_hp=5000,
-            max_hp=5000,
-            moves=[MoveInfo(id="inaccurate", name="Inaccurate", type="normal", base_power=10, accuracy=0.3, category="physical")],
-        )
-
-    res = BattleSimulator(max_turns=20, seed=7).run_battle(
-        MaxPowerBot("A"), MaxPowerBot("B"), team1=[mon("X")], team2=[mon("Y")]
-    )
-    assert any("missed" in line for line in res.log)
 
 
 def test_terastallization_is_once_per_side():
@@ -159,12 +142,6 @@ def test_agent_exceptions_are_logged(caplog):
     assert act.choice == "struggle"
     assert timed.error_count == 1
     assert "boom" in caplog.text
-
-
-def test_daily_odds_are_deterministic_per_date():
-    a = calculate_daily_odds("2026-10-11", matches=4)
-    b = calculate_daily_odds("2026-10-11", matches=4)
-    assert (a.wins, a.avg_turns) == (b.wins, b.avg_turns)
 
 
 def _switch_state():

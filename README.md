@@ -42,7 +42,7 @@ Pokémon is an imperfect-information, simultaneous-turn, stochastic game with ma
 | Champion *(planned)* | `ChampBot` | LLM-guided minimax (LLM League reference agent) |
 
 ### 2. The Agent Benchmark ("Defeat the Bot")
-- **Standardized API:** Anyone can submit an agent conforming to a clean, decoupled `Agent` interface.
+- **Standardized API:** Anyone can submit an agent conforming to a clean, decoupled `BaseAgent` interface.
 - **Two leagues:** a **CPU League** (500 ms per decision, 2 vCPU, 4 GB RAM, no network) that rewards algorithmic quality, and an **LLM League** (60 s per decision, any model or API, disclose what you used) for language-model agents.
 - **Reference LLM agent:** a PokéChamp-style LLM-guided minimax agent (`ChampBot`, planned) that aims to set the bar for the LLM League.
 - **Leagues & Leaderboards:**
@@ -65,8 +65,6 @@ Pokémon is an imperfect-information, simultaneous-turn, stochastic game with ma
 | Self-hosted Showdown server + bots playing real battles on it (`scripts/setup_showdown.sh`, `python -m arena.round_robin`) | ✅ First baselines in [`docs/showdown-baselines.md`](docs/showdown-baselines.md) |
 | ChampBot (LLM-guided minimax reference agent) | 📋 Planned |
 | Public Arena site, human play, connect-your-bot, leaderboard | 📋 Planned (the prototype web API in [#40](https://github.com/aryamantepal/pokemon-stockfish/pull/40) is parked) |
-
-> **Legacy naming:** some code still says "Daily Red" / "daily" (`pkmn_engine/daily.py`, `arena/daily_odds.py`, `--vs-red`, the current `web/` UI). That was an earlier daily-puzzle prototype and is being replaced; don't extend it.
 
 ---
 
@@ -92,9 +90,9 @@ Each battle uses the benchmark rules: a 500 ms deadline per decision, and forfei
 Agents implement a standard interface that receives the current battle state and returns an action.
 
 ```python
-from pkmn_engine import Agent, BattleState, Action
+from pkmn_engine import BaseAgent, BattleState, Action
 
-class MyCustomAgent(Agent):
+class MyCustomAgent(BaseAgent):
     def __init__(self, name: str = "PikaBot"):
         super().__init__(name=name)
 

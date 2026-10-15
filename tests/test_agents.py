@@ -1,7 +1,6 @@
 import time
 from agents.random.agent import RandomBot
 from agents.v0_heuristic.agent import HeuristicBot
-from pkmn_engine.action import ActionType
 from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
 
 

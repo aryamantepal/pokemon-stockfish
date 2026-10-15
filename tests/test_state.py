@@ -1,4 +1,3 @@
-from pkmn_engine.action import ActionType
 from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
 
 

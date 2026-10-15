@@ -1,9 +1,15 @@
-"""Damage calculation approximations for Gen 9 battle evaluations."""
+"""The damage and speed formulas shared by the fast sim, its lookahead engine and the bots."""
 
+from __future__ import annotations
+
+import random
 from typing import Optional
 
 from pkmn_engine.data.type_chart import get_type_multiplier
 from pkmn_engine.state import MoveInfo, PokemonState
+
+MIN_ROLL = 0.85
+AVG_ROLL = 0.925  # mean of the uniform 0.85-1.00 damage roll
 
 
 def calculate_stat_with_boost(base_stat: int, boost: int) -> float:
@@ -16,87 +22,53 @@ def calculate_stat_with_boost(base_stat: int, boost: int) -> float:
     return base_stat * multiplier
 
 
-def calculate_expected_damage(
+def effective_speed(pokemon: PokemonState) -> float:
+    """Speed after stat stages and paralysis."""
+    speed = calculate_stat_with_boost(pokemon.stats.get("spe", 100), pokemon.boosts.get("spe", 0))
+    return speed * 0.5 if pokemon.status == "par" else speed
+
+
+def calculate_damage(
     attacker: PokemonState,
     defender: PokemonState,
     move: MoveInfo,
     weather: Optional[str] = None,
+    rng: Optional[random.Random] = None,
 ) -> float:
-    """Compute expected damage dealt by move against defender in HP points.
+    """HP one hit of ``move`` takes off ``defender`` if it lands (Showdown's formula, simplified).
 
-    Uses standard Pokémon Showdown damage formula with average RNG roll (0.925).
+    Without ``rng`` this is the expected damage (average roll). With ``rng`` the roll is
+    drawn from it, as the fast sim does. Status moves and immunities deal 0 and draw no
+    roll; any other hit deals at least 1. Accuracy is not applied.
     """
     if move.category == "status" or move.base_power <= 0:
         return 0.0
 
-    # Attacking and Defending stats
     if move.category == "physical":
-        atk_stat = attacker.stats.get("atk", 100)
-        atk_boost = attacker.boosts.get("atk", 0)
-        def_stat = defender.stats.get("def", 100)
-        def_boost = defender.boosts.get("def", 0)
-    else:  # special
-        atk_stat = attacker.stats.get("spa", 100)
-        atk_boost = attacker.boosts.get("spa", 0)
-        def_stat = defender.stats.get("spd", 100)
-        def_boost = defender.boosts.get("spd", 0)
+        atk, defense = "atk", "def"
+    else:
+        atk, defense = "spa", "spd"
+    effective_atk = calculate_stat_with_boost(attacker.stats.get(atk, 100), attacker.boosts.get(atk, 0))
+    effective_def = max(1.0, calculate_stat_with_boost(defender.stats.get(defense, 100), defender.boosts.get(defense, 0)))
 
-    effective_atk = calculate_stat_with_boost(atk_stat, atk_boost)
-    effective_def = calculate_stat_with_boost(def_stat, def_boost)
-    effective_def = max(1.0, effective_def)
-
-    # Base damage
     level = attacker.level
     base = ((((2 * level / 5) + 2) * move.base_power * effective_atk / effective_def) / 50) + 2
 
-    # STAB (Same Type Attack Bonus)
     move_type = move.type.lower()
-    attacker_types = [t.lower() for t in attacker.effective_types]
-    if move_type in attacker_types:
-        stab = 1.5
-    else:
-        stab = 1.0
+    stab = 1.5 if move_type in attacker.effective_types else 1.0
 
-    # Type effectiveness
     type_mult = get_type_multiplier(move_type, defender.effective_types)
     if type_mult == 0.0:
         return 0.0
 
-    # Burn reduction for physical attacks
-    burn_mult = 1.0
-    if attacker.status == "brn" and move.category == "physical":
-        burn_mult = 0.5
+    burn_mult = 0.5 if (attacker.status == "brn" and move.category == "physical") else 1.0
 
-    # Weather multiplier
     weather_mult = 1.0
-    if weather:
-        w = weather.lower()
-        if "sun" in w:
-            if move_type == "fire":
-                weather_mult = 1.5
-            elif move_type == "water":
-                weather_mult = 0.5
-        elif "rain" in w:
-            if move_type == "water":
-                weather_mult = 1.5
-            elif move_type == "fire":
-                weather_mult = 0.5
+    w = (weather or "").lower()
+    if "sun" in w:
+        weather_mult = {"fire": 1.5, "water": 0.5}.get(move_type, 1.0)
+    elif "rain" in w:
+        weather_mult = {"water": 1.5, "fire": 0.5}.get(move_type, 1.0)
 
-    # Average damage roll (0.925 average across 0.85 - 1.00)
-    avg_roll = 0.925
-    accuracy = min(1.0, max(0.1, move.accuracy))
-
-    damage = base * stab * type_mult * burn_mult * weather_mult * avg_roll * accuracy
-    return max(1.0, damage)
-
-
-def is_guaranteed_ko(
-    attacker: PokemonState,
-    defender: PokemonState,
-    move: MoveInfo,
-    weather: Optional[str] = None,
-) -> bool:
-    """Check if move is guaranteed to knock out defender even on the lowest damage roll (0.85)."""
-    expected = calculate_expected_damage(attacker, defender, move, weather)
-    min_damage = expected * (0.85 / 0.925)
-    return min_damage >= defender.current_hp
+    roll = rng.uniform(MIN_ROLL, 1.00) if rng is not None else AVG_ROLL
+    return max(1.0, base * stab * type_mult * burn_mult * weather_mult * roll)

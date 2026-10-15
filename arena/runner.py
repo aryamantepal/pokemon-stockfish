@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import copy
-import datetime
 import importlib.util
 import logging
 import random
@@ -19,7 +18,7 @@ from tabulate import tabulate
 from pkmn_engine.action import Action
 from pkmn_engine.agent import BaseAgent
 from pkmn_engine.state import BattleState
-from arena.replay import BOSS_AVATARS, write_replay
+from arena.replay import write_replay
 from arena.sim import AgentForfeit, BattleSimulator, MatchResult
 
 logger = logging.getLogger(__name__)
@@ -279,48 +278,6 @@ def run_tournament(
     return _summarize(timed_challenger, benchmark.name, results)
 
 
-def run_red_challenge(
-    challenger: BaseAgent,
-    matches: int = 10,
-    date_str: Optional[str] = None,
-    replay_dir: Optional[str] = None,
-    seed: Optional[int] = None,
-) -> ArenaStatistics:
-    """Daily Red: challenger auto-drafts from the day's pool and battles Champion Red's team."""
-    from agents.v0_heuristic.agent import HeuristicBot
-    from pkmn_engine.daily import auto_draft, generate_daily_draft_pool, get_boss_team
-
-    date_str = date_str or datetime.date.today().isoformat()
-    drafted_team = auto_draft(generate_daily_draft_pool(date_str))
-    boss_team = get_boss_team("red")
-
-    sim = BattleSimulator(max_turns=100, seed=seed)
-    timed_challenger = TimedAgentWrapper(challenger, timeout_seconds=0.500, seed=seed)
-    red = HeuristicBot(name="Champion Red")
-
-    results: List[MatchResult] = []
-    for i in range(matches):
-        battle_id = f"daily-red-{date_str}-{i+1}"
-        battle_format = f"[Gen 9] Daily Red {date_str}"
-        res = sim.run_battle(
-            timed_challenger,
-            red,
-            team1=copy.deepcopy(drafted_team),
-            team2=copy.deepcopy(boss_team),
-            battle_id=battle_id,
-            p2_avatar=BOSS_AVATARS["red"],
-            battle_format=battle_format,
-        )
-        results.append(res)
-        if replay_dir:
-            write_replay(
-                replay_dir, battle_id, res.protocol, timed_challenger.name, red.name,
-                battle_format=battle_format,
-            )
-
-    return _summarize(timed_challenger, red.name, results)
-
-
 def showdown_username(agent_name: str, tag: str) -> str:
     """A valid, collision-resistant Showdown username (letters/digits, at most 18 chars)."""
     base = "".join(c for c in agent_name if c.isalnum())[:12] or "Agent"
@@ -364,15 +321,12 @@ def run_showdown_tournament(
 
     from poke_env import AccountConfiguration
 
-    from arena.server import ShowdownServerManager
+    from arena.server import server_configuration
     from pkmn_engine.agent import PokeEnvAgentAdapter
 
     if is_fixed_team_format(battle_format) and not (challenger_team and benchmark_team):
         raise ValueError(f"{battle_format} needs a team for both sides (Showdown export format)")
-
-    server = ShowdownServerManager(host=server_host, port=server_port)
-    server.check_or_raise()
-    server_config = server.get_server_configuration()
+    server_config = server_configuration(server_host, server_port)
 
     tag = uuid.uuid4().hex[:4]
     adapters = []
