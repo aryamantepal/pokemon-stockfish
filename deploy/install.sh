@@ -29,6 +29,7 @@ fi
 id arena >/dev/null 2>&1 || useradd --system --home-dir /var/lib/arena --shell /usr/sbin/nologin arena
 install -d -o arena -g arena /var/lib/arena
 chown root:root /opt/arena
+find /opt/arena -mindepth 1 -maxdepth 1 ! -name .venv ! -name .showdown ! -name .showdown-client -exec chown -R root:root {} +
 for d in .venv .showdown .showdown-client; do install -d -o arena -g arena "$d"; done
 as_arena() { sudo -u arena HOME=/var/lib/arena "$@"; }
 
