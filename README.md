@@ -127,4 +127,6 @@ See [AGENTS.md](AGENTS.md) for full submission guidelines, evaluation criteria, 
 
 ## 📜 License
 
-MIT License. See `LICENSE` for details.
+MIT License. See [`LICENSE`](LICENSE) for details.
+
+Third-party data, dependencies and the Pokémon trademark disclaimer are listed in [`NOTICE.md`](NOTICE.md). This is an unofficial, non-commercial fan project, not affiliated with or endorsed by Nintendo, Game Freak or Creatures Inc.
