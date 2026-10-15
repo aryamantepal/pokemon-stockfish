@@ -1,51 +1,72 @@
-# Pokémon Stockfish & Daily Red 🔴
+# Pokémon Stockfish Arena ⚔️
 
-> An open-source Pokémon Showdown engine benchmark, competition platform, and daily puzzle challenge.
+> An open-source Pokémon battle engine, AI benchmark, and arena where you take on famous trainers and the bots that play them.
 
-Pokémon is an imperfect-information, simultaneous-turn, stochastic game with massive state complexity (abilities, items, switching, predictions). **Pokémon Stockfish** aims to be the reference evaluation engine and competition benchmark for Pokémon Showdown AI, paired with **Daily Red**, a daily browser-based challenge mode where players and bots face iconic champions under deterministic daily conditions.
+Pokémon is an imperfect-information, simultaneous-turn, stochastic game with massive state complexity (abilities, items, switching, predictions). **Pokémon Stockfish** aims to be the reference evaluation engine and competition benchmark for Pokémon AI. The **Arena** puts that engine in front of people: pick a famous trainer's prime lineup, pick which bot plays it, build your own team, and battle.
 
 ---
 
 ## 🏗️ System Architecture
 
 ```text
-                     ┌────────────────────────────────┐
-                     │   Core Pokémon Engine / Bot    │
-                     │  (Search + Damage Calc + Sim)  │
-                     └───────────────┬────────────────┘
-                                     │
-           ┌─────────────────────────┴─────────────────────────┐
-           ▼                                                   ▼
-┌───────────────────────────────┐               ┌───────────────────────────────┐
-│       "Daily Red" Mode        │               │   "Pokémon Stockfish" Arena   │
-│       (Browser / Humans)      │               │     (AI Benchmark Ladder)     │
-├───────────────────────────────┤               ├───────────────────────────────┤
-│ • Daily Seeded Champion fight │               │ • Standardized Agent API      │
-│ • Draft 6 of 12 Pokémon       │               │ • Fixed compute budget        │
-│ • Win rate odds & difficulty  │               │ • Simultaneous-turn MCTS / RL │
-│ • Wordle-style share cards    │               │ • Automated ELO tournament    │
-└───────────────────────────────┘               └───────────────────────────────┘
+  Human (browser) ──────┐                                  ┌── ChampBot & reference bots
+  via the Arena site    │     ┌──────────────────────────┐ │   (log in, accept challenges)
+                        ├────►│  Arena Showdown server   │◄┤
+  Submitted bot ────────┘     │  (self-hosted Pokémon    │ └── Leaderboard
+  (runs on the submitter's    │   Showdown: the referee, │     ("who beat ChampBot")
+   machine, via poke-env)     │   full real mechanics)   │
+                              └──────────────────────────┘
 ```
+
+- **Referee:** a self-hosted [Pokémon Showdown](https://github.com/smogon/pokemon-showdown) server runs every real battle with the full game rules.
+- **The brain:** ChampBot and the reference bots in `agents/`. Our Python engine (`pkmn_engine/`) is their **fast internal model** for searching ahead, validated against Showdown. It is not the referee.
+- **Challengers:** humans play from the Arena site, and bots connect from their own machines with [`poke-env`](https://github.com/hsahovic/poke-env), so no third-party code runs on Arena infrastructure.
 
 ---
 
 ## 🌟 Key Features
 
-### 1. Daily Red (Daily Challenge Mode)
-- **Face the Boss:** Battle Red’s (or rotating champions like Cynthia/Steven) fixed endgame team once a day with a randomly generated draft.
-- **Draft 6 of 12:** Pick 6 out of 12 rolled Pokémon to mitigate pure RNG and reward team-building strategy.
-- **Engine-Calculated Difficulty Rating:** Run 10,000 engine vs. boss simulations at midnight to publish the day's predicted win rate (e.g. *"Today's Odds: 14% — Brutal"*).
-- **Wordle-Style Share Cards:** Spoiler-free emoji recaps showcasing turns taken, casualties, and difficulty.
-- **Engine Ghost Replays:** Review the seed to see how the Stockfish reference agent would have navigated each turn.
+### 1. Play the Arena (vs. famous trainers)
+- **Trainer roster:** Battle iconic trainers (Red, Cynthia, Ash, Steven, Lance, …), each with their **prime lineup** taken from the games/anime and cited in the data.
+- **Era lineups:** The same trainer across eras, e.g. Red in Gen 1 vs. HGSS Mt. Silver, or Ash in Kanto vs. Alola vs. World Champion.
+- **Level rules:** Canon levels as they appear in the source, or everyone at a flat Lv. 50 / Lv. 100 for a fair fight.
+- **Difficulty = opponent bot:** Choose which agent pilots the trainer's team, from the benchmark tiers below (Random → MaxPower → Heuristic → Search → future Neural bots). Any submitted agent can become an opponent.
+- **Build your team:** Pick any 6 Pokémon from the pool.
 
-### 2. The Benchmark Competition ("Defeat the Bot")
+| Difficulty | Opponent agent | Notes |
+|---|---|---|
+| Easy | `RandomBot` | Random legal moves |
+| Normal | `MaxPowerBot` | Always picks the strongest-looking move |
+| Hard | `HeuristicBot` (v0) | Damage calc, type matchups, KO checks, defensive switching |
+| Expert | `SearchBot` (v1) | Lookahead search over both sides' actions |
+| Champion *(planned)* | `ChampBot` | LLM-guided minimax (LLM League reference agent) |
+
+### 2. The Agent Benchmark ("Defeat the Bot")
 - **Standardized API:** Anyone can submit an agent conforming to a clean, decoupled `Agent` interface.
-- **Strict Compute Limits:** e.g., max 500ms per decision, 2 vCPU cores, 4 GB RAM, no internet access during battle. Levels the playing field and emphasizes algorithmic quality over brute-force compute.
+- **Two leagues:** a **CPU League** (500 ms per decision, 2 vCPU, 4 GB RAM, no network) that rewards algorithmic quality, and an **LLM League** (60 s per decision, any model or API, disclose what you used) for language-model agents.
+- **Reference LLM agent:** a PokéChamp-style LLM-guided minimax agent (`ChampBot`, planned) that aims to set the bar for the LLM League.
 - **Leagues & Leaderboards:**
   - 🧠 Classical Search & Heuristics (Minimax, Expectimax)
   - 🎲 Monte Carlo Tree Search (MCTS / Simultaneous-move matrix solvers)
   - 🤖 Neural & Reinforcement Learning (Self-play, value networks)
   - 🔀 Hybrid & Bayesian Opponent-Modeling Agents
+- **Prior art:** reference agents are calibrated against [PokéChamp](https://arxiv.org/abs/2503.04094) and the [PokéAgent Challenge](https://pokeagentchallenge.com/); see *Prior Art & References* in [AGENTS.md](AGENTS.md).
+
+---
+
+## 🧭 Project Status
+
+| Area | State |
+|---|---|
+| Engine, damage calc, seeded fast sim, replays | ✅ On `main` |
+| Benchmark CLI (`python -m arena.run`, `--seed`, `--replay-dir`) | ✅ On `main` |
+| Bots: Random, MaxPower, Heuristic (v0), Search (v1) | ✅ On `main` |
+| Trainer data: Red (Crystal, HGSS) in `pkmn_engine/data/bosses/` | ✅ On `main`; more trainers needed |
+| Self-hosted Showdown server + bots playing real battles on it | 🚧 Next up |
+| ChampBot (LLM-guided minimax reference agent) | 📋 Planned |
+| Public Arena site, human play, connect-your-bot, leaderboard | 📋 Planned (the prototype web API in [#40](https://github.com/aryamantepal/pokemon-stockfish/pull/40) is parked) |
+
+> **Legacy naming:** some code still says "Daily Red" / "daily" (`pkmn_engine/daily.py`, `arena/daily_odds.py`, `--vs-red`, the current `web/` UI). That was an earlier daily-puzzle prototype and is being replaced; don't extend it.
 
 ---
 
@@ -83,8 +104,8 @@ See [AGENTS.md](AGENTS.md) for full submission guidelines, evaluation criteria, 
   - `RandomBot`: Baseline lower bound.
   - `HeuristicBot (v0)`: Damage calculation, type matchups, speed tiers, KO priority.
   - `SearchBot (v1)`: Expectimax / Simultaneous-move MCTS with heuristic leaf evaluation.
-- [ ] **Phase 2: Daily Red MVP:** Web-based simulator for the daily Red battle, seed generator, and draft system.
-- [ ] **Phase 3: Automated Ladder & Submissions:** Dockerized runner evaluating submitted agents in a round-robin tournament against the benchmark engine.
+- [ ] **Phase 2: Arena MVP:** Web app with a trainer roster (prime lineups, era lineups, level rules), a team builder (any 6), and a choice of opponent bot as the difficulty.
+- [ ] **Phase 3: Automated Ladder & Submissions:** Dockerized runner evaluating submitted agents in a round-robin tournament against the benchmark engine; submitted agents selectable as Arena opponents.
 - [ ] **Phase 4: Value Network & Self-Play (v2/v3):** Neural evaluation model ($P(\text{win} \mid \text{state})$) trained via self-play.
 
 ---
