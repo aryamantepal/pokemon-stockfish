@@ -99,6 +99,17 @@ def main() -> None:
     team_args = (args.team, args.challenger_team, args.benchmark_team)
     if any(team_args) and args.engine != "showdown":
         parser.error("--team/--challenger-team/--benchmark-team are only supported with --engine showdown")
+    if args.engine == "showdown":
+        from arena.runner import is_fixed_team_format
+        from arena.server import parse_server_address
+        if is_fixed_team_format(args.format) and not (
+            (args.challenger_team or args.team) and (args.benchmark_team or args.team)
+        ):
+            parser.error(f"{args.format} needs a team for both sides: pass --team (or --challenger-team and --benchmark-team)")
+        try:
+            parse_server_address(args.server)
+        except ValueError as e:
+            parser.error(str(e))
 
     opponent = "Champion Red" if args.vs_red else args.benchmark
     print(f"🚀 Initializing arena: Challenger '{args.challenger}' vs Benchmark '{opponent}'")
@@ -121,14 +132,15 @@ def main() -> None:
         )
     elif args.engine == "showdown":
         from arena.runner import load_team, run_showdown_tournament
-        host, _, port = args.server.rpartition(":")
+        from arena.server import parse_server_address
+        host, port = parse_server_address(args.server)
         stats = run_showdown_tournament(
             challenger=challenger_agent,
             benchmark=benchmark_agent,
             matches=args.matches,
             battle_format=args.format,
-            server_host=host or "localhost",
-            server_port=int(port),
+            server_host=host,
+            server_port=port,
             challenger_team=load_team(args.challenger_team or args.team),
             benchmark_team=load_team(args.benchmark_team or args.team),
         )

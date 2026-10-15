@@ -39,6 +39,13 @@ class ArenaStatistics:
     challenger_forfeits: int = 0
     benchmark_timeouts: int = 0
     benchmark_forfeits: int = 0
+    # Showdown only: illegal choices (replaced by a random legal move), agent exceptions,
+    # and battles abandoned after battle_timeout_seconds
+    challenger_invalid_actions: int = 0
+    challenger_errors: int = 0
+    benchmark_invalid_actions: int = 0
+    benchmark_errors: int = 0
+    stalled_battles: int = 0
 
     @property
     def challenger_win_rate(self) -> float:
@@ -327,6 +334,11 @@ def load_team(path: Optional[str]) -> Optional[str]:
     return Path(path).read_text(encoding="utf-8")
 
 
+def is_fixed_team_format(battle_format: str) -> bool:
+    """True for formats where players bring their own team (everything but random battles)."""
+    return "random" not in battle_format.lower()
+
+
 def run_showdown_tournament(
     challenger: BaseAgent,
     benchmark: BaseAgent,
@@ -344,7 +356,8 @@ def run_showdown_tournament(
     Showdown is the referee: it resolves every turn with the real rules. Both agents get
     the same hard deadline / forfeit policy as the fast sim. Fixed-team formats (e.g.
     ``gen9ou``) need ``challenger_team`` and ``benchmark_team`` (Showdown export text).
-    ``battle_timeout_seconds`` bounds each battle so a stuck battle fails loudly instead of hanging.
+    ``battle_timeout_seconds`` bounds each battle: a battle that exceeds it is counted in
+    ``stalled_battles`` and the series stops there, returning the battles completed so far.
     """
     import asyncio
     import uuid
@@ -353,6 +366,9 @@ def run_showdown_tournament(
 
     from arena.server import ShowdownServerManager
     from pkmn_engine.agent import PokeEnvAgentAdapter
+
+    if is_fixed_team_format(battle_format) and not (challenger_team and benchmark_team):
+        raise ValueError(f"{battle_format} needs a team for both sides (Showdown export format)")
 
     server = ShowdownServerManager(host=server_host, port=server_port)
     server.check_or_raise()
@@ -374,17 +390,26 @@ def run_showdown_tournament(
         )
     challenger_adapter, benchmark_adapter = adapters
 
-    async def _play_all() -> None:
+    async def _play_all() -> int:
         # One battle at a time keeps each agent's latency budget honest (no CPU contention)
-        for _ in range(matches):
-            await asyncio.wait_for(
-                challenger_adapter.player.battle_against(benchmark_adapter.player, n_battles=1),
-                timeout=battle_timeout_seconds,
-            )
+        for i in range(matches):
+            try:
+                await asyncio.wait_for(
+                    challenger_adapter.player.battle_against(benchmark_adapter.player, n_battles=1),
+                    timeout=battle_timeout_seconds,
+                )
+            except asyncio.TimeoutError:
+                # The stuck battle still holds both players' battle slots, so stop the series
+                logger.error(
+                    "Battle %d of %s vs %s exceeded %.0fs; stopping this series after %d battles.",
+                    i + 1, challenger.name, benchmark.name, battle_timeout_seconds, i,
+                )
+                return 1
+        return 0
 
-    asyncio.run(_play_all())
+    stalled = asyncio.run(_play_all())
 
-    battles = list(challenger_adapter.player.battles.values())
+    battles = [b for b in challenger_adapter.player.battles.values() if b.finished]
     challenger_wins = sum(1 for b in battles if b.won)
     benchmark_wins = sum(1 for b in battles if b.lost)
     latencies = challenger_adapter.turn_latencies_ms
@@ -401,6 +426,11 @@ def run_showdown_tournament(
         challenger_forfeits=challenger_adapter.forfeit_count,
         benchmark_timeouts=benchmark_adapter.timeout_count,
         benchmark_forfeits=benchmark_adapter.forfeit_count,
+        challenger_invalid_actions=challenger_adapter.invalid_action_count,
+        challenger_errors=challenger_adapter.error_count,
+        benchmark_invalid_actions=benchmark_adapter.invalid_action_count,
+        benchmark_errors=benchmark_adapter.error_count,
+        stalled_battles=stalled,
     )
 
 
@@ -418,7 +448,10 @@ def print_scorecard(stats: ArenaStatistics) -> None:
         ["Avg Decision Latency", f"{stats.avg_challenger_latency_ms:.2f} ms"],
         ["Timeout Violations (>500ms)", stats.challenger_timeouts],
         ["Forfeits", stats.challenger_forfeits],
+        ["Illegal Actions / Agent Errors", f"{stats.challenger_invalid_actions} / {stats.challenger_errors}"],
     ]
+    if stats.stalled_battles:
+        table_data.append(["Stalled Battles (series stopped)", stats.stalled_battles])
 
     print("\n" + "=" * 55)
     print("🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD")

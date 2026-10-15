@@ -119,9 +119,6 @@ class DeterministicEngine:
         """
         st1 = copy.deepcopy(s1)
         st2 = copy.deepcopy(s2)
-        # Server-provided legal actions describe the current turn only, not the successor state
-        st1.available_actions = None
-        st2.available_actions = None
         events: List[str] = []
 
         turn_num = max(st1.turn_number, st2.turn_number) + 1

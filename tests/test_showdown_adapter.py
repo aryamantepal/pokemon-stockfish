@@ -9,8 +9,8 @@ from poke_env.battle import Field, Move, PokemonType, SideCondition, Status, Wea
 from poke_env.player import ForfeitBattleOrder
 
 from arena.round_robin import format_results
-from arena.runner import ArenaStatistics, showdown_username
-from arena.server import is_showdown_running
+from arena.runner import ArenaStatistics, is_fixed_team_format, run_showdown_tournament, showdown_username
+from arena.server import is_showdown_running, parse_server_address
 from pkmn_engine.action import Action
 from pkmn_engine.agent import BaseAgent, PokeEnvAgentAdapter
 from pkmn_engine.state import BattleState, estimate_stat
@@ -119,6 +119,20 @@ def test_legal_actions_come_from_the_server_request():
     assert Action.create_move("dragonclaw") not in legal
 
 
+def test_server_actions_do_not_leak_into_edited_copies():
+    import copy
+
+    state = BattleState.from_poke_env(fake_battle())
+    hypothetical = copy.deepcopy(state)
+    hypothetical.active_pokemon = hypothetical.team[1]  # "what if Iron Valiant were in?"
+
+    legal = hypothetical.get_legal_actions()
+    assert Action.create_move("moonblast") in legal
+    assert Action.create_move("earthquake") not in legal
+    # The unedited copy still uses the server's list
+    assert copy.deepcopy(state).get_legal_actions() == state.get_legal_actions()
+
+
 def test_forced_switch_has_only_switches():
     state = BattleState.from_poke_env(fake_battle(available_moves=[], force_switch=True, can_tera=False))
     assert state.force_switch
@@ -202,7 +216,30 @@ def test_adapter_times_out_then_forfeits():
     second = asyncio.run(adapter.handle_choose_move(battle))
     assert isinstance(second, ForfeitBattleOrder)
     assert adapter.forfeit_count == 1
-    assert adapter.forfeited(battle.battle_tag)
+
+
+def test_parse_server_address():
+    assert parse_server_address("localhost:8000") == ("localhost", 8000)
+    assert parse_server_address("myhost") == ("myhost", 8000)
+    assert parse_server_address(":9000") == ("localhost", 9000)
+    with pytest.raises(ValueError):
+        parse_server_address("myhost:abc")
+
+
+def test_fixed_team_format_requires_teams():
+    from agents.random.agent import RandomBot
+
+    assert is_fixed_team_format("gen9ou") and not is_fixed_team_format("gen9randombattle")
+    with pytest.raises(ValueError, match="needs a team"):
+        run_showdown_tournament(RandomBot(), RandomBot(), matches=1, battle_format="gen9ou")
+
+
+def test_cli_rejects_fixed_team_format_without_team(monkeypatch):
+    from arena import run
+
+    monkeypatch.setattr("sys.argv", ["arena.run", "--engine", "showdown", "--format", "gen9ou", "--challenger", "random"])
+    with pytest.raises(SystemExit):
+        run.main()
 
 
 def test_showdown_username_is_valid():
@@ -220,17 +257,20 @@ def test_round_robin_table_reads_both_directions():
     report = format_results(["a", "b"], {("a", "b"): stats}, "### test")
     assert "| **a** | — | 70% (7/10) |" in report
     assert "| **b** | 30% (3/10) | — |" in report
-    assert "| a | 10 | 7 | 70.0% | 1 | 0 |" in report
-    assert "| b | 10 | 3 | 30.0% | 2 | 0 |" in report
+    assert "| a | 10 | 7 | 70.0% | 1 | 0 | 0 | 0 |" in report
+    assert "| b | 10 | 3 | 30.0% | 2 | 0 | 0 | 0 |" in report
+    assert "stalled" not in report
+
+    stats.stalled_battles = 1
+    assert "1 battle(s) stalled" in format_results(["a", "b"], {("a", "b"): stats}, "### test")
 
 
 @pytest.mark.skipif(not is_showdown_running(), reason="needs a local Showdown server (scripts/setup_showdown.sh)")
 def test_showdown_integration_heuristic_vs_random():
     from agents.random.agent import RandomBot
     from agents.v0_heuristic.agent import HeuristicBot
-    from arena.runner import run_showdown_tournament
-
     stats = run_showdown_tournament(HeuristicBot(), RandomBot(), matches=2, battle_timeout_seconds=120)
     assert stats.total_matches == 2
     assert stats.challenger_wins + stats.benchmark_wins + stats.draws == 2
-    assert stats.challenger_forfeits == 0
+    assert stats.challenger_forfeits == stats.stalled_battles == 0
+    assert stats.challenger_invalid_actions == stats.benchmark_invalid_actions == 0

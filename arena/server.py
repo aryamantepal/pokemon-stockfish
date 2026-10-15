@@ -15,6 +15,16 @@ def is_showdown_running(host: str = "localhost", port: int = 8000, timeout: floa
         return False
 
 
+def parse_server_address(address: str, default_port: int = 8000) -> tuple[str, int]:
+    """Parses 'host', 'host:port' or ':port' into (host, port)."""
+    host, sep, port = address.strip().rpartition(":")
+    if not sep:
+        host, port = address.strip(), str(default_port)
+    if not port.isdigit():
+        raise ValueError(f"Invalid Showdown server address {address!r}; expected host or host:port")
+    return host or "localhost", int(port)
+
+
 class ShowdownServerManager:
     """Manages connections and configuration for a local Pokémon Showdown server."""
 

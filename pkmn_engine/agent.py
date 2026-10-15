@@ -60,7 +60,6 @@ class PokeEnvAgentAdapter:
             reset_timeout_seconds=reset_timeout_seconds,
         )
         self.invalid_action_count = 0
-        self._forfeited: set[str] = set()
         self._started: set[str] = set()
 
         try:
@@ -95,8 +94,9 @@ class PokeEnvAgentAdapter:
     def turn_latencies_ms(self) -> list[float]:
         return self.timed.latencies_ms
 
-    def forfeited(self, battle_tag: str) -> bool:
-        return battle_tag in self._forfeited
+    @property
+    def error_count(self) -> int:
+        return self.timed.error_count
 
     async def handle_choose_move(self, battle: Any) -> Any:
         import asyncio
@@ -111,7 +111,6 @@ class PokeEnvAgentAdapter:
             state = BattleState.from_poke_env(battle)
             action = await asyncio.to_thread(self.timed.choose_action, state)
         except AgentForfeit:
-            self._forfeited.add(battle.battle_tag)
             return ForfeitBattleOrder()
 
         order = self.action_to_order(action, battle)

@@ -13,7 +13,14 @@ import itertools
 import time
 from typing import Dict, List, Optional, Tuple
 
-from arena.runner import ArenaStatistics, load_agent_from_path, load_team, run_showdown_tournament
+from arena.runner import (
+    ArenaStatistics,
+    is_fixed_team_format,
+    load_agent_from_path,
+    load_team,
+    run_showdown_tournament,
+)
+from arena.server import parse_server_address
 
 DEFAULT_AGENTS = ["random", "max-power", "v0-heuristic", "v1-search"]
 
@@ -42,21 +49,30 @@ def format_results(
             cells.append(f"{100.0 * won / max(1, played):.0f}% ({won}/{played})")
         lines.append(f"| **{a}** | " + " | ".join(cells) + " |")
 
-    lines += ["", "| Agent | Games | Wins | Win rate | Timeouts | Forfeits |", "|---|---|---|---|---|---|"]
+    lines += [
+        "",
+        "| Agent | Games | Wins | Win rate | Timeouts | Forfeits | Illegal actions | Agent errors |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
     for a in names:
-        games = wins = 0
-        for (c, b), stats in pairs.items():
-            if a == c:
-                games += stats.total_matches
-                wins += stats.challenger_wins
-            elif a == b:
-                games += stats.total_matches
-                wins += stats.benchmark_wins
-        timeouts = sum(s.challenger_timeouts for (c, _), s in pairs.items() if c == a)
-        timeouts += sum(s.benchmark_timeouts for (_, b), s in pairs.items() if b == a)
-        forfeits = sum(s.challenger_forfeits for (c, _), s in pairs.items() if c == a)
-        forfeits += sum(s.benchmark_forfeits for (_, b), s in pairs.items() if b == a)
-        lines.append(f"| {a} | {games} | {wins} | {100.0 * wins / max(1, games):.1f}% | {timeouts} | {forfeits} |")
+        def total(field: str) -> int:
+            # Sum a per-side counter over every pair the agent played, on whichever side it was
+            return sum(
+                getattr(s, f"challenger_{field}") if c == a else getattr(s, f"benchmark_{field}")
+                for (c, b), s in pairs.items()
+                if a in (c, b)
+            )
+
+        games = sum(s.total_matches for (c, b), s in pairs.items() if a in (c, b))
+        wins = total("wins")
+        lines.append(
+            f"| {a} | {games} | {wins} | {100.0 * wins / max(1, games):.1f}% | {total('timeouts')} "
+            f"| {total('forfeits')} | {total('invalid_actions')} | {total('errors')} |"
+        )
+
+    stalled = sum(s.stalled_battles for s in pairs.values())
+    if stalled:
+        lines += ["", f"⚠️ {stalled} battle(s) stalled; their series stopped early (see games played)."]
     return "\n".join(lines) + "\n"
 
 
@@ -70,7 +86,12 @@ def main(argv: Optional[List[str]] = None) -> None:
     parser.add_argument("--out", default=None, help="Also write the Markdown results to this file.")
     args = parser.parse_args(argv)
 
-    host, _, port = args.server.rpartition(":")
+    if is_fixed_team_format(args.format) and not args.team:
+        parser.error(f"{args.format} needs --team")
+    try:
+        host, port = parse_server_address(args.server)
+    except ValueError as e:
+        parser.error(str(e))
     team = load_team(args.team)
     agents = {name: load_agent_from_path(name) for name in args.agents}
     names = list(agents)
@@ -84,8 +105,8 @@ def main(argv: Optional[List[str]] = None) -> None:
             benchmark=agents[b],
             matches=args.matches,
             battle_format=args.format,
-            server_host=host or "localhost",
-            server_port=int(port),
+            server_host=host,
+            server_port=port,
             challenger_team=team,
             benchmark_team=team,
         )

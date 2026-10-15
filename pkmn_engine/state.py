@@ -89,12 +89,24 @@ class BattleState:
     can_terastallize: bool = False
     force_switch: bool = False
     # Set when the legal options are known exactly (from a live Showdown request);
-    # otherwise they are derived from the team and PP below
+    # otherwise they are derived from the team and PP below. They only apply to the
+    # position they were issued for (see ``_request_key``), so a copied-and-edited
+    # hypothetical state falls back to deriving its own.
     available_actions: Optional[List[Action]] = None
+    available_actions_key: Optional[Tuple[Any, ...]] = None
+
+    def _request_key(self) -> Tuple[Any, ...]:
+        active = self.active_pokemon
+        return (
+            self.turn_number,
+            self.force_switch,
+            active.species if active else None,
+            active.current_hp if active else None,
+        )
 
     def get_legal_actions(self) -> List[Action]:
         """Returns all currently legal actions (moves, switches, terastallization)."""
-        if self.available_actions:
+        if self.available_actions and self.available_actions_key == self._request_key():
             return list(self.available_actions)
 
         actions: List[Action] = []
@@ -148,7 +160,7 @@ class BattleState:
         if opp is not None and opp_active is None:
             opp_active = _pokemon_from_poke_env(opp, own=False)
 
-        weather = next(iter(battle.weather), None) if battle.weather else None
+        weather = next(iter(battle.weather), None)
         terrain = next((f for f in battle.fields if f.name.lower().endswith("_terrain")), None)
         field_state = BattleField(
             weather=_enum_id(weather),
@@ -166,7 +178,7 @@ class BattleState:
         for mon in battle.available_switches:
             available.append(Action.create_switch(mon.species))
 
-        return cls(
+        state = cls(
             battle_id=battle.battle_tag,
             turn_number=battle.turn,
             active_pokemon=active_mon,
@@ -178,6 +190,8 @@ class BattleState:
             force_switch=bool(battle.force_switch),
             available_actions=available or None,
         )
+        state.available_actions_key = state._request_key()
+        return state
 
 
 # Random Battles give every Pokémon 84 EVs and 31 IVs in each stat with a neutral nature
@@ -204,7 +218,7 @@ def _move_from_poke_env(m: Any) -> MoveInfo:
         name=m.id,
         type=m.type.name.lower() if m.type else "normal",
         base_power=m.base_power or 0,
-        accuracy=float(m.accuracy) if m.accuracy is not True else 1.0,
+        accuracy=float(m.accuracy),
         category=m.category.name.lower() if m.category else "physical",
         current_pp=m.current_pp,
         max_pp=m.max_pp,
