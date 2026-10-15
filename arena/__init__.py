@@ -15,7 +15,7 @@ from arena.runner import (
     run_tournament,
 )
 
-from arena.server import ShowdownServerManager, is_showdown_running
+from arena.server import is_showdown_running
 from arena.sim import BattleSimulator, MatchResult
 
 __all__ = [
@@ -31,7 +31,6 @@ __all__ = [
     "write_replay",
     "BattleSimulator",
     "MatchResult",
-    "ShowdownServerManager",
     "is_showdown_running",
     "DailyOddsReport",
     "calculate_daily_odds",
