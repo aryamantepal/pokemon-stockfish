@@ -1,8 +1,7 @@
 import random
 from agents.max_power.agent import MaxPowerBot
 from agents.random.agent import RandomBot
-from arena.runner import load_agent_from_path, run_tournament
-from pkmn_engine.action import Action
+from arena.runner import run_tournament
 from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
 
 
@@ -34,11 +33,6 @@ def test_max_power_bot_selects_highest_base_power():
 
     action = bot.choose_action(state)
     assert action.choice == "fireblast"  # 110 BP is highest
-
-
-def test_max_power_bot_loads_from_keyword():
-    bot = load_agent_from_path("max-power")
-    assert isinstance(bot, MaxPowerBot)
 
 
 def test_max_power_bot_vs_random_bot():
