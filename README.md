@@ -44,10 +44,12 @@ Pokémon is an imperfect-information, simultaneous-turn, stochastic game with ma
 | Normal | `MaxPowerBot` | Always picks the strongest-looking move |
 | Hard | `HeuristicBot` (v0) | Damage calc, type matchups, KO checks, defensive switching |
 | Expert | `SearchBot` (v1) | Lookahead search over both sides' actions |
+| Champion *(planned)* | `ChampBot` | LLM-guided minimax (LLM League reference agent) |
 
 ### 2. The Agent Benchmark ("Defeat the Bot")
 - **Standardized API:** Anyone can submit an agent conforming to a clean, decoupled `Agent` interface.
-- **Strict Compute Limits:** e.g., max 500ms per decision, 2 vCPU cores, 4 GB RAM, no internet access during battle. Levels the playing field and emphasizes algorithmic quality over brute-force compute.
+- **Two leagues:** a **CPU League** (500 ms per decision, 2 vCPU, 4 GB RAM, no network) that rewards algorithmic quality, and an **LLM League** (longer clock, LLM API access) for language-model agents.
+- **Reference LLM agent:** a PokéChamp-style LLM-guided minimax agent (`ChampBot`, planned) that aims to set the bar for the LLM League.
 - **Leagues & Leaderboards:**
   - 🧠 Classical Search & Heuristics (Minimax, Expectimax)
   - 🎲 Monte Carlo Tree Search (MCTS / Simultaneous-move matrix solvers)

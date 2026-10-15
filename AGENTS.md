@@ -12,22 +12,25 @@ Instead of building an unconstrained black-box model, the goal of this benchmark
 
 > **Design an agent that achieves the highest win rate against the Benchmark Agent under strict, reproducible resource constraints.**
 
-To ensure true algorithmic fairness, all bots compete under strict sandboxed resource budgets.
+To keep comparisons fair, agents compete in one of two **leagues**, each with its own sandboxed budget: a **CPU League** for classical, search, RL and small neural agents, and an **LLM League** for agents that call large language models. Results are only ranked against agents in the same league; cross-league exhibition matches are encouraged.
 
 ---
 
 ## ⚙️ Submission Rules & Constraints
 
-| Parameter | Limit |
-|---|---|
-| **Time per Action** | 500 ms hard timeout (default) |
-| **CPU Budget** | 2 vCPU cores |
-| **Memory Budget** | 4 GB RAM |
-| **Network Access** | Completely disabled during battle (`--network none`) |
-| **Model Size Cap** | Max 150 MB weights (must run locally on CPU/quantized) |
-| **Format** | Gen 9 OU (Standard 6v6) / Gen 9 Random Battles / Arena trainer battles (famous trainers' lineups) |
+| Parameter | CPU League | LLM League *(provisional)* |
+|---|---|---|
+| **Time per Action** | 500 ms hard timeout | 60 s per decision |
+| **CPU Budget** | 2 vCPU cores | 2 vCPU cores |
+| **Memory Budget** | 4 GB RAM | 4 GB RAM |
+| **Network Access** | Completely disabled during battle (`--network none`) | LLM API endpoints only (allowlisted); no other network |
+| **Model Size Cap** | Max 150 MB local weights (CPU/quantized) | No cap on the hosted LLM; local weights still max 150 MB |
+| **Disclosure** | — | Model name/version, decoding settings, and average tokens + cost per battle must be reported |
+| **Format** | Gen 9 OU (Standard 6v6) / Gen 9 Random Battles / Arena trainer battles (famous trainers' lineups) | Same |
 
-> ⚠️ **Timeout Policy:** If an agent exceeds 500ms on a turn, the battle harness defaults to a random legal move. Multiple consecutive timeouts result in a forfeit.
+> ⚠️ **Timeout Policy:** If an agent exceeds its league's time budget on a turn, the battle harness defaults to a random legal move. Multiple consecutive timeouts result in a forfeit.
+>
+> The LLM League budget is provisional and will be tuned after the first reference LLM agent is measured. For context, PokéChamp lost about a third of its ladder games to Showdown's 150 s + 15 s/turn clock (see Prior Art).
 
 ---
 
@@ -78,6 +81,8 @@ class BaseAgent(ABC):
 
 We maintain progressive versions of the reference engine so agents have clear milestones to surpass:
 
+> **Expected ELO figures below are unvalidated targets**, not measurements. See *Prior Art & References* for published numbers.
+
 ### Tier 0: `HeuristicBot` (Rule-Based Baseline)
 * **Mechanisms:** Type effectiveness matrices, base speed comparison, expected damage calculations, and KO-range greedy checks.
 * **Switching Logic:** Switches out if current matchup is heavily disfavored (e.g. 4x weakness, wall matchup).
@@ -93,6 +98,11 @@ We maintain progressive versions of the reference engine so agents have clear mi
 * **Mechanisms:** Compact neural network evaluating $P(\text{win} \mid \text{state})$ as the leaf evaluation function in search.
 * **Opponent Modeling:** Bayesian belief tracker predicting unrevealed moves, items, and abilities based on usage statistics.
 * **Expected ELO:** ~1900+
+
+### LLM League reference: `ChampBot` (LLM-guided minimax, planned)
+* **Mechanisms:** PokéChamp-style depth-limited minimax where an LLM proposes candidate actions, predicts opponent actions, and scores leaf positions, grounded by the engine's damage calculator and one-step "turns to KO" lookahead.
+* **Goals:** beat PokéChamp's published results while staying inside the LLM League clock. Fix its known weaknesses: timeouts, over-switching, stall/chip-damage blind spots, and static opponent modelling (use `BeliefState` + usage stats).
+* **Target:** first measured against the CPU-League tiers on real Showdown (Gen 9 OU), then on the PokéAgent ladder.
 
 ---
 
@@ -171,10 +181,10 @@ The reference opponents in this repo should be calibrated against published work
 - Baselines: **PokéChamp** (LLM + minimax) and **Metamon** (RL, [UT-Austin-RPL/metamon](https://github.com/UT-Austin-RPL/metamon), 30 released checkpoints from small RNNs to 200M-parameter Transformers).
 - Datasets: 2.4M + 2M raw replays, 4M+ parsed human trajectories, 18M self-play trajectories, and **200K+ teams** (`metamon-teams`).
 
-**Implications for this repo** (open questions for the maintainer, not yet decided):
+**Implications for this repo:**
 1. The "Expected ELO" figures in the Benchmark Evolution Tiers above are **unvalidated** and look optimistic next to the published numbers: a strong heuristic bot sits around 1100 Elo, and an LLM minimax agent around 1270. Treat them as aspirations until measured.
 2. Our tiers already mirror PokéChamp's baseline ladder (Random → MaxPower → one-step lookahead / heuristic → minimax). A **PokéChamp-style minimax with a heuristic (non-LLM) evaluator** is the natural next reference agent. A Metamon checkpoint is a candidate top-tier opponent (check its licence and the 150 MB / CPU limits first).
-3. The **500 ms / no-network / 150 MB** budget excludes API-based LLM agents by design. If LLM agents should compete, they need a separate league with a long timer.
+3. ~~The 500 ms / no-network budget excludes LLM agents.~~ **Decided:** LLM agents compete in a separate **LLM League** with a longer clock (see Submission Rules). Building a reference LLM agent that beats PokéChamp is a project goal.
 4. For offline round-robins, a full-history **Bradley–Terry** fit is a better ranking than sequential Elo/Glicko (the current `arena/elo.py` is plain Elo).
 5. Our fast sim does not yet model abilities, most items, status moves, priority, crits or hazards. Results that should be comparable to published numbers must run on real Showdown (`python -m arena.run --engine showdown`).
 
