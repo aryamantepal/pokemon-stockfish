@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import logging
 from abc import ABC, abstractmethod
-from typing import Any, Optional
+from typing import Any
 
-from pkmn_engine.action import Action, ActionType
+from pkmn_engine.action import Action
 from pkmn_engine.state import BattleState
 
 logger = logging.getLogger(__name__)
@@ -27,10 +27,6 @@ class BaseAgent(ABC):
     def choose_action(self, state: BattleState) -> Action:
         """Evaluate the game state and return an Action within the allotted time (default: 500ms)."""
         pass
-
-
-# Backward compatibility alias for README quickstart
-Agent = BaseAgent
 
 
 class PokeEnvAgentAdapter:
@@ -62,11 +58,7 @@ class PokeEnvAgentAdapter:
         self.invalid_action_count = 0
         self._started: set[str] = set()
 
-        try:
-            from poke_env.player import Player
-        except ImportError:
-            self.player = None
-            return
+        from poke_env.player import Player
 
         class _InternalPlayer(Player):
             def __init__(self, outer: PokeEnvAgentAdapter, **kwargs: Any):
@@ -77,10 +69,6 @@ class PokeEnvAgentAdapter:
                 return await self.outer.handle_choose_move(battle)
 
         self.player = _InternalPlayer(self, **player_kwargs)
-
-    @property
-    def timeout_seconds(self) -> float:
-        return self.timed.timeout_seconds
 
     @property
     def timeout_count(self) -> int:

@@ -29,7 +29,6 @@ class HeuristicBot(BaseAgent):
         score = candidate.hp_fraction * 50.0
 
         # Defensive synergy: does candidate resist opponent's types?
-        defensive_multiplier = 1.0
         for opp_type in opp.effective_types:
             mult = get_type_multiplier(opp_type, candidate.effective_types)
             if mult < 1.0:
