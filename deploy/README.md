@@ -1,0 +1,72 @@
+# Hosting the Arena
+
+One small server runs everything people need to battle our bots in a browser:
+
+```
+Browser ──► Caddy :80 ──┬─ /            landing page (deploy/site)
+                        ├─ /showdown/*  websocket ──► Showdown server 127.0.0.1:8000 ◄── our bots (arena.serve)
+                        └─ everything else: Showdown's web client
+```
+
+| Piece | Runs as | Defined in |
+|---|---|---|
+| Showdown server (`--no-security`: any name, no password) | `showdown.service` | `showdown-config.js` |
+| One bot per name in `ARENA_BOTS` | `arena-bot@<Name>.service` | `arena.env` |
+| Landing page, web client, websocket proxy | Caddy | `Caddyfile`, `site/` |
+
+Bot names are reserved: only connections from the server itself can log in as them. Each bot plays one battle at a time; other challenges wait.
+
+## Cost
+
+AWS Lightsail, 2 GB Linux instance: about **$12/month**, billed hourly for as long as the instance exists, **even while it's stopped**. The static IP is free while attached and billed once detached. Only deleting both stops the bill.
+
+## First deploy
+
+Needs the AWS CLI logged in (`aws login`) and a region (here `us-east-1`).
+
+```bash
+aws lightsail get-bundles --query "bundles[?ramSizeInGb==\`2.0\` && supportedPlatforms[0]=='LINUX_UNIX'].[bundleId,price]"
+aws lightsail create-instances --instance-names arena --availability-zone us-east-1a \
+  --blueprint-id ubuntu_24_04 --bundle-id <bundleId from above>
+aws lightsail allocate-static-ip --static-ip-name arena-ip
+aws lightsail attach-static-ip --static-ip-name arena-ip --instance-name arena
+aws lightsail open-instance-public-ports --instance-name arena --port-info fromPort=80,toPort=80,protocol=TCP
+aws lightsail get-static-ip --static-ip-name arena-ip --query staticIp.ipAddress --output text
+aws lightsail download-default-key-pair --query privateKeyBase64 --output text > ~/.ssh/lightsail-us-east-1.pem
+chmod 600 ~/.ssh/lightsail-us-east-1.pem
+```
+
+Then install (about 10 minutes the first time; it builds the web client):
+
+```bash
+ARENA_SSH_KEY=~/.ssh/lightsail-us-east-1.pem deploy/push.sh ubuntu@<static IP>
+```
+
+Open `http://<static IP>/`.
+
+## Update
+
+Run the same `deploy/push.sh` command. It copies this checkout (not GitHub: the repo is private) and restarts everything.
+
+## Look around
+
+```bash
+ssh -i ~/.ssh/lightsail-us-east-1.pem ubuntu@<static IP>
+systemctl status showdown 'arena-bot@*'
+journalctl -u 'arena-bot@*' -f      # battle results
+```
+
+## Tear down
+
+```bash
+aws lightsail delete-instance --instance-name arena
+aws lightsail release-static-ip --static-ip-name arena-ip
+```
+
+## Web client licence
+
+Showdown's web client is AGPL-3.0. We patch it (`scripts/setup_showdown_client.sh`: log in without the public login server) and serve it publicly, so its source must be available to players. It's published at https://github.com/aryamantepal/pokemon-showdown-client/tree/arena and linked from the landing page. Change the patch → update that branch. This covers the client only, not this repo or our agents.
+
+## Not yet
+
+No domain or HTTPS, no accounts (names are first come, first served), no leaderboard, no rate limits. See [#45](https://github.com/aryamantepal/pokemon-stockfish/issues/45).

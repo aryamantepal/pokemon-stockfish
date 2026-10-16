@@ -146,6 +146,7 @@ This section is the shared source of truth for humans and coding agents. If code
 | Real battles (the referee) | Self-hosted Pokémon Showdown server (`scripts/setup_showdown.sh`); agents connect via `poke-env` |
 | Benchmark harness | `arena/run.py`, `arena/round_robin.py`, `arena/runner.py` (deadline/forfeit policy in `TimedAgentWrapper`) |
 | Serving an agent for challenges | `arena/serve.py`; example challenger: `examples/challenge_bot.py`; browser client: `scripts/setup_showdown_client.sh` |
+| Hosting (one Lightsail server: Showdown, web client, our bots) | `deploy/` (see `deploy/README.md`) |
 | Fast battle model for lookahead and quick benchmarks (not yet validated against Showdown, [#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44)) | `pkmn_engine/deterministic.py` (`DeterministicEngine.step`), `pkmn_engine/damage_calc.py`, `arena/sim.py` |
 | Agents | `agents/*/agent.py` (all subclass `BaseAgent`) |
 | Measured results | `docs/showdown-baselines.md` |

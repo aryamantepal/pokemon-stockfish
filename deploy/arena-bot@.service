@@ -1,0 +1,14 @@
+[Unit]
+Description=Arena bot %i
+After=showdown.service
+PartOf=showdown.service
+
+[Service]
+User=arena
+WorkingDirectory=/opt/arena
+ExecStart=/opt/arena/.venv/bin/python -m arena.serve --agent %i --username %i
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

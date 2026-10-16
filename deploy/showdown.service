@@ -1,0 +1,16 @@
+[Unit]
+Description=Pokémon Showdown server (Arena referee)
+After=network.target
+
+[Service]
+User=arena
+WorkingDirectory=/opt/arena/.showdown
+EnvironmentFile=/opt/arena/deploy/arena.env
+# Listen on localhost only; Caddy serves the public websocket (Showdown reads BIND_IP, not Config.bindaddress)
+Environment=BIND_IP=127.0.0.1
+ExecStart=/usr/bin/node pokemon-showdown start --no-security
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
