@@ -9,8 +9,10 @@
 #
 # The client normally gets every login vouched for by play.pokemonshowdown.com,
 # which browsers block from any other site. Our servers run with --no-security and
-# accept names without that, so we patch the client to fall back to it. The patch
-# is also published in our public fork of the client (deploy/README.md).
+# accept names without that, so we patch the client to fall back to it. We also
+# patch the test client to use a secure websocket when the page is served over
+# https (the hosted Arena, behind Cloudflare). The patches are also published in
+# our public fork of the client (deploy/README.md).
 set -euo pipefail
 
 CLIENT_REPO="https://github.com/smogon/pokemon-showdown-client.git"
@@ -20,26 +22,36 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEST="${SHOWDOWN_CLIENT_DIR:-$ROOT/.showdown-client}"
 PORT="${PORT:-8080}"
 
-# Rebuild when the client isn't built yet or was built with an older login patch
-PATCH_MARK="Our --no-security server"
+# Rebuild when the client isn't built yet or was built with older patches
 if [ ! -f "$DEST/play.pokemonshowdown.com/js/client-main.js" ] ||
-   ! grep -qs "$PATCH_MARK" "$DEST/play.pokemonshowdown.com/src/client-main.ts"; then
+   ! grep -qs "Our --no-security server" "$DEST/play.pokemonshowdown.com/src/client-main.ts" ||
+   ! grep -qs "Served over https" "$DEST/play.pokemonshowdown.com/testclient-new.html"; then
   command -v node >/dev/null || { echo "node is required (https://nodejs.org)" >&2; exit 1; }
   [ -d "$DEST/.git" ] || git clone --filter=blob:none "$CLIENT_REPO" "$DEST"
   git -C "$DEST" fetch --quiet origin "$CLIENT_COMMIT" 2>/dev/null || git -C "$DEST" fetch --quiet origin
   git -C "$DEST" checkout --quiet --force --detach "$CLIENT_COMMIT"
 
-  # Login fallback (see header)
-  node - "$DEST/play.pokemonshowdown.com/src/client-main.ts" <<'JS'
+  # Patches (see header)
+  node - "$DEST/play.pokemonshowdown.com" <<'JS'
 const fs = require('fs');
-const file = process.argv[2];
-const old = "\t\tif (!assertion) {\n\t\t\tPS.alert(TL`Error logging in.`);\n\t\t\treturn;\n\t\t}";
-const fallback = "\t\tif (!assertion) {\n" +
-  "\t\t\t// Our --no-security server: log in without the public login server\n" +
-  "\t\t\tthis.loggingIn = null;\n\t\t\tPS.send(`/trn ${name},0,`);\n\t\t\tthis.update({success: true});\n\t\t\treturn;\n\t\t}\n" + old; // keep the original: the build fails if a UI string disappears
-const src = fs.readFileSync(file, 'utf8');
-if (!src.includes(old)) throw new Error('client source changed; update the login patch in setup_showdown_client.sh');
-fs.writeFileSync(file, src.replace(old, fallback));
+const path = require('path');
+const loginOld = "\t\tif (!assertion) {\n\t\t\tPS.alert(TL`Error logging in.`);\n\t\t\treturn;\n\t\t}";
+const portOld = "\t\t\t\t\t\tport: (m[3] && parseInt(m[3].substr(1))) || 8000\n";
+const patches = [
+  ['src/client-main.ts', loginOld, "\t\tif (!assertion) {\n" +
+    "\t\t\t// Our --no-security server: log in without the public login server\n" +
+    "\t\t\tthis.loggingIn = null;\n\t\t\tPS.send(`/trn ${name},0,`);\n\t\t\tthis.update({success: true});\n\t\t\treturn;\n\t\t}\n" +
+    loginOld], // keep the original: the build fails if a UI string disappears
+  ['testclient-new.html', portOld, "\t\t\t\t\t\tport: (m[3] && parseInt(m[3].substr(1))) || 8000,\n" +
+    "\t\t\t\t\t\t// Served over https: a set httpport makes the client use wss\n" +
+    "\t\t\t\t\t\thttpport: location.protocol === 'https:' ? 80 : undefined\n"],
+];
+for (const [file, old, replacement] of patches) {
+  const full = path.join(process.argv[2], file);
+  const src = fs.readFileSync(full, 'utf8');
+  if (!src.includes(old)) throw new Error(`${file} changed; update the patch in setup_showdown_client.sh`);
+  fs.writeFileSync(full, src.replace(old, replacement));
+}
 JS
 
   (cd "$DEST" && npm install --no-audit --no-fund && ./build full) || {
