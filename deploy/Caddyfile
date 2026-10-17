@@ -1,6 +1,10 @@
 # The Arena's public web server: our landing page, Showdown's web client, and the
 # websocket to the Showdown server.
 :80 {
+	# Browsers re-check pages on every visit, so an update reaches players at once
+	@pages path / *.html
+	header @pages Cache-Control "no-cache"
+
 	handle /showdown/* {
 		reverse_proxy 127.0.0.1:8000
 	}
