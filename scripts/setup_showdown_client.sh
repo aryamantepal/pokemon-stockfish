@@ -22,10 +22,12 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEST="${SHOWDOWN_CLIENT_DIR:-$ROOT/.showdown-client}"
 PORT="${PORT:-8080}"
 
-# Rebuild when the client isn't built yet or was built with older patches
-if [ ! -f "$DEST/play.pokemonshowdown.com/js/client-main.js" ] ||
-   ! grep -qs "Our --no-security server" "$DEST/play.pokemonshowdown.com/src/client-main.ts" ||
-   ! grep -qs "Served over https" "$DEST/play.pokemonshowdown.com/testclient-new.html"; then
+# Bump when the patches change: a build is only reused if it was made, successfully,
+# from the current patches
+PATCH_VERSION=2
+STAMP="$DEST/.arena-patch-version"
+if [ "$(cat "$STAMP" 2>/dev/null)" != "$PATCH_VERSION" ]; then
+  rm -f "$STAMP"
   command -v node >/dev/null || { echo "node is required (https://nodejs.org)" >&2; exit 1; }
   [ -d "$DEST/.git" ] || git clone --filter=blob:none "$CLIENT_REPO" "$DEST"
   git -C "$DEST" fetch --quiet origin "$CLIENT_COMMIT" 2>/dev/null || git -C "$DEST" fetch --quiet origin
@@ -37,15 +39,21 @@ const fs = require('fs');
 const path = require('path');
 const loginOld = "\t\tif (!assertion) {\n\t\t\tPS.alert(TL`Error logging in.`);\n\t\t\treturn;\n\t\t}";
 const portOld = "\t\t\t\t\t\tport: (m[3] && parseInt(m[3].substr(1))) || 8000\n";
+// The https patch relies on this: a set httpport makes the client use https/wss
+const protocolRule = "protocol: 'http' | 'https' = Config.defaultserver.httpport ? 'https' : 'http';";
 const patches = [
   ['src/client-main.ts', loginOld, "\t\tif (!assertion) {\n" +
     "\t\t\t// Our --no-security server: log in without the public login server\n" +
     "\t\t\tthis.loggingIn = null;\n\t\t\tPS.send(`/trn ${name},0,`);\n\t\t\tthis.update({success: true});\n\t\t\treturn;\n\t\t}\n" +
     loginOld], // keep the original: the build fails if a UI string disappears
-  ['testclient-new.html', portOld, "\t\t\t\t\t\tport: (m[3] && parseInt(m[3].substr(1))) || 8000,\n" +
-    "\t\t\t\t\t\t// Served over https: a set httpport makes the client use wss\n" +
+  ['testclient-new.html', portOld,
+    "\t\t\t\t\t\t// Served over https (behind Cloudflare): wss on 443; a set httpport makes the client use https\n" +
+    "\t\t\t\t\t\tport: location.protocol === 'https:' ? 443 : (m[3] && parseInt(m[3].substr(1))) || 8000,\n" +
     "\t\t\t\t\t\thttpport: location.protocol === 'https:' ? 80 : undefined\n"],
 ];
+if (!fs.readFileSync(path.join(process.argv[2], 'src/client-main.ts'), 'utf8').includes(protocolRule)) {
+  throw new Error('the client no longer picks https from httpport; update the https patch in setup_showdown_client.sh');
+}
 for (const [file, old, replacement] of patches) {
   const full = path.join(process.argv[2], file);
   const src = fs.readFileSync(full, 'utf8');
@@ -54,10 +62,12 @@ for (const [file, old, replacement] of patches) {
 }
 JS
 
+  rm -f "$DEST/play.pokemonshowdown.com/js/client-main.js"  # so a failed build can't pass for a good one
   (cd "$DEST" && npm install --no-audit --no-fund && ./build full) || {
     # The build's last step fetches news with php; everything we need is built before it
     [ -f "$DEST/play.pokemonshowdown.com/js/client-main.js" ] || exit 1
   }
+  echo "$PATCH_VERSION" > "$STAMP"
 fi
 
 echo "Client ready. Open http://localhost:$PORT/testclient-new.html?~~localhost:8000"

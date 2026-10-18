@@ -40,6 +40,9 @@ as_arena cp deploy/showdown-config.js .showdown/config/config.js
 as_arena scripts/setup_showdown_client.sh
 
 cp deploy/Caddyfile /etc/caddy/Caddyfile
+# Cloudflare's current addresses: Caddy trusts their CF-Connecting-IP header only from these
+CF_IPS="$(curl -fsS https://www.cloudflare.com/ips-v4) $(curl -fsS https://www.cloudflare.com/ips-v6)"
+echo "trusted_proxies static $(echo $CF_IPS)" > /etc/caddy/cloudflare-ips
 cp deploy/showdown.service 'deploy/arena-bot@.service' /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable showdown
