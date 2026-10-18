@@ -24,8 +24,14 @@
 			header_up X-Forwarded-For {client_ip}
 		}
 	}
-	handle / {
+	@site path / /prompt.md
+	handle @site {
 		root * /opt/arena/deploy/site
+		file_server
+	}
+	# Battle results the bots write (arena.serve --results); the leaderboard reads them
+	handle /results/* {
+		root * /srv/arena
 		file_server
 	}
 	handle {

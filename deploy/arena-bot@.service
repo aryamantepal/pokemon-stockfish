@@ -6,7 +6,7 @@ PartOf=showdown.service
 [Service]
 User=arena
 WorkingDirectory=/opt/arena
-ExecStart=/opt/arena/.venv/bin/python -m arena.serve --agent %i --username %i
+ExecStart=/opt/arena/.venv/bin/python -m arena.serve --agent %i --username %i --results /srv/arena/results/%i.jsonl
 Restart=always
 RestartSec=10
 

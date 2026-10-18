@@ -4,15 +4,19 @@
 
 Humans challenge it from a Showdown client connected to the server; other bots
 challenge it with poke-env (see examples/challenge_bot.py). Battles run one at a
-time under the benchmark's deadline/forfeit policy.
+time under the benchmark's deadline/forfeit policy. With ``--results FILE`` each
+finished battle is appended to FILE as one JSON line (the hosted Arena's
+leaderboard reads these).
 """
 
 from __future__ import annotations
 
 import argparse
 import asyncio
+import json
 import logging
 import sys
+from datetime import datetime, timezone
 from typing import Any, List, Optional
 
 from arena.runner import is_fixed_team_format, load_agent_from_path, load_team, showdown_username
@@ -26,14 +30,24 @@ logger = logging.getLogger(__name__)
 ACCEPT_TIMEOUT_SECONDS = 10.0
 
 
-def describe_result(battle: Any, username: str) -> str:
-    """One log line for a finished battle, from the served agent's point of view."""
-    opponent = battle.opponent_username or "?"
-    outcome = "won" if battle.won else "lost" if battle.lost else "tied"
-    return f"{username} {outcome} vs {opponent} in {battle.turn} turns ({battle.battle_tag})"
+def result_record(battle: Any, username: str) -> dict:
+    """A finished battle from the served agent's point of view."""
+    return {
+        "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "bot": username,
+        "opponent": battle.opponent_username or "?",
+        "outcome": "won" if battle.won else "lost" if battle.lost else "tied",
+        "turns": battle.turn,
+        "battle": battle.battle_tag,
+    }
 
 
-async def _accept_loop(player: Any, username: str, max_battles: Optional[int]) -> None:
+def describe_result(record: dict) -> str:
+    """One log line for a result record."""
+    return f"{record['bot']} {record['outcome']} vs {record['opponent']} in {record['turns']} turns ({record['battle']})"
+
+
+async def _accept_loop(player: Any, username: str, max_battles: Optional[int], results: Optional[str]) -> None:
     """Accepts queued challenges one at a time. Runs on poke-env's event loop.
 
     poke-env's own ``accept_challenges`` waits forever if a queued challenge was
@@ -43,6 +57,7 @@ async def _accept_loop(player: Any, username: str, max_battles: Optional[int]) -
 
     await player.ps_client.logged_in.wait()
     played = 0
+    recorded = set()
     while max_battles is None or played < max_battles:
         challenger = to_id_str(await player._challenge_queue.get())
         await player.ps_client.accept_challenge(challenger, player.next_team)
@@ -54,8 +69,20 @@ async def _accept_loop(player: Any, username: str, max_battles: Optional[int]) -
         await player._battle_count_queue.join()
         played += 1
         for battle in player.battles.values():
-            logger.info(describe_result(battle, username))
-        player.reset_battles()  # a long-running server shouldn't keep every past battle
+            if not battle.finished or battle.battle_tag in recorded:
+                continue  # e.g. a late-starting challenge we'd given up on
+            recorded.add(battle.battle_tag)
+            record = result_record(battle, username)
+            logger.info(describe_result(record))
+            if results:
+                try:
+                    with open(results, "a", encoding="utf-8") as f:
+                        f.write(json.dumps(record) + "\n")
+                except OSError as e:
+                    logger.error("Couldn't record the result in %s: %s", results, e)
+        if all(battle.finished for battle in player.battles.values()):
+            player.reset_battles()  # a long-running server shouldn't keep every past battle
+            recorded.clear()
 
 
 async def serve(
@@ -67,6 +94,7 @@ async def serve(
     server_port: int = 8000,
     max_battles: Optional[int] = None,
     timeout_seconds: float = 0.500,
+    results: Optional[str] = None,
 ) -> None:
     """Accepts challenges one battle at a time, forever (or until ``max_battles``)."""
     from poke_env import AccountConfiguration
@@ -87,7 +115,7 @@ async def serve(
     logger.info("%s is waiting for %s challenges on %s:%d", username, battle_format, server_host, server_port)
     player = adapter.player
     accepting = asyncio.ensure_future(
-        handle_threaded_coroutines(_accept_loop(player, username, max_battles), player.ps_client.loop)
+        handle_threaded_coroutines(_accept_loop(player, username, max_battles, results), player.ps_client.loop)
     )
     # poke-env stops listening quietly when the server goes away; stop too, so a
     # supervisor (systemd on the hosted Arena) can restart us. The listener is
@@ -112,6 +140,7 @@ def main(argv: Optional[List[str]] = None) -> None:
     parser.add_argument("--timeout", type=float, default=0.5,
                         help="Seconds per decision: 0.5 for the CPU League (default), 60 for the LLM League.")
     parser.add_argument("--max-battles", type=int, default=None, help="Stop after this many battles. Default: never.")
+    parser.add_argument("--results", default=None, help="Append each finished battle to this file as a JSON line.")
     args = parser.parse_args(argv)
 
     if is_fixed_team_format(args.format) and not args.team:
@@ -121,6 +150,8 @@ def main(argv: Optional[List[str]] = None) -> None:
     try:
         host, port = parse_server_address(args.server)
         team = load_team(args.team)
+        if args.results:
+            open(args.results, "a", encoding="utf-8").close()  # fail now, not after the first battle
     except (ValueError, OSError) as e:
         parser.error(str(e))
 
@@ -128,7 +159,7 @@ def main(argv: Optional[List[str]] = None) -> None:
     username = args.username or showdown_username(agent.name, "")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     try:
-        asyncio.run(serve(agent, username, args.format, team, host, port, args.max_battles, args.timeout))
+        asyncio.run(serve(agent, username, args.format, team, host, port, args.max_battles, args.timeout, args.results))
     except ConnectionError as e:
         sys.exit(str(e))
     except KeyboardInterrupt:

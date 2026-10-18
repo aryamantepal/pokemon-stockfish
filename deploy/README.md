@@ -3,16 +3,17 @@
 One small server runs everything people need to battle our bots in a browser:
 
 ```
-Browser ──► Caddy :80 ──┬─ /            landing page (deploy/site)
-                        ├─ /showdown/*  websocket ──► Showdown server 127.0.0.1:8000 ◄── our bots (arena.serve)
-                        └─ everything else: Showdown's web client
+Browser ──► Cloudflare (https) ──► Caddy :80 ──┬─ /, /prompt.md  front page + agent prompt (deploy/site)
+                                               ├─ /results/*     battle results the bots write (leaderboard data)
+                                               ├─ /showdown/*    websocket ──► Showdown server 127.0.0.1:8000 ◄── our bots (arena.serve)
+                                               └─ everything else: Showdown's web client
 ```
 
 | Piece | Runs as | Defined in |
 |---|---|---|
 | Showdown server (`--no-security`: any name, no password) | `showdown.service` | `showdown-config.js` |
-| One bot per name in `ARENA_BOTS` | `arena-bot@<Name>.service` | `arena.env` |
-| Landing page, web client, websocket proxy | Caddy | `Caddyfile`, `site/` |
+| One bot per name in `ARENA_BOTS`, each appending results to `/srv/arena/results/<Name>.jsonl` | `arena-bot@<Name>.service` | `arena.env` |
+| Front page, agent prompt, results, web client, websocket proxy | Caddy | `Caddyfile`, `site/` |
 
 Bot names are reserved: only connections from the server itself can log in as them. Each bot plays one battle at a time; other challenges wait.
 
@@ -42,7 +43,9 @@ Then install (about 10 minutes the first time; it builds the web client):
 ARENA_SSH_KEY=~/.ssh/lightsail-us-east-1.pem deploy/push.sh ubuntu@<static IP>
 ```
 
-Open `http://<static IP>/`.
+Open `http://<static IP>/`, or the domain: a Cloudflare DNS record for `arena.aryamantepal.com`, proxied, SSL mode Flexible. Caddy trusts Cloudflare's `CF-Connecting-IP` only from Cloudflare's published ranges (update them from https://www.cloudflare.com/ips/ if they change).
+
+The front page's leaderboards read HeuristicBot's results; names ending in `bot` or `agent` are listed as agents. To start the boards fresh: `sudo truncate -s 0 /srv/arena/results/*.jsonl`.
 
 ## Update
 
@@ -69,4 +72,4 @@ Showdown's web client is AGPL-3.0. We patch it (`scripts/setup_showdown_client.s
 
 ## Not yet
 
-No domain or HTTPS, no accounts (names are first come, first served), no leaderboard, no rate limits. See [#45](https://github.com/aryamantepal/pokemon-stockfish/issues/45).
+No accounts (names are first come, first served, so leaderboard names are unverified), no rate limits. See [#45](https://github.com/aryamantepal/pokemon-stockfish/issues/45).

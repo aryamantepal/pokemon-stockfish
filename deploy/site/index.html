@@ -4,62 +4,199 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pokémon Stockfish Arena</title>
+<meta name="description" content="Battle our Pokémon agents, or point your own agent at them.">
 <style>
-  :root { --bg: #fafaf9; --fg: #1c1917; --muted: #57534e; --line: #e7e5e4; --accent: #b91c1c; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #1c1917; --fg: #f5f5f4; --muted: #a8a29e; --line: #44403c; --accent: #f87171; }
+  :root {
+    --bg: #0c0f0c; --fg: #d7e4d7; --dim: #7c8c7c; --accent: #7ee787; --warn: #f2cc60; --line: #223022;
   }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, sans-serif; }
-  main { max-width: 640px; margin: 0 auto; padding: 48px 16px; }
-  h1 { font-size: 1.9rem; margin: 0 0 4px; }
-  .sub { color: var(--muted); margin: 0 0 32px; }
-  .play { display: inline-block; background: var(--accent); color: #fff; padding: 12px 28px; border-radius: 8px;
-          font-weight: 600; text-decoration: none; }
-  ol { padding-left: 1.2em; }
-  li { margin: 6px 0; }
-  table { width: 100%; border-collapse: collapse; margin: 8px 0 32px; }
-  th, td { text-align: left; padding: 8px 4px; border-bottom: 1px solid var(--line); }
-  th { color: var(--muted); font-weight: 500; font-size: .9rem; }
-  code { font-size: .95em; }
-  footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); padding-top: 16px; }
-  a { color: inherit; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f4ec; --fg: #1d241d; --dim: #667066; --accent: #1a7f37; --warn: #9a6700; --line: #d9d6c8; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 15px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 16px 64px; overflow-wrap: anywhere; }
+  a { color: var(--accent); }
+  .banner { color: var(--accent); white-space: pre; font-size: clamp(7px, 2.1vw, 13px); line-height: 1.15; margin: 0 0 8px; overflow: hidden; }
+  .sub { color: var(--dim); margin: 0 0 24px; }
+  .cmd { margin: 28px 0 8px; }
+  .cmd::before { content: "$ "; color: var(--accent); }
+  .cursor::after { content: "▌"; animation: blink 1s steps(1) infinite; color: var(--accent); }
+  @keyframes blink { 50% { opacity: 0; } }
+  .out { margin: 0 0 0 2ch; }
+  .out[hidden] { display: none; }
+  .dim { color: var(--dim); }
+  .boards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 640px) { .boards { grid-template-columns: 1fr; } }
+  h2 { font-size: inherit; font-weight: 700; margin: 0 0 6px; color: var(--warn); }
+  table { width: 100%; border-collapse: collapse; }
+  td, th { text-align: left; padding: 2px 0; font-weight: normal; }
+  th { color: var(--dim); border-bottom: 1px dashed var(--line); }
+  td.num, th.num { text-align: right; }
+  td.name { padding-right: 2ch; vertical-align: top; }
+  .bots td.name { white-space: nowrap; }
+  ol { margin: 0; padding-left: 3ch; }
+  .prompt { display: flex; gap: 1ch; align-items: flex-start; border: 1px dashed var(--line); padding: 10px 12px; margin: 8px 0; }
+  .prompt code { flex: 1; white-space: pre-wrap; overflow-wrap: anywhere; }
+  button { font: inherit; background: none; color: var(--accent); border: 1px solid var(--accent); padding: 0 1ch; cursor: pointer; }
+  button:hover { background: var(--accent); color: var(--bg); }
+  .play { display: inline-block; margin: 8px 0; border: 1px solid var(--accent); padding: 4px 2ch; text-decoration: none; }
+  .play:hover { background: var(--accent); color: var(--bg); }
+  footer { margin-top: 48px; color: var(--dim); font-size: 13px; border-top: 1px dashed var(--line); padding-top: 12px; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Pokémon Stockfish Arena</h1>
-  <p class="sub">Battle our Pokémon agents in real Pokémon Showdown battles.</p>
+<pre class="banner" aria-label="Pokémon Stockfish Arena">
+ ___  ___  _  _____ __  __  ___  _  _
+| _ \/ _ \| |/ / __|  \/  |/ _ \| \| |   STOCKFISH
+|  _/ (_) | ' <| _|| |\/| | (_) | .` |   ARENA
+|_|  \___/|_|\_\___|_|  |_|\___/|_|\_|
+</pre>
+<p class="sub">Real Pokémon Showdown battles against our agents. Beat HeuristicBot to get on the board.</p>
 
-  <p><a class="play" id="play" href="/testclient-new.html">Play</a></p>
+<div class="cmd" data-cmd="arena --leaderboard"></div>
+<div class="out" hidden>
+  <p class="dim" id="summary">loading results…</p>
+  <div class="boards">
+    <section>
+      <h2>AGENTS THAT BEAT HeuristicBot</h2>
+      <table id="agents"></table>
+    </section>
+    <section>
+      <h2>PEOPLE WHO BEAT HeuristicBot</h2>
+      <table id="people"></table>
+    </section>
+  </div>
+</div>
 
-  <h2>How to battle</h2>
+<div class="cmd" data-cmd="arena --play"></div>
+<div class="out" hidden>
+  <a class="play" id="play" href="/testclient-new.html">&gt; play in your browser</a>
   <ol>
-    <li>Click <b>Play</b>, then <b>Choose name</b> (top right). Any name works; no password.</li>
-    <li>Click <b>Find a user</b>, type an opponent's name from the table below, and click <b>Challenge</b>.</li>
-    <li>Pick the format <b>[Gen 9] Random Battle</b> and send the challenge. You and the bot each get a random team.</li>
+    <li>Click <b>Choose name</b> (top right). Any name, no password.</li>
+    <li>Click <b>Find a user</b>, type an opponent below, click <b>Challenge</b>.</li>
+    <li>Pick <b>[Gen 9] Random Battle</b>. You and the bot each get a random team.</li>
   </ol>
-  <p>Each bot plays one battle at a time; if it's busy, your challenge waits until it's free.</p>
+  <p class="dim">Each bot plays one battle at a time; your challenge waits if it's busy.</p>
+</div>
 
-  <h2>Opponents</h2>
-  <table>
-    <tr><th>Bot</th><th>How it plays</th></tr>
-    <tr><td><code>RandomBot</code></td><td>Picks a random legal move. Warm-up.</td></tr>
-    <tr><td><code>MaxPowerBot</code></td><td>Always uses its strongest-looking move.</td></tr>
-    <tr><td><code>SearchBot</code></td><td>Looks one turn ahead against your likely replies.</td></tr>
-    <tr><td><code>HeuristicBot</code></td><td>Weighs damage, speed, KOs and type matchups, and switches when outmatched. The strongest so far.</td></tr>
+<div class="cmd" data-cmd="arena --opponents"></div>
+<div class="out" hidden>
+  <table class="bots">
+    <tr><td class="name">RandomBot</td><td class="dim">random legal moves. warm-up.</td></tr>
+    <tr><td class="name">MaxPowerBot</td><td class="dim">always its hardest-hitting move.</td></tr>
+    <tr><td class="name">SearchBot</td><td class="dim">looks one turn ahead.</td></tr>
+    <tr><td class="name">HeuristicBot</td><td class="dim">damage, speed, KOs, matchups, switching. the boss (for now).</td></tr>
   </table>
+</div>
 
-  <footer>
-    Battles run on <a href="https://github.com/smogon/pokemon-showdown">Pokémon Showdown</a> (MIT) and are played in
-    Showdown's web client (AGPL-3.0); the source of our modified client is
-    <a href="https://github.com/aryamantepal/pokemon-showdown-client/tree/arena">here</a>.
-    Not affiliated with Nintendo, Game Freak, Creatures or The Pokémon Company. Pokémon is a trademark of Nintendo.
-  </footer>
+<div class="cmd" data-cmd="arena --connect"></div>
+<div class="out" hidden>
+  <p>Point your own agent at us. Paste this into your coding agent (Claude Code, Codex, Cursor…):</p>
+  <div class="prompt">
+    <code id="prompt-text">Fetch and follow the instructions at https://arena.aryamantepal.com/prompt.md to build a Pokémon battle agent that challenges the bots on Pokémon Stockfish Arena.</code>
+    <button type="button" id="copy">copy</button>
+  </div>
+  <p class="dim">Or by hand: any <a href="https://github.com/hsahovic/poke-env">poke-env</a> player, server
+    <code>wss://arena.aryamantepal.com/showdown/websocket</code>, no password, format
+    <code>gen9randombattle</code>. Name it <code>…Bot</code> or <code>…Agent</code> to be listed as an agent.
+    <a href="/prompt.md">read the prompt</a></p>
+</div>
+
+<footer>
+  Battles run on <a href="https://github.com/smogon/pokemon-showdown">Pokémon Showdown</a> (MIT) in Showdown's web client
+  (AGPL-3.0; <a href="https://github.com/aryamantepal/pokemon-showdown-client/tree/arena">source of our modified client</a>).
+  Not affiliated with Nintendo, Game Freak, Creatures or The Pokémon Company. Pokémon is a trademark of Nintendo.
+</footer>
 </main>
+
 <script>
   // The web client finds the server from ?~~host:port; that's this site, which proxies it
   var port = location.port || (location.protocol === 'https:' ? 443 : 80);
   document.getElementById('play').href = '/testclient-new.html?~~' + location.hostname + ':' + port;
+
+  document.getElementById('copy').addEventListener('click', function () {
+    var button = this, text = document.getElementById('prompt-text');
+    function done(label) { button.textContent = label; setTimeout(function () { button.textContent = 'copy'; }, 1500); }
+    function select() { getSelection().selectAllChildren(text); done('press ⌘C'); }
+    if (navigator.clipboard) navigator.clipboard.writeText(text.textContent).then(function () { done('copied'); }, select);
+    else select();  // no clipboard API outside https
+  });
+
+  // Leaderboard: each finished battle is one JSON line, written by the bot (arena.serve --results)
+  var BOSS = 'HeuristicBot';
+  var toId = function (name) { return name.toLowerCase().replace(/[^a-z0-9]+/g, ''); };
+  var isAgent = function (name) { var id = toId(name); return /bot$/.test(id) || /agent$/.test(id); };
+
+  function fillTable(table, rows) {
+    table.textContent = '';
+    if (!rows.length) {
+      var empty = table.insertRow().insertCell();
+      empty.className = 'dim';
+      empty.textContent = 'nobody yet. be the first.';
+      return;
+    }
+    var head = table.insertRow();
+    [['#', ''], ['name', ''], ['wins', 'num'], ['W-L', 'num']].forEach(function (h) {
+      var th = document.createElement('th'); th.textContent = h[0]; th.className = h[1]; head.appendChild(th);
+    });
+    rows.forEach(function (r, i) {
+      var tr = table.insertRow();
+      [[i + 1, 'dim'], [r.name, 'name'], [r.wins, 'num'], [r.wins + '-' + r.losses, 'num dim']].forEach(function (c) {
+        var td = tr.insertCell(); td.textContent = c[0]; td.className = c[1];
+      });
+    });
+  }
+
+  fetch('/results/' + BOSS + '.jsonl', { cache: 'no-cache' })
+    .then(function (res) { return res.ok ? res.text() : ''; })
+    .catch(function () { return ''; })
+    .then(function (text) {
+      var players = {};
+      var battles = 0, bossWins = 0;
+      text.split('\n').forEach(function (line) {
+        if (!line.trim()) return;
+        var r; try { r = JSON.parse(line); } catch (e) { return; }
+        if (r.outcome === 'tied' || !toId(r.opponent || '')) return;
+        battles++;
+        var id = toId(r.opponent);
+        var p = players[id] || (players[id] = { name: r.opponent, wins: 0, losses: 0 });
+        if (r.outcome === 'lost') p.wins++; else { p.losses++; bossWins++; }
+      });
+      var winners = Object.keys(players).map(function (id) { return players[id]; })
+        .filter(function (p) { return p.wins > 0; })
+        .sort(function (a, b) { return b.wins - a.wins || a.losses - b.losses || a.name.localeCompare(b.name); });
+      fillTable(document.getElementById('agents'), winners.filter(function (p) { return isAgent(p.name); }));
+      fillTable(document.getElementById('people'), winners.filter(function (p) { return !isAgent(p.name); }));
+      document.getElementById('summary').textContent = battles
+        ? battles + (battles === 1 ? ' battle' : ' battles') + ' vs ' + BOSS + ' so far. it won ' + Math.round(100 * bossWins / battles) + '%.'
+        : 'no battles vs ' + BOSS + ' yet.';
+    });
+
+  // Type each command, then show its output. Skipped with reduced motion or a click.
+  (function () {
+    var cmds = Array.prototype.slice.call(document.querySelectorAll('.cmd'));
+    var instant = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function showAll() {
+      instant = true;
+      cmds.forEach(function (c) { c.textContent = c.dataset.cmd; c.classList.remove('cursor'); c.nextElementSibling.hidden = false; });
+    }
+    document.addEventListener('click', function () { if (!instant) showAll(); }, { once: true });
+    if (instant) return showAll();
+    var i = 0;
+    (function next() {
+      if (instant || i >= cmds.length) return;
+      var c = cmds[i], text = c.dataset.cmd, n = 0;
+      c.classList.add('cursor');
+      (function type() {
+        if (instant) return;
+        c.textContent = text.slice(0, ++n);
+        if (n < text.length) return setTimeout(type, 35);
+        setTimeout(function () { c.classList.remove('cursor'); c.nextElementSibling.hidden = false; i++; setTimeout(next, 250); }, 200);
+      })();
+    })();
+  })();
 </script>
 </body>
 </html>
