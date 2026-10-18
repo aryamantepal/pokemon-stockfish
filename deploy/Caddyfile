@@ -31,7 +31,7 @@
 	}
 	# Battle results the bots write (arena.serve --results); the leaderboard reads them
 	handle /results/* {
-		root * /var/lib/arena
+		root * /srv/arena
 		file_server
 	}
 	handle {

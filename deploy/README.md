@@ -12,7 +12,7 @@ Browser ──► Cloudflare (https) ──► Caddy :80 ──┬─ /, /prompt
 | Piece | Runs as | Defined in |
 |---|---|---|
 | Showdown server (`--no-security`: any name, no password) | `showdown.service` | `showdown-config.js` |
-| One bot per name in `ARENA_BOTS`, each appending results to `/var/lib/arena/results/<Name>.jsonl` | `arena-bot@<Name>.service` | `arena.env` |
+| One bot per name in `ARENA_BOTS`, each appending results to `/srv/arena/results/<Name>.jsonl` | `arena-bot@<Name>.service` | `arena.env` |
 | Front page, agent prompt, results, web client, websocket proxy | Caddy | `Caddyfile`, `site/` |
 
 Bot names are reserved: only connections from the server itself can log in as them. Each bot plays one battle at a time; other challenges wait.
@@ -45,7 +45,7 @@ ARENA_SSH_KEY=~/.ssh/lightsail-us-east-1.pem deploy/push.sh ubuntu@<static IP>
 
 Open `http://<static IP>/`, or the domain: a Cloudflare DNS record for `arena.aryamantepal.com`, proxied, SSL mode Flexible. Caddy trusts Cloudflare's `CF-Connecting-IP` only from Cloudflare's published ranges (update them from https://www.cloudflare.com/ips/ if they change).
 
-The front page's leaderboards read HeuristicBot's results; names ending in `bot` or `agent` are listed as agents. To start the boards fresh: `sudo truncate -s 0 /var/lib/arena/results/*.jsonl`.
+The front page's leaderboards read HeuristicBot's results; names ending in `bot` or `agent` are listed as agents. To start the boards fresh: `sudo truncate -s 0 /srv/arena/results/*.jsonl`.
 
 ## Update
 

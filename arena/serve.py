@@ -57,6 +57,7 @@ async def _accept_loop(player: Any, username: str, max_battles: Optional[int], r
 
     await player.ps_client.logged_in.wait()
     played = 0
+    recorded = set()
     while max_battles is None or played < max_battles:
         challenger = to_id_str(await player._challenge_queue.get())
         await player.ps_client.accept_challenge(challenger, player.next_team)
@@ -68,12 +69,20 @@ async def _accept_loop(player: Any, username: str, max_battles: Optional[int], r
         await player._battle_count_queue.join()
         played += 1
         for battle in player.battles.values():
+            if not battle.finished or battle.battle_tag in recorded:
+                continue  # e.g. a late-starting challenge we'd given up on
+            recorded.add(battle.battle_tag)
             record = result_record(battle, username)
             logger.info(describe_result(record))
             if results:
-                with open(results, "a", encoding="utf-8") as f:
-                    f.write(json.dumps(record) + "\n")
-        player.reset_battles()  # a long-running server shouldn't keep every past battle
+                try:
+                    with open(results, "a", encoding="utf-8") as f:
+                        f.write(json.dumps(record) + "\n")
+                except OSError as e:
+                    logger.error("Couldn't record the result in %s: %s", results, e)
+        if all(battle.finished for battle in player.battles.values()):
+            player.reset_battles()  # a long-running server shouldn't keep every past battle
+            recorded.clear()
 
 
 async def serve(
@@ -141,6 +150,8 @@ def main(argv: Optional[List[str]] = None) -> None:
     try:
         host, port = parse_server_address(args.server)
         team = load_team(args.team)
+        if args.results:
+            open(args.results, "a", encoding="utf-8").close()  # fail now, not after the first battle
     except (ValueError, OSError) as e:
         parser.error(str(e))
 

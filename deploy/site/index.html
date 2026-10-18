@@ -117,11 +117,11 @@
   document.getElementById('play').href = '/testclient-new.html?~~' + location.hostname + ':' + port;
 
   document.getElementById('copy').addEventListener('click', function () {
-    var button = this;
-    navigator.clipboard.writeText(document.getElementById('prompt-text').textContent).then(function () {
-      button.textContent = 'copied';
-      setTimeout(function () { button.textContent = 'copy'; }, 1500);
-    });
+    var button = this, text = document.getElementById('prompt-text');
+    function done(label) { button.textContent = label; setTimeout(function () { button.textContent = 'copy'; }, 1500); }
+    function select() { getSelection().selectAllChildren(text); done('press ⌘C'); }
+    if (navigator.clipboard) navigator.clipboard.writeText(text.textContent).then(function () { done('copied'); }, select);
+    else select();  // no clipboard API outside https
   });
 
   // Leaderboard: each finished battle is one JSON line, written by the bot (arena.serve --results)
@@ -158,7 +158,7 @@
       text.split('\n').forEach(function (line) {
         if (!line.trim()) return;
         var r; try { r = JSON.parse(line); } catch (e) { return; }
-        if (r.outcome === 'tied') return;
+        if (r.outcome === 'tied' || !toId(r.opponent || '')) return;
         battles++;
         var id = toId(r.opponent);
         var p = players[id] || (players[id] = { name: r.opponent, wins: 0, losses: 0 });

@@ -15,7 +15,8 @@ def test_result_record():
         "bot": "Bot", "opponent": "Ash", "outcome": "won", "turns": 12, "battle": "battle-x-1"}
     assert record["time"].endswith("+00:00")
     assert serve.result_record(battle(False, True), "Bot")["outcome"] == "lost"
-    assert serve.result_record(battle(None, None, opponent=None), "Bot")["opponent"] == "?"
+    tied = serve.result_record(battle(None, None, opponent=None), "Bot")
+    assert (tied["outcome"], tied["opponent"]) == ("tied", "?")
 
 
 def test_describe_result():
@@ -37,6 +38,11 @@ def test_bad_server_address():
 def test_invalid_username(name):
     with pytest.raises(SystemExit):
         serve.main(["--username", name])
+
+
+def test_unwritable_results_file():
+    with pytest.raises(SystemExit):
+        serve.main(["--results", "does/not/exist/results.jsonl"])
 
 
 def test_missing_team_file():
