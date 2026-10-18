@@ -1,8 +1,28 @@
 # The Arena's public web server: our landing page, Showdown's web client, and the
 # websocket to the Showdown server.
+#
+# Behind Cloudflare, a player's real IP arrives in CF-Connecting-IP; trust it only
+# from Cloudflare's own addresses (refreshed on every deploy), so nobody
+# else can fake it. Without this Showdown sees every player as Cloudflare and
+# locks them as a proxy.
+{
+	servers {
+		import /etc/caddy/cloudflare-ips  # written by install.sh from https://www.cloudflare.com/ips/
+		client_ip_headers CF-Connecting-IP
+	}
+}
+
 :80 {
+	# Browsers and Cloudflare re-check every file on every visit (cheap: unchanged
+	# files answer 304), so a deploy reaches players at once and pages never mix
+	# with old scripts
+	header Cache-Control "no-cache"
+
 	handle /showdown/* {
-		reverse_proxy 127.0.0.1:8000
+		reverse_proxy 127.0.0.1:8000 {
+			# Showdown reads the player's IP from here (deploy/showdown-config.js)
+			header_up X-Forwarded-For {client_ip}
+		}
 	}
 	handle / {
 		root * /opt/arena/deploy/site
