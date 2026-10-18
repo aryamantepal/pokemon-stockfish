@@ -46,3 +46,6 @@ replays/
 # Local Pokémon Showdown server (scripts/setup_showdown.sh)
 .showdown/
 .showdown-client/
+
+# Cloudflare cf CLI local cache (account details)
+.cloudflare/

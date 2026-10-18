@@ -3,6 +3,8 @@
 Welcome to **Pokémon Stockfish Arena**. This document describes how agents are built, run and measured, the leagues they compete in, and (at the end) the product direction and naming that every contributor, human or AI, should follow.
 
 > **Read first if you are a coding agent working in this repo:** see [Project Direction & Terminology](#-project-direction--terminology-for-contributors). The web app is **not** a daily puzzle.
+>
+> **NEVER do anything that costs money without asking the maintainer explicitly first**, every time: creating, resizing or upgrading cloud resources (AWS, Cloudflare, Vercel, …), buying domains, enabling paid plans or features, or calling paid APIs (e.g. LLM batch runs). Earlier approval doesn't carry over; ask again.
 
 ---
 
