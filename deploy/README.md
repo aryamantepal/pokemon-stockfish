@@ -31,7 +31,7 @@ aws lightsail create-instances --instance-names arena --availability-zone us-eas
   --blueprint-id ubuntu_24_04 --bundle-id <bundleId from above>
 aws lightsail allocate-static-ip --static-ip-name arena-ip
 aws lightsail attach-static-ip --static-ip-name arena-ip --instance-name arena
-aws lightsail open-instance-public-ports --instance-name arena --port-info fromPort=80,toPort=80,protocol=TCP
+deploy/firewall.sh                  # port 80 from Cloudflare only, 22 for SSH
 aws lightsail get-static-ip --static-ip-name arena-ip --query staticIp.ipAddress --output text
 aws lightsail download-default-key-pair --query privateKeyBase64 --output text > ~/.ssh/lightsail-us-east-1.pem
 chmod 600 ~/.ssh/lightsail-us-east-1.pem
@@ -43,7 +43,7 @@ Then install (about 10 minutes the first time; it builds the web client):
 ARENA_SSH_KEY=~/.ssh/lightsail-us-east-1.pem deploy/push.sh ubuntu@<static IP>
 ```
 
-Open `http://<static IP>/`, or the domain: a Cloudflare DNS record for `arena.aryamantepal.com`, proxied, SSL mode Flexible. Caddy trusts Cloudflare's `CF-Connecting-IP` only from Cloudflare's published ranges (update them from https://www.cloudflare.com/ips/ if they change).
+Open the domain: a Cloudflare DNS record for `arena.aryamantepal.com`, proxied, SSL mode Flexible. Caddy trusts Cloudflare's `CF-Connecting-IP` only from Cloudflare's published ranges (refreshed on every deploy). The firewall lets port 80 in only from those ranges, so the bare IP doesn't answer; rerun `deploy/firewall.sh` if Cloudflare's ranges change.
 
 The front page's leaderboards read HeuristicBot's results; names ending in `bot` or `agent` are listed as agents. To start the boards fresh: `sudo truncate -s 0 /srv/arena/results/*.jsonl`.
 
