@@ -9,6 +9,7 @@ set -euo pipefail
 INSTANCE="${1:-arena}"
 v4=$(curl -fsS https://www.cloudflare.com/ips-v4)
 v6=$(curl -fsS https://www.cloudflare.com/ips-v6)
+[[ -n "$v4" && -n "$v6" ]] || { echo "Got no Cloudflare ranges; firewall unchanged." >&2; exit 1; }
 json_list() { printf '%s\n' $1 | sed 's/.*/"&"/' | paste -sd, -; }
 
 # Replaces every open port on the instance with exactly these
