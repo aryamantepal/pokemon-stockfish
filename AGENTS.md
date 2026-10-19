@@ -150,6 +150,7 @@ This section is the shared source of truth for humans and coding agents. If code
 | Serving an agent for challenges | `arena/serve.py`; example challenger: `examples/challenge_bot.py`; browser client: `scripts/setup_showdown_client.sh` |
 | Hosting (one Lightsail server: Showdown, web client, our bots) | `deploy/` (see `deploy/README.md`) |
 | Fast battle model for lookahead and quick benchmarks (agreement with Showdown: [`docs/engine-fidelity.md`](docs/engine-fidelity.md), [#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44)) | `pkmn_engine/deterministic.py` (`DeterministicEngine.step`), `pkmn_engine/damage_calc.py`, `arena/sim.py`; fidelity harness `arena/fidelity.py` |
+| Lookahead on Showdown's own simulator ([#69](https://github.com/aryamantepal/pokemon-stockfish/issues/69), same `step` contract, Node subprocess) | `pkmn_engine/showdown_sim.py` (`ShowdownSimEngine`), `pkmn_engine/showdown_sim.js` |
 | Agents | `agents/*/agent.py` (all subclass `BaseAgent`) |
 | Measured results | `docs/showdown-baselines.md` |
 | Trainer lineups (one JSON per trainer + era, with a source citation; not yet battled) | `pkmn_engine/data/bosses/*.json`, loaded by `pkmn_engine/bosses.py` |
