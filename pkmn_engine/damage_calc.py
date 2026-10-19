@@ -10,6 +10,8 @@ from pkmn_engine.state import MoveInfo, PokemonState
 
 MIN_ROLL = 0.85
 AVG_ROLL = 0.925  # mean of the uniform 0.85-1.00 damage roll
+CRIT_CHANCE = 1 / 24  # Gen 7+ base crit rate
+CRIT_MULT = 1.5
 
 
 def calculate_stat_with_boost(base_stat: int, boost: int) -> float:
@@ -34,12 +36,14 @@ def calculate_damage(
     move: MoveInfo,
     weather: Optional[str] = None,
     rng: Optional[random.Random] = None,
+    crit: bool = False,
 ) -> float:
     """HP one hit of ``move`` takes off ``defender`` if it lands (Showdown's formula, simplified).
 
     Without ``rng`` this is the expected damage (average roll). With ``rng`` the roll is
     drawn from it, as the fast sim does. Status moves and immunities deal 0 and draw no
-    roll; any other hit deals at least 1. Accuracy is not applied.
+    roll; any other hit deals at least 1. Accuracy is not applied, and the hit is a
+    crit only if ``crit`` is set (the caller rolls for it).
     """
     if move.category == "status" or move.base_power <= 0:
         return 0.0
@@ -48,8 +52,11 @@ def calculate_damage(
         atk, defense = "atk", "def"
     else:
         atk, defense = "spa", "spd"
-    effective_atk = calculate_stat_with_boost(attacker.stats.get(atk, 100), attacker.boosts.get(atk, 0))
-    effective_def = max(1.0, calculate_stat_with_boost(defender.stats.get(defense, 100), defender.boosts.get(defense, 0)))
+    atk_boost, def_boost = attacker.boosts.get(atk, 0), defender.boosts.get(defense, 0)
+    if crit:  # a crit ignores the attacker's drops and the defender's boosts
+        atk_boost, def_boost = max(0, atk_boost), min(0, def_boost)
+    effective_atk = calculate_stat_with_boost(attacker.stats.get(atk, 100), atk_boost)
+    effective_def = max(1.0, calculate_stat_with_boost(defender.stats.get(defense, 100), def_boost))
 
     level = attacker.level
     base = ((((2 * level / 5) + 2) * move.base_power * effective_atk / effective_def) / 50) + 2
@@ -71,4 +78,5 @@ def calculate_damage(
         weather_mult = {"water": 1.5, "fire": 0.5}.get(move_type, 1.0)
 
     roll = rng.uniform(MIN_ROLL, 1.00) if rng is not None else AVG_ROLL
-    return max(1.0, base * stab * type_mult * burn_mult * weather_mult * roll)
+    crit_mult = CRIT_MULT if crit else 1.0
+    return max(1.0, base * stab * type_mult * burn_mult * weather_mult * crit_mult * roll)

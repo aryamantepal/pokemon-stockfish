@@ -123,7 +123,7 @@ The reference opponents in this repo should be calibrated against published work
 2. Our reference agents mirror PokéChamp's baseline ladder (Random → MaxPower → heuristic / one-step lookahead → minimax). A Metamon checkpoint is a candidate top-tier CPU League opponent (check its licence and the 150 MB / CPU limits first).
 3. LLM agents compete in a separate **LLM League** with a longer clock (see League Rules). Building a reference LLM agent that beats PokéChamp is a project goal ([#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)).
 4. For offline round-robins, a full-history **Bradley–Terry** fit is a better ranking than sequential Elo/Glicko. There is no rating code yet; round-robins report win rates.
-5. Our fast sim does not model abilities, most items, status moves, priority, crits or hazards. Results that should be comparable to published numbers must run on real Showdown (`python -m arena.run --engine showdown`, `python -m arena.round_robin`).
+5. Our fast sim models move priority, crits and major status (burn, paralysis, sleep, poison), but not abilities, most items, other status moves or hazards. Results that should be comparable to published numbers must run on real Showdown (`python -m arena.run --engine showdown`, `python -m arena.round_robin`).
 
 ---
 

@@ -18,7 +18,7 @@ The goal is an arena where you battle famous trainers' lineups piloted by our ag
 
 - **Referee:** a self-hosted [Pokémon Showdown](https://github.com/smogon/pokemon-showdown) server plays every real battle with the full game rules.
 - **Agents:** the reference bots in `agents/`. They connect to Showdown through [`poke-env`](https://github.com/hsahovic/poke-env).
-- **Fast sim:** `pkmn_engine/deterministic.py` and `arena/sim.py` are a small, seeded battle model that agents use to look ahead and that runs quick local benchmarks. It is not the referee: it has no abilities, most items, status moves, priority, crits or hazards ([#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44)).
+- **Fast sim:** `pkmn_engine/deterministic.py` and `arena/sim.py` are a small, seeded battle model that agents use to look ahead and that runs quick local benchmarks. It is not the referee: it models move priority, crits and major status (burn, paralysis, sleep, poison), but not abilities, most items, other status moves or hazards ([#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44)).
 
 ---
 

@@ -1,6 +1,6 @@
 import random
 
-from pkmn_engine.damage_calc import AVG_ROLL, MIN_ROLL, calculate_damage, calculate_stat_with_boost
+from pkmn_engine.damage_calc import AVG_ROLL, CRIT_MULT, MIN_ROLL, calculate_damage, calculate_stat_with_boost
 from pkmn_engine.state import MoveInfo, PokemonState
 
 
@@ -57,3 +57,16 @@ def test_status_moves_and_immunities_deal_no_damage():
     assert calculate_damage(mon, mon, tackle, rng=rng) == 0.0
     assert calculate_damage(mon, mon, growl, rng=rng) == 0.0
     assert rng.random() == random.Random(0).random()  # no roll was drawn
+
+
+def test_crit_multiplies_damage_and_ignores_unfavourable_boosts():
+    attacker = PokemonState(species="A", types=("normal",), current_hp=100, max_hp=100, status="brn")
+    defender = PokemonState(species="B", types=("water",), current_hp=100, max_hp=100)
+    slash = MoveInfo(id="slash", name="Slash", type="normal", base_power=70, accuracy=1.0, category="physical")
+    normal = calculate_damage(attacker, defender, slash)
+    assert calculate_damage(attacker, defender, slash, crit=True) == normal * CRIT_MULT  # burn still applies
+
+    attacker.boosts["atk"], defender.boosts["def"] = -2, 2
+    assert calculate_damage(attacker, defender, slash, crit=True) == normal * CRIT_MULT
+    attacker.boosts["atk"] = 2  # the attacker's own boosts still count
+    assert calculate_damage(attacker, defender, slash, crit=True) > normal * CRIT_MULT

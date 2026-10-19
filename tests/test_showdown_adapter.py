@@ -32,6 +32,7 @@ def fake_mon(species, types, moves=(), stats=None, hp=(100, 100), fraction=None,
         fainted=current == 0,
         level=level,
         status=extra.pop("status", None),
+        status_counter=extra.pop("status_counter", 0),
         boosts=extra.pop("boosts", {}),
         ability=None,
         item=extra.pop("item", None),
@@ -100,6 +101,19 @@ def test_from_poke_env_estimates_hidden_opponent_stats():
     assert opp.current_hp == round(0.5 * opp.max_hp)
     assert opp.level == 80
     assert state.opponent_revealed_team[0] is opp
+
+
+def test_from_poke_env_maps_priority_and_inflicted_status():
+    mon = fake_mon("rotomwash", ["electric", "water"], moves=["suckerpunch", "thunderwave", "scald", "hydropump"],
+                   status=Status.TOX, status_counter=2)
+    state = BattleState.from_poke_env(fake_battle(active_pokemon=mon, team={"p1: Rotom": mon}))
+    moves = {m.id: m for m in state.active_pokemon.moves}
+
+    assert state.active_pokemon.status_turns == 2
+    assert moves["suckerpunch"].priority == 1
+    assert (moves["thunderwave"].status, moves["thunderwave"].status_chance) == ("par", 1.0)
+    assert (moves["scald"].status, moves["scald"].status_chance) == ("brn", 0.3)
+    assert moves["hydropump"].status is None
 
 
 def test_estimate_stat_matches_random_battle_spread():

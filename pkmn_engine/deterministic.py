@@ -8,16 +8,48 @@ from dataclasses import dataclass
 from typing import Optional
 
 from pkmn_engine.action import Action
-from pkmn_engine.damage_calc import calculate_damage, effective_speed
+from pkmn_engine.damage_calc import CRIT_CHANCE, calculate_damage, effective_speed
+from pkmn_engine.data.type_chart import get_type_multiplier
 from pkmn_engine.state import BattleState, MoveInfo, PokemonState
 
 STRUGGLE = MoveInfo(id="struggle", name="Struggle", type="normal", base_power=50, accuracy=1.0, category="physical")
+
+STATUS_IMMUNE_TYPES = {"brn": {"fire"}, "par": {"electric"}, "psn": {"poison", "steel"}, "tox": {"poison", "steel"}, "frz": {"ice"}}
+RESIDUAL_DIVISOR = {"brn": 16, "psn": 8, "tox": 16}  # end-of-turn damage is max HP / divisor (x stage for Toxic)
 
 
 def select_move(mon: PokemonState, action: Action) -> MoveInfo:
     """The move an action names, falling back to the first move, then Struggle."""
     move = next((m for m in mon.moves if m.id == action.choice), None)
     return move or (mon.moves[0] if mon.moves else STRUGGLE)
+
+
+def apply_status(mon: PokemonState, move: MoveInfo) -> bool:
+    """Gives ``mon`` the major status ``move`` inflicts unless it has one already or is immune."""
+    if not move.status or mon.status or mon.is_fainted or STATUS_IMMUNE_TYPES.get(move.status, set()) & set(mon.effective_types):
+        return False
+    if get_type_multiplier(move.type, mon.effective_types) == 0.0:  # e.g. Thunder Wave on a Ground type
+        return False
+    mon.status, mon.status_turns = move.status, 0
+    return True
+
+
+def apply_residual(mon: PokemonState) -> int:
+    """End-of-turn burn and poison damage. Returns the HP lost."""
+    if mon.is_fainted or mon.status not in RESIDUAL_DIVISOR:
+        return 0
+    stage = 1
+    if mon.status == "tox":
+        mon.status_turns = stage = min(15, mon.status_turns + 1)
+    hp_before = mon.current_hp
+    mon.current_hp = max(0, hp_before - max(1, mon.max_hp // RESIDUAL_DIVISOR[mon.status]) * stage)
+    return hp_before - mon.current_hp
+
+
+def switch_out(mon: Optional[PokemonState]) -> None:
+    """Switching out resets Toxic's damage stage (sleep turns carry over)."""
+    if mon and mon.status == "tox":
+        mon.status_turns = 0
 
 
 @dataclass
@@ -33,19 +65,41 @@ class DeterministicEngine:
     def __init__(self, seed: Optional[int] = None):
         self.rng = random.Random(seed)
 
-    def p1_moves_first(self, p1: PokemonState, p2: PokemonState) -> bool:
-        """Faster Pokémon moves first; speed ties are broken by the seeded RNG."""
+    def p1_moves_first(self, p1: PokemonState, p2: PokemonState, priority1: int = 0, priority2: int = 0) -> bool:
+        """The higher-priority move goes first, then the faster Pokémon; speed ties are broken by the seeded RNG."""
+        if priority1 != priority2:
+            return priority1 > priority2
         p1_spe, p2_spe = effective_speed(p1), effective_speed(p2)
         if p1_spe != p2_spe:
             return p1_spe > p2_spe
         return self.rng.random() < 0.5
 
+    def can_move(self, mon: PokemonState) -> bool:
+        """Rolls sleep, freeze and full paralysis before a move; may wake or thaw ``mon``."""
+        if mon.status == "slp":
+            # Sleep lasts 1-3 turns: after n turns asleep, wake with chance 1 / (4 - n)
+            if mon.status_turns and self.rng.random() * (4 - mon.status_turns) < 1:
+                mon.status, mon.status_turns = None, 0
+                return True
+            mon.status_turns += 1
+            return False
+        if mon.status == "frz":
+            if self.rng.random() < 0.2:
+                mon.status = None
+                return True
+            return False
+        return not (mon.status == "par" and self.rng.random() < 0.25)
+
     def attack(self, attacker: PokemonState, defender: PokemonState, move: MoveInfo, weather: Optional[str]) -> Optional[int]:
-        """Rolls accuracy and damage for one move and applies it. Returns the HP lost, or None on a miss."""
+        """Rolls accuracy, crit and damage for one move and applies it, plus any status it
+        inflicts. Returns the HP lost, or None on a miss."""
         if self.rng.random() > move.accuracy:
             return None
         hp_before = defender.current_hp
-        defender.current_hp = max(0, hp_before - int(calculate_damage(attacker, defender, move, weather, rng=self.rng)))
+        crit = self.rng.random() < CRIT_CHANCE
+        defender.current_hp = max(0, hp_before - int(calculate_damage(attacker, defender, move, weather, rng=self.rng, crit=crit)))
+        if move.status and self.rng.random() < move.status_chance:
+            apply_status(defender, move)
         return hp_before - defender.current_hp
 
     def step(self, s1: BattleState, s2: BattleState, action1: Action, action2: Action) -> StepResult:
@@ -59,29 +113,37 @@ class DeterministicEngine:
             if act.is_switch:
                 target = next((p for p in st.team if p.species.lower() == act.choice and not p.is_fainted), None)
                 if target:
+                    switch_out(st.active_pokemon)
                     st.active_pokemon = target
                     st.force_switch = False
         st1.opponent_active = st2.active_pokemon
         st2.opponent_active = st1.active_pokemon
 
-        # 2. Moves, in speed order
+        # 2. Moves, in priority then speed order
         p1_mon, p2_mon = st1.active_pokemon, st2.active_pokemon
         if p1_mon and p2_mon and not p1_mon.is_fainted and not p2_mon.is_fainted:
-            order = [(st1, st2, action1, p1_mon, p2_mon), (st2, st1, action2, p2_mon, p1_mon)]
-            if not self.p1_moves_first(p1_mon, p2_mon):
+            move1, move2 = select_move(p1_mon, action1), select_move(p2_mon, action2)
+            order = [(st1, st2, action1, p1_mon, p2_mon, move1), (st2, st1, action2, p2_mon, p1_mon, move2)]
+            if not self.p1_moves_first(p1_mon, p2_mon, move1.priority, move2.priority):
                 order.reverse()
 
-            for src_state, opp_state, act, attacker, defender in order:
+            for src_state, opp_state, act, attacker, defender, move in order:
                 if attacker.is_fainted or not act.is_move:
                     continue
                 if act.terastallize:
                     attacker.terastallized = True
-                self.attack(attacker, defender, select_move(attacker, act), src_state.field.weather)
+                if self.can_move(attacker):
+                    self.attack(attacker, defender, move, src_state.field.weather)
                 if defender.is_fainted:
                     opp_state.force_switch = True
                     break
 
-        # 3. Game over?
+            # 3. End of turn: burn and poison damage
+            for st in (st1, st2):
+                if apply_residual(st.active_pokemon) and st.active_pokemon.is_fainted:
+                    st.force_switch = True
+
+        # 4. Game over?
         p1_alive = any(not p.is_fainted for p in st1.team)
         p2_alive = any(not p.is_fainted for p in st2.team)
         winner = None

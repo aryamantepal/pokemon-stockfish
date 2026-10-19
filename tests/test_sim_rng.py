@@ -245,3 +245,16 @@ def test_missed_moves_appear_in_replay_protocol():
         MaxPowerBot("A"), MaxPowerBot("B"), team1=[mon("X")], team2=[mon("Y")]
     )
     assert any(line.startswith("|-miss|") for line in res.protocol)
+
+
+def test_status_and_full_paralysis_appear_in_replay_protocol():
+    def mon(name, move):
+        return PokemonState(species=name, types=("normal",), current_hp=5000, max_hp=5000, moves=[move])
+
+    twave = MoveInfo(id="thunderwave", name="Thunder Wave", type="electric", base_power=0, accuracy=1.0, category="status", status="par")
+    tackle = MoveInfo(id="tackle", name="Tackle", type="normal", base_power=40, accuracy=1.0, category="physical")
+    res = BattleSimulator(max_turns=20, seed=0).run_battle(
+        MaxPowerBot("A"), MaxPowerBot("B"), team1=[mon("X", twave)], team2=[mon("Y", tackle)]
+    )
+    assert any(line.startswith("|-status|p2a: Y|par") for line in res.protocol)
+    assert any(line.startswith("|cant|p2a: Y|par") for line in res.protocol)

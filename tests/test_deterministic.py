@@ -1,5 +1,5 @@
 from pkmn_engine.action import Action
-from pkmn_engine.deterministic import DeterministicEngine
+from pkmn_engine.deterministic import DeterministicEngine, apply_residual, switch_out
 from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
 
 
@@ -124,3 +124,99 @@ def test_switch_priority_over_moves():
     assert res.state1.active_pokemon.species == "BenchMon"
     assert res.state1.active_pokemon.current_hp < 200
     assert res.state1.team[0].current_hp == 200
+
+
+QUICK_ATTACK = MoveInfo(id="quickattack", name="Quick Attack", type="normal", base_power=40, accuracy=1.0, category="physical", priority=1)
+THUNDER_WAVE = MoveInfo(id="thunderwave", name="Thunder Wave", type="electric", base_power=0, accuracy=1.0, category="status", status="par")
+
+
+def test_priority_move_goes_before_faster_mon():
+    slow = create_combatant("SlowMon", speed=50)
+    slow.moves.append(QUICK_ATTACK)
+    fast = create_combatant("FastMon", speed=300, hp=1)
+    s1, s2 = build_test_state(slow, fast)
+
+    res = DeterministicEngine(seed=0).step(s1, s2, Action.create_move("quickattack"), Action.create_move("flamethrower"))
+    assert res.state2.active_pokemon.is_fainted
+    assert res.state1.active_pokemon.current_hp == 200  # FastMon never got to move
+
+
+def test_paralysis_halves_speed_for_turn_order():
+    eng = DeterministicEngine(seed=0)
+    fast, slow = create_combatant("Fast", speed=300), create_combatant("Slow", speed=200)
+    assert eng.p1_moves_first(fast, slow)
+    fast.status = "par"
+    assert not eng.p1_moves_first(fast, slow)
+    assert eng.p1_moves_first(fast, slow, priority1=1)
+
+
+def test_full_paralysis_about_a_quarter_of_the_time():
+    eng = DeterministicEngine(seed=0)
+    mon = create_combatant("Par", speed=100)
+    mon.status = "par"
+    stuck = sum(not eng.can_move(mon) for _ in range(4000)) / 4000
+    assert 0.22 < stuck < 0.28
+
+
+def test_sleep_lasts_one_to_three_turns():
+    eng = DeterministicEngine(seed=0)
+    counts = {1: 0, 2: 0, 3: 0}
+    for _ in range(3000):
+        mon = create_combatant("Sleepy", speed=100)
+        mon.status, turns = "slp", 0
+        while not eng.can_move(mon):
+            turns += 1
+        assert mon.status is None  # wakes and moves on the same turn
+        counts[turns] += 1
+    assert all(900 < c < 1100 for c in counts.values())  # uniform over 1-3 turns asleep
+
+
+def test_burn_and_poison_residual_damage():
+    for status, lost in (("brn", 200 // 16), ("psn", 200 // 8)):
+        p1, p2 = create_combatant("A", speed=100), create_combatant("B", speed=50)
+        p1.status = status
+        p1.moves = p2.moves = [THUNDER_WAVE]  # moves deal no damage
+        s1, s2 = build_test_state(p1, p2)
+        res = DeterministicEngine(seed=0).step(s1, s2, Action.create_move("thunderwave"), Action.create_move("thunderwave"))
+        assert res.state1.active_pokemon.current_hp == 200 - lost
+
+
+def test_toxic_damage_escalates_and_resets_on_switch():
+    mon = create_combatant("Tox", speed=100, hp=160)
+    mon.status = "tox"
+    assert [apply_residual(mon) for _ in range(3)] == [10, 20, 30]
+    switch_out(mon)
+    assert apply_residual(mon) == 10
+
+
+def test_status_moves_inflict_status_unless_immune():
+    eng = DeterministicEngine(seed=0)
+    attacker, target = create_combatant("A", speed=100), create_combatant("B", speed=100)
+    eng.attack(attacker, target, THUNDER_WAVE, None)
+    assert target.status == "par" and target.current_hp == 200
+
+    target.types = ("ground",)  # Thunder Wave doesn't affect Ground types
+    target.status = None
+    eng.attack(attacker, target, THUNDER_WAVE, None)
+    assert target.status is None
+
+    target.types = ("fire",)  # Fire types can't be burned
+    will_o_wisp = MoveInfo(id="willowisp", name="Will-O-Wisp", type="fire", base_power=0, accuracy=1.0, category="status", status="brn")
+    eng.attack(attacker, target, will_o_wisp, None)
+    assert target.status is None
+
+    target.status = "slp"  # one major status at a time
+    eng.attack(attacker, target, THUNDER_WAVE, None)
+    assert target.status == "slp"
+
+
+def test_secondary_status_chance():
+    eng = DeterministicEngine(seed=0)
+    scald = MoveInfo(id="scald", name="Scald", type="water", base_power=80, accuracy=1.0, category="special", status="brn", status_chance=0.3)
+    burned = 0
+    for _ in range(2000):
+        target = create_combatant("T", speed=100, hp=10000)
+        target.types = ("normal",)
+        eng.attack(create_combatant("A", speed=100), target, scald, None)
+        burned += target.status == "brn"
+    assert 0.27 < burned / 2000 < 0.33

@@ -12,7 +12,7 @@ from typing import List, Optional
 
 from pkmn_engine.agent import BaseAgent
 from pkmn_engine.data.type_chart import get_type_multiplier
-from pkmn_engine.deterministic import DeterministicEngine, select_move
+from pkmn_engine.deterministic import DeterministicEngine, apply_residual, select_move, switch_out
 from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
 from arena.replay import DEFAULT_AVATARS, DEFAULT_FORMAT, ProtocolLog
 
@@ -95,7 +95,7 @@ def create_sample_team(prefix: str = "P") -> List[PokemonState]:
 class BattleSimulator:
     """Executes stochastic Pokémon matches between two agents, reproducible via a seed.
 
-    Damage rolls, accuracy checks and speed ties are drawn from a seeded
+    Damage rolls, accuracy, crits, status and speed ties are drawn from a seeded
     DeterministicEngine, so the same seed and agents replay the same battle.
     """
 
@@ -182,15 +182,17 @@ class BattleSimulator:
                     if actions[pid].is_switch:
                         target = next((p for p in alive[pid] if p.species.lower() == actions[pid].choice), None)
                         if target:
+                            switch_out(active[pid])
                             active[pid] = target
                             proto.switch(SIDES[pid], target)
 
-                order = (1, 2) if self.engine.p1_moves_first(active[1], active[2]) else (2, 1)
+                moves = {pid: select_move(active[pid], actions[pid]) for pid in (1, 2)}
+                p1_first = self.engine.p1_moves_first(active[1], active[2], moves[1].priority, moves[2].priority)
+                order = (1, 2) if p1_first else (2, 1)
                 for pid in order:
-                    attacker, defender, act = active[pid], active[3 - pid], actions[pid]
+                    attacker, defender, act, move = active[pid], active[3 - pid], actions[pid], moves[pid]
                     if attacker.is_fainted or not act.is_move:
                         continue
-                    move = select_move(attacker, act)
                     side, target_side = SIDES[pid], SIDES[3 - pid]
 
                     # Tera: once per side per battle
@@ -199,6 +201,10 @@ class BattleSimulator:
                         tera_used[pid] = True
                         proto.terastallize(side, attacker)
 
+                    if not self.engine.can_move(attacker):
+                        proto.cant(side, attacker)
+                        continue
+                    status_before = defender.status
                     damage = self.engine.attack(attacker, defender, move, fields[1].weather)
                     if damage is None:
                         proto.miss(side, attacker, move.name, target_side, defender)
@@ -212,9 +218,14 @@ class BattleSimulator:
                         damage=damage,
                         type_multiplier=get_type_multiplier(move.type, defender.effective_types),
                         is_status=move.category == "status" or move.base_power <= 0,
+                        inflicted=defender.status if defender.status != status_before else None,
                     )
                     if defender.is_fainted:
                         break  # Defender fainted, cannot act this turn
+
+                for pid in order:
+                    if apply_residual(active[pid]):
+                        proto.residual(SIDES[pid], active[pid])
         except AgentForfeit as e:
             forfeited_by = e.agent
             proto.lines.append(f"|-message|{e}")
