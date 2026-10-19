@@ -31,8 +31,8 @@ from tabulate import tabulate
 
 from pkmn_engine.action import Action, ActionType
 from pkmn_engine.agent import BaseAgent
-from pkmn_engine.deterministic import DeterministicEngine
-from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
+from pkmn_engine.deterministic import DeterministicEngine, select_move
+from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState, _move_from_poke_env
 
 FIXTURE = Path(__file__).parent / "fixtures" / "fidelity-gen9randombattle.json.gz"
 SAMPLES = 32
@@ -47,9 +47,17 @@ def state_to_dict(state: BattleState) -> Dict[str, Any]:
     return d
 
 
+def _move(m: Dict[str, Any]) -> MoveInfo:
+    """Fixtures recorded before a MoveInfo field existed get it from poke-env's move data."""
+    from poke_env.battle import Move
+
+    data = dataclasses.asdict(_move_from_poke_env(Move(m["id"], gen=9)))
+    return MoveInfo(**{**{k: data[k] for k in ("priority", "status", "status_chance")}, **m})
+
+
 def state_from_dict(d: Dict[str, Any]) -> BattleState:
     def mon(p: Dict[str, Any]) -> PokemonState:
-        return PokemonState(**{**p, "types": tuple(p["types"]), "moves": [MoveInfo(**m) for m in p["moves"]]})
+        return PokemonState(**{**p, "types": tuple(p["types"]), "moves": [_move(m) for m in p["moves"]]})
 
     team = [mon(p) for p in d["team"]]
     active = d["active_pokemon"]
@@ -98,7 +106,8 @@ def measure(turns: List[Dict[str, Any]], samples: int = SAMPLES) -> Dict[str, An
 
         if a1.is_move and a2.is_move and t["first"]:
             order_turns += 1
-            p1_first = DeterministicEngine(seed=0).p1_moves_first(s1.active_pokemon, s2.active_pokemon)
+            m1, m2 = select_move(s1.active_pokemon, a1), select_move(s2.active_pokemon, a2)
+            p1_first = DeterministicEngine(seed=0).p1_moves_first(s1.active_pokemon, s2.active_pokemon, m1.priority, m2.priority)
             order += (1 if p1_first else 2) == t["first"]
 
     return {

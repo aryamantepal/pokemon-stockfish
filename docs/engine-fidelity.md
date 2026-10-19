@@ -17,15 +17,15 @@ python -m arena.fidelity --record --port 8000 --matches 20 # re-record from a lo
 | Faints | Which sides lost a Pokémon matches the engine's most common outcome. |
 | Move order | On turns where both sides chose a move, the side that acted first (`\|move\|` or `\|cant\|`) matches `DeterministicEngine.p1_moves_first`. |
 
-`step` does not report move order, so the harness calls `p1_moves_first` on the two actives directly.
+`step` does not report move order, so the harness calls `p1_moves_first` on the two actives (with their moves' priority) directly. The fixture was recorded before moves carried priority and status, so those fields come from poke-env's move data on load.
 
-## Baseline (2026-10-19, before any #44 mechanics)
+## Results (2026-10-19)
 
-| Metric | Agreement |
-|---|---|
-| HP after turn | 60.6% |
-| Faints | 81.9% |
-| Move order | 93.7% (363 turns) |
-| Engine speed | ~6,500 turns/s (one `step` call, Apple M5, Python 3.14) |
+| Metric | Baseline | + priority, crits, status (#68) |
+|---|---|---|
+| HP after turn | 60.6% | 67.4% |
+| Faints | 81.9% | 81.4% |
+| Move order | 93.7% (363 turns) | 94.5% |
+| Engine speed | ~6,500 turns/s | ~6,100 turns/s (one `step` call, Apple M5, Python 3.14) |
 
 HP misses come from mechanics the engine does not model yet, such as Leftovers and Life Orb, crits, abilities, status and stat-boosting moves, and Choice/Assault Vest/Eviolite multipliers. Of the 23 move-order misses, 9 are Choice Scarf, 8 are speed ties (the engine's coin flip guessed wrong), and the rest are priority (Sucker Punch, Prankster) or abilities. The bots rarely switch (13 of 376 turns), so switch-in effects such as hazards are barely covered.
