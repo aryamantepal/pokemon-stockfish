@@ -62,4 +62,4 @@ for bot in $ARENA_BOTS; do
 done
 systemctl reload-or-restart caddy
 
-echo "Arena is up: http://$(curl -fsS https://checkip.amazonaws.com)/"
+curl -fsS --retry 5 --retry-connrefused -o /dev/null http://127.0.0.1/ && echo "Arena is up (public: through Cloudflare only, see deploy/firewall.sh)."
