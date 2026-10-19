@@ -115,12 +115,13 @@ class ProtocolLog:
         damage: int,
         type_multiplier: float,
         is_status: bool = False,
+        inflicted: Optional[str] = None,
     ) -> None:
         target = self._ident(target_side, defender)
         self.lines.append(f"|move|{self._ident(side, attacker)}|{_clean(move_name)}|{target}")
         if is_status:
-            # The fast sim does not model status moves yet; report that honestly.
-            self.lines.append(f"|-fail|{self._ident(side, attacker)}")
+            # The fast sim models only status moves that inflict a major status.
+            self.lines.append(f"|-status|{target}|{inflicted}" if inflicted else f"|-fail|{self._ident(side, attacker)}")
             return
         if type_multiplier == 0.0:
             self.lines.append(f"|-immune|{target}")
@@ -133,6 +134,19 @@ class ProtocolLog:
             self.lines.append(f"|-damage|{target}|{self._hp(defender)}")
         if defender.is_fainted:
             self.lines.append(f"|faint|{target}")
+        elif inflicted:
+            self.lines.append(f"|-status|{target}|{inflicted}")
+
+    def cant(self, side: str, mon: PokemonState) -> None:
+        """``mon`` could not move: asleep, frozen or fully paralyzed."""
+        self.lines.append(f"|cant|{self._ident(side, mon)}|{mon.status}")
+
+    def residual(self, side: str, mon: PokemonState) -> None:
+        """End-of-turn burn or poison damage."""
+        ident = self._ident(side, mon)
+        self.lines.append(f"|-damage|{ident}|{self._hp(mon)}|[from] {'psn' if mon.status == 'tox' else mon.status}")
+        if mon.is_fainted:
+            self.lines.append(f"|faint|{ident}")
 
     def miss(
         self,

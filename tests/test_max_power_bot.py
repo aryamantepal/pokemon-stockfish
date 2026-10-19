@@ -40,6 +40,6 @@ def test_max_power_bot_vs_random_bot():
     random_bot = RandomBot()
 
     random.seed(0)  # RandomBot draws from the global RNG
-    stats = run_tournament(max_power, random_bot, matches=10, seed=0)
-    assert stats.total_matches == 10
+    stats = run_tournament(max_power, random_bot, matches=50, seed=0)
+    assert stats.total_matches == 50
     assert stats.challenger_wins > stats.benchmark_wins  # MaxPowerBot should consistently beat RandomBot

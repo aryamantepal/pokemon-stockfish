@@ -16,6 +16,9 @@ class MoveInfo:
     category: str  # "physical", "special", "status"
     current_pp: int = 10
     max_pp: int = 10
+    priority: int = 0
+    status: Optional[str] = None  # major status it inflicts on the target, e.g. "par" (Thunder Wave, Nuzzle)
+    status_chance: float = 1.0  # e.g. 0.1 for Flamethrower's burn
 
 
 @dataclass
@@ -25,6 +28,7 @@ class PokemonState:
     current_hp: int
     max_hp: int
     status: Optional[str] = None  # "brn", "par", "slp", "frz", "psn", "tox"
+    status_turns: int = 0  # turns spent asleep, or Toxic's damage stage (poke-env's status_counter)
     stats: Dict[str, int] = field(default_factory=lambda: {"hp": 100, "atk": 100, "def": 100, "spa": 100, "spd": 100, "spe": 100})
     boosts: Dict[str, int] = field(default_factory=lambda: {"atk": 0, "def": 0, "spa": 0, "spd": 0, "spe": 0, "accuracy": 0, "evasion": 0})
     moves: List[MoveInfo] = field(default_factory=list)
@@ -200,6 +204,10 @@ def _enum_id(value: Any) -> Optional[str]:
 
 
 def _move_from_poke_env(m: Any) -> MoveInfo:
+    status, chance = (m.status.name.lower() if m.status else None), 1.0
+    for effect in m.secondary:
+        if effect.get("status"):
+            status, chance = effect["status"], effect.get("chance", 100) / 100
     return MoveInfo(
         id=m.id,
         name=m.id,
@@ -209,6 +217,9 @@ def _move_from_poke_env(m: Any) -> MoveInfo:
         category=m.category.name.lower() if m.category else "physical",
         current_pp=m.current_pp,
         max_pp=m.max_pp,
+        priority=m.priority,
+        status=status,
+        status_chance=chance,
     )
 
 
@@ -240,6 +251,7 @@ def _pokemon_from_poke_env(p: Any, own: bool) -> PokemonState:
         current_hp=current_hp,
         max_hp=max_hp,
         status=p.status.name.lower() if p.status else None,
+        status_turns=p.status_counter,
         stats=stats,
         boosts=boosts,
         moves=[_move_from_poke_env(m) for m in p.moves.values()],
