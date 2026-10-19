@@ -54,6 +54,19 @@ Win rate of the row agent against the column agent (games won / played).
 | v0-heuristic | 300 | 255 | 85.0% | 0 | 0 | 0 | 0 |
 | v1-search | 300 | 235 | 78.3% | 0 | 0 | 0 | 0 |
 
+### HeuristicBot after the accuracy fix (#44), gen9randombattle, 100 battles per pair
+
+Re-measured 2026-10-19 with the same setup, after HeuristicBot stopped applying move accuracy twice. Only HeuristicBot's pairs were re-run; the other pairs above are unchanged. No timeouts, forfeits, illegal actions or agent errors.
+
+| HeuristicBot vs | Before | After |
+|---|---|---|
+| random | 98% (98/100) | 97% (97/100) |
+| max-power | 90% (90/100) | 88% (88/100) |
+| v1-search | 69% (69/100) | 68% (68/100) |
+| **Overall** | 85.7% (257/300) | 84.3% (253/300) |
+
+The change is within noise at this sample size. With these pairs, the Random Battle totals are: random 6.7%, max-power 40.0%, v0-heuristic 84.3%, v1-search 69.0%.
+
 ## Reading the numbers
 
 - **These are win rates, not Elo.** With four bots and one run each, a ranking model adds little; we can fit Bradley–Terry once more agents exist (see AGENTS.md, Prior Art).

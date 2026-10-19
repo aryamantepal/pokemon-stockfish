@@ -64,12 +64,12 @@ Measured strength comes from real Showdown battles in [`docs/showdown-baselines.
 
 | Agent (CLI name) | What it does | Win rate |
 |---|---|---|
-| `RandomBot` (`random`) | A random legal action. | 6% |
-| `MaxPowerBot` (`max-power`) | The move with the highest base power. | 39% |
-| `HeuristicBot`, Tier 0 (`v0-heuristic`) | Scores each move by damage (STAB, type, weather, burn) weighted by accuracy, with a large bonus for a KO and more if it moves first. Switches out when outsped and either weak to the opponent or dealing little damage, if a bench Pokémon scores clearly better on type matchup, HP and speed. | **86%** |
+| `RandomBot` (`random`) | A random legal action. | 7% |
+| `MaxPowerBot` (`max-power`) | The move with the highest base power. | 40% |
+| `HeuristicBot`, Tier 0 (`v0-heuristic`) | Scores each move by damage (STAB, type, weather, burn) weighted by accuracy, with a large bonus for a KO and more if it moves first. Switches out when outsped and either weak to the opponent or dealing little damage, if a bench Pokémon scores clearly better on type matchup, HP and speed. | **84%** |
 | `SearchBot`, Tier 1 (`v1-search`) | One turn of lookahead on the fast sim: for each of its legal actions (moves first, until a 200 ms budget runs out), tries up to 4 opponent moves and 2 switches and picks the action with the best worst-case score (material, HP, type matchup). | 69% |
 
-SearchBot loses to HeuristicBot head to head (31–69 in Random Battles). A likely cause is that its lookahead runs on the fast sim, which ignores abilities, most items, status moves, priority, crits and hazards ([#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44)).
+SearchBot loses to HeuristicBot head to head (32–68 in Random Battles). A likely cause is that its lookahead runs on the fast sim, which ignores abilities, most items, status moves, priority, crits and hazards ([#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44)).
 
 ### Planned
 - **`ChampBot`** (LLM League reference, [#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)): PokéChamp-style depth-limited minimax where an LLM proposes candidate actions, predicts the opponent's, and scores leaf positions, grounded by our damage calculator and "turns to KO" lookahead. It should fix PokéChamp's known weaknesses: timeouts, over-switching, stall/chip-damage blind spots and static opponent modelling (track what the opponent has revealed, plus usage stats).
