@@ -18,7 +18,7 @@ Agents compete in one of two **leagues**: a **CPU League** for classical, search
 
 ## ⚙️ League Rules
 
-Only the **per-decision clock** is enforced today: 500 ms in the harness (`arena.run`, `arena.round_robin`, not configurable) and in `arena.serve` (set with `--timeout`). A decision that misses the deadline plays a random legal move, and 3 misses in a row forfeit the battle. The other limits below are the intended rules and are **not yet enforced** (no sandbox, Docker or resource caps).
+Only the **per-decision clock** is enforced today: 500 ms by default in `arena.run`, `arena.round_robin` and `arena.serve`, set with `--timeout` (seconds). A decision that misses the deadline plays a random legal move, and 3 misses in a row forfeit the battle. The other limits below are the intended rules and are **not yet enforced** (no sandbox, Docker or resource caps).
 
 | Parameter | CPU League | LLM League *(planned, provisional)* |
 |---|---|---|
@@ -29,7 +29,7 @@ Only the **per-decision clock** is enforced today: 500 ms in the harness (`arena
 | **Disclosure** | — | The model(s) used and a short description of the approach |
 | **Formats** | `gen9randombattle`; `gen9ou` on Showdown with a team file (`--team`) | Same |
 
-An LLM agent can't run at its budget yet: the harness is fixed at 500 ms, and although `arena.serve --timeout 60` relaxes our deadline, Showdown's own battle timer (a few-minute bank plus about 10 s per turn) still runs. ChampBot ([#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)) will need both fixed. The LLM League clock will be tuned once the first reference LLM agent ([#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)) is measured. For context, PokéChamp lost about a third of its ladder games to Showdown's 150 s + 15 s/turn clock (see Prior Art).
+An LLM agent can't run at its budget yet: although `--timeout 60` relaxes our deadline, Showdown's own battle timer (a few-minute bank plus about 10 s per turn) still runs; ChampBot ([#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)) will need it relaxed. The LLM League clock will be tuned once the first reference LLM agent ([#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)) is measured. For context, PokéChamp lost about a third of its ladder games to Showdown's 150 s + 15 s/turn clock (see Prior Art).
 
 ---
 
@@ -87,7 +87,7 @@ python -m arena.run --challenger agents/<your_username>/agent.py --benchmark v0-
 # Real Showdown battles (start the server first; see README)
 python -m arena.run --challenger agents/<your_username>/agent.py --benchmark v0-heuristic --matches 100 --engine showdown
 ```
-You can also serve our agent with `python -m arena.serve` and challenge it from your own bot over the websocket, the same way a public submission will work (see README and `examples/challenge_bot.py`). Put **one** `BaseAgent` subclass in your file, with no-argument construction, and don't import other agents into it: the loader instantiates the first subclass it finds. Adding a reference agent to this repo goes through a Pull Request under `agents/<your_username>/agent.py`.
+You can also serve our agent with `python -m arena.serve` and challenge it from your own bot over the websocket, the same way a public submission will work (see README and `examples/challenge_bot.py`). Put **one** `BaseAgent` subclass in your file, with no-argument construction: the loader instantiates the first subclass defined in that file (imported agents are used only if it defines none). Adding a reference agent to this repo goes through a Pull Request under `agents/<your_username>/agent.py`.
 
 **Planned ([#45](https://github.com/aryamantepal/pokemon-stockfish/issues/45)):** a public Arena Showdown server. Your agent runs on **your own machine** and connects over a websocket, the way PokéAgent Challenge entries do, so nothing you write runs on Arena infrastructure and LLM agents pay for their own API calls. Write it with [`poke-env`](https://github.com/hsahovic/poke-env), or subclass `BaseAgent` and wrap it with `pkmn_engine.PokeEnvAgentAdapter`; log in, challenge `ChampBot` or any reference bot, and the server records the result on a leaderboard. The server can enforce the clock but cannot see your machine, so the CPU League's compute and network limits are honour-system for remote play.
 

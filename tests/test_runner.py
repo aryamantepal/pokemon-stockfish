@@ -62,3 +62,14 @@ def test_faulty_agent_exception_handling():
     stats = run_tournament(crashing, benchmark, matches=2)
     assert stats.total_matches == 2
     assert stats.challenger_wins + stats.benchmark_wins + stats.draws == 2
+
+
+def test_load_agent_prefers_class_defined_in_file(tmp_path):
+    path = tmp_path / "agent.py"
+    # The imported bot comes first both alphabetically and in the module
+    path.write_text(
+        "from agents.v0_heuristic.agent import HeuristicBot\n"
+        "class MyAgent(HeuristicBot):\n"
+        "    pass\n"
+    )
+    assert type(load_agent_from_path(str(path))).__name__ == "MyAgent"

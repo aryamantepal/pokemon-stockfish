@@ -48,7 +48,7 @@ python -m arena.run --challenger v0-heuristic --benchmark v1-search --matches 10
 PYTHONPATH=. pytest -q
 ```
 
-`--challenger` and `--benchmark` take an agent name (`random`, `max-power`, `v0-heuristic`, `v1-search`) or a path to an agent file. The fast sim always plays its own sample teams, whatever `--format` says. Add `--replay-dir replays` to save each fast-sim battle as a Showdown replay you can open in a browser.
+`--challenger` and `--benchmark` take an agent name (`random`, `max-power`, `v0-heuristic`, `v1-search`) or a path to an agent file. The fast sim plays its own sample teams and rejects fixed-team formats such as `gen9ou` (use `--engine showdown`). `--timeout` sets the seconds per decision (default 0.5). Add `--replay-dir replays` to save each fast-sim battle as a Showdown replay you can open in a browser.
 
 ### Real battles on Showdown
 Needs Node.js. Set up the server once, then start it in another terminal:

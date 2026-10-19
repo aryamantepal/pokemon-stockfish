@@ -3,7 +3,7 @@ import sys
 import pytest
 from unittest.mock import patch
 
-from arena.runner import load_agent_from_path, run_showdown_tournament
+from arena.runner import ArenaStatistics, load_agent_from_path, run_showdown_tournament
 
 
 def test_cli_fast_sim_execution():
@@ -42,3 +42,30 @@ def test_showdown_tournament_offline_error():
                 server_port=8000,
             )
         assert "Pokémon Showdown server is not running" in str(exc_info.value)
+
+
+def _run_cli(*args):
+    return subprocess.run([sys.executable, "-m", "arena.run", *args], capture_output=True, text=True)
+
+
+def test_cli_rejects_fixed_team_format_on_fast_sim():
+    result = _run_cli("--challenger", "random", "--format", "gen9ou")
+    assert result.returncode == 2
+    assert "gen9ou needs your own teams" in result.stderr
+
+
+def test_cli_timeout_reaches_harness():
+    from arena import run
+    with patch.object(sys, "argv", ["arena.run", "--challenger", "random", "--timeout", "2.5"]), \
+            patch("arena.run.run_tournament") as tournament, patch("arena.run.print_scorecard"):
+        run.main()
+    assert tournament.call_args.kwargs["timeout_seconds"] == 2.5
+
+
+def test_round_robin_timeout_reaches_harness():
+    from arena import round_robin
+    stats = ArenaStatistics("random", "max-power", 1, 1, 0, 0, 1.0, 0.0, 0)
+    with patch("arena.round_robin.run_showdown_tournament", return_value=stats) as tournament, \
+            patch("arena.round_robin.format_results", return_value=""):
+        round_robin.main(["--agents", "random", "max-power", "--matches", "1", "--timeout", "60"])
+    assert tournament.call_args.kwargs["timeout_seconds"] == 60.0

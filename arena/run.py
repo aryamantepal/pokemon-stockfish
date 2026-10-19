@@ -2,7 +2,7 @@
 
 import argparse
 import sys
-from arena.runner import load_agent_from_path, print_scorecard, run_tournament
+from arena.runner import is_fixed_team_format, load_agent_from_path, print_scorecard, run_tournament
 
 
 def main() -> None:
@@ -67,6 +67,12 @@ def main() -> None:
     )
 
     parser.add_argument(
+        "--timeout",
+        type=float,
+        default=0.5,
+        help="Seconds per decision: 0.5 for the CPU League (default), 60 for the LLM League.",
+    )
+    parser.add_argument(
         "--replay-dir",
         type=str,
         default=None,
@@ -83,11 +89,12 @@ def main() -> None:
 
     if args.replay_dir and args.engine != "fast-sim":
         parser.error("--replay-dir is only supported with --engine fast-sim")
+    if args.engine == "fast-sim" and is_fixed_team_format(args.format):
+        parser.error(f"{args.format} needs your own teams, which the fast sim cannot play: use --engine showdown")
     team_args = (args.team, args.challenger_team, args.benchmark_team)
     if any(team_args) and args.engine != "showdown":
         parser.error("--team/--challenger-team/--benchmark-team are only supported with --engine showdown")
     if args.engine == "showdown":
-        from arena.runner import is_fixed_team_format
         from arena.server import parse_server_address
         if is_fixed_team_format(args.format) and not (
             (args.challenger_team or args.team) and (args.benchmark_team or args.team)
@@ -119,6 +126,7 @@ def main() -> None:
             battle_format=args.format,
             server_host=host,
             server_port=port,
+            timeout_seconds=args.timeout,
             challenger_team=load_team(args.challenger_team or args.team),
             benchmark_team=load_team(args.benchmark_team or args.team),
         )
@@ -130,6 +138,7 @@ def main() -> None:
             battle_format=args.format,
             replay_dir=args.replay_dir,
             seed=args.seed,
+            timeout_seconds=args.timeout,
         )
 
     print_scorecard(stats)

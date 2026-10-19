@@ -83,6 +83,8 @@ def main(argv: Optional[List[str]] = None) -> None:
     parser.add_argument("--format", default="gen9randombattle", help="Battle format. Default: gen9randombattle.")
     parser.add_argument("--team", default=None, help="Team file for both sides (fixed-team formats).")
     parser.add_argument("--server", default="localhost:8000", help="Showdown host:port. Default: localhost:8000.")
+    parser.add_argument("--timeout", type=float, default=0.5,
+                        help="Seconds per decision: 0.5 for the CPU League (default), 60 for the LLM League.")
     parser.add_argument("--out", default=None, help="Also write the Markdown results to this file.")
     args = parser.parse_args(argv)
 
@@ -107,6 +109,7 @@ def main(argv: Optional[List[str]] = None) -> None:
             battle_format=args.format,
             server_host=host,
             server_port=port,
+            timeout_seconds=args.timeout,
             challenger_team=team,
             benchmark_team=team,
         )
