@@ -112,3 +112,28 @@ def test_heuristic_bot_switches_on_heavy_disadvantage():
     # Bot should tactically switch into Tyranitar
     assert action.is_switch is True
     assert action.choice == "tyranitar"
+
+
+def test_heuristic_bot_weights_accuracy_once():
+    # Expected damage: Focus Blast 120 x 0.7 = 84 beats Aura Sphere's 80 x 1.0, but not if accuracy is applied twice
+    attacker = PokemonState(
+        species="Lucario",
+        types=("fighting", "steel"),
+        current_hp=200,
+        max_hp=200,
+        moves=[
+            MoveInfo(id="aurasphere", name="Aura Sphere", type="fighting", base_power=80, accuracy=1.0, category="special"),
+            MoveInfo(id="focusblast", name="Focus Blast", type="fighting", base_power=120, accuracy=0.7, category="special"),
+        ],
+    )
+    defender = PokemonState(species="Blissey", types=("normal",), current_hp=1000, max_hp=1000)
+    state = BattleState(
+        battle_id="b-acc",
+        turn_number=1,
+        active_pokemon=attacker,
+        team=[attacker],
+        opponent_active=defender,
+        opponent_revealed_team=[defender],
+        field=BattleField(),
+    )
+    assert HeuristicBot().choose_action(state).choice == "focusblast"

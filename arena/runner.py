@@ -209,13 +209,12 @@ def load_agent_from_path(agent_path_or_keyword: str) -> BaseAgent:
     sys.modules[module_name] = mod
     spec.loader.exec_module(mod)
 
-    # Search for subclass of BaseAgent
-    for attr_name in dir(mod):
-        attr = getattr(mod, attr_name)
-        if isinstance(attr, type) and issubclass(attr, BaseAgent) and attr is not BaseAgent:
-            return attr()
-
-    raise ValueError(f"No BaseAgent subclass found in {path}")
+    # Use the first BaseAgent subclass, preferring one defined in this file over one it imports
+    found = [a for a in vars(mod).values() if isinstance(a, type) and issubclass(a, BaseAgent) and a is not BaseAgent]
+    own = [a for a in found if a.__module__ == module_name]
+    if not found:
+        raise ValueError(f"No BaseAgent subclass found in {path}")
+    return (own or found)[0]()
 
 
 def _summarize(
@@ -400,7 +399,7 @@ def print_scorecard(stats: ArenaStatistics) -> None:
         ["Challenger Win Rate", f"{stats.challenger_win_rate:.1f}%"],
         ["Avg Turns per Match", f"{stats.avg_turns:.1f}"],
         ["Avg Decision Latency", f"{stats.avg_challenger_latency_ms:.2f} ms"],
-        ["Timeout Violations (>500ms)", stats.challenger_timeouts],
+        ["Timeout Violations", stats.challenger_timeouts],
         ["Forfeits", stats.challenger_forfeits],
         ["Illegal Actions / Agent Errors", f"{stats.challenger_invalid_actions} / {stats.challenger_errors}"],
     ]

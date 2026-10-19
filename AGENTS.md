@@ -18,7 +18,7 @@ Agents compete in one of two **leagues**: a **CPU League** for classical, search
 
 ## ⚙️ League Rules
 
-Only the **per-decision clock** is enforced today: 500 ms in the harness (`arena.run`, `arena.round_robin`, not configurable) and in `arena.serve` (set with `--timeout`). A decision that misses the deadline plays a random legal move, and 3 misses in a row forfeit the battle. The other limits below are the intended rules and are **not yet enforced** (no sandbox, Docker or resource caps).
+Only the **per-decision clock** is enforced today: 500 ms by default in `arena.run`, `arena.round_robin` and `arena.serve`, set with `--timeout` (seconds). A decision that misses the deadline plays a random legal move, and 3 misses in a row forfeit the battle. The other limits below are the intended rules and are **not yet enforced** (no sandbox, Docker or resource caps).
 
 | Parameter | CPU League | LLM League *(planned, provisional)* |
 |---|---|---|
@@ -29,7 +29,7 @@ Only the **per-decision clock** is enforced today: 500 ms in the harness (`arena
 | **Disclosure** | — | The model(s) used and a short description of the approach |
 | **Formats** | `gen9randombattle`; `gen9ou` on Showdown with a team file (`--team`) | Same |
 
-An LLM agent can't run at its budget yet: the harness is fixed at 500 ms, and although `arena.serve --timeout 60` relaxes our deadline, Showdown's own battle timer (a few-minute bank plus about 10 s per turn) still runs. ChampBot ([#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)) will need both fixed. The LLM League clock will be tuned once the first reference LLM agent ([#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)) is measured. For context, PokéChamp lost about a third of its ladder games to Showdown's 150 s + 15 s/turn clock (see Prior Art).
+An LLM agent can't run at its budget yet: although `--timeout 60` relaxes our deadline, Showdown's own battle timer (a few-minute bank plus about 10 s per turn) still runs; ChampBot ([#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)) will need it relaxed. The LLM League clock will be tuned once the first reference LLM agent ([#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)) is measured. For context, PokéChamp lost about a third of its ladder games to Showdown's 150 s + 15 s/turn clock (see Prior Art).
 
 ---
 
@@ -64,12 +64,12 @@ Measured strength comes from real Showdown battles in [`docs/showdown-baselines.
 
 | Agent (CLI name) | What it does | Win rate |
 |---|---|---|
-| `RandomBot` (`random`) | A random legal action. | 6% |
-| `MaxPowerBot` (`max-power`) | The move with the highest base power. | 39% |
-| `HeuristicBot`, Tier 0 (`v0-heuristic`) | Scores each move by damage (STAB, type, weather, burn) weighted by accuracy, with a large bonus for a KO and more if it moves first. Switches out when outsped and either weak to the opponent or dealing little damage, if a bench Pokémon scores clearly better on type matchup, HP and speed. | **86%** |
+| `RandomBot` (`random`) | A random legal action. | 7% |
+| `MaxPowerBot` (`max-power`) | The move with the highest base power. | 40% |
+| `HeuristicBot`, Tier 0 (`v0-heuristic`) | Scores each move by damage (STAB, type, weather, burn) weighted by accuracy, with a large bonus for a KO and more if it moves first. Switches out when outsped and either weak to the opponent or dealing little damage, if a bench Pokémon scores clearly better on type matchup, HP and speed. | **84%** |
 | `SearchBot`, Tier 1 (`v1-search`) | One turn of lookahead on the fast sim: for each of its legal actions (moves first, until a 200 ms budget runs out), tries up to 4 opponent moves and 2 switches and picks the action with the best worst-case score (material, HP, type matchup). | 69% |
 
-SearchBot loses to HeuristicBot head to head (31–69 in Random Battles). A likely cause is that its lookahead runs on the fast sim, which ignores abilities, most items, status moves, priority, crits and hazards ([#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44)).
+SearchBot loses to HeuristicBot head to head (32–68 in Random Battles). A likely cause is that its lookahead runs on the fast sim, which ignores abilities, most items, status moves, priority, crits and hazards ([#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44)).
 
 ### Planned
 - **`ChampBot`** (LLM League reference, [#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)): PokéChamp-style depth-limited minimax where an LLM proposes candidate actions, predicts the opponent's, and scores leaf positions, grounded by our damage calculator and "turns to KO" lookahead. It should fix PokéChamp's known weaknesses: timeouts, over-switching, stall/chip-damage blind spots and static opponent modelling (track what the opponent has revealed, plus usage stats).
@@ -87,7 +87,7 @@ python -m arena.run --challenger agents/<your_username>/agent.py --benchmark v0-
 # Real Showdown battles (start the server first; see README)
 python -m arena.run --challenger agents/<your_username>/agent.py --benchmark v0-heuristic --matches 100 --engine showdown
 ```
-You can also serve our agent with `python -m arena.serve` and challenge it from your own bot over the websocket, the same way a public submission will work (see README and `examples/challenge_bot.py`). Put **one** `BaseAgent` subclass in your file, with no-argument construction, and don't import other agents into it: the loader instantiates the first subclass it finds. Adding a reference agent to this repo goes through a Pull Request under `agents/<your_username>/agent.py`.
+You can also serve our agent with `python -m arena.serve` and challenge it from your own bot over the websocket, the same way a public submission will work (see README and `examples/challenge_bot.py`). Put **one** `BaseAgent` subclass in your file, with no-argument construction: the loader instantiates the first subclass defined in that file (imported agents are used only if it defines none). Adding a reference agent to this repo goes through a Pull Request under `agents/<your_username>/agent.py`.
 
 **Planned ([#45](https://github.com/aryamantepal/pokemon-stockfish/issues/45)):** a public Arena Showdown server. Your agent runs on **your own machine** and connects over a websocket, the way PokéAgent Challenge entries do, so nothing you write runs on Arena infrastructure and LLM agents pay for their own API calls. Write it with [`poke-env`](https://github.com/hsahovic/poke-env), or subclass `BaseAgent` and wrap it with `pkmn_engine.PokeEnvAgentAdapter`; log in, challenge `ChampBot` or any reference bot, and the server records the result on a leaderboard. The server can enforce the clock but cannot see your machine, so the CPU League's compute and network limits are honour-system for remote play.
 
