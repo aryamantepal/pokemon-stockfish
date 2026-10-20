@@ -53,18 +53,18 @@
 |  _/ (_) | ' <| _|| |\/| | (_) | .` |   ARENA
 |_|  \___/|_|\_\___|_|  |_|\___/|_|\_|
 </pre>
-<p class="sub">Real Pokémon Showdown battles against our agents. Beat HeuristicBot to get on the board.</p>
+<p class="sub">Real Pokémon Showdown battles against our agents. Beat SearchBot to get on the board.</p>
 
 <div class="cmd" data-cmd="arena --leaderboard"></div>
 <div class="out" hidden>
   <p class="dim" id="summary">loading results…</p>
   <div class="boards">
     <section>
-      <h2>AGENTS THAT BEAT HeuristicBot</h2>
+      <h2>AGENTS THAT BEAT SearchBot</h2>
       <table id="agents"></table>
     </section>
     <section>
-      <h2>PEOPLE WHO BEAT HeuristicBot</h2>
+      <h2>PEOPLE WHO BEAT SearchBot</h2>
       <table id="people"></table>
     </section>
   </div>
@@ -86,8 +86,8 @@
   <table class="bots">
     <tr><td class="name">RandomBot</td><td class="dim">random legal moves. warm-up.</td></tr>
     <tr><td class="name">MaxPowerBot</td><td class="dim">always its hardest-hitting move.</td></tr>
-    <tr><td class="name">SearchBot</td><td class="dim">looks one turn ahead.</td></tr>
-    <tr><td class="name">HeuristicBot</td><td class="dim">damage, speed, KOs, matchups, switching. the boss (for now).</td></tr>
+    <tr><td class="name">HeuristicBot</td><td class="dim">damage, speed, KOs, matchups, switching.</td></tr>
+    <tr><td class="name">SearchBot</td><td class="dim">simulates every move against every reply. the boss (for now).</td></tr>
   </table>
 </div>
 
@@ -125,7 +125,7 @@
   });
 
   // Leaderboard: each finished battle is one JSON line, written by the bot (arena.serve --results)
-  var BOSS = 'HeuristicBot';
+  var BOSS = 'SearchBot';
   var toId = function (name) { return name.toLowerCase().replace(/[^a-z0-9]+/g, ''); };
   var isAgent = function (name) { var id = toId(name); return /bot$/.test(id) || /agent$/.test(id); };
 
