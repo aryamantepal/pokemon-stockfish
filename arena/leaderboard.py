@@ -1,0 +1,143 @@
+"""Rank challengers by win rate against one served bot.
+
+``arena.serve --results`` appends one JSON object per finished battle, from the
+bot's point of view (``outcome`` ``"won"`` / ``"lost"`` / ``"tied"``). The Arena
+front page fetches that file (``/results/<Bot>.jsonl``) and applies the same
+rules as ``standings``. Nothing is rewritten: blank lines, broken JSON, and
+rows this module does not understand are skipped, so a file already on disk
+still loads.
+
+A game is a finished battle with a winner. Ties are not games — they have no
+winner, so they count toward neither the win rate nor the minimum. The
+challenger won when the bot's ``outcome`` is ``"lost"``. Agents (a name whose
+letters and digits end in ``bot`` or ``agent``) and everyone else are separate
+boards. Within a board the order is win rate, then games played, then name.
+
+``MIN_GAMES`` is the only cutoff. The front page copies it (``var MIN_GAMES``
+in ``deploy/site/index.html``); the tests keep the two equal.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass
+from fractions import Fraction
+from pathlib import Path
+from typing import Any, Iterable, Mapping, Optional
+
+# Finished games (a win or a loss) before a challenger is ranked.
+MIN_GAMES = 20
+
+_NON_ID = re.compile(r"[^a-z0-9]+")
+
+
+def challenger_id(name: str) -> str:
+    """Lowercase letters and digits, matching the front page's ``toId``."""
+    return _NON_ID.sub("", name.lower())
+
+
+def is_agent(name: str) -> bool:
+    """True for the agents board: the id ends in ``bot`` or ``agent``."""
+    ident = challenger_id(name)
+    return ident.endswith("bot") or ident.endswith("agent")
+
+
+@dataclass(frozen=True)
+class Standing:
+    name: str
+    wins: int
+    games: int
+
+    @property
+    def win_rate(self) -> float:
+        return self.wins / self.games
+
+
+@dataclass(frozen=True)
+class Leaderboard:
+    agents: tuple[Standing, ...]
+    people: tuple[Standing, ...]
+    battles: int
+    boss_wins: int
+
+    @property
+    def boss_win_rate(self) -> Optional[float]:
+        if self.battles == 0:
+            return None
+        return self.boss_wins / self.battles
+
+
+def parse_results(text: str) -> list[dict[str, Any]]:
+    """JSON objects from a results file. Blank lines and non-JSON lines are skipped."""
+    records: list[dict[str, Any]] = []
+    for line in text.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            record = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(record, dict):
+            records.append(record)
+    return records
+
+
+def load_results(path: str | Path) -> list[dict[str, Any]]:
+    """Read one results JSONL file the way the front page reads ``/results/<Bot>.jsonl``."""
+    return parse_results(Path(path).read_text(encoding="utf-8"))
+
+
+def standings(records: Iterable[Mapping[str, Any]], min_games: int = MIN_GAMES) -> Leaderboard:
+    """Rank challengers in ``records``, which are one bot's result lines.
+
+    Pass several files' records, concatenated, to merge them onto one board.
+    ``min_games`` below 1 is rejected: a rate needs a finished game, and the
+    cutoff is ``MIN_GAMES``.
+    """
+    if min_games < 1:
+        raise ValueError(f"min_games must be at least 1, not {min_games}")
+
+    players: dict[str, dict[str, Any]] = {}
+    battles = 0
+    boss_wins = 0
+    for record in records:
+        if not isinstance(record, Mapping):
+            continue
+        opponent = record.get("opponent")
+        outcome = record.get("outcome")
+        if not isinstance(opponent, str) or outcome not in ("won", "lost"):
+            continue
+        ident = challenger_id(opponent)
+        if not ident:
+            continue
+        battles += 1
+        row = players.get(ident)
+        if row is None:
+            row = players[ident] = {"name": opponent, "wins": 0, "games": 0}
+        row["games"] += 1
+        if outcome == "lost":
+            row["wins"] += 1
+        else:
+            boss_wins += 1
+
+    ranked = [
+        Standing(name=row["name"], wins=row["wins"], games=row["games"])
+        for row in players.values()
+        if row["games"] >= min_games
+    ]
+
+    def order(standing: Standing) -> tuple:
+        rate = Fraction(standing.wins, standing.games)
+        return (-rate, -standing.games, standing.name.casefold())
+
+    ranked.sort(key=order)
+    agents = tuple(standing for standing in ranked if is_agent(standing.name))
+    people = tuple(standing for standing in ranked if not is_agent(standing.name))
+    return Leaderboard(agents=agents, people=people, battles=battles, boss_wins=boss_wins)
+
+
+def standings_from_text(text: str, min_games: int = MIN_GAMES) -> Leaderboard:
+    """``standings`` over a JSONL document, including one with junk lines."""
+    return standings(parse_results(text), min_games=min_games)
