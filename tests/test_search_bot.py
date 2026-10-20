@@ -3,7 +3,25 @@ import time
 from agents.random.agent import RandomBot
 from agents.v1_search.agent import SearchBot
 from arena.runner import run_tournament
+from pkmn_engine.deterministic import DeterministicEngine
 from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
+
+STATS = {"hp": 200, "atk": 100, "def": 100, "spa": 100, "spd": 100, "spe": 100}
+
+
+def mon(species, types, hp=200, spe=100, moves=(), status=None):
+    return PokemonState(
+        species=species, types=types, current_hp=hp, max_hp=200, status=status,
+        stats={**STATS, "spe": spe}, moves=list(moves),
+    )
+
+
+def move(id, type, power=80, category="special"):
+    return MoveInfo(id=id, name=id, type=type, base_power=power, accuracy=1.0, category=category)
+
+
+def battle(me, opp, bench=()):
+    return BattleState("b1", 1, me, [me, *bench], opp, [opp], BattleField())
 
 
 def test_search_bot_evaluation_function():
@@ -17,6 +35,14 @@ def test_search_bot_evaluation_function():
     score = bot.evaluate_state(s1, s2)
     # P1 has full HP, P2 has 50% HP -> positive score for P1
     assert score > 0
+
+
+def test_evaluation_counts_status():
+    bot = SearchBot()
+    me, opp = mon("Mon1", ("normal",)), mon("Mon2", ("normal",))
+    healthy = bot.evaluate_state(battle(me, opp), battle(opp, me))
+    me.status = "tox"
+    assert bot.evaluate_state(battle(me, opp), battle(opp, me)) < healthy
 
 
 def test_search_bot_chooses_lethal_move():
@@ -55,8 +81,67 @@ def test_search_bot_chooses_lethal_move():
     action = bot.choose_action(state)
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
 
-    assert elapsed_ms < 100.0  # Search is fast
+    assert elapsed_ms < bot.budget_ms + 50.0
     assert action.choice == "shadowball"  # Picks decisive winning move
+
+
+def test_injected_engine_is_sampled_several_times_per_branch():
+    class CountingEngine(DeterministicEngine):
+        calls = 0
+
+        def step(self, *args):
+            CountingEngine.calls += 1
+            return super().step(*args)
+
+    me = mon("Pikachu", ("electric",), moves=[move("thunderbolt", "electric")])
+    opp = mon("Squirtle", ("water",), moves=[move("surf", "water")])
+    bot = SearchBot(engine=CountingEngine(seed=0), max_samples=5)
+    assert bot.choose_action(battle(me, opp)).choice == "thunderbolt"
+    assert CountingEngine.calls == 5  # one action x one reply x five samples
+
+
+def test_search_stays_within_budget_with_a_slow_engine():
+    class SlowEngine(DeterministicEngine):
+        def step(self, *args):
+            time.sleep(0.01)
+            return super().step(*args)
+
+    me = mon("Pikachu", ("electric",), moves=[move("thunderbolt", "electric"), move("quickattack", "normal", 40)])
+    opp = mon("Squirtle", ("water",), moves=[move("surf", "water")])
+    bot = SearchBot(engine=SlowEngine(seed=0), budget_ms=100.0)
+    t0 = time.perf_counter()
+    action = bot.choose_action(battle(me, opp, bench=[mon("Onix", ("rock", "ground"))]))
+    assert (time.perf_counter() - t0) * 1000.0 < 150.0
+    assert action in battle(me, opp, bench=[mon("Onix", ("rock", "ground"))]).get_legal_actions()
+
+
+def test_forced_switch_picks_the_better_matchup():
+    fainted = mon("Pikachu", ("electric",), hp=0)
+    grass = mon("Bulbasaur", ("grass",), moves=[move("gigadrain", "grass", 75)])
+    fire = mon("Charmander", ("fire",), moves=[move("ember", "fire", 40)])
+    opp = mon("Squirtle", ("water",), moves=[move("surf", "water", 90)])
+    state = BattleState("b1", 3, fainted, [fainted, fire, grass], opp, [opp], BattleField(), force_switch=True)
+    assert SearchBot().choose_action(state).choice == "bulbasaur"
+
+
+def test_forced_switch_when_both_actives_fainted():
+    fainted, bench = mon("Pikachu", ("electric",), hp=0), mon("Bulbasaur", ("grass",), moves=[move("gigadrain", "grass")])
+    opp = mon("Squirtle", ("water",), hp=0, moves=[move("surf", "water")])
+    state = BattleState("b1", 3, fainted, [fainted, bench], opp, [opp], BattleField(), force_switch=True)
+    assert SearchBot().choose_action(state).choice == "bulbasaur"
+
+
+def test_unrevealed_opponent_moves_are_guessed_from_its_types():
+    opp = mon("Charmander", ("fire",))
+    guessed = SearchBot._with_guessed_moves(opp)
+    assert [m.type for m in guessed.moves] == ["fire"] and not opp.moves
+
+
+def test_opponent_view_without_a_revealed_team():
+    opp = mon("Charmander", ("fire",))
+    state = BattleState("b1", 1, mon("Bulbasaur", ("grass",)), [], opp, [], BattleField())
+    view = SearchBot()._opponent_view(state)
+    assert len(view.team) == 1 and view.active_pokemon is view.team[0]
 
 
 def test_search_bot_vs_random_bot():

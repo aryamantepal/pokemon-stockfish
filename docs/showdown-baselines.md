@@ -67,9 +67,27 @@ Re-measured 2026-10-19 with the same setup, after HeuristicBot stopped applying 
 
 The change is within noise at this sample size. With these pairs, the Random Battle totals are: random 6.7%, max-power 40.0%, v0-heuristic 84.3%, v1-search 69.0%.
 
+### SearchBot's search rewrite (#44), gen9randombattle
+
+Measured 2026-10-19 with the same setup (Showdown on port 8006), after SearchBot moved to sampled one-turn lookahead (see AGENTS.md). Each row is 200 battles against HeuristicBot; up to four series ran in parallel, one battle at a time per series. Every run had 0 timeouts, forfeits and illegal actions. Runs marked † had 32–46 agent errors per 200 battles (no opponent reply when the opponent's active had fainted, so the harness played a random move); the final version fixes it.
+
+| SearchBot variant vs HeuristicBot | Win rate | Avg decision latency |
+|---|---|---|
+| Before (one sample per branch, worst case only) | 27.5% (55/200) | 3 ms |
+| Sampled; worst case only † | 53.0% (106/200) | 99 ms |
+| Sampled; average reply only † | 53.5% (107/200) | 97 ms |
+| Sampled; worst case + average, 50/50 † | 57.0%, 59.0%, 54.0% (338/600) | 97–99 ms |
+| Same, plus a second turn where both sides play their most damaging move † | 52.5% (105/200) | 161 ms |
+| 50/50, without guessing the opponent's unrevealed attacks † | 45.0% (90/200) | 62 ms |
+| **Final (50/50, error fixed)** | **55.0% (330/600: 58.5%, 54.0%, 52.5%)** | **95–99 ms** |
+
+The final SearchBot against the other bots, 100 battles each: random 97% (97/100), max-power 87% (87/100). The search budget is 250 ms (the deadline is 500 ms), and the average decision takes about 100 ms because small positions finish all 16 samples early.
+
+With these pairs (HeuristicBot vs SearchBot = 45%, from the 600 battles above), the Random Battle totals, as the mean of per-pair rates, are: random 5.7%, max-power 38.0%, v0-heuristic 76.7%, v1-search 79.7%.
+
 ## Reading the numbers
 
 - **These are win rates, not Elo.** With four bots and one run each, a ranking model adds little; we can fit Bradley–Terry once more agents exist (see AGENTS.md, Prior Art).
 - **Sample size:** at 100 games, a 95% interval on a win rate near 50% is about ±10 points. An earlier run of the same `gen9ou` setup had SearchBot ahead of HeuristicBot 57–43; this one has it behind 42–58. That head-to-head is noise at this sample size.
-- **SearchBot (Tier 1) does not beat HeuristicBot (Tier 0) in Random Battles** (31% head-to-head here, 32% in an earlier run). Engine fidelity was the first suspect, but adding priority, crits and status to the fast sim (#68) left it at 26% (52–148, vs 25% before, 200 battles each on another machine). The search is the likelier cause: one sampled rollout per branch, an evaluation that ignores status, and only one turn of lookahead (#44).
+- **SearchBot (Tier 1) now beats HeuristicBot (Tier 0) in Random Battles:** 55% over 600 battles (95% interval about ±4 points), up from 27.5%. Before, it lost about 70–30: adding priority, crits and status to the fast sim (#68) left it at 26%, while fixing the search (several samples per branch, an evaluation with status and the KO race, guessed opponent attacks) moved it past 50%. Guessing unrevealed opponent attacks matters most (45% without it); a second greedy turn and pure worst-case or pure average scoring did not help (#44).
 - Both sides of every pair use the same agent code as the fast-sim harness; only the referee changed.
