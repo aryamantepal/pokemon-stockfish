@@ -38,6 +38,15 @@ def test_threshold_is_one_config_value():
         assert phrase in (ROOT / relative).read_text(encoding="utf-8")
 
 
+def test_page_script_parses(tmp_path):
+    html = SITE.read_text(encoding="utf-8")
+    script = html.split("<script>", 1)[1].split("</script>", 1)[0]
+    path = tmp_path / "page.js"
+    path.write_text(script, encoding="utf-8")
+    proc = subprocess.run(["node", "--check", str(path)], capture_output=True, check=False)
+    assert proc.returncode == 0, proc.stderr.decode()
+
+
 def test_page_ranks_with_wins_games_and_win_rate():
     html = SITE.read_text(encoding="utf-8")
     assert "AGENTS VS SearchBot" in html
@@ -187,7 +196,11 @@ def test_front_page_matches_the_python_ranking():
         results("Red", losses=3) + results("ace", wins=1),
         [],
     ]
-    junk = "\nnot json\n{\"opponent\": \"?\", \"outcome\": \"lost\"}\n"
+    # Truncated last line: a reader can catch the file mid-append. It must not count.
+    junk = (
+        "\nnot json\n[]\nnull\n{\"outcome\": \"won\"}\n{\"opponent\": \"?\", \"outcome\": \"lost\"}\n"
+        "{\"opponent\": {\"x\": 1}, \"outcome\": \"lost\"}\n{\"opponent\": \"Ann\", \"outcome\": \"lost\""
+    )
     cases = []
     for i, rows in enumerate(samples):
         text = "\n".join(json.dumps(row) for row in rows) + junk
