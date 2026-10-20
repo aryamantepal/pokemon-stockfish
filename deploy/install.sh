@@ -40,6 +40,7 @@ as_arena python3 -m venv .venv
 as_arena .venv/bin/pip install --quiet -r requirements.txt
 as_arena scripts/setup_showdown.sh
 as_arena cp deploy/showdown-config.js .showdown/config/config.js
+as_arena cp deploy/arena-guard.js .showdown/config/arena-guard.js
 as_arena scripts/setup_showdown_client.sh
 
 cp deploy/Caddyfile /etc/caddy/Caddyfile

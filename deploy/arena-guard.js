@@ -1,0 +1,200 @@
+'use strict';
+
+// Per-IP connection and challenge limits, and the reserved-name list, for the
+// hosted Arena. Showdown is started with --no-security, which turns off its own
+// throttles, so this is what actually enforces them. deploy/showdown-config.js
+// wires these functions into the server; the decisions are pure so tests can
+// run them without a server. See deploy/README.md.
+
+// Same folding Showdown uses for userids: case, spaces and punctuation drop out,
+// so "Aryaman Tepal" and "aryamantepal" are one name.
+function toId(name) {
+	return String(name || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+}
+
+// Owner's name and the lookalikes people squat. Digits stuck on the end of any
+// reserved name (aryamantepal2, SearchBot2) are reserved too; see isReserved.
+const DEFAULT_RESERVED = Object.freeze([
+	'aryamantepal',
+	'aryamantepall',
+	'aryaman',
+	'aryamant',
+	'aryamantepalbot',
+	'aryamantepalagent',
+]);
+
+// A browser and one agent on the same IP, playing back to back, fit in these.
+// A battle every 20 seconds from each of them is 60 challenges per 10 minutes;
+// real battles are slower. 0 on a count means that check is off.
+const DEFAULT_LIMITS = Object.freeze({
+	maxConnections: 12,
+	maxNewConnections: 60,
+	connectionWindowMs: 600 * 1000,
+	maxChallenges: 90,
+	challengeWindowMs: 600 * 1000,
+});
+
+// Direct connections from this machine. Showdown's proxy handling turns a
+// localhost connection with no X-Forwarded-For (our bots) into ''.
+const LOCAL_IPS = new Set(['', '127.0.0.1', '::1', '::ffff:127.0.0.1']);
+
+function isLocalIp(ip) {
+	return typeof ip === 'string' && LOCAL_IPS.has(ip);
+}
+
+function parseList(value) {
+	return String(value || '').split(/\s+/).map(toId).filter(Boolean);
+}
+
+function readCount(value, fallback) {
+	if (value === undefined || value === null || value === '') return fallback;
+	const n = Number(value);
+	if (!Number.isFinite(n) || n < 0) return fallback;
+	return Math.floor(n);
+}
+
+function readWindowMs(value, fallbackMs) {
+	if (value === undefined || value === null || value === '') return fallbackMs;
+	const n = Number(value);
+	if (!Number.isFinite(n) || n <= 0) return fallbackMs;
+	return Math.floor(n) * 1000;
+}
+
+function limitsFromEnv(env) {
+	const source = env || {};
+	return {
+		maxConnections: readCount(source.ARENA_MAX_CONNECTIONS, DEFAULT_LIMITS.maxConnections),
+		maxNewConnections: readCount(source.ARENA_MAX_NEW_CONNECTIONS, DEFAULT_LIMITS.maxNewConnections),
+		connectionWindowMs: readWindowMs(source.ARENA_CONNECTION_WINDOW_SEC, DEFAULT_LIMITS.connectionWindowMs),
+		maxChallenges: readCount(source.ARENA_MAX_CHALLENGES, DEFAULT_LIMITS.maxChallenges),
+		challengeWindowMs: readWindowMs(source.ARENA_CHALLENGE_WINDOW_SEC, DEFAULT_LIMITS.challengeWindowMs),
+	};
+}
+
+function reservedSet(env) {
+	const source = env || {};
+	const names = new Set(parseList(source.ARENA_BOTS));
+	const extra = Object.prototype.hasOwnProperty.call(source, 'ARENA_RESERVED_NAMES') ?
+		parseList(source.ARENA_RESERVED_NAMES) :
+		DEFAULT_RESERVED;
+	for (const name of extra) names.add(name);
+	return names;
+}
+
+function isReserved(name, reserved) {
+	const id = toId(name);
+	if (!id) return false;
+	if (reserved.has(id)) return true;
+	// "SearchBot2" / "aryamantepal99": the name plus trailing digits.
+	const base = id.replace(/[0-9]+$/, '');
+	return base !== id && base.length > 0 && reserved.has(base);
+}
+
+// '' rejects the name (Showdown then tells the user it contains a banned word).
+function filterName(name, ip, reserved) {
+	if (isLocalIp(ip)) return name;
+	return isReserved(name, reserved) ? '' : name;
+}
+
+// Sliding window of timestamps. max <= 0 means unlimited.
+class WindowLimiter {
+	constructor(max, windowMs, now) {
+		this.max = max;
+		this.windowMs = windowMs;
+		this.now = now;
+		this.hits = new Map();
+	}
+	allow(key) {
+		if (!(this.max > 0)) return true;
+		const now = this.now();
+		const start = now - this.windowMs;
+		const prev = this.hits.get(key);
+		const recent = [];
+		if (prev) {
+			for (const ts of prev) {
+				if (ts > start) recent.push(ts);
+			}
+		}
+		if (recent.length >= this.max) {
+			if (recent.length) this.hits.set(key, recent);
+			else this.hits.delete(key);
+			return false;
+		}
+		recent.push(now);
+		this.hits.set(key, recent);
+		return true;
+	}
+	sweep(now) {
+		const start = now - this.windowMs;
+		for (const [key, stamps] of this.hits) {
+			let latest = 0;
+			for (const ts of stamps) if (ts > latest) latest = ts;
+			if (latest <= start) this.hits.delete(key);
+		}
+	}
+}
+
+class Guard {
+	constructor(env, now) {
+		this.limits = limitsFromEnv(env);
+		this.reserved = reservedSet(env);
+		this.now = now || Date.now;
+		this.newConnections = new WindowLimiter(
+			this.limits.maxNewConnections, this.limits.connectionWindowMs, this.now
+		);
+		this.challenges = new WindowLimiter(
+			this.limits.maxChallenges, this.limits.challengeWindowMs, this.now
+		);
+		this.ops = 0;
+	}
+	filterName(name, ip) {
+		return filterName(name, ip, this.reserved);
+	}
+	// openCount is how many connections from this IP are already open.
+	// Every remote attempt counts toward the new-connection window, including
+	// ones refused for being over the concurrent cap, so a retry loop can't
+	// spin forever. Local connections (the bots) are not counted.
+	claimConnection(ip, openCount) {
+		if (isLocalIp(ip)) return {ok: true};
+		const key = typeof ip === 'string' && ip ? ip : 'unknown';
+		this.maybeSweep();
+		const underRate = this.newConnections.allow(key);
+		if (!underRate) return {ok: false, reason: 'rate'};
+		if (this.limits.maxConnections > 0 && openCount >= this.limits.maxConnections) {
+			return {ok: false, reason: 'concurrent'};
+		}
+		return {ok: true};
+	}
+	allowChallenge(ip) {
+		if (isLocalIp(ip)) return true;
+		const key = typeof ip === 'string' && ip ? ip : 'unknown';
+		this.maybeSweep();
+		return this.challenges.allow(key);
+	}
+	maybeSweep() {
+		this.ops++;
+		if (this.ops % 1000 !== 0) return;
+		const now = this.now();
+		this.newConnections.sweep(now);
+		this.challenges.sweep(now);
+	}
+}
+
+function createGuard(env, now) {
+	return new Guard(env || {}, now);
+}
+
+module.exports = {
+	DEFAULT_LIMITS,
+	DEFAULT_RESERVED,
+	Guard,
+	WindowLimiter,
+	createGuard,
+	filterName,
+	isLocalIp,
+	isReserved,
+	limitsFromEnv,
+	parseList,
+	reservedSet,
+	toId,
+};
