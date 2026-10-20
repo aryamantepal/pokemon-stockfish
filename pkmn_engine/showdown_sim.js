@@ -50,7 +50,7 @@ function completeSet(mon) {
 		moves: moves.length ? moves.slice(0, 4) : ['tackle'],
 		ability: mon.ability || best?.ability || species.abilities[0],
 		item: mon.item ?? best?.item ?? '',
-		teraType: mon.teraType || best?.teraType || species.types[0],
+		teraType: generator.dex.types.get(mon.teraType || best?.teraType || species.types[0]).name, // views use lowercase
 		evs: {hp: 84, atk: 84, def: 84, spa: 84, spd: 84, spe: 84}, ivs: {hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31},
 	};
 }
@@ -112,9 +112,16 @@ function build(req, sets, leads) {
 	return {battle, orders};
 }
 
-function choiceText(c, order) {
+// `unrevealedK` is the Kth of the active's moves that the observation doesn't list
+function choiceText(c, order, side, active) {
 	if ('switch' in c) return `switch ${order.indexOf(c.switch) + 1}`;
-	return `move ${c.move}${c.tera ? ' terastallize' : ''}`;
+	let move = c.move;
+	const k = /^unrevealed(\d)$/.exec(move);
+	if (k) {
+		const known = side.team[active.ourIndex].moves.map(m => m.id);
+		move = active.moveSlots.filter(slot => !known.includes(slot.id))[+k[1] - 1]?.id ?? 'default';
+	}
+	return move === 'default' ? move : `move ${move}${c.tera ? ' terastallize' : ''}`;
 }
 
 function play(req, sets, pair) {
@@ -128,7 +135,7 @@ function play(req, sets, pair) {
 	const mark = battle.log.length;
 	if (!forced.some(Boolean)) {
 		battle.sides.forEach((s, i) => {
-			const text = choiceText(pair[i], orders[i]);
+			const text = choiceText(pair[i], orders[i], req.sides[i], s.active[0]);
 			if (!battle.choose(s.id, text) && !battle.choose(s.id, text.replace(' terastallize', ''))) battle.choose(s.id, 'default');
 		});
 		// A mid-turn switch (U-turn, Eject Button) is not ours to pick: take Showdown's default and finish the turn

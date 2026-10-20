@@ -74,3 +74,59 @@ def test_hazards_carry_over(engine):
 def test_fidelity_runs_with_showdown_sim():
     r = measure(load_fixture()[:20], samples=2, engine="showdown-sim")
     assert r["turns"] == 20 and r["hp"] > 0.5 and r["turns_per_sec"] > 0
+
+
+def test_terastallized_with_a_lowercase_tera_type(engine):
+    # Views carry lowercase types ("ground"); Showdown needs type names ("Ground")
+    tera = mon("garchomp", ["terablast"])
+    tera.tera_type, tera.terastallized = "ground", True
+    s1, s2 = views([tera], [mon("tyranitar", ["stoneedge"])])
+    r = engine.step(s1, s2, Action.create_move("terablast"), Action.create_move("stoneedge"))  # a Ground move now
+    assert r.state2.active_pokemon.current_hp < 300
+
+
+def test_no_turn_when_a_side_has_no_known_pokemon_left(engine):
+    # The opponent's last revealed Pokémon fainted and its next one is unrevealed
+    s1, s2 = views([mon("garchomp", ["earthquake"])], [mon("tyranitar", ["stoneedge"], hp=0)])
+    r = engine.step(s1, s2, Action.create_move("earthquake"), Action.create_move("struggle"))
+    assert r.winner is None and (r.state1, r.state2) == (s1, s2)
+
+
+def test_unrevealed_reply_plays_a_sampled_move(engine):
+    # Tyranitar has revealed nothing: "unrevealed1" is the first move of its sampled set
+    s1, s2 = views([mon("garchomp", ["swordsdance"], hp=300)], [mon("tyranitar", [], item="unknown_item")])
+    hp = [engine.step(s1, s2, Action.create_move("swordsdance"), Action.create_move(f"unrevealed{k}")).state1.active_pokemon.current_hp for k in range(1, 5)]
+    assert min(hp) < 300  # at least one of a random-battle Tyranitar's four moves deals damage
+
+
+def test_search_bot_looks_ahead_on_showdown_sim_by_default():
+    from agents.v1_search.agent import SearchBot
+
+    bot = SearchBot()
+    assert isinstance(bot.engine, ShowdownSimEngine)
+    t = load_fixture()[5]
+    me, opp = state_from_dict(t["s1"]), state_from_dict(t["s2"])
+    me.opponent_active, me.opponent_revealed_team = opp.active_pokemon, opp.team
+    action = bot.choose_action(me)
+    bot.engine.close()
+    assert action in me.get_legal_actions()
+
+
+def test_unrevealed_skips_moves_showdown_does_not_know(engine):
+    # "notamove" makes no move slot; unrevealed1..3 are still the three sampled moves
+    s1, s2 = views([mon("garchomp", ["swordsdance"])], [mon("tyranitar", ["notamove"], item="unknown_item")])
+    pairs = [(Action.create_move("swordsdance"), Action.create_move(f"unrevealed{k}")) for k in range(1, 4)]
+    first = {r.first for r in engine.step_many(s1, s2, pairs)}
+    assert first <= {"p1", "p2"}  # every reply played a move rather than failing
+
+
+def test_dead_process_raises_runtime_error():
+    s1, s2 = views([mon("garchomp", ["earthquake"])], [mon("tyranitar", ["stoneedge"])])
+    e = ShowdownSimEngine(seed=0)
+    e.proc.kill()
+    e.proc.wait()
+    assert not e.alive
+    for _ in range(2):  # an empty read, then a broken pipe
+        with pytest.raises(RuntimeError):
+            e.step(s1, s2, Action.create_move("earthquake"), Action.create_move("stoneedge"))
+    e.close()

@@ -85,9 +85,25 @@ The final SearchBot against the other bots, 100 battles each: random 97% (97/100
 
 With these pairs (HeuristicBot vs SearchBot = 45%, from the 600 battles above), the Random Battle totals, as the mean of per-pair rates, are: random 5.7%, max-power 38.0%, v0-heuristic 76.7%, v1-search 79.7%.
 
+### SearchBot looks ahead on Showdown's own simulator (#44), gen9randombattle
+
+Measured 2026-10-20 with the same setup, after SearchBot switched its lookahead from the fast sim to `ShowdownSimEngine` (#71), which predicts HP after a turn right 95% of the time instead of 67% (see `docs/engine-fidelity.md`). The opponent's unrevealed moves come from Showdown's sampled random-battle set rather than guessed STAB attacks. Each sampling round is one `step_many` call, so the bot gets about 5–6 rounds per decision instead of up to 16. Up to six series ran in parallel. Every run had 0 timeouts, forfeits, illegal actions and agent errors, and no decision fell back to the fast sim.
+
+| SearchBot vs HeuristicBot | Win rate | Avg decision latency |
+|---|---|---|
+| Fast-sim lookahead (control, run alongside the next row) | 57.0% (114/200: 58%, 56%) | 146–148 ms |
+| Showdown-sim lookahead, first version | 74.0% (222/300: 69.3%, 73.3%, 80.0%, 73.3%) | 226–228 ms |
+| **Showdown-sim lookahead, final (after code review)** | **78.0% (156/200: 76%, 80%)** | **231–233 ms** |
+
+The final version differs from the first in robustness fixes from code review: it falls back to the fast sim when the opponent has no known Pokémon left or a sampling round can't finish in time, and an opponent with no revealed moves no longer counts one of its sampled moves twice. Over the 752 decisions of the fidelity fixture, a decision takes 222 ms on average, 250 ms at the 95th percentile and 361 ms at most (deadline 500 ms). The final SearchBot against the other bots, 100 battles each: random 98% (98/100), max-power 97% (97/100).
+
+The first runs found two crashes in `ShowdownSimEngine` that the fidelity fixture never reached: a Terastallized Pokémon's lowercase Tera type (Tera Blast) and a side whose known Pokémon had all fainted. Both are fixed.
+
+With these pairs (HeuristicBot vs SearchBot = 22%), the Random Battle totals, as the mean of per-pair rates, are: random 5.3%, max-power 34.7%, v0-heuristic 69.0%, v1-search 91.0%.
+
 ## Reading the numbers
 
 - **These are win rates, not Elo.** With four bots and one run each, a ranking model adds little; we can fit Bradley–Terry once more agents exist (see AGENTS.md, Prior Art).
 - **Sample size:** at 100 games, a 95% interval on a win rate near 50% is about ±10 points. An earlier run of the same `gen9ou` setup had SearchBot ahead of HeuristicBot 57–43; this one has it behind 42–58. That head-to-head is noise at this sample size.
-- **SearchBot (Tier 1) now beats HeuristicBot (Tier 0) in Random Battles:** 55% over 600 battles (95% interval about ±4 points), up from 27.5%. Before, it lost about 70–30: adding priority, crits and status to the fast sim (#68) left it at 26%, while fixing the search (several samples per branch, an evaluation with status and the KO race, guessed opponent attacks) moved it past 50%. Guessing unrevealed opponent attacks matters most (45% without it); a second greedy turn and pure worst-case or pure average scoring did not help (#44).
+- **SearchBot (Tier 1) beats HeuristicBot (Tier 0) in Random Battles:** 78% over 200 battles looking ahead on Showdown's own simulator (74% over 300 for its first version), against 57% for the same search on the fast sim in a concurrent control. On the fast sim it was 55% over 600 battles (95% interval about ±4 points), up from 27.5%. Before, it lost about 70–30: adding priority, crits and status to the fast sim (#68) left it at 26%, while fixing the search (several samples per branch, an evaluation with status and the KO race, guessed opponent attacks) moved it past 50%. Guessing unrevealed opponent attacks matters most (45% without it); a second greedy turn and pure worst-case or pure average scoring did not help (#44).
 - Both sides of every pair use the same agent code as the fast-sim harness; only the referee changed.
