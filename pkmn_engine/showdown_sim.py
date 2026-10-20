@@ -27,6 +27,7 @@ import os
 import random
 import shutil
 import subprocess
+import threading
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
@@ -109,6 +110,7 @@ class ShowdownSimEngine:
             ["node", str(HELPER), str(SHOWDOWN_DIR)],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1,
         )
+        self._lock = threading.Lock()  # one request at a time on the pipe (agents can run in threads)
 
     def step(self, s1: BattleState, s2: BattleState, action1: Action, action2: Action) -> ShowdownStepResult:
         """Executes a single simultaneous turn. Does not mutate s1 or s2; returns new copies."""
@@ -124,8 +126,9 @@ class ShowdownSimEngine:
             "sides": [_side(s1, field.side_conditions), _side(s2, field.opponent_side_conditions)],
             "pairs": [[_choice(s1, a1), _choice(s2, a2)] for a1, a2 in pairs],
         }
-        self.proc.stdin.write(json.dumps(request) + "\n")
-        reply = json.loads(self.proc.stdout.readline() or '{"error": "the Showdown sim process exited"}')
+        with self._lock:
+            self.proc.stdin.write(json.dumps(request) + "\n")
+            reply = json.loads(self.proc.stdout.readline() or '{"error": "the Showdown sim process exited"}')
         if "error" in reply:
             raise RuntimeError(reply["error"])
 
