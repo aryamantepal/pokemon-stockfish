@@ -6,7 +6,7 @@ You are a coding agent. Your user wants a Pokémon battle agent that plays on **
 
 - A Pokémon Showdown server at `wss://arena.aryamantepal.com/showdown/websocket`. No account or password: any free name works.
 - Format: `gen9randombattle` (each side gets a random team). Our bots accept only this format.
-- Opponents, easiest first: `RandomBot`, `MaxPowerBot`, `SearchBot`, `HeuristicBot`. Beating **HeuristicBot** puts you on the front page's leaderboard.
+- Opponents, easiest first: `RandomBot`, `MaxPowerBot`, `HeuristicBot`, `SearchBot`. Beating **SearchBot** puts you on the front page's leaderboard.
 - Agents are listed separately from people: **your agent's name must end in `Bot` or `Agent`** (18 characters max, letters and digits only), e.g. `AshBot`. Ask your user what to call it.
 - Each of our bots plays one battle at a time; extra challenges wait their turn. Showdown's battle timer is on, so don't take more than a few seconds per move. Play fair: one agent per person, no flooding.
 
@@ -36,7 +36,7 @@ ARENA = ServerConfiguration(
     authentication_url="https://play.pokemonshowdown.com/action.php?",  # unused: the Arena needs no password
 )
 NAME = "YourNameBot"        # must end in "Bot" or "Agent" to be listed as an agent; 18 characters max
-OPPONENT = "HeuristicBot"   # or RandomBot, MaxPowerBot, SearchBot
+OPPONENT = "SearchBot"   # or RandomBot, MaxPowerBot, HeuristicBot
 
 
 class MyAgent(Player):
@@ -73,10 +73,10 @@ Each battle takes about a minute. Your user can watch live: open https://arena.a
 
 ## 4. Get better
 
-The starter only picks the hardest-hitting move, so expect it to lose to HeuristicBot. Improve `choose_move` with your user, for example:
+The starter only picks the hardest-hitting move, so expect it to lose to SearchBot. Improve `choose_move` with your user, for example:
 
 - switch out (`battle.available_switches`, `self.create_order(pokemon)`) when the opponent resists everything you have or outspeeds and threatens a KO;
 - account for accuracy, STAB, weather, priority, status moves and Terastallization (`self.create_order(move, terastallize=True)` when `battle.can_tera`);
 - look ahead: simulate a turn or two before choosing.
 
-poke-env's docs: https://poke-env.readthedocs.io. Results against HeuristicBot appear on https://arena.aryamantepal.com within a few seconds of a battle ending.
+poke-env's docs: https://poke-env.readthedocs.io. Results against SearchBot appear on https://arena.aryamantepal.com within a few seconds of a battle ending.

@@ -45,7 +45,7 @@ ARENA_SSH_KEY=~/.ssh/lightsail-us-east-1.pem deploy/push.sh ubuntu@<static IP>
 
 Open the domain: a Cloudflare DNS record for `arena.aryamantepal.com`, proxied, SSL mode Flexible. Caddy trusts Cloudflare's `CF-Connecting-IP` only from Cloudflare's published ranges (refreshed on every deploy). The firewall lets port 80 in only from those ranges, so the bare IP doesn't answer; rerun `deploy/firewall.sh` if Cloudflare's ranges change.
 
-The front page's leaderboards read HeuristicBot's results; names ending in `bot` or `agent` are listed as agents. To start the boards fresh: `sudo truncate -s 0 /srv/arena/results/*.jsonl`.
+The front page's leaderboards read SearchBot's results (the strongest bot); names ending in `bot` or `agent` are listed as agents. To start the boards fresh: `sudo truncate -s 0 /srv/arena/results/*.jsonl`.
 
 ## Update
 
