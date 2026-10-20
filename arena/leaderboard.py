@@ -2,7 +2,8 @@
 
 ``arena.serve --results`` appends one JSON object per finished battle, from the
 bot's point of view (``outcome`` ``"won"`` / ``"lost"`` / ``"tied"``). The Arena
-front page fetches that file (``/results/<Bot>.jsonl``) and applies the same
+front page fetches every copy (``/results/SearchBot.jsonl``,
+``/results/SearchBot2.jsonl``, ...) and joins them before applying the same
 rules as ``standings``. Nothing is rewritten: blank lines, broken JSON, and
 rows this module does not understand are skipped, so a file already on disk
 still loads.
@@ -15,6 +16,10 @@ boards. Within a board the order is win rate, then games played, then name.
 
 ``MIN_GAMES`` is the only cutoff. The front page copies it (``var MIN_GAMES``
 in ``deploy/site/index.html``); the tests keep the two equal.
+
+Copies of one bot (``SearchBot.jsonl``, ``SearchBot2.jsonl``, ...) are one
+board. ``load_copy_results`` joins those files the way the front page joins
+them, and then ``standings`` ranks the combined lines.
 """
 
 from __future__ import annotations
@@ -85,8 +90,26 @@ def parse_results(text: str) -> list[dict[str, Any]]:
 
 
 def load_results(path: str | Path) -> list[dict[str, Any]]:
-    """Read one results JSONL file the way the front page reads ``/results/<Bot>.jsonl``."""
+    """Read one results JSONL file. The front page joins every copy first; see ``load_copy_results``."""
     return parse_results(Path(path).read_text(encoding="utf-8"))
+
+
+def load_copy_results(paths: Iterable[str | Path]) -> list[dict[str, Any]]:
+    """Read every copy of a bot as one board.
+
+    ``paths`` is ``SearchBot.jsonl``, ``SearchBot2.jsonl``, and so on, in that
+    order. A path that is not a file contributes an empty string, the same as a
+    front-page fetch that 404s. The texts are joined with newlines
+    (``parts.join('\\n')`` in ``deploy/site/index.html``) before parsing, and
+    that joined text is what ``rankResults`` ranks.
+    """
+    from arena.bots import merge_result_logs
+
+    parts: list[str] = []
+    for path in paths:
+        file = Path(path)
+        parts.append(file.read_text(encoding="utf-8") if file.is_file() else "")
+    return parse_results(merge_result_logs(parts))
 
 
 def standings(records: Iterable[Mapping[str, Any]], min_games: int = MIN_GAMES) -> Leaderboard:

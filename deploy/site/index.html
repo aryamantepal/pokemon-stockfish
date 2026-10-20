@@ -78,17 +78,19 @@
     <li>Click <b>Find a user</b>, type an opponent below, click <b>Challenge</b>.</li>
     <li>Pick <b>[Gen 9] Random Battle</b>. You and the bot each get a random team.</li>
   </ol>
-  <p class="dim">Each bot plays one battle at a time; your challenge waits if it's busy.</p>
+  <p class="dim">Each name plays one battle at a time. If it's busy, challenge another copy of the same bot. Games against any copy of SearchBot count together; the board ranks win rate after 20 games.</p>
 </div>
 
 <div class="cmd" data-cmd="arena --opponents"></div>
 <div class="out" hidden>
+  <!-- roster: RandomBot RandomBot2 MaxPowerBot MaxPowerBot2 HeuristicBot HeuristicBot2 SearchBot SearchBot2 -->
   <table class="bots">
-    <tr><td class="name">RandomBot</td><td class="dim">random legal moves. warm-up.</td></tr>
-    <tr><td class="name">MaxPowerBot</td><td class="dim">always its hardest-hitting move.</td></tr>
-    <tr><td class="name">HeuristicBot</td><td class="dim">damage, speed, KOs, matchups, switching.</td></tr>
-    <tr><td class="name">SearchBot</td><td class="dim">simulates every move against every reply. the boss (for now).</td></tr>
+    <tr><td class="name">RandomBot<br>RandomBot2</td><td class="dim">random legal moves. warm-up.</td></tr>
+    <tr><td class="name">MaxPowerBot<br>MaxPowerBot2</td><td class="dim">always its hardest-hitting move.</td></tr>
+    <tr><td class="name">HeuristicBot<br>HeuristicBot2</td><td class="dim">damage, speed, KOs, matchups, switching.</td></tr>
+    <tr><td class="name">SearchBot<br>SearchBot2</td><td class="dim">simulates every move against every reply. the boss (for now).</td></tr>
   </table>
+  <p class="dim">Names on the same row are the same bot. Challenge whichever one is free.</p>
 </div>
 
 <div class="cmd" data-cmd="arena --connect"></div>
@@ -171,6 +173,8 @@
   // leaderboard-ranking: end
 
   var BOSS = 'SearchBot';
+  // One file per copy. Joined before rankResults, same rule as load_copy_results.
+  var BOSS_COPIES = ['SearchBot', 'SearchBot2'];
 
   function fillTable(table, rows, emptyText) {
     table.textContent = '';
@@ -194,9 +198,12 @@
     });
   }
 
-  fetch('/results/' + BOSS + '.jsonl', { cache: 'no-cache' })
-    .then(function (res) { return res.ok ? res.text() : ''; })
-    .catch(function () { return ''; })
+  Promise.all(BOSS_COPIES.map(function (name) {
+    return fetch('/results/' + name + '.jsonl', { cache: 'no-cache' })
+      .then(function (res) { return res.ok ? res.text() : ''; })
+      .catch(function () { return ''; });
+  }))
+    .then(function (parts) { return parts.join('\n'); })
     .then(function (text) {
       var board = rankResults(text, MIN_GAMES);
       var empty = board.battles ? 'nobody with ' + MIN_GAMES + ' games yet.' : 'nobody yet.';

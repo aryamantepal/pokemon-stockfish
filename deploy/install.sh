@@ -51,13 +51,35 @@ cp deploy/showdown.service 'deploy/arena-bot@.service' /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable showdown
 systemctl restart showdown
+# shellcheck disable=SC1091
 source deploy/arena.env
+ARENA_INSTANCES="${ARENA_INSTANCES:-1}"
+if ! [[ "$ARENA_INSTANCES" =~ ^[1-9][0-9]*$ ]]; then
+  echo "ARENA_INSTANCES must be a positive integer, got: $ARENA_INSTANCES" >&2
+  exit 1
+fi
+# arena/bots.py is loaded by path so this does not depend on the package init.
+units_text="$(.venv/bin/python - "$ARENA_BOTS" "$ARENA_INSTANCES" <<'PY'
+import importlib.util
+import sys
+spec = importlib.util.spec_from_file_location("arena_bots", "arena/bots.py")
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+print("\n".join(mod.expand_roster(sys.argv[1].split(), int(sys.argv[2]))))
+PY
+)"
+ARENA_UNITS=()
+if [ -n "$units_text" ]; then
+  mapfile -t ARENA_UNITS <<< "$units_text"
+fi
+echo "Arena bots (${#ARENA_UNITS[@]}): ${ARENA_UNITS[*]}"
+wanted=" ${ARENA_UNITS[*]} "
 for unit in /etc/systemd/system/multi-user.target.wants/arena-bot@*.service; do
   [ -e "$unit" ] || continue
   bot="${unit##*@}"; bot="${bot%.service}"
-  [[ " $ARENA_BOTS " == *" $bot "* ]] || systemctl disable --now "arena-bot@$bot"
+  [[ "$wanted" == *" $bot "* ]] || systemctl disable --now "arena-bot@$bot"
 done
-for bot in $ARENA_BOTS; do
+for bot in "${ARENA_UNITS[@]}"; do
   systemctl enable "arena-bot@$bot"
   systemctl restart "arena-bot@$bot"
 done

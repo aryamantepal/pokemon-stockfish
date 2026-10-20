@@ -1,0 +1,207 @@
+"""Hosted Arena bot copies: usernames, agent loading, reserved names, leaderboard merge."""
+
+import importlib.util
+import json
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from arena.bots import (
+    canonical_agent_spec,
+    expand_roster,
+    instance_usernames,
+    merge_result_logs,
+)
+from arena.runner import load_agent_from_path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _load_bots_by_path():
+    """The same path load install.sh uses, so a package-init failure can't hide a break."""
+    spec = importlib.util.spec_from_file_location("arena_bots_by_path", ROOT / "arena" / "bots.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def parse_arena_env(text: str) -> dict:
+    env = {}
+    for raw in text.splitlines():
+        line = raw.split("#", 1)[0].strip()
+        if not line:
+            continue
+        key, value = line.split("=", 1)
+        env[key.strip()] = value.strip().strip('"').strip("'")
+    return env
+
+
+def configured_roster() -> list[str]:
+    env = parse_arena_env((ROOT / "deploy" / "arena.env").read_text())
+    return expand_roster(env["ARENA_BOTS"].split(), int(env["ARENA_INSTANCES"]))
+
+
+def test_first_copy_keeps_the_public_name():
+    assert instance_usernames("SearchBot", 1) == ["SearchBot"]
+    assert instance_usernames("SearchBot", 3) == ["SearchBot", "SearchBot2", "SearchBot3"]
+
+
+def test_roster_follows_bot_order_and_rejects_collisions():
+    assert expand_roster(["RandomBot", "SearchBot"], 2) == [
+        "RandomBot", "RandomBot2", "SearchBot", "SearchBot2"]
+    with pytest.raises(ValueError, match="collide"):
+        expand_roster(["Bot", "Bot2"], 2)
+
+
+@pytest.mark.parametrize("count", [0, -1, True, 1.5, "2"])
+def test_instance_count_must_be_a_positive_integer(count):
+    with pytest.raises(ValueError, match="positive integer"):
+        instance_usernames("SearchBot", count)
+
+
+def test_username_length_limit():
+    with pytest.raises(ValueError, match="Showdown username"):
+        instance_usernames("HeuristicBot", 10**7)
+
+
+def test_instance_username_maps_to_the_base_agent():
+    assert canonical_agent_spec("SearchBot2") == "v1-search"
+    assert canonical_agent_spec("searchbot10") == "v1-search"
+    assert canonical_agent_spec("HeuristicBot3") == "v0-heuristic"
+    assert canonical_agent_spec("MaxPowerBot2") == "max-power"
+    assert canonical_agent_spec("RandomBot2") == "random"
+    # Unsuffixed names, keywords and paths stay as they are.
+    assert canonical_agent_spec("SearchBot") == "SearchBot"
+    assert canonical_agent_spec("v1-search") == "v1-search"
+    assert canonical_agent_spec("agents/v0_heuristic/agent.py") == "agents/v0_heuristic/agent.py"
+
+
+def test_loading_a_copy_builds_the_base_agent():
+    assert type(load_agent_from_path(canonical_agent_spec("SearchBot2"))).__name__ == "SearchBot"
+    assert type(load_agent_from_path(canonical_agent_spec("RandomBot4"))).__name__ == "RandomBot"
+
+
+def test_serve_maps_the_instance_username_before_loading(monkeypatch):
+    from arena import serve
+
+    def boom(spec):
+        raise RuntimeError(spec)
+
+    monkeypatch.setattr(serve, "load_agent_from_path", boom)
+    with pytest.raises(RuntimeError, match="^v1-search$"):
+        serve.main(["--agent", "SearchBot2", "--username", "SearchBot2"])
+    with pytest.raises(RuntimeError, match="^v0-heuristic$"):
+        serve.main(["--agent", "v0-heuristic", "--username", "HeuristicBot"])
+
+
+def test_merge_result_logs_keeps_every_copy():
+    parts = [
+        '{"bot":"SearchBot","opponent":"Ash","outcome":"lost"}\n',
+        "",  # a copy that has not played yet, or a 404
+        '{"bot":"SearchBot2","opponent":"Misty","outcome":"won"}\n',
+    ]
+    records = [json.loads(line) for line in merge_result_logs(parts).splitlines() if line.strip()]
+    assert [(r["bot"], r["opponent"]) for r in records] == [("SearchBot", "Ash"), ("SearchBot2", "Misty")]
+
+
+def test_path_load_matches_the_import():
+    by_path = _load_bots_by_path()
+    assert by_path.expand_roster(["SearchBot"], 2) == expand_roster(["SearchBot"], 2)
+
+
+def test_install_enables_one_unit_per_copy():
+    text = (ROOT / "deploy" / "install.sh").read_text()
+    assert "ARENA_INSTANCES" in text
+    assert "expand_roster" in text
+    service = (ROOT / "deploy" / "arena-bot@.service").read_text()
+    assert "--agent %i" in service and "--username %i" in service and "%i.jsonl" in service
+
+
+def test_public_pages_list_the_configured_names():
+    roster = configured_roster()
+    html = (ROOT / "deploy" / "site" / "index.html").read_text()
+    prompt = (ROOT / "deploy" / "site" / "prompt.md").read_text()
+    marker = re.search(r"<!-- roster: (.+?) -->", html)
+    assert marker is not None
+    assert marker.group(1).split() == roster
+    visible_html = re.sub(r"<!--.*?-->", "", html, flags=re.S)
+    visible_prompt = re.sub(r"<!--.*?-->", "", prompt, flags=re.S)
+    for name in roster:
+        assert name in visible_html
+        assert name in visible_prompt
+    copies = re.search(r"var BOSS_COPIES = (\[.*?\]);", html)
+    assert copies is not None
+    boss = "SearchBot"
+    boss_copies = [n for n in roster if n == boss or (n.startswith(boss) and n[len(boss):].isdigit())]
+    assert json.loads(copies.group(1).replace("'", '"')) == boss_copies
+    # The join is the whole merge; the ranking callback is left for the leaderboard work.
+    assert "parts.join('\\n')" in html
+
+
+def _node_guard(env: dict, script: str) -> subprocess.CompletedProcess:
+    # An absent ARENA_RESERVED_NAMES uses the list baked into arena-guard.
+    # An empty value reserves no extras, so drop the key rather than setting "".
+    drop = ("ARENA_BOTS", "ARENA_INSTANCES", "ARENA_RESERVED_NAMES")
+    clean = {k: v for k, v in os.environ.items() if k not in drop}
+    clean.update(env)
+    return subprocess.run(
+        ["node", "-e", script],
+        cwd=ROOT,
+        env=clean,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs node")
+def test_arena_guard_reserves_every_configured_copy():
+    """Numbered copies are reserved by trailing digits on the base name.
+
+    showdown-config.js does not read ARENA_INSTANCES. Listing SearchBot in
+    ARENA_BOTS is enough for arena-guard to reserve SearchBot2.
+    """
+    roster = configured_roster()
+    env_file = parse_arena_env((ROOT / "deploy" / "arena.env").read_text())
+    config = (ROOT / "deploy" / "showdown-config.js").read_text()
+    assert "ARENA_INSTANCES" not in config
+    assert "require('./arena-guard')" in config
+    assert "claimConnection" in config and "allowChallenge" in config
+    script = r"""
+const guard = require('./deploy/arena-guard.js');
+// Key absent on purpose: empty string would drop the baked-in owner names.
+const reserved = guard.reservedSet({ARENA_BOTS: process.env.ARENA_BOTS});
+for (const name of process.env.ROSTER.split(',')) {
+  const flagged = guard.isReserved(name, reserved);
+  const blocked = guard.filterName(name, '8.8.8.8', reserved) === '';
+  const localOk = guard.filterName(name, '', reserved) === name;
+  console.log('RESULT ' + name + ' ' + (flagged && blocked && localOk ? 'reserved' : 'open'));
+}
+console.log('RESULT stranger ' + (guard.isReserved('Ash', reserved) ? 'reserved' : 'open'));
+const cfg = require('./deploy/showdown-config.js');
+const remote = {latestIp: '8.8.8.8'};
+const local = {latestIp: ''};
+const wired = cfg.namefilter('SearchBot2', remote) === '' &&
+  cfg.namefilter('SearchBot2', local) === 'SearchBot2' &&
+  cfg.namefilter('Ash', remote) === 'Ash';
+console.log('RESULT wired ' + (wired ? 'yes' : 'no'));
+"""
+    result = _node_guard(
+        {"ARENA_BOTS": env_file["ARENA_BOTS"], "ROSTER": ",".join(roster)},
+        script,
+    )
+    assert result.returncode == 0, result.stderr
+    lines = {}
+    for line in result.stdout.splitlines():
+        if not line.startswith("RESULT "):
+            continue
+        key, status = line.removeprefix("RESULT ").split()
+        lines[key] = status
+    for name in roster:
+        assert lines[name] == "reserved"
+    assert lines["stranger"] == "open"
+    assert lines["wired"] == "yes"

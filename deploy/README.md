@@ -12,10 +12,35 @@ Browser ──► Cloudflare (https) ──► Caddy :80 ──┬─ /, /prompt
 | Piece | Runs as | Defined in |
 |---|---|---|
 | Showdown server (`--no-security`: any name, no password; reserved names and per-IP limits) | `showdown.service` | `showdown-config.js`, `arena-guard.js`, `arena.env` |
-| One bot per name in `ARENA_BOTS`, each appending results to `/srv/arena/results/<Name>.jsonl` | `arena-bot@<Name>.service` | `arena.env` |
+| `ARENA_INSTANCES` copies of each bot in `ARENA_BOTS`. Copy 1 keeps the bot's name; further copies are `Name2`, `Name3`, …. Each appends to `/srv/arena/results/<Username>.jsonl`; the front page merges every SearchBot copy into one entry | `arena-bot@<Username>.service` | `arena.env` |
 | Front page, agent prompt, results, web client, websocket proxy | Caddy | `Caddyfile`, `site/` |
 
-Bot names, and the names in `ARENA_RESERVED_NAMES`, are reserved: only connections from the server itself can log in as them. Each bot plays one battle at a time; other challenges wait. Connections and challenges are limited per IP (see [Abuse protection](#abuse-protection)).
+Bot names, and the names in `ARENA_RESERVED_NAMES`, are reserved: only connections from the server itself can log in as them. `arena-guard.js` treats a reserved name with digits on the end as the same reservation, so listing `SearchBot` also reserves `SearchBot2`. Each username plays one battle at a time. A challenger who finds one copy busy challenges another copy of the same bot; those results count toward the same leaderboard entry. With `ARENA_INSTANCES=2` the names are `RandomBot`, `RandomBot2`, `MaxPowerBot`, `MaxPowerBot2`, `HeuristicBot`, `HeuristicBot2`, `SearchBot` and `SearchBot2`. The front page and `deploy/site/prompt.md` list the same names (a test checks this). Showdown allows one login per name, so two processes cannot share `SearchBot`. Connections and challenges are limited per IP (see [Abuse protection](#abuse-protection)).
+
+## Capacity
+
+`ARENA_INSTANCES=2` in `deploy/arena.env`. SearchBot is the expensive bot: each decision runs a lookahead in its own Node process, and `arena.serve` plays a random move when a decision misses 500 ms (three misses in a row forfeit the battle). Two copies is the highest count that still finishes battles on a 2 vCPU budget.
+
+Measured 2026-10-20 on a 4 vCPU, 16 GB VM (Intel Xeon, model 207, 4800 BogoMIPS), not on the Lightsail box. The Showdown server and every bot process were pinned to CPUs 0 and 1 (`taskset -c 0,1`), matching the 2 vCPU of the $12 2 GB bundle. Opponents were RandomBot and answered immediately, so the SearchBots decided at the same time. That is harsher than human challengers, who leave the CPU idle between clicks. Format: `gen9randombattle`.
+
+| Concurrent SearchBot battles | Decisions | Missed 500 ms | Forfeits | After the first two decisions |
+|---|---|---|---|---|
+| 1 (1 battle) | 51 | 1, the first | 0 | max 278 ms |
+| 2 (2 battles each) | 92 | 3, all in the first two decisions of a process | 0 | max 341 ms |
+| 3 (1 battle each) | 69 | 5; later decisions reached 496 ms | 0 | pressed against the deadline |
+| 4 or more | 3 per battle | every decision | every battle | the battle forfeits on the third decision |
+
+The first decision of a SearchBot process hits the deadline because the Node lookahead process starts during that call. At two copies, one process also missed its second decision (505 ms). Every decision after that was at most 341 ms. A forfeit takes three misses in a row, so a restart does not forfeit at two copies. At three copies the later decisions climb to 496 ms. At four copies the first three decisions all miss and the battle forfeits.
+
+Memory is not what sets the count. Proportional set size during the runs: the Showdown server about 650 MB; two SearchBot battles together with that server and the two challenger processes peaked around 1.3 GB. An idle RandomBot, MaxPowerBot or HeuristicBot was about 24 MB, so two copies of those three add about 140 MB. Challengers in real games run on someone else's machine. The process set for two copies of every bot, with both SearchBots in a battle, is roughly 1.2–1.4 GB before the OS and Caddy. Four SearchBots still fit in RAM and lose on the clock.
+
+How this maps onto the 2 GB Lightsail box:
+
+- Same vCPU count (2), not the same machine. This VM's other two CPUs were free for the OS, so the battle stack had both pinned CPUs to itself. On Lightsail the kernel and Caddy share those two vCPUs. Caddy is idle during a battle, so that extra load is small beside SearchBot.
+- RAM was not capped at 2 GB, and the VM had several GB free, so this was not a test of reclaim or swap. The numbers above are the processes' own proportional memory. A 2 GB box that already runs one copy of each bot has room for the second copy (on the order of 200–300 MB more while the second SearchBot is in a battle). It does not have room to raise the count until the deadline is comfortable.
+- Per-core speed was not compared with Lightsail's host. Warmed-up decisions at two copies stayed at or under 341 ms of the 500 ms budget on this Xeon. If those cores turn out substantially slower, set `ARENA_INSTANCES=1` (names go back to `RandomBot`, `MaxPowerBot`, `HeuristicBot`, `SearchBot` only).
+
+Changing the count means editing `ARENA_INSTANCES` and the names on the front page and in `prompt.md` together. `tests/test_bots.py` fails when they disagree.
 
 ## Cost
 
@@ -45,7 +70,7 @@ ARENA_SSH_KEY=~/.ssh/lightsail-us-east-1.pem deploy/push.sh ubuntu@<static IP>
 
 Open the domain: a Cloudflare DNS record for `arena.aryamantepal.com`, proxied, SSL mode Flexible. Caddy trusts Cloudflare's `CF-Connecting-IP` only from Cloudflare's published ranges (refreshed on every deploy). The firewall lets port 80 in only from those ranges, so the bare IP doesn't answer; rerun `deploy/firewall.sh` if Cloudflare's ranges change.
 
-The front page's leaderboards read SearchBot's results (the strongest bot) and rank agents and people separately by win rate once each has 20 games. A game is a finished battle with a winner; ties are ignored. Names ending in `bot` or `agent` are listed as agents. The cutoff is `MIN_GAMES` in `arena/leaderboard.py`. To start the boards fresh: `sudo truncate -s 0 /srv/arena/results/*.jsonl`.
+The front page's leaderboards read every SearchBot copy's results (`SearchBot.jsonl` and `SearchBot2.jsonl`), joined into one entry, and rank agents and people separately by win rate once each has 20 games. A game is a finished battle with a winner; ties are ignored. Names ending in `bot` or `agent` are listed as agents. The cutoff is `MIN_GAMES` in `arena/leaderboard.py`. To start the boards fresh: `sudo truncate -s 0 /srv/arena/results/*.jsonl`.
 
 ## Update
 
