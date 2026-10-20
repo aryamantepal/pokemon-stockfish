@@ -21,13 +21,17 @@ from pkmn_engine.agent import BaseAgent
 from pkmn_engine.damage_calc import calculate_damage, effective_speed
 from pkmn_engine.deterministic import DeterministicEngine, StepResult
 from pkmn_engine.showdown_sim import ShowdownSimEngine, available as showdown_available
-from pkmn_engine.state import BattleState, MoveInfo, PokemonState
+from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
 
 logger = logging.getLogger(__name__)
 
 # Value lost per status, as a fraction of a healthy Pokémon (burn hurts physical attackers more)
 STATUS_PENALTY = {"brn": 0.15, "par": 0.2, "psn": 0.1, "tox": 0.25, "slp": 0.35, "frz": 0.45}
 GUESSED_MOVE_POWER = 85  # stand-in base power for an opponent's unrevealed STAB moves
+# Holding Terastallization, in evaluate_state's units: a healthy Pokémon is 2 and flipping
+# the KO race is 0.6. This sits above a one-turn STAB bump (~0.1) and below a KO, surviving
+# one, or a clear race swing (~0.6+), so Tera is spent only when it changes the battle.
+TERA_KEEP_VALUE = 0.30
 
 
 def _guessed_moves(mon: PokemonState) -> List[MoveInfo]:
@@ -45,6 +49,16 @@ class _OutOfTime(RuntimeError):
     """A sampling round on the lookahead engine wouldn't finish in time."""
 
 
+def _probe_mon(species: str, move: str) -> PokemonState:
+    """A minimal legal Pokémon for timing the lookahead simulator before a battle."""
+    return PokemonState(
+        species=species, types=("normal",), current_hp=300, max_hp=300, level=80,
+        stats={"hp": 300, "atk": 200, "def": 200, "spa": 200, "spd": 200, "spe": 200},
+        moves=[MoveInfo(id=move, name=move, type="normal", base_power=80, accuracy=1.0, category="physical")],
+        ability="pressure", item="",
+    )
+
+
 def default_engine():
     """Showdown's own simulator when it is installed (it predicts turns far better), else the fast sim."""
     return ShowdownSimEngine(seed=42) if showdown_available() else DeterministicEngine(seed=42)
@@ -59,8 +73,10 @@ class SearchBot(BaseAgent):
     sets ``fills_hidden_info`` samples the opponent's unrevealed moves itself, so the bot
     replies with "unrevealed move" placeholders instead of guessing attacks. If such an engine
     fails or is too slow for a decision, that decision is made on the fast sim. The default
-    engine starts on the first decision; ``close()`` stops it. ``worst_case_weight`` is how much an action's
-    value is its worst reply rather than the average reply.
+    engine starts on the first ``reset`` (or the first decision, if that is never called); ``close()`` stops it. ``worst_case_weight`` is how much an action's
+    value is its worst reply rather than the average reply. Terastallization is a one-time resource:
+    the evaluation keeps ``TERA_KEEP_VALUE`` while it is still banked, so a Tera action is chosen only
+    when spending it improves the position by more than that (a KO, surviving one, or a clear race swing).
     """
 
     def __init__(
@@ -78,11 +94,44 @@ class SearchBot(BaseAgent):
         self.worst_case_weight = worst_case_weight
         self.fallback = DeterministicEngine(seed=42)
         self._pair_seconds = 0.0  # running estimate of one step_many pair's cost
+        self._announced_engine = False
+        self._calibrated = False
+
+    def reset(self, battle_id: str) -> None:
+        # The first Showdown round is slow while Node starts. Pay that before any decision,
+        # and seed the pair-cost estimate so that round is not launched blind against the 500 ms clock.
+        self._calibrate_engine()
+
+    def _calibrate_engine(self) -> None:
+        if self._calibrated:
+            return
+        self._calibrated = True
+        engine = self.engine
+        if not hasattr(engine, "step_many"):
+            return
+        me, opp = _probe_mon("garchomp", "earthquake"), _probe_mon("tyranitar", "stoneedge")
+        s1 = BattleState("probe", 1, me, [me], opp, [opp], BattleField())
+        s2 = BattleState("probe", 1, opp, [opp], me, [me], BattleField())
+        pairs = [(Action.create_move("earthquake"), Action.create_move("stoneedge"))] * 12
+        try:
+            engine.step_many(s1, s2, pairs)  # cold start, discarded
+            start = time.perf_counter()
+            engine.step_many(s1, s2, pairs)
+        except RuntimeError as e:
+            logger.warning(
+                "%s: could not calibrate the lookahead simulator: %s",
+                self.name, (str(e).splitlines() or [""])[0],
+            )
+            return
+        self._pair_seconds = (time.perf_counter() - start) / len(pairs)
 
     @property
     def engine(self):
         if self._engine is None:
             self._engine = default_engine()
+        if not self._announced_engine:
+            self._announced_engine = True
+            logger.info("%s lookahead simulator: %s", self.name, type(self._engine).__name__)
         return self._engine
 
     def close(self) -> None:
@@ -122,12 +171,27 @@ class SearchBot(BaseAgent):
             return 1.0 if effective_speed(me) > effective_speed(opp) else -1.0
         return 1.0 if mine < theirs else -1.0
 
+    @staticmethod
+    def _tera_banked(state: BattleState) -> bool:
+        """True when this side can still Terastallize on a later turn."""
+        if not state.can_terastallize:
+            return False
+        if state.active_pokemon and state.active_pokemon.terastallized:
+            return False
+        return not any(p.terastallized for p in state.team)
+
     def evaluate_state(self, my_state: BattleState, opp_state: BattleState) -> float:
-        """Material and HP (with status) for each side, plus who wins the active matchup."""
+        """Material and HP (with status) for each side, plus who wins the active matchup.
+
+        A side that can still Terastallize scores ``TERA_KEEP_VALUE`` extra, so spending it
+        has to earn that back in this turn's result.
+        """
         score = sum(map(self._mon_value, my_state.team)) - sum(map(self._mon_value, opp_state.team))
         me, opp = my_state.active_pokemon, opp_state.active_pokemon
         if me and opp and not me.is_fainted and not opp.is_fainted:
             score += 0.3 * self._matchup(me, opp)
+        if self._tera_banked(my_state):
+            score += TERA_KEEP_VALUE
         return score
 
     # --- Opponent model -----------------------------------------------------
@@ -230,13 +294,20 @@ class SearchBot(BaseAgent):
             # A dead engine process, or no opponent Pokémon the sim could play (its next one is unrevealed)
             engine = self.fallback
         try:
-            return self._choose(engine, state, legal, deadline)
+            action = self._choose(engine, state, legal, deadline)
         except RuntimeError as e:  # the engine failed or is too slow here: decide on the fast sim
             if engine is self.fallback:
                 raise
             reason = "too slow" if isinstance(e, _OutOfTime) else "failed"
             logger.warning("%s: lookahead engine %s, using the fast sim: %s", self.name, reason, (str(e).splitlines() or [""])[0])
-            return self._choose(self.fallback, state, legal, max(deadline, time.perf_counter() + 0.05))
+            action = self._choose(self.fallback, state, legal, max(deadline, time.perf_counter() + 0.05))
+        if action.terastallize:
+            species = state.active_pokemon.species if state.active_pokemon else "?"
+            logger.info(
+                "%s terastallizes battle=%s turn=%s species=%s move=%s",
+                self.name, state.battle_id, state.turn_number, species, action.choice,
+            )
+        return action
 
     def _choose(self, engine, state: BattleState, legal: List[Action], deadline: float) -> Action:
         opp_state = self._opponent_view(state, guess=not getattr(engine, "fills_hidden_info", False))

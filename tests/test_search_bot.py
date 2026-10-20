@@ -1,7 +1,8 @@
+import logging
 import random
 import time
 from agents.random.agent import RandomBot
-from agents.v1_search.agent import SearchBot
+from agents.v1_search.agent import TERA_KEEP_VALUE, SearchBot
 from arena.runner import run_tournament
 from pkmn_engine.deterministic import DeterministicEngine
 from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
@@ -249,3 +250,100 @@ def test_opponent_without_revealed_attacks_is_not_harmless():
 def test_fully_revealed_opponent_gets_no_guesses():
     opp = mon("Charmander", ("fire",), moves=[move(f"m{k}", "normal", power=0) for k in range(4)])
     assert SearchBot._with_guessed_moves(opp) is opp
+
+
+def _moves(name, type, power, category="special", n=4):
+    """Four revealed moves, so the opponent view has no guessed attacks to reply with."""
+    return [move(f"{name}{k}", type, power, category) for k in range(n)]
+
+
+def _tera_position(me, opp):
+    me.tera_type = me.tera_type or "fire"
+    return BattleState("b-tera", 4, me, [me], opp, [opp], BattleField(), can_terastallize=True)
+
+
+def test_banked_tera_adds_its_reserve_and_spending_it_removes_it():
+    bot = SearchBot(engine=DeterministicEngine(seed=42))
+    opp = mon("Mon2", ("normal",), hp=0)
+    me = mon("Mon1", ("normal",))
+    spent_mon = mon("Mon1", ("normal",))
+    spent_mon.terastallized = True
+    opp_view = battle(opp, mon("Mon1", ("normal",)))
+    held = BattleState("b1", 1, me, [me], opp, [opp], BattleField(), can_terastallize=True)
+    spent = BattleState("b1", 1, spent_mon, [spent_mon], opp, [opp], BattleField(), can_terastallize=True)
+    assert bot.evaluate_state(held, opp_view) == bot.evaluate_state(spent, opp_view) + TERA_KEEP_VALUE
+    plain = mon("Mon1", ("normal",))
+    unavailable = BattleState("b1", 1, plain, [plain], opp, [opp], BattleField(), can_terastallize=False)
+    assert bot.evaluate_state(unavailable, opp_view) == bot.evaluate_state(spent, opp_view)
+
+
+def test_tera_is_saved_when_it_only_adds_damage():
+    # New STAB raises damage but we already win the race, and it neither KOs nor saves us.
+    me = mon("Snorlax", ("normal",), hp=400, spe=150, moves=_moves("fireblast", "fire", 110))
+    me.stats["spa"] = 200
+    me.tera_type = "fire"
+    opp = mon("Blissey", ("normal",), hp=500, spe=40, moves=_moves("psychic", "psychic", 60))
+    opp.stats["spa"] = 80
+    action = SearchBot(engine=DeterministicEngine(seed=42)).choose_action(_tera_position(me, opp))
+    assert action.choice.startswith("fireblast") and not action.terastallize
+
+
+def test_tera_is_used_to_secure_a_ko():
+    # The plain hit leaves the target standing; Terastallizing into STAB KOs on every roll.
+    me = mon("Snorlax", ("normal",), hp=400, spe=200, moves=_moves("dragonpulse", "dragon", 85))
+    me.stats["spa"] = 200
+    me.tera_type = "dragon"
+    opp = mon("Blissey", ("normal",), hp=140, spe=30, moves=_moves("psychic", "psychic", 40))
+    opp.max_hp = 200
+    opp.stats["spa"] = 50
+    action = SearchBot(engine=DeterministicEngine(seed=42)).choose_action(_tera_position(me, opp))
+    assert action.terastallize and action.choice.startswith("dragonpulse")
+
+
+def test_tera_is_used_to_survive_a_ko():
+    # We move first, so Terastallizing into a resist happens before the hit that would KO us.
+    me = mon("Arcanine", ("fire",), hp=280, spe=250, moves=_moves("flamethrower", "fire", 90))
+    me.stats["spa"] = 180
+    me.tera_type = "water"
+    opp = mon("Swampert", ("water",), hp=340, spe=60, moves=_moves("hydropump", "water", 110))
+    opp.stats["spa"] = 300
+    action = SearchBot(engine=DeterministicEngine(seed=42)).choose_action(_tera_position(me, opp))
+    assert action.terastallize
+
+
+def test_tera_is_used_when_it_flips_the_ko_race():
+    # Plain is a 3HKO against a 2HKO; Terastallizing into STAB makes it a 2HKO and we are faster.
+    me = mon("Snorlax", ("normal",), hp=220, spe=180, moves=_moves("dragonpulse", "dragon", 85))
+    me.stats["spa"] = 140
+    me.tera_type = "dragon"
+    opp = mon("Alakazam", ("psychic",), hp=250, spe=60, moves=_moves("psychic", "psychic", 90))
+    opp.stats["spa"] = 200
+    bot = SearchBot(engine=DeterministicEngine(seed=42))
+    tera_me = mon("Snorlax", ("normal",), hp=220, spe=180, moves=me.moves)
+    tera_me.stats["spa"] = 140
+    tera_me.terastallized, tera_me.tera_type = True, "dragon"
+    assert bot._matchup(me, opp) < bot._matchup(tera_me, opp)
+    assert bot.choose_action(_tera_position(me, opp)).terastallize
+
+
+def test_showdown_like_engine_is_calibrated_once_on_reset():
+    class Engine:
+        calls = 0
+
+        def step_many(self, s1, s2, pairs):
+            Engine.calls += 1
+            time.sleep(0.004)
+            return []
+
+    bot = SearchBot(engine=Engine())
+    bot.reset("b1")
+    bot.reset("b2")
+    assert Engine.calls == 2  # one discarded cold round, one measured round
+    assert bot._pair_seconds > 0
+
+
+def test_lookahead_simulator_is_logged(caplog):
+    bot = SearchBot(engine=DeterministicEngine(seed=1))
+    with caplog.at_level(logging.INFO, logger="agents.v1_search.agent"):
+        assert type(bot.engine).__name__ == "DeterministicEngine"
+    assert "lookahead simulator: DeterministicEngine" in caplog.text

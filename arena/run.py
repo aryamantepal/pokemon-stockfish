@@ -1,8 +1,22 @@
 """CLI entrypoint for running benchmark battles: python -m arena.run."""
 
 import argparse
+import logging
 import sys
 from arena.runner import is_fixed_team_format, load_agent_from_path, print_scorecard, run_tournament
+
+
+def _configure_logging() -> None:
+    """Show SearchBot's simulator choice and Terastallization decisions; keep other logs quiet."""
+    logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
+    search_log = logging.getLogger("agents.v1_search.agent")
+    search_log.setLevel(logging.INFO)
+    if not search_log.handlers:
+        handler = logging.StreamHandler()
+        handler.setLevel(logging.INFO)
+        handler.setFormatter(logging.Formatter("%(message)s"))
+        search_log.addHandler(handler)
+        search_log.propagate = False
 
 
 def main() -> None:
@@ -86,6 +100,7 @@ def main() -> None:
     )
 
     args = parser.parse_args()
+    _configure_logging()
 
     if args.replay_dir and args.engine != "fast-sim":
         parser.error("--replay-dir is only supported with --engine fast-sim")
