@@ -60,16 +60,16 @@ class MyAgent(BaseAgent):
 
 ## 🏆 Reference Agents
 
-Measured strength comes from real Showdown battles in [`docs/showdown-baselines.md`](docs/showdown-baselines.md), which is the source of truth. Overall win rates in `gen9randombattle` (100 battles per pair):
+Measured strength comes from real Showdown battles in [`docs/showdown-baselines.md`](docs/showdown-baselines.md), which is the source of truth. Overall win rates in `gen9randombattle` (100 battles per pair, 600 for SearchBot vs HeuristicBot):
 
 | Agent (CLI name) | What it does | Win rate |
 |---|---|---|
-| `RandomBot` (`random`) | A random legal action. | 7% |
-| `MaxPowerBot` (`max-power`) | The move with the highest base power. | 40% |
-| `HeuristicBot`, Tier 0 (`v0-heuristic`) | Scores each move by damage (STAB, type, weather, burn) weighted by accuracy, with a large bonus for a KO and more if it moves first. Switches out when outsped and either weak to the opponent or dealing little damage, if a bench Pokémon scores clearly better on type matchup, HP and speed. | **84%** |
-| `SearchBot`, Tier 1 (`v1-search`) | One turn of lookahead on the fast sim: for each of its legal actions (moves first, until a 200 ms budget runs out), tries up to 4 opponent moves and 2 switches and picks the action with the best worst-case score (material, HP, type matchup). | 69% |
+| `RandomBot` (`random`) | A random legal action. | 6% |
+| `MaxPowerBot` (`max-power`) | The move with the highest base power. | 38% |
+| `HeuristicBot`, Tier 0 (`v0-heuristic`) | Scores each move by damage (STAB, type, weather, burn) weighted by accuracy, with a large bonus for a KO and more if it moves first. Switches out when outsped and either weak to the opponent or dealing little damage, if a bench Pokémon scores clearly better on type matchup, HP and speed. | 77% |
+| `SearchBot`, Tier 1 (`v1-search`) | One turn of sampled lookahead on the fast sim: plays each of its legal actions against each opponent reply (revealed moves, a stand-in STAB attack for each type without a revealed one, and switches) several times with fresh damage/accuracy/crit rolls, until a 250 ms budget runs out. It scores each outcome by material, HP and status plus who wins the race to KO the other active, and picks the action with the best mix of worst-case and average reply. A forced switch picks the switch-in whose best move scores highest next turn. | **80%** |
 
-SearchBot loses to HeuristicBot head to head (32–68 in Random Battles). Adding priority, crits and status to its fast sim didn't change that (25% → 26% over 200 battles), so the search itself is the likelier cause: one sampled rollout per branch, an evaluation that ignores status, and only one turn of lookahead ([#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44)).
+SearchBot now beats HeuristicBot head to head: 55% (330/600 Random Battles; it was 27.5% before #44's search rewrite). Guessing the opponent's unrevealed attacks is most of the gain: without it, SearchBot wins 45%. Each win rate is the mean of that agent's per-pair rates ([#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44)).
 
 ### Planned
 - **`ChampBot`** (LLM League reference, [#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)): PokéChamp-style depth-limited minimax where an LLM proposes candidate actions, predicts the opponent's, and scores leaf positions, grounded by our damage calculator and "turns to KO" lookahead. It should fix PokéChamp's known weaknesses: timeouts, over-switching, stall/chip-damage blind spots and static opponent modelling (track what the opponent has revealed, plus usage stats).
@@ -97,7 +97,7 @@ You can also serve our agent with `python -m arena.serve` and challenge it from 
 
 ## 🎮 Agents as Arena Opponents (planned)
 
-In the planned web Arena, players pick a famous trainer's lineup and choose **which agent pilots it**; that choice *is* the difficulty, ordered by measured strength (today: `RandomBot` < `MaxPowerBot` < `SearchBot` < `HeuristicBot`, then `ChampBot`). Any agent that conforms to `BaseAgent` and meets its league's clock can be an opponent with no extra code: the Arena calls `reset()` once per battle and `choose_action()` once per decision, exactly like the harness.
+In the planned web Arena, players pick a famous trainer's lineup and choose **which agent pilots it**; that choice *is* the difficulty, ordered by measured strength (today: `RandomBot` < `MaxPowerBot` < `HeuristicBot` < `SearchBot`, then `ChampBot`). Any agent that conforms to `BaseAgent` and meets its league's clock can be an opponent with no extra code: the Arena calls `reset()` once per battle and `choose_action()` once per decision, exactly like the harness.
 
 ---
 
