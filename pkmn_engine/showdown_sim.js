@@ -5,7 +5,8 @@
 //
 // Reads one JSON request per line on stdin and writes one JSON reply per line:
 //   {seed, field, sides: [side, side], pairs: [[choice1, choice2], ...]}
-//   -> {results: [result, ...]}   (one per pair, each played from a fresh Battle)
+//   -> {results: [result, ...], hidden: [hidden, hidden]}   (one result per pair, each played from a fresh Battle)
+// `hidden` maps a side's team index to the sampled moves its view doesn't list (shared by every pair).
 // A side is {team: [mon, ...], active, canTera, forceSwitch, conditions}; see showdown_sim.py.
 const path = require('path');
 const readline = require('readline');
@@ -162,13 +163,28 @@ function play(req, sets, pair) {
 	};
 }
 
+// The moves of each set that the observation didn't list, with what a damage estimate needs
+function hiddenMoves(side, sets) {
+	const out = {};
+	side.team.forEach((mon, i) => {
+		const known = mon.moves.map(m => m.id);
+		const extra = sets[i].moves.filter(m => !known.includes(m)).map(id => {
+			const m = generator.dex.moves.get(id);
+			return {id, type: m.type.toLowerCase(), basePower: m.basePower, accuracy: m.accuracy === true ? 1 : m.accuracy / 100,
+				category: m.category.toLowerCase(), priority: m.priority, pp: m.pp};
+		});
+		if (extra.length) out[i] = extra;
+	});
+	return out;
+}
+
 readline.createInterface({input: process.stdin}).on('line', line => {
 	let reply;
 	try {
 		const req = JSON.parse(line);
 		generator.setSeed(seedOf(req.seed + 1));
 		const sets = req.sides.map(side => side.team.map(completeSet)); // shared by every pair
-		reply = {results: req.pairs.map(pair => play(req, sets, pair))};
+		reply = {results: req.pairs.map(pair => play(req, sets, pair)), hidden: req.sides.map((side, i) => hiddenMoves(side, sets[i]))};
 	} catch (e) {
 		reply = {error: String(e?.stack || e)};
 	}

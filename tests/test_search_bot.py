@@ -3,6 +3,7 @@ import time
 from agents.random.agent import RandomBot
 from agents.v1_search.agent import SearchBot
 from arena.runner import run_tournament
+from pkmn_engine.action import Action
 from pkmn_engine.deterministic import DeterministicEngine
 from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
 
@@ -169,6 +170,20 @@ def test_engine_that_fills_hidden_info_gets_unrevealed_replies_not_guesses():
     opp = mon("Squirtle", ("water",), moves=[move("surf", "water")])
     SearchBot(engine=FillingEngine(seed=0), max_samples=1).choose_action(battle(me, opp))
     assert FillingEngine.replies == {"surf", "unrevealed1", "unrevealed2", "unrevealed3"}
+
+
+def test_evaluation_uses_the_engines_sampled_opponent_moves():
+    # The opponent has revealed nothing: on its own it looks harmless, with its sampled set it wins the race
+    bot = SearchBot(engine=DeterministicEngine(seed=0))
+    me = mon("Pikachu", ("electric",), hp=50, spe=50, moves=[move("thunderbolt", "electric", 40)])
+    opp = mon("Machamp", ("fighting",), moves=[])
+    state = battle(me, opp)
+    result = DeterministicEngine(seed=0).step(state, bot._opponent_view(state, guess=False), Action.create_move("thunderbolt"), Action.create_move("struggle"))
+    result.state1.active_pokemon.current_hp = result.state2.opponent_active.current_hp = 50
+    harmless = bot._evaluate(result)
+    result.hidden_moves = ({}, {0: [move("closecombat", "fighting", 120, "physical")]})
+    assert bot._evaluate(result) < harmless
+    assert result.state2.active_pokemon.moves == []  # the result itself is left alone
 
 
 def test_failing_engine_falls_back_to_the_fast_sim():

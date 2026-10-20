@@ -11,6 +11,7 @@ rounds until a time budget runs out, so the bot never misses its deadline.
 from __future__ import annotations
 
 import copy
+import dataclasses
 import logging
 import math
 import time
@@ -130,6 +131,17 @@ class SearchBot(BaseAgent):
             score += 0.3 * self._matchup(me, opp)
         return score
 
+    def _evaluate(self, result: StepResult) -> float:
+        """``evaluate_state`` on a step's result, judging the opponent's active by the full set
+        the engine sampled for it (``hidden_moves``), not only the moves we have seen."""
+        hidden = getattr(result, "hidden_moves", ())
+        opp_state, opp = result.state2, result.state2.active_pokemon
+        extra = hidden[1].get(next((i for i, m in enumerate(opp_state.team) if m is opp), -1)) if len(hidden) > 1 and opp else None
+        if extra:
+            opp_state = copy.copy(opp_state)
+            opp_state.active_pokemon = dataclasses.replace(opp, moves=opp.moves + extra)
+        return self.evaluate_state(result.state1, opp_state)
+
     # --- Opponent model -----------------------------------------------------
 
     @staticmethod
@@ -195,7 +207,7 @@ class SearchBot(BaseAgent):
                 per_pair = (time.perf_counter() - start) / len(pairs)
                 self._pair_seconds = 0.7 * self._pair_seconds + 0.3 * per_pair if self._pair_seconds else per_pair
                 for (i, j), result in zip(pairs, results):
-                    totals[i, j] = totals.get((i, j), 0.0) + self.evaluate_state(result.state1, result.state2)
+                    totals[i, j] = totals.get((i, j), 0.0) + self._evaluate(result)
                     counts[i, j] = counts.get((i, j), 0) + 1
             return self._values(actions, replies, totals, counts)
         for _ in range(self.max_samples):
@@ -204,7 +216,7 @@ class SearchBot(BaseAgent):
                     if time.perf_counter() > deadline:
                         return self._values(actions, replies, totals, counts)
                     result: StepResult = engine.step(state, opp_state, mine, theirs)
-                    totals[i, j] = totals.get((i, j), 0.0) + self.evaluate_state(result.state1, result.state2)
+                    totals[i, j] = totals.get((i, j), 0.0) + self._evaluate(result)
                     counts[i, j] = counts.get((i, j), 0) + 1
         return self._values(actions, replies, totals, counts)
 

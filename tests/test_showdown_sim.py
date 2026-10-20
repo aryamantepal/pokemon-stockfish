@@ -99,6 +99,19 @@ def test_unrevealed_reply_plays_a_sampled_move(engine):
     assert min(hp) < 300  # at least one of a random-battle Tyranitar's four moves deals damage
 
 
+def test_hidden_moves_are_the_sampled_moves_the_view_lacks(engine):
+    s1, s2 = views([mon("garchomp", ["swordsdance"])], [mon("tyranitar", ["stoneedge"], item="unknown_item")])
+    pairs = [(Action.create_move("swordsdance"), Action.create_move(f"unrevealed{k}")) for k in range(1, 4)]
+    results = engine.step_many(s1, s2, pairs)
+    mine, theirs = results[0].hidden_moves
+    assert all(r.hidden_moves is results[0].hidden_moves for r in results)  # one sampled set per call
+    assert "swordsdance" not in {m.id for m in mine.get(0, [])}
+    extra = theirs[0]
+    assert len(extra) == 3 and "stoneedge" not in {m.id for m in extra}
+    assert any(m.base_power > 0 and m.category in ("physical", "special") for m in extra)
+    assert all(0 < m.accuracy <= 1 for m in extra)
+
+
 def test_search_bot_looks_ahead_on_showdown_sim_by_default():
     from agents.v1_search.agent import SearchBot
 

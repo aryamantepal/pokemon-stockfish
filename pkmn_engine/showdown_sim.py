@@ -11,6 +11,8 @@ using the checkout from ``scripts/setup_showdown.sh``. Each step builds a fresh
 - What it doesn't know (an opponent's item ``"unknown_item"``, a missing ability or Tera
   type, unrevealed moves) is filled from a seeded gen9 random-battle set for the species,
   preferring sets that contain the moves already revealed.
+- The sampled moves a view doesn't list come back on each result as ``hidden_moves``, so
+  a searcher can judge a position with the set the rollout actually used.
 - Lost: volatiles (Substitute, Choice lock, Encore, confusion, Leech Seed...), turns left
   on weather, terrain and screens, first-turn state (Fake Out always works), unrevealed
   opponent bench Pokémon (a side's team is only what its view lists).
@@ -34,7 +36,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from pkmn_engine.action import Action
 from pkmn_engine.deterministic import StepResult
-from pkmn_engine.state import BattleField, BattleState, PokemonState
+from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
 
 SHOWDOWN_DIR = Path(os.environ.get("SHOWDOWN_DIR", Path(__file__).resolve().parent.parent / ".showdown"))
 HELPER = Path(__file__).with_name("showdown_sim.js")
@@ -48,6 +50,8 @@ def available() -> bool:
 @dataclass
 class ShowdownStepResult(StepResult):
     first: Optional[str] = None  # "p1" or "p2", the side that moved (or couldn't) first
+    # Per side, team index -> the sampled moves its view doesn't list (shared by a step_many's results)
+    hidden_moves: Tuple[Dict[int, List[MoveInfo]], ...] = ()
 
 
 def _mon(mon: PokemonState) -> Dict[str, Any]:
@@ -82,6 +86,17 @@ def _choice(state: BattleState, action: Action) -> Dict[str, Any]:
     if action.is_switch:
         return {"switch": next((i for i, m in enumerate(state.team) if m.species.lower() == action.choice), 0)}
     return {"move": action.choice, "tera": action.terastallize}
+
+
+def _hidden(side: Dict[str, List[Dict[str, Any]]]) -> Dict[int, List[MoveInfo]]:
+    return {
+        int(i): [
+            MoveInfo(id=m["id"], name=m["id"], type=m["type"], base_power=m["basePower"], accuracy=m["accuracy"],
+                     category=m["category"], current_pp=m["pp"], max_pp=m["pp"], priority=m["priority"])
+            for m in moves
+        ]
+        for i, moves in side.items()
+    }
 
 
 def _apply(state: BattleState, side: Dict[str, Any], field: BattleField) -> None:
@@ -145,6 +160,7 @@ class ShowdownSimEngine:
         if "error" in reply or len(reply.get("results", ())) != len(pairs):
             raise RuntimeError(reply.get("error", "the Showdown sim returned the wrong number of results"))
 
+        hidden = tuple(_hidden(side) for side in reply.get("hidden", ()))
         results = []
         for r in reply["results"]:
             st1, st2 = copy.deepcopy(s1), copy.deepcopy(s2)
@@ -153,7 +169,7 @@ class ShowdownSimEngine:
             _apply(st2, sides[1], BattleField(r["weather"], r["terrain"], sides[1]["conditions"], sides[0]["conditions"]))
             st1.opponent_active, st2.opponent_active = st2.active_pokemon, st1.active_pokemon
             st1.turn_number = st2.turn_number = max(s1.turn_number, s2.turn_number) + 1
-            results.append(ShowdownStepResult(state1=st1, state2=st2, winner=r["winner"], first=r["first"]))
+            results.append(ShowdownStepResult(state1=st1, state2=st2, winner=r["winner"], first=r["first"], hidden_moves=hidden))
         return results
 
     @property
