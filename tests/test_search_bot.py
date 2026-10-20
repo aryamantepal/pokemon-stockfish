@@ -25,7 +25,7 @@ def battle(me, opp, bench=()):
 
 
 def test_search_bot_evaluation_function():
-    bot = SearchBot()
+    bot = SearchBot(engine=DeterministicEngine(seed=42))
     p1 = PokemonState(species="Mon1", types=("normal",), current_hp=100, max_hp=100)
     p2 = PokemonState(species="Mon2", types=("normal",), current_hp=50, max_hp=100)
 
@@ -38,7 +38,7 @@ def test_search_bot_evaluation_function():
 
 
 def test_evaluation_counts_status():
-    bot = SearchBot()
+    bot = SearchBot(engine=DeterministicEngine(seed=42))
     me, opp = mon("Mon1", ("normal",)), mon("Mon2", ("normal",))
     healthy = bot.evaluate_state(battle(me, opp), battle(opp, me))
     me.status = "tox"
@@ -46,7 +46,7 @@ def test_evaluation_counts_status():
 
 
 def test_search_bot_chooses_lethal_move():
-    bot = SearchBot()
+    bot = SearchBot(engine=DeterministicEngine(seed=42))
     attacker = PokemonState(
         species="Gengar",
         types=("ghost",),
@@ -121,14 +121,14 @@ def test_forced_switch_picks_the_better_matchup():
     fire = mon("Charmander", ("fire",), moves=[move("ember", "fire", 40)])
     opp = mon("Squirtle", ("water",), moves=[move("surf", "water", 90)])
     state = BattleState("b1", 3, fainted, [fainted, fire, grass], opp, [opp], BattleField(), force_switch=True)
-    assert SearchBot().choose_action(state).choice == "bulbasaur"
+    assert SearchBot(engine=DeterministicEngine(seed=42)).choose_action(state).choice == "bulbasaur"
 
 
 def test_forced_switch_when_both_actives_fainted():
     fainted, bench = mon("Pikachu", ("electric",), hp=0), mon("Bulbasaur", ("grass",), moves=[move("gigadrain", "grass")])
     opp = mon("Squirtle", ("water",), hp=0, moves=[move("surf", "water")])
     state = BattleState("b1", 3, fainted, [fainted, bench], opp, [opp], BattleField(), force_switch=True)
-    assert SearchBot().choose_action(state).choice == "bulbasaur"
+    assert SearchBot(engine=DeterministicEngine(seed=42)).choose_action(state).choice == "bulbasaur"
 
 
 def test_unrevealed_opponent_moves_are_guessed_from_its_types():
@@ -140,12 +140,12 @@ def test_unrevealed_opponent_moves_are_guessed_from_its_types():
 def test_opponent_view_without_a_revealed_team():
     opp = mon("Charmander", ("fire",))
     state = BattleState("b1", 1, mon("Bulbasaur", ("grass",)), [], opp, [], BattleField())
-    view = SearchBot()._opponent_view(state)
+    view = SearchBot(engine=DeterministicEngine(seed=42))._opponent_view(state)
     assert len(view.team) == 1 and view.active_pokemon is view.team[0]
 
 
 def test_search_bot_vs_random_bot():
-    searcher = SearchBot()
+    searcher = SearchBot(engine=DeterministicEngine(seed=42))
     random_bot = RandomBot()
 
     random.seed(0)  # RandomBot draws from the global RNG
@@ -153,3 +153,85 @@ def test_search_bot_vs_random_bot():
     assert stats.total_matches == 10
     assert stats.challenger_wins > stats.benchmark_wins
     assert stats.challenger_timeouts == 0
+
+
+def test_engine_that_fills_hidden_info_gets_unrevealed_replies_not_guesses():
+    class FillingEngine(DeterministicEngine):
+        fills_hidden_info = True
+        replies = set()
+
+        def step(self, s1, s2, a1, a2):
+            assert all(not m.id.startswith("guess") for m in s2.active_pokemon.moves)
+            FillingEngine.replies.add(a2.choice)
+            return super().step(s1, s2, a1, a2)
+
+    me = mon("Pikachu", ("electric",), moves=[move("thunderbolt", "electric")])
+    opp = mon("Squirtle", ("water",), moves=[move("surf", "water")])
+    SearchBot(engine=FillingEngine(seed=0), max_samples=1).choose_action(battle(me, opp))
+    assert FillingEngine.replies == {"surf", "unrevealed1", "unrevealed2", "unrevealed3"}
+
+
+def test_failing_engine_falls_back_to_the_fast_sim():
+    class BrokenEngine:
+        fills_hidden_info = True
+
+        def step_many(self, *args):
+            raise RuntimeError()  # even with no message
+
+    me = mon("Pikachu", ("electric",), moves=[move("thunderbolt", "electric"), move("tackle", "normal", 40, "physical")])
+    opp = mon("Squirtle", ("water",), moves=[move("surf", "water")])
+    assert SearchBot(engine=BrokenEngine()).choose_action(battle(me, opp)).choice == "thunderbolt"
+
+
+class ShowdownLikeEngine(DeterministicEngine):
+    """Plays like the fast sim but looks like ShowdownSimEngine to SearchBot."""
+    fills_hidden_info = True
+    alive = True
+    pair_seconds = 0.0
+    calls = 0
+
+    def step_many(self, s1, s2, pairs):
+        type(self).calls += 1
+        time.sleep(self.pair_seconds * len(pairs))
+        return [self.step(s1, s2, a1, a2) for a1, a2 in pairs]
+
+
+def test_unrevealed_replies_replace_struggle():
+    seen = set()
+
+    class Recording(ShowdownLikeEngine):
+        def step(self, s1, s2, a1, a2):
+            seen.add(a2.choice)
+            return super().step(s1, s2, a1, a2)
+
+    me = mon("Pikachu", ("electric",), moves=[move("thunderbolt", "electric")])
+    SearchBot(engine=Recording(seed=0), max_samples=1).choose_action(battle(me, mon("Squirtle", ("water",))))
+    assert seen == {"unrevealed1", "unrevealed2", "unrevealed3", "unrevealed4"}
+
+
+def test_dead_engine_and_unknown_opponent_use_the_fast_sim():
+    me = mon("Pikachu", ("electric",), moves=[move("thunderbolt", "electric")])
+    opp = mon("Squirtle", ("water",), moves=[move("surf", "water")])
+    dead = ShowdownLikeEngine(seed=0)
+    dead.alive, ShowdownLikeEngine.calls = False, 0
+    assert SearchBot(engine=dead).choose_action(battle(me, opp)).choice == "thunderbolt"
+    # The opponent's only known Pokémon fainted and its next one is unrevealed
+    fainted = mon("Squirtle", ("water",), hp=0)
+    SearchBot(engine=ShowdownLikeEngine(seed=0)).choose_action(battle(me, fainted))
+    assert ShowdownLikeEngine.calls == 0
+
+
+def test_too_slow_engine_falls_back_within_the_deadline():
+    me = mon("Pikachu", ("electric",), moves=[move("thunderbolt", "electric"), move("tackle", "normal", 40, "physical")])
+    opp = mon("Squirtle", ("water",), moves=[move("surf", "water")])
+    slow = ShowdownLikeEngine(seed=0)
+    slow.pair_seconds = 0.05  # 10 pairs a round: 500 ms
+    bot = SearchBot(engine=slow, budget_ms=100.0)
+    bot.choose_action(battle(me, opp))  # learns the cost from one (slow) round
+    t0 = time.perf_counter()
+    assert bot.choose_action(battle(me, opp)).choice == "thunderbolt"
+    assert time.perf_counter() - t0 < 0.15
+
+
+def test_default_engine_starts_on_the_first_decision():
+    assert SearchBot()._engine is None

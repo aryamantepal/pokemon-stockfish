@@ -1,6 +1,6 @@
 # Engine fidelity
 
-How often the fast engine (`DeterministicEngine.step`, the model SearchBot and ChampBot look ahead with) agrees with real Pokémon Showdown, turn by turn ([#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44)). Mechanic PRs should re-run this and update the table, and note any speed regression.
+How often the fast engine (`DeterministicEngine.step`, SearchBot's lookahead model when Showdown isn't installed) agrees with real Pokémon Showdown, turn by turn ([#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44)). Mechanic PRs should re-run this and update the table, and note any speed regression.
 
 ```bash
 python -m arena.fidelity                                   # offline, on the recorded fixture
@@ -41,5 +41,7 @@ HP misses come from mechanics the engine does not model yet, such as Leftovers a
 | Faints | 81.4% | 91.2% |
 | Move order | 94.5% | 97.8% |
 | Speed | ~6,100 turns/s | ~580 turns/s one `step` at a time; ~1,200 pairs/s with `step_many` and hidden opponent info (Apple M5, Node 26) |
+
+SearchBot looks ahead on the Showdown sim whenever it is installed: in real battles that took it from 57% to 74% against HeuristicBot (`docs/showdown-baselines.md`). A move choice `unrevealedK` plays the Kth move of the active's sampled set that the view doesn't list, so a searcher can try replies it hasn't seen.
 
 The fixture's views are both sides' own, so this measures mechanics, not hidden-information sampling (only Tera types, which the fixture lacks, are sampled). What a `BattleState` can't carry is lost: volatiles (Substitute, Choice lock, Encore, confusion, Leech Seed...), turns left on weather, terrain and screens, how long a Pokémon has been in (Fake Out always works), and the opponent's unrevealed bench. A forced switch is a switch-in with no turn; a mid-turn switch (U-turn) takes Showdown's default replacement.

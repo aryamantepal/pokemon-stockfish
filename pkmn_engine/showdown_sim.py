@@ -100,7 +100,13 @@ def _apply(state: BattleState, side: Dict[str, Any], field: BattleField) -> None
 
 
 class ShowdownSimEngine:
-    """Seeded turn transitions on Showdown's simulator. Close it (or use ``with``) to stop Node."""
+    """Seeded turn transitions on Showdown's simulator. Close it (or use ``with``) to stop Node.
+
+    A move choice ``unrevealedK`` (K = 1..4) plays the Kth move of the active's sampled set that
+    the view doesn't list, so a searcher can reply with moves it hasn't seen.
+    """
+
+    fills_hidden_info = True  # samples unknown sets itself: callers needn't guess moves
 
     def __init__(self, seed: Optional[int] = None):
         if not available():
@@ -119,6 +125,9 @@ class ShowdownSimEngine:
     def step_many(self, s1: BattleState, s2: BattleState, pairs: Sequence[Tuple[Action, Action]]) -> List[ShowdownStepResult]:
         """``step`` for several action pairs from the same position in one round trip. The pairs
         share one seed (same sampled sets and rolls), so they differ only by the actions."""
+        if not all(any(not m.is_fainted for m in s.team) for s in (s1, s2)):
+            # A side has no Pokémon left that we know of (its next one is unrevealed): no turn to play
+            return [ShowdownStepResult(state1=copy.deepcopy(s1), state2=copy.deepcopy(s2), winner=None) for _ in pairs]
         field = s1.field
         request = {
             "seed": self.rng.getrandbits(31),
@@ -127,10 +136,14 @@ class ShowdownSimEngine:
             "pairs": [[_choice(s1, a1), _choice(s2, a2)] for a1, a2 in pairs],
         }
         with self._lock:
-            self.proc.stdin.write(json.dumps(request) + "\n")
-            reply = json.loads(self.proc.stdout.readline() or '{"error": "the Showdown sim process exited"}')
-        if "error" in reply:
-            raise RuntimeError(reply["error"])
+            try:
+                self.proc.stdin.write(json.dumps(request) + "\n")
+                self.proc.stdin.flush()
+                reply = json.loads(self.proc.stdout.readline() or '{"error": "the Showdown sim process exited"}')
+            except (OSError, ValueError) as e:  # a dead process (broken pipe) or a garbled reply
+                raise RuntimeError(f"the Showdown sim process failed: {e!r}") from e
+        if "error" in reply or len(reply.get("results", ())) != len(pairs):
+            raise RuntimeError(reply.get("error", "the Showdown sim returned the wrong number of results"))
 
         results = []
         for r in reply["results"]:
@@ -143,10 +156,16 @@ class ShowdownSimEngine:
             results.append(ShowdownStepResult(state1=st1, state2=st2, winner=r["winner"], first=r["first"]))
         return results
 
+    @property
+    def alive(self) -> bool:
+        return self.proc.poll() is None
+
     def close(self) -> None:
-        if self.proc.poll() is None:
-            self.proc.stdin.close()
-            self.proc.wait(timeout=5)
+        try:
+            self.proc.stdin.close()  # Node exits at the end of its input
+        except OSError:  # it already died, with a request still buffered
+            pass
+        self.proc.wait(timeout=5)
 
     def __enter__(self) -> ShowdownSimEngine:
         return self

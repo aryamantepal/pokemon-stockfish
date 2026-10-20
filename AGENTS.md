@@ -60,16 +60,16 @@ class MyAgent(BaseAgent):
 
 ## 🏆 Reference Agents
 
-Measured strength comes from real Showdown battles in [`docs/showdown-baselines.md`](docs/showdown-baselines.md), which is the source of truth. Overall win rates in `gen9randombattle` (100 battles per pair, 600 for SearchBot vs HeuristicBot):
+Measured strength comes from real Showdown battles in [`docs/showdown-baselines.md`](docs/showdown-baselines.md), which is the source of truth. Overall win rates in `gen9randombattle` (100 battles per pair, 200 for SearchBot vs HeuristicBot):
 
 | Agent (CLI name) | What it does | Win rate |
 |---|---|---|
-| `RandomBot` (`random`) | A random legal action. | 6% |
-| `MaxPowerBot` (`max-power`) | The move with the highest base power. | 38% |
-| `HeuristicBot`, Tier 0 (`v0-heuristic`) | Scores each move by damage (STAB, type, weather, burn) weighted by accuracy, with a large bonus for a KO and more if it moves first. Switches out when outsped and either weak to the opponent or dealing little damage, if a bench Pokémon scores clearly better on type matchup, HP and speed. | 77% |
-| `SearchBot`, Tier 1 (`v1-search`) | One turn of sampled lookahead on the fast sim: plays each of its legal actions against each opponent reply (revealed moves, a stand-in STAB attack for each type without a revealed one, and switches) several times with fresh damage/accuracy/crit rolls, until a 250 ms budget runs out. It scores each outcome by material, HP and status plus who wins the race to KO the other active, and picks the action with the best mix of worst-case and average reply. A forced switch picks the switch-in whose best move scores highest next turn. | **80%** |
+| `RandomBot` (`random`) | A random legal action. | 5% |
+| `MaxPowerBot` (`max-power`) | The move with the highest base power. | 35% |
+| `HeuristicBot`, Tier 0 (`v0-heuristic`) | Scores each move by damage (STAB, type, weather, burn) weighted by accuracy, with a large bonus for a KO and more if it moves first. Switches out when outsped and either weak to the opponent or dealing little damage, if a bench Pokémon scores clearly better on type matchup, HP and speed. | 69% |
+| `SearchBot`, Tier 1 (`v1-search`) | One turn of sampled lookahead on Showdown's own simulator (`ShowdownSimEngine`; the fast sim if Node and Showdown aren't installed): plays each of its legal actions against each opponent reply (revealed moves, each unrevealed move of a set sampled from Showdown's random-battle sets, and switches) several times with fresh sets and rolls, until a 250 ms budget runs out. On the fast sim, unrevealed moves are a stand-in STAB attack for each type. It scores each outcome by material, HP and status plus who wins the race to KO the other active, and picks the action with the best mix of worst-case and average reply. A forced switch picks the switch-in whose best move scores highest next turn. | **91%** |
 
-SearchBot now beats HeuristicBot head to head: 55% (330/600 Random Battles; it was 27.5% before #44's search rewrite). Guessing the opponent's unrevealed attacks is most of the gain: without it, SearchBot wins 45%. Each win rate is the mean of that agent's per-pair rates ([#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44)).
+SearchBot beats HeuristicBot head to head: 78% (156/200 Random Battles) looking ahead on Showdown's simulator, against 57% for the same search on the fast sim in a concurrent control (55% over 600 earlier; 27.5% before #44's search rewrite). Each win rate is the mean of that agent's per-pair rates ([#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44)).
 
 ### Planned
 - **`ChampBot`** (LLM League reference, [#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)): PokéChamp-style depth-limited minimax where an LLM proposes candidate actions, predicts the opponent's, and scores leaf positions, grounded by our damage calculator and "turns to KO" lookahead. It should fix PokéChamp's known weaknesses: timeouts, over-switching, stall/chip-damage blind spots and static opponent modelling (track what the opponent has revealed, plus usage stats).
@@ -150,7 +150,7 @@ This section is the shared source of truth for humans and coding agents. If code
 | Serving an agent for challenges | `arena/serve.py`; example challenger: `examples/challenge_bot.py`; browser client: `scripts/setup_showdown_client.sh` |
 | Hosting (one Lightsail server: Showdown, web client, our bots) | `deploy/` (see `deploy/README.md`) |
 | Fast battle model for lookahead and quick benchmarks (agreement with Showdown: [`docs/engine-fidelity.md`](docs/engine-fidelity.md), [#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44)) | `pkmn_engine/deterministic.py` (`DeterministicEngine.step`), `pkmn_engine/damage_calc.py`, `arena/sim.py`; fidelity harness `arena/fidelity.py` |
-| Lookahead on Showdown's own simulator ([#69](https://github.com/aryamantepal/pokemon-stockfish/issues/69), same `step` contract, Node subprocess) | `pkmn_engine/showdown_sim.py` (`ShowdownSimEngine`), `pkmn_engine/showdown_sim.js` |
+| Lookahead on Showdown's own simulator (SearchBot's default; [#69](https://github.com/aryamantepal/pokemon-stockfish/issues/69), same `step` contract, Node subprocess) | `pkmn_engine/showdown_sim.py` (`ShowdownSimEngine`), `pkmn_engine/showdown_sim.js` |
 | Agents | `agents/*/agent.py` (all subclass `BaseAgent`) |
 | Measured results | `docs/showdown-baselines.md` |
 | Trainer lineups (one JSON per trainer + era, with a source citation; not yet battled) | `pkmn_engine/data/bosses/*.json`, loaded by `pkmn_engine/bosses.py` |
