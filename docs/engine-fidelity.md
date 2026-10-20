@@ -4,6 +4,7 @@ How often the fast engine (`DeterministicEngine.step`, the model SearchBot and C
 
 ```bash
 python -m arena.fidelity                                   # offline, on the recorded fixture
+python -m arena.fidelity --engine showdown-sim             # the same for Showdown's own sim (needs Node + scripts/setup_showdown.sh)
 python -m arena.fidelity --record --port 8000 --matches 20 # re-record from a local Showdown server
 ```
 
@@ -29,3 +30,16 @@ python -m arena.fidelity --record --port 8000 --matches 20 # re-record from a lo
 | Engine speed | ~6,500 turns/s | ~6,100 turns/s (one `step` call, Apple M5, Python 3.14) |
 
 HP misses come from mechanics the engine does not model yet, such as Leftovers and Life Orb, crits, abilities, status and stat-boosting moves, and Choice/Assault Vest/Eviolite multipliers. Of the 23 move-order misses, 9 are Choice Scarf, 8 are speed ties (the engine's coin flip guessed wrong), and the rest are priority (Sucker Punch, Prankster) or abilities. The bots rarely switch (13 of 376 turns), so switch-in effects such as hazards are barely covered.
+
+## Showdown's own simulator as the model (#69)
+
+`pkmn_engine/showdown_sim.py` (`ShowdownSimEngine`) has the same `step` contract but plays the turn on Showdown's simulator in a persistent Node process (`pkmn_engine/showdown_sim.js`, the pinned `.showdown` checkout; `SHOWDOWN_DIR` overrides the path). Each step builds a fresh `Battle` from the two views, fills what a view doesn't know (an opponent's item, ability, Tera type and unrevealed moves) from a seeded gen9 random-battle set consistent with the revealed moves, and patches HP, stats, status, boosts, PP, Tera, weather, terrain and side conditions. `step_many` plays several action pairs from one position in one round trip, sharing the sampled sets. Its result also reports which side moved first, so move order is measured from the sim.
+
+| Metric | Fast engine (#68) | Showdown sim |
+|---|---|---|
+| HP after turn | 67.4% | 94.7% |
+| Faints | 81.4% | 91.2% |
+| Move order | 94.5% | 97.8% |
+| Speed | ~6,100 turns/s | ~580 turns/s one `step` at a time; ~1,200 pairs/s with `step_many` and hidden opponent info (Apple M5, Node 26) |
+
+The fixture's views are both sides' own, so this measures mechanics, not hidden-information sampling (only Tera types, which the fixture lacks, are sampled). What a `BattleState` can't carry is lost: volatiles (Substitute, Choice lock, Encore, confusion, Leech Seed...), turns left on weather, terrain and screens, how long a Pokémon has been in (Fake Out always works), and the opponent's unrevealed bench. A forced switch is a switch-in with no turn; a mid-turn switch (U-turn) takes Showdown's default replacement.

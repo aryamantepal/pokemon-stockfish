@@ -1,18 +1,21 @@
 """Engine fidelity: how often the fast engine agrees with real Showdown battles (#44).
 
     python -m arena.fidelity                       # measure on the recorded fixture
+    python -m arena.fidelity --engine showdown-sim # the same, for Showdown's own sim as the model
     python -m arena.fidelity --record --port 8001  # re-record the fixture from a local server
 
 Each fixture turn holds both sides' own view of the battle before the turn (exact
 stats and HP), the actions both played, which side moved first, and every Pokémon's
-HP afterwards, all as Showdown resolved it. The turn is replayed through
-``DeterministicEngine.step`` with ``SAMPLES`` seeds and compared on three metrics:
+HP afterwards, all as Showdown resolved it. The turn is replayed through the engine's
+``step`` (``DeterministicEngine``, or ``ShowdownSimEngine`` with ``--engine showdown-sim``)
+with ``SAMPLES`` seeds and compared on three metrics:
 
 - **HP after turn:** each active Pokémon's HP after Showdown's turn (end-of-turn
   effects included) is within ``HP_TOLERANCE`` of max HP of some sampled engine outcome.
 - **Faints:** which sides lost a Pokémon matches the engine's most common outcome.
 - **Move order:** on turns where both sides chose a move, the side that acted first
-  (``|move|`` or ``|cant|``) matches ``DeterministicEngine.p1_moves_first``.
+  (``|move|`` or ``|cant|``) matches ``DeterministicEngine.p1_moves_first``, or the
+  side that moved first most often in Showdown's sim.
 """
 
 from __future__ import annotations
@@ -74,10 +77,15 @@ def state_from_dict(d: Dict[str, Any]) -> BattleState:
     )
 
 
-def measure(turns: List[Dict[str, Any]], samples: int = SAMPLES) -> Dict[str, Any]:
+def measure(turns: List[Dict[str, Any]], samples: int = SAMPLES, engine: str = "fast") -> Dict[str, Any]:
     """Replays every fixture turn through the engine; returns agreement counts and speed."""
     hp = faints = order = order_turns = steps = 0
     elapsed = 0.0
+    sim = None
+    if engine == "showdown-sim":
+        from pkmn_engine.showdown_sim import ShowdownSimEngine
+
+        sim = ShowdownSimEngine(seed=0)  # one Node process; each step draws a new seed
     for t in turns:
         s1, s2 = state_from_dict(t["s1"]), state_from_dict(t["s2"])
         a1, a2 = (Action(ActionType(a["type"]), a["choice"], a["terastallize"]) for a in (t["a1"], t["a2"]))
@@ -85,16 +93,18 @@ def measure(turns: List[Dict[str, Any]], samples: int = SAMPLES) -> Dict[str, An
         before = [[p.current_hp for p in s.team] for s in (s1, s2)]
 
         outcomes = []  # per sample: (active's team slot, HP and max HP) per side, then fainted per side
+        firsts = Counter()
         for seed in range(samples):
-            engine = DeterministicEngine(seed=seed)
+            model = sim or DeterministicEngine(seed=seed)
             start = time.perf_counter()
-            res = engine.step(s1, s2, a1, a2)
+            res = model.step(s1, s2, a1, a2)
             elapsed += time.perf_counter() - start
             steps += 1
             sides = (res.state1, res.state2)
             actives = tuple((s.team.index(s.active_pokemon), s.active_pokemon.current_hp, s.active_pokemon.max_hp) for s in sides)
             fainted = tuple(any(p.is_fainted and hp0 > 0 for p, hp0 in zip(s.team, before[i])) for i, s in enumerate(sides))
             outcomes.append((actives, fainted))
+            firsts[getattr(res, "first", None)] += 1
 
         # HP: every sample's active is the same Pokémon (switches are deterministic)
         for side in (0, 1):
@@ -107,9 +117,14 @@ def measure(turns: List[Dict[str, Any]], samples: int = SAMPLES) -> Dict[str, An
         if a1.is_move and a2.is_move and t["first"]:
             order_turns += 1
             m1, m2 = select_move(s1.active_pokemon, a1), select_move(s2.active_pokemon, a2)
-            p1_first = DeterministicEngine(seed=0).p1_moves_first(s1.active_pokemon, s2.active_pokemon, m1.priority, m2.priority)
+            if sim:
+                p1_first = firsts["p1"] >= firsts["p2"]
+            else:
+                p1_first = DeterministicEngine(seed=0).p1_moves_first(s1.active_pokemon, s2.active_pokemon, m1.priority, m2.priority)
             order += (1 if p1_first else 2) == t["first"]
 
+    if sim:
+        sim.close()
     return {
         "turns": len(turns),
         "hp": hp / max(1, 2 * len(turns)),
@@ -210,6 +225,7 @@ def record(matches: int, host: str, port: int, challenger: str, benchmark: str) 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Measure how often the fast engine agrees with Showdown.")
     parser.add_argument("--fixture", type=Path, default=FIXTURE, help="Recorded battles (gzipped JSON).")
+    parser.add_argument("--engine", choices=["fast", "showdown-sim"], default="fast", help="Model to measure. Default: %(default)s.")
     parser.add_argument("--samples", type=int, default=SAMPLES, help="Engine seeds per turn. Default: %(default)s.")
     parser.add_argument("--record", action="store_true", help="Re-record the fixture from a Showdown server.")
     parser.add_argument("--matches", type=int, default=20, help="Battles to record. Default: %(default)s.")
@@ -226,7 +242,7 @@ def main() -> None:
             json.dump({"format": "gen9randombattle", "turns": turns}, f, separators=(",", ":"))
         print(f"Recorded {len(turns)} turns from {args.matches} battles to {args.fixture}")
 
-    r = measure(load_fixture(args.fixture), args.samples)
+    r = measure(load_fixture(args.fixture), args.samples, args.engine)
     print(tabulate(
         [
             ["Turns replayed", r["turns"]],
