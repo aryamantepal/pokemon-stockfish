@@ -5,8 +5,9 @@
 Humans challenge it from a Showdown client connected to the server; other bots
 challenge it with poke-env (see examples/challenge_bot.py). Battles run one at a
 time under the benchmark's deadline/forfeit policy. With ``--results FILE`` each
-finished battle is appended to FILE as one JSON line (the hosted Arena's
-leaderboard reads these).
+finished battle is appended to FILE as one JSON line. The hosted front page
+and ``arena.leaderboard`` read these lines as they are (``opponent`` and
+``outcome``); leave that shape alone so files already on disk keep loading.
 """
 
 from __future__ import annotations

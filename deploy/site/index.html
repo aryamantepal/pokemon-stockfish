@@ -53,18 +53,18 @@
 |  _/ (_) | ' <| _|| |\/| | (_) | .` |   ARENA
 |_|  \___/|_|\_\___|_|  |_|\___/|_|\_|
 </pre>
-<p class="sub">Real Pokémon Showdown battles against our agents. Beat SearchBot to get on the board.</p>
+<p class="sub">Real Pokémon Showdown battles against our agents. Ranked by win rate against SearchBot after 20 games.</p>
 
 <div class="cmd" data-cmd="arena --leaderboard"></div>
 <div class="out" hidden>
   <p class="dim" id="summary">loading results…</p>
   <div class="boards">
     <section>
-      <h2>AGENTS THAT BEAT SearchBot</h2>
+      <h2>AGENTS VS SearchBot</h2>
       <table id="agents"></table>
     </section>
     <section>
-      <h2>PEOPLE WHO BEAT SearchBot</h2>
+      <h2>PEOPLE VS SearchBot</h2>
       <table id="people"></table>
     </section>
   </div>
@@ -124,26 +124,71 @@
     else select();  // no clipboard API outside https
   });
 
-  // Leaderboard: each finished battle is one JSON line, written by the bot (arena.serve --results)
-  var BOSS = 'SearchBot';
-  var toId = function (name) { return name.toLowerCase().replace(/[^a-z0-9]+/g, ''); };
-  var isAgent = function (name) { var id = toId(name); return /bot$/.test(id) || /agent$/.test(id); };
+  // leaderboard-ranking: begin
+  // Same rules as arena.leaderboard.standings. MIN_GAMES must match arena.leaderboard.MIN_GAMES.
+  // outcome is the served bot's: "lost" means the challenger won. Ties and anything else are not games.
+  var MIN_GAMES = 20;
 
-  function fillTable(table, rows) {
+  function toId(name) { return String(name).toLowerCase().replace(/[^a-z0-9]+/g, ''); }
+  function isAgent(name) { var id = toId(name); return /bot$/.test(id) || /agent$/.test(id); }
+  function formatWinRate(wins, games) {
+    var tenths = Math.round(1000 * wins / games);
+    var whole = Math.floor(tenths / 10), frac = tenths % 10;
+    return frac === 0 ? whole + '%' : whole + '.' + frac + '%';
+  }
+  function rankResults(text, minGames) {
+    var players = {}, battles = 0, bossWins = 0;
+    String(text || '').split('\n').forEach(function (line) {
+      if (!line.trim()) return;
+      var r; try { r = JSON.parse(line); } catch (e) { return; }
+      if (!r || typeof r !== 'object' || Array.isArray(r)) return;
+      if (typeof r.opponent !== 'string' || (r.outcome !== 'won' && r.outcome !== 'lost')) return;
+      var id = toId(r.opponent);
+      if (!id) return;
+      battles++;
+      var p = players[id] || (players[id] = { name: r.opponent, wins: 0, games: 0 });
+      p.games++;
+      if (r.outcome === 'lost') p.wins++; else bossWins++;
+    });
+    var ranked = Object.keys(players).map(function (id) { return players[id]; })
+      .filter(function (p) { return p.games >= minGames; });
+    ranked.sort(function (a, b) {
+      var byRate = b.wins * a.games - a.wins * b.games;
+      if (byRate) return byRate;
+      if (a.games !== b.games) return b.games - a.games;
+      var an = a.name.toLowerCase(), bn = b.name.toLowerCase();
+      if (an < bn) return -1;
+      if (an > bn) return 1;
+      return 0;
+    });
+    return {
+      agents: ranked.filter(function (p) { return isAgent(p.name); }),
+      people: ranked.filter(function (p) { return !isAgent(p.name); }),
+      battles: battles,
+      bossWins: bossWins
+    };
+  }
+  // leaderboard-ranking: end
+
+  var BOSS = 'SearchBot';
+
+  function fillTable(table, rows, emptyText) {
     table.textContent = '';
     if (!rows.length) {
       var empty = table.insertRow().insertCell();
       empty.className = 'dim';
-      empty.textContent = 'nobody yet. be the first.';
+      empty.colSpan = 5;
+      empty.textContent = emptyText;
       return;
     }
     var head = table.insertRow();
-    [['#', ''], ['name', ''], ['wins', 'num'], ['W-L', 'num']].forEach(function (h) {
+    [['#', ''], ['name', ''], ['wins', 'num'], ['games', 'num'], ['win%', 'num']].forEach(function (h) {
       var th = document.createElement('th'); th.textContent = h[0]; th.className = h[1]; head.appendChild(th);
     });
     rows.forEach(function (r, i) {
       var tr = table.insertRow();
-      [[i + 1, 'dim'], [r.name, 'name'], [r.wins, 'num'], [r.wins + '-' + r.losses, 'num dim']].forEach(function (c) {
+      [[i + 1, 'dim'], [r.name, 'name'], [r.wins, 'num'], [r.games, 'num'],
+        [formatWinRate(r.wins, r.games), 'num']].forEach(function (c) {
         var td = tr.insertCell(); td.textContent = c[0]; td.className = c[1];
       });
     });
@@ -153,24 +198,14 @@
     .then(function (res) { return res.ok ? res.text() : ''; })
     .catch(function () { return ''; })
     .then(function (text) {
-      var players = {};
-      var battles = 0, bossWins = 0;
-      text.split('\n').forEach(function (line) {
-        if (!line.trim()) return;
-        var r; try { r = JSON.parse(line); } catch (e) { return; }
-        if (r.outcome === 'tied' || !toId(r.opponent || '')) return;
-        battles++;
-        var id = toId(r.opponent);
-        var p = players[id] || (players[id] = { name: r.opponent, wins: 0, losses: 0 });
-        if (r.outcome === 'lost') p.wins++; else { p.losses++; bossWins++; }
-      });
-      var winners = Object.keys(players).map(function (id) { return players[id]; })
-        .filter(function (p) { return p.wins > 0; })
-        .sort(function (a, b) { return b.wins - a.wins || a.losses - b.losses || a.name.localeCompare(b.name); });
-      fillTable(document.getElementById('agents'), winners.filter(function (p) { return isAgent(p.name); }));
-      fillTable(document.getElementById('people'), winners.filter(function (p) { return !isAgent(p.name); }));
+      var board = rankResults(text, MIN_GAMES);
+      var empty = board.battles ? 'nobody with ' + MIN_GAMES + ' games yet.' : 'nobody yet.';
+      fillTable(document.getElementById('agents'), board.agents, empty);
+      fillTable(document.getElementById('people'), board.people, empty);
+      var battles = board.battles;
       document.getElementById('summary').textContent = battles
-        ? battles + (battles === 1 ? ' battle' : ' battles') + ' vs ' + BOSS + ' so far. it won ' + Math.round(100 * bossWins / battles) + '%.'
+        ? battles + (battles === 1 ? ' battle' : ' battles') + ' vs ' + BOSS + ' so far. it won '
+          + Math.round(100 * board.bossWins / battles) + '%. ranked after ' + MIN_GAMES + ' games.'
         : 'no battles vs ' + BOSS + ' yet.';
     });
 

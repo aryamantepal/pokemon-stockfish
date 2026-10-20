@@ -1,0 +1,220 @@
+"""Win-rate leaderboard over the JSONL files arena.serve already writes."""
+
+import json
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from arena.leaderboard import MIN_GAMES, is_agent, load_results, standings, standings_from_text
+from arena.serve import result_record
+
+ROOT = Path(__file__).parents[1]
+SITE = ROOT / "deploy" / "site" / "index.html"
+RANK_BEGIN = "// leaderboard-ranking: begin"
+RANK_END = "// leaderboard-ranking: end"
+
+
+def results(opponent, *, wins=0, losses=0, ties=0):
+    """Games from the served bot's point of view. ``wins`` are the challenger's."""
+    rows = (
+        [{"opponent": opponent, "outcome": "lost"}] * wins
+        + [{"opponent": opponent, "outcome": "won"}] * losses
+        + [{"opponent": opponent, "outcome": "tied"}] * ties
+    )
+    return rows
+
+
+def names(entries):
+    return [entry.name for entry in entries]
+
+
+def test_threshold_is_one_config_value():
+    assert MIN_GAMES == 20
+    html = SITE.read_text(encoding="utf-8")
+    assert f"var MIN_GAMES = {MIN_GAMES};" in html
+    phrase = f"{MIN_GAMES} games"
+    for relative in ("deploy/site/index.html", "deploy/site/prompt.md", "deploy/README.md"):
+        assert phrase in (ROOT / relative).read_text(encoding="utf-8")
+
+
+def test_page_script_parses(tmp_path):
+    html = SITE.read_text(encoding="utf-8")
+    script = html.split("<script>", 1)[1].split("</script>", 1)[0]
+    path = tmp_path / "page.js"
+    path.write_text(script, encoding="utf-8")
+    proc = subprocess.run(["node", "--check", str(path)], capture_output=True, check=False)
+    assert proc.returncode == 0, proc.stderr.decode()
+
+
+def test_page_ranks_with_wins_games_and_win_rate():
+    html = SITE.read_text(encoding="utf-8")
+    assert "AGENTS VS SearchBot" in html
+    assert "PEOPLE VS SearchBot" in html
+    assert "rankResults(text, MIN_GAMES)" in html
+    assert "['wins', 'num'], ['games', 'num'], ['win%', 'num']" in html
+    assert "THAT BEAT" not in html
+    assert "W-L" not in html
+    assert "p.wins > 0" not in html
+
+
+def test_below_the_minimum_is_left_off_even_with_wins():
+    board = standings(results("LuckyBot", wins=MIN_GAMES - 1))
+    assert board.agents == ()
+    assert board.people == ()
+    assert board.battles == MIN_GAMES - 1
+    assert board.boss_wins == 0
+
+
+def test_zero_wins_still_ranks_once_the_minimum_is_met():
+    board = standings(results("Red", losses=MIN_GAMES))
+    assert [(s.name, s.wins, s.games, s.win_rate) for s in board.people] == [("Red", 0, MIN_GAMES, 0.0)]
+    assert board.agents == ()
+    assert board.boss_wins == MIN_GAMES
+    assert board.boss_win_rate == 1.0
+
+
+def test_ranks_by_win_rate_then_games_then_name():
+    rows = (
+        results("GammaBot", wins=19, losses=1)          # 95%, 20 games
+        + results("AlphaBot", wins=10, losses=10)       # 50%, 20 games
+        + results("BetaBot", wins=20, losses=20)        # 50%, 40 games, ahead of AlphaBot
+        + results("Zed", wins=8, losses=12)             # 40%
+        + results("Ada", wins=8, losses=12)             # 40%, same games, ahead of Zed
+        + results("ShortBot", wins=19)                  # 100%, but only 19 games
+    )
+    board = standings(rows)
+    assert [(s.name, s.wins, s.games) for s in board.agents] == [
+        ("GammaBot", 19, 20), ("BetaBot", 20, 40), ("AlphaBot", 10, 20)]
+    assert names(board.people) == ["Ada", "Zed"]
+    assert board.agents[0].win_rate == pytest.approx(0.95)
+    assert board.agents[1].win_rate == board.agents[2].win_rate == 0.5
+
+
+def test_agents_and_people_are_separate_boards():
+    rows = results("AshBot", wins=MIN_GAMES) + results("Cynthia", wins=MIN_GAMES)
+    board = standings(rows)
+    assert names(board.agents) == ["AshBot"]
+    assert names(board.people) == ["Cynthia"]
+    assert is_agent("RookAgent") and is_agent("a bot")
+    assert not is_agent("Botany") and not is_agent("Agency") and not is_agent("Red")
+
+
+def test_spellings_of_one_name_share_a_row():
+    rows = results("Cool-Bot", wins=12, losses=4) + results("coolbot", wins=3, losses=1)
+    board = standings(rows)
+    assert [(s.name, s.wins, s.games) for s in board.agents] == [("Cool-Bot", 15, 20)]
+    assert board.people == ()
+
+
+def test_ties_and_junk_lines_do_not_count(tmp_path):
+    played = results("Ann", wins=10, losses=10, ties=15)
+    text = "\n".join(json.dumps(row) for row in played)
+    text += "\n\nnot json\n[]\nnull\n{\"outcome\": \"won\"}\n{\"opponent\": \"?\", \"outcome\": \"won\"}\n"
+    text += "{\"opponent\": {\"x\": 1}, \"outcome\": \"lost\"}\n{\"opponent\": \"Ann\", \"outcome\": \"lost\""
+    board = standings_from_text(text)
+    assert [(s.name, s.wins, s.games) for s in board.people] == [("Ann", 10, 20)]
+    assert board.battles == 20
+    assert board.boss_wins == 10
+    assert board.boss_win_rate == 0.5
+
+    path = tmp_path / "SearchBot.jsonl"
+    path.write_text(text, encoding="utf-8")
+    assert standings(load_results(path)) == board
+
+
+def test_existing_serve_records_still_load(tmp_path):
+    """The on-disk shape is result_record: time, bot, opponent, outcome, turns, battle."""
+    from types import SimpleNamespace
+
+    def battle(won, lost, opponent):
+        return SimpleNamespace(won=won, lost=lost, opponent_username=opponent, turn=14, battle_tag="battle-1")
+
+    wins = [result_record(battle(False, True, "AshBot"), "SearchBot") for _ in range(12)]
+    losses = [result_record(battle(True, False, "AshBot"), "SearchBot") for _ in range(8)]
+    tie = result_record(battle(None, None, None), "SearchBot")
+    assert tie["outcome"] == "tied" and tie["opponent"] == "?"
+    path = tmp_path / "SearchBot.jsonl"
+    path.write_text("".join(json.dumps(row) + "\n" for row in wins + losses + [tie]), encoding="utf-8")
+
+    board = standings(load_results(path))
+    assert list(board.agents) == list(standings(wins + losses + [tie]).agents)
+    standing = board.agents[0]
+    assert (standing.name, standing.wins, standing.games) == ("AshBot", 12, 20)
+    assert set(wins[0]) == {"time", "bot", "opponent", "outcome", "turns", "battle"}
+    assert board.battles == 20  # the tie in the file is not a game
+
+
+def test_empty_file_has_no_rate():
+    board = standings_from_text("")
+    assert (board.agents, board.people, board.battles, board.boss_win_rate) == ((), (), 0, None)
+
+
+def test_min_games_below_one_is_rejected():
+    with pytest.raises(ValueError):
+        standings([], min_games=0)
+
+
+def test_smaller_cutoff_can_be_passed_in():
+    board = standings(results("Red", wins=2, losses=1) + results("OneWin", wins=1), min_games=2)
+    assert [(s.name, s.wins, s.games) for s in board.people] == [("Red", 2, 3)]
+
+
+def _page_ranking_source() -> str:
+    html = SITE.read_text(encoding="utf-8")
+    start = html.find(RANK_BEGIN)
+    end = html.find(RANK_END)
+    assert start != -1 and end > start, "front page is missing the ranking block"
+    return html[start:end]
+
+
+def _browser_report(cases: list[dict]) -> list[dict]:
+    script = _page_ranking_source() + """
+const fs = require('fs');
+const cases = JSON.parse(fs.readFileSync(0, 'utf8'));
+const out = cases.map(function (c) {
+  return {
+    board: rankResults(c.text, c.minGames),
+    rates: c.rates.map(function (r) { return formatWinRate(r.wins, r.games); })
+  };
+});
+process.stdout.write(JSON.stringify(out));
+"""
+    proc = subprocess.run(
+        ["node", "-e", script], input=json.dumps(cases).encode(), capture_output=True, check=False)
+    assert proc.returncode == 0, proc.stderr.decode()
+    return json.loads(proc.stdout)
+
+
+def test_front_page_matches_the_python_ranking():
+    """The board players see is the script in index.html; it must follow standings()."""
+    samples = [
+        results("GammaBot", wins=19, losses=1) + results("BetaBot", wins=20, losses=20)
+        + results("AlphaBot", wins=10, losses=10) + results("coolbot", wins=1)
+        + results("Zed", wins=8, losses=12) + results("Ada", wins=8, losses=12)
+        + results("ShortBot", wins=19) + results("Ann", wins=10, losses=10, ties=4),
+        results("Red", losses=3) + results("ace", wins=1),
+        [],
+    ]
+    # Truncated last line: a reader can catch the file mid-append. It must not count.
+    junk = (
+        "\nnot json\n[]\nnull\n{\"outcome\": \"won\"}\n{\"opponent\": \"?\", \"outcome\": \"lost\"}\n"
+        "{\"opponent\": {\"x\": 1}, \"outcome\": \"lost\"}\n{\"opponent\": \"Ann\", \"outcome\": \"lost\""
+    )
+    cases = []
+    for i, rows in enumerate(samples):
+        text = "\n".join(json.dumps(row) for row in rows) + junk
+        cases.append({"text": text, "minGames": MIN_GAMES if i == 0 else 2, "rates": [
+            {"wins": 0, "games": 20}, {"wins": 10, "games": 20}, {"wins": 23, "games": 40},
+            {"wins": 1, "games": 3}, {"wins": 1, "games": 1},
+        ]})
+    reports = _browser_report(cases)
+    for case, report in zip(cases, reports):
+        board = standings_from_text(case["text"], min_games=case["minGames"])
+        js = report["board"]
+        assert [(s.name, s.wins, s.games) for s in board.agents] == [
+            (row["name"], row["wins"], row["games"]) for row in js["agents"]]
+        assert [(s.name, s.wins, s.games) for s in board.people] == [
+            (row["name"], row["wins"], row["games"]) for row in js["people"]]
+        assert (js["battles"], js["bossWins"]) == (board.battles, board.boss_wins)
+    assert reports[0]["rates"] == ["0%", "50%", "57.5%", "33.3%", "100%"]
