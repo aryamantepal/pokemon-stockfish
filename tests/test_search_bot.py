@@ -173,16 +173,20 @@ def test_engine_that_fills_hidden_info_gets_unrevealed_replies_not_guesses():
 
 
 def test_evaluation_uses_the_engines_sampled_opponent_moves():
-    # The opponent has revealed nothing: on its own it looks harmless, with its sampled set it wins the race
+    # The opponent has revealed nothing: it gets a stand-in Fighting attack, unless the engine sampled its set
     bot = SearchBot(engine=DeterministicEngine(seed=0))
     me = mon("Pikachu", ("electric",), hp=50, spe=50, moves=[move("thunderbolt", "electric", 40)])
     opp = mon("Machamp", ("fighting",), moves=[])
     state = battle(me, opp)
     result = DeterministicEngine(seed=0).step(state, bot._opponent_view(state, guess=False), Action.create_move("thunderbolt"), Action.create_move("struggle"))
     result.state1.active_pokemon.current_hp = result.state2.opponent_active.current_hp = 50
-    harmless = bot._evaluate(result)
+    guessed = bot._evaluate(result)
     result.hidden_moves = ({}, {0: [move("closecombat", "fighting", 120, "physical")]})
-    assert bot._evaluate(result) < harmless
+    attacker = bot._evaluate(result)
+    # A sampled set with no attack replaces the stand-ins rather than adding to them
+    result.hidden_moves = ({}, {0: [move("bulkup", "fighting", 0, "status")]})
+    support = bot._evaluate(result)
+    assert attacker < support and guessed < support
     assert result.state2.active_pokemon.moves == []  # the result itself is left alone
 
 

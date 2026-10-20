@@ -110,37 +110,38 @@ class SearchBot(BaseAgent):
         best = max((calculate_damage(attacker, defender, m) * m.accuracy for m in moves), default=0.0)
         return math.ceil(defender.current_hp / best) if best > 0 else math.inf
 
-    def _matchup(self, me: PokemonState, opp: PokemonState) -> float:
+    def _matchup(self, me: PokemonState, opp: PokemonState, guess: bool = True) -> float:
         """Who wins the race to KO the other active Pokémon: +1 for us, -1 for them, 0 if neither soon.
 
-        The opponent also gets a STAB stand-in for each type it hasn't shown an attack of while it has unrevealed moves,
-        so one that hasn't attacked yet isn't harmless.
+        If ``guess``, the opponent also gets a STAB stand-in for each type it hasn't shown an attack of while it has
+        unrevealed moves, so one that hasn't attacked yet isn't harmless.
         """
-        mine, theirs = self._turns_to_ko(me, opp), self._turns_to_ko(opp, me, _guessed_moves(opp))
+        mine, theirs = self._turns_to_ko(me, opp), self._turns_to_ko(opp, me, _guessed_moves(opp) if guess else [])
         if mine == theirs == math.inf:
             return 0.0
         if mine == theirs:
             return 1.0 if effective_speed(me) > effective_speed(opp) else -1.0
         return 1.0 if mine < theirs else -1.0
 
-    def evaluate_state(self, my_state: BattleState, opp_state: BattleState) -> float:
-        """Material and HP (with status) for each side, plus who wins the active matchup."""
+    def evaluate_state(self, my_state: BattleState, opp_state: BattleState, guess: bool = True) -> float:
+        """Material and HP (with status) for each side, plus who wins the active matchup (see ``_matchup`` for ``guess``)."""
         score = sum(map(self._mon_value, my_state.team)) - sum(map(self._mon_value, opp_state.team))
         me, opp = my_state.active_pokemon, opp_state.active_pokemon
         if me and opp and not me.is_fainted and not opp.is_fainted:
-            score += 0.3 * self._matchup(me, opp)
+            score += 0.3 * self._matchup(me, opp, guess)
         return score
 
     def _evaluate(self, result: StepResult) -> float:
         """``evaluate_state`` on a step's result, judging the opponent's active by the full set
-        the engine sampled for it (``hidden_moves``), not only the moves we have seen."""
+        the engine sampled for it (``hidden_moves``), not only the moves we have seen. Stand-in attacks
+        are only guessed when the engine sampled nothing for it."""
         hidden = getattr(result, "hidden_moves", ())
         opp_state, opp = result.state2, result.state2.active_pokemon
         extra = hidden[1].get(next((i for i, m in enumerate(opp_state.team) if m is opp), -1)) if len(hidden) > 1 and opp else None
         if extra:
             opp_state = copy.copy(opp_state)
             opp_state.active_pokemon = dataclasses.replace(opp, moves=opp.moves + extra)
-        return self.evaluate_state(result.state1, opp_state)
+        return self.evaluate_state(result.state1, opp_state, guess=not extra)
 
     # --- Opponent model -----------------------------------------------------
 
