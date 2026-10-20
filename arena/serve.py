@@ -8,6 +8,9 @@ time under the benchmark's deadline/forfeit policy. With ``--results FILE`` each
 finished battle is appended to FILE as one JSON line. The hosted front page
 and ``arena.leaderboard`` read these lines as they are (``opponent`` and
 ``outcome``); leave that shape alone so files already on disk keep loading.
+A username like ``SearchBot2`` is another copy of SearchBot (see ``arena.bots``);
+the hosted Arena runs one process per copy, and the leaderboard joins every
+copy's file into one entry.
 """
 
 from __future__ import annotations
@@ -20,6 +23,7 @@ import sys
 from datetime import datetime, timezone
 from typing import Any, List, Optional
 
+from arena.bots import canonical_agent_spec
 from arena.runner import is_fixed_team_format, load_agent_from_path, load_team, showdown_username
 from arena.server import parse_server_address, server_configuration
 from pkmn_engine.agent import BaseAgent, PokeEnvAgentAdapter
@@ -156,7 +160,7 @@ def main(argv: Optional[List[str]] = None) -> None:
     except (ValueError, OSError) as e:
         parser.error(str(e))
 
-    agent = load_agent_from_path(args.agent)
+    agent = load_agent_from_path(canonical_agent_spec(args.agent))
     username = args.username or showdown_username(agent.name, "")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     try:

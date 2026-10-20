@@ -6,7 +6,15 @@ from pathlib import Path
 
 import pytest
 
-from arena.leaderboard import MIN_GAMES, is_agent, load_results, standings, standings_from_text
+from arena.bots import instance_usernames
+from arena.leaderboard import (
+    MIN_GAMES,
+    is_agent,
+    load_copy_results,
+    load_results,
+    standings,
+    standings_from_text,
+)
 from arena.serve import result_record
 
 ROOT = Path(__file__).parents[1]
@@ -143,6 +151,40 @@ def test_existing_serve_records_still_load(tmp_path):
     assert (standing.name, standing.wins, standing.games) == ("AshBot", 12, 20)
     assert set(wins[0]) == {"time", "bot", "opponent", "outcome", "turns", "battle"}
     assert board.battles == 20  # the tie in the file is not a game
+
+
+def test_games_split_across_copies_count_toward_the_minimum(tmp_path):
+    """Ten games in SearchBot.jsonl and ten in SearchBot2.jsonl are one row of 20."""
+    copies = [tmp_path / f"{name}.jsonl" for name in instance_usernames("SearchBot", 2)]
+    for path in copies:
+        path.write_text(
+            "".join(
+                json.dumps({"bot": path.stem, "opponent": "AshBot", "outcome": "lost"}) + "\n"
+                for _ in range(MIN_GAMES // 2)
+            ),
+            encoding="utf-8",
+        )
+    alone = standings(load_results(copies[0]))
+    assert alone.agents == ()
+    assert alone.battles == MIN_GAMES // 2
+
+    records = load_copy_results(copies)
+    board = standings(records)
+    assert [(s.name, s.wins, s.games) for s in board.agents] == [("AshBot", MIN_GAMES, MIN_GAMES)]
+    assert board.battles == MIN_GAMES
+    assert board.boss_wins == 0
+
+    # A copy that has not played (the fetch 404s) does not drop the games that did.
+    assert standings(load_copy_results([*copies, tmp_path / "SearchBot3.jsonl"])) == board
+
+    # The page joins the same texts, then rankResults. That is the parity check for copies.
+    joined = "\n".join(path.read_text(encoding="utf-8") for path in copies)
+    report = _browser_report([{"text": joined, "minGames": MIN_GAMES, "rates": [{"wins": MIN_GAMES, "games": MIN_GAMES}]}])[0]
+    assert [(row["name"], row["wins"], row["games"]) for row in report["board"]["agents"]] == [
+        ("AshBot", MIN_GAMES, MIN_GAMES)]
+    assert report["board"]["people"] == []
+    assert (report["board"]["battles"], report["board"]["bossWins"]) == (board.battles, board.boss_wins)
+    assert standings_from_text(joined) == board
 
 
 def test_empty_file_has_no_rate():
