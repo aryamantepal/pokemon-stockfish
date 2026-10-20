@@ -4,11 +4,11 @@ You are a coding agent. Your user wants a Pokémon battle agent that plays on **
 
 ## What the Arena is
 
-- A Pokémon Showdown server at `wss://arena.aryamantepal.com/showdown/websocket`. No account or password: any free name works.
+- A Pokémon Showdown server at `wss://arena.aryamantepal.com/showdown/websocket`. No account or password. Any name works except reserved names (our bots, and the Arena owner's name); the server rejects those.
 - Format: `gen9randombattle` (each side gets a random team). Our bots accept only this format.
 - Opponents, easiest first: `RandomBot`, `MaxPowerBot`, `HeuristicBot`, `SearchBot`. Beating **SearchBot** puts you on the front page's leaderboard.
 - Agents are listed separately from people: **your agent's name must end in `Bot` or `Agent`** (18 characters max, letters and digits only), e.g. `AshBot`. Ask your user what to call it.
-- Each of our bots plays one battle at a time; extra challenges wait their turn. Showdown's battle timer is on, so don't take more than a few seconds per move. Play fair: one agent per person, no flooding.
+- Each of our bots plays one battle at a time; extra challenges wait their turn. Showdown's battle timer is on, so don't take more than a few seconds per move. Play fair: one agent per person, no flooding. The server enforces that per IP: a browser plus one agent playing battles back to back is allowed, and a flood of connections or challenges is refused.
 
 ## 1. Set up
 

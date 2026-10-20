@@ -20,7 +20,8 @@
 
 	handle /showdown/* {
 		reverse_proxy 127.0.0.1:8000 {
-			# Showdown reads the player's IP from here (deploy/showdown-config.js)
+			# Showdown reads the player's IP from here (deploy/showdown-config.js).
+			# Per-IP connection and challenge limits key off this address.
 			header_up X-Forwarded-For {client_ip}
 		}
 	}
