@@ -103,7 +103,7 @@ With these pairs (HeuristicBot vs SearchBot = 22%), the Random Battle totals, as
 
 ### SearchBot no longer counts an opponent with unrevealed moves as harmless (#44), gen9randombattle
 
-Measured 2026-10-20 with the same setup. On Showdown-sim lookahead, SearchBot's race-to-KO term used only the opponent's revealed moves, so an opponent that hadn't attacked yet could never win the race. Now each unrevealed move slot counts as a stand-in STAB attack of a type the opponent hasn't shown (the guess the fast-sim lookahead already used); the sampled rollouts are unchanged. Each version played 800 battles in eight series (two of 100, then two of 300), six series in parallel with the other versions. Every run had 0 timeouts, forfeits, illegal actions and agent errors; 2 of the fix's decisions, each the first of a series before the bot had a timing estimate, fell back to the fast sim.
+Measured 2026-10-20 with the same setup. On Showdown-sim lookahead, SearchBot's race-to-KO term used only the opponent's revealed moves, so an opponent that hadn't attacked yet could never win the race. Now, while the opponent has unrevealed moves, it also gets a stand-in STAB attack of each of its types it hasn't shown an attack of (the guess the fast-sim lookahead already used); the sampled rollouts are unchanged. Each version played 800 battles in four series (two of 100, then two of 300), six series in parallel with the other versions. Every run had 0 timeouts, forfeits, illegal actions and agent errors; 2 of the fix's decisions, each the first of a series before the bot had a timing estimate, fell back to the fast sim.
 
 | SearchBot vs HeuristicBot | Win rate | Avg decision latency |
 |---|---|---|
