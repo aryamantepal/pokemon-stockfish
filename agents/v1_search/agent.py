@@ -99,8 +99,9 @@ class SearchBot(BaseAgent):
 
     def _opponent_view(self, state: BattleState) -> BattleState:
         """The battle from the opponent's side, as far as we know it."""
-        team = [self._with_guessed_moves(p) for p in (state.opponent_revealed_team or [state.opponent_active])]
-        active = next((p for p, orig in zip(team, state.opponent_revealed_team) if orig is state.opponent_active), None)
+        revealed = state.opponent_revealed_team or [state.opponent_active]
+        team = [self._with_guessed_moves(p) for p in revealed]
+        active = next((p for p, orig in zip(team, revealed) if orig is state.opponent_active), None)
         if active is None:
             active = self._with_guessed_moves(state.opponent_active)
             team.append(active)

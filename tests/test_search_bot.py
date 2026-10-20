@@ -137,6 +137,13 @@ def test_unrevealed_opponent_moves_are_guessed_from_its_types():
     assert [m.type for m in guessed.moves] == ["fire"] and not opp.moves
 
 
+def test_opponent_view_without_a_revealed_team():
+    opp = mon("Charmander", ("fire",))
+    state = BattleState("b1", 1, mon("Bulbasaur", ("grass",)), [], opp, [], BattleField())
+    view = SearchBot()._opponent_view(state)
+    assert len(view.team) == 1 and view.active_pokemon is view.team[0]
+
+
 def test_search_bot_vs_random_bot():
     searcher = SearchBot()
     random_bot = RandomBot()
