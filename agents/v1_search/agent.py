@@ -30,6 +30,17 @@ STATUS_PENALTY = {"brn": 0.15, "par": 0.2, "psn": 0.1, "tox": 0.25, "slp": 0.35,
 GUESSED_MOVE_POWER = 85  # stand-in base power for an opponent's unrevealed STAB moves
 
 
+def _guessed_moves(mon: PokemonState) -> List[MoveInfo]:
+    """A stand-in attack of each of ``mon``'s types (its Tera type once it has Terastallized) it hasn't revealed one of."""
+    free = 4 - len(mon.moves)
+    if free <= 0:
+        return []
+    category = "physical" if mon.stats.get("atk", 0) >= mon.stats.get("spa", 0) else "special"
+    known = {m.type for m in mon.moves if m.base_power > 0}
+    types = [t for t in mon.effective_types if t not in known][:free]
+    return [MoveInfo(id=f"guess{t}", name=f"{t} STAB", type=t, base_power=GUESSED_MOVE_POWER, accuracy=1.0, category=category) for t in types]
+
+
 class _OutOfTime(RuntimeError):
     """A sampling round on the lookahead engine wouldn't finish in time."""
 
@@ -92,14 +103,19 @@ class SearchBot(BaseAgent):
         return 1.0 + mon.hp_fraction - penalty
 
     @staticmethod
-    def _turns_to_ko(attacker: PokemonState, defender: PokemonState) -> float:
-        """Hits of ``attacker``'s best move (expected damage, accuracy included) to KO ``defender``."""
-        best = max((calculate_damage(attacker, defender, m) * m.accuracy for m in attacker.moves), default=0.0)
+    def _turns_to_ko(attacker: PokemonState, defender: PokemonState, extra: List[MoveInfo] = ()) -> float:
+        """Hits of ``attacker``'s best move (or one of ``extra``; expected damage, accuracy included) to KO ``defender``."""
+        moves = [*attacker.moves, *extra]
+        best = max((calculate_damage(attacker, defender, m) * m.accuracy for m in moves), default=0.0)
         return math.ceil(defender.current_hp / best) if best > 0 else math.inf
 
     def _matchup(self, me: PokemonState, opp: PokemonState) -> float:
-        """Who wins the race to KO the other active Pokémon: +1 for us, -1 for them, 0 if neither soon."""
-        mine, theirs = self._turns_to_ko(me, opp), self._turns_to_ko(opp, me)
+        """Who wins the race to KO the other active Pokémon: +1 for us, -1 for them, 0 if neither soon.
+
+        The opponent also gets a STAB stand-in for each type it hasn't shown an attack of while it has unrevealed moves,
+        so one that hasn't attacked yet isn't harmless.
+        """
+        mine, theirs = self._turns_to_ko(me, opp), self._turns_to_ko(opp, me, _guessed_moves(opp))
         if mine == theirs == math.inf:
             return 0.0
         if mine == theirs:
@@ -119,14 +135,11 @@ class SearchBot(BaseAgent):
     @staticmethod
     def _with_guessed_moves(mon: PokemonState) -> PokemonState:
         """Adds a stand-in attack of each of ``mon``'s types it hasn't revealed one of yet."""
-        if len(mon.moves) >= 4:
+        guesses = _guessed_moves(mon)
+        if not guesses:
             return mon
         mon = copy.deepcopy(mon)
-        category = "physical" if mon.stats.get("atk", 0) >= mon.stats.get("spa", 0) else "special"
-        known = {m.type for m in mon.moves if m.base_power > 0}
-        for t in mon.types:
-            if t not in known and len(mon.moves) < 4:
-                mon.moves.append(MoveInfo(id=f"guess{t}", name=f"{t} STAB", type=t, base_power=GUESSED_MOVE_POWER, accuracy=1.0, category=category))
+        mon.moves.extend(guesses)
         return mon
 
     def _opponent_view(self, state: BattleState, guess: bool = True) -> BattleState:

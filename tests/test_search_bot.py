@@ -235,3 +235,17 @@ def test_too_slow_engine_falls_back_within_the_deadline():
 
 def test_default_engine_starts_on_the_first_decision():
     assert SearchBot()._engine is None
+
+
+def test_opponent_without_revealed_attacks_is_not_harmless():
+    bot = SearchBot(engine=DeterministicEngine(seed=42))
+    # Even HP and stats, it's faster than us, and we've seen none of its moves
+    me = mon("Bulbasaur", ("grass",), moves=[move("gigadrain", "grass")])
+    opp = mon("Charmander", ("fire",), spe=150)
+    assert bot._matchup(me, opp) == -1.0
+    assert not opp.moves  # the guess doesn't touch the opponent's view
+
+
+def test_fully_revealed_opponent_gets_no_guesses():
+    opp = mon("Charmander", ("fire",), moves=[move(f"m{k}", "normal", power=0) for k in range(4)])
+    assert SearchBot._with_guessed_moves(opp) is opp

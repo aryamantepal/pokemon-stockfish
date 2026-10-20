@@ -101,9 +101,21 @@ The first runs found two crashes in `ShowdownSimEngine` that the fidelity fixtur
 
 With these pairs (HeuristicBot vs SearchBot = 22%), the Random Battle totals, as the mean of per-pair rates, are: random 5.3%, max-power 34.7%, v0-heuristic 69.0%, v1-search 91.0%.
 
+### SearchBot no longer counts an opponent with unrevealed moves as harmless (#44), gen9randombattle
+
+Measured 2026-10-20 with the same setup. On Showdown-sim lookahead, SearchBot's race-to-KO term used only the opponent's revealed moves, so an opponent that hadn't attacked yet could never win the race. Now, while the opponent has unrevealed moves, it also gets a stand-in STAB attack of each of its types it hasn't shown an attack of (the guess the fast-sim lookahead already used); the sampled rollouts are unchanged. Each version played 800 battles in four series (two of 100, then two of 300), six series in parallel with the other versions. Every run had 0 timeouts, forfeits, illegal actions and agent errors; 2 of the fix's decisions, each the first of a series before the bot had a timing estimate, fell back to the fast sim.
+
+| SearchBot vs HeuristicBot | Win rate | Avg decision latency |
+|---|---|---|
+| Before (the version above, re-run as a control) | 70.3% (562/800) | 229–232 ms |
+| **Stand-in attacks for unrevealed slots** | **77.8% (622/800)** | **231–232 ms** |
+| Alternative: the moves Showdown sampled for that rollout (not merged) | 76.8% (614/800) | 230–231 ms |
+
+The 7.5-point gain is about 3.4 standard errors. The two fixes are within noise of each other, so the simpler one (one file, no change to `ShowdownSimEngine`'s result) was merged. The control's 70.3% over 800 battles suggests the earlier 78% over 200 was a lucky draw for the old version. With the fix, HeuristicBot vs SearchBot is 22% as before, so the totals above are unchanged.
+
 ## Reading the numbers
 
 - **These are win rates, not Elo.** With four bots and one run each, a ranking model adds little; we can fit Bradley–Terry once more agents exist (see AGENTS.md, Prior Art).
 - **Sample size:** at 100 games, a 95% interval on a win rate near 50% is about ±10 points. An earlier run of the same `gen9ou` setup had SearchBot ahead of HeuristicBot 57–43; this one has it behind 42–58. That head-to-head is noise at this sample size.
-- **SearchBot (Tier 1) beats HeuristicBot (Tier 0) in Random Battles:** 78% over 200 battles looking ahead on Showdown's own simulator (74% over 300 for its first version), against 57% for the same search on the fast sim in a concurrent control. On the fast sim it was 55% over 600 battles (95% interval about ±4 points), up from 27.5%. Before, it lost about 70–30: adding priority, crits and status to the fast sim (#68) left it at 26%, while fixing the search (several samples per branch, an evaluation with status and the KO race, guessed opponent attacks) moved it past 50%. Guessing unrevealed opponent attacks matters most (45% without it); a second greedy turn and pure worst-case or pure average scoring did not help (#44).
+- **SearchBot (Tier 1) beats HeuristicBot (Tier 0) in Random Battles:** 77.8% over 800 battles looking ahead on Showdown's own simulator, with unrevealed opponent moves counted in the KO race (70.3% over 800 without; earlier 78% over 200 and 74% over 300), against 57% for the same search on the fast sim in a concurrent control. On the fast sim it was 55% over 600 battles (95% interval about ±4 points), up from 27.5%. Before, it lost about 70–30: adding priority, crits and status to the fast sim (#68) left it at 26%, while fixing the search (several samples per branch, an evaluation with status and the KO race, guessed opponent attacks) moved it past 50%. Guessing unrevealed opponent attacks matters most (45% without it); a second greedy turn and pure worst-case or pure average scoring did not help (#44).
 - Both sides of every pair use the same agent code as the fast-sim harness; only the referee changed.
