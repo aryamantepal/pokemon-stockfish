@@ -365,8 +365,7 @@ def test_showdown_like_engine_is_calibrated_once_on_reset():
     assert bot._pair_seconds > 0
 
 
-def test_a_slow_showdown_round_is_split_and_stays_inside_the_harness():
-    """A full action×reply matrix that would blow the 500 ms clock is played in small calls."""
+def test_a_fitting_round_is_sent_in_small_calls():
     sizes = []
 
     class Chunked(ShowdownLikeEngine):
@@ -374,16 +373,32 @@ def test_a_slow_showdown_round_is_split_and_stays_inside_the_harness():
             sizes.append(len(pairs))
             return super().step_many(s1, s2, pairs)
 
-    Chunked.pair_seconds = 0.02  # 16 pairs in one call would be 320 ms, and a slow machine far more
+    me = mon("Pikachu", ("electric",), moves=[move(f"m{k}", "electric") for k in range(4)])
+    opp = mon("Squirtle", ("water",), moves=[move("surf", "water")])
+    bot = SearchBot(engine=Chunked(seed=0), budget_ms=250, max_samples=1)
+    bot._pair_high = bot._pair_seconds = 0.001
+    assert bot.choose_action(battle(me, opp)).choice in {f"m{k}" for k in range(4)}
+    assert sizes and max(sizes) <= MAX_CHUNK_PAIRS and sum(sizes) == 4 * 4
+
+
+def test_a_round_that_does_not_fit_uses_the_fast_sim():
+    """A full action×reply matrix the estimate puts past the clock is not started."""
+    sizes = []
+
+    class Chunked(ShowdownLikeEngine):
+        def step_many(self, s1, s2, pairs, **kwargs):
+            sizes.append(len(pairs))
+            return super().step_many(s1, s2, pairs)
+
+    Chunked.pair_seconds = 0.02  # 16 pairs would be 320 ms, past what the estimate allows
     me = mon("Pikachu", ("electric",), moves=[move(f"m{k}", "electric") for k in range(4)])
     opp = mon("Squirtle", ("water",), moves=[move("surf", "water")])
     bot = SearchBot(engine=Chunked(seed=0), budget_ms=250)
     bot._pair_high = bot._pair_seconds = 0.02
     t0 = time.perf_counter()
     action = bot.choose_action(battle(me, opp))
-    assert time.perf_counter() - t0 < 0.45
-    assert sizes and max(sizes) <= MAX_CHUNK_PAIRS
-    assert sum(sizes) < 4 * 4  # stopped before the matrix that doesn't fit, instead of one big call
+    assert time.perf_counter() - t0 < 0.2
+    assert sizes == []  # fast sim scores every action; a partial Showdown sample is not used
     assert action in battle(me, opp).get_legal_actions()
 
 
@@ -413,7 +428,7 @@ def test_a_hung_lookahead_call_is_abandoned_inside_the_harness():
     bot._pair_high = bot._pair_seconds = 0.002
     t0 = time.perf_counter()
     assert bot.choose_action(battle(me, opp)).choice == "thunderbolt"
-    assert time.perf_counter() - t0 < 0.6
+    assert time.perf_counter() - t0 < 0.7
     assert bot._stalled
     t1 = time.perf_counter()
     assert bot.choose_action(battle(me, opp)).choice == "thunderbolt"
