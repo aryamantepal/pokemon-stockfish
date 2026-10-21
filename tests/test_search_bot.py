@@ -2,7 +2,7 @@ import logging
 import random
 import time
 from agents.random.agent import RandomBot
-from agents.v1_search.agent import TERA_COST_EARLY, TERA_COST_LATER, SearchBot, tera_cost
+from agents.v1_search.agent import MAX_CHUNK_PAIRS, TERA_COST_EARLY, TERA_COST_LATER, SearchBot, tera_cost
 from arena.runner import run_tournament
 from pkmn_engine.deterministic import DeterministicEngine
 from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
@@ -363,6 +363,42 @@ def test_showdown_like_engine_is_calibrated_once_on_reset():
     bot.reset("b2")
     assert Engine.calls == 2  # one discarded cold round, one measured round
     assert bot._pair_seconds > 0
+
+
+def test_a_slow_showdown_round_is_split_and_stays_inside_the_harness():
+    """A full action×reply matrix that would blow the 500 ms clock is played in small calls."""
+    sizes = []
+
+    class Chunked(ShowdownLikeEngine):
+        def step_many(self, s1, s2, pairs, **kwargs):
+            sizes.append(len(pairs))
+            return super().step_many(s1, s2, pairs)
+
+    Chunked.pair_seconds = 0.02  # 16 pairs in one call would be 320 ms, and a slow machine far more
+    me = mon("Pikachu", ("electric",), moves=[move(f"m{k}", "electric") for k in range(4)])
+    opp = mon("Squirtle", ("water",), moves=[move("surf", "water")])
+    bot = SearchBot(engine=Chunked(seed=0), budget_ms=250)
+    bot._pair_high = bot._pair_seconds = 0.02
+    t0 = time.perf_counter()
+    action = bot.choose_action(battle(me, opp))
+    assert time.perf_counter() - t0 < 0.45
+    assert sizes and max(sizes) <= MAX_CHUNK_PAIRS
+    assert sum(sizes) < 4 * 4  # stopped before the matrix that doesn't fit, instead of one big call
+    assert action in battle(me, opp).get_legal_actions()
+
+
+def test_an_action_that_cannot_fit_uses_the_fast_sim_immediately():
+    class Slow(ShowdownLikeEngine):
+        def step_many(self, *args, **kwargs):
+            raise AssertionError("the slow call should not have been started")
+
+    me = mon("Pikachu", ("electric",), moves=[move("thunderbolt", "electric"), move("tackle", "normal", 40, "physical")])
+    opp = mon("Squirtle", ("water",), moves=[move("surf", "water")])
+    bot = SearchBot(engine=Slow(seed=0), budget_ms=100)
+    bot._pair_high = 0.2  # one action's replies already cost more than the decision
+    t0 = time.perf_counter()
+    assert bot.choose_action(battle(me, opp)).choice == "thunderbolt"
+    assert time.perf_counter() - t0 < 0.15
 
 
 def test_lookahead_simulator_is_logged(caplog):

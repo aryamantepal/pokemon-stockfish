@@ -107,6 +107,7 @@ class ShowdownSimEngine:
     """
 
     fills_hidden_info = True  # samples unknown sets itself: callers needn't guess moves
+    accepts_chunk_seed = True  # step_many(seed=) replays one sample across several calls
 
     def __init__(self, seed: Optional[int] = None):
         if not available():
@@ -122,15 +123,18 @@ class ShowdownSimEngine:
         """Executes a single simultaneous turn. Does not mutate s1 or s2; returns new copies."""
         return self.step_many(s1, s2, [(action1, action2)])[0]
 
-    def step_many(self, s1: BattleState, s2: BattleState, pairs: Sequence[Tuple[Action, Action]]) -> List[ShowdownStepResult]:
+    def step_many(
+        self, s1: BattleState, s2: BattleState, pairs: Sequence[Tuple[Action, Action]], *, seed: Optional[int] = None,
+    ) -> List[ShowdownStepResult]:
         """``step`` for several action pairs from the same position in one round trip. The pairs
-        share one seed (same sampled sets and rolls), so they differ only by the actions."""
+        share one seed (same sampled sets and rolls), so they differ only by the actions.
+        ``seed`` reuses that draw, so a search can split one sample across several calls."""
         if not all(any(not m.is_fainted for m in s.team) for s in (s1, s2)):
             # A side has no Pokémon left that we know of (its next one is unrevealed): no turn to play
             return [ShowdownStepResult(state1=copy.deepcopy(s1), state2=copy.deepcopy(s2), winner=None) for _ in pairs]
         field = s1.field
         request = {
-            "seed": self.rng.getrandbits(31),
+            "seed": self.rng.getrandbits(31) if seed is None else seed & 0x7fffffff,
             "field": {"weather": field.weather, "terrain": field.terrain},
             "sides": [_side(s1, field.side_conditions), _side(s2, field.opponent_side_conditions)],
             "pairs": [[_choice(s1, a1), _choice(s2, a2)] for a1, a2 in pairs],

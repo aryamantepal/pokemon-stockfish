@@ -33,9 +33,16 @@ GUESSED_MOVE_POWER = 85  # stand-in base power for an opponent's unrevealed STAB
 # survival, or a clear race swing; afterwards a smaller gain is enough.
 TERA_COST_EARLY = 0.30
 TERA_COST_LATER = 0.10
-# Don't start a lookahead round the timing estimate puts past this. The harness deadline
-# is 500 ms, and a round sometimes runs about twice the estimate.
-ROUND_CAP_S = 0.30
+# One Showdown call can't be interrupted. Keep it to a few pairs: a pair sometimes costs
+# several times the running estimate, and the harness deadline is 500 ms (twice the search
+# budget). The estimate is treated as this many times too low, and as at least PAIR_FLOOR_S
+# until a round has been timed.
+MAX_CHUNK_PAIRS = 6
+PAIR_SAFETY = 2.5
+PAIR_FLOOR_S = 0.004
+# choose_action must be back before the harness clock. The search budget is shorter; the
+# first sample may use the slack between them, and this caps that slack.
+HARNESS_WALL_S = 0.42
 # The Showdown subprocess gets slower after a few hundred battles; start a fresh one.
 ENGINE_RECYCLE_BATTLES = 150
 
@@ -83,11 +90,15 @@ class SearchBot(BaseAgent):
     ``step_many`` (``ShowdownSimEngine``) plays each sampling round in one call, and one that
     sets ``fills_hidden_info`` samples the opponent's unrevealed moves itself, so the bot
     replies with "unrevealed move" placeholders instead of guessing attacks. If such an engine
-    fails or is too slow for a decision, that decision is made on the fast sim. The default
-    engine starts on the first ``reset`` (or the first decision, if that is never called); ``close()`` stops it. ``worst_case_weight`` is how much an action's
-    value is its worst reply rather than the average reply. Terastallization is a one-time resource:
-    on the first two turns it is spent only when it beats saving it by ``TERA_COST_EARLY`` (a KO,
-    surviving one, or a clear race swing). Later a gain of ``TERA_COST_LATER`` is enough.
+    fails or is too slow for a decision, that decision is made on the fast sim. A Showdown
+    round is played in small calls (``MAX_CHUNK_PAIRS``) so a slow process still returns
+    inside the decision clock; actions that don't fit are left to the ones that do, or to
+    the fast sim when none fit. The default engine starts on the first ``reset`` (or the
+    first decision, if that is never called); ``close()`` stops it. ``worst_case_weight`` is
+    how much an action's value is its worst reply rather than the average reply.
+    Terastallization is a one-time resource: on the first two turns it is spent only when it
+    beats saving it by ``TERA_COST_EARLY`` (a KO, surviving one, or a clear race swing).
+    Later a gain of ``TERA_COST_LATER`` is enough.
     """
 
     def __init__(
@@ -105,6 +116,8 @@ class SearchBot(BaseAgent):
         self.worst_case_weight = worst_case_weight
         self.fallback = DeterministicEngine(seed=42)
         self._pair_seconds = 0.0  # running estimate of one step_many pair's cost
+        self._pair_high = 0.0  # high-water mark, so one fast round can't hide a slow one
+        self._wall = 0.0  # absolute time choose_action must stop starting Showdown calls
         self._announced_engine = False
         self._calibrated = False
         self._owns_engine = engine is None
@@ -125,6 +138,7 @@ class SearchBot(BaseAgent):
         self._announced_engine = False
         self._calibrated = False
         self._pair_seconds = 0.0
+        self._pair_high = 0.0
 
     def _calibrate_engine(self) -> None:
         if self._calibrated:
@@ -147,7 +161,7 @@ class SearchBot(BaseAgent):
                 self.name, (str(e).splitlines() or [""])[0],
             )
             return
-        self._pair_seconds = (time.perf_counter() - start) / len(pairs)
+        self._note_pair_time((time.perf_counter() - start) / len(pairs))
 
     @property
     def engine(self):
@@ -248,33 +262,69 @@ class SearchBot(BaseAgent):
         # No replies when the opponent's active has fainted and we know no bench for it
         return replies or [Action.create_move("struggle")]
 
+    def _note_pair_time(self, per_pair: float) -> None:
+        """Folds one measured call into the average and the high-water mark."""
+        self._pair_seconds = 0.7 * self._pair_seconds + 0.3 * per_pair if self._pair_seconds else per_pair
+        if self._pair_high <= 0 or per_pair >= self._pair_high:
+            self._pair_high = per_pair
+        else:
+            self._pair_high = 0.9 * self._pair_high + 0.1 * per_pair
+
+    def _fits(self, n_pairs: int, limit: float) -> bool:
+        """Whether ``n_pairs`` still fits before ``limit``, charging the estimate a safety factor."""
+        rate = max(self._pair_high, PAIR_FLOOR_S) * PAIR_SAFETY
+        return n_pairs * rate <= limit - time.perf_counter()
+
+    def _slow_reason(self, n_pairs: int) -> str:
+        rate = max(self._pair_high, self._pair_seconds, PAIR_FLOOR_S)
+        return f"{n_pairs} pairs at {rate * 1000:.2f} ms each"
+
+    def _step_many(self, engine, state, opp_state, actions, replies, piece, totals, counts, seed):
+        started = time.perf_counter()
+        pairs = [(actions[i], replies[j]) for i, j in piece]
+        if seed is not None and getattr(engine, "accepts_chunk_seed", False):
+            results = engine.step_many(state, opp_state, pairs, seed=seed)
+        else:
+            results = engine.step_many(state, opp_state, pairs)
+        self._note_pair_time((time.perf_counter() - started) / len(piece))
+        for (i, j), result in zip(piece, results):
+            totals[i, j] = totals.get((i, j), 0.0) + self.evaluate_state(result.state1, result.state2)
+            counts[i, j] = counts.get((i, j), 0) + 1
+
+    def _sample(self, engine, state, opp_state, actions, replies, totals, counts, limit) -> None:
+        """One sample of every action against every reply, in calls of at most ``MAX_CHUNK_PAIRS``.
+
+        Calls of one sample share a seed. An action that doesn't fit is not started; a sample
+        that can't start its first action raises ``_OutOfTime`` so the fast sim can decide.
+        """
+        rng = getattr(engine, "rng", None)
+        seed = rng.getrandbits(31) if rng is not None and getattr(engine, "accepts_chunk_seed", False) else None
+        for i in range(len(actions)):
+            group = [(i, j) for j in range(len(replies))]
+            if not self._fits(len(group), limit):
+                if not counts:
+                    raise _OutOfTime(self._slow_reason(len(group)))
+                return
+            for off in range(0, len(group), MAX_CHUNK_PAIRS):
+                piece = group[off:off + MAX_CHUNK_PAIRS]
+                if not self._fits(len(piece), limit):
+                    return
+                self._step_many(engine, state, opp_state, actions, replies, piece, totals, counts, seed)
+
     def _search(self, engine, state: BattleState, opp_state: BattleState, actions: List[Action], deadline: float) -> Dict[Action, float]:
         """Each action's value: sampled outcomes averaged per opponent reply, then mixed worst/average."""
         replies = self._replies(engine, opp_state)
         totals: Dict[Tuple[int, int], float] = {}
         counts: Dict[Tuple[int, int], int] = {}
         if hasattr(engine, "step_many"):
-            # One call per sampling round: every action against every reply, sharing one seed
-            pairs = [(i, j) for i in range(len(actions)) for j in range(len(replies))]
-            for k in range(self.max_samples if pairs else 0):
-                start = time.perf_counter()
-                projected = len(pairs) * self._pair_seconds
-                if projected > ROUND_CAP_S or start + projected > deadline:
-                    if k > 0:
-                        break  # this round wouldn't finish in time
-                    # The first round may overrun the budget by half, but not the hard cap (the deadline is 2x the budget)
-                    if projected > ROUND_CAP_S or start + projected > deadline + self.budget_ms / 2000.0:
-                        raise _OutOfTime(f"{len(pairs)} pairs at {self._pair_seconds * 1000:.2f} ms each")
-                results = engine.step_many(state, opp_state, [(actions[i], replies[j]) for i, j in pairs])
-                per_pair = (time.perf_counter() - start) / len(pairs)
-                # A slow round becomes the estimate immediately, so the next decision does not repeat it
-                if self._pair_seconds and per_pair > self._pair_seconds:
-                    self._pair_seconds = per_pair
-                else:
-                    self._pair_seconds = 0.7 * self._pair_seconds + 0.3 * per_pair if self._pair_seconds else per_pair
-                for (i, j), result in zip(pairs, results):
-                    totals[i, j] = totals.get((i, j), 0.0) + self.evaluate_state(result.state1, result.state2)
-                    counts[i, j] = counts.get((i, j), 0) + 1
+            # The first sample may use the slack up to the harness wall. Later samples stay
+            # inside the search budget, and each Showdown call stays small enough to return.
+            limit = min(self._wall or deadline, deadline + self.budget_ms / 2000.0)
+            for k in range(self.max_samples if actions and replies else 0):
+                bound = limit if k == 0 else deadline
+                if k > 0 and time.perf_counter() >= deadline:
+                    break
+                self._sample(engine, state, opp_state, actions, replies, totals, counts, bound)
             return self._values(actions, replies, totals, counts)
         for _ in range(self.max_samples):
             for i, mine in enumerate(actions):
@@ -296,7 +346,9 @@ class SearchBot(BaseAgent):
         return values
 
     def choose_action(self, state: BattleState) -> Action:
-        deadline = time.perf_counter() + self.budget_ms / 1000.0
+        started = time.perf_counter()
+        self._wall = started + HARNESS_WALL_S
+        deadline = started + self.budget_ms / 1000.0
         legal = state.get_legal_actions()
         if not legal:
             return Action.create_move("struggle")
@@ -314,7 +366,12 @@ class SearchBot(BaseAgent):
                 raise
             reason = "too slow" if isinstance(e, _OutOfTime) else "failed"
             logger.warning("%s: lookahead engine %s, using the fast sim: %s", self.name, reason, (str(e).splitlines() or [""])[0])
-            action = self._choose(self.fallback, state, legal, max(deadline, time.perf_counter() + 0.05))
+            if time.perf_counter() >= self._wall:
+                action = legal[0]
+            else:
+                # A few milliseconds of fast-sim search, and never past the harness wall
+                fallback_deadline = min(self._wall, max(deadline, time.perf_counter() + 0.05))
+                action = self._choose(self.fallback, state, legal, fallback_deadline)
         if action.terastallize:
             species = state.active_pokemon.species if state.active_pokemon else "?"
             logger.info(
@@ -337,7 +394,12 @@ class SearchBot(BaseAgent):
                 opp_state.opponent_active = after.active_pokemon
                 share = (deadline - time.perf_counter()) / (len(switches) - k)
                 moves = [a for a in after.get_legal_actions() if a.is_move and not a.terastallize]
-                found = self._search(engine, after, opp_state, moves, time.perf_counter() + share)
+                try:
+                    found = self._search(engine, after, opp_state, moves, time.perf_counter() + max(0.0, share))
+                except _OutOfTime:
+                    if not values:
+                        raise
+                    break
                 values[action] = max(found.values(), default=-math.inf)
             return max(values, key=values.get) if values else legal[0]
         values = self._search(engine, state, opp_state, legal, deadline)
