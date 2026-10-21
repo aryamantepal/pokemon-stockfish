@@ -37,9 +37,11 @@ TERA_COST_LATER = 0.10
 # Don't start a lookahead round the timing estimate puts past this. The harness deadline
 # is 500 ms, and a round sometimes runs about twice the estimate.
 ROUND_CAP_S = 0.30
-# A call that has been started is abandoned after this, so a stall can't spend the
-# whole decision clock. The fast sim then finishes the decision.
-CALL_LIMIT_S = 0.34
+# choose_action stops starting or waiting on Showdown this long after it began,
+# leaving a margin under the 500 ms harness. A single call also won't wait longer
+# than CALL_LIMIT_S.
+HARNESS_WALL_S = 0.42
+CALL_LIMIT_S = 0.40
 # The Showdown subprocess gets slower after a few hundred battles; start a fresh one.
 ENGINE_RECYCLE_BATTLES = 150
 
@@ -114,6 +116,7 @@ class SearchBot(BaseAgent):
         self._owns_engine = engine is None
         self._battles = 0
         self._stalled = False  # a lookahead call was killed; the next reset replaces the process
+        self._wall = 0.0
 
     def reset(self, battle_id: str) -> None:
         # The first Showdown round is slow while Node starts. Pay that before any decision,
@@ -266,7 +269,11 @@ class SearchBot(BaseAgent):
 
         worker = threading.Thread(target=run, name="searchbot-lookahead", daemon=True)
         worker.start()
-        worker.join(CALL_LIMIT_S)
+        wait = CALL_LIMIT_S
+        if self._wall:
+            wait = min(wait, self._wall - time.perf_counter())
+        if wait > 0:
+            worker.join(wait)
         if worker.is_alive():
             proc = getattr(engine, "proc", None)
             if proc is not None and proc.poll() is None:
@@ -328,6 +335,7 @@ class SearchBot(BaseAgent):
 
     def choose_action(self, state: BattleState) -> Action:
         started = time.perf_counter()
+        self._wall = started + HARNESS_WALL_S
         deadline = started + self.budget_ms / 1000.0
         legal = state.get_legal_actions()
         if not legal:
@@ -348,7 +356,7 @@ class SearchBot(BaseAgent):
             reason = "too slow" if isinstance(e, _OutOfTime) else "failed"
             logger.warning("%s: lookahead engine %s, using the fast sim: %s", self.name, reason, (str(e).splitlines() or [""])[0])
             # A few milliseconds of fast-sim search, and never past the harness clock
-            fallback_deadline = min(started + 0.45, max(deadline, time.perf_counter() + 0.05))
+            fallback_deadline = min(self._wall + 0.04, max(deadline, time.perf_counter() + 0.04))
             if time.perf_counter() >= fallback_deadline:
                 action = legal[0]
             else:
