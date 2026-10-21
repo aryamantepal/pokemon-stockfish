@@ -2,7 +2,7 @@ import logging
 import random
 import time
 from agents.random.agent import RandomBot
-from agents.v1_search.agent import TERA_KEEP_VALUE, SearchBot
+from agents.v1_search.agent import TERA_COST_EARLY, TERA_COST_LATER, SearchBot, tera_cost
 from arena.runner import run_tournament
 from pkmn_engine.deterministic import DeterministicEngine
 from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
@@ -259,22 +259,22 @@ def _moves(name, type, power, category="special", n=4):
 
 def _tera_position(me, opp):
     me.tera_type = me.tera_type or "fire"
-    return BattleState("b-tera", 4, me, [me], opp, [opp], BattleField(), can_terastallize=True)
+    return BattleState("b-tera", 1, me, [me], opp, [opp], BattleField(), can_terastallize=True)
 
 
-def test_banked_tera_adds_its_reserve_and_spending_it_removes_it():
+def test_tera_costs_more_on_the_opening_turns_and_is_not_inside_the_score():
+    assert tera_cost(1) == tera_cost(2) == TERA_COST_EARLY
+    assert tera_cost(3) == tera_cost(8) == TERA_COST_LATER
+    assert TERA_COST_EARLY > TERA_COST_LATER
     bot = SearchBot(engine=DeterministicEngine(seed=42))
     opp = mon("Mon2", ("normal",), hp=0)
-    me = mon("Mon1", ("normal",))
-    spent_mon = mon("Mon1", ("normal",))
+    me, spent_mon = mon("Mon1", ("normal",)), mon("Mon1", ("normal",))
     spent_mon.terastallized = True
     opp_view = battle(opp, mon("Mon1", ("normal",)))
     held = BattleState("b1", 1, me, [me], opp, [opp], BattleField(), can_terastallize=True)
     spent = BattleState("b1", 1, spent_mon, [spent_mon], opp, [opp], BattleField(), can_terastallize=True)
-    assert bot.evaluate_state(held, opp_view) == bot.evaluate_state(spent, opp_view) + TERA_KEEP_VALUE
-    plain = mon("Mon1", ("normal",))
-    unavailable = BattleState("b1", 1, plain, [plain], opp, [opp], BattleField(), can_terastallize=False)
-    assert bot.evaluate_state(unavailable, opp_view) == bot.evaluate_state(spent, opp_view)
+    # The cost is charged when the action is chosen, so two equal positions score the same
+    assert bot.evaluate_state(held, opp_view) == bot.evaluate_state(spent, opp_view)
 
 
 def test_tera_is_saved_when_it_only_adds_damage():
@@ -324,6 +324,29 @@ def test_tera_is_used_when_it_flips_the_ko_race():
     tera_me.terastallized, tera_me.tera_type = True, "dragon"
     assert bot._matchup(me, opp) < bot._matchup(tera_me, opp)
     assert bot.choose_action(_tera_position(me, opp)).terastallize
+
+
+def test_owned_engine_is_recycled_after_a_long_series(monkeypatch):
+    from agents.v1_search import agent as agent_mod
+
+    monkeypatch.setattr(agent_mod, "ENGINE_RECYCLE_BATTLES", 2)
+    closed = []
+
+    class Engine:
+        def close(self):
+            closed.append(1)
+
+        def step_many(self, s1, s2, pairs):
+            return []
+
+    monkeypatch.setattr(agent_mod, "default_engine", Engine)
+    bot = SearchBot(engine=Engine())
+    bot._owns_engine = True
+    bot.reset("b1")
+    assert closed == []
+    bot.reset("b2")
+    assert closed == [1]
+    assert bot._calibrated  # the replacement was warmed up, not left cold
 
 
 def test_showdown_like_engine_is_calibrated_once_on_reset():

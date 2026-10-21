@@ -28,10 +28,16 @@ logger = logging.getLogger(__name__)
 # Value lost per status, as a fraction of a healthy Pokémon (burn hurts physical attackers more)
 STATUS_PENALTY = {"brn": 0.15, "par": 0.2, "psn": 0.1, "tox": 0.25, "slp": 0.35, "frz": 0.45}
 GUESSED_MOVE_POWER = 85  # stand-in base power for an opponent's unrevealed STAB moves
-# Holding Terastallization, in evaluate_state's units: a healthy Pokémon is 2 and flipping
-# the KO race is 0.6. This sits above a one-turn STAB bump (~0.1) and below a KO, surviving
-# one, or a clear race swing (~0.6+), so Tera is spent only when it changes the battle.
-TERA_KEEP_VALUE = 0.30
+# How far a Tera action must outscore playing the turn without it. A healthy Pokémon is
+# worth 2 and flipping the KO race is worth 0.6. The opening turns require a KO, a
+# survival, or a clear race swing; afterwards a smaller gain is enough.
+TERA_COST_EARLY = 0.30
+TERA_COST_LATER = 0.10
+# Don't start a lookahead round the timing estimate puts past this. The harness deadline
+# is 500 ms, and a round sometimes runs about twice the estimate.
+ROUND_CAP_S = 0.30
+# The Showdown subprocess gets slower after a few hundred battles; start a fresh one.
+ENGINE_RECYCLE_BATTLES = 150
 
 
 def _guessed_moves(mon: PokemonState) -> List[MoveInfo]:
@@ -59,6 +65,11 @@ def _probe_mon(species: str, move: str) -> PokemonState:
     )
 
 
+def tera_cost(turn: int) -> float:
+    """What spending Terastallization has to be worth on this turn, in evaluation points."""
+    return TERA_COST_EARLY if turn <= 2 else TERA_COST_LATER
+
+
 def default_engine():
     """Showdown's own simulator when it is installed (it predicts turns far better), else the fast sim."""
     return ShowdownSimEngine(seed=42) if showdown_available() else DeterministicEngine(seed=42)
@@ -75,8 +86,8 @@ class SearchBot(BaseAgent):
     fails or is too slow for a decision, that decision is made on the fast sim. The default
     engine starts on the first ``reset`` (or the first decision, if that is never called); ``close()`` stops it. ``worst_case_weight`` is how much an action's
     value is its worst reply rather than the average reply. Terastallization is a one-time resource:
-    the evaluation keeps ``TERA_KEEP_VALUE`` while it is still banked, so a Tera action is chosen only
-    when spending it improves the position by more than that (a KO, surviving one, or a clear race swing).
+    on the first two turns it is spent only when it beats saving it by ``TERA_COST_EARLY`` (a KO,
+    surviving one, or a clear race swing). Later a gain of ``TERA_COST_LATER`` is enough.
     """
 
     def __init__(
@@ -96,11 +107,24 @@ class SearchBot(BaseAgent):
         self._pair_seconds = 0.0  # running estimate of one step_many pair's cost
         self._announced_engine = False
         self._calibrated = False
+        self._owns_engine = engine is None
+        self._battles = 0
 
     def reset(self, battle_id: str) -> None:
         # The first Showdown round is slow while Node starts. Pay that before any decision,
         # and seed the pair-cost estimate so that round is not launched blind against the 500 ms clock.
+        self._battles += 1
+        if self._owns_engine and self._engine is not None and self._battles % ENGINE_RECYCLE_BATTLES == 0:
+            self._recycle_engine()
         self._calibrate_engine()
+
+    def _recycle_engine(self) -> None:
+        """Starts a fresh lookahead process. The old one gets slower after a long series."""
+        self.close()
+        self._engine = None
+        self._announced_engine = False
+        self._calibrated = False
+        self._pair_seconds = 0.0
 
     def _calibrate_engine(self) -> None:
         if self._calibrated:
@@ -171,27 +195,12 @@ class SearchBot(BaseAgent):
             return 1.0 if effective_speed(me) > effective_speed(opp) else -1.0
         return 1.0 if mine < theirs else -1.0
 
-    @staticmethod
-    def _tera_banked(state: BattleState) -> bool:
-        """True when this side can still Terastallize on a later turn."""
-        if not state.can_terastallize:
-            return False
-        if state.active_pokemon and state.active_pokemon.terastallized:
-            return False
-        return not any(p.terastallized for p in state.team)
-
     def evaluate_state(self, my_state: BattleState, opp_state: BattleState) -> float:
-        """Material and HP (with status) for each side, plus who wins the active matchup.
-
-        A side that can still Terastallize scores ``TERA_KEEP_VALUE`` extra, so spending it
-        has to earn that back in this turn's result.
-        """
+        """Material and HP (with status) for each side, plus who wins the active matchup."""
         score = sum(map(self._mon_value, my_state.team)) - sum(map(self._mon_value, opp_state.team))
         me, opp = my_state.active_pokemon, opp_state.active_pokemon
         if me and opp and not me.is_fainted and not opp.is_fainted:
             score += 0.3 * self._matchup(me, opp)
-        if self._tera_banked(my_state):
-            score += TERA_KEEP_VALUE
         return score
 
     # --- Opponent model -----------------------------------------------------
@@ -249,15 +258,20 @@ class SearchBot(BaseAgent):
             pairs = [(i, j) for i in range(len(actions)) for j in range(len(replies))]
             for k in range(self.max_samples if pairs else 0):
                 start = time.perf_counter()
-                if start + len(pairs) * self._pair_seconds > deadline:
+                projected = len(pairs) * self._pair_seconds
+                if projected > ROUND_CAP_S or start + projected > deadline:
                     if k > 0:
                         break  # this round wouldn't finish in time
-                    # The first round is needed, and may overrun the budget by half (the deadline is 2x it)
-                    if start + len(pairs) * self._pair_seconds > deadline + self.budget_ms / 2000.0:
+                    # The first round may overrun the budget by half, but not the hard cap (the deadline is 2x the budget)
+                    if projected > ROUND_CAP_S or start + projected > deadline + self.budget_ms / 2000.0:
                         raise _OutOfTime(f"{len(pairs)} pairs at {self._pair_seconds * 1000:.2f} ms each")
                 results = engine.step_many(state, opp_state, [(actions[i], replies[j]) for i, j in pairs])
                 per_pair = (time.perf_counter() - start) / len(pairs)
-                self._pair_seconds = 0.7 * self._pair_seconds + 0.3 * per_pair if self._pair_seconds else per_pair
+                # A slow round becomes the estimate immediately, so the next decision does not repeat it
+                if self._pair_seconds and per_pair > self._pair_seconds:
+                    self._pair_seconds = per_pair
+                else:
+                    self._pair_seconds = 0.7 * self._pair_seconds + 0.3 * per_pair if self._pair_seconds else per_pair
                 for (i, j), result in zip(pairs, results):
                     totals[i, j] = totals.get((i, j), 0.0) + self.evaluate_state(result.state1, result.state2)
                     counts[i, j] = counts.get((i, j), 0) + 1
@@ -325,6 +339,12 @@ class SearchBot(BaseAgent):
                 moves = [a for a in after.get_legal_actions() if a.is_move and not a.terastallize]
                 found = self._search(engine, after, opp_state, moves, time.perf_counter() + share)
                 values[action] = max(found.values(), default=-math.inf)
-        else:
-            values = self._search(engine, state, opp_state, legal, deadline)
-        return max(values, key=values.get) if values else legal[0]
+            return max(values, key=values.get) if values else legal[0]
+        values = self._search(engine, state, opp_state, legal, deadline)
+        return self._pick(values, state.turn_number) if values else legal[0]
+
+    @staticmethod
+    def _pick(values: Dict[Action, float], turn: int) -> Action:
+        """Best action, charging ``tera_cost(turn)`` for spending Terastallization."""
+        cost = tera_cost(turn)
+        return max(values, key=lambda action: values[action] - (cost if action.terastallize else 0.0))
