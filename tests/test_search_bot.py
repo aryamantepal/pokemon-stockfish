@@ -416,25 +416,6 @@ def test_an_action_that_cannot_fit_uses_the_fast_sim_immediately():
     assert time.perf_counter() - t0 < 0.15
 
 
-def test_a_hung_lookahead_call_is_abandoned_inside_the_harness():
-    class Hung(ShowdownLikeEngine):
-        def step_many(self, *args, **kwargs):
-            time.sleep(2.0)
-            raise AssertionError("the watchdog should have stopped waiting")
-
-    me = mon("Pikachu", ("electric",), moves=[move("thunderbolt", "electric")])
-    opp = mon("Squirtle", ("water",), moves=[move("surf", "water")])
-    bot = SearchBot(engine=Hung(seed=0), budget_ms=250)
-    bot._pair_seconds = 0.002
-    t0 = time.perf_counter()
-    assert bot.choose_action(battle(me, opp)).choice == "thunderbolt"
-    assert time.perf_counter() - t0 < 0.7
-    assert bot._stalled
-    t1 = time.perf_counter()
-    assert bot.choose_action(battle(me, opp)).choice == "thunderbolt"
-    assert time.perf_counter() - t1 < 0.3  # the rest of the battle does not wait on the hung call
-
-
 def test_lookahead_simulator_is_logged(caplog):
     bot = SearchBot(engine=DeterministicEngine(seed=1))
     with caplog.at_level(logging.INFO, logger="agents.v1_search.agent"):
