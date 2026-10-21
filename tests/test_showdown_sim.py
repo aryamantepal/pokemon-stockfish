@@ -112,6 +112,27 @@ def test_search_bot_looks_ahead_on_showdown_sim_by_default():
     assert action in me.get_legal_actions()
 
 
+def test_split_calls_with_one_seed_match_one_call(engine):
+    # A search splits one sample into several calls; the same seed must replay it
+    s1, s2 = views(
+        [mon("garchomp", ["earthquake", "swordsdance"], ability="roughskin")],
+        [mon("tyranitar", ["stoneedge"], item="unknown_item")],
+    )
+    pairs = [
+        (Action.create_move("earthquake"), Action.create_move("stoneedge")),
+        (Action.create_move("earthquake"), Action.create_move("unrevealed1")),
+        (Action.create_move("swordsdance"), Action.create_move("unrevealed2")),
+        (Action.create_move("swordsdance"), Action.create_move("stoneedge")),
+    ]
+
+    def hp(results):
+        return [(r.state1.active_pokemon.current_hp, r.state2.active_pokemon.current_hp, r.first) for r in results]
+
+    full = hp(engine.step_many(s1, s2, pairs, seed=12345))
+    split = hp(engine.step_many(s1, s2, pairs[:2], seed=12345)) + hp(engine.step_many(s1, s2, pairs[2:], seed=12345))
+    assert split == full
+
+
 def test_unrevealed_skips_moves_showdown_does_not_know(engine):
     # "notamove" makes no move slot; unrevealed1..3 are still the three sampled moves
     s1, s2 = views([mon("garchomp", ["swordsdance"])], [mon("tyranitar", ["notamove"], item="unknown_item")])

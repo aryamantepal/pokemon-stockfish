@@ -21,13 +21,23 @@ from pkmn_engine.agent import BaseAgent
 from pkmn_engine.damage_calc import calculate_damage, effective_speed
 from pkmn_engine.deterministic import DeterministicEngine, StepResult
 from pkmn_engine.showdown_sim import ShowdownSimEngine, available as showdown_available
-from pkmn_engine.state import BattleState, MoveInfo, PokemonState
+from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
 
 logger = logging.getLogger(__name__)
 
 # Value lost per status, as a fraction of a healthy Pokémon (burn hurts physical attackers more)
 STATUS_PENALTY = {"brn": 0.15, "par": 0.2, "psn": 0.1, "tox": 0.25, "slp": 0.35, "frz": 0.45}
 GUESSED_MOVE_POWER = 85  # stand-in base power for an opponent's unrevealed STAB moves
+# How far a Tera action must outscore playing the turn without it. A healthy Pokémon is
+# worth 2 and flipping the KO race is worth 0.6. The opening turns require a KO, a
+# survival, or a clear race swing; afterwards a smaller gain is enough.
+TERA_COST_EARLY = 0.30
+TERA_COST_LATER = 0.10
+# Don't start a lookahead round the timing estimate puts past this. The harness deadline
+# is 500 ms, and a round sometimes runs about twice the estimate.
+ROUND_CAP_S = 0.30
+# The Showdown subprocess gets slower after a few hundred battles; start a fresh one.
+ENGINE_RECYCLE_BATTLES = 150
 
 
 def _guessed_moves(mon: PokemonState) -> List[MoveInfo]:
@@ -45,6 +55,21 @@ class _OutOfTime(RuntimeError):
     """A sampling round on the lookahead engine wouldn't finish in time."""
 
 
+def _probe_mon(species: str, move: str) -> PokemonState:
+    """A minimal legal Pokémon for timing the lookahead simulator before a battle."""
+    return PokemonState(
+        species=species, types=("normal",), current_hp=300, max_hp=300, level=80,
+        stats={"hp": 300, "atk": 200, "def": 200, "spa": 200, "spd": 200, "spe": 200},
+        moves=[MoveInfo(id=move, name=move, type="normal", base_power=80, accuracy=1.0, category="physical")],
+        ability="pressure", item="",
+    )
+
+
+def tera_cost(turn: int) -> float:
+    """What spending Terastallization has to be worth on this turn, in evaluation points."""
+    return TERA_COST_EARLY if turn <= 2 else TERA_COST_LATER
+
+
 def default_engine():
     """Showdown's own simulator when it is installed (it predicts turns far better), else the fast sim."""
     return ShowdownSimEngine(seed=42) if showdown_available() else DeterministicEngine(seed=42)
@@ -59,8 +84,10 @@ class SearchBot(BaseAgent):
     sets ``fills_hidden_info`` samples the opponent's unrevealed moves itself, so the bot
     replies with "unrevealed move" placeholders instead of guessing attacks. If such an engine
     fails or is too slow for a decision, that decision is made on the fast sim. The default
-    engine starts on the first decision; ``close()`` stops it. ``worst_case_weight`` is how much an action's
-    value is its worst reply rather than the average reply.
+    engine starts on the first ``reset`` (or the first decision, if that is never called); ``close()`` stops it. ``worst_case_weight`` is how much an action's
+    value is its worst reply rather than the average reply. Terastallization is a one-time resource:
+    on the first two turns it is spent only when it beats saving it by ``TERA_COST_EARLY`` (a KO,
+    surviving one, or a clear race swing). Later a gain of ``TERA_COST_LATER`` is enough.
     """
 
     def __init__(
@@ -78,11 +105,57 @@ class SearchBot(BaseAgent):
         self.worst_case_weight = worst_case_weight
         self.fallback = DeterministicEngine(seed=42)
         self._pair_seconds = 0.0  # running estimate of one step_many pair's cost
+        self._announced_engine = False
+        self._calibrated = False
+        self._owns_engine = engine is None
+        self._battles = 0
+
+    def reset(self, battle_id: str) -> None:
+        # The first Showdown round is slow while Node starts. Pay that before any decision,
+        # and seed the pair-cost estimate so that round is not launched blind against the 500 ms clock.
+        self._battles += 1
+        if self._owns_engine and self._engine is not None and self._battles % ENGINE_RECYCLE_BATTLES == 0:
+            self._recycle_engine()
+        self._calibrate_engine()
+
+    def _recycle_engine(self) -> None:
+        """Starts a fresh lookahead process. The old one gets slower after a long series."""
+        self.close()
+        self._engine = None
+        self._announced_engine = False
+        self._calibrated = False
+        self._pair_seconds = 0.0
+
+    def _calibrate_engine(self) -> None:
+        if self._calibrated:
+            return
+        self._calibrated = True
+        engine = self.engine
+        if not hasattr(engine, "step_many"):
+            return
+        me, opp = _probe_mon("garchomp", "earthquake"), _probe_mon("tyranitar", "stoneedge")
+        s1 = BattleState("probe", 1, me, [me], opp, [opp], BattleField())
+        s2 = BattleState("probe", 1, opp, [opp], me, [me], BattleField())
+        pairs = [(Action.create_move("earthquake"), Action.create_move("stoneedge"))] * 12
+        try:
+            engine.step_many(s1, s2, pairs)  # cold start, discarded
+            start = time.perf_counter()
+            engine.step_many(s1, s2, pairs)
+        except RuntimeError as e:
+            logger.warning(
+                "%s: could not calibrate the lookahead simulator: %s",
+                self.name, (str(e).splitlines() or [""])[0],
+            )
+            return
+        self._pair_seconds = (time.perf_counter() - start) / len(pairs)
 
     @property
     def engine(self):
         if self._engine is None:
             self._engine = default_engine()
+        if not self._announced_engine:
+            self._announced_engine = True
+            logger.info("%s lookahead simulator: %s", self.name, type(self._engine).__name__)
         return self._engine
 
     def close(self) -> None:
@@ -185,15 +258,20 @@ class SearchBot(BaseAgent):
             pairs = [(i, j) for i in range(len(actions)) for j in range(len(replies))]
             for k in range(self.max_samples if pairs else 0):
                 start = time.perf_counter()
-                if start + len(pairs) * self._pair_seconds > deadline:
+                projected = len(pairs) * self._pair_seconds
+                if projected > ROUND_CAP_S or start + projected > deadline:
                     if k > 0:
                         break  # this round wouldn't finish in time
-                    # The first round is needed, and may overrun the budget by half (the deadline is 2x it)
-                    if start + len(pairs) * self._pair_seconds > deadline + self.budget_ms / 2000.0:
+                    # The first round may overrun the budget by half, but not the hard cap (the deadline is 2x the budget)
+                    if projected > ROUND_CAP_S or start + projected > deadline + self.budget_ms / 2000.0:
                         raise _OutOfTime(f"{len(pairs)} pairs at {self._pair_seconds * 1000:.2f} ms each")
                 results = engine.step_many(state, opp_state, [(actions[i], replies[j]) for i, j in pairs])
                 per_pair = (time.perf_counter() - start) / len(pairs)
-                self._pair_seconds = 0.7 * self._pair_seconds + 0.3 * per_pair if self._pair_seconds else per_pair
+                # A slow round becomes the estimate immediately, so the next decision does not repeat it
+                if self._pair_seconds and per_pair > self._pair_seconds:
+                    self._pair_seconds = per_pair
+                else:
+                    self._pair_seconds = 0.7 * self._pair_seconds + 0.3 * per_pair if self._pair_seconds else per_pair
                 for (i, j), result in zip(pairs, results):
                     totals[i, j] = totals.get((i, j), 0.0) + self.evaluate_state(result.state1, result.state2)
                     counts[i, j] = counts.get((i, j), 0) + 1
@@ -230,13 +308,20 @@ class SearchBot(BaseAgent):
             # A dead engine process, or no opponent Pokémon the sim could play (its next one is unrevealed)
             engine = self.fallback
         try:
-            return self._choose(engine, state, legal, deadline)
+            action = self._choose(engine, state, legal, deadline)
         except RuntimeError as e:  # the engine failed or is too slow here: decide on the fast sim
             if engine is self.fallback:
                 raise
             reason = "too slow" if isinstance(e, _OutOfTime) else "failed"
             logger.warning("%s: lookahead engine %s, using the fast sim: %s", self.name, reason, (str(e).splitlines() or [""])[0])
-            return self._choose(self.fallback, state, legal, max(deadline, time.perf_counter() + 0.05))
+            action = self._choose(self.fallback, state, legal, max(deadline, time.perf_counter() + 0.05))
+        if action.terastallize:
+            species = state.active_pokemon.species if state.active_pokemon else "?"
+            logger.info(
+                "%s terastallizes battle=%s turn=%s species=%s move=%s",
+                self.name, state.battle_id, state.turn_number, species, action.choice,
+            )
+        return action
 
     def _choose(self, engine, state: BattleState, legal: List[Action], deadline: float) -> Action:
         opp_state = self._opponent_view(state, guess=not getattr(engine, "fills_hidden_info", False))
@@ -254,6 +339,12 @@ class SearchBot(BaseAgent):
                 moves = [a for a in after.get_legal_actions() if a.is_move and not a.terastallize]
                 found = self._search(engine, after, opp_state, moves, time.perf_counter() + share)
                 values[action] = max(found.values(), default=-math.inf)
-        else:
-            values = self._search(engine, state, opp_state, legal, deadline)
-        return max(values, key=values.get) if values else legal[0]
+            return max(values, key=values.get) if values else legal[0]
+        values = self._search(engine, state, opp_state, legal, deadline)
+        return self._pick(values, state.turn_number) if values else legal[0]
+
+    @staticmethod
+    def _pick(values: Dict[Action, float], turn: int) -> Action:
+        """Best action, charging ``tera_cost(turn)`` for spending Terastallization."""
+        cost = tera_cost(turn)
+        return max(values, key=lambda action: values[action] - (cost if action.terastallize else 0.0))

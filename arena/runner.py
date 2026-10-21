@@ -45,6 +45,8 @@ class ArenaStatistics:
     benchmark_invalid_actions: int = 0
     benchmark_errors: int = 0
     stalled_battles: int = 0
+    # Showdown only: turn each challenger battle Terastallized (None if it never did)
+    tera_turns: Optional[List[Optional[int]]] = None
 
     @property
     def challenger_win_rate(self) -> float:
@@ -364,6 +366,7 @@ def run_showdown_tournament(
 
     battles = [b for b in challenger_adapter.player.battles.values() if b.finished]
     challenger_wins = sum(1 for b in battles if b.won)
+    tera_turns = [challenger_tera_turn(b) for b in battles]
     benchmark_wins = sum(1 for b in battles if b.lost)
     latencies = challenger_adapter.turn_latencies_ms
     return ArenaStatistics(
@@ -384,6 +387,53 @@ def run_showdown_tournament(
         benchmark_invalid_actions=benchmark_adapter.invalid_action_count,
         benchmark_errors=benchmark_adapter.error_count,
         stalled_battles=stalled,
+        tera_turns=tera_turns,
+    )
+
+
+def challenger_tera_turn(battle: Any) -> Optional[int]:
+    """The turn ``battle``'s player Terastallized, from the protocol, or None if they never did.
+
+    ``|turn|N`` arrives before that turn's actions. A Terastallize for our side
+    (``|-terastallize|p1a:...``) is charged to the current turn, or to turn 1 if it
+    appears before the first turn marker.
+    """
+    role = getattr(battle, "player_role", None)
+    if role not in ("p1", "p2"):
+        return None
+    turn = 0
+    found: Optional[int] = None
+    for parts in getattr(battle, "_replay_data", ()):
+        if len(parts) >= 3 and parts[1] == "turn":
+            try:
+                turn = int(parts[2])
+            except ValueError:
+                continue
+        elif found is None and len(parts) >= 3 and parts[1] == "-terastallize" and str(parts[2]).startswith(role):
+            found = turn or 1
+    return found
+
+
+def format_tera_summary(turns: List[Optional[int]]) -> str:
+    """One-block summary of when the challenger Terastallized."""
+    used = [t for t in turns if t is not None]
+    n = len(turns)
+    early = sum(1 for t in used if t <= 2)
+    if used:
+        ordered = sorted(used)
+        mid = len(ordered) // 2
+        median: float = ordered[mid] if len(ordered) % 2 else (ordered[mid - 1] + ordered[mid]) / 2
+        median_text = f"{median:g}"
+    else:
+        median_text = "n/a"
+    counts: dict = {}
+    for t in used:
+        counts[t] = counts.get(t, 0) + 1
+    histogram = ", ".join(f"{t}:{counts[t]}" for t in sorted(counts)) or "none"
+    return (
+        f"Tera: {len(used)}/{n} battles, median turn {median_text}, "
+        f"turns 1-2: {early} ({100.0 * early / max(1, n):.1f}%)\n"
+        f"Tera turns: {histogram}"
     )
 
 
@@ -410,4 +460,7 @@ def print_scorecard(stats: ArenaStatistics) -> None:
     print("🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD")
     print("=" * 55)
     print(tabulate(table_data, tablefmt="fancy_grid"))
-    print("=" * 55 + "\n")
+    print("=" * 55)
+    if stats.tera_turns is not None:
+        print(format_tera_summary(stats.tera_turns))
+    print()

@@ -4,7 +4,7 @@ from agents.max_power.agent import MaxPowerBot
 from agents.random.agent import RandomBot
 from agents.v0_heuristic.agent import HeuristicBot
 from agents.v1_search.agent import SearchBot
-from arena.runner import load_agent_from_path, run_tournament
+from arena.runner import challenger_tera_turn, format_tera_summary, load_agent_from_path, run_tournament
 from arena.sim import BattleSimulator
 
 
@@ -32,6 +32,26 @@ def test_load_agent_by_file_path():
     agent = load_agent_from_path("agents/v0_heuristic/agent.py")
     assert isinstance(agent, BaseAgent)
     assert agent.__class__.__name__ == "HeuristicBot"
+
+
+def test_challenger_tera_turn_reads_our_side_only():
+    class Battle:
+        def __init__(self, role, messages):
+            self.player_role = role
+            self._replay_data = messages
+
+    messages = [
+        ["", "turn", "1"],
+        ["", "-terastallize", "p2a: Garchomp", "Ground"],
+        ["", "turn", "6"],
+        ["", "move", "p1a: Pikachu", "Thunderbolt", "p2a: Garchomp"],
+        ["", "-terastallize", "p1a: Pikachu", "Electric"],
+    ]
+    assert challenger_tera_turn(Battle("p1", messages)) == 6
+    assert challenger_tera_turn(Battle("p2", messages)) == 1
+    assert challenger_tera_turn(Battle("p1", [["", "turn", "3"]])) is None
+    summary = format_tera_summary([1, None, 6, 2])
+    assert "3/4 battles" in summary and "median turn 2" in summary and "turns 1-2: 2 (50.0%)" in summary
 
 
 def test_run_tournament_and_statistics():
