@@ -2,7 +2,7 @@ import logging
 import random
 import time
 from agents.random.agent import RandomBot
-from agents.v1_search.agent import MAX_CHUNK_PAIRS, TERA_COST_EARLY, TERA_COST_LATER, SearchBot, tera_cost
+from agents.v1_search.agent import TERA_COST_EARLY, TERA_COST_LATER, SearchBot, tera_cost
 from arena.runner import run_tournament
 from pkmn_engine.deterministic import DeterministicEngine
 from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
@@ -376,9 +376,9 @@ def test_a_fitting_round_is_sent_in_small_calls():
     me = mon("Pikachu", ("electric",), moves=[move(f"m{k}", "electric") for k in range(4)])
     opp = mon("Squirtle", ("water",), moves=[move("surf", "water")])
     bot = SearchBot(engine=Chunked(seed=0), budget_ms=250, max_samples=1)
-    bot._pair_high = bot._pair_seconds = 0.001
+    bot._pair_seconds = 0.001
     assert bot.choose_action(battle(me, opp)).choice in {f"m{k}" for k in range(4)}
-    assert sizes and max(sizes) <= MAX_CHUNK_PAIRS and sum(sizes) == 4 * 4
+    assert sizes == [4 * 4]  # one call covers every action against every reply
 
 
 def test_a_round_that_does_not_fit_uses_the_fast_sim():
@@ -394,7 +394,7 @@ def test_a_round_that_does_not_fit_uses_the_fast_sim():
     me = mon("Pikachu", ("electric",), moves=[move(f"m{k}", "electric") for k in range(4)])
     opp = mon("Squirtle", ("water",), moves=[move("surf", "water")])
     bot = SearchBot(engine=Chunked(seed=0), budget_ms=250)
-    bot._pair_high = bot._pair_seconds = 0.02
+    bot._pair_seconds = 0.02  # 16 pairs project past the round cap
     t0 = time.perf_counter()
     action = bot.choose_action(battle(me, opp))
     assert time.perf_counter() - t0 < 0.2
@@ -410,7 +410,7 @@ def test_an_action_that_cannot_fit_uses_the_fast_sim_immediately():
     me = mon("Pikachu", ("electric",), moves=[move("thunderbolt", "electric"), move("tackle", "normal", 40, "physical")])
     opp = mon("Squirtle", ("water",), moves=[move("surf", "water")])
     bot = SearchBot(engine=Slow(seed=0), budget_ms=100)
-    bot._pair_high = 0.2  # one action's replies already cost more than the decision
+    bot._pair_seconds = 0.2  # the round projects past the cap, so it is not started
     t0 = time.perf_counter()
     assert bot.choose_action(battle(me, opp)).choice == "thunderbolt"
     assert time.perf_counter() - t0 < 0.15
@@ -425,7 +425,7 @@ def test_a_hung_lookahead_call_is_abandoned_inside_the_harness():
     me = mon("Pikachu", ("electric",), moves=[move("thunderbolt", "electric")])
     opp = mon("Squirtle", ("water",), moves=[move("surf", "water")])
     bot = SearchBot(engine=Hung(seed=0), budget_ms=250)
-    bot._pair_high = bot._pair_seconds = 0.002
+    bot._pair_seconds = 0.002
     t0 = time.perf_counter()
     assert bot.choose_action(battle(me, opp)).choice == "thunderbolt"
     assert time.perf_counter() - t0 < 0.7
