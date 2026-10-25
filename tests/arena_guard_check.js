@@ -10,10 +10,12 @@ const {
 	DEFAULT_LIMITS,
 	DEFAULT_RESERVED,
 	createGuard,
+	holderIsLive,
 	isLocalIp,
 	isReserved,
 	limitsFromEnv,
 	parseList,
+	reclaimAddress,
 	toId,
 } = guardLib;
 
@@ -48,6 +50,30 @@ function testIdsAndReserved() {
 	assert.strictEqual(isReserved('Pikachu', names), false);
 	assert.strictEqual(isReserved('', names), false);
 	assert.strictEqual(isReserved('123', names), false);
+}
+
+function testReclaimAddress() {
+	const disconnected = {connected: false, registered: false, latestIp: '203.0.113.1', connections: []};
+	assert.strictEqual(holderIsLive(disconnected), false);
+	assert.strictEqual(reclaimAddress(disconnected, '198.51.100.2'), '198.51.100.2');
+	assert.strictEqual(reclaimAddress(disconnected, '203.0.113.1'), null);
+	// A missing address is '', which is not the address the holder still has.
+	assert.strictEqual(reclaimAddress(disconnected, undefined), '');
+	assert.strictEqual(reclaimAddress(disconnected, ''), '');
+
+	const live = {connected: true, registered: false, latestIp: '203.0.113.1', connections: [{}]};
+	assert.strictEqual(holderIsLive(live), true);
+	assert.strictEqual(reclaimAddress(live, '198.51.100.2'), null);
+
+	// Flag still says connected, but the socket list is empty.
+	const stale = {connected: true, registered: false, latestIp: '203.0.113.1', connections: []};
+	assert.strictEqual(holderIsLive(stale), false);
+	assert.strictEqual(reclaimAddress(stale, '198.51.100.2'), '198.51.100.2');
+
+	const registered = {connected: false, registered: true, latestIp: '203.0.113.1', connections: []};
+	assert.strictEqual(reclaimAddress(registered, '198.51.100.2'), null);
+	assert.strictEqual(reclaimAddress(null, '198.51.100.2'), null);
+	assert.strictEqual(holderIsLive(null), false);
 }
 
 function testLocalIps() {
@@ -318,10 +344,29 @@ function testShowdownWiring() {
 
 	const other = challenge('198.51.100.77');
 	assert.strictEqual(other.result, 'sent:Mewtwo, gen9randombattle');
+
+	const holder = {connected: false, registered: false, latestIp: '203.0.113.1', connections: []};
+	const liveHolder = {connected: true, registered: false, latestIp: '203.0.113.1', connections: [{}]};
+	const botHolder = {connected: false, registered: false, latestIp: '', connections: []};
+	global.Users.users = new Map([
+		['ashbot', holder],
+		['livebot', liveHolder],
+		['mewtwo', botHolder],
+	]);
+	const requester = {latestIp: '198.51.100.2', popups: [], popup(msg) { this.popups.push(msg); }};
+	assert.strictEqual(config.namefilter('AshBot', requester), 'AshBot');
+	assert.strictEqual(holder.latestIp, '198.51.100.2');
+	assert.strictEqual(requester.popups.length, 0);
+	assert.strictEqual(config.namefilter('LiveBot', requester), 'LiveBot');
+	assert.strictEqual(liveHolder.latestIp, '203.0.113.1');
+	assert.strictEqual(config.namefilter('Mewtwo', requester), '');
+	assert.strictEqual(botHolder.latestIp, '');
+	assert.ok(requester.popups.some(msg => msg.includes('reserved')));
 }
 
 function main() {
 	testIdsAndReserved();
+	testReclaimAddress();
 	testLocalIps();
 	testEnvParsing();
 	testArenaEnvMatchesDefaults();

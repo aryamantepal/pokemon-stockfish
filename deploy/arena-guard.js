@@ -101,6 +101,31 @@ function filterName(name, ip, reserved) {
 	return isReserved(name, reserved) ? '' : name;
 }
 
+// Showdown keeps a named user after the socket closes (users.ts onDisconnect)
+// and only drops them from pruneInactive, which runs every 30 minutes against
+// inactiveuserthreshold (default 1 hour). An unregistered login — every login,
+// under --no-security — may take that name only when latestIp matches and the
+// holder is disconnected (users.ts handleRename). A rerun often shows a
+// different address than the one Showdown stored (another network, IPv4 and
+// IPv6, a new Cloudflare edge), so the name comes back as |nametaken| with no
+// socket left open. reclaimAddress is the IP the config layer stores on a
+// disconnected holder so that merge runs. A live holder is left alone, and so
+// is a registered one: that name is an account, not a free label.
+function holderIsLive(holder) {
+	if (!holder || holder.connected === false) return false;
+	// The flag and the socket list can disagree. No socket means nobody is
+	// actually using the name.
+	if (Array.isArray(holder.connections) && holder.connections.length === 0) return false;
+	return true;
+}
+
+function reclaimAddress(holder, requesterIp) {
+	if (!holder || holderIsLive(holder) || holder.registered) return null;
+	const ip = typeof requesterIp === 'string' ? requesterIp : '';
+	if (holder.latestIp === ip) return null;
+	return ip;
+}
+
 // Sliding window of timestamps. max <= 0 means unlimited.
 class WindowLimiter {
 	constructor(max, windowMs, now) {
@@ -196,8 +221,10 @@ module.exports = {
 	WindowLimiter,
 	createGuard,
 	filterName,
+	holderIsLive,
 	isLocalIp,
 	isReserved,
+	reclaimAddress,
 	limitsFromEnv,
 	parseList,
 	reservedSet,

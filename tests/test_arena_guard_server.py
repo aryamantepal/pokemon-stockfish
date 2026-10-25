@@ -354,3 +354,79 @@ def test_challenge_limit_stops_a_flood_and_not_the_server(showdown_server):
     finally:
         player.close()
         bot.close()
+
+
+def test_disconnected_name_is_free_for_a_different_address(showdown_server):
+    """A named user stays in Showdown's table after the socket closes.
+
+    handleRename gives that name to a new unregistered login only when the
+    address matches. Closing the socket and coming back from another address
+    must succeed. A second connection must still be refused while the first
+    is open, and a reserved name must stay reserved after its bot disconnects.
+    """
+    port = showdown_server
+    first_ip = "203.0.113.70"
+    second_ip = "198.51.100.70"
+    third_ip = "192.0.2.70"
+
+    first = ShowdownClient(port, forwarded_for=first_ip)
+    try:
+        text, _closed = _login(first, "ReclaimBot")
+        assert _logged_in(text, "ReclaimBot"), text
+    finally:
+        first.close()
+
+    time.sleep(0.4)
+    reclaimed = ShowdownClient(port, forwarded_for=second_ip)
+    try:
+        text, _closed = _login(reclaimed, "ReclaimBot")
+        assert _logged_in(text, "ReclaimBot"), text
+        assert "|nametaken|" not in text
+
+        # The name is in use again. A live connection keeps it.
+        other = ShowdownClient(port, forwarded_for=third_ip)
+        try:
+            taken, _closed = _login(other, "ReclaimBot")
+            assert "|nametaken|" in taken, taken
+            assert not _logged_in(taken, "ReclaimBot")
+        finally:
+            other.close()
+    finally:
+        reclaimed.close()
+
+    time.sleep(0.4)
+    # Same address as the original login, after someone else held it and left.
+    again = ShowdownClient(port, forwarded_for=first_ip)
+    try:
+        text, _closed = _login(again, "ReclaimBot")
+        assert _logged_in(text, "ReclaimBot"), text
+    finally:
+        again.close()
+
+
+def test_reserved_name_stays_reserved_after_the_bot_disconnects(showdown_server):
+    port = showdown_server
+    bot = ShowdownClient(port)
+    try:
+        text, _closed = _login(bot, "Mewtwo")
+        assert _logged_in(text, "Mewtwo"), text
+    finally:
+        bot.close()
+
+    time.sleep(0.4)
+    remote = ShowdownClient(port, forwarded_for="203.0.113.71")
+    try:
+        text, _closed = _login(remote, "Mewtwo")
+        assert "reserved" in text, text
+        assert not _logged_in(text, "Mewtwo")
+    finally:
+        remote.close()
+
+    # The bot itself can take the name back as soon as it reconnects.
+    bot = ShowdownClient(port)
+    try:
+        text, _closed = _login(bot, "Mewtwo")
+        assert _logged_in(text, "Mewtwo"), text
+        assert "reserved" not in text
+    finally:
+        bot.close()
