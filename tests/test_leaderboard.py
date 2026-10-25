@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from arena.bots import instance_usernames
+from arena.bots import boss_username, instance_usernames
 from arena.leaderboard import (
     MIN_GAMES,
     is_agent,
@@ -57,8 +57,10 @@ def test_page_script_parses(tmp_path):
 
 def test_page_ranks_with_wins_games_and_win_rate():
     html = SITE.read_text(encoding="utf-8")
-    assert "AGENTS VS SearchBot" in html
-    assert "PEOPLE VS SearchBot" in html
+    boss = boss_username()
+    assert boss == "Mewtwo"
+    assert f"AGENTS VS {boss}" in html
+    assert f"PEOPLE VS {boss}" in html
     assert "rankResults(text, MIN_GAMES)" in html
     assert "['wins', 'num'], ['games', 'num'], ['win%', 'num']" in html
     assert "THAT BEAT" not in html
@@ -106,6 +108,11 @@ def test_agents_and_people_are_separate_boards():
     assert names(board.people) == ["Cynthia"]
     assert is_agent("RookAgent") and is_agent("a bot")
     assert not is_agent("Botany") and not is_agent("Agency") and not is_agent("Red")
+    # The Arena bots no longer end in "bot". They, and their numbered copies, still
+    # rank as agents. AshBot2 does not: the suffix has to be the end of the name.
+    assert is_agent("Magikarp") and is_agent("Magikarp2") and is_agent("Mewtwo")
+    assert is_agent("Rampardos") and is_agent("Alakazam2") and is_agent("Mew Two")
+    assert not is_agent("AshBot2") and not is_agent("Mew") and not is_agent("Pikachu")
 
 
 def test_spellings_of_one_name_share_a_row():
@@ -126,7 +133,7 @@ def test_ties_and_junk_lines_do_not_count(tmp_path):
     assert board.boss_wins == 10
     assert board.boss_win_rate == 0.5
 
-    path = tmp_path / "SearchBot.jsonl"
+    path = tmp_path / "Mewtwo.jsonl"
     path.write_text(text, encoding="utf-8")
     assert standings(load_results(path)) == board
 
@@ -138,11 +145,11 @@ def test_existing_serve_records_still_load(tmp_path):
     def battle(won, lost, opponent):
         return SimpleNamespace(won=won, lost=lost, opponent_username=opponent, turn=14, battle_tag="battle-1")
 
-    wins = [result_record(battle(False, True, "AshBot"), "SearchBot") for _ in range(12)]
-    losses = [result_record(battle(True, False, "AshBot"), "SearchBot") for _ in range(8)]
-    tie = result_record(battle(None, None, None), "SearchBot")
+    wins = [result_record(battle(False, True, "AshBot"), "Mewtwo") for _ in range(12)]
+    losses = [result_record(battle(True, False, "AshBot"), "Mewtwo") for _ in range(8)]
+    tie = result_record(battle(None, None, None), "Mewtwo")
     assert tie["outcome"] == "tied" and tie["opponent"] == "?"
-    path = tmp_path / "SearchBot.jsonl"
+    path = tmp_path / "Mewtwo.jsonl"
     path.write_text("".join(json.dumps(row) + "\n" for row in wins + losses + [tie]), encoding="utf-8")
 
     board = standings(load_results(path))
@@ -154,8 +161,9 @@ def test_existing_serve_records_still_load(tmp_path):
 
 
 def test_games_split_across_copies_count_toward_the_minimum(tmp_path):
-    """Ten games in SearchBot.jsonl and ten in SearchBot2.jsonl are one row of 20."""
-    copies = [tmp_path / f"{name}.jsonl" for name in instance_usernames("SearchBot", 2)]
+    """Ten games in Mewtwo.jsonl and ten in Mewtwo2.jsonl are one row of 20."""
+    boss = boss_username()
+    copies = [tmp_path / f"{name}.jsonl" for name in instance_usernames(boss, 2)]
     for path in copies:
         path.write_text(
             "".join(
@@ -175,7 +183,7 @@ def test_games_split_across_copies_count_toward_the_minimum(tmp_path):
     assert board.boss_wins == 0
 
     # A copy that has not played (the fetch 404s) does not drop the games that did.
-    assert standings(load_copy_results([*copies, tmp_path / "SearchBot3.jsonl"])) == board
+    assert standings(load_copy_results([*copies, tmp_path / f"{boss}3.jsonl"])) == board
 
     # The page joins the same texts, then rankResults. That is the parity check for copies.
     joined = "\n".join(path.read_text(encoding="utf-8") for path in copies)
@@ -226,6 +234,29 @@ process.stdout.write(JSON.stringify(out));
         ["node", "-e", script], input=json.dumps(cases).encode(), capture_output=True, check=False)
     assert proc.returncode == 0, proc.stderr.decode()
     return json.loads(proc.stdout)
+
+
+def test_front_page_classes_hosted_bots_as_agents():
+    """Magikarp does not end in bot, and the page must still file it with the agents."""
+    rows = (
+        results("Magikarp", wins=MIN_GAMES)
+        + results("Magikarp2", wins=MIN_GAMES)
+        + results("Mewtwo", wins=10, losses=10)
+        + results("AshBot", wins=MIN_GAMES)
+        + results("Red", wins=MIN_GAMES)
+        + results("AshBot2", wins=MIN_GAMES)
+    )
+    text = "\n".join(json.dumps(row) for row in rows)
+    report = _browser_report([{"text": text, "minGames": MIN_GAMES, "rates": [{"wins": 1, "games": 1}]}])[0]
+    board = standings_from_text(text)
+    js = report["board"]
+    assert [(s.name, s.wins, s.games) for s in board.agents] == [
+        (row["name"], row["wins"], row["games"]) for row in js["agents"]]
+    assert [(s.name, s.wins, s.games) for s in board.people] == [
+        (row["name"], row["wins"], row["games"]) for row in js["people"]]
+    assert [s.name for s in board.agents] == ["AshBot", "Magikarp", "Magikarp2", "Mewtwo"]
+    assert [s.name for s in board.people] == ["AshBot2", "Red"]
+    assert report["rates"] == ["100%"]
 
 
 def test_front_page_matches_the_python_ranking():

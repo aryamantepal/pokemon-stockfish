@@ -23,7 +23,7 @@ SHOWDOWN = ROOT / ".showdown"
 # Tight caps so the test can cross them. The defaults that fit real play are
 # checked in tests/arena_guard_check.js.
 SERVER_ENV = {
-    "ARENA_BOTS": "SearchBot",
+    "ARENA_BOTS": "Mewtwo",
     "ARENA_RESERVED_NAMES": "aryamantepal",
     "ARENA_MAX_CONNECTIONS": "2",
     "ARENA_MAX_NEW_CONNECTIONS": "30",
@@ -266,7 +266,7 @@ def test_reserved_names_follow_the_forwarded_ip(showdown_server):
     port = showdown_server
     remote = ShowdownClient(port, forwarded_for="203.0.113.10")
     try:
-        for name in ("SearchBot", "Aryaman Tepal", "SearchBot2"):
+        for name in ("Mewtwo", "Aryaman Tepal", "Mewtwo2"):
             text, _closed = _login(remote, name)
             assert "reserved" in text, f"{name} was not reserved:\n{text}"
             assert "|nametaken|" in text, text
@@ -278,8 +278,8 @@ def test_reserved_names_follow_the_forwarded_ip(showdown_server):
 
     local = ShowdownClient(port)  # no X-Forwarded-For: this machine, like a bot
     try:
-        text, _closed = _login(local, "SearchBot")
-        assert _logged_in(text, "SearchBot"), text
+        text, _closed = _login(local, "Mewtwo")
+        assert _logged_in(text, "Mewtwo"), text
         assert "reserved" not in text
     finally:
         local.close()
@@ -322,8 +322,8 @@ def test_challenge_limit_stops_a_flood_and_not_the_server(showdown_server):
     bot = ShowdownClient(port)
     player = ShowdownClient(port, forwarded_for="203.0.113.40")
     try:
-        bot_text, _closed = _login(bot, "SearchBot")
-        assert _logged_in(bot_text, "SearchBot"), bot_text
+        bot_text, _closed = _login(bot, "Mewtwo")
+        assert _logged_in(bot_text, "Mewtwo"), bot_text
         player_text, _closed = _login(player, "Ash")
         assert _logged_in(player_text, "Ash"), player_text
 
@@ -342,9 +342,9 @@ def test_challenge_limit_stops_a_flood_and_not_the_server(showdown_server):
                     break
             return text
 
-        first = challenge(player, "SearchBot")
-        second = challenge(player, "SearchBot")
-        third = challenge(player, "SearchBot")
+        first = challenge(player, "Mewtwo")
+        second = challenge(player, "Mewtwo")
+        third = challenge(player, "Mewtwo")
         assert "Too many challenges" not in first, first
         assert "Too many challenges" not in second, second
         assert "Too many challenges" in third, third

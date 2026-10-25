@@ -48,7 +48,7 @@ python -m arena.run --challenger v0-heuristic --benchmark v1-search --matches 10
 PYTHONPATH=. pytest -q
 ```
 
-`--challenger` and `--benchmark` take an agent name (`random`, `max-power`, `v0-heuristic`, `v1-search`) or a path to an agent file. The fast sim plays its own sample teams and rejects fixed-team formats such as `gen9ou` (use `--engine showdown`). `--timeout` sets the seconds per decision (default 0.5). SearchBot (`v1-search`) looks ahead on Showdown's own simulator once `scripts/setup_showdown.sh` has run (it is much stronger that way), and on the fast sim otherwise. Add `--replay-dir replays` to save each fast-sim battle as a Showdown replay you can open in a browser.
+`--challenger` and `--benchmark` take an agent name (`random`, `max-power`, `v0-heuristic`, `v1-search`) or a path to an agent file. The fast sim plays its own sample teams and rejects fixed-team formats such as `gen9ou` (use `--engine showdown`). `--timeout` sets the seconds per decision (default 0.5). Mewtwo (`v1-search`) looks ahead on Showdown's own simulator once `scripts/setup_showdown.sh` has run (it is much stronger that way), and on the fast sim otherwise. Add `--replay-dir replays` to save each fast-sim battle as a Showdown replay you can open in a browser.
 
 ### Real battles on Showdown
 Needs Node.js. Set up the server once, then start it in another terminal:
@@ -69,12 +69,12 @@ python -m arena.round_robin --matches 100 --format gen9ou --team arena/teams/gen
 1. Start the Showdown server as above.
 2. Serve an agent. It stays logged in and accepts any challenge:
    ```bash
-   python -m arena.serve --agent v0-heuristic --username HeuristicBot
+   python -m arena.serve --agent v0-heuristic --username Alakazam
    ```
-3. **As a human:** run `scripts/setup_showdown_client.sh serve`, which builds Showdown's web client once and serves it locally. Then open http://localhost:8080/testclient-new.html?~~localhost:8000, choose any name, and challenge `HeuristicBot` to `[Gen 9] Random Battle`. The bot only accepts its own format; it ignores challenges in other formats.
+3. **As a human:** run `scripts/setup_showdown_client.sh serve`, which builds Showdown's web client once and serves it locally. Then open http://localhost:8080/testclient-new.html?~~localhost:8000, choose any name, and challenge `Alakazam` to `[Gen 9] Random Battle`. The bot only accepts its own format; it ignores challenges in other formats.
 4. **As a bot:** your agent runs on your machine and challenges ours over the websocket:
    ```bash
-   python examples/challenge_bot.py --opponent HeuristicBot --battles 3
+   python examples/challenge_bot.py --opponent Alakazam --battles 3
    ```
 
 Each battle uses the benchmark rules: a 500 ms deadline per decision, and forfeit after 3 timeouts in a row. Battles are played one at a time, and other challenges wait their turn. Showdown's battle timer is on, so an opponent who leaves loses after a few minutes and the next challenge goes ahead. `--timeout` changes our per-decision deadline, but Showdown's battle timer still applies, so slow (LLM) agents are not supported yet ([#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)).

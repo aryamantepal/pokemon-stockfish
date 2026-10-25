@@ -2,29 +2,72 @@
 
 Showdown allows one login per username, and each ``arena.serve`` process plays
 one battle at a time, so the hosted Arena runs several processes per bot.
-Copy 1 keeps the bot's name (``SearchBot``). Copy 2 is ``SearchBot2``, copy 3
-is ``SearchBot3``, and so on. ``deploy/arena.env`` sets how many
-copies, and ``deploy/showdown-config.js`` reserves the same usernames.
+Copy 1 keeps the bot's name (``Mewtwo``). Copy 2 is ``Mewtwo2``, copy 3
+is ``Mewtwo3``, and so on. ``deploy/arena.env`` sets how many
+copies, and ``deploy/arena-guard.js`` reserves the same usernames: a reserved
+name with digits on the end is the same reservation.
+
+The names are Pokémon, weakest to strongest, so a reader can guess how the bot
+plays and how hard it is to beat. The last name is the boss the leaderboard
+ranks against. CLI ids (``random``, ``v1-search``, ...) are unchanged.
 """
 
 from __future__ import annotations
 
-# Showdown username of a hosted bot -> keyword for ``python -m arena.serve --agent``.
-BOT_AGENTS = {
-    "randombot": "random",
-    "maxpowerbot": "max-power",
-    "heuristicbot": "v0-heuristic",
-    "searchbot": "v1-search",
-}
+import re
+
+# Showdown username, weakest to strongest, and the keyword for
+# ``python -m arena.serve --agent``. The last entry is the leaderboard boss.
+# None of these end in a digit. arena-guard strips trailing digits to find the
+# base, so a base like ``Porygon2`` would not reserve its copy ``Porygon22``.
+HOSTED_BOTS: tuple[tuple[str, str], ...] = (
+    ("Magikarp", "random"),
+    ("Rampardos", "max-power"),
+    ("Alakazam", "v0-heuristic"),
+    ("Mewtwo", "v1-search"),
+)
+
+# Lowercase username -> agent keyword. ``canonical_agent_spec`` is the lookup.
+BOT_AGENTS = {name.lower(): spec for name, spec in HOSTED_BOTS}
 
 SHOWDOWN_USERNAME_MAX = 18
+
+_NON_ID = re.compile(r"[^a-z0-9]+")
+
+
+def to_id(name: str) -> str:
+    """Showdown userid. Case, spaces and punctuation drop out.
+
+    The same folding as ``deploy/arena-guard.js`` ``toId`` and the leaderboard.
+    """
+    return _NON_ID.sub("", name.lower())
+
+
+def is_hosted_username(name: str) -> bool:
+    """True if ``name`` is a hosted bot, or that bot with digits on the end.
+
+    ``Mewtwo``, ``mewtwo2`` and ``Mew Two`` are Mewtwo. ``Mew`` and ``Mewtwotwo``
+    are not. Same trailing-digit rule as ``isReserved`` in ``arena-guard.js``.
+    """
+    ident = to_id(name)
+    if not ident:
+        return False
+    if ident in BOT_AGENTS:
+        return True
+    base = ident.rstrip("0123456789")
+    return bool(base) and base != ident and base in BOT_AGENTS
+
+
+def boss_username() -> str:
+    """The strongest hosted bot. The leaderboard ranks win rate against it."""
+    return HOSTED_BOTS[-1][0]
 
 
 def instance_usernames(base: str, count: int) -> list[str]:
     """Showdown usernames for ``count`` copies of one bot.
 
     The first username is ``base`` itself, so an existing challenge to
-    ``SearchBot`` still reaches a copy. Later copies are ``base`` with the
+    ``Mewtwo`` still reaches a copy. Later copies are ``base`` with the
     copy number appended.
     """
     if not isinstance(count, int) or isinstance(count, bool) or count < 1:
@@ -51,15 +94,15 @@ def expand_roster(bases: list[str], count: int) -> list[str]:
 
 
 def canonical_agent_spec(spec: str) -> str:
-    """Map a copy's username to the agent keyword ``load_agent_from_path`` expects.
+    """Map a hosted username, with or without a copy number, to an agent keyword.
 
-    ``SearchBot2`` and ``searchbot2`` both load SearchBot. Keywords, file paths,
-    and the unsuffixed username pass through unchanged.
+    ``Mewtwo`` and ``mewtwo2`` both load ``v1-search``. Keywords, file paths,
+    and any other username pass through unchanged.
     """
     key = spec.strip().lower()
     base = key.rstrip("0123456789")
     suffix = key[len(base):]
-    if base in BOT_AGENTS and suffix.isdigit():
+    if base in BOT_AGENTS and (suffix == "" or suffix.isdigit()):
         return BOT_AGENTS[base]
     return spec
 

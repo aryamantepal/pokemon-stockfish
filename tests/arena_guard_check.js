@@ -34,17 +34,17 @@ function parseArenaEnv(text) {
 
 function testIdsAndReserved() {
 	assert.strictEqual(toId('Aryaman Tepal'), 'aryamantepal');
-	assert.strictEqual(toId('Search-Bot'), 'searchbot');
-	assert.strictEqual(toId('searchbot２'), 'searchbot'); // fullwidth digit is not [0-9], so it folds away
+	assert.strictEqual(toId('Mew-two'), 'mewtwo');
+	assert.strictEqual(toId('mewtwo２'), 'mewtwo'); // fullwidth digit is not [0-9], so it folds away
 
-	const names = new Set(['searchbot', 'aryamantepal']);
-	assert.strictEqual(isReserved('SearchBot', names), true);
-	assert.strictEqual(isReserved('Search Bot', names), true);
-	assert.strictEqual(isReserved('SearchBot2', names), true);
+	const names = new Set(['mewtwo', 'aryamantepal']);
+	assert.strictEqual(isReserved('Mewtwo', names), true);
+	assert.strictEqual(isReserved('Mew Two', names), true);
+	assert.strictEqual(isReserved('Mewtwo2', names), true);
 	assert.strictEqual(isReserved('aryamantepal99', names), true);
 	assert.strictEqual(isReserved('Aryaman Tepal', names), true);
-	assert.strictEqual(isReserved('SearcherBot', names), false);
-	assert.strictEqual(isReserved('notsearchbot', names), false);
+	assert.strictEqual(isReserved('Mewtwotwo', names), false);
+	assert.strictEqual(isReserved('notmewtwo', names), false);
 	assert.strictEqual(isReserved('Pikachu', names), false);
 	assert.strictEqual(isReserved('', names), false);
 	assert.strictEqual(isReserved('123', names), false);
@@ -80,25 +80,40 @@ function testEnvParsing() {
 	assert.strictEqual(off.claimConnection('1.1.1.1', 100).reason, 'rate');
 	for (let i = 0; i < 100; i++) assert.strictEqual(off.allowChallenge('1.1.1.1'), true);
 
-	const onlyBots = createGuard({ARENA_BOTS: 'SearchBot', ARENA_RESERVED_NAMES: ''});
-	assert.deepStrictEqual([...onlyBots.reserved], ['searchbot']);
+	const onlyBots = createGuard({ARENA_BOTS: 'Mewtwo', ARENA_RESERVED_NAMES: ''});
+	assert.deepStrictEqual([...onlyBots.reserved], ['mewtwo']);
 	assert.strictEqual(onlyBots.filterName('Aryaman', '203.0.113.5'), 'Aryaman');
-	assert.strictEqual(onlyBots.filterName('SearchBot', '203.0.113.5'), '');
-	assert.strictEqual(onlyBots.filterName('SearchBot', ''), 'SearchBot');
+	assert.strictEqual(onlyBots.filterName('Mewtwo', '203.0.113.5'), '');
+	assert.strictEqual(onlyBots.filterName('Mewtwo', ''), 'Mewtwo');
+	assert.strictEqual(onlyBots.filterName('Mewtwo2', '203.0.113.5'), '');
 }
 
 function testArenaEnvMatchesDefaults() {
 	const env = parseArenaEnv(fs.readFileSync(path.join(root, 'deploy/arena.env'), 'utf8'));
 	assert.deepStrictEqual(limitsFromEnv(env), DEFAULT_LIMITS);
 	assert.deepStrictEqual(parseList(env.ARENA_RESERVED_NAMES).sort(), [...DEFAULT_RESERVED].sort());
+	const bots = ['magikarp', 'rampardos', 'alakazam', 'mewtwo'];
+	assert.deepStrictEqual(parseList(env.ARENA_BOTS), bots);
 	const guard = createGuard(env);
-	for (const bot of ['randombot', 'maxpowerbot', 'heuristicbot', 'searchbot']) {
+	for (const bot of bots) {
 		assert.strictEqual(guard.reserved.has(bot), true, bot);
+		assert.strictEqual(guard.filterName(bot, '198.51.100.8'), '', bot);
+		assert.strictEqual(guard.filterName(bot + '2', '198.51.100.8'), '', bot + '2');
+		assert.strictEqual(guard.filterName(bot, '127.0.0.1'), bot, bot);
 	}
 	assert.strictEqual(guard.filterName('Aryaman Tepal', '198.51.100.8'), '');
-	assert.strictEqual(guard.filterName('RandomBot', '198.51.100.8'), '');
-	assert.strictEqual(guard.filterName('RandomBot', '127.0.0.1'), 'RandomBot');
+	assert.strictEqual(guard.filterName('Magikarp', '198.51.100.8'), '');
+	assert.strictEqual(guard.filterName('Magikarp', '127.0.0.1'), 'Magikarp');
+	assert.strictEqual(guard.filterName('Mewtwo2', '198.51.100.8'), '');
 	assert.strictEqual(guard.filterName('AshBot', '198.51.100.8'), 'AshBot');
+	assert.strictEqual(guard.filterName('Red', '198.51.100.8'), 'Red');
+	// Retired usernames stay reserved, including the numbered copies.
+	for (const retired of ['randombot', 'maxpowerbot', 'heuristicbot', 'searchbot']) {
+		assert.strictEqual(guard.reserved.has(retired), true, retired);
+		assert.strictEqual(guard.filterName(retired, '198.51.100.8'), '', retired);
+		assert.strictEqual(guard.filterName(retired + '2', '198.51.100.8'), '', retired + '2');
+		assert.strictEqual(guard.filterName(retired, ''), retired, retired);
+	}
 }
 
 function testLegitimateUseFits() {
@@ -181,7 +196,7 @@ function testWindowExpires() {
 }
 
 function testShowdownWiring() {
-	process.env.ARENA_BOTS = 'SearchBot';
+	process.env.ARENA_BOTS = 'Mewtwo';
 	process.env.ARENA_RESERVED_NAMES = 'aryamantepal';
 	process.env.ARENA_MAX_CONNECTIONS = '2';
 	process.env.ARENA_MAX_NEW_CONNECTIONS = '6';
@@ -270,39 +285,39 @@ function testShowdownWiring() {
 			popupReply(msg) { this.popups.push(msg); },
 		};
 		const result = Chat.commands.challenge.call(
-			ctx, 'SearchBot, gen9randombattle', null, {latestIp: connectionIp}, {ip: connectionIp}
+			ctx, 'Mewtwo, gen9randombattle', null, {latestIp: connectionIp}, {ip: connectionIp}
 		);
 		return {result, popups: ctx.popups};
 	}
 	const one = challenge(ip);
 	const two = challenge(ip);
 	const three = challenge(ip);
-	assert.strictEqual(one.result, 'sent:SearchBot, gen9randombattle');
-	assert.strictEqual(two.result, 'sent:SearchBot, gen9randombattle');
+	assert.strictEqual(one.result, 'sent:Mewtwo, gen9randombattle');
+	assert.strictEqual(two.result, 'sent:Mewtwo, gen9randombattle');
 	assert.strictEqual(three.result, false);
 	assert.ok(three.popups[0].includes('Too many challenges'));
 	assert.deepStrictEqual(calls, [
-		'SearchBot, gen9randombattle',
-		'SearchBot, gen9randombattle',
+		'Mewtwo, gen9randombattle',
+		'Mewtwo, gen9randombattle',
 	]);
 	for (let i = 0; i < 5; i++) {
 		const local = challenge('');
-		assert.strictEqual(local.result, 'sent:SearchBot, gen9randombattle');
+		assert.strictEqual(local.result, 'sent:Mewtwo, gen9randombattle');
 		assert.strictEqual(local.popups.length, 0);
 	}
 
 	const remote = {latestIp: ip, popups: [], popup(msg) { this.popups.push(msg); }};
-	assert.strictEqual(config.namefilter('SearchBot', remote), '');
-	assert.strictEqual(config.namefilter('Search Bot', remote), '');
-	assert.strictEqual(config.namefilter('SearchBot2', remote), '');
+	assert.strictEqual(config.namefilter('Mewtwo', remote), '');
+	assert.strictEqual(config.namefilter('Mew Two', remote), '');
+	assert.strictEqual(config.namefilter('Mewtwo2', remote), '');
 	assert.strictEqual(config.namefilter('Aryaman Tepal', remote), '');
 	assert.ok(remote.popups.every(msg => msg.includes('reserved')));
 	assert.strictEqual(config.namefilter('PikachuFan', remote), 'PikachuFan');
 	const localUser = {latestIp: '', popups: [], popup() { throw new Error('local names are not rejected'); }};
-	assert.strictEqual(config.namefilter('SearchBot', localUser), 'SearchBot');
+	assert.strictEqual(config.namefilter('Mewtwo', localUser), 'Mewtwo');
 
 	const other = challenge('198.51.100.77');
-	assert.strictEqual(other.result, 'sent:SearchBot, gen9randombattle');
+	assert.strictEqual(other.result, 'sent:Mewtwo, gen9randombattle');
 }
 
 function main() {
