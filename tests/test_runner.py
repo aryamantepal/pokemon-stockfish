@@ -21,7 +21,18 @@ def test_battle_simulator_runs_to_completion():
 
 @pytest.mark.parametrize(
     "keyword, cls",
-    [("random", RandomBot), ("max-power", MaxPowerBot), ("v0-heuristic", HeuristicBot), ("v1-search", SearchBot)],
+    [
+        ("random", RandomBot),
+        ("magikarp", RandomBot),
+        ("randombot", RandomBot),
+        ("max-power", MaxPowerBot),
+        ("rampardos", MaxPowerBot),
+        ("v0-heuristic", HeuristicBot),
+        ("alakazam", HeuristicBot),
+        ("v1-search", SearchBot),
+        ("mewtwo", SearchBot),
+        ("searchbot", SearchBot),
+    ],
 )
 def test_load_agent_by_keyword(keyword, cls):
     assert isinstance(load_agent_from_path(keyword), cls)

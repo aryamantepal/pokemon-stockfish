@@ -180,19 +180,19 @@ def load_agent_from_path(agent_path_or_keyword: str) -> BaseAgent:
     """Loads an agent instance given a file path or keyword ('random', 'v0-heuristic')."""
     keyword = agent_path_or_keyword.strip().lower()
 
-    if keyword in ("random", "randombot"):
+    if keyword in ("random", "randombot", "magikarp"):
         from agents.random.agent import RandomBot
         return RandomBot()
 
-    if keyword in ("max-power", "max_power", "maxpower", "maxpowerbot"):
+    if keyword in ("max-power", "max_power", "maxpower", "maxpowerbot", "rampardos"):
         from agents.max_power.agent import MaxPowerBot
         return MaxPowerBot()
 
-    if keyword in ("v0-heuristic", "v0_heuristic", "heuristic", "heuristicbot"):
+    if keyword in ("v0-heuristic", "v0_heuristic", "heuristic", "heuristicbot", "alakazam"):
         from agents.v0_heuristic.agent import HeuristicBot
         return HeuristicBot()
 
-    if keyword in ("v1-search", "v1_search", "search", "searchbot"):
+    if keyword in ("v1-search", "v1_search", "search", "searchbot", "mewtwo"):
         from agents.v1_search.agent import SearchBot
         return SearchBot()
 

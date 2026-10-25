@@ -1,6 +1,6 @@
 """Keep an agent logged in on a Pokémon Showdown server, accepting challenges from anyone.
 
-    python -m arena.serve --agent v0-heuristic --username HeuristicBot
+    python -m arena.serve --agent v0-heuristic --username Alakazam
 
 Humans challenge it from a Showdown client connected to the server; other bots
 challenge it with poke-env (see examples/challenge_bot.py). Battles run one at a
@@ -8,7 +8,7 @@ time under the benchmark's deadline/forfeit policy. With ``--results FILE`` each
 finished battle is appended to FILE as one JSON line. The hosted front page
 and ``arena.leaderboard`` read these lines as they are (``opponent`` and
 ``outcome``); leave that shape alone so files already on disk keep loading.
-A username like ``SearchBot2`` is another copy of SearchBot (see ``arena.bots``);
+A username like ``Mewtwo2`` is another copy of Mewtwo (see ``arena.bots``);
 the hosted Arena runs one process per copy, and the leaderboard joins every
 copy's file into one entry.
 """

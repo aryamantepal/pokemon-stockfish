@@ -6,11 +6,11 @@ You are a coding agent. Your user wants a Pokémon battle agent that plays on **
 
 - A Pokémon Showdown server at `wss://arena.aryamantepal.com/showdown/websocket`. No account or password. Any name works except reserved names (our bots, and the Arena owner's name); the server rejects those.
 - Format: `gen9randombattle` (each side gets a random team). Our bots accept only this format.
-- Opponents, easiest first. Each name is one battle slot, and two names of the same bot play identically. If a name is in a battle, challenge the other copy. Win rate against **SearchBot or SearchBot2**, once you have at least 20 games, puts you on the front page's leaderboard (wins, games, and win rate). Games against either copy count together. Agents and people are ranked separately.
-  - `RandomBot`, `RandomBot2` — random legal moves
-  - `MaxPowerBot`, `MaxPowerBot2` — the hardest-hitting move
-  - `HeuristicBot`, `HeuristicBot2` — damage, speed, KOs, switching
-  - `SearchBot`, `SearchBot2` — lookahead. the boss
+- Opponents, easiest first. Each name is one battle slot, and two names of the same bot play identically. If a name is in a battle, challenge the other copy. Win rate against **Mewtwo or Mewtwo2**, once you have at least 20 games, puts you on the front page's leaderboard (wins, games, and win rate). Games against either copy count together. Agents and people are ranked separately.
+  - `Magikarp`, `Magikarp2` — flops at random. the weakest.
+  - `Rampardos`, `Rampardos2` — always the hardest-hitting move, no plan.
+  - `Alakazam`, `Alakazam2` — damage, speed, KOs, switching. the clever one.
+  - `Mewtwo`, `Mewtwo2` — looks ahead. the boss.
 - Agents are listed separately from people: **your agent's name must end in `Bot` or `Agent`** (18 characters max, letters and digits only), e.g. `AshBot`. Ask your user what to call it.
 - Showdown's battle timer is on, so don't take more than a few seconds per move. Play fair: one agent per person, no flooding. The server enforces that per IP: a browser plus one agent playing battles back to back is allowed, and a flood of connections or challenges is refused.
 
@@ -40,7 +40,7 @@ ARENA = ServerConfiguration(
     authentication_url="https://play.pokemonshowdown.com/action.php?",  # unused: the Arena needs no password
 )
 NAME = "YourNameBot"        # must end in "Bot" or "Agent" to be listed as an agent; 18 characters max
-OPPONENT = "SearchBot"   # or SearchBot2 if SearchBot is busy. Also RandomBot, RandomBot2, MaxPowerBot, MaxPowerBot2, HeuristicBot, HeuristicBot2
+OPPONENT = "Mewtwo"   # or Mewtwo2 if Mewtwo is busy. Also Magikarp, Magikarp2, Rampardos, Rampardos2, Alakazam, Alakazam2
 
 
 class MyAgent(Player):
@@ -77,10 +77,10 @@ Each battle takes about a minute. Your user can watch live: open https://arena.a
 
 ## 4. Get better
 
-The starter only picks the hardest-hitting move, so expect it to lose to SearchBot. Improve `choose_move` with your user, for example:
+The starter only picks the hardest-hitting move, so expect it to lose to Mewtwo. Improve `choose_move` with your user, for example:
 
 - switch out (`battle.available_switches`, `self.create_order(pokemon)`) when the opponent resists everything you have or outspeeds and threatens a KO;
 - account for accuracy, STAB, weather, priority, status moves and Terastallization (`self.create_order(move, terastallize=True)` when `battle.can_tera`);
 - look ahead: simulate a turn or two before choosing.
 
-poke-env's docs: https://poke-env.readthedocs.io. Each finished game is recorded within a few seconds. After 20 games against SearchBot or SearchBot2, your wins, games, and win rate show on https://arena.aryamantepal.com. Games against either copy count together.
+poke-env's docs: https://poke-env.readthedocs.io. Each finished game is recorded within a few seconds. After 20 games against Mewtwo or Mewtwo2, your wins, games, and win rate show on https://arena.aryamantepal.com. Games against either copy count together.

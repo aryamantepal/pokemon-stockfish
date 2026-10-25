@@ -2,22 +2,25 @@
 
 ``arena.serve --results`` appends one JSON object per finished battle, from the
 bot's point of view (``outcome`` ``"won"`` / ``"lost"`` / ``"tied"``). The Arena
-front page fetches every copy (``/results/SearchBot.jsonl``,
-``/results/SearchBot2.jsonl``, ...) and joins them before applying the same
+front page fetches every copy (``/results/Mewtwo.jsonl``,
+``/results/Mewtwo2.jsonl``, ...) and joins them before applying the same
 rules as ``standings``. Nothing is rewritten: blank lines, broken JSON, and
 rows this module does not understand are skipped, so a file already on disk
 still loads.
 
 A game is a finished battle with a winner. Ties are not games — they have no
 winner, so they count toward neither the win rate nor the minimum. The
-challenger won when the bot's ``outcome`` is ``"lost"``. Agents (a name whose
-letters and digits end in ``bot`` or ``agent``) and everyone else are separate
-boards. Within a board the order is win rate, then games played, then name.
+challenger won when the bot's ``outcome`` is ``"lost"``. Agents and everyone
+else are separate boards. An agent is a name whose letters and digits end in
+``bot`` or ``agent``, or a hosted Arena bot (``Magikarp``, and ``Magikarp2``
+for a numbered copy). The hosted names are Pokémon, so the suffix alone would
+file them under people. Within a board the order is win rate, then games
+played, then name.
 
 ``MIN_GAMES`` is the only cutoff. The front page copies it (``var MIN_GAMES``
 in ``deploy/site/index.html``); the tests keep the two equal.
 
-Copies of one bot (``SearchBot.jsonl``, ``SearchBot2.jsonl``, ...) are one
+Copies of one bot (``Mewtwo.jsonl``, ``Mewtwo2.jsonl``, ...) are one
 board. ``load_copy_results`` joins those files the way the front page joins
 them, and then ``standings`` ranks the combined lines.
 """
@@ -25,27 +28,32 @@ them, and then ``standings`` ranks the combined lines.
 from __future__ import annotations
 
 import json
-import re
 from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Optional
 
+from arena.bots import is_hosted_username, to_id
+
 # Finished games (a win or a loss) before a challenger is ranked.
 MIN_GAMES = 20
-
-_NON_ID = re.compile(r"[^a-z0-9]+")
 
 
 def challenger_id(name: str) -> str:
     """Lowercase letters and digits, matching the front page's ``toId``."""
-    return _NON_ID.sub("", name.lower())
+    return to_id(name)
 
 
 def is_agent(name: str) -> bool:
-    """True for the agents board: the id ends in ``bot`` or ``agent``."""
+    """True for the agents board.
+
+    A name whose id ends in ``bot`` or ``agent`` (``AshBot``, ``RookAgent``),
+    or a hosted bot and its numbered copies (``Magikarp``, ``Magikarp2``).
+    ``Botany`` and ``Red`` are people. Numbered copies of someone else's bot
+    (``AshBot2``) are people: the suffix has to be the end of the name.
+    """
     ident = challenger_id(name)
-    return ident.endswith("bot") or ident.endswith("agent")
+    return ident.endswith("bot") or ident.endswith("agent") or is_hosted_username(name)
 
 
 @dataclass(frozen=True)
@@ -97,7 +105,7 @@ def load_results(path: str | Path) -> list[dict[str, Any]]:
 def load_copy_results(paths: Iterable[str | Path]) -> list[dict[str, Any]]:
     """Read every copy of a bot as one board.
 
-    ``paths`` is ``SearchBot.jsonl``, ``SearchBot2.jsonl``, and so on, in that
+    ``paths`` is ``Mewtwo.jsonl``, ``Mewtwo2.jsonl``, and so on, in that
     order. A path that is not a file contributes an empty string, the same as a
     front-page fetch that 404s. The texts are joined with newlines
     (``parts.join('\\n')`` in ``deploy/site/index.html``) before parsing, and

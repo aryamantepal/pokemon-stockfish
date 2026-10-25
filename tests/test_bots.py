@@ -11,11 +11,17 @@ from pathlib import Path
 import pytest
 
 from arena.bots import (
+    BOT_AGENTS,
+    HOSTED_BOTS,
+    boss_username,
     canonical_agent_spec,
     expand_roster,
     instance_usernames,
+    is_hosted_username,
     merge_result_logs,
+    to_id,
 )
+from arena.leaderboard import is_agent
 from arena.runner import load_agent_from_path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,43 +52,65 @@ def configured_roster() -> list[str]:
 
 
 def test_first_copy_keeps_the_public_name():
-    assert instance_usernames("SearchBot", 1) == ["SearchBot"]
-    assert instance_usernames("SearchBot", 3) == ["SearchBot", "SearchBot2", "SearchBot3"]
+    assert instance_usernames("Mewtwo", 1) == ["Mewtwo"]
+    assert instance_usernames("Mewtwo", 3) == ["Mewtwo", "Mewtwo2", "Mewtwo3"]
 
 
 def test_roster_follows_bot_order_and_rejects_collisions():
-    assert expand_roster(["RandomBot", "SearchBot"], 2) == [
-        "RandomBot", "RandomBot2", "SearchBot", "SearchBot2"]
+    assert expand_roster(["Magikarp", "Mewtwo"], 2) == [
+        "Magikarp", "Magikarp2", "Mewtwo", "Mewtwo2"]
     with pytest.raises(ValueError, match="collide"):
         expand_roster(["Bot", "Bot2"], 2)
+
+
+def test_hosted_names_are_the_pokemon_ladder():
+    """Weakest to strongest, and each copy-2 name still fits a Showdown username.
+
+    A base that already ends in a digit would break the guard: it strips every
+    trailing digit, so Porygon2's copy Porygon22 looks like a copy of Porygon.
+    """
+    names = [name for name, _spec in HOSTED_BOTS]
+    assert names == ["Magikarp", "Rampardos", "Alakazam", "Mewtwo"]
+    assert boss_username() == "Mewtwo"
+    assert list(BOT_AGENTS) == [name.lower() for name in names]
+    assert [spec for _name, spec in HOSTED_BOTS] == ["random", "max-power", "v0-heuristic", "v1-search"]
+    env = parse_arena_env((ROOT / "deploy" / "arena.env").read_text())
+    assert env["ARENA_BOTS"].split() == names
+    for name in names:
+        assert name.isalnum() and not name[-1].isdigit()
+        assert instance_usernames(name, 2) == [name, f"{name}2"]
+    assert configured_roster() == expand_roster(names, 2)
 
 
 @pytest.mark.parametrize("count", [0, -1, True, 1.5, "2"])
 def test_instance_count_must_be_a_positive_integer(count):
     with pytest.raises(ValueError, match="positive integer"):
-        instance_usernames("SearchBot", count)
+        instance_usernames("Mewtwo", count)
 
 
 def test_username_length_limit():
     with pytest.raises(ValueError, match="Showdown username"):
-        instance_usernames("HeuristicBot", 10**7)
+        instance_usernames("A" * 18, 2)
 
 
 def test_instance_username_maps_to_the_base_agent():
-    assert canonical_agent_spec("SearchBot2") == "v1-search"
-    assert canonical_agent_spec("searchbot10") == "v1-search"
-    assert canonical_agent_spec("HeuristicBot3") == "v0-heuristic"
-    assert canonical_agent_spec("MaxPowerBot2") == "max-power"
-    assert canonical_agent_spec("RandomBot2") == "random"
-    # Unsuffixed names, keywords and paths stay as they are.
-    assert canonical_agent_spec("SearchBot") == "SearchBot"
+    assert canonical_agent_spec("Mewtwo") == "v1-search"
+    assert canonical_agent_spec("Mewtwo2") == "v1-search"
+    assert canonical_agent_spec("mewtwo10") == "v1-search"
+    assert canonical_agent_spec("Alakazam3") == "v0-heuristic"
+    assert canonical_agent_spec("Rampardos2") == "max-power"
+    assert canonical_agent_spec("Magikarp2") == "random"
+    # Keywords, file paths and retired usernames stay as they are.
     assert canonical_agent_spec("v1-search") == "v1-search"
+    assert canonical_agent_spec("SearchBot") == "SearchBot"
     assert canonical_agent_spec("agents/v0_heuristic/agent.py") == "agents/v0_heuristic/agent.py"
 
 
 def test_loading_a_copy_builds_the_base_agent():
-    assert type(load_agent_from_path(canonical_agent_spec("SearchBot2"))).__name__ == "SearchBot"
-    assert type(load_agent_from_path(canonical_agent_spec("RandomBot4"))).__name__ == "RandomBot"
+    assert type(load_agent_from_path(canonical_agent_spec("Mewtwo2"))).__name__ == "SearchBot"
+    assert type(load_agent_from_path(canonical_agent_spec("Magikarp"))).__name__ == "RandomBot"
+    assert type(load_agent_from_path("Rampardos")).__name__ == "MaxPowerBot"
+    assert type(load_agent_from_path("Alakazam")).__name__ == "HeuristicBot"
 
 
 def test_serve_maps_the_instance_username_before_loading(monkeypatch):
@@ -93,24 +121,25 @@ def test_serve_maps_the_instance_username_before_loading(monkeypatch):
 
     monkeypatch.setattr(serve, "load_agent_from_path", boom)
     with pytest.raises(RuntimeError, match="^v1-search$"):
-        serve.main(["--agent", "SearchBot2", "--username", "SearchBot2"])
+        serve.main(["--agent", "Mewtwo2", "--username", "Mewtwo2"])
     with pytest.raises(RuntimeError, match="^v0-heuristic$"):
-        serve.main(["--agent", "v0-heuristic", "--username", "HeuristicBot"])
+        serve.main(["--agent", "v0-heuristic", "--username", "Alakazam"])
 
 
 def test_merge_result_logs_keeps_every_copy():
     parts = [
-        '{"bot":"SearchBot","opponent":"Ash","outcome":"lost"}\n',
+        '{"bot":"Mewtwo","opponent":"Ash","outcome":"lost"}\n',
         "",  # a copy that has not played yet, or a 404
-        '{"bot":"SearchBot2","opponent":"Misty","outcome":"won"}\n',
+        '{"bot":"Mewtwo2","opponent":"Misty","outcome":"won"}\n',
     ]
     records = [json.loads(line) for line in merge_result_logs(parts).splitlines() if line.strip()]
-    assert [(r["bot"], r["opponent"]) for r in records] == [("SearchBot", "Ash"), ("SearchBot2", "Misty")]
+    assert [(r["bot"], r["opponent"]) for r in records] == [("Mewtwo", "Ash"), ("Mewtwo2", "Misty")]
 
 
 def test_path_load_matches_the_import():
     by_path = _load_bots_by_path()
-    assert by_path.expand_roster(["SearchBot"], 2) == expand_roster(["SearchBot"], 2)
+    assert by_path.expand_roster(["Mewtwo"], 2) == expand_roster(["Mewtwo"], 2)
+    assert by_path.HOSTED_BOTS == HOSTED_BOTS
 
 
 def test_install_enables_one_unit_per_copy():
@@ -135,9 +164,15 @@ def test_public_pages_list_the_configured_names():
         assert name in visible_prompt
     copies = re.search(r"var BOSS_COPIES = (\[.*?\]);", html)
     assert copies is not None
-    boss = "SearchBot"
+    boss = boss_username()
+    assert boss == "Mewtwo"
+    assert f"var BOSS = '{boss}';" in html
+    assert f"AGENTS VS {boss}" in html and f"PEOPLE VS {boss}" in html
     boss_copies = [n for n in roster if n == boss or (n.startswith(boss) and n[len(boss):].isdigit())]
     assert json.loads(copies.group(1).replace("'", '"')) == boss_copies
+    listed = re.search(r"var ARENA_BOTS = (\[.*?\]);", html)
+    assert listed is not None
+    assert json.loads(listed.group(1).replace("'", '"')) == list(BOT_AGENTS)
     # The join is the whole merge; the ranking callback is left for the leaderboard work.
     assert "parts.join('\\n')" in html
 
@@ -162,8 +197,8 @@ def _node_guard(env: dict, script: str) -> subprocess.CompletedProcess:
 def test_arena_guard_reserves_every_configured_copy():
     """Numbered copies are reserved by trailing digits on the base name.
 
-    showdown-config.js does not read ARENA_INSTANCES. Listing SearchBot in
-    ARENA_BOTS is enough for arena-guard to reserve SearchBot2.
+    showdown-config.js does not read ARENA_INSTANCES. Listing Mewtwo in
+    ARENA_BOTS is enough for arena-guard to reserve Mewtwo2.
     """
     roster = configured_roster()
     env_file = parse_arena_env((ROOT / "deploy" / "arena.env").read_text())
@@ -185,13 +220,18 @@ console.log('RESULT stranger ' + (guard.isReserved('Ash', reserved) ? 'reserved'
 const cfg = require('./deploy/showdown-config.js');
 const remote = {latestIp: '8.8.8.8'};
 const local = {latestIp: ''};
-const wired = cfg.namefilter('SearchBot2', remote) === '' &&
-  cfg.namefilter('SearchBot2', local) === 'SearchBot2' &&
+const boss2 = process.env.BOSS2;
+const wired = cfg.namefilter(boss2, remote) === '' &&
+  cfg.namefilter(boss2, local) === boss2 &&
   cfg.namefilter('Ash', remote) === 'Ash';
 console.log('RESULT wired ' + (wired ? 'yes' : 'no'));
 """
     result = _node_guard(
-        {"ARENA_BOTS": env_file["ARENA_BOTS"], "ROSTER": ",".join(roster)},
+        {
+            "ARENA_BOTS": env_file["ARENA_BOTS"],
+            "ROSTER": ",".join(roster),
+            "BOSS2": f"{boss_username()}2",
+        },
         script,
     )
     assert result.returncode == 0, result.stderr
@@ -205,3 +245,57 @@ console.log('RESULT wired ' + (wired ? 'yes' : 'no'));
         assert lines[name] == "reserved"
     assert lines["stranger"] == "open"
     assert lines["wired"] == "yes"
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs node")
+def test_leaderboard_and_guard_treat_bot_names_the_same():
+    """A hosted bot and its numbered copies are reserved, and they count as agents.
+
+    The guard and the leaderboard fold case, spaces and punctuation the same way,
+    and both treat trailing digits as a copy of the base name. A challenger whose
+    name ends in Bot is an agent and is not reserved. AshBot2 is neither: the
+    suffix has to end the name, and the digits are not a hosted-bot copy.
+    """
+    samples = [
+        "Magikarp", "Magikarp2", "magikarp10", "Magikarp 2", "MAGIKARP",
+        "Rampardos", "Alakazam2", "Mewtwo", "Mewtwo2", "Mew Two", "Mewtwo02",
+        "Mew", "Mewtwotwo", "AshBot", "AshBot2", "Red", "Pikachu", "Botany", "",
+    ]
+    script = r"""
+const guard = require('./deploy/arena-guard.js');
+const reserved = guard.reservedSet({
+  ARENA_BOTS: process.env.ARENA_BOTS,
+  ARENA_RESERVED_NAMES: '',
+});
+for (const name of JSON.parse(process.env.NAMES)) {
+  console.log(JSON.stringify({
+    name,
+    reserved: guard.isReserved(name, reserved),
+    remoteBlocked: name !== '' && guard.filterName(name, '8.8.8.8', reserved) === '',
+    localOk: guard.filterName(name, '', reserved) === name,
+    id: guard.toId(name),
+  }));
+}
+"""
+    env_file = parse_arena_env((ROOT / "deploy" / "arena.env").read_text())
+    result = _node_guard(
+        {"ARENA_BOTS": env_file["ARENA_BOTS"], "NAMES": json.dumps(samples)},
+        script,
+    )
+    assert result.returncode == 0, result.stderr
+    saw = 0
+    for line in result.stdout.splitlines():
+        row = json.loads(line)
+        hosted = is_hosted_username(row["name"])
+        assert row["reserved"] is hosted, row
+        assert row["id"] == to_id(row["name"])
+        if row["name"]:
+            assert row["remoteBlocked"] is hosted, row
+            assert row["localOk"] is True, row
+        saw += 1
+    assert saw == len(samples)
+    assert is_agent("Magikarp") and is_agent("Magikarp2") and is_agent("Mew Two")
+    assert is_agent("Rampardos") and is_agent("Alakazam2") and is_agent("mewtwo10")
+    assert is_agent("AshBot") and not is_agent("AshBot2")
+    assert not is_agent("Red") and not is_agent("Mew") and not is_agent("Pikachu")
+    assert not is_hosted_username("AshBot") and not is_hosted_username("aryamantepal")

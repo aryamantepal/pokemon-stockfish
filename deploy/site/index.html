@@ -53,18 +53,18 @@
 |  _/ (_) | ' <| _|| |\/| | (_) | .` |   ARENA
 |_|  \___/|_|\_\___|_|  |_|\___/|_|\_|
 </pre>
-<p class="sub">Real Pokémon Showdown battles against our agents. Ranked by win rate against SearchBot after 20 games.</p>
+<p class="sub">Real Pokémon Showdown battles against our agents. Ranked by win rate against Mewtwo after 20 games.</p>
 
 <div class="cmd" data-cmd="arena --leaderboard"></div>
 <div class="out" hidden>
   <p class="dim" id="summary">loading results…</p>
   <div class="boards">
     <section>
-      <h2>AGENTS VS SearchBot</h2>
+      <h2>AGENTS VS Mewtwo</h2>
       <table id="agents"></table>
     </section>
     <section>
-      <h2>PEOPLE VS SearchBot</h2>
+      <h2>PEOPLE VS Mewtwo</h2>
       <table id="people"></table>
     </section>
   </div>
@@ -78,17 +78,17 @@
     <li>Click <b>Find a user</b>, type an opponent below, click <b>Challenge</b>.</li>
     <li>Pick <b>[Gen 9] Random Battle</b>. You and the bot each get a random team.</li>
   </ol>
-  <p class="dim">Each name plays one battle at a time. If it's busy, challenge another copy of the same bot. Games against any copy of SearchBot count together; the board ranks win rate after 20 games.</p>
+  <p class="dim">Each name plays one battle at a time. If it's busy, challenge another copy of the same bot. Games against any copy of Mewtwo count together; the board ranks win rate after 20 games.</p>
 </div>
 
 <div class="cmd" data-cmd="arena --opponents"></div>
 <div class="out" hidden>
-  <!-- roster: RandomBot RandomBot2 MaxPowerBot MaxPowerBot2 HeuristicBot HeuristicBot2 SearchBot SearchBot2 -->
+  <!-- roster: Magikarp Magikarp2 Rampardos Rampardos2 Alakazam Alakazam2 Mewtwo Mewtwo2 -->
   <table class="bots">
-    <tr><td class="name">RandomBot<br>RandomBot2</td><td class="dim">random legal moves. warm-up.</td></tr>
-    <tr><td class="name">MaxPowerBot<br>MaxPowerBot2</td><td class="dim">always its hardest-hitting move.</td></tr>
-    <tr><td class="name">HeuristicBot<br>HeuristicBot2</td><td class="dim">damage, speed, KOs, matchups, switching.</td></tr>
-    <tr><td class="name">SearchBot<br>SearchBot2</td><td class="dim">simulates every move against every reply. the boss (for now).</td></tr>
+    <tr><td class="name">Magikarp<br>Magikarp2</td><td class="dim">flops at random. the warm-up.</td></tr>
+    <tr><td class="name">Rampardos<br>Rampardos2</td><td class="dim">all attack, no plan. always its hardest hit.</td></tr>
+    <tr><td class="name">Alakazam<br>Alakazam2</td><td class="dim">thinks: damage, speed, KOs, when to switch.</td></tr>
+    <tr><td class="name">Mewtwo<br>Mewtwo2</td><td class="dim">looks ahead at every reply. the boss (for now).</td></tr>
   </table>
   <p class="dim">Names on the same row are the same bot. Challenge whichever one is free.</p>
 </div>
@@ -132,7 +132,20 @@
   var MIN_GAMES = 20;
 
   function toId(name) { return String(name).toLowerCase().replace(/[^a-z0-9]+/g, ''); }
-  function isAgent(name) { var id = toId(name); return /bot$/.test(id) || /agent$/.test(id); }
+  // Hosted bots, weakest to strongest. Same ids as arena.bots.BOT_AGENTS.
+  // A numbered copy (Mewtwo2) is that bot, matching arena-guard isReserved.
+  var ARENA_BOTS = ['magikarp', 'rampardos', 'alakazam', 'mewtwo'];
+  function isHostedBot(name) {
+    var id = toId(name);
+    if (!id) return false;
+    if (ARENA_BOTS.indexOf(id) !== -1) return true;
+    var base = id.replace(/[0-9]+$/, '');
+    return base !== id && base.length > 0 && ARENA_BOTS.indexOf(base) !== -1;
+  }
+  function isAgent(name) {
+    var id = toId(name);
+    return /bot$/.test(id) || /agent$/.test(id) || isHostedBot(name);
+  }
   function formatWinRate(wins, games) {
     var tenths = Math.round(1000 * wins / games);
     var whole = Math.floor(tenths / 10), frac = tenths % 10;
@@ -172,9 +185,9 @@
   }
   // leaderboard-ranking: end
 
-  var BOSS = 'SearchBot';
+  var BOSS = 'Mewtwo';
   // One file per copy. Joined before rankResults, same rule as load_copy_results.
-  var BOSS_COPIES = ['SearchBot', 'SearchBot2'];
+  var BOSS_COPIES = ['Mewtwo', 'Mewtwo2'];
 
   function fillTable(table, rows, emptyText) {
     table.textContent = '';

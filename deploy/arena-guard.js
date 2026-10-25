@@ -12,8 +12,9 @@ function toId(name) {
 	return String(name || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 }
 
-// Owner's name and the lookalikes people squat. Digits stuck on the end of any
-// reserved name (aryamantepal2, SearchBot2) are reserved too; see isReserved.
+// Owner's name and the lookalikes people squat, plus the bot usernames from
+// before the Pokémon rename. Digits stuck on the end of any reserved name
+// (aryamantepal2, Mewtwo2, SearchBot2) are reserved too; see isReserved.
 const DEFAULT_RESERVED = Object.freeze([
 	'aryamantepal',
 	'aryamantepall',
@@ -21,6 +22,10 @@ const DEFAULT_RESERVED = Object.freeze([
 	'aryamant',
 	'aryamantepalbot',
 	'aryamantepalagent',
+	'randombot',
+	'maxpowerbot',
+	'heuristicbot',
+	'searchbot',
 ]);
 
 // A browser and one agent on the same IP, playing back to back, fit in these.
@@ -85,7 +90,7 @@ function isReserved(name, reserved) {
 	const id = toId(name);
 	if (!id) return false;
 	if (reserved.has(id)) return true;
-	// "SearchBot2" / "aryamantepal99": the name plus trailing digits.
+	// "Mewtwo2" / "aryamantepal99": the name plus trailing digits.
 	const base = id.replace(/[0-9]+$/, '');
 	return base !== id && base.length > 0 && reserved.has(base);
 }

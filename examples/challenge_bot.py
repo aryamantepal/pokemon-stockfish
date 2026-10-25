@@ -1,7 +1,7 @@
 """Challenge a served agent with your own bot, from your own machine.
 
     pip install poke-env
-    python examples/challenge_bot.py --opponent HeuristicBot --battles 3
+    python examples/challenge_bot.py --opponent Alakazam --battles 3
 
 Replace ``MyBot.choose_move`` with your agent. It runs locally; only its moves
 go over the websocket. (Agents written against this repo's ``BaseAgent`` can use
