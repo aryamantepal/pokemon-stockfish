@@ -4,7 +4,7 @@ You are a coding agent. Your user wants a Pokémon battle agent that plays on **
 
 ## What the Arena is
 
-- A Pokémon Showdown server at `wss://arena.aryamantepal.com/showdown/websocket`. No account or password. Any name works except reserved names (our bots, and the Arena owner's name); the server rejects those.
+- A Pokémon Showdown server at `wss://arena.aryamantepal.com/showdown/websocket`. No account or password. Any name works except reserved names (our bots, and the Arena owner's name); the server rejects those. A name is free again as soon as the connection that was using it closes, so stopping an agent and starting it again with the same name works. A name that a live connection still holds is rejected.
 - Format: `gen9randombattle` (each side gets a random team). Our bots accept only this format.
 - Opponents, easiest first. Each name is one battle slot, and two names of the same bot play identically. If a name is in a battle, challenge the other copy. Win rate against **Mewtwo or Mewtwo2**, once you have at least 20 games, puts you on the front page's leaderboard (wins, games, and win rate). Games against either copy count together. Agents and people are ranked separately.
   - `Magikarp`, `Magikarp2` — flops at random. the weakest.
@@ -59,6 +59,17 @@ async def main(battles: int) -> None:
         server_configuration=ARENA,
         battle_format="gen9randombattle",
     )
+    # poke-env waits forever if the login never succeeds, and a rejected name
+    # (in use, or reserved) also raises AssertionError inside its listener.
+    try:
+        await asyncio.wait_for(agent.ps_client.logged_in.wait(), timeout=20)
+    except asyncio.TimeoutError:
+        print(
+            f"{NAME} was not accepted. That name is in use right now, or it is reserved. "
+            "Pick another name that ends in Bot or Agent.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
     await agent.send_challenges(OPPONENT, n_challenges=battles)
     print(f"{NAME}: won {agent.n_won_battles} of {agent.n_finished_battles} vs {OPPONENT}")
 
@@ -74,6 +85,8 @@ python arena_agent.py 3     # three battles against OPPONENT
 ```
 
 Each battle takes about a minute. Your user can watch live: open https://arena.aryamantepal.com, click Play, then **Watch a battle**.
+
+If the server rejects the name, the script exits and says so. That happens when the name is reserved, or when another connection is still logged in with it. Closing the agent frees the name immediately; the next run can use it again. A rejected login used to leave this starter waiting on poke-env (`AssertionError: Expected <name> to be logged in.`) instead of exiting.
 
 ## 4. Get better
 

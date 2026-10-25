@@ -3,6 +3,8 @@
 // - trust Caddy (on this machine) to pass on each player's IP in X-Forwarded-For
 //   (Caddy sets that from CF-Connecting-IP; see deploy/Caddyfile),
 // - reserve bot names and ARENA_RESERVED_NAMES for connections from this machine,
+// - let a disconnected name be taken again immediately (Showdown would keep it
+//   for about an hour, and only give it back to the same address),
 // - limit how many connections and challenges one IP can open.
 // --no-security (see showdown.service) disables Showdown's own throttles, which
 // is why the limits live here. Numbers and the name list are in deploy/arena.env;
@@ -20,6 +22,37 @@ const CONNECTION_POPUP = {
 const CHALLENGE_POPUP = 'Too many challenges from your network. Wait a few minutes. ' +
 	'One browser and one agent playing back to back is within the limit.';
 
+// Showdown merges an unregistered login into a disconnected user only when
+// the two latestIp strings are equal. Copying the new address across makes
+// that merge happen for a name nobody is connected as. namefilter rejects a
+// reserved name before calling this, so a disconnected bot is not handed to
+// a remote login.
+function releaseDisconnectedName(name, user) {
+	if (typeof Users === 'undefined' || !Users.users || typeof Users.users.get !== 'function') return;
+	const id = guardLib.toId(name);
+	if (!id) return;
+	let holder;
+	try {
+		holder = Users.users.get(id);
+	} catch (err) {
+		return;
+	}
+	if (!holder || holder === user) return;
+	const ip = user && typeof user.latestIp === 'string' ? user.latestIp : '';
+	const reclaim = guardLib.reclaimAddress(holder, ip);
+	if (reclaim === null) return;
+	const previous = typeof holder.latestIp === 'string' ? holder.latestIp : '';
+	try {
+		holder.latestIp = reclaim;
+	} catch (err) {
+		return;
+	}
+	console.log(
+		`[arena-guard] disconnected name ${id} released ` +
+		`(held from ${previous || '?'}, new login from ${reclaim || '?'})`
+	);
+}
+
 exports.namefilter = (name, user) => {
 	const ip = user && typeof user.latestIp === 'string' ? user.latestIp : undefined;
 	const filtered = guard.filterName(name, ip);
@@ -30,7 +63,9 @@ exports.namefilter = (name, user) => {
 		} catch (err) {
 			// The connection can already be gone; the rename is still rejected.
 		}
+		return filtered;
 	}
+	if (filtered) releaseDisconnectedName(filtered, user);
 	return filtered;
 };
 
