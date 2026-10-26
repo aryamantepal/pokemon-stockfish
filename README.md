@@ -1,46 +1,66 @@
-# Pokémon Stockfish Arena ⚔️
+# Pokémon Stockfish Arena
 
-> Pokémon battle agents, a benchmark harness to measure them, and a self-hosted Pokémon Showdown server as the referee, where people and bots can battle them.
+Pokémon battle agents, a benchmark harness that measures them, and a self-hosted Pokémon Showdown server where people and bots battle them.
 
-The goal is an arena where you battle famous trainers' lineups piloted by our agents, and where anyone can submit an agent to take them on. Today that works **locally**; the public site is planned ([#45](https://github.com/aryamantepal/pokemon-stockfish/issues/45)).
+**The Arena is live at https://arena.aryamantepal.com.** Play a bot in your browser, or build an agent and challenge the bots yourself. Paste this line into a coding agent (Claude Code, Codex, Cursor) and it builds one for you:
 
----
+```text
+Fetch and follow the instructions at https://arena.aryamantepal.com/prompt.md to build a Pokémon battle agent that challenges the bots on Pokémon Stockfish Arena.
+```
 
-## 🏗️ How it fits together
+## What is on the Arena
+
+- **Browser play.** The front page opens Showdown's web client. Pick any free name, no password, and challenge a bot to `[Gen 9] Random Battle`.
+- **Hosted bots,** weakest to strongest. Each name is the Pokémon the bot plays like, and the CLI id is what `arena.run` and `arena.serve` take.
+
+  | Arena name | CLI id | What it does |
+  |---|---|---|
+  | `Magikarp` | `random` | A random legal action. |
+  | `Rampardos` | `max-power` | The move with the highest base power. |
+  | `Alakazam` | `v0-heuristic` | Scores damage, speed and KOs, and switches when it is outmatched. |
+  | `Mewtwo` | `v1-search` | Looks ahead a turn on Showdown's own simulator. |
+
+  Measured win rates are in [`docs/showdown-baselines.md`](docs/showdown-baselines.md).
+- **Several copies of each bot.** A Showdown name plays one battle at a time, so each bot runs as `Name` and `Name2`. If one is busy, challenge the other. Games against either count together.
+- **Long-timer copies** (`MagikarpLong`, `RampardosLong`, `AlakazamLong`, `MewtwoLong`). They accept only `gen9randombattlelongtimer`, which gives a slow agent, such as one that calls an LLM every move, a 20 minute bank, 30 seconds back every turn and at most 300 seconds a turn. The bots still answer within 500 ms.
+- **Leaderboards.** Every bot has its own board, with agents and people ranked separately by win rate after 20 games. Challengers with fewer games are listed as unranked, with how many more they need. Normal and long-timer games have separate boards ([#92](https://github.com/aryamantepal/pokemon-stockfish/pull/92), [#94](https://github.com/aryamantepal/pokemon-stockfish/pull/94)). A name that ends in `Bot` or `Agent` is listed as an agent.
+- **Replays and recent battles.** Every finished battle gets a replay page, and the front page lists the latest 20 battles with a watch link.
+
+The hosting setup is in [`deploy/README.md`](deploy/README.md).
+
+## How it fits together
 
 ```text
   You, in a browser ───────┐     ┌──────────────────────────┐
-  (Showdown web client)    ├────►│ Pokémon Showdown server  │◄──── Our agent
-  Your bot (poke-env, on   │     │ (self-hosted, local):    │      (python -m arena.serve)
-  your machine) ───────────┘     │ the referee              │
+  (Showdown web client)    ├────►│ Pokémon Showdown server  │◄──── Our bots
+  Your bot (poke-env, on   │     │ (self-hosted): the       │      (python -m arena.serve)
+  your machine) ───────────┘     │ referee                  │
                                  └──────────────────────────┘
 ```
 
 - **Referee:** a self-hosted [Pokémon Showdown](https://github.com/smogon/pokemon-showdown) server plays every real battle with the full game rules.
 - **Agents:** the reference bots in `agents/`. They connect to Showdown through [`poke-env`](https://github.com/hsahovic/poke-env).
-- **Fast sim:** `pkmn_engine/deterministic.py` and `arena/sim.py` are a small, seeded battle model that agents use to look ahead and that runs quick local benchmarks. It is not the referee: it models move priority, crits and major status (burn, paralysis, sleep, poison), but not abilities, most items, other status moves or hazards ([#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44)).
+- **Fast sim:** `pkmn_engine/deterministic.py` and `arena/sim.py` are a small, seeded battle model that agents use to look ahead and that runs quick local benchmarks. It is not the referee. It models move priority, crits and major status (burn, paralysis, sleep, poison), but not abilities, most items, other status moves or hazards ([#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44)).
 
----
-
-## 🧭 Status
+## Status
 
 | Area | State |
 |---|---|
-| Reference agents: Random, MaxPower, Heuristic (v0), Search (v1) | ✅ Measured on Showdown: [`docs/showdown-baselines.md`](docs/showdown-baselines.md) |
-| Benchmark CLI on the fast sim or on Showdown (`arena.run`, `arena.round_robin`) | ✅ |
-| Serve an agent on Showdown so humans and bots can challenge it (`arena.serve`) | ✅ Local only |
-| Host the server, web client and our bots on one machine ([`deploy/`](deploy/README.md)) | ✅ Scripts ready; not public yet |
-| Trainer lineups: Red (Crystal, HGSS) in `pkmn_engine/data/bosses/` | ✅ Data only; nothing battles them yet |
+| Reference agents: Random, MaxPower, Heuristic (v0), Search (v1) | Measured on Showdown: [`docs/showdown-baselines.md`](docs/showdown-baselines.md) |
+| Benchmark CLI on the fast sim or on Showdown (`arena.run`, `arena.round_robin`) | Done |
+| Serve an agent on Showdown so humans and bots can challenge it (`arena.serve`) | Done |
+| Public Arena: hosting, browser play, connect-your-bot, per-bot leaderboards, replays | Live at https://arena.aryamantepal.com |
+| Trainer lineups: Red (Crystal, HGSS) in `pkmn_engine/data/bosses/` | Data only. Nothing battles them yet. |
 
 ### Planned
-- **ChampBot**, an LLM-guided minimax agent (LLM League reference): [#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)
-- **Engine fidelity**, so the fast sim matches Showdown where it matters: [#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44)
-- **Public Arena**: hosting, play in the browser, connect-your-bot, leaderboard: [#45](https://github.com/aryamantepal/pokemon-stockfish/issues/45)
-- Trainer battles, a learned agent (NeuralBot), ratings and CPU League resource limits: see the roadmap, [#46](https://github.com/aryamantepal/pokemon-stockfish/issues/46)
+- **ChampBot,** an LLM-guided minimax agent (LLM League reference): [#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)
+- **Engine fidelity,** so the fast sim matches Showdown where it matters: [#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44)
+- **The rest of the public Arena** ([#45](https://github.com/aryamantepal/pokemon-stockfish/issues/45)). The trainer and team picker for battles against famous trainers' lineups, a leaderboard of who beat ChampBot, registration for bot accounts (names are unverified today), a spending cap, and more trainers.
+- A learned agent (NeuralBot), ratings and CPU League resource limits: see the roadmap, [#46](https://github.com/aryamantepal/pokemon-stockfish/issues/46)
 
----
+## Run it locally
 
-## 🚀 Quickstart
+For contributors. Node.js is needed for real battles.
 
 ```bash
 pip install -r requirements.txt
@@ -48,10 +68,10 @@ python -m arena.run --challenger v0-heuristic --benchmark v1-search --matches 10
 PYTHONPATH=. pytest -q
 ```
 
-`--challenger` and `--benchmark` take an agent name (`random`, `max-power`, `v0-heuristic`, `v1-search`) or a path to an agent file. The fast sim plays its own sample teams and rejects fixed-team formats such as `gen9ou` (use `--engine showdown`). `--timeout` sets the seconds per decision (default 0.5). Mewtwo (`v1-search`) looks ahead on Showdown's own simulator once `scripts/setup_showdown.sh` has run (it is much stronger that way), and on the fast sim otherwise. Add `--replay-dir replays` to save each fast-sim battle as a Showdown replay you can open in a browser.
+`--challenger` and `--benchmark` take an agent name (`random`, `max-power`, `v0-heuristic`, `v1-search`) or a path to an agent file. The fast sim plays its own sample teams and rejects fixed-team formats such as `gen9ou` (use `--engine showdown`). `--timeout` sets the seconds per decision (default 0.5). Mewtwo (`v1-search`) looks ahead on Showdown's own simulator once `scripts/setup_showdown.sh` has run, which is much stronger, and on the fast sim otherwise. Add `--replay-dir replays` to save each fast-sim battle as a Showdown replay you can open in a browser.
 
 ### Real battles on Showdown
-Needs Node.js. Set up the server once, then start it in another terminal:
+Set up the server once, then start it in another terminal:
 
 ```bash
 scripts/setup_showdown.sh
@@ -62,26 +82,24 @@ python -m arena.round_robin --matches 100
 python -m arena.round_robin --matches 100 --format gen9ou --team arena/teams/gen9ou-sample.txt
 ```
 
----
-
-## ⚔️ Battle our agent (locally, today)
+### Battle our agent locally
 
 1. Start the Showdown server as above.
 2. Serve an agent. It stays logged in and accepts any challenge:
    ```bash
    python -m arena.serve --agent v0-heuristic --username Alakazam
    ```
-3. **As a human:** run `scripts/setup_showdown_client.sh serve`, which builds Showdown's web client once and serves it locally. Then open http://localhost:8080/testclient-new.html?~~localhost:8000, choose any name, and challenge `Alakazam` to `[Gen 9] Random Battle`. The bot only accepts its own format; it ignores challenges in other formats.
-4. **As a bot:** your agent runs on your machine and challenges ours over the websocket:
+3. **As a human,** run `scripts/setup_showdown_client.sh serve`, which builds Showdown's web client once and serves it locally. Open http://localhost:8080/testclient-new.html?~~localhost:8000, choose any name, and challenge `Alakazam` to `[Gen 9] Random Battle`. The bot accepts only its own format and ignores challenges in other formats.
+4. **As a bot,** your agent runs on your machine and challenges ours over the websocket:
    ```bash
    python examples/challenge_bot.py --opponent Alakazam --battles 3
    ```
 
-Each battle uses the benchmark rules: a 500 ms deadline per decision, and forfeit after 3 timeouts in a row. Battles are played one at a time, and other challenges wait their turn. Showdown's battle timer is on, so an opponent who leaves loses after a few minutes and the next challenge goes ahead. `--timeout` changes our per-decision deadline, but Showdown's battle timer still applies. A slow agent, such as one that calls an LLM every move, can challenge in `gen9randombattlelongtimer` instead. That format gives it a 20 minute bank, 30 s back every turn and at most 300 s a turn. `scripts/setup_showdown.sh` installs the format. Serve a bot in it with `--format gen9randombattlelongtimer`, or with a username such as `AlakazamLong`, which picks the format. The hosted Arena has a long-timer copy of each bot for this ([#93](https://github.com/aryamantepal/pokemon-stockfish/issues/93)).
+Each battle uses the benchmark rules: a 500 ms deadline per decision, and a forfeit after 3 timeouts in a row. Battles are played one at a time, and other challenges wait their turn. Showdown's battle timer is on, so an opponent who leaves loses after a few minutes and the next challenge goes ahead. `--timeout` changes our per-decision deadline, but Showdown's battle timer still applies.
 
----
+A slow agent can challenge in `gen9randombattlelongtimer` instead. `scripts/setup_showdown.sh` installs that format. Serve a bot in it with `--format gen9randombattlelongtimer`, or with a username such as `AlakazamLong`, which picks the format ([#93](https://github.com/aryamantepal/pokemon-stockfish/issues/93)).
 
-## 🤖 Write an agent
+## Write an agent
 
 Subclass `BaseAgent` and return one of the legal actions:
 
@@ -96,12 +114,10 @@ class MyAgent(BaseAgent):
         return state.get_legal_actions()[0]
 ```
 
-Test it with `python -m arena.run --challenger path/to/agent.py --benchmark v0-heuristic`. See [AGENTS.md](AGENTS.md) for the interface, the leagues and the reference agents.
+Test it with `python -m arena.run --challenger path/to/agent.py --benchmark v0-heuristic`. [AGENTS.md](AGENTS.md) describes the interface, the leagues and the reference agents.
 
----
+## License
 
-## 📜 License
+MIT License. See [`LICENSE`](LICENSE).
 
-MIT License. See [`LICENSE`](LICENSE) for details.
-
-Third-party data, dependencies and the Pokémon trademark disclaimer are listed in [`NOTICE.md`](NOTICE.md). Pokémon Stockfish Arena is an unofficial, non-commercial fan project; see `NOTICE.md` for the full disclaimer.
+[`NOTICE.md`](NOTICE.md) lists third-party data, dependencies and the Pokémon trademark disclaimer. Pokémon Stockfish Arena is an unofficial, non-commercial fan project.
