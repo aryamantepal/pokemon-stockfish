@@ -175,9 +175,12 @@ def render_replay_html(
     p2_name: str,
     battle_format: str = DEFAULT_FORMAT,
     replay_id: str = "pokemon-stockfish",
+    home_url: Optional[str] = None,
 ) -> str:
-    """Builds a standalone replay file matching Showdown's ``BattleLog.createReplayFile``."""
+    """Builds a standalone replay file matching Showdown's ``BattleLog.createReplayFile``.
+    With ``home_url`` the heading links there."""
     fmt, n1, n2 = (html.escape(s) for s in (battle_format, p1_name, p2_name))
+    heading = f'<a href="{html.escape(home_url, quote=True)}">{fmt}</a>' if home_url else fmt
     # Escaping "/" keeps "</script>" from ever appearing inside the log block.
     log_data = "\n".join(protocol).replace("/", "\\/")
     return (
@@ -191,7 +194,7 @@ def render_replay_html(
         f'<input type="hidden" name="replayid" value="{html.escape(replay_id, quote=True)}" />\n'
         '<div class="battle"></div><div class="battle-log"></div>'
         '<div class="replay-controls"></div><div class="replay-controls-2"></div>\n'
-        f'<h1 style="font-weight:normal;text-align:center"><strong>{fmt}</strong><br />{n1} vs. {n2}</h1>\n'
+        f'<h1 style="font-weight:normal;text-align:center"><strong>{heading}</strong><br />{n1} vs. {n2}</h1>\n'
         f'<script type="text/plain" class="battle-log-data">{log_data}</script>\n'
         "</div>\n"
         "<script>\n"

@@ -5,6 +5,7 @@ One small server runs everything people need to battle our bots in a browser:
 ```
 Browser ──► Cloudflare (https) ──► Caddy :80 ──┬─ /, /prompt.md  front page + agent prompt (deploy/site)
                                                ├─ /results/*     battle results the bots write (leaderboard data)
+                                               ├─ /replays/*     a replay page for each finished battle
                                                ├─ /showdown/*    websocket ──► Showdown server 127.0.0.1:8000 ◄── our bots (arena.serve)
                                                └─ everything else: Showdown's web client
 ```
@@ -12,7 +13,7 @@ Browser ──► Cloudflare (https) ──► Caddy :80 ──┬─ /, /prompt
 | Piece | Runs as | Defined in |
 |---|---|---|
 | Showdown server (`--no-security`: any name, no password; reserved names and per-IP limits) | `showdown.service` | `showdown-config.js`, `arena-guard.js`, `arena.env` |
-| `ARENA_INSTANCES` copies of each bot in `ARENA_BOTS`. Copy 1 keeps the bot's name; further copies are `Name2`, `Name3`, …. Each appends to `/srv/arena/results/<Username>.jsonl`; the front page merges every Mewtwo copy into one entry | `arena-bot@<Username>.service` | `arena.env` |
+| `ARENA_INSTANCES` copies of each bot in `ARENA_BOTS`. Copy 1 keeps the bot's name; further copies are `Name2`, `Name3`, …. Each appends to `/srv/arena/results/<Username>.jsonl` and saves replays in `/srv/arena/replays`; the front page merges every copy of a bot into one entry | `arena-bot@<Username>.service` | `arena.env` |
 | Front page, agent prompt, results, web client, websocket proxy | Caddy | `Caddyfile`, `site/` |
 
 Bot names, and the names in `ARENA_RESERVED_NAMES`, are reserved: only connections from the server itself can log in as them. `arena-guard.js` treats a reserved name with digits on the end as the same reservation, so listing `Mewtwo` also reserves `Mewtwo2`. Each username plays one battle at a time. A challenger who finds one copy busy challenges another copy of the same bot; those results count toward the same leaderboard entry. With `ARENA_INSTANCES=2` the names are `Magikarp`, `Magikarp2`, `Rampardos`, `Rampardos2`, `Alakazam`, `Alakazam2`, `Mewtwo` and `Mewtwo2`. The front page and `deploy/site/prompt.md` list the same names (a test checks this). Showdown allows one login per name, so two processes cannot share `Mewtwo`. Connections and challenges are limited per IP (see [Abuse protection](#abuse-protection)).
@@ -70,7 +71,7 @@ ARENA_SSH_KEY=~/.ssh/lightsail-us-east-1.pem deploy/push.sh ubuntu@<static IP>
 
 Open the domain: a Cloudflare DNS record for `arena.aryamantepal.com`, proxied, SSL mode Flexible. Caddy trusts Cloudflare's `CF-Connecting-IP` only from Cloudflare's published ranges (refreshed on every deploy). The firewall lets port 80 in only from those ranges, so the bare IP doesn't answer; rerun `deploy/firewall.sh` if Cloudflare's ranges change.
 
-The front page's leaderboards read every Mewtwo copy's results (`Mewtwo.jsonl` and `Mewtwo2.jsonl`), joined into one entry, and rank agents and people separately by win rate once each has 20 games. A game is a finished battle with a winner; ties are ignored. A name is an agent when its letters and digits end in `bot` or `agent`, or when it is a hosted bot (a numbered copy such as `Magikarp2` counts as that bot). The cutoff is `MIN_GAMES` in `arena/leaderboard.py`. To start the boards fresh: `sudo truncate -s 0 /srv/arena/results/*.jsonl`.
+The front page has one leaderboard per bot (Magikarp, Rampardos, Alakazam, Mewtwo; Mewtwo is the default tab). Each reads that bot's copies' results (`Mewtwo.jsonl` and `Mewtwo2.jsonl`), joined into one entry, and ranks agents and people separately by win rate once each has 20 games with that bot. Challengers below the cutoff are listed as unranked, with how many more games they need. "Recent battles" lists the latest 20 finished battles across every bot. A game is a finished battle with a winner; ties are ignored. A name is an agent when its letters and digits end in `bot` or `agent`, or when it is a hosted bot (a numbered copy such as `Magikarp2` counts as that bot). The cutoff is `MIN_GAMES` in `arena/leaderboard.py`. To start the boards fresh: `sudo truncate -s 0 /srv/arena/results/*.jsonl`.
 
 Result files are named after the current username (`/srv/arena/results/<Username>.jsonl`). A rename does not rewrite files already on the server, and the page does not read the old names. To keep the existing board, move them once onto the new names. The `bot` field inside an old line still says the previous username; the page ranks by `opponent` and which file the line is in, so the field can stay.
 
@@ -86,7 +87,7 @@ mv -n SearchBot.jsonl Mewtwo.jsonl
 mv -n SearchBot2.jsonl Mewtwo2.jsonl
 ```
 
-Only the Mewtwo files are on the leaderboard. Skipping the move starts that board empty; the old files sit unused. `install.sh` stops units whose names are no longer in the roster (`arena-bot@SearchBot` and the rest) and starts the new ones.
+Skipping the move starts those boards empty; the old files sit unused. `install.sh` stops units whose names are no longer in the roster (`arena-bot@SearchBot` and the rest) and starts the new ones.
 
 ## Update
 
@@ -102,6 +103,12 @@ journalctl -u 'arena-bot@*' | grep -E 'exceeded|no action|not legal|forfeits'   
 ```
 
 Each results line also records the bot's clock in that battle: `timeouts` (decisions that missed the `--timeout` deadline, 500 ms on the Arena), `random_moves` (moves that weren't the bot's own choice: those timeouts plus exceptions and illegal actions), `max_decision_ms` (its slowest decision) and `forfeited`. Lines written before these fields existed don't have them.
+
+## Replays
+
+`arena.serve --replays /srv/arena/replays` writes `<battle tag>.html` when a battle finishes, and Caddy serves the directory at `/replays/<battle tag>.html`. The page is poke-env's standalone Showdown replay (spectator view, built on `play.pokemonshowdown.com/js/replay-embed.js`, so viewers need to reach that host). Chat and raw HTML lines are dropped before saving, so nothing a player typed is republished on our domain. The result line in `results/<Username>.jsonl` gets `"replay": "/replays/<battle tag>.html"` when the file was written; older lines have no such field and the front page shows no watch link for them. A failed write is logged (`Couldn't save the replay`) and the battle's result is still recorded.
+
+Disk: about 15 KB per battle, so 10,000 battles is around 150 MB. Nothing prunes the directory; delete old files by hand (`sudo find /srv/arena/replays -mtime +90 -delete`) if the disk fills.
 
 ## Tear down
 

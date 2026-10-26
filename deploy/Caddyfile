@@ -35,6 +35,11 @@
 		root * /srv/arena
 		file_server
 	}
+	# Replay pages of those battles (arena.serve --replays); the front page links them
+	handle /replays/* {
+		root * /srv/arena
+		file_server
+	}
 	handle {
 		root * /opt/arena/.showdown-client/play.pokemonshowdown.com
 		file_server

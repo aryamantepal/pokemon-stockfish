@@ -9,7 +9,8 @@ WorkingDirectory=/opt/arena
 # %i is the Showdown username: Mewtwo, or Mewtwo2 for another copy.
 # arena.serve maps a trailing number back to the base agent. Each copy writes
 # its own results file; the front page merges them into one leaderboard entry.
-ExecStart=/opt/arena/.venv/bin/python -m arena.serve --agent %i --username %i --results /srv/arena/results/%i.jsonl
+# Replay pages from every copy share one directory (battle tags are unique).
+ExecStart=/opt/arena/.venv/bin/python -m arena.serve --agent %i --username %i --results /srv/arena/results/%i.jsonl --replays /srv/arena/replays
 Restart=always
 RestartSec=10
 

@@ -2,9 +2,9 @@
 
 ``arena.serve --results`` appends one JSON object per finished battle, from the
 bot's point of view (``outcome`` ``"won"`` / ``"lost"`` / ``"tied"``). The Arena
-front page fetches every copy (``/results/Mewtwo.jsonl``,
-``/results/Mewtwo2.jsonl``, ...) and joins them before applying the same
-rules as ``standings``. Nothing is rewritten: blank lines, broken JSON, and
+front page has a board for each hosted bot. It fetches every copy of that bot
+(``/results/Mewtwo.jsonl``, ``/results/Mewtwo2.jsonl``, ...) and joins them before
+applying the same rules as ``standings``. Nothing is rewritten: blank lines, broken JSON, and
 rows this module does not understand are skipped, so a file already on disk
 still loads.
 
@@ -16,6 +16,10 @@ else are separate boards. An agent is a name whose letters and digits end in
 for a numbered copy). The hosted names are Pokémon, so the suffix alone would
 file them under people. Within a board the order is win rate, then games
 played, then name.
+
+Challengers below the cutoff are not ranked but are not hidden: ``provisional``
+lists them, most games first, then by name, so a newcomer shows up from their
+first game and sees how many more they need.
 
 ``MIN_GAMES`` is the only cutoff. The front page copies it (``var MIN_GAMES``
 in ``deploy/site/index.html``); the tests keep the two equal.
@@ -73,6 +77,7 @@ class Leaderboard:
     people: tuple[Standing, ...]
     battles: int
     boss_wins: int
+    provisional: tuple[Standing, ...] = ()
 
     @property
     def boss_win_rate(self) -> Optional[float]:
@@ -153,20 +158,20 @@ def standings(records: Iterable[Mapping[str, Any]], min_games: int = MIN_GAMES) 
         else:
             boss_wins += 1
 
-    ranked = [
-        Standing(name=row["name"], wins=row["wins"], games=row["games"])
-        for row in players.values()
-        if row["games"] >= min_games
-    ]
+    everyone = [Standing(name=row["name"], wins=row["wins"], games=row["games"]) for row in players.values()]
+    ranked = [standing for standing in everyone if standing.games >= min_games]
+    provisional = [standing for standing in everyone if standing.games < min_games]
 
     def order(standing: Standing) -> tuple:
         rate = Fraction(standing.wins, standing.games)
         return (-rate, -standing.games, standing.name.casefold())
 
     ranked.sort(key=order)
+    provisional.sort(key=lambda standing: (-standing.games, standing.name.casefold()))
     agents = tuple(standing for standing in ranked if is_agent(standing.name))
     people = tuple(standing for standing in ranked if not is_agent(standing.name))
-    return Leaderboard(agents=agents, people=people, battles=battles, boss_wins=boss_wins)
+    return Leaderboard(
+        agents=agents, people=people, battles=battles, boss_wins=boss_wins, provisional=tuple(provisional))
 
 
 def standings_from_text(text: str, min_games: int = MIN_GAMES) -> Leaderboard:
