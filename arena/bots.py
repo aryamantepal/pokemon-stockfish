@@ -154,14 +154,3 @@ def canonical_agent_spec(spec: str) -> str:
     if base in BOT_AGENTS and (suffix == "" or suffix.isdigit()):
         return BOT_AGENTS[base]
     return spec
-
-
-def merge_result_logs(parts: list[str]) -> str:
-    """Concatenate per-copy JSONL texts the way the front page does.
-
-    ``deploy/site/index.html`` fetches each copy's file and runs ``parts.join('\\n')``
-    before the existing per-line parse. A missing file contributes an empty
-    string; the blank line that creates is skipped by that parse, so every
-    finished battle still counts toward the same bot.
-    """
-    return "\n".join(parts)

@@ -8,7 +8,7 @@ applying the same rules as ``standings``. Nothing is rewritten: blank lines, bro
 rows this module does not understand are skipped, so a file already on disk
 still loads.
 
-A game is a finished battle with a winner. Ties are not games — they have no
+A game is a finished battle with a winner. Ties are not games. They have no
 winner, so they count toward neither the win rate nor the minimum. The
 challenger won when the bot's ``outcome`` is ``"lost"``. Agents and everyone
 else are separate boards. An agent is a name whose letters and digits end in
@@ -43,11 +43,6 @@ from arena.bots import is_hosted_username, to_id
 MIN_GAMES = 20
 
 
-def challenger_id(name: str) -> str:
-    """Lowercase letters and digits, matching the front page's ``toId``."""
-    return to_id(name)
-
-
 def is_agent(name: str) -> bool:
     """True for the agents board.
 
@@ -56,7 +51,7 @@ def is_agent(name: str) -> bool:
     ``Botany`` and ``Red`` are people. Numbered copies of someone else's bot
     (``AshBot2``) are people: the suffix has to be the end of the name.
     """
-    ident = challenger_id(name)
+    ident = to_id(name)
     return ident.endswith("bot") or ident.endswith("agent") or is_hosted_username(name)
 
 
@@ -116,13 +111,11 @@ def load_copy_results(paths: Iterable[str | Path]) -> list[dict[str, Any]]:
     (``parts.join('\\n')`` in ``deploy/site/index.html``) before parsing, and
     that joined text is what ``rankResults`` ranks.
     """
-    from arena.bots import merge_result_logs
-
     parts: list[str] = []
     for path in paths:
         file = Path(path)
         parts.append(file.read_text(encoding="utf-8") if file.is_file() else "")
-    return parse_results(merge_result_logs(parts))
+    return parse_results("\n".join(parts))
 
 
 def standings(records: Iterable[Mapping[str, Any]], min_games: int = MIN_GAMES) -> Leaderboard:
@@ -145,7 +138,7 @@ def standings(records: Iterable[Mapping[str, Any]], min_games: int = MIN_GAMES) 
         outcome = record.get("outcome")
         if not isinstance(opponent, str) or outcome not in ("won", "lost"):
             continue
-        ident = challenger_id(opponent)
+        ident = to_id(opponent)
         if not ident:
             continue
         battles += 1
