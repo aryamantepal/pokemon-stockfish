@@ -12,6 +12,12 @@ long-timer copies (``MewtwoLong``) take ``gen9randombattlelongtimer``, whose
 clock suits agents that call an LLM every turn. ``VARIANTS`` is the single source
 for the usernames, the agent lookup, the roster and the format a copy serves.
 
+Each bot also has a variant that accepts only another battle format. The
+long-timer copies (``MewtwoLong``) take ``gen9randombattlelongtimer``, whose
+clock suits agents that call an LLM every turn. ``VARIANTS`` is the one table:
+the usernames, the agent lookup, the roster and the format a copy serves all
+come from it.
+
 The names are Pokémon, weakest to strongest, so a reader can guess how the bot
 plays and how hard it is to beat. The last name is the boss the leaderboard
 ranks against. CLI ids (``random``, ``v1-search``, ...) are unchanged.
