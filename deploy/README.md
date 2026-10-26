@@ -98,7 +98,10 @@ Run the same `deploy/push.sh` command. It copies this checkout (not GitHub: the 
 ssh -i ~/.ssh/lightsail-us-east-1.pem ubuntu@<static IP>
 systemctl status showdown 'arena-bot@*'
 journalctl -u 'arena-bot@*' -f      # battle results
+journalctl -u 'arena-bot@Mewtwo*' | grep exceeded   # missed deadlines, with battle and turn
 ```
+
+Each results line also records the bot's missed 500 ms deadlines in that battle (`timeouts`; each one played a random legal move) and its slowest decision (`max_decision_ms`). Lines written before these fields existed don't have them.
 
 ## Tear down
 

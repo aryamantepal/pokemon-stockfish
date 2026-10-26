@@ -95,6 +95,25 @@ def test_timeout_plays_random_legal_move_before_forfeit():
     assert act in state.get_legal_actions()
 
 
+def test_missed_deadlines_are_kept_per_battle(caplog):
+    class Slow(BaseAgent):
+        def choose_action(self, state):
+            time.sleep(0.05 if state.battle_id == "slow" else 0)
+            return Action.create_move("struggle")
+
+    timed = TimedAgentWrapper(Slow("Slow"), timeout_seconds=0.02, max_consecutive_timeouts=10)
+    with caplog.at_level("WARNING"):
+        timed.choose_action(BattleState("slow", 7, None, [], None, [], None))
+    time.sleep(0.05)  # let the abandoned call finish, or the next decision waits on it and misses too
+    timed.choose_action(BattleState("fast", 1, None, [], None, [], None))
+    assert "in slow, turn 7" in caplog.text
+    slow = timed.pop_battle_clock("slow")
+    assert slow["timeouts"] == 1 and slow["max_decision_ms"] >= 20
+    assert timed.pop_battle_clock("fast")["timeouts"] == 0
+    assert timed.battle_clocks == {}
+    assert timed.pop_battle_clock("never-played") == {"timeouts": 0, "max_decision_ms": 0.0}
+
+
 def test_forfeit_raised_after_consecutive_timeouts():
     class Slow(BaseAgent):
         def choose_action(self, state):

@@ -19,6 +19,14 @@ def test_result_record():
     assert (tied["outcome"], tied["opponent"]) == ("tied", "?")
 
 
+def test_result_record_has_the_battle_clock():
+    record = serve.result_record(battle(True, False), "Bot", {"timeouts": 2, "max_decision_ms": 512.4})
+    assert (record["timeouts"], record["max_decision_ms"]) == (2, 512)
+    assert serve.describe_result(record) == "Bot won vs Ash in 12 turns (battle-x-1), 2 missed deadlines"
+    unknown = serve.result_record(battle(True, False), "Bot")
+    assert (unknown["timeouts"], unknown["max_decision_ms"]) == (0, 0)
+
+
 def test_describe_result():
     record = serve.result_record(battle(True, False), "Bot")
     assert serve.describe_result(record) == "Bot won vs Ash in 12 turns (battle-x-1)"

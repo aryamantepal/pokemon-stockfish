@@ -5,7 +5,8 @@
 Humans challenge it from a Showdown client connected to the server; other bots
 challenge it with poke-env (see examples/challenge_bot.py). Battles run one at a
 time under the benchmark's deadline/forfeit policy. With ``--results FILE`` each
-finished battle is appended to FILE as one JSON line. The hosted front page
+finished battle is appended to FILE as one JSON line, with the agent's missed
+deadlines and slowest decision for that battle. The hosted front page
 and ``arena.leaderboard`` read these lines as they are (``opponent`` and
 ``outcome``); leave that shape alone so files already on disk keep loading.
 A username like ``Mewtwo2`` is another copy of Mewtwo (see ``arena.bots``);
@@ -35,8 +36,10 @@ logger = logging.getLogger(__name__)
 ACCEPT_TIMEOUT_SECONDS = 10.0
 
 
-def result_record(battle: Any, username: str) -> dict:
-    """A finished battle from the served agent's point of view."""
+def result_record(battle: Any, username: str, clock: Optional[dict] = None) -> dict:
+    """A finished battle from the served agent's point of view. ``clock`` is the agent's
+    missed deadlines and slowest decision in it (``TimedAgentWrapper.pop_battle_clock``)."""
+    clock = clock or {"timeouts": 0, "max_decision_ms": 0.0}
     return {
         "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "bot": username,
@@ -44,12 +47,17 @@ def result_record(battle: Any, username: str) -> dict:
         "outcome": "won" if battle.won else "lost" if battle.lost else "tied",
         "turns": battle.turn,
         "battle": battle.battle_tag,
+        "timeouts": int(clock["timeouts"]),
+        "max_decision_ms": round(clock["max_decision_ms"]),
     }
 
 
 def describe_result(record: dict) -> str:
     """One log line for a result record."""
-    return f"{record['bot']} {record['outcome']} vs {record['opponent']} in {record['turns']} turns ({record['battle']})"
+    line = f"{record['bot']} {record['outcome']} vs {record['opponent']} in {record['turns']} turns ({record['battle']})"
+    if record.get("timeouts"):
+        line += f", {record['timeouts']} missed deadlines"
+    return line
 
 
 async def _accept_loop(player: Any, username: str, max_battles: Optional[int], results: Optional[str]) -> None:
@@ -77,7 +85,7 @@ async def _accept_loop(player: Any, username: str, max_battles: Optional[int], r
             if not battle.finished or battle.battle_tag in recorded:
                 continue  # e.g. a late-starting challenge we'd given up on
             recorded.add(battle.battle_tag)
-            record = result_record(battle, username)
+            record = result_record(battle, username, player.outer.timed.pop_battle_clock(battle.battle_tag))
             logger.info(describe_result(record))
             if results:
                 try:

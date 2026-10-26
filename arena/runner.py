@@ -11,7 +11,7 @@ import threading
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from tabulate import tabulate
 
@@ -66,6 +66,9 @@ class TimedAgentWrapper(BaseAgent):
     Python threads cannot be killed, so a runaway call keeps running in the
     background. The next call first waits (within its own deadline) for the old
     one to finish; if it is still running, that turn also counts as a timeout.
+
+    ``battle_clocks`` keeps each battle's missed deadlines and slowest decision, by battle id;
+    ``pop_battle_clock`` takes one out once the battle is recorded.
     """
 
     def __init__(
@@ -87,6 +90,7 @@ class TimedAgentWrapper(BaseAgent):
         self.error_count: int = 0
         self.forfeit_count: int = 0
         self.consecutive_timeouts: int = 0
+        self.battle_clocks: Dict[str, Dict[str, float]] = {}
         self._inflight: Optional[threading.Thread] = None
         self._inflight_started: float = 0.0
 
@@ -152,17 +156,23 @@ class TimedAgentWrapper(BaseAgent):
         finished, action = self._call_with_deadline(
             self.agent.choose_action, agent_state, timeout=self.timeout_seconds
         )
-        self.latencies_ms.append((time.perf_counter() - start) * 1000.0)
+        latency_ms = (time.perf_counter() - start) * 1000.0
+        self.latencies_ms.append(latency_ms)
+        clock = self.battle_clocks.setdefault(state.battle_id, {"timeouts": 0, "max_decision_ms": 0.0})
+        clock["max_decision_ms"] = max(clock["max_decision_ms"], latency_ms)
 
         legal = state.get_legal_actions()
 
         if not finished:
             self.timeout_count += 1
             self.consecutive_timeouts += 1
+            clock["timeouts"] += 1
             logger.warning(
-                "Agent %s exceeded %.0fms budget (%d consecutive). Playing a random legal move.",
+                "Agent %s exceeded %.0fms budget in %s, turn %d (%d consecutive). Playing a random legal move.",
                 self.name,
                 self.timeout_seconds * 1000.0,
+                state.battle_id,
+                state.turn_number,
                 self.consecutive_timeouts,
             )
             if self.consecutive_timeouts >= self.max_consecutive_timeouts:
@@ -174,6 +184,10 @@ class TimedAgentWrapper(BaseAgent):
             return self.rng.choice(legal) if legal else Action.create_move("struggle")
 
         return action
+
+    def pop_battle_clock(self, battle_id: str) -> Dict[str, float]:
+        """A battle's missed deadlines and slowest decision (ms), forgotten afterwards."""
+        return self.battle_clocks.pop(battle_id, {"timeouts": 0, "max_decision_ms": 0.0})
 
 
 def load_agent_from_path(agent_path_or_keyword: str) -> BaseAgent:
