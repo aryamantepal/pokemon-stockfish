@@ -52,20 +52,25 @@ systemctl daemon-reload
 systemctl enable showdown
 systemctl restart showdown
 # shellcheck disable=SC1091
-source deploy/arena.env
+set -a; source deploy/arena.env; set +a
 ARENA_INSTANCES="${ARENA_INSTANCES:-1}"
 if ! [[ "$ARENA_INSTANCES" =~ ^[1-9][0-9]*$ ]]; then
   echo "ARENA_INSTANCES must be a positive integer, got: $ARENA_INSTANCES" >&2
   exit 1
 fi
+ARENA_LONG_TIMER_INSTANCES="${ARENA_LONG_TIMER_INSTANCES:-0}"
+if ! [[ "$ARENA_LONG_TIMER_INSTANCES" =~ ^[0-9]+$ ]]; then
+  echo "ARENA_LONG_TIMER_INSTANCES must be 0 or a positive integer, got: $ARENA_LONG_TIMER_INSTANCES" >&2
+  exit 1
+fi
 # arena/bots.py is loaded by path so this does not depend on the package init.
-units_text="$(.venv/bin/python - "$ARENA_BOTS" "$ARENA_INSTANCES" <<'PY'
+units_text="$(.venv/bin/python - <<'PY'
 import importlib.util
-import sys
+import os
 spec = importlib.util.spec_from_file_location("arena_bots", "arena/bots.py")
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
-print("\n".join(mod.expand_roster(sys.argv[1].split(), int(sys.argv[2]))))
+print("\n".join(mod.roster_from_env(os.environ)))
 PY
 )"
 ARENA_UNITS=()

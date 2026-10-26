@@ -76,9 +76,15 @@ function limitsFromEnv(env) {
 	};
 }
 
+// Every bot also runs under its name plus each suffix (MewtwoLong), as in
+// VARIANTS in arena/bots.py. Digits on the end are covered by isReserved.
 function reservedSet(env) {
 	const source = env || {};
-	const names = new Set(parseList(source.ARENA_BOTS));
+	const bots = parseList(source.ARENA_BOTS);
+	const names = new Set(bots);
+	for (const suffix of parseList(source.ARENA_VARIANT_SUFFIXES)) {
+		for (const bot of bots) names.add(bot + suffix);
+	}
 	const extra = Object.prototype.hasOwnProperty.call(source, 'ARENA_RESERVED_NAMES') ?
 		parseList(source.ARENA_RESERVED_NAMES) :
 		DEFAULT_RESERVED;

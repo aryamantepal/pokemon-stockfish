@@ -112,6 +112,15 @@ function testEnvParsing() {
 	assert.strictEqual(onlyBots.filterName('Mewtwo', '203.0.113.5'), '');
 	assert.strictEqual(onlyBots.filterName('Mewtwo', ''), 'Mewtwo');
 	assert.strictEqual(onlyBots.filterName('Mewtwo2', '203.0.113.5'), '');
+
+	const variants = createGuard({ARENA_BOTS: 'Mewtwo Magikarp', ARENA_VARIANT_SUFFIXES: 'Long', ARENA_RESERVED_NAMES: ''});
+	assert.deepStrictEqual([...variants.reserved].sort(), ['magikarp', 'magikarplong', 'mewtwo', 'mewtwolong']);
+	for (const name of ['MewtwoLong', 'mewtwo long', 'MagikarpLong2']) {
+		assert.strictEqual(variants.filterName(name, '203.0.113.5'), '', name);
+		assert.strictEqual(variants.filterName(name, ''), name, name);
+	}
+	assert.strictEqual(variants.filterName('Long', '203.0.113.5'), 'Long');
+	assert.strictEqual(onlyBots.filterName('MewtwoLong', '203.0.113.5'), 'MewtwoLong');
 }
 
 function testArenaEnvMatchesDefaults() {
@@ -120,7 +129,12 @@ function testArenaEnvMatchesDefaults() {
 	assert.deepStrictEqual(parseList(env.ARENA_RESERVED_NAMES).sort(), [...DEFAULT_RESERVED].sort());
 	const bots = ['magikarp', 'rampardos', 'alakazam', 'mewtwo'];
 	assert.deepStrictEqual(parseList(env.ARENA_BOTS), bots);
+	assert.deepStrictEqual(parseList(env.ARENA_VARIANT_SUFFIXES), ['long']);
 	const guard = createGuard(env);
+	for (const bot of bots.map(b => b + 'long')) {
+		assert.strictEqual(guard.filterName(bot + '2', '198.51.100.8'), '', bot + '2');
+		assert.strictEqual(guard.filterName(bot, '127.0.0.1'), bot, bot);
+	}
 	for (const bot of bots) {
 		assert.strictEqual(guard.reserved.has(bot), true, bot);
 		assert.strictEqual(guard.filterName(bot, '198.51.100.8'), '', bot);
