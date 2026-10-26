@@ -9,12 +9,12 @@ def test_type_neutral():
 def test_type_super_effective():
     assert get_type_multiplier("water", ("fire",)) == 2.0
     assert get_type_multiplier("electric", ("water",)) == 2.0
-    assert get_type_multiplier("ice", ("dragon", "flying")) == 4.0  # 4x weakness
+    assert get_type_multiplier("ice", ("dragon", "flying")) == 4.0
 
 
 def test_type_resisted():
     assert get_type_multiplier("fire", ("water",)) == 0.5
-    assert get_type_multiplier("grass", ("fire", "flying")) == 0.25  # 0.25x double resist
+    assert get_type_multiplier("grass", ("fire", "flying")) == 0.25
 
 
 def test_type_immunity():

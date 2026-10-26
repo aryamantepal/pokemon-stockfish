@@ -96,7 +96,6 @@ function isReserved(name, reserved) {
 	const id = toId(name);
 	if (!id) return false;
 	if (reserved.has(id)) return true;
-	// "Mewtwo2" / "aryamantepal99": the name plus trailing digits.
 	const base = id.replace(/[0-9]+$/, '');
 	return base !== id && base.length > 0 && reserved.has(base);
 }

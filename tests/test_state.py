@@ -66,7 +66,6 @@ def test_battle_state_legal_actions_forced_switch():
 
 def test_struggle_fallback_when_out_of_pp():
     p1 = create_dummy_pokemon("Charizard", ("fire", "flying"), hp=100)
-    # Drain all PP
     for m in p1.moves:
         m.current_pp = 0
 
@@ -74,7 +73,7 @@ def test_struggle_fallback_when_out_of_pp():
         battle_id="b3",
         turn_number=3,
         active_pokemon=p1,
-        team=[p1],  # No bench to switch to
+        team=[p1],
         opponent_active=create_dummy_pokemon("Venusaur", ("grass", "poison")),
         opponent_revealed_team=[],
         field=BattleField(),

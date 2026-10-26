@@ -58,7 +58,6 @@ def test_seed_exact_reproducibility():
     res_a = eng_a.step(s1_a, s2_a, act1, act2)
     res_b = eng_b.step(s1_b, s2_b, act1, act2)
 
-    # Identical HP results
     assert res_a.state1.active_pokemon.current_hp == res_b.state1.active_pokemon.current_hp
     assert res_a.state2.active_pokemon.current_hp == res_b.state2.active_pokemon.current_hp
 
@@ -74,7 +73,6 @@ def test_input_states_not_mutated():
     eng = DeterministicEngine(seed=123)
     eng.step(s1, s2, Action.create_move("flamethrower"), Action.create_move("flamethrower"))
 
-    # Original states remain completely untouched
     assert s1.active_pokemon.current_hp == orig_hp1
     assert s2.active_pokemon.current_hp == orig_hp2
 
@@ -89,7 +87,7 @@ def test_speed_priority():
 
     # FastMon attacked first, knocked out FragileSlowMon before it could attack
     assert res.state2.active_pokemon.is_fainted is True
-    assert res.state1.active_pokemon.current_hp == 100  # Took no damage
+    assert res.state1.active_pokemon.current_hp == 100
     assert res.winner == "p1"
 
 

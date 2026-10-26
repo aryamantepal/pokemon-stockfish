@@ -11,7 +11,6 @@ if ! command -v caddy >/dev/null || ! command -v node >/dev/null; then
   # Showdown needs Node >= 22.18; Ubuntu's own package is older
   curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
   apt-get install -y nodejs
-  # Caddy, from its official apt repository
   curl -fsSL https://dl.cloudsmith.io/public/caddy/stable/gpg.key | gpg --dearmor --yes -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
   curl -fsSL https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt > /etc/apt/sources.list.d/caddy-stable.list
   apt-get update
