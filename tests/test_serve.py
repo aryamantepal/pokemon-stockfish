@@ -1,6 +1,8 @@
+import logging
 from types import SimpleNamespace
 
 import pytest
+from poke_env.battle import Battle
 
 from arena import serve
 
@@ -29,6 +31,60 @@ def test_result_record_has_the_battle_clock():
     assert serve.describe_result(record) == "Bot lost vs Ash in 12 turns (battle-x-1), 1 missed deadline, forfeited"
     unknown = serve.result_record(battle(True, False), "Bot")
     assert (unknown["timeouts"], unknown["random_moves"], unknown["max_decision_ms"], unknown["forfeited"]) == (0, 0, 0, False)
+
+
+def finished_battle(tag="battle-gen9randombattle-42", opponent="Ash"):
+    log = [
+        ["", "player", "p1", "Alakazam", "1"],
+        ["", "player", "p2", opponent, "2"],
+        ["", "c", opponent, "hello there"],
+        ["", "c:", "1700000000", opponent, "hello again"],
+        ["", "chat", opponent, "old style"],
+        ["", "raw", "<b>raw</b>"],
+        ["", "html", "<i>html</i>"],
+        ["", "uhtml", "box", "<u>x</u>"],
+        ["", "move", "p1a: Alakazam", "Psychic", "p2a: Pikachu"],
+        ["", "win", "Alakazam"],
+    ]
+    battle = Battle(tag, "Alakazam", logging.getLogger("test"), gen=9)
+    battle._replay_data = log
+    battle._opponent_username = opponent
+    return battle
+
+
+def test_result_record_has_the_replay_only_when_there_is_one():
+    plain = serve.result_record(battle(True, False), "Bot")
+    assert "replay" not in plain
+    record = serve.result_record(battle(True, False), "Bot", replay="/replays/battle-x-1.html")
+    assert record.pop("replay") == "/replays/battle-x-1.html"
+    assert record.keys() == plain.keys()
+
+
+def test_write_replay_saves_a_page_without_player_text(tmp_path):
+    played = finished_battle()
+    url = serve.write_replay(played, str(tmp_path))
+    assert url == "/replays/battle-gen9randombattle-42.html"
+    page = (tmp_path / "battle-gen9randombattle-42.html").read_text(encoding="utf-8")
+    assert "|move|p1a: Alakazam|Psychic|p2a: Pikachu" in page and "|win|Alakazam" in page
+    for text in ("|c|", "|c:|", "|chat|", "|raw|", "|html|", "|uhtml|", "hello", "old style", "<b>raw"):
+        assert text not in page
+    assert len(played._replay_data) == 10  # the battle keeps its own log
+
+
+def test_write_replay_leaves_markup_in_names_out_of_the_page(tmp_path):
+    played = finished_battle(opponent="<script>alert(1)//")
+    played._replay_data[1][3] = "<script>alert(1)//"
+    serve.write_replay(played, str(tmp_path))
+    page = (tmp_path / "battle-gen9randombattle-42.html").read_text(encoding="utf-8")
+    assert "<script>alert" not in page and page.count("scriptalert(1)//") == 2  # header and log
+    assert played.opponent_username == "<script>alert(1)//"
+
+
+@pytest.mark.parametrize("tag", ["../evil", "battle/x", "Battle-X", "battle x", "", "battle-x\n.html"])
+def test_write_replay_refuses_unsafe_names(tmp_path, tag):
+    with pytest.raises(ValueError):
+        serve.write_replay(finished_battle(tag=tag), str(tmp_path))
+    assert list(tmp_path.iterdir()) == []
 
 
 def test_describe_result():
