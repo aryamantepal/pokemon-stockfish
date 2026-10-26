@@ -5,8 +5,8 @@
 Humans challenge it from a Showdown client connected to the server; other bots
 challenge it with poke-env (see examples/challenge_bot.py). Battles run one at a
 time under the benchmark's deadline/forfeit policy. With ``--results FILE`` each
-finished battle is appended to FILE as one JSON line, with the agent's missed
-deadlines and slowest decision for that battle. The hosted front page
+finished battle is appended to FILE as one JSON line, with the agent's clock
+record for that battle (``arena.runner.new_battle_clock``). The hosted front page
 and ``arena.leaderboard`` read these lines as they are (``opponent`` and
 ``outcome``); leave that shape alone so files already on disk keep loading.
 A username like ``Mewtwo2`` is another copy of Mewtwo (see ``arena.bots``);
@@ -25,7 +25,7 @@ from datetime import datetime, timezone
 from typing import Any, List, Optional
 
 from arena.bots import canonical_agent_spec
-from arena.runner import is_fixed_team_format, load_agent_from_path, load_team, showdown_username
+from arena.runner import is_fixed_team_format, load_agent_from_path, load_team, new_battle_clock, showdown_username
 from arena.server import parse_server_address, server_configuration
 from pkmn_engine.agent import BaseAgent, PokeEnvAgentAdapter
 
@@ -38,8 +38,8 @@ ACCEPT_TIMEOUT_SECONDS = 10.0
 
 def result_record(battle: Any, username: str, clock: Optional[dict] = None) -> dict:
     """A finished battle from the served agent's point of view. ``clock`` is the agent's
-    missed deadlines and slowest decision in it (``TimedAgentWrapper.pop_battle_clock``)."""
-    clock = clock or {"timeouts": 0, "max_decision_ms": 0.0}
+    record of it (``TimedAgentWrapper.pop_battle_clock``)."""
+    clock = clock or new_battle_clock()
     return {
         "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "bot": username,
@@ -47,16 +47,23 @@ def result_record(battle: Any, username: str, clock: Optional[dict] = None) -> d
         "outcome": "won" if battle.won else "lost" if battle.lost else "tied",
         "turns": battle.turn,
         "battle": battle.battle_tag,
-        "timeouts": int(clock["timeouts"]),
+        "timeouts": clock["timeouts"],
+        "random_moves": clock["random_moves"],
         "max_decision_ms": round(clock["max_decision_ms"]),
+        "forfeited": clock["forfeited"],
     }
 
 
 def describe_result(record: dict) -> str:
     """One log line for a result record."""
     line = f"{record['bot']} {record['outcome']} vs {record['opponent']} in {record['turns']} turns ({record['battle']})"
-    if record.get("timeouts"):
-        line += f", {record['timeouts']} missed deadlines"
+    timeouts, others = record.get("timeouts", 0), record.get("random_moves", 0) - record.get("timeouts", 0)
+    if timeouts:
+        line += f", {timeouts} missed deadline{'s' if timeouts != 1 else ''}"
+    if others > 0:
+        line += f", {others} other random move{'s' if others != 1 else ''}"
+    if record.get("forfeited"):
+        line += ", forfeited"
     return line
 
 
@@ -95,6 +102,8 @@ async def _accept_loop(player: Any, username: str, max_battles: Optional[int], r
                     logger.error("Couldn't record the result in %s: %s", results, e)
         if all(battle.finished for battle in player.battles.values()):
             player.reset_battles()  # a long-running server shouldn't keep every past battle
+            # Also drops a clock that a decision still running at the end of its battle re-created
+            player.outer.timed.battle_clocks.clear()
             recorded.clear()
 
 

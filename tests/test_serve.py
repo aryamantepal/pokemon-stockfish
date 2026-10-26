@@ -20,11 +20,15 @@ def test_result_record():
 
 
 def test_result_record_has_the_battle_clock():
-    record = serve.result_record(battle(True, False), "Bot", {"timeouts": 2, "max_decision_ms": 512.4})
-    assert (record["timeouts"], record["max_decision_ms"]) == (2, 512)
-    assert serve.describe_result(record) == "Bot won vs Ash in 12 turns (battle-x-1), 2 missed deadlines"
+    clock = {"timeouts": 2, "random_moves": 3, "max_decision_ms": 512.4, "forfeited": False}
+    record = serve.result_record(battle(True, False), "Bot", clock)
+    assert (record["timeouts"], record["random_moves"], record["max_decision_ms"]) == (2, 3, 512)
+    assert serve.describe_result(record) == "Bot won vs Ash in 12 turns (battle-x-1), 2 missed deadlines, 1 other random move"
+    clock.update(timeouts=1, random_moves=1, forfeited=True)
+    record = serve.result_record(battle(False, True), "Bot", clock)
+    assert serve.describe_result(record) == "Bot lost vs Ash in 12 turns (battle-x-1), 1 missed deadline, forfeited"
     unknown = serve.result_record(battle(True, False), "Bot")
-    assert (unknown["timeouts"], unknown["max_decision_ms"]) == (0, 0)
+    assert (unknown["timeouts"], unknown["random_moves"], unknown["max_decision_ms"], unknown["forfeited"]) == (0, 0, 0, False)
 
 
 def test_describe_result():

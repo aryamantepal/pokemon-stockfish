@@ -104,7 +104,11 @@ class PokeEnvAgentAdapter:
         order = self.action_to_order(action, battle)
         if order is None:
             self.invalid_action_count += 1
-            logger.warning("Agent %s chose %r, which is not legal here; playing a random move.", self.agent.name, action)
+            self.timed.note_random_move(battle.battle_tag)
+            logger.warning(
+                "Agent %s chose %r in %s, turn %d, which is not legal here; playing a random move.",
+                self.agent.name, action, battle.battle_tag, battle.turn,
+            )
             legal = state.get_legal_actions()
             order = self.action_to_order(self.timed.rng.choice(legal), battle) if legal else None
         return order if order is not None else Player.choose_default_move()

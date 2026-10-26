@@ -3,7 +3,7 @@ import time
 
 from agents.max_power.agent import MaxPowerBot
 from agents.v0_heuristic.agent import HeuristicBot
-from arena.runner import TimedAgentWrapper, run_tournament
+from arena.runner import TimedAgentWrapper, new_battle_clock, run_tournament
 from arena.sim import AgentForfeit, BattleSimulator
 from pkmn_engine.action import Action
 from pkmn_engine.agent import BaseAgent
@@ -98,20 +98,25 @@ def test_timeout_plays_random_legal_move_before_forfeit():
 def test_missed_deadlines_are_kept_per_battle(caplog):
     class Slow(BaseAgent):
         def choose_action(self, state):
-            time.sleep(0.05 if state.battle_id == "slow" else 0)
-            return Action.create_move("struggle")
+            if state.battle_id == "slow":
+                time.sleep(0.3)
+            return None if state.battle_id == "none" else Action.create_move("struggle")
 
-    timed = TimedAgentWrapper(Slow("Slow"), timeout_seconds=0.02, max_consecutive_timeouts=10)
+    timed = TimedAgentWrapper(Slow("Slow"), timeout_seconds=0.1, max_consecutive_timeouts=10)
     with caplog.at_level("WARNING"):
         timed.choose_action(BattleState("slow", 7, None, [], None, [], None))
-    time.sleep(0.05)  # let the abandoned call finish, or the next decision waits on it and misses too
+        time.sleep(0.4)  # let the abandoned call finish, or the next decision waits on it and misses too
+        timed.choose_action(BattleState("none", 2, None, [], None, [], None))
     timed.choose_action(BattleState("fast", 1, None, [], None, [], None))
-    assert "in slow, turn 7" in caplog.text
+    timed.note_random_move("fast")  # e.g. the adapter replaced an illegal choice
+    assert "in slow, turn 7" in caplog.text and "no action in none, turn 2" in caplog.text
     slow = timed.pop_battle_clock("slow")
-    assert slow["timeouts"] == 1 and slow["max_decision_ms"] >= 20
+    assert (slow["timeouts"], slow["random_moves"], slow["forfeited"]) == (1, 1, False)
+    assert slow["max_decision_ms"] >= 100
+    assert (timed.pop_battle_clock("none")["timeouts"], timed.battle_clocks["fast"]["random_moves"]) == (0, 1)
     assert timed.pop_battle_clock("fast")["timeouts"] == 0
     assert timed.battle_clocks == {}
-    assert timed.pop_battle_clock("never-played") == {"timeouts": 0, "max_decision_ms": 0.0}
+    assert timed.pop_battle_clock("never-played") == new_battle_clock()
 
 
 def test_forfeit_raised_after_consecutive_timeouts():
@@ -128,6 +133,7 @@ def test_forfeit_raised_after_consecutive_timeouts():
         raise AssertionError("expected forfeit")
     except AgentForfeit as e:
         assert e.agent is timed
+    assert timed.pop_battle_clock("b")["forfeited"]
 
 
 def test_agent_cannot_mutate_live_battle_state():

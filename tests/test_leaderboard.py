@@ -139,8 +139,8 @@ def test_ties_and_junk_lines_do_not_count(tmp_path):
 
 
 def test_existing_serve_records_still_load(tmp_path):
-    """The on-disk shape is result_record: time, bot, opponent, outcome, turns, battle, timeouts,
-    max_decision_ms. Lines written before the last two were added load too."""
+    """The on-disk shape is result_record: time, bot, opponent, outcome, turns, battle, and the
+    clock fields. Lines written before the clock fields were added load too."""
     from types import SimpleNamespace
 
     def battle(won, lost, opponent):
@@ -157,8 +157,9 @@ def test_existing_serve_records_still_load(tmp_path):
     assert list(board.agents) == list(standings(wins + losses + [tie]).agents)
     standing = board.agents[0]
     assert (standing.name, standing.wins, standing.games) == ("AshBot", 12, 20)
-    assert set(wins[0]) == {"time", "bot", "opponent", "outcome", "turns", "battle", "timeouts", "max_decision_ms"}
-    older = [{k: v for k, v in row.items() if k not in ("timeouts", "max_decision_ms")} for row in wins + losses + [tie]]
+    clock = {"timeouts", "random_moves", "max_decision_ms", "forfeited"}
+    assert set(wins[0]) == {"time", "bot", "opponent", "outcome", "turns", "battle", *clock}
+    older = [{k: v for k, v in row.items() if k not in clock} for row in wins + losses + [tie]]
     path.write_text("".join(json.dumps(row) + "\n" for row in older), encoding="utf-8")
     assert list(standings(load_results(path)).agents) == list(board.agents)
     assert board.battles == 20  # the tie in the file is not a game
