@@ -23,6 +23,7 @@ from arena.bots import (
 )
 from arena.leaderboard import is_agent
 from arena.runner import load_agent_from_path
+from test_leaderboard import _page_ranking_source
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -154,27 +155,27 @@ def test_public_pages_list_the_configured_names():
     roster = configured_roster()
     html = (ROOT / "deploy" / "site" / "index.html").read_text()
     prompt = (ROOT / "deploy" / "site" / "prompt.md").read_text()
-    marker = re.search(r"<!-- roster: (.+?) -->", html)
-    assert marker is not None
-    assert marker.group(1).split() == roster
-    visible_html = re.sub(r"<!--.*?-->", "", html, flags=re.S)
+    page_bots = json.loads(_node_eval(_page_ranking_source(), "JSON.stringify(BOTS)"))
+    assert [name for bot in page_bots for name in bot["copies"]] == roster
+    assert [bot["name"] for bot in page_bots] == [name for name, _spec in HOSTED_BOTS]
+    boss = boss_username()
+    assert boss == "Mewtwo" and page_bots[-1]["name"] == boss
+    assert "var selected = BOTS[BOTS.length - 1].name;" in html
+    assert json.loads(_node_eval(_page_ranking_source(), "JSON.stringify(ARENA_BOTS)")) == list(BOT_AGENTS)
+    visible_html = re.sub(r"<!--.*?-->|<script>.*?</script>", "", html, flags=re.S)
     visible_prompt = re.sub(r"<!--.*?-->", "", prompt, flags=re.S)
     for name in roster:
         assert name in visible_html
         assert name in visible_prompt
-    copies = re.search(r"var BOSS_COPIES = (\[.*?\]);", html)
-    assert copies is not None
-    boss = boss_username()
-    assert boss == "Mewtwo"
-    assert f"var BOSS = '{boss}';" in html
-    assert f"AGENTS VS {boss}" in html and f"PEOPLE VS {boss}" in html
-    boss_copies = [n for n in roster if n == boss or (n.startswith(boss) and n[len(boss):].isdigit())]
-    assert json.loads(copies.group(1).replace("'", '"')) == boss_copies
-    listed = re.search(r"var ARENA_BOTS = (\[.*?\]);", html)
-    assert listed is not None
-    assert json.loads(listed.group(1).replace("'", '"')) == list(BOT_AGENTS)
-    # The join is the whole merge; the ranking callback is left for the leaderboard work.
     assert "parts.join('\\n')" in html
+
+
+def _node_eval(source: str, expression: str) -> str:
+    proc = subprocess.run(
+        ["node", "-e", source + f"\nprocess.stdout.write(String({expression}));"],
+        capture_output=True, text=True, check=False)
+    assert proc.returncode == 0, proc.stderr
+    return proc.stdout
 
 
 def _node_guard(env: dict, script: str) -> subprocess.CompletedProcess:

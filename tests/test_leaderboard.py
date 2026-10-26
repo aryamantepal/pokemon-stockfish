@@ -57,11 +57,9 @@ def test_page_script_parses(tmp_path):
 
 def test_page_ranks_with_wins_games_and_win_rate():
     html = SITE.read_text(encoding="utf-8")
-    boss = boss_username()
-    assert boss == "Mewtwo"
-    assert f"AGENTS VS {boss}" in html
-    assert f"PEOPLE VS {boss}" in html
-    assert "rankResults(text, MIN_GAMES)" in html
+    assert "'AGENTS VS ' + selected" in html
+    assert "'PEOPLE VS ' + selected" in html
+    assert "rankResults(records.filter(" in html
     assert "['wins', 'num'], ['games', 'num'], ['win%', 'num']" in html
     assert "THAT BEAT" not in html
     assert "W-L" not in html
@@ -202,7 +200,26 @@ def test_games_split_across_copies_count_toward_the_minimum(tmp_path):
 
 def test_empty_file_has_no_rate():
     board = standings_from_text("")
-    assert (board.agents, board.people, board.battles, board.boss_win_rate) == ((), (), 0, None)
+    assert (board.agents, board.people, board.provisional, board.battles, board.boss_win_rate) == ((), (), (), 0, None)
+
+
+def test_challengers_below_the_cutoff_are_listed_as_provisional():
+    rows = (
+        results("RankedBot", wins=MIN_GAMES)
+        + results("Few", wins=1, losses=2)                      # 3 games
+        + results("Most", wins=5, losses=14)                    # 19 games, one short
+        + results("Ada", wins=2, losses=1)                      # 3 games, ahead of Few by name
+        + results("zed", losses=1)                              # first game, no wins
+        + results("OnlyTies", ties=30)                          # no finished game, not listed
+        + results("few", wins=1)                                # same name as Few: one row, 4 games
+    )
+    board = standings(rows)
+    assert names(board.agents) == ["RankedBot"] and board.people == ()
+    assert [(s.name, s.wins, s.games) for s in board.provisional] == [
+        ("Most", 5, 19), ("Few", 2, 4), ("Ada", 2, 3), ("zed", 0, 1)]
+    assert MIN_GAMES - board.provisional[0].games == 1
+    assert standings(results("Few", wins=2, losses=2), min_games=4).provisional == ()
+    assert board.battles == MIN_GAMES + 3 + 19 + 3 + 1 + 1
 
 
 def test_min_games_below_one_is_rejected():
@@ -229,7 +246,7 @@ const fs = require('fs');
 const cases = JSON.parse(fs.readFileSync(0, 'utf8'));
 const out = cases.map(function (c) {
   return {
-    board: rankResults(c.text, c.minGames),
+    board: rankResults(parseResults(c.text), c.minGames),
     rates: c.rates.map(function (r) { return formatWinRate(r.wins, r.games); })
   };
 });
@@ -259,6 +276,7 @@ def test_front_page_classes_hosted_bots_as_agents():
         (row["name"], row["wins"], row["games"]) for row in js["agents"]]
     assert [(s.name, s.wins, s.games) for s in board.people] == [
         (row["name"], row["wins"], row["games"]) for row in js["people"]]
+    assert js["provisional"] == []
     assert [s.name for s in board.agents] == ["AshBot", "Magikarp", "Magikarp2", "Mewtwo"]
     assert [s.name for s in board.people] == ["AshBot2", "Red"]
     assert report["rates"] == ["100%"]
@@ -272,6 +290,8 @@ def test_front_page_matches_the_python_ranking():
         + results("Zed", wins=8, losses=12) + results("Ada", wins=8, losses=12)
         + results("ShortBot", wins=19) + results("Ann", wins=10, losses=10, ties=4),
         results("Red", losses=3) + results("ace", wins=1),
+        results("Kid", wins=2, losses=2) + results("Mia", wins=1, losses=3) + results("zed", wins=1, losses=3)
+        + results("Few", wins=1) + results("Magikarp", losses=2) + results("OnlyTies", ties=5),
         [],
     ]
     # Truncated last line: a reader can catch the file mid-append. It must not count.
@@ -282,7 +302,7 @@ def test_front_page_matches_the_python_ranking():
     cases = []
     for i, rows in enumerate(samples):
         text = "\n".join(json.dumps(row) for row in rows) + junk
-        cases.append({"text": text, "minGames": MIN_GAMES if i == 0 else 2, "rates": [
+        cases.append({"text": text, "minGames": MIN_GAMES if i == 0 else 4 if i == 2 else 2, "rates": [
             {"wins": 0, "games": 20}, {"wins": 10, "games": 20}, {"wins": 23, "games": 40},
             {"wins": 1, "games": 3}, {"wins": 1, "games": 1},
         ]})
@@ -294,5 +314,7 @@ def test_front_page_matches_the_python_ranking():
             (row["name"], row["wins"], row["games"]) for row in js["agents"]]
         assert [(s.name, s.wins, s.games) for s in board.people] == [
             (row["name"], row["wins"], row["games"]) for row in js["people"]]
+        assert [(s.name, s.wins, s.games) for s in board.provisional] == [
+            (row["name"], row["wins"], row["games"]) for row in js["provisional"]]
         assert (js["battles"], js["bossWins"]) == (board.battles, board.boss_wins)
     assert reports[0]["rates"] == ["0%", "50%", "57.5%", "33.3%", "100%"]

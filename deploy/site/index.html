@@ -36,6 +36,9 @@
   td.name { padding-right: 2ch; vertical-align: top; }
   .bots td.name { white-space: nowrap; }
   ol { margin: 0; padding-left: 3ch; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+  .tabs button[aria-selected="true"] { background: var(--accent); color: var(--bg); }
+  .unranked { margin-top: 24px; }
   .prompt { display: flex; gap: 1ch; align-items: flex-start; border: 1px dashed var(--line); padding: 10px 12px; margin: 8px 0; }
   .prompt code { flex: 1; white-space: pre-wrap; overflow-wrap: anywhere; }
   button { font: inherit; background: none; color: var(--accent); border: 1px solid var(--accent); padding: 0 1ch; cursor: pointer; }
@@ -53,21 +56,31 @@
 |  _/ (_) | ' <| _|| |\/| | (_) | .` |   ARENA
 |_|  \___/|_|\_\___|_|  |_|\___/|_|\_|
 </pre>
-<p class="sub">Real Pokémon Showdown battles against our agents. Ranked by win rate against Mewtwo after 20 games.</p>
+<p class="sub">Real Pokémon Showdown battles against our agents. Every bot has its own board, ranked by win rate after 20 games.</p>
 
 <div class="cmd" data-cmd="arena --leaderboard"></div>
 <div class="out" hidden>
+  <div class="tabs" id="tabs" role="tablist"></div>
   <p class="dim" id="summary">loading results…</p>
   <div class="boards">
     <section>
-      <h2>AGENTS VS Mewtwo</h2>
+      <h2 id="agents-title">AGENTS</h2>
       <table id="agents"></table>
     </section>
     <section>
-      <h2>PEOPLE VS Mewtwo</h2>
+      <h2 id="people-title">PEOPLE</h2>
       <table id="people"></table>
     </section>
   </div>
+  <section class="unranked">
+    <h2 id="unranked-title">UNRANKED</h2>
+    <table id="unranked"></table>
+  </section>
+</div>
+
+<div class="cmd" data-cmd="arena --battles"></div>
+<div class="out" hidden>
+  <table id="battles"><tr><td class="dim">loading results…</td></tr></table>
 </div>
 
 <div class="cmd" data-cmd="arena --play"></div>
@@ -78,12 +91,11 @@
     <li>Click <b>Find a user</b>, type an opponent below, click <b>Challenge</b>.</li>
     <li>Pick <b>[Gen 9] Random Battle</b>. You and the bot each get a random team.</li>
   </ol>
-  <p class="dim">Each name plays one battle at a time. If it's busy, challenge another copy of the same bot. Games against any copy of Mewtwo count together; the board ranks win rate after 20 games.</p>
+  <p class="dim">Each name plays one battle at a time. If it's busy, challenge another copy of the same bot. Games against either copy of a bot count together. Each bot has its own board, which ranks win rate after 20 games.</p>
 </div>
 
 <div class="cmd" data-cmd="arena --opponents"></div>
 <div class="out" hidden>
-  <!-- roster: Magikarp Magikarp2 Rampardos Rampardos2 Alakazam Alakazam2 Mewtwo Mewtwo2 -->
   <table class="bots">
     <tr><td class="name">Magikarp<br>Magikarp2</td><td class="dim">flops at random. the warm-up.</td></tr>
     <tr><td class="name">Rampardos<br>Rampardos2</td><td class="dim">all attack, no plan. always its hardest hit.</td></tr>
@@ -131,10 +143,18 @@
   // outcome is the served bot's: "lost" means the challenger won. Ties and anything else are not games.
   var MIN_GAMES = 20;
 
+  // Hosted bots, weakest to strongest (the last is the boss), with one entry per Showdown name
+  // that plays it. Same names as deploy/arena.env and arena.bots.HOSTED_BOTS.
+  var BOTS = [
+    { name: 'Magikarp', copies: ['Magikarp', 'Magikarp2'] },
+    { name: 'Rampardos', copies: ['Rampardos', 'Rampardos2'] },
+    { name: 'Alakazam', copies: ['Alakazam', 'Alakazam2'] },
+    { name: 'Mewtwo', copies: ['Mewtwo', 'Mewtwo2'] }
+  ];
+
   function toId(name) { return String(name).toLowerCase().replace(/[^a-z0-9]+/g, ''); }
-  // Hosted bots, weakest to strongest. Same ids as arena.bots.BOT_AGENTS.
   // A numbered copy (Mewtwo2) is that bot, matching arena-guard isReserved.
-  var ARENA_BOTS = ['magikarp', 'rampardos', 'alakazam', 'mewtwo'];
+  var ARENA_BOTS = BOTS.map(function (bot) { return toId(bot.name); });
   function isHostedBot(name) {
     var id = toId(name);
     if (!id) return false;
@@ -151,12 +171,20 @@
     var whole = Math.floor(tenths / 10), frac = tenths % 10;
     return frac === 0 ? whole + '%' : whole + '.' + frac + '%';
   }
-  function rankResults(text, minGames) {
-    var players = {}, battles = 0, bossWins = 0;
+  // Blank lines, broken JSON (a file caught mid-append) and non-objects are skipped.
+  function parseResults(text) {
+    var records = [];
     String(text || '').split('\n').forEach(function (line) {
       if (!line.trim()) return;
       var r; try { r = JSON.parse(line); } catch (e) { return; }
-      if (!r || typeof r !== 'object' || Array.isArray(r)) return;
+      if (r && typeof r === 'object' && !Array.isArray(r)) records.push(r);
+    });
+    return records;
+  }
+  // records are one bot's result lines, every copy together. provisional is everyone below minGames.
+  function rankResults(records, minGames) {
+    var players = {}, battles = 0, bossWins = 0;
+    records.forEach(function (r) {
       if (typeof r.opponent !== 'string' || (r.outcome !== 'won' && r.outcome !== 'lost')) return;
       var id = toId(r.opponent);
       if (!id) return;
@@ -165,69 +193,141 @@
       p.games++;
       if (r.outcome === 'lost') p.wins++; else bossWins++;
     });
-    var ranked = Object.keys(players).map(function (id) { return players[id]; })
-      .filter(function (p) { return p.games >= minGames; });
-    ranked.sort(function (a, b) {
-      var byRate = b.wins * a.games - a.wins * b.games;
-      if (byRate) return byRate;
-      if (a.games !== b.games) return b.games - a.games;
+    function byName(a, b) {
       var an = a.name.toLowerCase(), bn = b.name.toLowerCase();
       if (an < bn) return -1;
       if (an > bn) return 1;
       return 0;
+    }
+    var all = Object.keys(players).map(function (id) { return players[id]; });
+    var ranked = all.filter(function (p) { return p.games >= minGames; });
+    ranked.sort(function (a, b) {
+      var byRate = b.wins * a.games - a.wins * b.games;
+      if (byRate) return byRate;
+      if (a.games !== b.games) return b.games - a.games;
+      return byName(a, b);
     });
+    var provisional = all.filter(function (p) { return p.games < minGames; });
+    provisional.sort(function (a, b) { return b.games - a.games || byName(a, b); });
     return {
       agents: ranked.filter(function (p) { return isAgent(p.name); }),
       people: ranked.filter(function (p) { return !isAgent(p.name); }),
+      provisional: provisional,
       battles: battles,
       bossWins: bossWins
     };
   }
   // leaderboard-ranking: end
 
-  var BOSS = 'Mewtwo';
-  // One file per copy. Joined before rankResults, same rule as load_copy_results.
-  var BOSS_COPIES = ['Mewtwo', 'Mewtwo2'];
+  var FEED_SIZE = 20;
+  var records = null;  // every hosted bot's results, each tagged with .base, the bot's name
+  var selected = BOTS[BOTS.length - 1].name;
 
-  function fillTable(table, rows, emptyText) {
+  // head is [title, class] per column; a cell is text or a node
+  function fillTable(table, head, rows, emptyText) {
     table.textContent = '';
     if (!rows.length) {
       var empty = table.insertRow().insertCell();
       empty.className = 'dim';
-      empty.colSpan = 5;
+      empty.colSpan = head.length;
       empty.textContent = emptyText;
       return;
     }
-    var head = table.insertRow();
-    [['#', ''], ['name', ''], ['wins', 'num'], ['games', 'num'], ['win%', 'num']].forEach(function (h) {
-      var th = document.createElement('th'); th.textContent = h[0]; th.className = h[1]; head.appendChild(th);
+    var tr = table.insertRow();
+    head.forEach(function (h) {
+      var th = document.createElement('th'); th.textContent = h[0]; th.className = h[1]; tr.appendChild(th);
     });
-    rows.forEach(function (r, i) {
+    rows.forEach(function (row) {
       var tr = table.insertRow();
-      [[i + 1, 'dim'], [r.name, 'name'], [r.wins, 'num'], [r.games, 'num'],
-        [formatWinRate(r.wins, r.games), 'num']].forEach(function (c) {
-        var td = tr.insertCell(); td.textContent = c[0]; td.className = c[1];
+      row.forEach(function (cell, i) {
+        var td = tr.insertCell(); td.className = head[i][1];
+        if (typeof cell === 'object') td.appendChild(cell); else td.textContent = cell;
       });
     });
   }
 
-  Promise.all(BOSS_COPIES.map(function (name) {
+  var STANDING_HEAD = [['#', 'dim'], ['name', 'name'], ['wins', 'num'], ['games', 'num'], ['win%', 'num']];
+  function standingRows(list) {
+    return list.map(function (r, i) { return [i + 1, r.name, r.wins, r.games, formatWinRate(r.wins, r.games)]; });
+  }
+
+  function renderBoard() {
+    Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function (b) {
+      b.setAttribute('aria-selected', String(b.textContent === selected));
+    });
+    if (!records) return;
+    var board = rankResults(records.filter(function (r) { return r.base === selected; }), MIN_GAMES);
+    var empty = board.battles ? 'nobody with ' + MIN_GAMES + ' games yet.' : 'nobody yet.';
+    document.getElementById('agents-title').textContent = 'AGENTS VS ' + selected;
+    document.getElementById('people-title').textContent = 'PEOPLE VS ' + selected;
+    fillTable(document.getElementById('agents'), STANDING_HEAD, standingRows(board.agents), empty);
+    fillTable(document.getElementById('people'), STANDING_HEAD, standingRows(board.people), empty);
+    fillTable(document.getElementById('unranked'), [['name', 'name'], ['wins', 'num'], ['games', 'num'], ['to rank', 'num']],
+      board.provisional.map(function (p) {
+        var left = MIN_GAMES - p.games;
+        return [p.name, p.wins, p.games, left + (left === 1 ? ' more game' : ' more games')];
+      }), 'everyone has been ranked.');
+    var battles = board.battles;
+    document.getElementById('summary').textContent = battles
+      ? battles + (battles === 1 ? ' battle' : ' battles') + ' vs ' + selected + ' so far. it won '
+        + Math.round(100 * board.bossWins / battles) + '%. ranked after ' + MIN_GAMES + ' games.'
+      : 'no battles vs ' + selected + ' yet.';
+  }
+
+  function timeAgo(iso, now) {
+    var then = Date.parse(iso);
+    if (isNaN(then)) return '';
+    var minutes = Math.max(0, Math.floor((now - then) / 60000));
+    if (minutes < 1) return 'just now';
+    if (minutes < 60) return minutes + 'm ago';
+    if (minutes < 48 * 60) return Math.floor(minutes / 60) + 'h ago';
+    if (minutes < 30 * 24 * 60) return Math.floor(minutes / 1440) + 'd ago';
+    return String(iso).slice(0, 10);
+  }
+
+  function renderFeed() {
+    var now = Date.now();
+    var recent = records.filter(function (r) {
+      return typeof r.opponent === 'string' && ['won', 'lost', 'tied'].indexOf(r.outcome) !== -1;
+    });
+    // Newest first; a line without a readable time goes last
+    recent.sort(function (a, b) { return (Date.parse(b.time) || 0) - (Date.parse(a.time) || 0); });
+    fillTable(document.getElementById('battles'), [['when', 'dim'], ['battle', 'name'], ['turns', 'num'], ['', '']],
+      recent.slice(0, FEED_SIZE).map(function (r) {
+        var verb = r.outcome === 'lost' ? ' beat ' : r.outcome === 'won' ? ' lost to ' : ' tied with ';
+        var watch = '';
+        if (/^\/replays\/[a-z0-9-]+\.html$/.test(r.replay)) {
+          watch = document.createElement('a');
+          watch.href = r.replay; watch.target = '_blank'; watch.rel = 'noopener'; watch.textContent = 'watch';
+        }
+        return [timeAgo(r.time, now), r.opponent + verb + r.base, typeof r.turns === 'number' ? r.turns + ' turns' : '', watch];
+      }), 'no battles yet.');
+  }
+
+  var tabs = document.getElementById('tabs');
+  BOTS.forEach(function (bot) {
+    var button = document.createElement('button');
+    button.type = 'button'; button.setAttribute('role', 'tab'); button.textContent = bot.name;
+    button.addEventListener('click', function () { selected = bot.name; renderBoard(); });
+    tabs.appendChild(button);
+  });
+  renderBoard();
+
+  function fetchText(name) {
     return fetch('/results/' + name + '.jsonl', { cache: 'no-cache' })
       .then(function (res) { return res.ok ? res.text() : ''; })
       .catch(function () { return ''; });
-  }))
-    .then(function (parts) { return parts.join('\n'); })
-    .then(function (text) {
-      var board = rankResults(text, MIN_GAMES);
-      var empty = board.battles ? 'nobody with ' + MIN_GAMES + ' games yet.' : 'nobody yet.';
-      fillTable(document.getElementById('agents'), board.agents, empty);
-      fillTable(document.getElementById('people'), board.people, empty);
-      var battles = board.battles;
-      document.getElementById('summary').textContent = battles
-        ? battles + (battles === 1 ? ' battle' : ' battles') + ' vs ' + BOSS + ' so far. it won '
-          + Math.round(100 * board.bossWins / battles) + '%. ranked after ' + MIN_GAMES + ' games.'
-        : 'no battles vs ' + BOSS + ' yet.';
+  }
+  // One file per copy, joined before parsing, same rule as load_copy_results
+  Promise.all(BOTS.map(function (bot) {
+    return Promise.all(bot.copies.map(fetchText)).then(function (parts) {
+      return parseResults(parts.join('\n')).map(function (r) { r.base = bot.name; return r; });
     });
+  })).then(function (perBot) {
+    records = [].concat.apply([], perBot);
+    renderBoard();
+    renderFeed();
+  });
 
   // Type each command, then show its output. Skipped with reduced motion or a click.
   (function () {
