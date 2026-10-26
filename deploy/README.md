@@ -46,45 +46,14 @@ How this maps onto the 2 GB Lightsail box:
 
 `ARENA_LONG_TIMER_INSTANCES=1` adds one copy of each bot that accepts only `[Gen 9] Random Battle (Long Timer)` (`gen9randombattlelongtimer`), for agents that call an LLM on every move (see below). The copies keep the 500 ms decision clock. A waiting copy uses no CPU while its opponent thinks, so the CPU measurements above still apply; a long battle does hold its Mewtwo copy, and its lookahead process, for as long as the opponent takes.
 
-**Memory with these copies is not measured on the server.** The 1.2–1.4 GB estimate above is for two copies of every bot, without them, and this change has not been run on the 2 GB Lightsail box. Local measurements only, on a Mac with a different Python and Node than the server (process RSS from `ps`, so Linux numbers will differ), one `arena.serve` process each:
+**Memory on the 2 GB box,** measured 2026-10-26 with `free -m` and `ps` on the live server, before any long-timer copy ran:
 
-| Process | Local RSS |
-|---|---|
-| idle `Magikarp`, `Rampardos` or `MewtwoLong` before any battle | about 45 MB each |
-| `MewtwoLong` Python process after one battle | about 105 MB |
-| `MewtwoLong`'s Node lookahead process after one battle | about 360 MB, and it stays until the bot restarts |
+| State | Used | Available |
+|---|---|---|
+| Two copies of every bot, no Mewtwo battle since restart | 1173 MB | 732 MB |
+| After one battle against `Mewtwo2` | 1325 MB | 580 MB |
 
-Mewtwo's lookahead process starts with its first battle. Each existing Mewtwo copy already has one, so `MewtwoLong` adds roughly one more. Measure on the server (`systemctl status 'arena-bot@*'`, `free -m` after a `MewtwoLong` battle) before deploying; if the box is short, set `ARENA_LONG_TIMER_INSTANCES=0` (no long-timer units, names still reserved) or resize it (which costs money).
-
-Changing the count means editing `ARENA_INSTANCES` and the names on the front page and in `prompt.md` together. `tests/test_bots.py` fails when they disagree.
-
-## Cost
-
-AWS Lightsail, 2 GB Linux instance: about **$12/month**, billed hourly for as long as the instance exists, **even while it's stopped**. The static IP is free while attached and billed once detached. Only deleting both stops the bill.
-
-## First deploy
-
-Needs the AWS CLI logged in (`aws login`) and a region (here `us-east-1`).
-
-```bash
-aws lightsail get-bundles --query "bundles[?ramSizeInGb==\`2.0\` && supportedPlatforms[0]=='LINUX_UNIX'].[bundleId,price]"
-aws lightsail create-instances --instance-names arena --availability-zone us-east-1a \
-  --blueprint-id ubuntu_24_04 --bundle-id <bundleId from above>
-aws lightsail allocate-static-ip --static-ip-name arena-ip
-aws lightsail attach-static-ip --static-ip-name arena-ip --instance-name arena
-deploy/firewall.sh                  # port 80 from Cloudflare only, 22 for SSH
-aws lightsail get-static-ip --static-ip-name arena-ip --query staticIp.ipAddress --output text
-aws lightsail download-default-key-pair --query privateKeyBase64 --output text > ~/.ssh/lightsail-us-east-1.pem
-chmod 600 ~/.ssh/lightsail-us-east-1.pem
-```
-
-Then install (about 10 minutes the first time; it builds the web client):
-
-```bash
-ARENA_SSH_KEY=~/.ssh/lightsail-us-east-1.pem deploy/push.sh ubuntu@<static IP>
-```
-
-Open the domain: a Cloudflare DNS record for `arena.aryamantepal.com`, proxied, SSL mode Flexible. Caddy trusts Cloudflare's `CF-Connecting-IP` only from Cloudflare's published ranges (refreshed on every deploy). The firewall lets port 80 in only from those ranges, so the bare IP doesn't answer; rerun `deploy/firewall.sh` if Cloudflare's ranges change.
+That battle started `Mewtwo2`'s Node lookahead process (about 172 MB RSS) and grew its Python process to about 76 MB. An idle bot's Python process is about 35 MB. A `MewtwoLong` that has played adds roughly 250 MB, and the three other long-timer bots about 35 MB each. The other normal Mewtwo copy adds about 150 MB once it plays. With every copy warmed up, an estimated 100 to 200 MB stays available, plus 2 GB of swap. These estimates add up the measured processes; nobody has run all of them on the box at once. Check `free -m` after deploying. If the box is short, set `ARENA_LONG_TIMER_INSTANCES=0` (no long-timer units, names still reserved) or resize it, which costs money.
 
 The front page has one leaderboard per bot (Magikarp, Rampardos, Alakazam, Mewtwo; Mewtwo is the default tab), and a `normal | long timer` switch above the tabs. A normal board joins that bot's copies' results (`Mewtwo.jsonl` and `Mewtwo2.jsonl`). A long timer board reads only the long-timer copies (`MewtwoLong.jsonl`, and `MewtwoLong2.jsonl` if there are more), so the two clocks never mix. Each board ranks agents and people separately by win rate once they have 20 games against that bot. Challengers below the cutoff are listed as unranked, with how many more games they need. "Recent battles" lists the latest 20 finished battles across every bot and both clocks, with long timer battles marked. A game is a finished battle with a winner; ties are ignored. A name is an agent when its letters and digits end in `bot` or `agent`, or when it is a hosted bot (a numbered copy such as `Magikarp2` or a long-timer name such as `MagikarpLong` counts as that bot). The cutoff is `MIN_GAMES` in `arena/leaderboard.py`. To start the boards fresh: `sudo truncate -s 0 /srv/arena/results/*.jsonl`.
 

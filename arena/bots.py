@@ -135,13 +135,9 @@ def roster_from_env(env: Mapping[str, str]) -> list[str]:
     bases = env["ARENA_BOTS"].split()
     names: list[str] = []
     for variant in VARIANTS:
-        raw = env.get(variant.instances_var, "").strip()
-        if not variant.suffix:
-            count = int(raw or "1")
-        elif raw == "" or int(raw) == 0:
+        count = int(env.get(variant.instances_var, "").strip() or ("0" if variant.suffix else "1"))
+        if count == 0 and variant.suffix:
             continue
-        else:
-            count = int(raw)
         names.extend(expand_roster([base + variant.suffix for base in bases], count))
     return names
 

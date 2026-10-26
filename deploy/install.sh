@@ -63,6 +63,7 @@ if ! [[ "$ARENA_LONG_TIMER_INSTANCES" =~ ^[0-9]+$ ]]; then
   echo "ARENA_LONG_TIMER_INSTANCES must be 0 or a positive integer, got: $ARENA_LONG_TIMER_INSTANCES" >&2
   exit 1
 fi
+export ARENA_INSTANCES ARENA_LONG_TIMER_INSTANCES
 # arena/bots.py is loaded by path so this does not depend on the package init.
 units_text="$(.venv/bin/python - <<'PY'
 import importlib.util

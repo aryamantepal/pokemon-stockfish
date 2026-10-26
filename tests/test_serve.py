@@ -49,6 +49,8 @@ def test_result_record_names_the_format_only_when_given():
     (["--agent", "v0-heuristic", "--username", "AlakazamLong", "--format", "gen9randombattle"], "gen9randombattle"),
     (["--agent", "v0-heuristic", "--username", "Alakazam", "--format", "gen9randombattlelongtimer"], "gen9randombattlelongtimer"),
     (["--agent", "v0-heuristic", "--username", "AshBot"], "gen9randombattle"),
+    (["--agent", "MewtwoLong", "--username", "AshBot"], "gen9randombattle"),
+    (["--agent", "MewtwoLong"], "gen9randombattle"),  # logs in as the agent's own name, Stub
 ])
 def test_served_format(monkeypatch, argv, expected):
     served = {}

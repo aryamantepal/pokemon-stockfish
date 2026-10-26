@@ -226,9 +226,6 @@ def main(argv: Optional[List[str]] = None) -> None:
 
     if args.username is not None and not (args.username.isalnum() and len(args.username) <= 18):
         parser.error("--username must be 1-18 letters or digits")
-    battle_format = args.format or format_for_username(args.username or args.agent)
-    if is_fixed_team_format(battle_format) and not args.team:
-        parser.error(f"{battle_format} needs --team")
     try:
         host, port = parse_server_address(args.server)
         team = load_team(args.team)
@@ -241,6 +238,9 @@ def main(argv: Optional[List[str]] = None) -> None:
 
     agent = load_agent_from_path(canonical_agent_spec(args.agent))
     username = args.username or showdown_username(agent.name, "")
+    battle_format = args.format or format_for_username(username)
+    if is_fixed_team_format(battle_format) and not args.team:
+        parser.error(f"{battle_format} needs --team")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     try:
         asyncio.run(serve(agent, username, battle_format, team, host, port, args.max_battles, args.timeout, args.results, args.replays))
