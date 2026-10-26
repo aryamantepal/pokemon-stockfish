@@ -7,6 +7,12 @@ is ``Mewtwo3``, and so on. ``deploy/arena.env`` sets how many
 copies, and ``deploy/arena-guard.js`` reserves the same usernames: a reserved
 name with digits on the end is the same reservation.
 
+Each bot also has a variant that accepts only another battle format. The
+long-timer copies (``MewtwoLong``) take ``gen9randombattlelongtimer``, whose
+clock suits agents that call an LLM every turn. ``VARIANTS`` is the one table:
+the usernames, the agent lookup, the roster and the format a copy serves all
+come from it.
+
 The names are Pokémon, weakest to strongest, so a reader can guess how the bot
 plays and how hard it is to beat. The last name is the boss the leaderboard
 ranks against. CLI ids (``random``, ``v1-search``, ...) are unchanged.
@@ -15,6 +21,10 @@ ranks against. CLI ids (``random``, ``v1-search``, ...) are unchanged.
 from __future__ import annotations
 
 import re
+from typing import Mapping, NamedTuple
+
+DEFAULT_FORMAT = "gen9randombattle"
+LONG_TIMER_FORMAT = "gen9randombattlelongtimer"
 
 # Showdown username, weakest to strongest, and the keyword for
 # ``python -m arena.serve --agent``. The last entry is the leaderboard boss.
@@ -27,8 +37,23 @@ HOSTED_BOTS: tuple[tuple[str, str], ...] = (
     ("Mewtwo", "v1-search"),
 )
 
-# Lowercase username -> agent keyword. ``canonical_agent_spec`` is the lookup.
-BOT_AGENTS = {name.lower(): spec for name, spec in HOSTED_BOTS}
+
+class Variant(NamedTuple):
+    """A way to host every bot: ``Mewtwo`` plus ``suffix``, serving one battle format."""
+
+    suffix: str
+    battle_format: str
+    instances_var: str  # the deploy/arena.env setting for how many copies run
+
+
+VARIANTS: tuple[Variant, ...] = (
+    Variant("", DEFAULT_FORMAT, "ARENA_INSTANCES"),
+    Variant("Long", LONG_TIMER_FORMAT, "ARENA_LONG_TIMER_INSTANCES"),
+)
+
+# Lowercase username -> agent keyword, for every variant. ``canonical_agent_spec`` is the lookup.
+BOT_AGENTS = {(name + variant.suffix).lower(): spec for variant in VARIANTS for name, spec in HOSTED_BOTS}
+_FORMATS = {(name + variant.suffix).lower(): variant.battle_format for variant in VARIANTS for name, _spec in HOSTED_BOTS}
 
 SHOWDOWN_USERNAME_MAX = 18
 
@@ -56,6 +81,14 @@ def is_hosted_username(name: str) -> bool:
         return True
     base = ident.rstrip("0123456789")
     return bool(base) and base != ident and base in BOT_AGENTS
+
+
+def format_for_username(name: str) -> str:
+    """The battle format a hosted username serves, with or without a copy number.
+
+    ``MewtwoLong`` and ``MewtwoLong2`` serve the long-timer format. Any other name gets the default.
+    """
+    return _FORMATS.get(to_id(name).rstrip("0123456789"), DEFAULT_FORMAT)
 
 
 def boss_username() -> str:
@@ -90,6 +123,22 @@ def expand_roster(bases: list[str], count: int) -> list[str]:
             names.extend(instance_usernames(base, count))
     if len(names) != len(set(names)):
         raise ValueError(f"bot instance usernames collide: {names}")
+    return names
+
+
+def roster_from_env(env: Mapping[str, str]) -> list[str]:
+    """Usernames of every hosted copy for a ``deploy/arena.env``, variant by variant.
+
+    ``ARENA_BOTS`` names the bots. The default variant needs ``ARENA_INSTANCES``
+    of at least 1; another variant's setting may be 0 or unset to run none.
+    """
+    bases = env["ARENA_BOTS"].split()
+    names: list[str] = []
+    for variant in VARIANTS:
+        count = int(env.get(variant.instances_var, "").strip() or ("0" if variant.suffix else "1"))
+        if count == 0 and variant.suffix:
+            continue
+        names.extend(expand_roster([base + variant.suffix for base in bases], count))
     return names
 
 

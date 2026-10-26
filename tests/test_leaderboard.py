@@ -57,9 +57,9 @@ def test_page_script_parses(tmp_path):
 
 def test_page_ranks_with_wins_games_and_win_rate():
     html = SITE.read_text(encoding="utf-8")
-    assert "'AGENTS VS ' + selected" in html
-    assert "'PEOPLE VS ' + selected" in html
-    assert "rankResults(records.filter(" in html
+    assert "'AGENTS VS ' + label" in html
+    assert "'PEOPLE VS ' + label" in html
+    assert "rankResults(boardRecords(records, selected, league), MIN_GAMES)" in html
     assert "['wins', 'num'], ['games', 'num'], ['win%', 'num']" in html
     assert "THAT BEAT" not in html
     assert "W-L" not in html
@@ -196,6 +196,91 @@ def test_games_split_across_copies_count_toward_the_minimum(tmp_path):
     assert report["board"]["people"] == []
     assert (report["board"]["battles"], report["board"]["bossWins"]) == (board.battles, board.boss_wins)
     assert standings_from_text(joined) == board
+
+
+def _page_boards(files: dict[str, str], bots: list[dict]) -> dict:
+    """The page's own loading step over file texts: tagResults for each bot and league, then boardRecords + rankResults."""
+    script = _page_ranking_source() + """
+const fs = require('fs');
+const input = JSON.parse(fs.readFileSync(0, 'utf8'));
+const records = [];
+input.bots.forEach(function (bot) {
+  LEAGUES.forEach(function (l) {
+    const texts = bot.copies[l.key].map(function (name) { return input.files[name] || ''; });
+    tagResults(texts, bot.name, l.key).forEach(function (r) { records.push(r); });
+  });
+});
+const out = {};
+input.bots.forEach(function (bot) {
+  LEAGUES.forEach(function (l) {
+    out[bot.name + '/' + l.key] = rankResults(boardRecords(records, bot.name, l.key), input.minGames);
+  });
+});
+process.stdout.write(JSON.stringify(out));
+"""
+    proc = subprocess.run(
+        ["node", "-e", script], input=json.dumps({"files": files, "bots": bots, "minGames": MIN_GAMES}).encode(),
+        capture_output=True, check=False)
+    assert proc.returncode == 0, proc.stderr.decode()
+    return json.loads(proc.stdout)
+
+
+def test_long_timer_games_are_ranked_apart_from_normal_games(tmp_path):
+    """MewtwoLong.jsonl is the long board and Mewtwo*.jsonl the normal one, and neither leaks into the other."""
+    def write(name, rows):
+        path = tmp_path / f"{name}.jsonl"
+        path.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+        return path
+
+    normal = [
+        write("Mewtwo", results("SlowBot", wins=5, losses=5)),
+        write("Mewtwo2", results("SlowBot", wins=5, losses=5) + results("Red", wins=MIN_GAMES)),
+    ]
+    long_copies = [write("MewtwoLong", results("SlowBot", wins=15, losses=5) + results("Ada", wins=3))]
+    write("Alakazam", results("SlowBot", wins=MIN_GAMES))
+
+    def rows(board):
+        return {
+            "agents": [(s.name, s.wins, s.games) for s in board.agents],
+            "people": [(s.name, s.wins, s.games) for s in board.people],
+            "provisional": [(s.name, s.wins, s.games) for s in board.provisional],
+            "battles": board.battles,
+            "boss_wins": board.boss_wins,
+        }
+
+    normal_board = standings(load_copy_results(normal))
+    long_board = standings(load_copy_results(long_copies))
+    assert rows(normal_board)["agents"] == [("SlowBot", 10, 20)] and rows(normal_board)["people"] == [("Red", 20, 20)]
+    assert rows(long_board) == {
+        "agents": [("SlowBot", 15, 20)], "people": [], "provisional": [("Ada", 3, 3)], "battles": 23, "boss_wins": 5}
+
+    files = {path.stem: path.read_text(encoding="utf-8") for path in tmp_path.iterdir()}
+    bots = [
+        {"name": "Mewtwo", "copies": {"normal": ["Mewtwo", "Mewtwo2"], "long": ["MewtwoLong"]}},
+        {"name": "Alakazam", "copies": {"normal": ["Alakazam"], "long": ["AlakazamLong"]}},
+    ]
+    page = _page_boards(files, bots)
+
+    def page_rows(board):
+        return {
+            "agents": [(r["name"], r["wins"], r["games"]) for r in board["agents"]],
+            "people": [(r["name"], r["wins"], r["games"]) for r in board["people"]],
+            "provisional": [(r["name"], r["wins"], r["games"]) for r in board["provisional"]],
+            "battles": board["battles"],
+            "boss_wins": board["bossWins"],
+        }
+
+    assert page_rows(page["Mewtwo/normal"]) == rows(normal_board)
+    assert page_rows(page["Mewtwo/long"]) == rows(long_board)
+    assert page["Alakazam/long"]["battles"] == 0
+    assert page_rows(page["Alakazam/normal"])["agents"] == [("SlowBot", 20, 20)]
+
+
+def test_front_page_has_a_switch_between_the_boards_and_marks_long_timer_battles():
+    html = SITE.read_text(encoding="utf-8")
+    assert 'id="leagues"' in html and "league = l.key; renderBoard();" in html
+    assert "r.league === LONG_TIMER ? ' (long timer)'" in html
+    assert "'AGENTS VS ' + label" in html
 
 
 def test_empty_file_has_no_rate():

@@ -77,7 +77,7 @@ python -m arena.round_robin --matches 100 --format gen9ou --team arena/teams/gen
    python examples/challenge_bot.py --opponent Alakazam --battles 3
    ```
 
-Each battle uses the benchmark rules: a 500 ms deadline per decision, and forfeit after 3 timeouts in a row. Battles are played one at a time, and other challenges wait their turn. Showdown's battle timer is on, so an opponent who leaves loses after a few minutes and the next challenge goes ahead. `--timeout` changes our per-decision deadline, but Showdown's battle timer still applies, so slow (LLM) agents are not supported yet ([#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)).
+Each battle uses the benchmark rules: a 500 ms deadline per decision, and forfeit after 3 timeouts in a row. Battles are played one at a time, and other challenges wait their turn. Showdown's battle timer is on, so an opponent who leaves loses after a few minutes and the next challenge goes ahead. `--timeout` changes our per-decision deadline, but Showdown's battle timer still applies. A slow agent, such as one that calls an LLM every move, can challenge in `gen9randombattlelongtimer` instead. That format gives it a 20 minute bank, 30 s back every turn and at most 300 s a turn. `scripts/setup_showdown.sh` installs the format. Serve a bot in it with `--format gen9randombattlelongtimer`, or with a username such as `AlakazamLong`, which picks the format. The hosted Arena has a long-timer copy of each bot for this ([#93](https://github.com/aryamantepal/pokemon-stockfish/issues/93)).
 
 ---
 

@@ -25,6 +25,9 @@ git -C "$DEST" checkout --quiet --detach "$SHOWDOWN_COMMIT"
 
 (cd "$DEST" && npm install --no-audit --no-fund)
 
+# The Arena's extra formats (the long-timer Random Battle); Showdown loads this file next to formats.ts.
+cp "$ROOT/deploy/showdown-custom-formats.ts" "$DEST/config/custom-formats.ts"
+
 # A default config is required to start; copying it is what Showdown does on first run.
 [ -f "$DEST/config/config.js" ] || cp "$DEST/config/config-example.js" "$DEST/config/config.js"
 

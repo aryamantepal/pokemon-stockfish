@@ -11,9 +11,11 @@ and ``arena.leaderboard`` read these lines as they are (``opponent`` and
 ``outcome``); leave that shape alone so files already on disk keep loading.
 With ``--replays DIR`` each finished battle also gets a Showdown replay page,
 ``DIR/<battle tag>.html``, and its record gains ``replay``, the page's URL path.
+Each record also names the ``format`` it was played in.
 A username like ``Mewtwo2`` is another copy of Mewtwo (see ``arena.bots``);
 the hosted Arena runs one process per copy, and the leaderboard joins every
-copy's file into one entry.
+copy's file into one entry. ``MewtwoLong`` serves the long-timer format
+without a ``--format`` flag, and its results are a separate board.
 """
 
 from __future__ import annotations
@@ -29,7 +31,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, List, Optional
 
-from arena.bots import canonical_agent_spec
+from arena.bots import canonical_agent_spec, format_for_username
 from arena.replay import render_replay_html
 from arena.runner import is_fixed_team_format, load_agent_from_path, load_team, new_battle_clock, showdown_username
 from arena.server import parse_server_address, server_configuration
@@ -49,10 +51,14 @@ REPLAY_URL = "/replays/{}.html"
 REPLAY_TITLE = "Pokémon Stockfish Arena"
 
 
-def result_record(battle: Any, username: str, clock: Optional[dict] = None, replay: Optional[str] = None) -> dict:
+def result_record(
+    battle: Any, username: str, clock: Optional[dict] = None, replay: Optional[str] = None,
+    battle_format: Optional[str] = None,
+) -> dict:
     """A finished battle from the served agent's point of view. ``clock`` is the agent's
     record of it (``TimedAgentWrapper.pop_battle_clock``); ``replay`` is the URL path of its
-    replay page, left out of the record when there is none."""
+    replay page and ``battle_format`` the format it was played in. Each is left out of the
+    record when there is none."""
     clock = clock or new_battle_clock()
     record = {
         "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -68,6 +74,8 @@ def result_record(battle: Any, username: str, clock: Optional[dict] = None, repl
     }
     if replay:
         record["replay"] = replay
+    if battle_format:
+        record["format"] = battle_format
     return record
 
 
@@ -106,7 +114,8 @@ def describe_result(record: dict) -> str:
 
 
 async def _accept_loop(
-    player: Any, username: str, max_battles: Optional[int], results: Optional[str], replays: Optional[str] = None
+    player: Any, username: str, max_battles: Optional[int], results: Optional[str], replays: Optional[str] = None,
+    battle_format: Optional[str] = None,
 ) -> None:
     """Accepts queued challenges one at a time. Runs on poke-env's event loop.
 
@@ -138,7 +147,7 @@ async def _accept_loop(
                     replay = write_replay(battle, replays)
                 except Exception as e:  # also poke-env internals changing; the result below still counts
                     logger.error("Couldn't save the replay of %s in %s: %s", battle.battle_tag, replays, e)
-            record = result_record(battle, username, player.outer.timed.pop_battle_clock(battle.battle_tag), replay)
+            record = result_record(battle, username, player.outer.timed.pop_battle_clock(battle.battle_tag), replay, battle_format)
             logger.info(describe_result(record))
             if results:
                 try:
@@ -184,7 +193,7 @@ async def serve(
     logger.info("%s is waiting for %s challenges on %s:%d", username, battle_format, server_host, server_port)
     player = adapter.player
     accepting = asyncio.ensure_future(
-        handle_threaded_coroutines(_accept_loop(player, username, max_battles, results, replays), player.ps_client.loop)
+        handle_threaded_coroutines(_accept_loop(player, username, max_battles, results, replays, battle_format), player.ps_client.loop)
     )
     # poke-env stops listening quietly when the server goes away; stop too, so a
     # supervisor (systemd on the hosted Arena) can restart us. The listener is
@@ -203,7 +212,9 @@ def main(argv: Optional[List[str]] = None) -> None:
     parser = argparse.ArgumentParser(description="Serve an agent on a Pokémon Showdown server.")
     parser.add_argument("--agent", default="v0-heuristic", help="Agent name or path. Default: v0-heuristic.")
     parser.add_argument("--username", default=None, help="Showdown username (letters/digits, max 18). Default: from the agent.")
-    parser.add_argument("--format", default="gen9randombattle", help="Format to accept. Default: gen9randombattle.")
+    parser.add_argument("--format", default=None,
+                        help="Format to accept. Default: gen9randombattle, or the format a hosted name serves "
+                             "(MewtwoLong: gen9randombattlelongtimer).")
     parser.add_argument("--team", default=None, help="Team file (Showdown export) for fixed-team formats.")
     parser.add_argument("--server", default="localhost:8000", help="Showdown host:port. Default: localhost:8000.")
     parser.add_argument("--timeout", type=float, default=0.5,
@@ -213,8 +224,6 @@ def main(argv: Optional[List[str]] = None) -> None:
     parser.add_argument("--replays", default=None, help="Save a replay page of each finished battle in this directory.")
     args = parser.parse_args(argv)
 
-    if is_fixed_team_format(args.format) and not args.team:
-        parser.error(f"{args.format} needs --team")
     if args.username is not None and not (args.username.isalnum() and len(args.username) <= 18):
         parser.error("--username must be 1-18 letters or digits")
     try:
@@ -229,9 +238,12 @@ def main(argv: Optional[List[str]] = None) -> None:
 
     agent = load_agent_from_path(canonical_agent_spec(args.agent))
     username = args.username or showdown_username(agent.name, "")
+    battle_format = args.format or format_for_username(username)
+    if is_fixed_team_format(battle_format) and not args.team:
+        parser.error(f"{battle_format} needs --team")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     try:
-        asyncio.run(serve(agent, username, args.format, team, host, port, args.max_battles, args.timeout, args.results, args.replays))
+        asyncio.run(serve(agent, username, battle_format, team, host, port, args.max_battles, args.timeout, args.results, args.replays))
     except ConnectionError as e:
         sys.exit(str(e))
     except KeyboardInterrupt:

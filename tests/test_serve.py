@@ -33,6 +33,37 @@ def test_result_record_has_the_battle_clock():
     assert (unknown["timeouts"], unknown["random_moves"], unknown["max_decision_ms"], unknown["forfeited"]) == (0, 0, 0, False)
 
 
+def test_result_record_names_the_format_only_when_given():
+    plain = serve.result_record(battle(True, False), "Bot")
+    assert "format" not in plain
+    record = serve.result_record(battle(True, False), "BotLong", battle_format="gen9randombattlelongtimer")
+    assert record.pop("format") == "gen9randombattlelongtimer"
+    assert record.keys() == plain.keys()
+
+
+@pytest.mark.parametrize("argv, expected", [
+    (["--agent", "Mewtwo", "--username", "Mewtwo"], "gen9randombattle"),
+    (["--agent", "Mewtwo2", "--username", "Mewtwo2"], "gen9randombattle"),
+    (["--agent", "MewtwoLong", "--username", "MewtwoLong"], "gen9randombattlelongtimer"),
+    (["--agent", "v0-heuristic", "--username", "AlakazamLong2"], "gen9randombattlelongtimer"),
+    (["--agent", "v0-heuristic", "--username", "AlakazamLong", "--format", "gen9randombattle"], "gen9randombattle"),
+    (["--agent", "v0-heuristic", "--username", "Alakazam", "--format", "gen9randombattlelongtimer"], "gen9randombattlelongtimer"),
+    (["--agent", "v0-heuristic", "--username", "AshBot"], "gen9randombattle"),
+    (["--agent", "MewtwoLong", "--username", "AshBot"], "gen9randombattle"),
+    (["--agent", "MewtwoLong"], "gen9randombattle"),  # logs in as the agent's own name, Stub
+])
+def test_served_format(monkeypatch, argv, expected):
+    served = {}
+
+    async def fake_serve(agent, username, battle_format, *args):
+        served["format"] = battle_format
+
+    monkeypatch.setattr(serve, "serve", fake_serve)
+    monkeypatch.setattr(serve, "load_agent_from_path", lambda spec: SimpleNamespace(name="Stub"))
+    serve.main(argv)
+    assert served["format"] == expected
+
+
 def finished_battle(tag="battle-gen9randombattle-42", opponent="Ash"):
     log = [
         ["", "player", "p1", "Alakazam", "1"],

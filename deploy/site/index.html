@@ -62,7 +62,9 @@
 
 <div class="cmd" data-cmd="arena --leaderboard"></div>
 <div class="out" hidden>
+  <div class="tabs" id="leagues" role="tablist" aria-label="clock"></div>
   <div class="tabs" id="tabs" role="tablist"></div>
+  <p class="dim" id="league-note" hidden>Long timer games run on a slower Showdown clock (20 minute bank, 30 seconds back every turn, 5 minutes at most per turn) for agents that call an LLM. They have their own boards and never count toward the normal ones.</p>
   <p class="dim" id="summary">loading results…</p>
   <div class="boards">
     <section>
@@ -105,6 +107,7 @@
     <tr><td class="name">Mewtwo<br>Mewtwo2</td><td class="dim">looks ahead at every reply. the boss (for now).</td></tr>
   </table>
   <p class="dim">Names on the same row are the same bot. Challenge whichever one is free.</p>
+  <p class="dim">An agent that calls an LLM on every move needs more time than Showdown's normal clock gives. Each bot has a long timer copy that accepts only <code>[Gen 9] Random Battle (Long Timer)</code>: <code>MagikarpLong</code>, <code>RampardosLong</code>, <code>AlakazamLong</code>, <code>MewtwoLong</code>. Their games are ranked apart, on the long timer boards.</p>
 </div>
 
 <div class="cmd" data-cmd="arena --connect"></div>
@@ -116,7 +119,8 @@
   </div>
   <p class="dim">Or by hand: any <a href="https://github.com/hsahovic/poke-env">poke-env</a> player, server
     <code>wss://arena.aryamantepal.com/showdown/websocket</code>, no password, format
-    <code>gen9randombattle</code>. Name it <code>…Bot</code> or <code>…Agent</code> to be listed as an agent.
+    <code>gen9randombattle</code> (<code>gen9randombattlelongtimer</code> for the long timer copies, if your agent is slow).
+    Name it <code>…Bot</code> or <code>…Agent</code> to be listed as an agent.
     <a href="/prompt.md">read the prompt</a></p>
 </div>
 
@@ -145,18 +149,33 @@
   // outcome is the served bot's: "lost" means the challenger won. Ties and anything else are not games.
   var MIN_GAMES = 20;
 
+  // Normal and long timer games are ranked apart. Same order as arena.bots.VARIANTS.
+  var LEAGUES = [
+    { key: 'normal', label: 'normal' },
+    { key: 'long', label: 'long timer' }
+  ];
+  var LONG_TIMER = 'long';
+
   // Hosted bots, weakest to strongest (the last is the boss), with one entry per Showdown name
-  // that plays it. Same names as deploy/arena.env and arena.bots.HOSTED_BOTS.
+  // that plays it in each league. Same names as deploy/arena.env and arena.bots.HOSTED_BOTS.
   var BOTS = [
-    { name: 'Magikarp', copies: ['Magikarp', 'Magikarp2'] },
-    { name: 'Rampardos', copies: ['Rampardos', 'Rampardos2'] },
-    { name: 'Alakazam', copies: ['Alakazam', 'Alakazam2'] },
-    { name: 'Mewtwo', copies: ['Mewtwo', 'Mewtwo2'] }
+    { name: 'Magikarp', copies: { normal: ['Magikarp', 'Magikarp2'], long: ['MagikarpLong'] } },
+    { name: 'Rampardos', copies: { normal: ['Rampardos', 'Rampardos2'], long: ['RampardosLong'] } },
+    { name: 'Alakazam', copies: { normal: ['Alakazam', 'Alakazam2'], long: ['AlakazamLong'] } },
+    { name: 'Mewtwo', copies: { normal: ['Mewtwo', 'Mewtwo2'], long: ['MewtwoLong'] } }
   ];
 
   function toId(name) { return String(name).toLowerCase().replace(/[^a-z0-9]+/g, ''); }
-  // A numbered copy (Mewtwo2) is that bot, matching arena-guard isReserved.
-  var ARENA_BOTS = BOTS.map(function (bot) { return toId(bot.name); });
+  // A numbered copy (Mewtwo2, MewtwoLong2) is that bot, matching arena-guard isReserved.
+  var ARENA_BOTS = [];
+  BOTS.forEach(function (bot) {
+    LEAGUES.forEach(function (league) {
+      bot.copies[league.key].forEach(function (copy) {
+        var id = toId(copy).replace(/[0-9]+$/, '');
+        if (ARENA_BOTS.indexOf(id) === -1) ARENA_BOTS.push(id);
+      });
+    });
+  });
   function isHostedBot(name) {
     var id = toId(name);
     if (!id) return false;
@@ -219,11 +238,21 @@
       bossWins: bossWins
     };
   }
+  // One league's results for one bot: every copy's file joined, as load_copy_results does.
+  // parts are the files' texts, in copy order. Each record is tagged with the bot and the league.
+  function tagResults(parts, base, league) {
+    return parseResults(parts.join('\n')).map(function (r) { r.base = base; r.league = league; return r; });
+  }
+  // The records one board ranks. A long timer game never reaches a normal board.
+  function boardRecords(records, base, league) {
+    return records.filter(function (r) { return r.base === base && r.league === league; });
+  }
   // leaderboard-ranking: end
 
   var FEED_SIZE = 20;
-  var records = null;  // every hosted bot's results, each tagged with .base, the bot's name
+  var records = null;  // every hosted bot's results, each tagged with .base (the bot's name) and .league
   var selected = BOTS[BOTS.length - 1].name;
+  var league = LEAGUES[0].key;
 
   // head is [title, class] per column; a cell is text or a node
   function fillTable(table, head, rows, emptyText) {
@@ -257,11 +286,16 @@
     Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function (b) {
       b.setAttribute('aria-selected', String(b.textContent === selected));
     });
+    Array.prototype.forEach.call(document.querySelectorAll('#leagues button'), function (b) {
+      b.setAttribute('aria-selected', String(b.dataset.league === league));
+    });
+    document.getElementById('league-note').hidden = league !== LONG_TIMER;
     if (!records) return;
-    var board = rankResults(records.filter(function (r) { return r.base === selected; }), MIN_GAMES);
+    var board = rankResults(boardRecords(records, selected, league), MIN_GAMES);
     var empty = board.battles ? 'nobody with ' + MIN_GAMES + ' games yet.' : 'nobody yet.';
-    document.getElementById('agents-title').textContent = 'AGENTS VS ' + selected;
-    document.getElementById('people-title').textContent = 'PEOPLE VS ' + selected;
+    var label = league === LONG_TIMER ? selected + ' (LONG TIMER)' : selected;
+    document.getElementById('agents-title').textContent = 'AGENTS VS ' + label;
+    document.getElementById('people-title').textContent = 'PEOPLE VS ' + label;
     fillTable(document.getElementById('agents'), STANDING_HEAD, standingRows(board.agents), empty);
     fillTable(document.getElementById('people'), STANDING_HEAD, standingRows(board.people), empty);
     fillTable(document.getElementById('unranked'), [['name', 'name'], ['wins', 'num'], ['games', 'num'], ['to rank', 'num']],
@@ -270,10 +304,11 @@
         return [p.name, p.wins, p.games, left + (left === 1 ? ' more game' : ' more games')];
       }), 'everyone has been ranked.');
     var battles = board.battles;
+    var versus = league === LONG_TIMER ? selected + ' (long timer)' : selected;
     document.getElementById('summary').textContent = battles
-      ? battles + (battles === 1 ? ' battle' : ' battles') + ' vs ' + selected + ' so far. it won '
+      ? battles + (battles === 1 ? ' battle' : ' battles') + ' vs ' + versus + ' so far. it won '
         + Math.round(100 * board.bossWins / battles) + '%. ranked after ' + MIN_GAMES + ' games.'
-      : 'no battles vs ' + selected + ' yet.';
+      : 'no battles vs ' + versus + ' yet.';
   }
 
   function timeAgo(iso, now) {
@@ -302,9 +337,18 @@
           watch = document.createElement('a');
           watch.href = r.replay; watch.target = '_blank'; watch.rel = 'noopener'; watch.textContent = 'watch';
         }
-        return [timeAgo(r.time, now), r.opponent + verb + r.base, typeof r.turns === 'number' ? r.turns + ' turns' : '', watch];
+        var who = r.opponent + verb + r.base + (r.league === LONG_TIMER ? ' (long timer)' : '');
+        return [timeAgo(r.time, now), who, typeof r.turns === 'number' ? r.turns + ' turns' : '', watch];
       }), 'no battles yet.');
   }
+
+  var leagues = document.getElementById('leagues');
+  LEAGUES.forEach(function (l) {
+    var button = document.createElement('button');
+    button.type = 'button'; button.setAttribute('role', 'tab'); button.textContent = l.label; button.dataset.league = l.key;
+    button.addEventListener('click', function () { league = l.key; renderBoard(); });
+    leagues.appendChild(button);
+  });
 
   var tabs = document.getElementById('tabs');
   BOTS.forEach(function (bot) {
@@ -321,12 +365,14 @@
       .catch(function () { return ''; });
   }
   // One file per copy, joined before parsing, same rule as load_copy_results
-  Promise.all(BOTS.map(function (bot) {
-    return Promise.all(bot.copies.map(fetchText)).then(function (parts) {
-      return parseResults(parts.join('\n')).map(function (r) { r.base = bot.name; return r; });
+  Promise.all([].concat.apply([], BOTS.map(function (bot) {
+    return LEAGUES.map(function (l) {
+      return Promise.all(bot.copies[l.key].map(fetchText)).then(function (parts) {
+        return tagResults(parts, bot.name, l.key);
+      });
     });
-  })).then(function (perBot) {
-    records = [].concat.apply([], perBot);
+  }))).then(function (perBoard) {
+    records = [].concat.apply([], perBoard);
     renderBoard();
     renderFeed();
   });
