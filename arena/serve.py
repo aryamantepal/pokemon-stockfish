@@ -20,7 +20,6 @@ from __future__ import annotations
 
 import argparse
 import asyncio
-import copy
 import json
 import logging
 import os
@@ -31,6 +30,7 @@ from pathlib import Path
 from typing import Any, List, Optional
 
 from arena.bots import canonical_agent_spec
+from arena.replay import render_replay_html
 from arena.runner import is_fixed_team_format, load_agent_from_path, load_team, new_battle_clock, showdown_username
 from arena.server import parse_server_address, server_configuration
 from pkmn_engine.agent import BaseAgent, PokeEnvAgentAdapter
@@ -46,6 +46,7 @@ SAFE_BATTLE_TAG = re.compile(r"[a-z0-9-]+")
 # domain, so chat and raw HTML stay out of it.
 PLAYER_TEXT_MESSAGES = frozenset({"c", "c:", "chat", "raw", "html", "uhtml", "uhtmlchange"})
 REPLAY_URL = "/replays/{}.html"
+REPLAY_TITLE = "Pokémon Stockfish Arena"
 
 
 def result_record(battle: Any, username: str, clock: Optional[dict] = None, replay: Optional[str] = None) -> dict:
@@ -71,28 +72,21 @@ def result_record(battle: Any, username: str, clock: Optional[dict] = None, repl
 
 
 def write_replay(battle: Any, directory: str) -> str:
-    """Saves the battle's replay page and returns its URL path.
-
-    Works on a copy of the battle with the players' text removed, so the battle
-    keeps its full log. ``<`` and ``>`` go too (Showdown names may contain them),
-    because poke-env pastes names and the log into the page unescaped.
-    """
+    """Saves the battle's replay page and returns its URL path. Chat and raw HTML
+    that players sent are left out, since the page is served from our domain."""
     tag = battle.battle_tag
     if not SAFE_BATTLE_TAG.fullmatch(tag):
         raise ValueError(f"not a safe replay file name: {tag!r}")
-
-    def plain(text: Optional[str]) -> Optional[str]:
-        return text.replace("<", "").replace(">", "") if text else text
-
-    shown = copy.copy(battle)
-    shown._replay_data = [
-        [plain(part) for part in message]
+    protocol = [
+        "|".join(message)
         for message in battle._replay_data
         if len(message) < 2 or message[1] not in PLAYER_TEXT_MESSAGES
     ]
-    shown._player_username = plain(battle._player_username)
-    shown._opponent_username = plain(battle._opponent_username)
-    shown.save_replay(Path(directory) / f"{tag}.html")
+    page = render_replay_html(
+        protocol, battle.opponent_username or "?", battle.player_username,
+        battle_format=REPLAY_TITLE, replay_id=tag, home_url="/",
+    )
+    Path(directory, f"{tag}.html").write_text(page, encoding="utf-8")
     return REPLAY_URL.format(tag)
 
 

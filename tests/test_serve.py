@@ -71,13 +71,19 @@ def test_write_replay_saves_a_page_without_player_text(tmp_path):
     assert len(played._replay_data) == 10  # the battle keeps its own log
 
 
-def test_write_replay_leaves_markup_in_names_out_of_the_page(tmp_path):
-    played = finished_battle(opponent="<script>alert(1)//")
-    played._replay_data[1][3] = "<script>alert(1)//"
+def test_write_replay_escapes_markup_in_names(tmp_path):
+    played = finished_battle(opponent="</script><b>x")
+    played._replay_data[1][3] = "</script><b>x"
     serve.write_replay(played, str(tmp_path))
     page = (tmp_path / "battle-gen9randombattle-42.html").read_text(encoding="utf-8")
-    assert "<script>alert" not in page and page.count("scriptalert(1)//") == 2  # header and log
-    assert played.opponent_username == "<script>alert(1)//"
+    assert "</script><b>" not in page
+    assert "&lt;/script&gt;&lt;b&gt;x vs. Alakazam" in page and "<\\/script><b>x" in page
+
+
+def test_replay_page_links_back_to_the_arena(tmp_path):
+    serve.write_replay(finished_battle(), str(tmp_path))
+    page = (tmp_path / "battle-gen9randombattle-42.html").read_text(encoding="utf-8")
+    assert '<a href="/">Pokémon Stockfish Arena</a>' in page and "Ash vs. Alakazam" in page
 
 
 @pytest.mark.parametrize("tag", ["../evil", "battle/x", "Battle-X", "battle x", "", "battle-x\n.html"])
