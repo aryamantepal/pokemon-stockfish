@@ -22,14 +22,14 @@ Only the **per-decision clock** is enforced today: 500 ms by default in `arena.r
 
 | Parameter | CPU League | LLM League *(planned, provisional)* |
 |---|---|---|
-| **Time per decision** (enforced) | 500 ms | 60 s (not yet usable: see below) |
+| **Time per decision** (enforced) | 500 ms | 60 s (`--timeout 60`) on `arena.serve`; Showdown's long-timer clock below limits a challenger to 300 s a turn |
 | **CPU / memory** (not enforced) | 2 vCPU, 4 GB RAM | No limit |
 | **Network** (not enforced) | None during battle | Allowed: any LLM, local or via API |
 | **Model size** (not enforced) | Max 150 MB local weights | No cap |
 | **Disclosure** | — | The model(s) used and a short description of the approach |
-| **Formats** | `gen9randombattle`; `gen9ou` on Showdown with a team file (`--team`) | Same |
+| **Formats** | `gen9randombattle`; `gen9ou` on Showdown with a team file (`--team`) | `gen9randombattlelongtimer` (below); the CPU League's formats |
 
-An LLM agent can't run at its budget yet: although `--timeout 60` relaxes our deadline, Showdown's own battle timer (a few-minute bank plus about 10 s per turn) still runs; ChampBot ([#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)) will need it relaxed. The LLM League clock will be tuned once the first reference LLM agent ([#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)) is measured. For context, PokéChamp lost about a third of its ladder games to Showdown's 150 s + 15 s/turn clock (see Prior Art).
+An LLM agent plays on the long-timer format, `[Gen 9] Random Battle (Long Timer)` (`gen9randombattlelongtimer`, defined in `deploy/showdown-custom-formats.ts`). It is the same random battle, but Showdown gives each side a 20 minute bank (1200 s, the most it allows), 30 s back every turn, and at most 300 s for any one turn. The normal format's clock (a 5 minute bank plus 10 s per turn) runs an agent that takes 30 s a turn out of time around turn 18. The hosted Arena runs a long-timer copy of each bot (`MagikarpLong`, `RampardosLong`, `AlakazamLong`, `MewtwoLong`) that accepts only this format and keeps our 500 ms decision clock, so only the opponent's clock changes. Results against those copies are ranked on their own boards, apart from normal games; those are the LLM League's boards. The League's own clock will be tuned once the first reference LLM agent ([#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)) is measured. For context, PokéChamp lost about a third of its ladder games to Showdown's 150 s + 15 s/turn clock (see Prior Art).
 
 ---
 
@@ -148,7 +148,7 @@ This section is the shared source of truth for humans and coding agents. If code
 | Real battles (the referee) | Self-hosted Pokémon Showdown server (`scripts/setup_showdown.sh`); agents connect via `poke-env` |
 | Benchmark harness | `arena/run.py`, `arena/round_robin.py`, `arena/runner.py` (deadline/forfeit policy in `TimedAgentWrapper`) |
 | Serving an agent for challenges | `arena/serve.py`; example challenger: `examples/challenge_bot.py`; browser client: `scripts/setup_showdown_client.sh` |
-| Hosting (one Lightsail server: Showdown, web client, our bots) | `deploy/` (see `deploy/README.md`) |
+| Hosting (one Lightsail server: Showdown, web client, our bots) | `deploy/` (see `deploy/README.md`); hosted bot names, including the long-timer copies, come from `VARIANTS` in `arena/bots.py` |
 | Fast battle model for lookahead and quick benchmarks (agreement with Showdown: [`docs/engine-fidelity.md`](docs/engine-fidelity.md), [#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44)) | `pkmn_engine/deterministic.py` (`DeterministicEngine.step`), `pkmn_engine/damage_calc.py`, `arena/sim.py`; fidelity harness `arena/fidelity.py` |
 | Lookahead on Showdown's own simulator (SearchBot's default; [#69](https://github.com/aryamantepal/pokemon-stockfish/issues/69), same `step` contract, Node subprocess) | `pkmn_engine/showdown_sim.py` (`ShowdownSimEngine`), `pkmn_engine/showdown_sim.js` |
 | Agents | `agents/*/agent.py` (all subclass `BaseAgent`) |

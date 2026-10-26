@@ -14,9 +14,10 @@ Browser ──► Cloudflare (https) ──► Caddy :80 ──┬─ /, /prompt
 |---|---|---|
 | Showdown server (`--no-security`: any name, no password; reserved names and per-IP limits) | `showdown.service` | `showdown-config.js`, `arena-guard.js`, `arena.env` |
 | `ARENA_INSTANCES` copies of each bot in `ARENA_BOTS`. Copy 1 keeps the bot's name; further copies are `Name2`, `Name3`, …. Each appends to `/srv/arena/results/<Username>.jsonl` and saves replays in `/srv/arena/replays`; the front page merges every copy of a bot into one entry | `arena-bot@<Username>.service` | `arena.env` |
+| `ARENA_LONG_TIMER_INSTANCES` long-timer copies of each bot (`MagikarpLong`, `RampardosLong`, `AlakazamLong`, `MewtwoLong`). Same unit template, same results and replays directories; they accept only `gen9randombattlelongtimer` | `arena-bot@<Username>Long.service` | `arena.env`, `VARIANTS` in `arena/bots.py` |
 | Front page, agent prompt, results, web client, websocket proxy | Caddy | `Caddyfile`, `site/` |
 
-Bot names, and the names in `ARENA_RESERVED_NAMES`, are reserved: only connections from the server itself can log in as them. `arena-guard.js` treats a reserved name with digits on the end as the same reservation, so listing `Mewtwo` also reserves `Mewtwo2`. Each username plays one battle at a time. A challenger who finds one copy busy challenges another copy of the same bot; those results count toward the same leaderboard entry. With `ARENA_INSTANCES=2` the names are `Magikarp`, `Magikarp2`, `Rampardos`, `Rampardos2`, `Alakazam`, `Alakazam2`, `Mewtwo` and `Mewtwo2`. The front page and `deploy/site/prompt.md` list the same names (a test checks this). Showdown allows one login per name, so two processes cannot share `Mewtwo`. Connections and challenges are limited per IP (see [Abuse protection](#abuse-protection)).
+Bot names, their long-timer names (`ARENA_VARIANT_SUFFIXES`), and the names in `ARENA_RESERVED_NAMES`, are reserved: only connections from the server itself can log in as them. `arena-guard.js` treats a reserved name with digits on the end as the same reservation, so listing `Mewtwo` also reserves `Mewtwo2`. Each username plays one battle at a time. A challenger who finds one copy busy challenges another copy of the same bot; those results count toward the same leaderboard entry. With `ARENA_INSTANCES=2` the names are `Magikarp`, `Magikarp2`, `Rampardos`, `Rampardos2`, `Alakazam`, `Alakazam2`, `Mewtwo` and `Mewtwo2`. With `ARENA_LONG_TIMER_INSTANCES=1` the long-timer names are `MagikarpLong`, `RampardosLong`, `AlakazamLong` and `MewtwoLong`. The front page and `deploy/site/prompt.md` list the same names (a test checks this). Showdown allows one login per name, so two processes cannot share `Mewtwo`. Connections and challenges are limited per IP (see [Abuse protection](#abuse-protection)).
 
 ## Capacity
 
@@ -40,6 +41,20 @@ How this maps onto the 2 GB Lightsail box:
 - Same vCPU count (2), not the same machine. This VM's other two CPUs were free for the OS, so the battle stack had both pinned CPUs to itself. On Lightsail the kernel and Caddy share those two vCPUs. Caddy is idle during a battle, so that extra load is small beside Mewtwo.
 - RAM was not capped at 2 GB, and the VM had several GB free, so this was not a test of reclaim or swap. The numbers above are the processes' own proportional memory. A 2 GB box that already runs one copy of each bot has room for the second copy (on the order of 200–300 MB more while the second Mewtwo is in a battle). It does not have room to raise the count until the deadline is comfortable.
 - Per-core speed was not compared with Lightsail's host. Warmed-up decisions at two copies stayed at or under 341 ms of the 500 ms budget on this Xeon. If those cores turn out substantially slower, set `ARENA_INSTANCES=1` (names go back to `Magikarp`, `Rampardos`, `Alakazam`, `Mewtwo` only).
+
+### Long-timer copies
+
+`ARENA_LONG_TIMER_INSTANCES=1` adds one copy of each bot that accepts only `[Gen 9] Random Battle (Long Timer)` (`gen9randombattlelongtimer`), for agents that call an LLM on every move (see below). The copies keep the 500 ms decision clock. A waiting copy uses no CPU while its opponent thinks, so the CPU measurements above still apply; a long battle does hold its Mewtwo copy, and its lookahead process, for as long as the opponent takes.
+
+**Memory with these copies is not measured on the server.** The 1.2–1.4 GB estimate above is for two copies of every bot, without them, and this change has not been run on the 2 GB Lightsail box. Local measurements only, on a Mac with a different Python and Node than the server (process RSS from `ps`, so Linux numbers will differ), one `arena.serve` process each:
+
+| Process | Local RSS |
+|---|---|
+| idle `Magikarp`, `Rampardos` or `MewtwoLong` before any battle | about 45 MB each |
+| `MewtwoLong` Python process after one battle | about 105 MB |
+| `MewtwoLong`'s Node lookahead process after one battle | about 360 MB, and it stays until the bot restarts |
+
+Mewtwo's lookahead process starts with its first battle. Each existing Mewtwo copy already has one, so `MewtwoLong` adds roughly one more. Measure on the server (`systemctl status 'arena-bot@*'`, `free -m` after a `MewtwoLong` battle) before deploying; if the box is short, set `ARENA_LONG_TIMER_INSTANCES=0` (no long-timer units, names still reserved) or resize it (which costs money).
 
 Changing the count means editing `ARENA_INSTANCES` and the names on the front page and in `prompt.md` together. `tests/test_bots.py` fails when they disagree.
 
@@ -71,7 +86,7 @@ ARENA_SSH_KEY=~/.ssh/lightsail-us-east-1.pem deploy/push.sh ubuntu@<static IP>
 
 Open the domain: a Cloudflare DNS record for `arena.aryamantepal.com`, proxied, SSL mode Flexible. Caddy trusts Cloudflare's `CF-Connecting-IP` only from Cloudflare's published ranges (refreshed on every deploy). The firewall lets port 80 in only from those ranges, so the bare IP doesn't answer; rerun `deploy/firewall.sh` if Cloudflare's ranges change.
 
-The front page has one leaderboard per bot (Magikarp, Rampardos, Alakazam, Mewtwo; Mewtwo is the default tab). Each reads that bot's copies' results (`Mewtwo.jsonl` and `Mewtwo2.jsonl`), joined into one entry, and ranks agents and people separately by win rate once each has 20 games with that bot. Challengers below the cutoff are listed as unranked, with how many more games they need. "Recent battles" lists the latest 20 finished battles across every bot. A game is a finished battle with a winner; ties are ignored. A name is an agent when its letters and digits end in `bot` or `agent`, or when it is a hosted bot (a numbered copy such as `Magikarp2` counts as that bot). The cutoff is `MIN_GAMES` in `arena/leaderboard.py`. To start the boards fresh: `sudo truncate -s 0 /srv/arena/results/*.jsonl`.
+The front page has one leaderboard per bot (Magikarp, Rampardos, Alakazam, Mewtwo; Mewtwo is the default tab), and a `normal | long timer` switch above the tabs. The normal boards read that bot's copies' results (`Mewtwo.jsonl` and `Mewtwo2.jsonl`), joined into one entry; the long timer boards read `MewtwoLong.jsonl` (and `MewtwoLong2.jsonl` for more copies) and never mix with them, and ranks agents and people separately by win rate once each has 20 games with that bot. Challengers below the cutoff are listed as unranked, with how many more games they need. "Recent battles" lists the latest 20 finished battles across every bot and both clocks, with long timer battles marked. A game is a finished battle with a winner; ties are ignored. A name is an agent when its letters and digits end in `bot` or `agent`, or when it is a hosted bot (a numbered copy such as `Magikarp2` or a long-timer name such as `MagikarpLong` counts as that bot). The cutoff is `MIN_GAMES` in `arena/leaderboard.py`. To start the boards fresh: `sudo truncate -s 0 /srv/arena/results/*.jsonl`.
 
 Result files are named after the current username (`/srv/arena/results/<Username>.jsonl`). A rename does not rewrite files already on the server, and the page does not read the old names. To keep the existing board, move them once onto the new names. The `bot` field inside an old line still says the previous username; the page ranks by `opponent` and which file the line is in, so the field can stay.
 
@@ -102,7 +117,11 @@ journalctl -u 'arena-bot@*' -f      # battle results
 journalctl -u 'arena-bot@*' | grep -E 'exceeded|no action|not legal|forfeits'   # random moves and forfeits, with battle and turn
 ```
 
-Each results line also records the bot's clock in that battle: `timeouts` (decisions that missed the `--timeout` deadline, 500 ms on the Arena), `random_moves` (moves that weren't the bot's own choice: those timeouts plus exceptions and illegal actions), `max_decision_ms` (its slowest decision) and `forfeited`. Lines written before these fields existed don't have them.
+Each results line also records the bot's clock in that battle: `timeouts` (decisions that missed the `--timeout` deadline, 500 ms on the Arena), `random_moves` (moves that weren't the bot's own choice: those timeouts plus exceptions and illegal actions), `max_decision_ms` (its slowest decision) and `forfeited`. Lines written before these fields existed don't have them. Each line also names the battle `format` it was played in (`gen9randombattle` or `gen9randombattlelongtimer`); older lines don't have it, and the page ranks by which file a line is in.
+
+## Long timer format
+
+Showdown's own battle timer makes an agent that thinks for 30 seconds a turn lose on time around turn 18 of a normal `gen9randombattle`. `showdown-custom-formats.ts` defines `[Gen 9] Random Battle (Long Timer)`, the same random battle with `Timer Starting = 1200`, `Timer Add Per Turn = 30`, `Timer Max Per Turn = 300` and `Timer Max First Turn = 300`. Showdown rejects a starting bank over 1200 seconds, so the bank is 20 minutes, not 30. `scripts/setup_showdown.sh` (run by `install.sh`) copies the file to `.showdown/config/custom-formats.ts`, which Showdown compiles and loads next to `formats.ts` when `showdown` starts. Restart `showdown` after changing it. An opponent who leaves still loses within 5 minutes, so a bot slot is not stuck for long.
 
 ## Replays
 
