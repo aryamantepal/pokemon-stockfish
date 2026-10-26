@@ -86,7 +86,9 @@ def write_replay(battle: Any, directory: str) -> str:
         protocol, battle.opponent_username or "?", battle.player_username,
         battle_format=REPLAY_TITLE, replay_id=tag, home_url="/",
     )
-    Path(directory, f"{tag}.html").write_text(page, encoding="utf-8")
+    # "x": a reused battle number (a reset counter) must not replace an older battle's page
+    with open(Path(directory, f"{tag}.html"), "x", encoding="utf-8") as f:
+        f.write(page)
     return REPLAY_URL.format(tag)
 
 

@@ -86,6 +86,13 @@ def test_replay_page_links_back_to_the_arena(tmp_path):
     assert '<a href="/">Pokémon Stockfish Arena</a>' in page and "Ash vs. Alakazam" in page
 
 
+def test_write_replay_keeps_an_existing_page(tmp_path):
+    (tmp_path / "battle-gen9randombattle-42.html").write_text("older battle", encoding="utf-8")
+    with pytest.raises(FileExistsError):
+        serve.write_replay(finished_battle(), str(tmp_path))
+    assert (tmp_path / "battle-gen9randombattle-42.html").read_text(encoding="utf-8") == "older battle"
+
+
 @pytest.mark.parametrize("tag", ["../evil", "battle/x", "Battle-X", "battle x", "", "battle-x\n.html"])
 def test_write_replay_refuses_unsafe_names(tmp_path, tag):
     with pytest.raises(ValueError):
