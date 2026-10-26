@@ -3,12 +3,12 @@
 ``arena.serve --results`` appends one JSON object per finished battle, from the
 bot's point of view (``outcome`` ``"won"`` / ``"lost"`` / ``"tied"``). The Arena
 front page has a board for each hosted bot. It fetches every copy of that bot
-(``/results/Mewtwo.jsonl``, ``/results/Mewtwo2.jsonl``, ...) and joins them before
-applying the same rules as ``standings``. Nothing is rewritten: blank lines, broken JSON, and
-rows this module does not understand are skipped, so a file already on disk
-still loads.
+(``/results/Mewtwo.jsonl``, ``/results/Mewtwo2.jsonl``, ...), joins them and applies
+the same rules as ``standings``. Nothing is rewritten. Blank lines, broken JSON and
+rows this module does not understand are skipped, so a file already on disk still
+loads.
 
-A game is a finished battle with a winner. Ties are not games — they have no
+A game is a finished battle with a winner. Ties are not games. They have no
 winner, so they count toward neither the win rate nor the minimum. The
 challenger won when the bot's ``outcome`` is ``"lost"``. Agents and everyone
 else are separate boards. An agent is a name whose letters and digits end in
@@ -17,16 +17,16 @@ for a numbered copy). The hosted names are Pokémon, so the suffix alone would
 file them under people. Within a board the order is win rate, then games
 played, then name.
 
-Challengers below the cutoff are not ranked but are not hidden: ``provisional``
-lists them, most games first, then by name, so a newcomer shows up from their
-first game and sees how many more they need.
+Challengers below the cutoff are not ranked, but they are not hidden.
+``provisional`` lists them, most games first, then by name, so a newcomer shows
+up from their first game and sees how many more they need.
 
 ``MIN_GAMES`` is the only cutoff. The front page copies it (``var MIN_GAMES``
-in ``deploy/site/index.html``); the tests keep the two equal.
+in ``deploy/site/index.html``) and the tests keep the two equal.
 
-Copies of one bot (``Mewtwo.jsonl``, ``Mewtwo2.jsonl``, ...) are one
-board. ``load_copy_results`` joins those files the way the front page joins
-them, and then ``standings`` ranks the combined lines.
+Copies of one bot (``Mewtwo.jsonl``, ``Mewtwo2.jsonl``, ...) are one board.
+``load_copy_results`` joins those files the way the front page does, and then
+``standings`` ranks the combined lines.
 """
 
 from __future__ import annotations
@@ -43,11 +43,6 @@ from arena.bots import is_hosted_username, to_id
 MIN_GAMES = 20
 
 
-def challenger_id(name: str) -> str:
-    """Lowercase letters and digits, matching the front page's ``toId``."""
-    return to_id(name)
-
-
 def is_agent(name: str) -> bool:
     """True for the agents board.
 
@@ -56,7 +51,7 @@ def is_agent(name: str) -> bool:
     ``Botany`` and ``Red`` are people. Numbered copies of someone else's bot
     (``AshBot2``) are people: the suffix has to be the end of the name.
     """
-    ident = challenger_id(name)
+    ident = to_id(name)
     return ident.endswith("bot") or ident.endswith("agent") or is_hosted_username(name)
 
 
@@ -116,13 +111,11 @@ def load_copy_results(paths: Iterable[str | Path]) -> list[dict[str, Any]]:
     (``parts.join('\\n')`` in ``deploy/site/index.html``) before parsing, and
     that joined text is what ``rankResults`` ranks.
     """
-    from arena.bots import merge_result_logs
-
     parts: list[str] = []
     for path in paths:
         file = Path(path)
         parts.append(file.read_text(encoding="utf-8") if file.is_file() else "")
-    return parse_results(merge_result_logs(parts))
+    return parse_results("\n".join(parts))
 
 
 def standings(records: Iterable[Mapping[str, Any]], min_games: int = MIN_GAMES) -> Leaderboard:
@@ -145,7 +138,7 @@ def standings(records: Iterable[Mapping[str, Any]], min_games: int = MIN_GAMES) 
         outcome = record.get("outcome")
         if not isinstance(opponent, str) or outcome not in ("won", "lost"):
             continue
-        ident = challenger_id(opponent)
+        ident = to_id(opponent)
         if not ident:
             continue
         battles += 1

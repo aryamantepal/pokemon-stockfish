@@ -17,7 +17,6 @@ from poke_env.player import Player
 
 class MyBot(Player):
     def choose_move(self, battle):
-        # Example policy: the strongest available move, otherwise a random legal order
         if battle.available_moves:
             return self.create_order(max(battle.available_moves, key=lambda m: m.base_power))
         return self.choose_random_move(battle)

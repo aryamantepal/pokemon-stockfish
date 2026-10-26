@@ -108,7 +108,6 @@ class DeterministicEngine:
         st2 = copy.deepcopy(s2)
         st1.turn_number = st2.turn_number = max(st1.turn_number, st2.turn_number) + 1
 
-        # 1. Switches resolve first
         for st, act in ((st1, action1), (st2, action2)):
             if act.is_switch:
                 target = next((p for p in st.team if p.species.lower() == act.choice and not p.is_fainted), None)
@@ -119,7 +118,6 @@ class DeterministicEngine:
         st1.opponent_active = st2.active_pokemon
         st2.opponent_active = st1.active_pokemon
 
-        # 2. Moves, in priority then speed order
         p1_mon, p2_mon = st1.active_pokemon, st2.active_pokemon
         if p1_mon and p2_mon and not p1_mon.is_fainted and not p2_mon.is_fainted:
             move1, move2 = select_move(p1_mon, action1), select_move(p2_mon, action2)
@@ -138,12 +136,10 @@ class DeterministicEngine:
                     opp_state.force_switch = True
                     break
 
-            # 3. End of turn: burn and poison damage
             for st in (st1, st2):
                 if apply_residual(st.active_pokemon) and st.active_pokemon.is_fainted:
                     st.force_switch = True
 
-        # 4. Game over?
         p1_alive = any(not p.is_fainted for p in st1.team)
         p2_alive = any(not p.is_fainted for p in st2.team)
         winner = None

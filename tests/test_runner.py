@@ -74,7 +74,7 @@ def test_run_tournament_and_statistics():
     assert stats.challenger_wins + stats.benchmark_wins + stats.draws == 4
     assert stats.avg_turns > 0
     assert stats.challenger_timeouts == 0
-    assert stats.avg_challenger_latency_ms < 500.0  # within 500ms budget
+    assert stats.avg_challenger_latency_ms < 500.0
 
 
 def test_faulty_agent_exception_handling():
@@ -89,7 +89,6 @@ def test_faulty_agent_exception_handling():
     crashing = CrashingAgent("Crasher")
     benchmark = RandomBot("Random")
 
-    # Tournament must complete safely without uncaught exceptions
     stats = run_tournament(crashing, benchmark, matches=2)
     assert stats.total_matches == 2
     assert stats.challenger_wins + stats.benchmark_wins + stats.draws == 2

@@ -3,15 +3,14 @@
 Showdown allows one login per username, and each ``arena.serve`` process plays
 one battle at a time, so the hosted Arena runs several processes per bot.
 Copy 1 keeps the bot's name (``Mewtwo``). Copy 2 is ``Mewtwo2``, copy 3
-is ``Mewtwo3``, and so on. ``deploy/arena.env`` sets how many
-copies, and ``deploy/arena-guard.js`` reserves the same usernames: a reserved
-name with digits on the end is the same reservation.
+is ``Mewtwo3``, and so on. ``deploy/arena.env`` sets how many copies run, and
+``deploy/arena-guard.js`` reserves the same usernames. A reserved name with
+digits on the end is the same reservation.
 
 Each bot also has a variant that accepts only another battle format. The
 long-timer copies (``MewtwoLong``) take ``gen9randombattlelongtimer``, whose
-clock suits agents that call an LLM every turn. ``VARIANTS`` is the one table:
-the usernames, the agent lookup, the roster and the format a copy serves all
-come from it.
+clock suits agents that call an LLM every turn. ``VARIANTS`` is the single source
+for the usernames, the agent lookup, the roster and the format a copy serves.
 
 The names are Pokémon, weakest to strongest, so a reader can guess how the bot
 plays and how hard it is to beat. The last name is the boss the leaderboard
@@ -154,14 +153,3 @@ def canonical_agent_spec(spec: str) -> str:
     if base in BOT_AGENTS and (suffix == "" or suffix.isdigit()):
         return BOT_AGENTS[base]
     return spec
-
-
-def merge_result_logs(parts: list[str]) -> str:
-    """Concatenate per-copy JSONL texts the way the front page does.
-
-    ``deploy/site/index.html`` fetches each copy's file and runs ``parts.join('\\n')``
-    before the existing per-line parse. A missing file contributes an empty
-    string; the blank line that creates is skipped by that parse, so every
-    finished battle still counts toward the same bot.
-    """
-    return "\n".join(parts)

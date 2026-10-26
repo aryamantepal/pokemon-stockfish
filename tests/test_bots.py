@@ -22,7 +22,6 @@ from arena.bots import (
     format_for_username,
     instance_usernames,
     is_hosted_username,
-    merge_result_logs,
     roster_from_env,
     to_id,
 )
@@ -133,16 +132,6 @@ def test_serve_maps_the_instance_username_before_loading(monkeypatch):
         serve.main(["--agent", "Mewtwo2", "--username", "Mewtwo2"])
     with pytest.raises(RuntimeError, match="^v0-heuristic$"):
         serve.main(["--agent", "v0-heuristic", "--username", "Alakazam"])
-
-
-def test_merge_result_logs_keeps_every_copy():
-    parts = [
-        '{"bot":"Mewtwo","opponent":"Ash","outcome":"lost"}\n',
-        "",  # a copy that has not played yet, or a 404
-        '{"bot":"Mewtwo2","opponent":"Misty","outcome":"won"}\n',
-    ]
-    records = [json.loads(line) for line in merge_result_logs(parts).splitlines() if line.strip()]
-    assert [(r["bot"], r["opponent"]) for r in records] == [("Mewtwo", "Ash"), ("Mewtwo2", "Misty")]
 
 
 def test_path_load_matches_the_import():

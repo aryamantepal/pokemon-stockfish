@@ -1,6 +1,3 @@
-# The Arena's public web server: our landing page, Showdown's web client, and the
-# websocket to the Showdown server.
-#
 # Behind Cloudflare, a player's real IP arrives in CF-Connecting-IP; trust it only
 # from Cloudflare's own addresses (refreshed on every deploy), so nobody
 # else can fake it. Without this Showdown sees every player as Cloudflare and

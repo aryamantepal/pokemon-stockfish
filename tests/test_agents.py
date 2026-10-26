@@ -64,9 +64,7 @@ def test_heuristic_bot_selects_ko_move():
     action = bot.choose_action(state)
     latency_ms = (time.perf_counter() - t0) * 1000.0
 
-    # Decision should be fast (< 50ms)
     assert latency_ms < 50.0
-    # Should choose Shadow Ball for the KO
     assert action.choice == "shadowball"
 
 
@@ -109,7 +107,6 @@ def test_heuristic_bot_switches_on_heavy_disadvantage():
     )
 
     action = bot.choose_action(state)
-    # Bot should tactically switch into Tyranitar
     assert action.is_switch is True
     assert action.choice == "tyranitar"
 

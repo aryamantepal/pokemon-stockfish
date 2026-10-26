@@ -4,7 +4,7 @@ trigger: always_on
 
 # Product Direction: Pokémon Stockfish Arena
 
-The full version is in `AGENTS.md` under "Project Direction & Terminology". In short:
+The full version is in `AGENTS.md` under "Project direction and terminology". In short:
 
 1. **Name:** the product is **Pokémon Stockfish Arena**. Never reintroduce the old daily-puzzle name in new code, UI copy, docs, branches or PRs.
 2. **Web app:** players battle **famous trainers** (Red, Cynthia, Ash, …) using their **prime lineups**. The player chooses:

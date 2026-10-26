@@ -65,10 +65,7 @@ class BattleField:
 
 @dataclass
 class BattleState:
-    """Read-only view of the current game state from the agent's perspective.
-
-    Conforms to AGENTS.md BattleState specification.
-    """
+    """Read-only view of the current game state from the agent's perspective."""
 
     battle_id: str
     turn_number: int
@@ -102,27 +99,22 @@ class BattleState:
 
         actions: List[Action] = []
 
-        # If a switch is forced (e.g. after a faint), only switches to non-fainted bench Pokémon are legal
         if self.force_switch or self.active_pokemon is None or self.active_pokemon.is_fainted:
             for mon in self.team:
                 if not mon.is_fainted and mon != self.active_pokemon:
                     actions.append(Action.create_switch(mon.species))
             return actions
 
-        # Regular turn: legal moves
-        if self.active_pokemon and not self.active_pokemon.is_fainted:
-            for move in self.active_pokemon.moves:
-                if move.current_pp > 0:
-                    actions.append(Action.create_move(move.id, terastallize=False))
-                    if self.can_terastallize and not self.active_pokemon.terastallized:
-                        actions.append(Action.create_move(move.id, terastallize=True))
+        for move in self.active_pokemon.moves:
+            if move.current_pp > 0:
+                actions.append(Action.create_move(move.id, terastallize=False))
+                if self.can_terastallize and not self.active_pokemon.terastallized:
+                    actions.append(Action.create_move(move.id, terastallize=True))
 
-            # Regular turn: legal switches to alive bench Pokémon
-            for mon in self.team:
-                if not mon.is_fainted and mon != self.active_pokemon:
-                    actions.append(Action.create_switch(mon.species))
+        for mon in self.team:
+            if not mon.is_fainted and mon != self.active_pokemon:
+                actions.append(Action.create_switch(mon.species))
 
-        # Fallback if no moves have PP: struggle / default move
         if not actions:
             actions.append(Action.create_move("struggle"))
 

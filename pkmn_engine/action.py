@@ -11,10 +11,7 @@ class ActionType(str, Enum):
 
 @dataclass(frozen=True)
 class Action:
-    """Represents a player decision: either executing a move or switching Pokémon.
-
-    Conforms to the Pokémon Stockfish Agent specification in AGENTS.md.
-    """
+    """A player decision: a move or a switch."""
 
     type: ActionType
     choice: str  # Move name (e.g. 'earthquake') or target Pokémon identifier/slot (e.g. 'pikachu' or '1')
@@ -22,13 +19,11 @@ class Action:
 
     @classmethod
     def create_move(cls, move_name: str, terastallize: bool = False) -> Action:
-        """Create a move action."""
         clean_name = move_name.strip().lower().replace(" ", "")
         return cls(type=ActionType.MOVE, choice=clean_name, terastallize=terastallize)
 
     @classmethod
     def create_switch(cls, pokemon_identifier: str | int) -> Action:
-        """Create a switch action."""
         return cls(type=ActionType.SWITCH, choice=str(pokemon_identifier).strip().lower(), terastallize=False)
 
     @property

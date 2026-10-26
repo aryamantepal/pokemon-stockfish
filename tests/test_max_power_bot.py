@@ -32,7 +32,7 @@ def test_max_power_bot_selects_highest_base_power():
     )
 
     action = bot.choose_action(state)
-    assert action.choice == "fireblast"  # 110 BP is highest
+    assert action.choice == "fireblast"
 
 
 def test_max_power_bot_vs_random_bot():
@@ -42,4 +42,4 @@ def test_max_power_bot_vs_random_bot():
     random.seed(0)  # RandomBot draws from the global RNG
     stats = run_tournament(max_power, random_bot, matches=50, seed=0)
     assert stats.total_matches == 50
-    assert stats.challenger_wins > stats.benchmark_wins  # MaxPowerBot should consistently beat RandomBot
+    assert stats.challenger_wins > stats.benchmark_wins

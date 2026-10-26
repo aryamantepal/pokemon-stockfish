@@ -96,7 +96,6 @@ function isReserved(name, reserved) {
 	const id = toId(name);
 	if (!id) return false;
 	if (reserved.has(id)) return true;
-	// "Mewtwo2" / "aryamantepal99": the name plus trailing digits.
 	const base = id.replace(/[0-9]+$/, '');
 	return base !== id && base.length > 0 && reserved.has(base);
 }
@@ -109,8 +108,8 @@ function filterName(name, ip, reserved) {
 
 // Showdown keeps a named user after the socket closes (users.ts onDisconnect)
 // and only drops them from pruneInactive, which runs every 30 minutes against
-// inactiveuserthreshold (default 1 hour). An unregistered login — every login,
-// under --no-security — may take that name only when latestIp matches and the
+// inactiveuserthreshold (default 1 hour). An unregistered login (every login
+// under --no-security) may take that name only when latestIp matches and the
 // holder is disconnected (users.ts handleRename). A rerun often shows a
 // different address than the one Showdown stored (another network, IPv4 and
 // IPv6, a new Cloudflare edge), so the name comes back as |nametaken| with no
@@ -223,8 +222,6 @@ function createGuard(env, now) {
 module.exports = {
 	DEFAULT_LIMITS,
 	DEFAULT_RESERVED,
-	Guard,
-	WindowLimiter,
 	createGuard,
 	filterName,
 	holderIsLive,
