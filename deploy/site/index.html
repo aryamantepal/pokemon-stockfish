@@ -34,6 +34,8 @@
   th { color: var(--dim); border-bottom: 1px dashed var(--line); }
   td.num, th.num { text-align: right; }
   td.name { padding-right: 2ch; vertical-align: top; }
+  td.link { padding-left: 2ch; }
+  #battles td:not(.name) { white-space: nowrap; }
   .bots td.name { white-space: nowrap; }
   ol { margin: 0; padding-left: 3ch; }
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
@@ -292,7 +294,7 @@
     });
     // Newest first; a line without a readable time goes last
     recent.sort(function (a, b) { return (Date.parse(b.time) || 0) - (Date.parse(a.time) || 0); });
-    fillTable(document.getElementById('battles'), [['when', 'dim'], ['battle', 'name'], ['turns', 'num'], ['', '']],
+    fillTable(document.getElementById('battles'), [['when', 'dim'], ['battle', 'name'], ['turns', 'num'], ['', 'link']],
       recent.slice(0, FEED_SIZE).map(function (r) {
         var verb = r.outcome === 'lost' ? ' beat ' : r.outcome === 'won' ? ' lost to ' : ' tied with ';
         var watch = '';
