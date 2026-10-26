@@ -28,15 +28,13 @@ class HeuristicBot(BaseAgent):
 
         score = candidate.hp_fraction * 50.0
 
-        # Defensive synergy: does candidate resist opponent's types?
         for opp_type in opp.effective_types:
             mult = get_type_multiplier(opp_type, candidate.effective_types)
             if mult < 1.0:
-                score += 30.0 * (1.0 - mult)  # Resists opponent
+                score += 30.0 * (1.0 - mult)
             elif mult > 1.0:
-                score -= 40.0 * (mult - 1.0)  # Weak to opponent
+                score -= 40.0 * (mult - 1.0)
 
-        # Offensive synergy: does candidate threaten opponent?
         best_offense_mult = 1.0
         for move in candidate.moves:
             mult = get_type_multiplier(move.type, opp.effective_types)
@@ -45,7 +43,6 @@ class HeuristicBot(BaseAgent):
 
         score += (best_offense_mult - 1.0) * 25.0
 
-        # Speed comparison
         cand_spe = effective_speed(candidate)
         opp_spe = effective_speed(opp)
         if cand_spe > opp_spe:
@@ -58,7 +55,6 @@ class HeuristicBot(BaseAgent):
         if not legal_actions:
             return Action.create_move("struggle")
 
-        # Handle forced switch (e.g. active Pokémon fainted)
         if state.force_switch or state.active_pokemon is None or state.active_pokemon.is_fainted:
             switch_actions = [a for a in legal_actions if a.is_switch]
             if not switch_actions:
@@ -82,7 +78,6 @@ class HeuristicBot(BaseAgent):
         active = state.active_pokemon
         opp = state.opponent_active
 
-        # If opponent state is unavailable, default to first move
         if opp is None:
             move_actions = [a for a in legal_actions if a.is_move]
             return move_actions[0] if move_actions else legal_actions[0]
@@ -91,7 +86,6 @@ class HeuristicBot(BaseAgent):
         opp_spe = effective_speed(opp)
         we_outspeed = active_spe >= opp_spe
 
-        # 1. Evaluate Damaging / Legal Moves
         move_actions = [a for a in legal_actions if a.is_move]
         best_move_action: Optional[Action] = None
         best_move_score = -100.0
@@ -101,24 +95,20 @@ class HeuristicBot(BaseAgent):
             if not move_info:
                 continue
 
-            # Expected damage counts misses (the only place accuracy is applied). The KO check
-            # scales it to the lowest roll
+            # Accuracy is applied only here. The KO check scales this to the lowest roll
             expected_dmg = calculate_damage(active, opp, move_info, state.field.weather) * move_info.accuracy
             dmg_fraction = expected_dmg / max(1.0, opp.current_hp)
 
             score = dmg_fraction * 100.0
 
-            # Massive priority bonus for guaranteed or expected KO
             guaranteed_ko = expected_dmg * MIN_ROLL / AVG_ROLL >= opp.current_hp
             if guaranteed_ko or expected_dmg >= opp.current_hp:
                 if we_outspeed:
-                    score += 500.0  # Safe KO
+                    score += 500.0
                 else:
-                    score += 300.0  # Contested KO
+                    score += 300.0
 
-            # Penalty for low base-power moves if not effective
             if move_info.category == "status":
-                # Basic status evaluation
                 if opp.status is None and move_info.id in ("thunderwave", "willowisp", "toxic", "spore", "glare"):
                     score = 65.0
                 elif active.hp_fraction > 0.7 and move_info.id in ("swordsdance", "nastyplot", "calmmind", "dragondance"):
@@ -128,7 +118,6 @@ class HeuristicBot(BaseAgent):
                 else:
                     score = 10.0
 
-            # Slight penalty for spending Terastallization unless securing a game-changing KO
             if action.terastallize:
                 if guaranteed_ko:
                     score += 50.0
@@ -139,10 +128,6 @@ class HeuristicBot(BaseAgent):
                 best_move_score = score
                 best_move_action = action
 
-        # 2. Check if we should switch out defensively
-        # Conditions to consider switching:
-        # - We are outsped AND current matchup is heavily disfavored
-        # - We deal negligible damage (< 20%) and opponent resists our attacks
         switch_actions = [a for a in legal_actions if a.is_switch]
         if switch_actions and len(state.team) > 1:
             worst_type_disadvantage = any(
@@ -162,7 +147,6 @@ class HeuristicBot(BaseAgent):
                             best_switch_score = switch_score
                             best_switch_action = action
 
-                # Only switch if candidate has a significantly favorable matchup (+35 threshold)
                 if best_switch_action and best_switch_score > (best_move_score + 35.0):
                     return best_switch_action
 

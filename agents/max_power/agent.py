@@ -20,7 +20,6 @@ class MaxPowerBot(BaseAgent):
         if not legal_actions:
             return Action.create_move("struggle")
 
-        # Handle forced switch
         if state.force_switch or state.active_pokemon is None or state.active_pokemon.is_fainted:
             switch_actions = [a for a in legal_actions if a.is_switch]
             return switch_actions[0] if switch_actions else legal_actions[0]

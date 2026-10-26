@@ -41,7 +41,6 @@ class AgentForfeit(Exception):
 
 def create_sample_team(prefix: str = "P") -> List[PokemonState]:
     """Generates a balanced sample 3-mon team for Gen 9 battle testing."""
-    # 1. Fire-type fast attacker
     cinderace = PokemonState(
         species=f"{prefix}-Cinderace",
         types=("fire",),
@@ -57,7 +56,6 @@ def create_sample_team(prefix: str = "P") -> List[PokemonState]:
         tera_type="fire",
     )
 
-    # 2. Water/Ground bulky attacker
     swampert = PokemonState(
         species=f"{prefix}-Swampert",
         types=("water", "ground"),
@@ -73,7 +71,6 @@ def create_sample_team(prefix: str = "P") -> List[PokemonState]:
         tera_type="water",
     )
 
-    # 3. Electric/Flying special speedster
     zapdos = PokemonState(
         species=f"{prefix}-Zapdos",
         types=("electric", "flying"),
@@ -167,7 +164,6 @@ class BattleSimulator:
                 if not alive[1] or not alive[2]:
                     break
 
-                # Replace fainted actives
                 for pid in (1, 2):
                     if active[pid].is_fainted:
                         act = agents[pid].choose_action(view(pid, force_switch=True))
@@ -177,7 +173,6 @@ class BattleSimulator:
                 proto.turn(turn)
                 actions = {pid: agents[pid].choose_action(view(pid)) for pid in (1, 2)}
 
-                # Switches resolve first
                 for pid in (1, 2):
                     if actions[pid].is_switch:
                         target = next((p for p in alive[pid] if p.species.lower() == actions[pid].choice), None)
@@ -195,7 +190,6 @@ class BattleSimulator:
                         continue
                     side, target_side = SIDES[pid], SIDES[3 - pid]
 
-                    # Tera: once per side per battle
                     if act.terastallize and not tera_used[pid] and not attacker.terastallized:
                         attacker.terastallized = True
                         tera_used[pid] = True
@@ -221,7 +215,7 @@ class BattleSimulator:
                         inflicted=defender.status if defender.status != status_before else None,
                     )
                     if defender.is_fainted:
-                        break  # Defender fainted, cannot act this turn
+                        break
 
                 for pid in order:
                     if apply_residual(active[pid]):

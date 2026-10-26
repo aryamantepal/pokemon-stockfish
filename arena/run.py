@@ -161,6 +161,5 @@ def main() -> None:
         print(f"🎬 Showdown replays saved to {args.replay_dir}/ (open any .html file in a browser)")
 
 
-
 if __name__ == "__main__":
     main()

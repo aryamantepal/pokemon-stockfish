@@ -11,22 +11,17 @@ logger = logging.getLogger(__name__)
 
 
 class BaseAgent(ABC):
-    """Abstract base class for all Pokémon Stockfish agents.
-
-    Conforms to AGENTS.md Core Agent Interface.
-    """
+    """Base class for all Pokémon Stockfish agents (see AGENTS.md, Core agent interface)."""
 
     def __init__(self, name: str):
         self.name = name
 
     def reset(self, battle_id: str) -> None:
         """Called at the start of a new battle to reset internal state or beliefs."""
-        pass
 
     @abstractmethod
     def choose_action(self, state: BattleState) -> Action:
-        """Evaluate the game state and return an Action within the allotted time (default: 500ms)."""
-        pass
+        """Return a legal Action within the time budget (500 ms by default)."""
 
 
 class PokeEnvAgentAdapter:

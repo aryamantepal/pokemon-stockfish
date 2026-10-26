@@ -231,8 +231,6 @@ def load_agent_from_path(agent_path_or_keyword: str) -> BaseAgent:
         from agents.v1_search.agent import SearchBot
         return SearchBot()
 
-
-
     path = Path(agent_path_or_keyword).resolve()
     if not path.exists():
         raise FileNotFoundError(f"Agent file not found at: {path}")

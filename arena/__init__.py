@@ -7,7 +7,6 @@ from arena.runner import (
     print_scorecard,
     run_tournament,
 )
-
 from arena.server import is_showdown_running
 from arena.sim import BattleSimulator, MatchResult
 
@@ -24,6 +23,3 @@ __all__ = [
     "MatchResult",
     "is_showdown_running",
 ]
-
-
-
