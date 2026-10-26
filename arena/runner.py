@@ -11,7 +11,7 @@ import threading
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from tabulate import tabulate
 
@@ -22,6 +22,13 @@ from arena.replay import write_replay
 from arena.sim import AgentForfeit, BattleSimulator, MatchResult
 
 logger = logging.getLogger(__name__)
+
+
+def new_battle_clock() -> Dict[str, Any]:
+    """One battle's record of the clock: missed deadlines, moves that weren't the agent's own
+    choice (missed deadlines, exceptions, no or illegal action), the slowest decision, and
+    whether the agent forfeited."""
+    return {"timeouts": 0, "random_moves": 0, "max_decision_ms": 0.0, "forfeited": False}
 
 
 @dataclass
@@ -66,6 +73,9 @@ class TimedAgentWrapper(BaseAgent):
     Python threads cannot be killed, so a runaway call keeps running in the
     background. The next call first waits (within its own deadline) for the old
     one to finish; if it is still running, that turn also counts as a timeout.
+
+    ``battle_clocks`` keeps each battle's ``new_battle_clock`` record, by battle id;
+    ``pop_battle_clock`` takes one out once the battle is recorded.
     """
 
     def __init__(
@@ -87,6 +97,7 @@ class TimedAgentWrapper(BaseAgent):
         self.error_count: int = 0
         self.forfeit_count: int = 0
         self.consecutive_timeouts: int = 0
+        self.battle_clocks: Dict[str, Dict[str, Any]] = {}
         self._inflight: Optional[threading.Thread] = None
         self._inflight_started: float = 0.0
 
@@ -126,9 +137,10 @@ class TimedAgentWrapper(BaseAgent):
             return True, None
         return True, box.get("result")
 
-    def _forfeit(self, reason: str) -> None:
+    def _forfeit(self, battle_id: str, reason: str) -> None:
         self.forfeit_count += 1
-        logger.warning("Agent %s forfeits: %s", self.name, reason)
+        self._clock(battle_id)["forfeited"] = True
+        logger.warning("Agent %s forfeits %s: %s", self.name, battle_id, reason)
         raise AgentForfeit(self, reason)
 
     def reset(self, battle_id: str) -> None:
@@ -138,11 +150,11 @@ class TimedAgentWrapper(BaseAgent):
             # A call that has already outlived the reset budget is treated as hung: don't wait again
             timeout -= time.perf_counter() - self._inflight_started
             if timeout <= 0:
-                self._forfeit("still running a call from a previous battle")
+                self._forfeit(battle_id, "still running a call from a previous battle")
 
         finished, _ = self._call_with_deadline(self.agent.reset, battle_id, timeout=timeout)
         if not finished:
-            self._forfeit(f"reset did not finish within {self.reset_timeout_seconds:.1f}s")
+            self._forfeit(battle_id, f"reset did not finish within {self.reset_timeout_seconds:.1f}s")
 
     def choose_action(self, state: BattleState) -> Action:
         # Agents get a private copy so they (or an abandoned thread) cannot mutate the live battle
@@ -152,28 +164,51 @@ class TimedAgentWrapper(BaseAgent):
         finished, action = self._call_with_deadline(
             self.agent.choose_action, agent_state, timeout=self.timeout_seconds
         )
-        self.latencies_ms.append((time.perf_counter() - start) * 1000.0)
+        latency_ms = (time.perf_counter() - start) * 1000.0
+        self.latencies_ms.append(latency_ms)
+        clock = self._clock(state.battle_id)
+        clock["max_decision_ms"] = max(clock["max_decision_ms"], latency_ms)
 
         legal = state.get_legal_actions()
 
         if not finished:
             self.timeout_count += 1
             self.consecutive_timeouts += 1
+            clock["timeouts"] += 1
+            clock["random_moves"] += 1
             logger.warning(
-                "Agent %s exceeded %.0fms budget (%d consecutive). Playing a random legal move.",
+                "Agent %s exceeded %.0fms budget in %s, turn %d (%d consecutive). Playing a random legal move.",
                 self.name,
                 self.timeout_seconds * 1000.0,
+                state.battle_id,
+                state.turn_number,
                 self.consecutive_timeouts,
             )
             if self.consecutive_timeouts >= self.max_consecutive_timeouts:
-                self._forfeit(f"{self.consecutive_timeouts} consecutive timeouts")
+                self._forfeit(state.battle_id, f"{self.consecutive_timeouts} consecutive timeouts")
             return self.rng.choice(legal) if legal else Action.create_move("struggle")
 
         self.consecutive_timeouts = 0
         if not isinstance(action, Action):
+            clock["random_moves"] += 1
+            logger.warning(
+                "Agent %s returned no action in %s, turn %d. Playing a random legal move.",
+                self.name, state.battle_id, state.turn_number,
+            )
             return self.rng.choice(legal) if legal else Action.create_move("struggle")
 
         return action
+
+    def _clock(self, battle_id: str) -> Dict[str, Any]:
+        return self.battle_clocks.setdefault(battle_id, new_battle_clock())
+
+    def note_random_move(self, battle_id: str) -> None:
+        """Counts a move played in place of the agent's choice outside this wrapper (an illegal action)."""
+        self._clock(battle_id)["random_moves"] += 1
+
+    def pop_battle_clock(self, battle_id: str) -> Dict[str, Any]:
+        """A battle's ``new_battle_clock`` record, forgotten afterwards."""
+        return self.battle_clocks.pop(battle_id, None) or new_battle_clock()
 
 
 def load_agent_from_path(agent_path_or_keyword: str) -> BaseAgent:
