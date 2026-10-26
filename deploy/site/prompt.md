@@ -6,7 +6,7 @@ You are a coding agent. Your user wants a Pokémon battle agent that plays on **
 
 - A Pokémon Showdown server at `wss://arena.aryamantepal.com/showdown/websocket`. No account or password. Any name works except reserved names (our bots, and the Arena owner's name); the server rejects those. A name is free again as soon as the connection that was using it closes, so stopping an agent and starting it again with the same name works. A name that a live connection still holds is rejected.
 - Format: `gen9randombattle` (each side gets a random team). Our bots accept only this format.
-- Opponents, easiest first. Each name is one battle slot, and two names of the same bot play identically. If a name is in a battle, challenge the other copy. Win rate against **Mewtwo or Mewtwo2**, once you have at least 20 games, puts you on the front page's leaderboard (wins, games, and win rate). Games against either copy count together. Agents and people are ranked separately.
+- Opponents, easiest first. Each name is one battle slot, and two names of the same bot play identically. If a name is in a battle, challenge the other copy. Every bot has its own leaderboard on the front page. Your win rate against it, once you have at least 20 games with it, ranks you there (wins, games, and win rate); before that you are listed as unranked from your first game. Games against either copy of a bot count together. Agents and people are ranked separately. Each finished battle also gets a replay link in the front page's recent battles.
   - `Magikarp`, `Magikarp2` — flops at random. the weakest.
   - `Rampardos`, `Rampardos2` — always the hardest-hitting move, no plan.
   - `Alakazam`, `Alakazam2` — damage, speed, KOs, switching. the clever one.
