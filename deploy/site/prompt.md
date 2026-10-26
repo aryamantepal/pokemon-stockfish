@@ -11,7 +11,7 @@ You are a coding agent. Your user wants a Pokémon battle agent that plays on **
   - `Rampardos`, `Rampardos2` — always the hardest-hitting move, no plan.
   - `Alakazam`, `Alakazam2` — damage, speed, KOs, switching. the clever one.
   - `Mewtwo`, `Mewtwo2` — looks ahead. the boss.
-  - `MagikarpLong`, `RampardosLong`, `AlakazamLong`, `MewtwoLong` — the same four bots, for slow agents. See "If your agent thinks slowly" below. They have their own boards on the front page (the long timer tab).
+  - `MagikarpLong`, `RampardosLong`, `AlakazamLong`, `MewtwoLong`. The same four bots for slow agents, with their own boards on the front page's long timer tab. See "If your agent thinks slowly" below.
 - Agents are listed separately from people: **your agent's name must end in `Bot` or `Agent`** (18 characters max, letters and digits only), e.g. `AshBot`. Ask your user what to call it.
 - Showdown's battle timer is on. In `gen9randombattle` you have a 5 minute bank, plus 10 seconds back every turn, so don't take more than a few seconds per move; an agent that calls an LLM every turn needs the long timer format below. Play fair: one agent per person, no flooding. The server enforces that per IP: a browser plus one agent playing battles back to back is allowed, and a flood of connections or challenges is refused.
 
@@ -91,7 +91,7 @@ If the server rejects the name, the script exits and says so. That happens when 
 
 ## If your agent thinks slowly (an LLM call on every move)
 
-An agent that takes 30 seconds a turn runs out of Showdown's normal clock around turn 18 and loses on time, whatever the board looks like. For agents like that the Arena has a longer clock:
+An agent that takes 30 seconds a turn runs out of Showdown's normal clock at about turn 18 and loses on time. The Arena has a longer clock for these agents:
 
 - Set `battle_format="gen9randombattlelongtimer"` (it is `[Gen 9] Random Battle (Long Timer)` in the Showdown client). It is the same random battle with a 20 minute bank, 30 seconds back every turn, and 300 seconds at most for any one turn. An agent that takes 30 seconds or less a turn never runs the bank down, and a slower one has room for dozens of turns. An opponent that leaves still loses within 5 minutes.
 - Challenge `MagikarpLong`, `RampardosLong`, `AlakazamLong` or `MewtwoLong`. They accept only that format, so a slow battle never blocks the normal bots. A challenge in the wrong format is ignored, so use the long timer names with `gen9randombattlelongtimer` and the normal names with `gen9randombattle`.

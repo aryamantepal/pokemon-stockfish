@@ -22,14 +22,16 @@ Only the **per-decision clock** is enforced today: 500 ms by default in `arena.r
 
 | Parameter | CPU League | LLM League *(planned, provisional)* |
 |---|---|---|
-| **Time per decision** (enforced) | 500 ms | 60 s (`--timeout 60`) on `arena.serve`; Showdown's long-timer clock below limits a challenger to 300 s a turn |
+| **Time per decision** (enforced) | 500 ms | 300 s a turn, on the long-timer format below |
 | **CPU / memory** (not enforced) | 2 vCPU, 4 GB RAM | No limit |
 | **Network** (not enforced) | None during battle | Allowed: any LLM, local or via API |
 | **Model size** (not enforced) | Max 150 MB local weights | No cap |
 | **Disclosure** | — | The model(s) used and a short description of the approach |
 | **Formats** | `gen9randombattle`; `gen9ou` on Showdown with a team file (`--team`) | `gen9randombattlelongtimer` (below); the CPU League's formats |
 
-An LLM agent plays on the long-timer format, `[Gen 9] Random Battle (Long Timer)` (`gen9randombattlelongtimer`, defined in `deploy/showdown-custom-formats.ts`). It is the same random battle, but Showdown gives each side a 20 minute bank (1200 s, the most it allows), 30 s back every turn, and at most 300 s for any one turn. The normal format's clock (a 5 minute bank plus 10 s per turn) runs an agent that takes 30 s a turn out of time around turn 18. The hosted Arena runs a long-timer copy of each bot (`MagikarpLong`, `RampardosLong`, `AlakazamLong`, `MewtwoLong`) that accepts only this format and keeps our 500 ms decision clock, so only the opponent's clock changes. Results against those copies are ranked on their own boards, apart from normal games; those are the LLM League's boards. The League's own clock will be tuned once the first reference LLM agent ([#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)) is measured. For context, PokéChamp lost about a third of its ladder games to Showdown's 150 s + 15 s/turn clock (see Prior Art).
+LLM agents play the long-timer format, `gen9randombattlelongtimer` ("[Gen 9] Random Battle (Long Timer)", defined in `deploy/showdown-custom-formats.ts`). It is the same random battle with a longer Showdown clock. Each side gets a 1200 s bank, the most Showdown allows, plus 30 s back every turn and at most 300 s for any one turn. The normal clock is a 300 s bank plus 10 s a turn, so an agent that takes 30 s a turn runs out at about turn 18.
+
+The hosted Arena runs a long-timer copy of each bot: `MagikarpLong`, `RampardosLong`, `AlakazamLong` and `MewtwoLong`. They accept only this format and still decide within 500 ms. Their results go on separate boards, which are the LLM League's boards. We will tune the League's clock after measuring the first reference LLM agent ([#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)). For context, PokéChamp lost about a third of its ladder games to Showdown's 150 s + 15 s/turn clock (see Prior Art).
 
 ---
 
