@@ -3,10 +3,10 @@
 ``arena.serve --results`` appends one JSON object per finished battle, from the
 bot's point of view (``outcome`` ``"won"`` / ``"lost"`` / ``"tied"``). The Arena
 front page has a board for each hosted bot. It fetches every copy of that bot
-(``/results/Mewtwo.jsonl``, ``/results/Mewtwo2.jsonl``, ...) and joins them before
-applying the same rules as ``standings``. Nothing is rewritten: blank lines, broken JSON, and
-rows this module does not understand are skipped, so a file already on disk
-still loads.
+(``/results/Mewtwo.jsonl``, ``/results/Mewtwo2.jsonl``, ...), joins them and applies
+the same rules as ``standings``. Nothing is rewritten. Blank lines, broken JSON and
+rows this module does not understand are skipped, so a file already on disk still
+loads.
 
 A game is a finished battle with a winner. Ties are not games. They have no
 winner, so they count toward neither the win rate nor the minimum. The
@@ -17,16 +17,16 @@ for a numbered copy). The hosted names are Pokémon, so the suffix alone would
 file them under people. Within a board the order is win rate, then games
 played, then name.
 
-Challengers below the cutoff are not ranked but are not hidden: ``provisional``
-lists them, most games first, then by name, so a newcomer shows up from their
-first game and sees how many more they need.
+Challengers below the cutoff are not ranked, but they are not hidden.
+``provisional`` lists them, most games first, then by name, so a newcomer shows
+up from their first game and sees how many more they need.
 
 ``MIN_GAMES`` is the only cutoff. The front page copies it (``var MIN_GAMES``
-in ``deploy/site/index.html``); the tests keep the two equal.
+in ``deploy/site/index.html``) and the tests keep the two equal.
 
-Copies of one bot (``Mewtwo.jsonl``, ``Mewtwo2.jsonl``, ...) are one
-board. ``load_copy_results`` joins those files the way the front page joins
-them, and then ``standings`` ranks the combined lines.
+Copies of one bot (``Mewtwo.jsonl``, ``Mewtwo2.jsonl``, ...) are one board.
+``load_copy_results`` joins those files the way the front page does, and then
+``standings`` ranks the combined lines.
 """
 
 from __future__ import annotations

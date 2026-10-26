@@ -2,20 +2,23 @@
 
     python -m arena.serve --agent v0-heuristic --username Alakazam
 
-Humans challenge it from a Showdown client connected to the server; other bots
+Humans challenge it from a Showdown client connected to the server, and other bots
 challenge it with poke-env (see examples/challenge_bot.py). Battles run one at a
-time under the benchmark's deadline/forfeit policy. With ``--results FILE`` each
-finished battle is appended to FILE as one JSON line, with the agent's clock
-record for that battle (``arena.runner.new_battle_clock``). The hosted front page
-and ``arena.leaderboard`` read these lines as they are (``opponent`` and
-``outcome``); leave that shape alone so files already on disk keep loading.
-With ``--replays DIR`` each finished battle also gets a Showdown replay page,
-``DIR/<battle tag>.html``, and its record gains ``replay``, the page's URL path.
-Each record also names the ``format`` it was played in.
-A username like ``Mewtwo2`` is another copy of Mewtwo (see ``arena.bots``);
-the hosted Arena runs one process per copy, and the leaderboard joins every
-copy's file into one entry. ``MewtwoLong`` serves the long-timer format
-without a ``--format`` flag, and its results are a separate board.
+time under the benchmark's deadline and forfeit policy.
+
+``--results FILE`` appends one JSON line per finished battle, with the agent's clock
+record for that battle (``arena.runner.new_battle_clock``) and the ``format`` it was
+played in. The hosted front page and ``arena.leaderboard`` read ``opponent`` and
+``outcome`` from these lines, so leave that shape alone: files already on disk must
+keep loading.
+
+``--replays DIR`` also saves a Showdown replay page per finished battle at
+``DIR/<battle tag>.html`` and adds ``replay``, the page's URL path, to the record.
+
+A username like ``Mewtwo2`` is another copy of Mewtwo (see ``arena.bots``). The
+hosted Arena runs one process per copy, and the leaderboard joins every copy's file
+into one entry. ``MewtwoLong`` serves the long-timer format without a ``--format``
+flag, and its results are a separate board.
 """
 
 from __future__ import annotations
