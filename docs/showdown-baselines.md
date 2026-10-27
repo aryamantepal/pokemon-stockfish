@@ -136,7 +136,7 @@ The harness now counts, from the battle protocol, turns where Mewtwo stayed in a
 
 It did not help: win rate is 2.8 points lower (about 1.5 standard errors, so within noise), it was KO'd before moving slightly more often, switched about as often, and each decision took 58 ms longer. The second look changes the pick on about 10% of decisions, about half of them to a switch. In the boosts-and-hazards run, `main` measured 5.31 KOs before moving per 100 turns (1.26 per battle) and that branch 5.26.
 
-Looking at 509 such KOs in 450 other battles, 28% were at 25% HP or less, where attacking is usually right, and 11% had no healthy Pokémon on the bench. The other 61% had a healthy bench Pokémon and more than 25% HP; whether a switch would have saved them was not measured.
+Looking at 509 such KOs in 450 other battles, 28% were at 25% HP or less, where attacking is usually right, and 11% had no healthy Pokémon on the bench. The rest had a healthy bench Pokémon and more than 25% HP (the two groups overlap slightly); whether a switch would have saved them was not measured.
 
 ## Reading the numbers
 

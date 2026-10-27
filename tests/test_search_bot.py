@@ -2,9 +2,9 @@ import logging
 import random
 import time
 from agents.random.agent import RandomBot
-from pkmn_engine.action import Action
 from agents.v1_search.agent import SWITCH_BIAS, SWITCH_MARGIN, TERA_COST_EARLY, TERA_COST_LATER, SearchBot, tera_cost
 from arena.runner import run_tournament
+from pkmn_engine.action import Action
 from pkmn_engine.deterministic import DeterministicEngine
 from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
 
@@ -558,7 +558,7 @@ def _switch_position():
     return state, stay, other, swap, far
 
 
-def _second_look(bot, state, values, nexts, pick_kwargs=None):
+def _second_look(bot, state, values, nexts):
     """Runs ``_second_look`` with ``_next_turn`` replaced by ``nexts``; returns the pick and the actions it looked at."""
     looked = []
 
