@@ -46,6 +46,119 @@ def test_evaluation_counts_status():
     assert bot.evaluate_state(battle(me, opp), battle(opp, me)) < healthy
 
 
+def _score(me, opp, bench=(), opp_bench=(), field=None):
+    bot = SearchBot(engine=DeterministicEngine(seed=42))
+    field = field or BattleField()
+    mine = BattleState("b1", 1, me, [me, *bench], opp, [opp, *opp_bench], field)
+    theirs = BattleState("b1", 1, opp, [opp, *opp_bench], me, [me, *bench], field)
+    return bot.evaluate_state(mine, theirs)
+
+
+def test_boosts_are_worth_less_per_stage_the_further_they_go():
+    me = mon("Mon1", ("normal",), moves=[move("surf", "water")])
+    values = []
+    for stage in (0, 2, 4, 6):
+        me.boosts["spa"] = stage
+        values.append(SearchBot._boost_value(me))
+    assert values[0] == 0.0 < values[1] < values[2] < values[3]
+    assert values[2] - values[1] > values[3] - values[2]  # +2 to +4 is worth more than +4 to +6
+    me.boosts["spa"] = -2
+    assert SearchBot._boost_value(me) == -values[1]
+
+
+def test_boosts_count_the_stat_the_pokemon_attacks_with():
+    physical = mon("Mon1", ("normal",), moves=[move("tackle", "normal", category="physical")])
+    physical.boosts["spa"] = 6
+    assert SearchBot._boost_value(physical) == 0.0
+    physical.boosts["atk"] = 2
+    assert SearchBot._boost_value(physical) > 0.0
+    unknown = mon("Mon2", ("normal",))  # no attacks revealed: its higher stat
+    unknown.stats["spa"] = 150
+    unknown.boosts["spa"] = 2
+    assert SearchBot._boost_value(unknown) > 0.0
+    unknown.boosts.update(spa=0, atk=2)
+    assert SearchBot._boost_value(unknown) == 0.0
+    for stat in ("def", "spd", "spe"):
+        unknown.boosts[stat] = 2
+    assert SearchBot._boost_value(unknown) > 0.0
+
+
+def test_evaluation_counts_boosts_for_each_side():
+    me, opp = mon("Mon1", ("normal",), moves=[move("surf", "water")]), mon("Mon2", ("normal",), moves=[move("surf", "water")])
+    base = _score(me, opp)
+    me.boosts["spd"] = 2
+    assert _score(me, opp) > base
+    me.boosts["spd"] = 0
+    opp.boosts["spd"] = 2
+    assert _score(me, opp) < base
+
+
+def test_evaluation_scales_boosts_by_hp_and_drops_them_on_a_faint():
+    me, opp = mon("Mon1", ("normal",), moves=[move("surf", "water")]), mon("Mon2", ("normal",))
+    me.boosts.update(spa=2, spe=2)
+    full = SearchBot._boost_value(me)
+    me.current_hp = 100
+    assert 0 < SearchBot._boost_value(me) == full / 2
+    me.current_hp = 0
+    assert SearchBot._boost_value(me) == 0.0
+
+
+def test_evaluation_charges_entry_hazards_to_the_side_they_are_on():
+    me, opp = mon("Mon1", ("normal",)), mon("Mon2", ("normal",))
+    bench, opp_bench = [mon("Mon3", ("normal",))], [mon("Mon4", ("normal",))]
+    clean = _score(me, opp, bench, opp_bench)
+    mine = BattleField(side_conditions={"stealthrock": 1})
+    theirs = BattleField(opponent_side_conditions={"stealthrock": 1})
+    assert _score(me, opp, bench, opp_bench, mine) < clean < _score(me, opp, bench, opp_bench, theirs)
+    layers = [_score(me, opp, bench, opp_bench, BattleField(side_conditions={"spikes": n})) for n in (1, 2, 3)]
+    assert clean > layers[0] > layers[1] > layers[2]
+
+
+def test_hazards_hit_the_bench_pokemon_that_are_left():
+    me, opp = mon("Mon1", ("normal",)), mon("Mon2", ("normal",))
+    field = BattleField(side_conditions={"stealthrock": 1})
+    alone = _score(me, opp, field=field)
+    assert alone == _score(me, opp)  # nothing on the bench to hurt
+    fainted = mon("Mon3", ("normal",), hp=0)
+    assert _score(me, opp, [fainted], field=field) == _score(me, opp, [fainted])
+    assert _score(me, opp, [mon("Mon4", ("normal",))], field=field) < _score(me, opp, [mon("Mon4", ("normal",))])
+
+
+def test_hazard_cost_depends_on_the_pokemon_switching_in():
+    rocks, spikes = {"stealthrock": 1}, {"spikes": 1}
+    cost = SearchBot._hazard_cost
+    neutral = cost(rocks, mon("A", ("normal",)))
+    assert neutral == 1 / 8
+    assert cost(rocks, mon("B", ("fire", "flying"))) == 4 * neutral  # Stealth Rock follows type effectiveness
+    assert cost(rocks, mon("C", ("fighting", "steel"))) == neutral / 4
+    flier = mon("D", ("flying",))
+    assert cost(spikes, flier) == 0.0 and cost({"toxicspikes": 1, "stickyweb": 1}, flier) == 0.0
+    assert cost(spikes, mon("E", ("normal",))) == neutral  # one layer of Spikes is 1/8
+    assert cost({"spikes": 3}, mon("E", ("normal",))) == 2 * neutral
+    levitator = mon("F", ("normal",))
+    levitator.ability = "levitate"
+    assert cost(spikes, levitator) == 0.0
+    boots = mon("H", ("normal",))
+    boots.item = "heavydutyboots"
+    assert cost({**rocks, **spikes, "toxicspikes": 2, "stickyweb": 1}, boots) == 0.0
+    guard = mon("I", ("normal",))
+    guard.ability = "magicguard"
+    assert cost({**rocks, **spikes}, guard) == 0.0
+    assert cost({"toxicspikes": 2}, mon("J", ("normal",))) > cost({"toxicspikes": 1}, mon("J", ("normal",)))
+    for immune in (mon("K", ("poison",)), mon("L", ("steel",)), mon("M", ("normal",), status="brn")):
+        assert cost({"toxicspikes": 2}, immune) == 0.0
+
+
+def test_hazards_on_a_side_with_unrevealed_pokemon_count_the_whole_team():
+    me, opp = mon("Mon1", ("normal",)), mon("Mon2", ("normal",))
+    bench = [mon(f"B{k}", ("normal",)) for k in range(5)]
+    field = BattleField(opponent_side_conditions={"stealthrock": 1})
+    gain = _score(me, opp, bench, field=field) - _score(me, opp, bench)
+    assert gain > 0  # five opposing Pokémon we haven't seen are hit too
+    known = _score(me, opp, bench, [mon(f"O{k}", ("normal",)) for k in range(5)], field) - _score(me, opp, bench, [mon(f"O{k}", ("normal",)) for k in range(5)])
+    assert abs(gain - known) < 1e-9
+
+
 def test_search_bot_chooses_lethal_move():
     bot = SearchBot(engine=DeterministicEngine(seed=42))
     attacker = PokemonState(
