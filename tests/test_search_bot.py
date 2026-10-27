@@ -238,6 +238,17 @@ def test_forced_switch_picks_the_better_matchup():
     assert SearchBot(engine=DeterministicEngine(seed=42)).choose_action(state).choice == "bulbasaur"
 
 
+def test_forced_switch_pays_for_the_hazards_it_switches_into():
+    fainted = mon("Pikachu", ("electric",), hp=0)
+    attack = [move("tackle", "normal", 60, "physical")]
+    weak = mon("Charizard", ("fire", "flying"), moves=attack)  # 4x weak to Stealth Rock
+    sturdy = mon("Snorlax", ("normal",), moves=attack)
+    opp = mon("Rattata", ("normal",), moves=attack)
+    field = BattleField(side_conditions={"stealthrock": 1})
+    state = BattleState("b1", 3, fainted, [fainted, weak, sturdy], opp, [opp], field, force_switch=True)
+    assert SearchBot(engine=DeterministicEngine(seed=42)).choose_action(state).choice == "snorlax"
+
+
 def test_forced_switch_when_both_actives_fainted():
     fainted, bench = mon("Pikachu", ("electric",), hp=0), mon("Bulbasaur", ("grass",), moves=[move("gigadrain", "grass")])
     opp = mon("Squirtle", ("water",), hp=0, moves=[move("surf", "water")])

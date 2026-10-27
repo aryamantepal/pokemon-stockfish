@@ -386,7 +386,8 @@ class SearchBot(BaseAgent):
         opp_state = self._opponent_view(state, guess=not getattr(engine, "fills_hidden_info", False))
 
         if state.force_switch or state.active_pokemon is None or state.active_pokemon.is_fainted:
-            # A forced switch is free: value each switch-in by its best move next turn
+            # A forced switch is free: value each switch-in by its best move next turn. The simulator sends it
+            # out without hazard damage, and the evaluation then stops charging the bench for it, so charge it here
             switches = [a for a in legal if a.is_switch] or legal
             values = {}
             for k, action in enumerate(switches):
@@ -397,7 +398,8 @@ class SearchBot(BaseAgent):
                 share = (deadline - time.perf_counter()) / (len(switches) - k)
                 moves = [a for a in after.get_legal_actions() if a.is_move and not a.terastallize]
                 found = self._search(engine, after, opp_state, moves, time.perf_counter() + share)
-                values[action] = max(found.values(), default=-math.inf)
+                entry = self._hazard_cost(state.field.side_conditions, after.active_pokemon) if after.active_pokemon else 0.0
+                values[action] = max(found.values(), default=-math.inf) - entry
             return max(values, key=values.get) if values else legal[0]
         values = self._search(engine, state, opp_state, legal, deadline)
         return self._pick(values, state.turn_number) if values else legal[0]
