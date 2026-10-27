@@ -410,7 +410,11 @@ class SearchBot(BaseAgent):
         return self._second_look(engine, state, opp_state, values, dict(self._worst_replies), deadline)
 
     def _forced_values(self, engine, state: BattleState, opp_state: BattleState, switches: List[Action], deadline: float, timing: bool = True) -> Dict[Action, float]:
-        """A forced switch is free: each switch-in's value is its best move next turn."""
+        """A forced switch is free: each switch-in's value is its best move next turn.
+
+        The simulator sends it out without hazard damage, and the evaluation then stops charging the bench
+        for it, so its own hazard cost comes off here.
+        """
         values = {}
         for k, action in enumerate(switches):
             after = copy.deepcopy(state)
@@ -420,7 +424,8 @@ class SearchBot(BaseAgent):
             share = (deadline - time.perf_counter()) / (len(switches) - k)
             moves = [a for a in after.get_legal_actions() if a.is_move and not a.terastallize]
             found = self._search(engine, after, opp_state, moves, time.perf_counter() + share, timing)
-            values[action] = max(found.values(), default=-math.inf)
+            entry = self._hazard_cost(state.field.side_conditions, after.active_pokemon) if after.active_pokemon else 0.0
+            values[action] = max(found.values(), default=-math.inf) - entry
         return values
 
     def _second_look(self, engine, state: BattleState, opp_state: BattleState, values: Dict[Action, float], worst: Dict[Action, Action], deadline: float) -> Action:
