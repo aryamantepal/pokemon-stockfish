@@ -18,7 +18,8 @@ from typing import Dict, List, Optional, Tuple
 
 from pkmn_engine.action import Action
 from pkmn_engine.agent import BaseAgent
-from pkmn_engine.damage_calc import calculate_damage, effective_speed
+from pkmn_engine.damage_calc import calculate_damage, calculate_stat_with_boost, effective_speed
+from pkmn_engine.data.type_chart import get_type_multiplier
 from pkmn_engine.deterministic import DeterministicEngine, StepResult
 from pkmn_engine.showdown_sim import ShowdownSimEngine, available as showdown_available
 from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
@@ -28,6 +29,16 @@ logger = logging.getLogger(__name__)
 # Value lost per status, as a fraction of a healthy Pokémon (burn hurts physical attackers more)
 STATUS_PENALTY = {"brn": 0.15, "par": 0.2, "psn": 0.1, "tox": 0.25, "slp": 0.35, "frz": 0.45}
 GUESSED_MOVE_POWER = 85  # stand-in base power for an opponent's unrevealed STAB moves
+# An active Pokémon's stat stages are worth BOOST_VALUE per doubling of a stat (+2 is one
+# doubling, +4 about 1.6, +6 two; -2 is minus one) for each of its attacking stat, Defense,
+# Sp. Def and Speed, scaled by its HP. The KO-race term only notices a boost once it flips the race.
+BOOST_VALUE = 0.15
+# Entry hazards cost a side what its healthy bench would lose switching in (in HP fractions, so
+# Stealth Rock is 1/8 of a neutral Pokémon), times the chance each of them comes in before the game is decided.
+HAZARD_WEIGHT = 0.5
+HAZARDS = ("stealthrock", "spikes", "toxicspikes", "stickyweb")
+SPIKES_DAMAGE = {1: 1 / 8, 2: 1 / 6, 3: 1 / 4}
+STICKY_WEB_COST = 0.05  # -1 Speed on the switch-in, in HP fractions
 # How far a Tera action must outscore playing the turn without it. A healthy Pokémon is
 # worth 2 and flipping the KO race is worth 0.6. The opening turns require a KO, a
 # survival, or a clear race swing; afterwards a smaller gain is enough.
@@ -195,10 +206,58 @@ class SearchBot(BaseAgent):
             return 1.0 if effective_speed(me) > effective_speed(opp) else -1.0
         return 1.0 if mine < theirs else -1.0
 
+    @staticmethod
+    def _boost_value(mon: Optional[PokemonState]) -> float:
+        """What ``mon``'s stat stages are worth while it stays in: its attacking stat, Defense, Sp. Def and Speed."""
+        if mon is None or mon.is_fainted:
+            return 0.0
+        used = {m.category for m in mon.moves if m.base_power > 0} & {"physical", "special"}
+        if len(used) == 1:
+            attack = "atk" if "physical" in used else "spa"
+        else:
+            attack = "atk" if mon.stats.get("atk", 0) >= mon.stats.get("spa", 0) else "spa"
+        doublings = sum(math.log2(calculate_stat_with_boost(1, mon.boosts.get(stat, 0))) for stat in (attack, "def", "spd", "spe"))
+        return BOOST_VALUE * doublings * mon.hp_fraction
+
+    @staticmethod
+    def _hazard_cost(conditions: Dict[str, int], mon: Optional[PokemonState]) -> float:
+        """What ``conditions`` costs ``mon`` switching in, in HP fractions (``None``: a Pokémon we haven't seen).
+
+        Spikes and Toxic Spikes hold their layer count in ``conditions``; the other hazards only count as present.
+        """
+        types = mon.effective_types if mon else ()
+        if mon is not None and mon.item == "heavydutyboots":
+            return 0.0
+        grounded = mon is None or not ("flying" in types or mon.ability == "levitate" or mon.item == "airballoon")
+        cost = 0.0
+        if mon is None or mon.ability != "magicguard":
+            if conditions.get("stealthrock"):
+                cost += get_type_multiplier("rock", types) / 8
+            if grounded and conditions.get("spikes"):
+                cost += SPIKES_DAMAGE[min(conditions["spikes"], 3)]
+        poisonable = mon is None or (mon.status is None and not {"poison", "steel"} & set(types))
+        if grounded and poisonable and conditions.get("toxicspikes"):
+            cost += STATUS_PENALTY["tox" if conditions["toxicspikes"] >= 2 else "psn"]
+        if grounded and conditions.get("stickyweb"):
+            cost += STICKY_WEB_COST
+        return cost
+
+    def _hazards_against(self, conditions: Dict[str, int], team: List[PokemonState], active: Optional[PokemonState], team_size: int) -> float:
+        """What the hazards on one side cost its bench: the Pokémon we know of plus any it hasn't shown yet."""
+        if not any(conditions.get(h) for h in HAZARDS):
+            return 0.0
+        bench = [p for p in team if p is not active and not p.is_fainted]
+        cost = sum(self._hazard_cost(conditions, p) for p in bench) + max(0, team_size - len(team)) * self._hazard_cost(conditions, None)
+        return HAZARD_WEIGHT * cost
+
     def evaluate_state(self, my_state: BattleState, opp_state: BattleState) -> float:
-        """Material and HP (with status) for each side, plus who wins the active matchup."""
+        """Material and HP (with status) for each side, stat stages, entry hazards, and who wins the active matchup."""
         score = sum(map(self._mon_value, my_state.team)) - sum(map(self._mon_value, opp_state.team))
         me, opp = my_state.active_pokemon, opp_state.active_pokemon
+        score += self._boost_value(me) - self._boost_value(opp)
+        field, team_size = my_state.field, len(my_state.team)
+        score += self._hazards_against(field.opponent_side_conditions, opp_state.team, opp, team_size)
+        score -= self._hazards_against(field.side_conditions, my_state.team, me, team_size)
         if me and opp and not me.is_fainted and not opp.is_fainted:
             score += 0.3 * self._matchup(me, opp)
         return score
@@ -327,7 +386,8 @@ class SearchBot(BaseAgent):
         opp_state = self._opponent_view(state, guess=not getattr(engine, "fills_hidden_info", False))
 
         if state.force_switch or state.active_pokemon is None or state.active_pokemon.is_fainted:
-            # A forced switch is free: value each switch-in by its best move next turn
+            # A forced switch is free: value each switch-in by its best move next turn. The simulator sends it
+            # out without hazard damage, and the evaluation then stops charging the bench for it, so charge it here
             switches = [a for a in legal if a.is_switch] or legal
             values = {}
             for k, action in enumerate(switches):
@@ -338,7 +398,8 @@ class SearchBot(BaseAgent):
                 share = (deadline - time.perf_counter()) / (len(switches) - k)
                 moves = [a for a in after.get_legal_actions() if a.is_move and not a.terastallize]
                 found = self._search(engine, after, opp_state, moves, time.perf_counter() + share)
-                values[action] = max(found.values(), default=-math.inf)
+                entry = self._hazard_cost(state.field.side_conditions, after.active_pokemon) if after.active_pokemon else 0.0
+                values[action] = max(found.values(), default=-math.inf) - entry
             return max(values, key=values.get) if values else legal[0]
         values = self._search(engine, state, opp_state, legal, deadline)
         return self._pick(values, state.turn_number) if values else legal[0]

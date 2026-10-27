@@ -113,6 +113,16 @@ Measured 2026-10-20 with the same setup. On Showdown-sim lookahead, SearchBot's 
 
 The 7.5-point gain is about 3.4 standard errors. The two fixes are within noise of each other, so the simpler one (one file, no change to `ShowdownSimEngine`'s result) was merged. The control's 70.3% over 800 battles suggests the earlier 78% over 200 was a lucky draw for the old version. With the fix, HeuristicBot vs SearchBot is 22% as before, so the totals above are unchanged.
 
+### SearchBot scores stat boosts and entry hazards (#89), gen9randombattle
+
+Measured 2026-10-26 with the same setup (three Showdown servers, 500 ms). Before, `evaluate_state` saw boosts only when they flipped the KO race and ignored hazards. Now it adds, for each active Pokémon, 0.15 per doubling of its attacking stat, Defense, Sp. Def and Speed (scaled by its HP), and for each side half of what its healthy bench would lose switching into Stealth Rock (scaled by Rock effectiveness), Spikes, Toxic Spikes and Sticky Web, counting Pokémon it hasn't revealed. 800 battles each in three series (267, 267, 266), the control and the change running at the same time, each pair on one server.
+| SearchBot vs HeuristicBot | Win rate | Timeouts | Forfeits | Avg decision latency |
+|---|---|---|---|---|
+| `main` (control) | 76.2% (610/800: 76.0%, 77.9%, 74.8%) | 0 | 0 | 224 ms |
+| Boosts and hazards scored | 79.5% (636/800: 79.8%, 82.4%, 76.3%) | 0 | 0 | 224 ms |
+
+The 3.3-point gap is about 1.6 standard errors, so it is within noise. An earlier attempt with the same idea and slightly different weights (0.12 per doubling with no HP scaling, 0.04 to 0.06 per hazard per bench Pokémon) scored 73.9% (591/800) against 75.9% (607/800) for its control. Pooled, the two versions went 1227/1600 (76.7%) against 1217/1600 (76.1%) for their controls. Weights were not tuned on these battles.
+
 ## Reading the numbers
 
 - **These are win rates, not Elo.** With four bots and one run each, a ranking model adds little; we can fit Bradley–Terry once more agents exist (see AGENTS.md, Prior art and references).

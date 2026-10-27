@@ -151,3 +151,20 @@ def test_dead_process_raises_runtime_error():
         with pytest.raises(RuntimeError):
             e.step(s1, s2, Action.create_move("earthquake"), Action.create_move("stoneedge"))
     e.close()
+
+
+def test_evaluation_sees_what_the_simulator_sets_up(engine):
+    from agents.v1_search.agent import SearchBot
+
+    bot = SearchBot(engine=engine)
+    s1, s2 = views([mon("garchomp", ["swordsdance", "stealthrock", "protect"])], [mon("tyranitar", ["protect"]), mon("volcarona", ["protect"], item="")])
+    scores = {}
+    for move in ("swordsdance", "stealthrock", "protect"):
+        r = engine.step(s1, s2, Action.create_move(move), Action.create_move("protect"))
+        scores[move] = bot.evaluate_state(r.state1, r.state2)
+        if move == "stealthrock":
+            assert r.state1.field.opponent_side_conditions == {"stealthrock": 1}
+        if move == "swordsdance":
+            assert r.state1.active_pokemon.boosts["atk"] == 2
+    assert scores["swordsdance"] > scores["protect"]
+    assert scores["stealthrock"] > scores["protect"]
