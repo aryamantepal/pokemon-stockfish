@@ -32,6 +32,20 @@ def new_battle_clock() -> Dict[str, Any]:
 
 
 @dataclass
+class SwitchingStats:
+    turns: int = 0  # turns played, counted from turn 1
+    voluntary_switches: int = 0  # a switch chosen at the start of a turn, not after a faint or a pivot move
+    ko_before_moving: int = 0  # stayed in and fainted to a move before getting to act
+
+    def __add__(self, other: "SwitchingStats") -> "SwitchingStats":
+        return SwitchingStats(
+            self.turns + other.turns,
+            self.voluntary_switches + other.voluntary_switches,
+            self.ko_before_moving + other.ko_before_moving,
+        )
+
+
+@dataclass
 class ArenaStatistics:
     challenger_name: str
     benchmark_name: str
@@ -54,6 +68,8 @@ class ArenaStatistics:
     stalled_battles: int = 0
     # Showdown only: turn each challenger battle Terastallized (None if it never did)
     tera_turns: Optional[List[Optional[int]]] = None
+    # Showdown only: how the challenger's turns went (see ``challenger_switching``)
+    switching: Optional["SwitchingStats"] = None
 
     @property
     def challenger_win_rate(self) -> float:
@@ -421,6 +437,7 @@ def run_showdown_tournament(
         benchmark_errors=benchmark_adapter.error_count,
         stalled_battles=stalled,
         tera_turns=tera_turns,
+        switching=sum((challenger_switching(b) for b in battles), SwitchingStats()),
     )
 
 
@@ -445,6 +462,65 @@ def challenger_tera_turn(battle: Any) -> Optional[int]:
         elif found is None and len(parts) >= 3 and parts[1] == "-terastallize" and str(parts[2]).startswith(role):
             found = turn or 1
     return found
+
+
+def challenger_switching(battle: Any) -> SwitchingStats:
+    """Counts, from the protocol, the turns ``battle``'s player stayed in and was KO'd before it moved.
+
+    A turn runs from ``|turn|N`` to the next ``|turn|``. The player's switch before any move
+    that turn is a voluntary one; a switch after a faint or a move is forced or a pivot. A faint
+    from a move (a ``|-damage|`` line with no ``[from]``) before the player's own first action,
+    with no switch that turn, is a KO before moving, which only happens to a slower Pokémon
+    (or one facing priority).
+    """
+    role = getattr(battle, "player_role", None)
+    stats = SwitchingStats()
+    if role not in ("p1", "p2"):
+        return stats
+    in_turn = False
+    switched = acted = fainted = hit_by_move = False
+
+    def close_turn() -> None:
+        if in_turn:
+            stats.turns += 1
+
+    for parts in getattr(battle, "_replay_data", ()):
+        if len(parts) < 3:
+            continue
+        kind, who = parts[1], str(parts[2])
+        if kind == "turn":
+            close_turn()
+            in_turn, switched, acted, fainted, hit_by_move = True, False, False, False, False
+            continue
+        if not in_turn:
+            continue
+        if not who.startswith(role):
+            continue
+        if kind == "-damage":
+            hit_by_move = not any(str(x).startswith("[from]") for x in parts[3:])
+        elif kind in ("switch", "drag"):
+            if not acted and not fainted:
+                stats.voluntary_switches += kind == "switch"
+                switched = True
+        elif kind in ("move", "cant"):
+            acted = True
+        elif kind == "faint":
+            if not (acted or switched or fainted) and hit_by_move:
+                stats.ko_before_moving += 1
+            fainted = True
+    close_turn()
+    return stats
+
+
+def format_switching_summary(stats: SwitchingStats, battles: int) -> str:
+    """One line on the challenger's switching and its KOs before moving."""
+    per_battle = lambda n: n / battles if battles else 0.0
+    per_100 = stats.ko_before_moving / stats.turns * 100 if stats.turns else 0.0
+    return (
+        f"Switching: {stats.voluntary_switches} voluntary switches ({per_battle(stats.voluntary_switches):.2f} per battle); "
+        f"stayed in and KO'd before moving: {stats.ko_before_moving} ({per_battle(stats.ko_before_moving):.2f} per battle, "
+        f"{per_100:.2f} per 100 turns, {stats.turns} turns)"
+    )
 
 
 def format_tera_summary(turns: List[Optional[int]]) -> str:
@@ -496,4 +572,6 @@ def print_scorecard(stats: ArenaStatistics) -> None:
     print("=" * 55)
     if stats.tera_turns is not None:
         print(format_tera_summary(stats.tera_turns))
+    if stats.switching is not None:
+        print(format_switching_summary(stats.switching, stats.total_matches))
     print()
