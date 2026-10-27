@@ -317,8 +317,12 @@ class SearchBot(BaseAgent):
         # No replies when the opponent's active has fainted and we know no bench for it
         return replies or [Action.create_move("struggle")]
 
-    def _search(self, engine, state: BattleState, opp_state: BattleState, actions: List[Action], deadline: float) -> Dict[Action, float]:
-        """Each action's value: sampled outcomes averaged per opponent reply, then mixed worst/average."""
+    def _search(self, engine, state: BattleState, opp_state: BattleState, actions: List[Action], deadline: float, timing: bool = True) -> Dict[Action, float]:
+        """Each action's value: sampled outcomes averaged per opponent reply, then mixed worst/average.
+
+        ``timing`` is whether this call updates the per-pair cost estimate. A small call costs more per pair
+        (the sampled sets are paid once per call), so the second look leaves the estimate alone.
+        """
         replies = self._replies(engine, opp_state)
         totals: Dict[Tuple[int, int], float] = {}
         counts: Dict[Tuple[int, int], int] = {}
@@ -337,9 +341,9 @@ class SearchBot(BaseAgent):
                 results = engine.step_many(state, opp_state, [(actions[i], replies[j]) for i, j in pairs])
                 per_pair = (time.perf_counter() - start) / len(pairs)
                 # A slow round becomes the estimate immediately, so the next decision does not repeat it
-                if self._pair_seconds and per_pair > self._pair_seconds:
+                if timing and self._pair_seconds and per_pair > self._pair_seconds:
                     self._pair_seconds = per_pair
-                else:
+                elif timing:
                     self._pair_seconds = 0.7 * self._pair_seconds + 0.3 * per_pair if self._pair_seconds else per_pair
                 for (i, j), result in zip(pairs, results):
                     totals[i, j] = totals.get((i, j), 0.0) + self.evaluate_state(result.state1, result.state2)
@@ -405,7 +409,7 @@ class SearchBot(BaseAgent):
             return legal[0]
         return self._second_look(engine, state, opp_state, values, dict(self._worst_replies), deadline)
 
-    def _forced_values(self, engine, state: BattleState, opp_state: BattleState, switches: List[Action], deadline: float) -> Dict[Action, float]:
+    def _forced_values(self, engine, state: BattleState, opp_state: BattleState, switches: List[Action], deadline: float, timing: bool = True) -> Dict[Action, float]:
         """A forced switch is free: each switch-in's value is its best move next turn."""
         values = {}
         for k, action in enumerate(switches):
@@ -415,7 +419,7 @@ class SearchBot(BaseAgent):
             opp_state.opponent_active = after.active_pokemon
             share = (deadline - time.perf_counter()) / (len(switches) - k)
             moves = [a for a in after.get_legal_actions() if a.is_move and not a.terastallize]
-            found = self._search(engine, after, opp_state, moves, time.perf_counter() + share)
+            found = self._search(engine, after, opp_state, moves, time.perf_counter() + share, timing)
             values[action] = max(found.values(), default=-math.inf)
         return values
 
@@ -454,10 +458,10 @@ class SearchBot(BaseAgent):
                 total += self.evaluate_state(mine, theirs)
             elif mine.force_switch or mine.active_pokemon.is_fainted:
                 options = [a for a in mine.get_legal_actions() if a.is_switch]
-                total += max(self._forced_values(engine, mine, theirs, options, now + share).values(), default=self.evaluate_state(mine, theirs))
+                total += max(self._forced_values(engine, mine, theirs, options, now + share, timing=False).values(), default=self.evaluate_state(mine, theirs))
             else:
                 moves = [a for a in mine.get_legal_actions() if a.is_move and not a.terastallize]
-                total += max(self._search(engine, mine, theirs, moves, now + share).values(), default=self.evaluate_state(mine, theirs))
+                total += max(self._search(engine, mine, theirs, moves, now + share, timing=False).values(), default=self.evaluate_state(mine, theirs))
             done += 1
         if not done:
             raise _OutOfTime("no time left to look a turn further")
