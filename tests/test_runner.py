@@ -4,7 +4,7 @@ from agents.max_power.agent import MaxPowerBot
 from agents.random.agent import RandomBot
 from agents.v0_heuristic.agent import HeuristicBot
 from agents.v1_search.agent import SearchBot
-from arena.runner import challenger_tera_turn, format_tera_summary, load_agent_from_path, run_tournament
+from arena.runner import SwitchingStats, challenger_switching, challenger_tera_turn, format_tera_summary, load_agent_from_path, run_tournament
 from arena.sim import BattleSimulator
 
 
@@ -63,6 +63,40 @@ def test_challenger_tera_turn_reads_our_side_only():
     assert challenger_tera_turn(Battle("p1", [["", "turn", "3"]])) is None
     summary = format_tera_summary([1, None, 6, 2])
     assert "3/4 battles" in summary and "median turn 2" in summary and "turns 1-2: 2 (50.0%)" in summary
+
+
+def test_challenger_switching_counts_voluntary_switches_and_kos_before_moving():
+    class Battle:
+        player_role = "p1"
+
+        def __init__(self, messages):
+            self._replay_data = messages
+
+    def line(*parts):
+        return ["", *parts]
+
+    messages = [
+        line("switch", "p1a: Pikachu", "Pikachu, L80", "100/100"),
+        line("turn", "1"),
+        line("move", "p2a: Garchomp", "Earthquake", "p1a: Pikachu"),  # Pikachu is KO'd before it moves
+        line("-damage", "p1a: Pikachu", "0 fnt"),
+        line("faint", "p1a: Pikachu"),
+        line("switch", "p1a: Gyarados", "Gyarados, L80", "100/100"),  # forced
+        line("turn", "2"),
+        line("switch", "p1a: Pikachu", "Pikachu, L80", "100/100"),  # voluntary
+        line("move", "p2a: Garchomp", "Earthquake", "p1a: Pikachu"),
+        line("turn", "3"),
+        line("move", "p1a: Pikachu", "Thunderbolt", "p2a: Garchomp"),  # moves first, then is KO'd: not counted
+        line("move", "p2a: Garchomp", "Earthquake", "p1a: Pikachu"),
+        line("-damage", "p1a: Pikachu", "0 fnt"),
+        line("faint", "p1a: Pikachu"),
+        line("turn", "4"),
+        line("move", "p2a: Garchomp", "Toxic", "p1a: Gyarados"),
+        line("-damage", "p1a: Gyarados", "0 fnt", "[from] psn"),  # residual damage: not counted
+        line("faint", "p1a: Gyarados"),
+    ]
+    assert challenger_switching(Battle(messages)) == SwitchingStats(turns=4, voluntary_switches=1, ko_before_moving=1)
+    assert challenger_switching(Battle([])) == SwitchingStats()
 
 
 def test_run_tournament_and_statistics():
