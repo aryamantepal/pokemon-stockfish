@@ -123,6 +123,21 @@ Measured 2026-10-26 with the same setup (three Showdown servers, 500 ms). Before
 
 The 3.3-point gap is about 1.6 standard errors, so it is within noise. An earlier attempt with the same idea and slightly different weights (0.12 per doubling with no HP scaling, 0.04 to 0.06 per hazard per bench Pokémon) scored 73.9% (591/800) against 75.9% (607/800) for its control. Pooled, the two versions went 1227/1600 (76.7%) against 1217/1600 (76.1%) for their controls. Weights were not tuned on these battles.
 
+### SearchBot looks a turn past close voluntary switches (#77), gen9randombattle
+
+Measured 2026-10-27 with the same setup. The one-turn search can't see what a switch is for: it pays a turn now and the switch-in acts next turn. When a switch scores within 0.5 of the best move, the bot looks one turn further at the best move and the best switch, each against the reply that hurts it most (two samples each, at most 100 ms past the search budget), and switches only if that wins by 0.1. The control is the version above (boosts and hazards scored), 800 battles each in three series, running at the same time on the same machine.
+
+The harness now counts, from the battle protocol, turns where Mewtwo stayed in and fainted to a move before it got to act (so it was slower, or faced priority), and its voluntary switches (a switch at the start of a turn, not after a faint or a pivot move).
+
+| SearchBot vs HeuristicBot | Win rate | Timeouts | Avg decision | Voluntary switches per battle | KO'd before moving, per battle | per 100 turns |
+|---|---|---|---|---|---|---|
+| Control | 80.2% (642/800) | 0 | 223 ms | 4.10 | 1.20 (957) | 5.01 |
+| Second look at close switches | 77.4% (619/800) | 1 | 282 ms | 4.18 | 1.29 (1034) | 5.66 |
+
+It did not help: win rate is 2.8 points lower (about 1.5 standard errors, so within noise), it was KO'd before moving slightly more often, switched about as often, and each decision took 58 ms longer. The second look changes the pick on about 10% of decisions, about half of them to a switch. In the boosts-and-hazards run, `main` measured 5.31 KOs before moving per 100 turns (1.26 per battle) and that branch 5.26.
+
+Looking at 509 such KOs in 450 other battles, 28% were at 25% HP or less, where attacking is usually right, and 11% had no healthy Pokémon on the bench. The other 61% had a healthy bench Pokémon and more than 25% HP; whether a switch would have saved them was not measured.
+
 ## Reading the numbers
 
 - **These are win rates, not Elo.** With four bots and one run each, a ranking model adds little; we can fit Bradley–Terry once more agents exist (see AGENTS.md, Prior art and references).
