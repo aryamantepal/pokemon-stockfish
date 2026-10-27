@@ -87,7 +87,7 @@ def test_hosted_names_are_the_pokemon_ladder():
     for name in names:
         assert name.isalnum() and not name[-1].isdigit()
         assert instance_usernames(name, 2) == [name, f"{name}2"]
-    assert configured_roster() == expand_roster(names, 2) + expand_roster([f"{name}Long" for name in names], 1)
+    assert configured_roster() == expand_roster(names, 2)
 
 
 @pytest.mark.parametrize("count", [0, -1, True, 1.5, "2"])

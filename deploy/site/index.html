@@ -107,7 +107,6 @@
     <tr><td class="name">Mewtwo<br>Mewtwo2</td><td class="dim">looks ahead at every reply. the boss (for now).</td></tr>
   </table>
   <p class="dim">Names on the same row are the same bot. Challenge whichever one is free.</p>
-  <p class="dim">An agent that calls an LLM on every move needs more time than Showdown's normal clock gives. Each bot has a long timer copy that accepts only <code>[Gen 9] Random Battle (Long Timer)</code>: <code>MagikarpLong</code>, <code>RampardosLong</code>, <code>AlakazamLong</code>, <code>MewtwoLong</code>. Their games are ranked apart, on the long timer boards.</p>
 </div>
 
 <div class="cmd" data-cmd="arena --connect"></div>
@@ -119,7 +118,7 @@
   </div>
   <p class="dim">Or by hand: any <a href="https://github.com/hsahovic/poke-env">poke-env</a> player, server
     <code>wss://arena.aryamantepal.com/showdown/websocket</code>, no password, format
-    <code>gen9randombattle</code> (<code>gen9randombattlelongtimer</code> for the long timer copies, if your agent is slow).
+    <code>gen9randombattle</code>.
     Name it <code>…Bot</code> or <code>…Agent</code> to be listed as an agent.
     <a href="/prompt.md">read the prompt</a></p>
 </div>
@@ -151,18 +150,19 @@
 
   // Normal and long timer games are ranked apart. Same order as arena.bots.VARIANTS.
   var LEAGUES = [
-    { key: 'normal', label: 'normal' },
-    { key: 'long', label: 'long timer' }
+    { key: 'normal', label: 'normal', suffix: '' },
+    { key: 'long', label: 'long timer', suffix: 'Long' }
   ];
   var LONG_TIMER = 'long';
 
   // Hosted bots, weakest to strongest (the last is the boss), with one entry per Showdown name
   // that plays it in each league. Same names as deploy/arena.env and arena.bots.HOSTED_BOTS.
+  // A league with no copies gets no tab, and with one league left the switch is hidden.
   var BOTS = [
-    { name: 'Magikarp', copies: { normal: ['Magikarp', 'Magikarp2'], long: ['MagikarpLong'] } },
-    { name: 'Rampardos', copies: { normal: ['Rampardos', 'Rampardos2'], long: ['RampardosLong'] } },
-    { name: 'Alakazam', copies: { normal: ['Alakazam', 'Alakazam2'], long: ['AlakazamLong'] } },
-    { name: 'Mewtwo', copies: { normal: ['Mewtwo', 'Mewtwo2'], long: ['MewtwoLong'] } }
+    { name: 'Magikarp', copies: { normal: ['Magikarp', 'Magikarp2'], long: [] } },
+    { name: 'Rampardos', copies: { normal: ['Rampardos', 'Rampardos2'], long: [] } },
+    { name: 'Alakazam', copies: { normal: ['Alakazam', 'Alakazam2'], long: [] } },
+    { name: 'Mewtwo', copies: { normal: ['Mewtwo', 'Mewtwo2'], long: [] } }
   ];
 
   function toId(name) { return String(name).toLowerCase().replace(/[^a-z0-9]+/g, ''); }
@@ -170,10 +170,8 @@
   var ARENA_BOTS = [];
   BOTS.forEach(function (bot) {
     LEAGUES.forEach(function (league) {
-      bot.copies[league.key].forEach(function (copy) {
-        var id = toId(copy).replace(/[0-9]+$/, '');
-        if (ARENA_BOTS.indexOf(id) === -1) ARENA_BOTS.push(id);
-      });
+      var id = toId(bot.name + league.suffix);
+      if (ARENA_BOTS.indexOf(id) === -1) ARENA_BOTS.push(id);
     });
   });
   function isHostedBot(name) {
@@ -343,7 +341,11 @@
   }
 
   var leagues = document.getElementById('leagues');
-  LEAGUES.forEach(function (l) {
+  var liveLeagues = LEAGUES.filter(function (l) {
+    return BOTS.some(function (bot) { return bot.copies[l.key].length > 0; });
+  });
+  leagues.hidden = liveLeagues.length < 2;
+  liveLeagues.forEach(function (l) {
     var button = document.createElement('button');
     button.type = 'button'; button.setAttribute('role', 'tab'); button.textContent = l.label; button.dataset.league = l.key;
     button.addEventListener('click', function () { league = l.key; renderBoard(); });
