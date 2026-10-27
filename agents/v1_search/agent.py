@@ -49,6 +49,15 @@ TERA_COST_LATER = 0.10
 ROUND_CAP_S = 0.30
 # The Showdown subprocess gets slower after a few hundred battles; start a fresh one.
 ENGINE_RECYCLE_BATTLES = 150
+# A one-turn search can't see what a switch is for: it pays a turn now and the switch-in acts
+# next turn. When a switch scores within SWITCH_MARGIN of the best move, look one turn further
+# at the best move and the best switch (against the reply that hurts each most), for at most
+# SWITCH_LOOKAHEAD_S past the search budget. The switch must then win by SWITCH_BIAS, so it
+# only leaves when next turn is clearly better.
+SWITCH_MARGIN = 0.5
+SWITCH_BIAS = 0.1
+SWITCH_LOOKAHEAD_S = 0.10
+SWITCH_LOOKAHEAD_SAMPLES = 2
 
 
 def _guessed_moves(mon: PokemonState) -> List[MoveInfo]:
@@ -120,6 +129,7 @@ class SearchBot(BaseAgent):
         self._calibrated = False
         self._owns_engine = engine is None
         self._battles = 0
+        self._worst_replies: Dict[Action, Action] = {}  # the reply that scored each action worst in the last search
 
     def reset(self, battle_id: str) -> None:
         # The first Showdown round is slow while Node starts. Pay that before any decision,
@@ -347,11 +357,13 @@ class SearchBot(BaseAgent):
 
     def _values(self, actions, replies, totals, counts) -> Dict[Action, float]:
         values = {}
+        self._worst_replies = {}
         for i, action in enumerate(actions):
             means = [totals[i, j] / counts[i, j] for j in range(len(replies)) if (i, j) in counts]
             if len(means) == len(replies):  # only actions tried against every reply
                 w = self.worst_case_weight
                 values[action] = w * min(means) + (1 - w) * sum(means) / len(means)
+                self._worst_replies[action] = replies[means.index(min(means))]
         return values
 
     def choose_action(self, state: BattleState) -> Action:
@@ -386,21 +398,70 @@ class SearchBot(BaseAgent):
         opp_state = self._opponent_view(state, guess=not getattr(engine, "fills_hidden_info", False))
 
         if state.force_switch or state.active_pokemon is None or state.active_pokemon.is_fainted:
-            # A forced switch is free: value each switch-in by its best move next turn
-            switches = [a for a in legal if a.is_switch] or legal
-            values = {}
-            for k, action in enumerate(switches):
-                after = copy.deepcopy(state)
-                after.active_pokemon = next((p for p in after.team if p.species.lower() == action.choice), None)
-                after.force_switch, after.available_actions = False, None
-                opp_state.opponent_active = after.active_pokemon
-                share = (deadline - time.perf_counter()) / (len(switches) - k)
-                moves = [a for a in after.get_legal_actions() if a.is_move and not a.terastallize]
-                found = self._search(engine, after, opp_state, moves, time.perf_counter() + share)
-                values[action] = max(found.values(), default=-math.inf)
+            values = self._forced_values(engine, state, opp_state, [a for a in legal if a.is_switch] or legal, deadline)
             return max(values, key=values.get) if values else legal[0]
         values = self._search(engine, state, opp_state, legal, deadline)
-        return self._pick(values, state.turn_number) if values else legal[0]
+        if not values:
+            return legal[0]
+        return self._second_look(engine, state, opp_state, values, dict(self._worst_replies), deadline)
+
+    def _forced_values(self, engine, state: BattleState, opp_state: BattleState, switches: List[Action], deadline: float) -> Dict[Action, float]:
+        """A forced switch is free: each switch-in's value is its best move next turn."""
+        values = {}
+        for k, action in enumerate(switches):
+            after = copy.deepcopy(state)
+            after.active_pokemon = next((p for p in after.team if p.species.lower() == action.choice), None)
+            after.force_switch, after.available_actions = False, None
+            opp_state.opponent_active = after.active_pokemon
+            share = (deadline - time.perf_counter()) / (len(switches) - k)
+            moves = [a for a in after.get_legal_actions() if a.is_move and not a.terastallize]
+            found = self._search(engine, after, opp_state, moves, time.perf_counter() + share)
+            values[action] = max(found.values(), default=-math.inf)
+        return values
+
+    def _second_look(self, engine, state: BattleState, opp_state: BattleState, values: Dict[Action, float], worst: Dict[Action, Action], deadline: float) -> Action:
+        """The best action by the one-turn search, unless a close switch is clearly better one turn on."""
+        pick = self._pick(values, state.turn_number)
+        cost = tera_cost(state.turn_number)
+        moves = {a: v - (cost if a.terastallize else 0.0) for a, v in values.items() if not a.is_switch}
+        if not moves:
+            return pick
+        stay = max(moves, key=moves.get)
+        switches = [a for a, v in values.items() if a.is_switch and v >= moves[stay] - SWITCH_MARGIN]
+        if not switches:
+            return pick
+        candidates = [stay, max(switches, key=values.get)]
+        limit = deadline + SWITCH_LOOKAHEAD_S
+        try:
+            nexts = {a: self._next_turn(engine, state, opp_state, a, worst[a], limit) for a in candidates}
+        except RuntimeError:  # the engine failed or is too slow to look further: keep the one-turn pick
+            return pick
+        if len(nexts) < len(candidates):
+            return pick
+        return max(candidates, key=lambda a: nexts[a] - (SWITCH_BIAS if a.is_switch else 0.0))
+
+    def _next_turn(self, engine, state: BattleState, opp_state: BattleState, action: Action, reply: Action, limit: float) -> float:
+        """The value of the turn after ``action`` against ``reply``: our best move (or switch-in, if we faint), averaged over a few samples."""
+        total, done = 0.0, 0
+        for k in range(SWITCH_LOOKAHEAD_SAMPLES):
+            now = time.perf_counter()
+            if now >= limit:
+                break
+            result = engine.step(state, opp_state, action, reply)
+            mine, theirs = result.state1, result.state2
+            share = (limit - now) / (SWITCH_LOOKAHEAD_SAMPLES - k)
+            if result.winner or mine.active_pokemon is None:
+                total += self.evaluate_state(mine, theirs)
+            elif mine.force_switch or mine.active_pokemon.is_fainted:
+                options = [a for a in mine.get_legal_actions() if a.is_switch]
+                total += max(self._forced_values(engine, mine, theirs, options, now + share).values(), default=self.evaluate_state(mine, theirs))
+            else:
+                moves = [a for a in mine.get_legal_actions() if a.is_move and not a.terastallize]
+                total += max(self._search(engine, mine, theirs, moves, now + share).values(), default=self.evaluate_state(mine, theirs))
+            done += 1
+        if not done:
+            raise _OutOfTime("no time left to look a turn further")
+        return total / done
 
     @staticmethod
     def _pick(values: Dict[Action, float], turn: int) -> Action:

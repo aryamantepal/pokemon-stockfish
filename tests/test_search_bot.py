@@ -2,7 +2,8 @@ import logging
 import random
 import time
 from agents.random.agent import RandomBot
-from agents.v1_search.agent import TERA_COST_EARLY, TERA_COST_LATER, SearchBot, tera_cost
+from pkmn_engine.action import Action
+from agents.v1_search.agent import SWITCH_BIAS, SWITCH_MARGIN, TERA_COST_EARLY, TERA_COST_LATER, SearchBot, tera_cost
 from arena.runner import run_tournament
 from pkmn_engine.deterministic import DeterministicEngine
 from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
@@ -534,3 +535,93 @@ def test_lookahead_simulator_is_logged(caplog):
     with caplog.at_level(logging.INFO, logger="agents.v1_search.agent"):
         assert type(bot.engine).__name__ == "DeterministicEngine"
     assert "lookahead simulator: DeterministicEngine" in caplog.text
+
+
+def _switch_position():
+    me = mon("Mon1", ("normal",), moves=[move("tackle", "normal"), move("surf", "water")])
+    opp = mon("Mon2", ("normal",), moves=_moves("hit", "normal", 80))
+    bench = [mon("Mon3", ("normal",), moves=[move("thunderbolt", "electric")]), mon("Mon4", ("normal",))]
+    state = battle(me, opp, bench)
+    stay, other = Action.create_move("tackle"), Action.create_move("surf")
+    swap, far = Action.create_switch("Mon3"), Action.create_switch("Mon4")
+    return state, stay, other, swap, far
+
+
+def _second_look(bot, state, values, nexts, pick_kwargs=None):
+    """Runs ``_second_look`` with ``_next_turn`` replaced by ``nexts``; returns the pick and the actions it looked at."""
+    looked = []
+
+    def fake(engine, st, opp_state, action, reply, limit):
+        looked.append(action)
+        return nexts[action]
+
+    bot._next_turn = fake
+    opp_state = bot._opponent_view(state)
+    worst = {a: Action.create_move("hit0") for a in values}
+    return bot._second_look(bot.fallback, state, opp_state, values, worst, time.perf_counter()), looked
+
+
+def test_a_close_switch_that_is_better_next_turn_is_played():
+    state, stay, other, swap, far = _switch_position()
+    bot = SearchBot(engine=DeterministicEngine(seed=42))
+    values = {stay: 1.0, other: 0.9, swap: 1.0 - SWITCH_MARGIN / 2, far: 0.2}
+    action, looked = _second_look(bot, state, values, {stay: 0.0, swap: 0.0 + SWITCH_BIAS + 0.05})
+    assert action == swap
+    assert looked == [stay, swap]  # the best move and the best close switch, not the far one
+
+
+def test_a_switch_must_win_next_turn_by_the_bias():
+    state, stay, other, swap, far = _switch_position()
+    bot = SearchBot(engine=DeterministicEngine(seed=42))
+    values = {stay: 1.0, swap: 0.9}
+    assert _second_look(bot, state, values, {stay: 0.0, swap: SWITCH_BIAS - 0.01})[0] == stay
+
+
+def test_switches_far_behind_are_not_looked_at():
+    state, stay, other, swap, far = _switch_position()
+    bot = SearchBot(engine=DeterministicEngine(seed=42))
+    values = {stay: 1.0, other: 0.5, swap: 1.0 - SWITCH_MARGIN - 0.01}
+    action, looked = _second_look(bot, state, values, {})
+    assert action == stay and looked == []
+
+
+def test_second_look_keeps_the_pick_when_the_engine_cannot_look_further():
+    state, stay, other, swap, far = _switch_position()
+    bot = SearchBot(engine=DeterministicEngine(seed=42))
+    values = {stay: 1.0, swap: 0.9}
+
+    def fail(*args):
+        raise RuntimeError("too slow")
+
+    bot._next_turn = fail
+    assert bot._second_look(bot.fallback, state, bot._opponent_view(state), values, {stay: stay, swap: stay}, time.perf_counter()) == stay
+
+
+def test_second_look_counts_the_tera_cost_of_staying():
+    state, stay, other, swap, far = _switch_position()
+    tera = Action.create_move("tackle", terastallize=True)
+    bot = SearchBot(engine=DeterministicEngine(seed=42))
+    values = {tera: 1.0, stay: 0.9, swap: 0.8}  # tera wins the one-turn search, but not once it is charged
+    action, looked = _second_look(bot, state, values, {stay: 0.0, tera: 0.0, swap: 0.0})
+    assert action == stay and looked[0] == stay
+
+
+def test_next_turn_looks_at_our_best_move_after_the_exchange():
+    engine = DeterministicEngine(seed=42)
+    bot = SearchBot(engine=engine)
+    state, stay, other, swap, far = _switch_position()
+    opp_state = bot._opponent_view(state)
+    deadline = time.perf_counter() + 5
+    # Mon3 switches in and its Thunderbolt is its only move: the next-turn value is its search value
+    value = bot._next_turn(engine, state, opp_state, swap, Action.create_move("hit0"), deadline)
+    assert isinstance(value, float)
+    assert value > bot._next_turn(engine, state, opp_state, Action.create_switch("Mon4"), Action.create_move("hit0"), deadline) - 5
+
+
+def test_choose_action_with_a_second_look_is_legal_and_in_time():
+    bot = SearchBot(engine=DeterministicEngine(seed=42))
+    state, *_ = _switch_position()
+    start = time.perf_counter()
+    action = bot.choose_action(state)
+    assert action in state.get_legal_actions()
+    assert time.perf_counter() - start < 0.5
