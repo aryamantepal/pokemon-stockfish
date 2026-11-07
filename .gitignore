@@ -49,3 +49,11 @@ replays/
 
 # Cloudflare cf CLI local cache (account details)
 .cloudflare/
+
+# Local secrets (API keys). Commit .env.example only.
+.env
+.env.local
+.env.*.local
+
+# Claude Code agent worktrees
+.claude/worktrees/
