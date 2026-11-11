@@ -1,0 +1,33 @@
+{
+  "id": "steven-oras",
+  "aliases": [
+    "steven"
+  ],
+  "trainer": "Steven",
+  "title": "Champion Steven Stone",
+  "avatar": "steven",
+  "location": "Ever Grande City",
+  "source": {
+    "game": "Pokémon Omega Ruby / Alpha Sapphire",
+    "generation": 6,
+    "reference": "Serebii.net, Omega Ruby / Alpha Sapphire Elite Four page, Champion Steven's first battle",
+    "url": "https://www.serebii.net/omegarubyalphasapphire/elitefour.shtml"
+  },
+  "bag": [],
+  "canonical_stats": null,
+  "battle": {
+    "ivs": 31,
+    "evs": "focused",
+    "nature": "neutral"
+  },
+  "substitutions": [],
+  "notes": "In the game Metagross holds Metagrossite and Mega Evolves; Gen 9 has no Mega Evolution, so it holds nothing. The page lists no abilities, IVs, EVs or natures; each Pokémon gets its species' first listed ability and a neutral nature. Battles use the 'battle' block (perfect IVs and focused EVs on the canonical sets).",
+  "party": [
+    {"species": "Skarmory", "level": 57, "item": null, "moves": [ "Toxic", "Aerial Ace", "Spikes", "Steel Wing" ]},
+    {"species": "Claydol", "level": 57, "item": null, "moves": [ "Reflect", "Light Screen", "Extrasensory", "Earth Power" ]},
+    {"species": "Aggron", "level": 57, "item": null, "moves": [ "Stone Edge", "Earthquake", "Iron Tail", "Dragon Claw" ]},
+    {"species": "Cradily", "level": 57, "item": null, "moves": [ "Giga Drain", "Ancient Power", "Sludge Bomb", "Confuse Ray" ]},
+    {"species": "Armaldo", "level": 57, "item": null, "moves": [ "X-Scissor", "Rock Blast", "Metal Claw", "Crush Claw" ]},
+    {"species": "Metagross", "level": 59, "item": null, "moves": [ "Bullet Punch", "Zen Headbutt", "Meteor Mash", "Giga Impact" ]}
+  ]
+}

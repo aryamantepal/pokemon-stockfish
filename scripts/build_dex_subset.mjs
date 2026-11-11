@@ -14,8 +14,11 @@ const dataDir = path.join(root, 'pkmn_engine', 'data');
 const readJson = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 
 const sets = [];
+const removedMoves = [];
 for (const f of fs.readdirSync(path.join(dataDir, 'bosses')).filter(f => f.endsWith('.json'))) {
-  sets.push(...readJson(path.join(dataDir, 'bosses', f)).party);
+  const boss = readJson(path.join(dataDir, 'bosses', f));
+  sets.push(...boss.party);
+  removedMoves.push(...(boss.substitutions || []).map(s => s.original));
 }
 
 const dex = Dex.forGen(9);
@@ -27,14 +30,16 @@ const out = {
 for (const name of [...new Set(sets.map(s => s.species))].sort()) {
   const s = dex.species.get(name);
   if (!s.exists) throw new Error(`Unknown species ${name}`);
-  out.species[s.name] = {num: s.num, types: s.types.map(t => t.toLowerCase()), baseStats: s.baseStats};
+  out.species[s.name] = {num: s.num, types: s.types.map(t => t.toLowerCase()), baseStats: s.baseStats, ability: s.abilities[0]};
 }
-for (const name of [...new Set(sets.flatMap(s => s.moves))].sort()) {
+// Moves a lineup replaced because Gen 9 removed them are kept, flagged past, so tests can check the rule.
+for (const name of [...new Set([...sets.flatMap(s => s.moves), ...removedMoves])].sort()) {
   const m = dex.moves.get(name);
   if (!m.exists) throw new Error(`Unknown move ${name}`);
   out.moves[m.name] = {
     id: m.id, type: m.type.toLowerCase(), basePower: m.basePower,
     accuracy: m.accuracy === true ? 1 : m.accuracy / 100, category: m.category.toLowerCase(), pp: m.pp,
+    ...(m.isNonstandard === 'Past' ? {past: true} : {}),
   };
 }
 fs.writeFileSync(path.join(dataDir, 'dex_gen9.json'), JSON.stringify(out, null, 1) + '\n');

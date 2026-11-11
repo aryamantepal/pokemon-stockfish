@@ -1,0 +1,46 @@
+{
+  "id": "blue-rb",
+  "aliases": [
+    "blue"
+  ],
+  "trainer": "Blue",
+  "title": "Champion Blue",
+  "avatar": "blue",
+  "location": "Indigo Plateau",
+  "source": {
+    "game": "Pokémon Red / Blue",
+    "generation": 1,
+    "reference": "pret/pokered data/trainers/parties.asm (Rival3Data, the first of its three parties: the rival started with Squirtle, so the player started with Charmander). Gen 1 stores no trainer moves: each Pokémon gets the moves the game's own move-learning rule gives a Pokémon of that level (the four level-1 moves from data/pokemon/base_stats, then each level-up move from data/pokemon/evos_moves.asm up to its level, the oldest move dropped when all four slots are full).",
+    "url": "https://github.com/pret/pokered/blob/master/data/trainers/parties.asm"
+  },
+  "bag": [],
+  "canonical_stats": null,
+  "battle": {
+    "ivs": 31,
+    "evs": "focused",
+    "nature": "neutral"
+  },
+  "substitutions": [
+    {
+      "pokemon": "Pidgeot",
+      "original": "Mirror Move",
+      "used": "Copycat",
+      "reason": "Mirror Move was removed in Gen 9; Copycat is the closest move that copies the last move used"
+    },
+    {
+      "pokemon": "Blastoise",
+      "original": "Skull Bash",
+      "used": "Double-Edge",
+      "reason": "Skull Bash was removed in Gen 9; Double-Edge is the closest strong Normal physical attack"
+    }
+  ],
+  "notes": "The other two parties differ in slots 4 to 6: Venusaur team (Pidgeot, Alakazam, Rhydon, Gyarados, Arcanine, Venusaur) and Charizard team (Pidgeot, Alakazam, Rhydon, Exeggutor, Gyarados, Charizard). Only the Blastoise party is included. The game's own DVs were not recorded. Gen 1 had no natures or abilities; each Pokémon gets its species' first listed ability. Battles use the 'battle' block (perfect IVs and focused EVs on the canonical sets).",
+  "party": [
+    {"species": "Pidgeot", "level": 61, "item": null, "moves": [ "Whirlwind", "Wing Attack", "Agility", "Copycat" ]},
+    {"species": "Alakazam", "level": 59, "item": null, "moves": [ "Psybeam", "Recover", "Psychic", "Reflect" ]},
+    {"species": "Rhydon", "level": 61, "item": null, "moves": [ "Tail Whip", "Fury Attack", "Horn Drill", "Leer" ]},
+    {"species": "Arcanine", "level": 61, "item": null, "moves": [ "Roar", "Ember", "Leer", "Take Down" ]},
+    {"species": "Exeggutor", "level": 63, "item": null, "moves": [ "Bullet Seed", "Hypnosis", "Stomp" ]},
+    {"species": "Blastoise", "level": 65, "item": null, "moves": [ "Bite", "Withdraw", "Double-Edge", "Hydro Pump" ]}
+  ]
+}
