@@ -22,7 +22,7 @@ from pkmn_engine.state import PokemonState
 # Prefixes the engine uses to tag a Pokémon's owner, which are not part of the real
 # species name (e.g. "Red-Pikachu", "P1-Cinderace"). The owners are the trainers in
 # pkmn_engine/data/bosses/ and the simulator's sides.
-_OWNER_PREFIX = re.compile(r"^(?:(?:%s)(?:'s\s+|-)|P\d+-)" % "|".join(sorted(trainer_names())), re.IGNORECASE)
+_OWNER_PREFIX = re.compile(r"^(?:(?:%s)(?:'s\s+|-)|P\d+-)" % "|".join(map(re.escape, sorted(trainer_names()))), re.IGNORECASE)
 
 DEFAULT_AVATARS = ("scientist", "scientistf")
 
