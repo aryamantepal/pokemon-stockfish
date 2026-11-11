@@ -44,6 +44,15 @@ STICKY_WEB_COST = 0.05  # -1 Speed on the switch-in, in HP fractions
 # survival, or a clear race swing; afterwards a smaller gain is enough.
 TERA_COST_EARLY = 0.30
 TERA_COST_LATER = 0.10
+# A voluntary switch costs a turn now and pays off on the next one, which one turn of lookahead
+# can't see. The best SWITCH_CANDIDATES switches within SWITCH_MARGIN of the best action's value
+# (a healthy Pokémon is worth 2) get a second turn: the switch-in's best move after the opponent's
+# worst reply, the way a forced switch is valued. The first turn gets FIRST_TURN_SHARE of the budget
+# when a switch is possible, and the second turn must be done by SECOND_TURN_LIMIT times the budget.
+SWITCH_CANDIDATES = 2
+SWITCH_MARGIN = 0.75
+FIRST_TURN_SHARE = 0.7
+SECOND_TURN_LIMIT = 1.3
 # Don't start a lookahead round the timing estimate puts past this. The harness deadline
 # is 500 ms, and a round sometimes runs about twice the estimate.
 ROUND_CAP_S = 0.30
@@ -98,7 +107,8 @@ class SearchBot(BaseAgent):
     engine starts on the first ``reset`` (or the first decision, if that is never called); ``close()`` stops it. ``worst_case_weight`` is how much an action's
     value is its worst reply rather than the average reply. Terastallization is a one-time resource:
     on the first two turns it is spent only when it beats saving it by ``TERA_COST_EARLY`` (a KO,
-    surviving one, or a clear race swing). Later a gain of ``TERA_COST_LATER`` is enough.
+    surviving one, or a clear race swing). Later a gain of ``TERA_COST_LATER`` is enough. A voluntary switch that scores close to the best action is also looked at a
+    turn later (see ``SWITCH_MARGIN``).
     """
 
     def __init__(
@@ -307,8 +317,14 @@ class SearchBot(BaseAgent):
         # No replies when the opponent's active has fainted and we know no bench for it
         return replies or [Action.create_move("struggle")]
 
-    def _search(self, engine, state: BattleState, opp_state: BattleState, actions: List[Action], deadline: float) -> Dict[Action, float]:
-        """Each action's value: sampled outcomes averaged per opponent reply, then mixed worst/average."""
+    def _search(
+        self, engine, state: BattleState, opp_state: BattleState, actions: List[Action], deadline: float,
+        outcomes: Optional[Dict[Tuple[Action, int], StepResult]] = None,
+    ) -> Dict[Action, float]:
+        """Each action's value: sampled outcomes averaged per opponent reply, then mixed worst/average.
+
+        ``outcomes``, if given, receives the last sampled result of each (action, reply index).
+        """
         replies = self._replies(engine, opp_state)
         totals: Dict[Tuple[int, int], float] = {}
         counts: Dict[Tuple[int, int], int] = {}
@@ -332,6 +348,8 @@ class SearchBot(BaseAgent):
                 else:
                     self._pair_seconds = 0.7 * self._pair_seconds + 0.3 * per_pair if self._pair_seconds else per_pair
                 for (i, j), result in zip(pairs, results):
+                    if outcomes is not None:
+                        outcomes[actions[i], j] = result
                     totals[i, j] = totals.get((i, j), 0.0) + self.evaluate_state(result.state1, result.state2)
                     counts[i, j] = counts.get((i, j), 0) + 1
             return self._values(actions, replies, totals, counts)
@@ -341,6 +359,8 @@ class SearchBot(BaseAgent):
                     if time.perf_counter() > deadline:
                         return self._values(actions, replies, totals, counts)
                     result: StepResult = engine.step(state, opp_state, mine, theirs)
+                    if outcomes is not None:
+                        outcomes[mine, j] = result
                     totals[i, j] = totals.get((i, j), 0.0) + self.evaluate_state(result.state1, result.state2)
                     counts[i, j] = counts.get((i, j), 0) + 1
         return self._values(actions, replies, totals, counts)
@@ -401,8 +421,52 @@ class SearchBot(BaseAgent):
                 entry = self._hazard_cost(state.field.side_conditions, after.active_pokemon) if after.active_pokemon else 0.0
                 values[action] = max(found.values(), default=-math.inf) - entry
             return max(values, key=values.get) if values else legal[0]
-        values = self._search(engine, state, opp_state, legal, deadline)
+        budget = self.budget_ms / 1000.0
+        can_switch = any(a.is_switch for a in legal) and any(a.is_move for a in legal)
+        outcomes: Dict[Tuple[Action, int], StepResult] = {}
+        first = deadline - budget * (1 - FIRST_TURN_SHARE) if can_switch else deadline
+        values = self._search(engine, state, opp_state, legal, first, outcomes)
+        if values and can_switch:
+            values = self._look_past_switches(engine, values, outcomes, state.turn_number, deadline - budget + budget * SECOND_TURN_LIMIT)
         return self._pick(values, state.turn_number) if values else legal[0]
+
+    def _look_past_switches(
+        self, engine, values: Dict[Action, float], outcomes: Dict[Tuple[Action, int], StepResult], turn: int, stop: float,
+    ) -> Dict[Action, float]:
+        """Values the switches that are close to the best action by the next turn too, not only the one after the switch."""
+        cost = tera_cost(turn)
+        adjusted = {a: v - (cost if a.terastallize else 0.0) for a, v in values.items()}
+        top = max(adjusted.values())
+        close = sorted((a for a in adjusted if a.is_switch and adjusted[a] >= top - SWITCH_MARGIN), key=adjusted.get, reverse=True)
+        picks = close[:SWITCH_CANDIDATES]
+        deeper = dict(values)
+        for k, action in enumerate(picks):
+            share = time.perf_counter() + (stop - time.perf_counter()) / (len(picks) - k)
+            value = self._next_turn(engine, action, outcomes, share, stop)
+            if value is not None:
+                deeper[action] = value
+        return deeper
+
+    def _next_turn(self, engine, action: Action, outcomes: Dict[Tuple[Action, int], StepResult], deadline: float, stop: float) -> Optional[float]:
+        """``action``'s value a turn later: our best move after the opponent's worst reply to it (``None`` if there is no such turn)."""
+        samples = [r for (a, _), r in outcomes.items() if a == action]
+        if not samples:
+            return None
+        worst = min(samples, key=lambda r: self.evaluate_state(r.state1, r.state2))
+        after, opp_after = worst.state1, worst.state2
+        me, opp = after.active_pokemon, opp_after.active_pokemon
+        if after.force_switch or opp_after.force_switch or me is None or opp is None or me.is_fainted or opp.is_fainted:
+            return None
+        moves = [a for a in after.get_legal_actions() if a.is_move and not a.terastallize]
+        if not moves:
+            return None
+        if time.perf_counter() + len(moves) * len(self._replies(engine, opp_after)) * self._pair_seconds > stop:
+            return None
+        try:
+            found = self._search(engine, after, opp_after, moves, deadline)
+        except _OutOfTime:
+            return None
+        return max(found.values(), default=None)
 
     @staticmethod
     def _pick(values: Dict[Action, float], turn: int) -> Action:

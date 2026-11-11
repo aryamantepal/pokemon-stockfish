@@ -545,3 +545,59 @@ def test_lookahead_simulator_is_logged(caplog):
     with caplog.at_level(logging.INFO, logger="agents.v1_search.agent"):
         assert type(bot.engine).__name__ == "DeterministicEngine"
     assert "lookahead simulator: DeterministicEngine" in caplog.text
+
+
+def _slow_pikachu_against_geodude():
+    me = mon("Pikachu", ("electric",), spe=50, moves=[move("spark", "electric", 50)])
+    grass = mon("Bulbasaur", ("grass",), moves=[move("gigadrain", "grass", 90)])
+    opp = mon("Geodude", ("ground",), spe=100, moves=[move("earthquake", "ground", 100, "physical")])
+    return battle(me, opp, bench=[grass])
+
+
+def test_a_slower_pokemon_the_opponent_outclasses_switches_out():
+    state = _slow_pikachu_against_geodude()
+    for seed in range(3):
+        assert SearchBot(engine=DeterministicEngine(seed=seed)).choose_action(state).choice == "bulbasaur"
+
+
+def test_a_voluntary_switch_is_looked_at_a_turn_later():
+    plays = []
+
+    class Recording(ShowdownLikeEngine):
+        def step_many(self, s1, s2, pairs, **kwargs):
+            plays.append((s1.turn_number, s1.active_pokemon.species))
+            return super().step_many(s1, s2, pairs)
+
+    state = _slow_pikachu_against_geodude()
+    bot = SearchBot(engine=Recording(seed=0), max_samples=2)
+    bot._pair_seconds = 0.0001
+    assert bot.choose_action(state).choice == "bulbasaur"
+    assert (1, "Pikachu") in plays
+    assert (2, "Bulbasaur") in plays  # the switch-in's moves, after the opponent's reply
+
+
+def test_no_second_turn_is_played_for_a_switch_that_is_not_close():
+    plays = []
+
+    class Recording(ShowdownLikeEngine):
+        def step_many(self, s1, s2, pairs, **kwargs):
+            plays.append(s1.turn_number)
+            return super().step_many(s1, s2, pairs)
+
+    me = mon("Pikachu", ("electric",), moves=[move("thunderbolt", "electric", 120)])
+    weak = mon("Magikarp", ("water",), hp=20, moves=[move("splash", "water", 0, "status")])
+    opp = mon("Squirtle", ("water",), hp=40, moves=[move("surf", "water", 40)])
+    bot = SearchBot(engine=Recording(seed=0), max_samples=2)
+    bot._pair_seconds = 0.0001
+    assert bot.choose_action(battle(me, opp, bench=[weak])).choice == "thunderbolt"
+    assert set(plays) == {1}
+
+
+def test_a_switch_that_faints_on_the_way_in_keeps_its_one_turn_value():
+    bot = SearchBot(engine=ShowdownLikeEngine(seed=0))
+    state = _slow_pikachu_against_geodude()
+    opp_view = bot._opponent_view(state, guess=False)
+    switch = next(a for a in state.get_legal_actions() if a.is_switch)
+    dead = bot.engine.step(state, opp_view, switch, opp_view.get_legal_actions()[0])
+    dead.state1.active_pokemon.current_hp = 0
+    assert bot._next_turn(bot.engine, switch, {(switch, 0): dead}, time.perf_counter() + 1, time.perf_counter() + 1) is None

@@ -123,6 +123,21 @@ Measured 2026-10-26 with the same setup (three Showdown servers, 500 ms). Before
 
 The 3.3-point gap is about 1.6 standard errors, so it is within noise. An earlier attempt with the same idea and slightly different weights (0.12 per doubling with no HP scaling, 0.04 to 0.06 per hazard per bench Pokémon) scored 73.9% (591/800) against 75.9% (607/800) for its control. Pooled, the two versions went 1227/1600 (76.7%) against 1217/1600 (76.1%) for their controls. Weights were not tuned on these battles.
 
+### SearchBot values a voluntary switch by the next turn (#77), gen9randombattle
+
+Measured 2026-11-11 with the same setup (three Showdown servers, 500 ms). Before, a voluntary switch was scored only by the position one turn after it. Now the best two switches within 0.75 of the best action also get a second turn: the switch-in's best move after the opponent's worst reply, the way a forced switch is valued. The first turn gets 70% of the 250 ms budget when a switch is possible, and the second turn must finish within 1.3 times the budget. A variant that also gave the best stay-in move a second turn (so every candidate is judged on the same horizon) was run as well. 800 battles each in three series (267, 267, 266), each change running at the same time as a control on the same server. The control ran twice, once beside each change.
+
+"KO'd before moving" counts a turn where the Pokémon stayed in and fainted to a move before it acted (see `challenger_switching` in `arena/runner.py`), which only happens to the slower side or against priority. It is not tied to a bad matchup, so it also counts unlucky turns.
+
+| SearchBot vs HeuristicBot | Win rate | Voluntary switches per battle | KO'd before moving per battle (per 100 turns) | Timeouts | Avg decision latency |
+|---|---|---|---|---|---|
+| `main` (control, beside the switch-only change) | 79.0% (632/800) | 4.21 | 1.26 (5.33) | 1 | 221 ms |
+| Second turn for close switches | 78.1% (625/800) | 5.14 | 1.24 (5.47) | 0 | 230 ms |
+| `main` (control, beside the variant) | 78.9% (631/800) | 4.17 | 1.21 (5.10) | 0 | 221 ms |
+| Second turn for close switches and the best stay-in move | 77.1% (617/800) | 5.55 | 1.28 (5.43) | 0 | 226 ms |
+
+Neither change moved the win rate or the KO count: the gaps are 0.9 and 1.8 points against a standard error of about 2 points on the difference, and the KO'd-before-moving rate is flat. The change does make the bot switch more (about one more voluntary switch per battle). Every run had 0 forfeits, illegal actions and agent errors. The one timeout was in a control series. The second turn adds about 9 ms on average. Terastallization on turns 1 or 2 fell from 304 battles in the two controls (of 1600) to 126 and 89 in the changes (of 800 each); that was not a goal and is not explained. The "KO'd before moving" measure is the one the issue asked for; it did not separate the versions, so the stay-in weakness reported in #77 is not shown to come from a one-turn horizon.
+
 ## Reading the numbers
 
 - **These are win rates, not Elo.** With four bots and one run each, a ranking model adds little; we can fit Bradley–Terry once more agents exist (see AGENTS.md, Prior art and references).
