@@ -10,7 +10,8 @@ digits on the end is the same reservation.
 Each bot also has a variant that accepts only another battle format. The
 long-timer copies (``MewtwoLong``) take ``gen9randombattlelongtimer``, whose
 clock suits agents that call an LLM every turn. ``VARIANTS`` is the single source
-for the usernames, the agent lookup, the roster and the format a copy serves.
+for the usernames, the agent lookup, the roster and the format a copy serves. The plain copies
+also accept the trainer-lineup formats (``arena.trainers``) on the same process.
 
 The names are Pokémon, weakest to strongest, so a reader can guess how the bot
 plays and how hard it is to beat. The last name is the boss the leaderboard
@@ -43,16 +44,18 @@ class Variant(NamedTuple):
     suffix: str
     battle_format: str
     instances_var: str  # the deploy/arena.env setting for how many copies run
+    trainers: bool = False  # also accepts the trainer-lineup formats (arena.trainers)
 
 
 VARIANTS: tuple[Variant, ...] = (
-    Variant("", DEFAULT_FORMAT, "ARENA_INSTANCES"),
+    Variant("", DEFAULT_FORMAT, "ARENA_INSTANCES", trainers=True),
     Variant("Long", LONG_TIMER_FORMAT, "ARENA_LONG_TIMER_INSTANCES"),
 )
 
 # Lowercase username -> agent keyword, for every variant. ``canonical_agent_spec`` is the lookup.
 BOT_AGENTS = {(name + variant.suffix).lower(): spec for variant in VARIANTS for name, spec in HOSTED_BOTS}
 _FORMATS = {(name + variant.suffix).lower(): variant.battle_format for variant in VARIANTS for name, _spec in HOSTED_BOTS}
+_TRAINER_BOTS = {(name + variant.suffix).lower() for variant in VARIANTS if variant.trainers for name, _spec in HOSTED_BOTS}
 
 SHOWDOWN_USERNAME_MAX = 18
 
@@ -88,6 +91,11 @@ def format_for_username(name: str) -> str:
     ``MewtwoLong`` and ``MewtwoLong2`` serve the long-timer format. Any other name gets the default.
     """
     return _FORMATS.get(to_id(name).rstrip("0123456789"), DEFAULT_FORMAT)
+
+
+def serves_trainer_formats(name: str) -> bool:
+    """True for a hosted bot (any copy) that accepts trainer-lineup challenges, such as ``Mewtwo2``."""
+    return to_id(name).rstrip("0123456789") in _TRAINER_BOTS
 
 
 def boss_username() -> str:

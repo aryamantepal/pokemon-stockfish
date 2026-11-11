@@ -1,0 +1,49 @@
+{
+  "id": "cynthia-platinum",
+  "aliases": [
+    "cynthia"
+  ],
+  "trainer": "Cynthia",
+  "title": "Champion Cynthia",
+  "avatar": "cynthia",
+  "location": "Pokémon League, Sinnoh",
+  "source": {
+    "game": "Pokémon Platinum",
+    "generation": 4,
+    "reference": "pret/pokeplatinum res/trainers/data/champion_cynthia.json (the first battle; the rematch is champion_cynthia_rematch.json); IVs from iv_scale 250 (250 * 31 / 255 = 30). Levels agree with Serebii's Platinum Elite Four page.",
+    "url": "https://github.com/pret/pokeplatinum/blob/main/res/trainers/data/champion_cynthia.json"
+  },
+  "bag": [
+    "Full Restore",
+    "Full Restore",
+    "Full Restore",
+    "Full Restore"
+  ],
+  "canonical_stats": {
+    "ivs": 30,
+    "evs": 0,
+    "nature": "neutral"
+  },
+  "battle": {
+    "ivs": 31,
+    "evs": "focused",
+    "nature": "neutral"
+  },
+  "substitutions": [
+    {
+      "pokemon": "Spiritomb",
+      "original": "Silver Wind",
+      "used": "Bug Buzz",
+      "reason": "Silver Wind was removed in Gen 9; Bug Buzz is the closest special Bug attack"
+    }
+  ],
+  "notes": "Natures and abilities come from each Pokémon's personality value in Platinum and are not reproduced: natures are neutral and abilities are the species' first listed ability. Battles use the 'battle' block (perfect IVs and focused EVs on the canonical sets). 'canonical_stats' records the game's own values.",
+  "party": [
+    {"species": "Spiritomb", "level": 58, "item": null, "moves": [ "Dark Pulse", "Psychic", "Bug Buzz", "Shadow Ball" ]},
+    {"species": "Roserade", "level": 58, "item": null, "moves": [ "Energy Ball", "Sludge Bomb", "Toxic", "Extrasensory" ]},
+    {"species": "Togekiss", "level": 60, "item": null, "moves": [ "Air Slash", "Aura Sphere", "Water Pulse", "Shock Wave" ]},
+    {"species": "Lucario", "level": 60, "item": null, "moves": [ "Aura Sphere", "Extreme Speed", "Shadow Ball", "Stone Edge" ]},
+    {"species": "Milotic", "level": 58, "item": null, "moves": [ "Surf", "Ice Beam", "Mirror Coat", "Dragon Pulse" ]},
+    {"species": "Garchomp", "level": 62, "item": "Sitrus Berry", "moves": [ "Dragon Rush", "Earthquake", "Flamethrower", "Giga Impact" ]}
+  ]
+}

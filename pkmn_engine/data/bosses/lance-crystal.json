@@ -1,0 +1,50 @@
+{
+  "id": "lance-crystal",
+  "aliases": [
+    "lance"
+  ],
+  "trainer": "Lance",
+  "title": "Champion Lance",
+  "avatar": "lance",
+  "location": "Indigo Plateau",
+  "source": {
+    "game": "Pokémon Gold / Silver / Crystal",
+    "generation": 2,
+    "reference": "pret/pokecrystal data/trainers/parties.asm (ChampionGroup, LANCE); pret/pokegold has the identical party. DVs from data/trainers/dvs.asm (CHAMPION: Atk 13, Def 12, Spe 13, Spc 13)",
+    "url": "https://github.com/pret/pokecrystal/blob/master/data/trainers/parties.asm"
+  },
+  "bag": [],
+  "canonical_stats": {
+    "dvs": {
+      "atk": 13,
+      "def": 12,
+      "spe": 13,
+      "spc": 13
+    },
+    "ivs": {
+      "hp": 23,
+      "atk": 27,
+      "def": 25,
+      "spa": 27,
+      "spd": 27,
+      "spe": 27
+    },
+    "evs": 0,
+    "nature": "neutral"
+  },
+  "battle": {
+    "ivs": 31,
+    "evs": "focused",
+    "nature": "neutral"
+  },
+  "substitutions": [],
+  "notes": "Gen 2 DVs converted to IVs as 2*DV+1 (HP DV 11 is derived from the other DVs' low bits). Gen 2 had no natures. Abilities did not exist in Gen 2; each Pokémon gets its species' first listed ability. Battles use the 'battle' block (perfect IVs and focused EVs on the canonical sets). 'canonical_stats' records the game's own values.",
+  "party": [
+    {"species": "Gyarados", "level": 44, "item": null, "moves": [ "Flail", "Rain Dance", "Surf", "Hyper Beam" ]},
+    {"species": "Dragonite", "level": 47, "item": null, "moves": [ "Thunder Wave", "Twister", "Thunder", "Hyper Beam" ]},
+    {"species": "Dragonite", "level": 47, "item": null, "moves": [ "Thunder Wave", "Twister", "Blizzard", "Hyper Beam" ]},
+    {"species": "Aerodactyl", "level": 46, "item": null, "moves": [ "Wing Attack", "Ancient Power", "Rock Slide", "Hyper Beam" ]},
+    {"species": "Charizard", "level": 46, "item": null, "moves": [ "Flamethrower", "Wing Attack", "Slash", "Hyper Beam" ]},
+    {"species": "Dragonite", "level": 50, "item": null, "moves": [ "Fire Blast", "Safeguard", "Outrage", "Hyper Beam" ]}
+  ]
+}

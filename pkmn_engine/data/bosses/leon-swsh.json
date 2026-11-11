@@ -1,0 +1,40 @@
+{
+  "id": "leon-swsh",
+  "aliases": [
+    "leon"
+  ],
+  "trainer": "Leon",
+  "title": "Champion Leon",
+  "avatar": "leon",
+  "location": "Wyndon Stadium",
+  "source": {
+    "game": "Pokémon Sword / Shield",
+    "generation": 8,
+    "reference": "Serebii.net, Wyndon Stadium page, Champion Leon's first battle (the party listed with no starter tag)",
+    "url": "https://serebii.net/pokearth/galar/wyndonstadium.shtml"
+  },
+  "bag": [],
+  "canonical_stats": null,
+  "battle": {
+    "ivs": 31,
+    "evs": "focused",
+    "nature": "neutral"
+  },
+  "substitutions": [
+    {
+      "pokemon": "Aegislash",
+      "original": "King's Shield",
+      "used": "Protect",
+      "reason": "King's Shield was removed in Gen 9; Protect is the same move without the Attack drop"
+    }
+  ],
+  "notes": "Slots 4 and 5 depend on the player's starter. This is the party Serebii lists without a starter tag (Seismitoad, Cinderace); which starter triggers it was not verified. The other two parties replace those slots with Mr. Rime and Inteleon, or Rhyperior and Rillaboom (Lv. 64 each). Charizard is Gigantamax-capable in the game; Gen 9 has no Dynamax. The page lists no abilities, IVs, EVs or natures; each Pokémon gets its species' first listed ability and a neutral nature. Battles use the 'battle' block (perfect IVs and focused EVs on the canonical sets).",
+  "party": [
+    {"species": "Aegislash", "level": 62, "item": null, "moves": [ "Protect", "Shadow Ball", "Sacred Sword", "Flash Cannon" ]},
+    {"species": "Dragapult", "level": 62, "item": null, "moves": [ "Shadow Ball", "Flamethrower", "Thunderbolt", "Dragon Breath" ]},
+    {"species": "Haxorus", "level": 63, "item": null, "moves": [ "Poison Jab", "Iron Tail", "Outrage", "Earthquake" ]},
+    {"species": "Seismitoad", "level": 64, "item": null, "moves": [ "Toxic", "Drain Punch", "Liquidation", "Earthquake" ]},
+    {"species": "Cinderace", "level": 64, "item": null, "moves": [ "Pyro Ball", "Feint", "Acrobatics", "Quick Attack" ]},
+    {"species": "Charizard", "level": 65, "item": null, "moves": [ "Fire Blast", "Air Slash", "Solar Beam", "Ancient Power" ]}
+  ]
+}

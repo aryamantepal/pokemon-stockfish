@@ -1,0 +1,33 @@
+{
+  "id": "geeta-sv",
+  "aliases": [
+    "geeta"
+  ],
+  "trainer": "Geeta",
+  "title": "Top Champion Geeta",
+  "avatar": "geeta",
+  "location": "Pokémon League, Paldea",
+  "source": {
+    "game": "Pokémon Scarlet / Violet",
+    "generation": 9,
+    "reference": "Serebii.net, Scarlet / Violet Elite Four page, Top Champion Geeta (the story battle, not the Academy Ace Tournament)",
+    "url": "https://serebii.net/scarletviolet/elitefour.shtml"
+  },
+  "bag": [],
+  "canonical_stats": null,
+  "battle": {
+    "ivs": 31,
+    "evs": "focused",
+    "nature": "neutral"
+  },
+  "substitutions": [],
+  "notes": "Geeta Terastallizes Glimmora (Serebii lists Tera Rock for the section). Abilities on the page: Opportunist, Sap Sipper, Mold Breaker, Own Tempo, Supreme Overlord, Toxic Debris; the party lists them in 'ability'. The page lists no IVs, EVs or natures. Battles use the 'battle' block (perfect IVs and focused EVs on the canonical sets).",
+  "party": [
+    {"species": "Espathra", "level": 61, "item": null, "moves": [ "Lumina Crash", "Dazzling Gleam", "Quick Attack", "Reflect"], "ability": "Opportunist"},
+    {"species": "Gogoat", "level": 61, "item": null, "moves": [ "Horn Leech", "Zen Headbutt", "Play Rough", "Bulk Up"], "ability": "Sap Sipper"},
+    {"species": "Veluza", "level": 61, "item": null, "moves": [ "Aqua Jet", "Liquidation", "Psycho Cut", "Ice Fang"], "ability": "Mold Breaker"},
+    {"species": "Avalugg", "level": 61, "item": null, "moves": [ "Avalanche", "Crunch", "Earthquake", "Body Press"], "ability": "Own Tempo"},
+    {"species": "Kingambit", "level": 61, "item": null, "moves": [ "Iron Head", "Kowtow Cleave", "Zen Headbutt", "Stone Edge"], "ability": "Supreme Overlord"},
+    {"species": "Glimmora", "level": 62, "item": null, "moves": [ "Tera Blast", "Sludge Wave", "Earth Power", "Dazzling Gleam"], "ability": "Toxic Debris"}
+  ]
+}
