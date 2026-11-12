@@ -6,13 +6,14 @@ using the checkout from ``scripts/setup_showdown.sh``. Each step builds a fresh
 ``Battle`` from the two views:
 
 - Whatever a ``BattleState`` knows is used as is: species, level, stats, HP, status
-  (sleep turns, Toxic stage), the active's boosts, Tera, moves and PP, item and ability,
+  (sleep turns, Toxic stage), the active's boosts, how many turns it has been out (Fake Out
+  and First Impression) and its Protect streak, Tera, moves and PP, item and ability,
   weather, terrain and side conditions (all read from ``s1``).
 - What it doesn't know (an opponent's item ``"unknown_item"``, a missing ability or Tera
   type, unrevealed moves) is filled from a seeded gen9 random-battle set for the species,
   preferring sets that contain the moves already revealed.
 - Lost: volatiles (Substitute, Choice lock, Encore, confusion, Leech Seed...), turns left
-  on weather, terrain and screens, first-turn state (Fake Out always works), unrevealed
+  on weather, terrain and screens, unrevealed
   opponent bench Pokémon (a side's team is only what its view lists).
 
 A forced switch is played as a switch-in only, with no turn. A mid-turn switch (U-turn,
@@ -60,6 +61,8 @@ def _mon(mon: PokemonState) -> Dict[str, Any]:
         "status": None if mon.status == "fnt" else mon.status,
         "statusTurns": mon.status_turns,
         "boosts": mon.boosts,
+        "activeTurns": mon.active_turns,
+        "protectCounter": mon.protect_counter,
         "terastallized": mon.terastallized,
         "teraType": mon.tera_type,
         "moves": [{"id": m.id, "pp": m.current_pp} for m in mon.moves],
@@ -91,6 +94,8 @@ def _apply(state: BattleState, side: Dict[str, Any], field: BattleField) -> None
         mon.status = p["status"]
         mon.status_turns = p["statusTurns"]
         mon.boosts = dict(p["boosts"])
+        mon.active_turns = p["activeTurns"]
+        mon.protect_counter = p["protectCounter"]
         mon.terastallized = p["terastallized"]
         for m in mon.moves:
             m.current_pp = p["pp"].get(m.id, m.current_pp)

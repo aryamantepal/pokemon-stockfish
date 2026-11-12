@@ -75,7 +75,17 @@ function patch(battle, p, mon, isActive) {
 		}
 		if (mon.status === 'tox') p.statusState.stage = mon.statusTurns;
 	}
-	if (isActive) Object.assign(p.boosts, mon.boosts);
+	if (isActive) {
+		Object.assign(p.boosts, mon.boosts);
+		// activeTurns counts the turn about to be played; Fake Out checks the moves already made
+		p.activeMoveActions = Math.max(0, mon.activeTurns - 1);
+		if (mon.protectCounter) {
+			// Protect's success chance falls to 1/3 per use in a row: the stall volatile holds 3^n
+			p.addVolatile('stall');
+			p.volatiles.stall.counter = Math.min(3 ** mon.protectCounter, 729);
+			p.volatiles.stall.duration = 1;
+		}
+	}
 	if (mon.terastallized) {
 		p.terastallized = p.apparentType = p.teraType;
 		p.addedType = '';
@@ -155,6 +165,8 @@ function play(req, sets, pair) {
 			conditions: Object.fromEntries(Object.entries(s.sideConditions).map(([id, st]) => [id, st.layers || 1])),
 			team: [...s.pokemon].sort((a, b) => a.ourIndex - b.ourIndex).map(p => ({
 				hp: p.hp, maxhp: p.maxhp, status: p.status || null, boosts: p.boosts, terastallized: !!p.terastallized,
+				activeTurns: p.isActive ? p.activeMoveActions + 1 : 0,
+				protectCounter: Math.round(Math.log(p.volatiles.stall?.counter ?? 1) / Math.log(3)),
 				statusTurns: p.status === 'slp' ? p.statusState.startTime - p.statusState.time : p.statusState.stage || 0,
 				pp: Object.fromEntries(p.moveSlots.map(m => [m.id, m.pp])),
 			})),

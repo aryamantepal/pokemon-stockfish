@@ -4,7 +4,7 @@ from agents.max_power.agent import MaxPowerBot
 from agents.random.agent import RandomBot
 from agents.v0_heuristic.agent import HeuristicBot
 from agents.v1_search.agent import SearchBot
-from arena.runner import SwitchingStats, challenger_switching, challenger_tera_turn, format_tera_summary, load_agent_from_path, run_tournament
+from arena.runner import FailedMoveStats, SwitchingStats, challenger_failed_moves, challenger_switching, challenger_tera_turn, format_tera_summary, load_agent_from_path, run_tournament
 from arena.sim import BattleSimulator
 
 
@@ -97,6 +97,45 @@ def test_challenger_switching_counts_voluntary_switches_and_kos_before_moving():
     ]
     assert challenger_switching(Battle(messages)) == SwitchingStats(turns=4, voluntary_switches=1, ko_before_moving=1)
     assert challenger_switching(Battle([])) == SwitchingStats()
+
+
+def test_challenger_failed_moves_counts_repeats_that_could_not_work():
+    class Battle:
+        player_role = "p2"
+
+        def __init__(self, messages):
+            self._replay_data = messages
+
+    def line(*parts):
+        return ["", *parts]
+
+    messages = [
+        line("turn", "5"),
+        line("move", "p2a: Pikachu", "Fake Out", "", "[still]"),
+        line("-hint", "Fake Out only works on your first turn out."),
+        line("-fail", "p2a: Pikachu"),
+        line("move", "p1a: Meowscarada", "Flower Trick", "p2a: Pikachu"),  # theirs: not counted
+        line("turn", "6"),
+        line("move", "p2a: Pikachu", "Protect", "p2a: Pikachu"),  # worked
+        line("move", "p1a: Meowscarada", "Protect", "", "[still]"),
+        line("-fail", "p1a: Meowscarada"),  # theirs
+        line("turn", "7"),
+        line("move", "p2a: Pikachu", "Protect", "", "[still]"),
+        line("-fail", "p2a: Pikachu"),
+        line("turn", "8"),
+        line("move", "p2a: Snorlax", "Curse", "p2a: Snorlax"),  # nothing left to raise
+        line("move", "p1a: Misdreavus", "Recover", "p1a: Misdreavus"),
+        line("turn", "9"),
+        line("move", "p2a: Snorlax", "Curse", "p2a: Snorlax"),
+        line("-unboost", "p2a: Snorlax", "spe", "1"),
+        line("turn", "10"),
+        line("move", "p2a: Gengar", "Curse", "p1a: Misdreavus"),  # a Ghost's Curse hits the foe
+        line("turn", "11"),
+    ]
+    stats = challenger_failed_moves(Battle(messages))
+    assert stats == FailedMoveStats(moves=6, first_turn_moves=1, protects=1, curses=1)
+    assert stats.failed == 3
+    assert challenger_failed_moves(Battle([])) == FailedMoveStats()
 
 
 def test_run_tournament_and_statistics():

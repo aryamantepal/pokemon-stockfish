@@ -38,6 +38,8 @@ def fake_mon(species, types, moves=(), stats=None, hp=(100, 100), fraction=None,
         item=extra.pop("item", None),
         is_terastallized=extra.pop("is_terastallized", False),
         tera_type=extra.pop("tera_type", None),
+        _active_turns=extra.pop("active_turns", 1),
+        protect_counter=extra.pop("protect_counter", 0),
     )
 
 
@@ -87,6 +89,13 @@ def test_from_poke_env_maps_field_and_status():
     assert state.active_pokemon.types == ("dragon", "ground")
     assert state.active_pokemon.current_hp == 300 and state.active_pokemon.max_hp == 357
     assert state.active_pokemon in state.team
+
+
+def test_from_poke_env_carries_turns_out_and_protect_streak():
+    me = fake_mon("screamtail", ["fairy", "psychic"], moves=["protect"], hp=(100, 100), active_turns=4, protect_counter=2)
+    state = BattleState.from_poke_env(fake_battle(active_pokemon=me, team={"p1: Scream Tail": me}))
+    assert (state.active_pokemon.active_turns, state.active_pokemon.protect_counter) == (4, 2)
+    assert (state.opponent_active.active_turns, state.opponent_active.protect_counter) == (1, 0)
 
 
 def test_from_poke_env_estimates_hidden_opponent_stats():

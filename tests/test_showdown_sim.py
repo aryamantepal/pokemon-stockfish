@@ -10,12 +10,12 @@ from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
 pytestmark = pytest.mark.skipif(not available(), reason="needs node and a built Showdown (scripts/setup_showdown.sh)")
 
 
-def mon(species: str, moves: list, hp: int = 300, item: str = "leftovers", ability: str = None) -> PokemonState:
+def mon(species: str, moves: list, hp: int = 300, item: str = "leftovers", ability: str = None, **fields) -> PokemonState:
     return PokemonState(
         species=species, types=("normal",), current_hp=hp, max_hp=300, level=80,
         stats={"hp": 300, "atk": 250, "def": 200, "spa": 200, "spd": 200, "spe": 200},
         moves=[MoveInfo(id=m, name=m, type="normal", base_power=0, accuracy=1.0, category="physical") for m in moves],
-        item=item, ability=ability,
+        item=item, ability=ability, **fields,
     )
 
 
@@ -168,3 +168,50 @@ def test_evaluation_sees_what_the_simulator_sets_up(engine):
             assert r.state1.active_pokemon.boosts["atk"] == 2
     assert scores["swordsdance"] > scores["protect"]
     assert scores["stealthrock"] > scores["protect"]
+
+
+def _works(engine, user: PokemonState, move: str, target: PokemonState, samples: int = 40, hurt: bool = True) -> int:
+    """How many of ``samples`` seeded turns the move got through: it damaged the target, or (a
+    self-targeted move) left the user unhurt."""
+    n = 0
+    for _ in range(samples):
+        s1, s2 = views([copy.deepcopy(user)], [copy.deepcopy(target)])
+        r = engine.step(s1, s2, Action.create_move(move), Action.create_move("bodyslam"))
+        n += r.state2.active_pokemon.current_hp < 300 if hurt else r.state1.active_pokemon.current_hp == 300
+    return n
+
+
+def test_fake_out_and_first_impression_only_work_on_the_first_turn_out(engine):
+    target = mon("snorlax", ["bodyslam"])
+    for move in ("fakeout", "firstimpression"):
+        assert _works(engine, mon("pikachu", [move], active_turns=1), move, target) == 40
+        assert _works(engine, mon("pikachu", [move], active_turns=2), move, target) == 0
+        assert _works(engine, mon("pikachu", [move], active_turns=9), move, target) == 0
+    assert _works(engine, mon("pikachu", ["fakeout"]), "fakeout", target) == 40  # unknown: assumed fresh
+
+
+def test_protect_gets_less_likely_with_each_use_in_a_row(engine):
+    target = mon("snorlax", ["bodyslam"])
+    rates = [_works(engine, mon("screamtail", ["protect"], protect_counter=k), "protect", target, samples=90, hurt=False) for k in range(4)]
+    assert rates[0] == 90
+    assert 15 <= rates[1] <= 45  # 1/3
+    assert 2 <= rates[2] <= 22  # 1/9
+    assert rates[3] <= 10  # 1/27
+
+
+def test_the_counters_move_forward_when_a_result_is_stepped_again(engine):
+    s1, s2 = views([mon("pikachu", ["fakeout", "protect"], active_turns=1)], [mon("snorlax", ["bodyslam"], item="")])
+    r = engine.step(s1, s2, Action.create_move("fakeout"), Action.create_move("bodyslam"))
+    assert r.state1.active_pokemon.active_turns == 2
+    again = engine.step(r.state1, r.state2, Action.create_move("fakeout"), Action.create_move("bodyslam"))
+    assert again.state2.active_pokemon.current_hp == r.state2.active_pokemon.current_hp
+    protected = engine.step(s1, s2, Action.create_move("protect"), Action.create_move("bodyslam"))
+    assert protected.state1.active_pokemon.protect_counter == 1
+    assert engine.step(s1, s2, Action.create_move("fakeout"), Action.create_move("bodyslam")).state1.active_pokemon.protect_counter == 0
+
+
+def test_a_boost_at_plus_six_stays_there(engine):
+    s1, s2 = views([mon("snorlax", ["curse"], ability="immunity")], [mon("misdreavus", ["recover"])])
+    s1.active_pokemon.boosts.update(atk=6, **{"def": 6}, spe=-6)
+    r = engine.step(s1, s2, Action.create_move("curse"), Action.create_move("recover"))
+    assert (r.state1.active_pokemon.boosts["atk"], r.state1.active_pokemon.boosts["def"], r.state1.active_pokemon.boosts["spe"]) == (6, 6, -6)

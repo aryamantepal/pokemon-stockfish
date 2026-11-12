@@ -123,6 +123,17 @@ Measured 2026-10-26 with the same setup (three Showdown servers, 500 ms). Before
 
 The 3.3-point gap is about 1.6 standard errors, so it is within noise. An earlier attempt with the same idea and slightly different weights (0.12 per doubling with no HP scaling, 0.04 to 0.06 per hazard per bench Pokémon) scored 73.9% (591/800) against 75.9% (607/800) for its control. Pooled, the two versions went 1227/1600 (76.7%) against 1217/1600 (76.1%) for their controls. Weights were not tuned on these battles.
 
+### SearchBot knows how long a Pokémon has been out and its Protect streak (#107), gen9randombattle
+
+Measured 2026-11-12 with the same setup (three Showdown servers, 500 ms). Before, the lookahead rebuilt each position as if every Pokémon had just come in with no Protect streak, so Fake Out and First Impression always worked and Protect always succeeded. A black-box agent saw SearchBot repeat these and fail (#77). Now `BattleState` carries `active_turns` and `protect_counter` from poke-env, and `ShowdownSimEngine` sets Showdown's move counter and Protect's stall counter from them. 800 battles each in three series (267, 267, 266), the control (`main`) and the change running at the same time, each pair on one server. `arena.run` now also counts, from the protocol, the challenger's moves that failed for a missing counter.
+
+| SearchBot vs HeuristicBot | Win rate | Moves that failed (first-turn / Protect / Curse) | Per battle | Timeouts | Avg decision latency |
+|---|---|---|---|---|---|
+| `main` (control) | 78.8% (630/800: 82.4%, 74.5%, 79.3%) | 166 (21 / 142 / 3) | 0.21 | 0 | 221 ms |
+| Turns out and Protect streak carried | 79.6% (637/800: 81.3%, 79.0%, 78.6%) | 57 (0 / 48 / 9) | 0.07 | 1 | 221 ms |
+
+The win rates are within noise (the standard error of a difference is about 2 points). The failed moves per battle fell by two thirds, and no Fake Out or First Impression failed in 800 battles against 21 before. The Protect failures that remain (48) include Protect used last in a turn, which always fails, and gambles the lookahead still values at one in three; the harness doesn't separate them. The one timeout was a single decision in 800 battles with six series running at once. The three Curse counts are too small to compare. In battle 11228 the lookahead did know Snorlax was at +6 and that Curse would change nothing: every move there did nothing to a Ghost, so all options scored the same and the first listed won the tie.
+
 ## Reading the numbers
 
 - **These are win rates, not Elo.** With four bots and one run each, a ranking model adds little; we can fit Bradley–Terry once more agents exist (see AGENTS.md, Prior art and references).
