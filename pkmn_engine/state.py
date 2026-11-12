@@ -256,6 +256,6 @@ def _pokemon_from_poke_env(p: Any, own: bool) -> PokemonState:
         terastallized=bool(p.is_terastallized),
         tera_type=p.tera_type.name.lower() if p.tera_type else None,
         level=level,
-        active_turns=p._active_turns,  # poke-env only exposes first_turn, which can't tell turn 2 from 9
+        active_turns=getattr(p, "_active_turns", 0),  # poke-env only exposes first_turn, which can't tell turn 2 from 9; 0 if a version drops it
         protect_counter=p.protect_counter,
     )
