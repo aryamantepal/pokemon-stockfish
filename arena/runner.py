@@ -408,9 +408,9 @@ def run_showdown_tournament(
                 "battle_id": battle.battle_tag,
                 "score": 1.0 if battle.won else 0.0 if battle.lost else 0.5,
                 "turns": battle.turn,
-                "clocks": [dict(adapter.timed.battle_clocks.get(battle.battle_tag, new_battle_clock()))
+                "clocks": [adapter.timed.pop_battle_clock(battle.battle_tag)
                            for adapter in adapters],
-                "protocol": ["|".join(parts) for parts in battle._replay_data],
+                "protocol": ["|".join(parts) for parts in getattr(battle, "_replay_data", ())],
             })
 
     async def _play_all() -> int:

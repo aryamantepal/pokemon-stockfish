@@ -3,6 +3,9 @@ from __future__ import annotations
 
 import argparse
 import csv
+from collections import defaultdict
+from contextlib import ExitStack
+import socket
 import itertools
 import json
 import math
@@ -25,12 +28,19 @@ def fit_ratings(names, games):
     """
     index = {name: i for i, name in enumerate(names)}
     x = np.zeros(len(names))
+    def objective(values):
+        result = float(values @ values) / 2
+        for game in games:
+            delta = values[index[game['a']]] - values[index[game['b']]]
+            result += float(np.logaddexp(0, delta)) - game['score'] * delta
+        return result
+
     for _ in range(100):
         gradient = -x.copy()
         information = np.eye(len(names))
         for game in games:
             i, j = index[game['a']], index[game['b']]
-            p = 1 / (1 + math.exp(-float(x[i] - x[j])))
+            p = 1 / (1 + math.exp(float(np.clip(x[j] - x[i], -700, 700))))
             gradient[i] += game['score'] - p
             gradient[j] -= game['score'] - p
             v = p * (1 - p)
@@ -39,9 +49,17 @@ def fit_ratings(names, games):
             information[i, j] -= v
             information[j, i] -= v
         step = np.linalg.solve(information, gradient)
-        x += step
-        if np.max(np.abs(step)) < 1e-9:
+        if np.max(np.abs(step)) < 1e-8:
             break
+        scale = 1.0
+        current = objective(x)
+        while objective(x + scale * step) > current:
+            scale /= 2
+            if scale < 1e-10:
+                raise RuntimeError('Bradley–Terry line search failed')
+        x += scale * step
+    else:
+        raise RuntimeError('Bradley–Terry fit did not converge')
     return dict(zip(names, 1000 + (x - x.mean()) * 400 / math.log(10)))
 
 
@@ -54,27 +72,29 @@ def wilson(wins, count):
     return f'{100*p:.1f}% [{100*(center-radius):.1f}, {100*(center+radius):.1f}] (n={count})'
 
 
-def report(names, games, metadata):
-    training = [g for g in games if g['split'] == 'fit']
-    ratings = fit_ratings(names, training)
+def report(names, games, metadata, ratings=None):
+    if ratings is None:
+        ratings = fit_ratings(names, [g for g in games if g['split'] == 'fit'])
+    grouped = defaultdict(list)
+    for game in games:
+        grouped[(game['split'], frozenset((game['a'], game['b'])))].append(game)
     lines = ['# internal-cross-eval', '', 'Internal pool ratings, not official Showdown ladder Elo or human percentiles.',
              'Bradley–Terry full-history MAP; unit Gaussian prior; mean 1000. Draws count as half wins in the fit.',
              'Win rates below count only wins; brackets are 95% Wilson intervals.', '',
              '```json', json.dumps(metadata, indent=2), '```', '', '| Agent | Internal rating |', '|---|---|']
     lines += [f'| {n} | {ratings[n]:.1f} |' for n in names]
     for split in ('fit', 'held-out'):
-        subset = [g for g in games if g['split'] == split]
         lines += ['', f'## {split} win-rate matrix', '', '| Row vs column | ' + ' | '.join(names) + ' |', '|---|' + '---|'*len(names)]
         for a in names:
             cells = []
             for b in names:
-                selected = [g for g in subset if {g['a'], g['b']} == {a, b}]
+                selected = grouped[(split, frozenset((a, b)))]
                 wins = sum(g['score'] == (1 if g['a'] == a else 0) for g in selected)
                 cells.append('—' if a == b else wilson(wins, len(selected)))
             lines.append('| ' + a + ' | ' + ' | '.join(cells) + ' |')
     lines += ['', '## Held-out calibration', '', '| Pair | Frozen predicted score | Observed score | Games |', '|---|---|---|---|']
     for a, b in itertools.combinations(names, 2):
-        held = [g for g in games if g['split'] == 'held-out' and {g['a'], g['b']} == {a, b}]
+        held = grouped[('held-out', frozenset((a, b)))]
         if held:
             expected = 1 / (1 + 10 ** ((ratings[b] - ratings[a]) / 400))
             actual = sum(g['score'] if g['a'] == a else 1 - g['score'] for g in held) / len(held)
@@ -96,54 +116,73 @@ def git_value(directory, *args):
 
 
 def main(argv=None):
+    root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--matches', type=int, default=25, help='Fit games per directed pair')
     parser.add_argument('--held-out', type=int, default=5, help='Later games per directed pair')
     parser.add_argument('--seed', type=int, default=100)
     parser.add_argument('--port', type=int, default=8000)
-    parser.add_argument('--showdown-dir', type=Path, default=Path('.showdown'))
+    parser.add_argument('--showdown-dir', type=Path, default=root / '.showdown')
     args = parser.parse_args(argv)
     if args.matches < 1 or args.held_out < 1:
         parser.error('game counts must be positive')
-    args.out.mkdir(parents=True, exist_ok=False)
     names = DEFAULT_AGENTS
-    metadata = dict(agents=names, git_sha=git_value('.', 'rev-parse', 'HEAD'),
-                    dirty=bool(git_value('.', 'status', '--porcelain')),
+    metadata = dict(agents=names, git_sha=git_value(root, 'rev-parse', 'HEAD'),
+                    dirty=bool(git_value(root, 'status', '--porcelain', '--untracked-files=no')),
                     showdown_sha=git_value(args.showdown_dir, 'rev-parse', 'HEAD'),
+                    showdown_dirty=bool(git_value(args.showdown_dir, 'status', '--porcelain', '--untracked-files=no')),
                     format='gen9randombattle', decision_seconds=0.5, watchdog_seconds=600,
                     model=None, temperature=None, token_cap=0, spend_cap_usd=0,
+                    search_engine='automatic Showdown lookahead with fast-sim fallback',
                     seed=args.seed, seed_scope='pair ordering only; Showdown teams/rolls and agent RNG are not seeded',
                     fit_per_directed_pair=args.matches, held_out_per_directed_pair=args.held_out,
                     stalled_battles=0)
-    (args.out / 'metadata.json').write_text(json.dumps(metadata, indent=2))
-    games = []
-    schedule = list(itertools.permutations(names, 2))
-    random.Random(args.seed).shuffle(schedule)
-    with (args.out / 'battles.jsonl').open('w') as output, (args.out / 'ratings.csv').open('w') as history:
-        writer = csv.writer(history)
-        writer.writerow(['fit_games', 'agent', 'internal-cross-eval'])
-        for split, count in [('fit', args.matches), ('held-out', args.held_out)]:
-            for a, b in schedule:
-                def save(game):
-                    protocol = game.pop('protocol')
-                    game.update(a=a, b=b, split=split)
-                    replay = write_replay(args.out / 'replays', game['battle_id'], protocol, a, b)
-                    game['replay'] = str(replay.relative_to(args.out))
-                    games.append(game)
-                    output.write(json.dumps(game) + '\n')
-                    output.flush()
-                stats = run_showdown_tournament(load_agent_from_path(a), load_agent_from_path(b),
-                                                matches=count, server_port=args.port, on_battle=save)
-                metadata['stalled_battles'] += stats.stalled_battles
-                training = [g for g in games if g['split'] == 'fit']
-                if split == 'fit':
-                    writer.writerows((len(training), n, r) for n, r in fit_ratings(names, training).items())
-                    history.flush()
-                (args.out / 'report.md').write_text(report(names, games, metadata))
-                (args.out / 'metadata.json').write_text(json.dumps(metadata, indent=2))
-                if stats.stalled_battles or stats.total_matches != count:
-                    raise RuntimeError('Incomplete series; partial artifacts saved, run is not complete')
+    with socket.create_connection(('localhost', args.port), timeout=5):
+        pass
+    with ExitStack() as cleanup:
+        agents = {}
+        for name in names:
+            agent = agents[name] = load_agent_from_path(name)
+            close = getattr(agent, 'close', None)
+            if close is not None:
+                cleanup.callback(close)
+        args.out.mkdir(parents=True, exist_ok=False)
+        (args.out / 'metadata.json').write_text(json.dumps(metadata, indent=2))
+        games = []
+        ratings = None
+        schedule = list(itertools.permutations(names, 2))
+        random.Random(args.seed).shuffle(schedule)
+        with (args.out / 'battles.jsonl').open('w') as output, (args.out / 'ratings.csv').open('w') as history:
+            writer = csv.writer(history)
+            writer.writerow(['fit_games', 'agent', 'internal-cross-eval'])
+            for split, count in [('fit', args.matches), ('held-out', args.held_out)]:
+                for a, b in schedule:
+                    print(f'{split}: {a} vs {b} ({count} games)', flush=True)
+
+                    def save(game):
+                        protocol = game.pop('protocol')
+                        game.update(a=a, b=b, split=split)
+                        replay = write_replay(args.out / 'replays', game['battle_id'], protocol, a, b, battle_format=metadata['format'])
+                        game['replay'] = str(replay.relative_to(args.out))
+                        games.append(game)
+                        output.write(json.dumps(game) + '\n')
+                        output.flush()
+                    stats = run_showdown_tournament(agents[a], agents[b],
+                                                    matches=count, server_port=args.port, on_battle=save,
+                                                    battle_format=metadata['format'],
+                                                    timeout_seconds=metadata['decision_seconds'],
+                                                    battle_timeout_seconds=metadata['watchdog_seconds'])
+                    metadata['stalled_battles'] += stats.stalled_battles
+                    training = [g for g in games if g['split'] == 'fit']
+                    if split == 'fit':
+                        ratings = fit_ratings(names, training)
+                        writer.writerows((len(training), n, r) for n, r in ratings.items())
+                        history.flush()
+                    (args.out / 'report.md').write_text(report(names, games, metadata, ratings))
+                    (args.out / 'metadata.json').write_text(json.dumps(metadata, indent=2))
+                    if stats.stalled_battles or stats.total_matches != count:
+                        raise RuntimeError('Incomplete series; partial artifacts saved, run is not complete')
 
 
 if __name__ == '__main__':
