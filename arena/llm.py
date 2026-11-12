@@ -196,10 +196,13 @@ class DailyBudget:
             self._roll()
             self._usd += usd
             self._tokens += tokens
-            self.path.parent.mkdir(parents=True, exist_ok=True)
-            tmp = self.path.with_name(self.path.name + ".tmp")
-            tmp.write_text(json.dumps({"date": self._day, "usd": self._usd, "tokens": self._tokens}), encoding="utf-8")
-            os.replace(tmp, self.path)
+            try:
+                self.path.parent.mkdir(parents=True, exist_ok=True)
+                tmp = self.path.with_name(self.path.name + ".tmp")
+                tmp.write_text(json.dumps({"date": self._day, "usd": self._usd, "tokens": self._tokens}), encoding="utf-8")
+                os.replace(tmp, self.path)
+            except OSError as e:  # the count stays in memory; a paid reply must not turn into a crash
+                logger.error("Couldn't save the LLM budget in %s: %s", self.path, e)
 
 
 @dataclass(frozen=True)

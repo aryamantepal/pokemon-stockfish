@@ -114,13 +114,13 @@ function isProofToken(token) {
 }
 
 // The remote agent a name belongs to: its own id, or the id with digits stripped,
-// the same reading isReserved gives to a numbered copy.
-function remoteIdFor(name, secrets) {
+// the same reading isReserved gives to a numbered copy. ids is a Set or Map of agent ids.
+function remoteIdFor(name, ids) {
 	const id = toId(name);
 	if (!id) return null;
-	if (secrets.has(id)) return id;
+	if (ids.has(id)) return id;
 	const base = id.replace(/[0-9]+$/, '');
-	return base !== id && secrets.has(base) ? base : null;
+	return base !== id && ids.has(base) ? base : null;
 }
 
 // Does this token prove the holder of the name's secret? A name without a secret
@@ -251,11 +251,7 @@ class Guard {
 	}
 	// The declared remote agent this name is (Name or Name2), whether or not it has a secret.
 	remoteAgent(name) {
-		const id = toId(name);
-		if (!id) return null;
-		if (this.remote.has(id)) return id;
-		const base = id.replace(/[0-9]+$/, '');
-		return base !== id && this.remote.has(base) ? base : null;
+		return remoteIdFor(name, this.remote);
 	}
 	// openCount is how many connections from this IP are already open.
 	// Every remote attempt counts toward the new-connection window, including

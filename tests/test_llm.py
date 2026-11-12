@@ -150,6 +150,15 @@ def test_budget_defaults_and_overrides_come_from_the_environment(tmp_path):
         llm.DailyBudget.from_env(tmp_path / "c.json", {"ARENA_LLM_DAILY_USD": "-1"})
 
 
+def test_an_unwritable_budget_file_does_not_crash_a_paid_call(tmp_path):
+    blocker = tmp_path / "file"
+    blocker.write_text("")
+    budget = llm.DailyBudget(blocker / "budget.json", max_usd=1.0, max_tokens=0)  # its parent is a file
+    c = client(tmp_path, FakeTransport(reply(prompt=1_000_000, completion=0)), budget=budget)
+    assert c.chat([]).text == "ok"
+    assert budget.spent_usd == pytest.approx(0.30)
+
+
 def test_a_broken_budget_file_counts_as_a_fresh_day(tmp_path):
     path = tmp_path / "b.json"
     path.write_text("not json")

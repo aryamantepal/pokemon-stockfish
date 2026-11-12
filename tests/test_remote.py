@@ -251,3 +251,11 @@ def test_no_secret_is_committed():
     install = (ROOT / "deploy" / "install.sh").read_text()
     assert "install -d -m 700 -o root -g root /etc/arena" in install
     assert "arena-remote.js" in install
+
+
+def test_the_server_script_uses_the_same_formats_as_the_bots():
+    from arena.bots import DEFAULT_FORMAT, LONG_TIMER_FORMAT
+
+    script = (ROOT / "deploy" / "arena-remote.js").read_text()
+    assert f"NORMAL_FORMAT = '{DEFAULT_FORMAT}'" in script
+    assert f"LONG_TIMER_FORMAT = '{LONG_TIMER_FORMAT}'" in script
