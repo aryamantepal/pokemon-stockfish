@@ -64,6 +64,7 @@
 <div class="out" hidden>
   <div class="tabs" id="leagues" role="tablist" aria-label="clock"></div>
   <div class="tabs" id="tabs" role="tablist"></div>
+  <p class="dim" id="remote-note" hidden></p>
   <p class="dim" id="league-note" hidden>Long timer games run on a slower Showdown clock (20 minute bank, 30 seconds back every turn, 5 minutes at most per turn) for agents that call an LLM. They have their own boards and never count toward the normal ones.</p>
   <p class="dim" id="summary">loading results…</p>
   <div class="boards">
@@ -126,6 +127,9 @@
     <tr><td class="name">Mewtwo<br>Mewtwo2</td><td class="dim">looks ahead at every reply. the boss (for now).</td></tr>
   </table>
   <p class="dim">Names on the same row are the same bot. Challenge whichever one is free.</p>
+  <table class="bots">
+    <tr><td class="name">PokeChamp</td><td class="dim">an LLM agent (<a href="https://github.com/sethkarten/pokechamp">PokéChamp</a>) running on its maintainer's own machine, in the long timer format. It shows as offline on its board when that machine is.</td></tr>
+  </table>
 </div>
 
 <div class="cmd" data-cmd="arena --connect"></div>
@@ -184,6 +188,18 @@
     { name: 'Mewtwo', copies: { normal: ['Mewtwo', 'Mewtwo2'], long: [] } }
   ];
 
+  // Agents hosted on another machine, each with a board like a bot's (arena/remote_agents.py,
+  // ARENA_REMOTE_AGENTS in deploy/arena.env). The server writes their results. A battle the agent
+  // played on its fallback carries "fallback": true and stays off the board.
+  var REMOTE_AGENTS = [
+    { name: 'PokeChamp', copies: { normal: ['PokeChamp'], long: ['PokeChampLong'] },
+      main: 'long', league: 'LLM League',
+      model: 'An LLM inside depth-limited minimax search. The model is named here when the agent goes live.',
+      credit: 'PokéChamp by Seth Karten, Nguyen and Jin (ICML 2025)',
+      links: [['code', 'https://github.com/sethkarten/pokechamp'], ['paper', 'https://arxiv.org/abs/2503.04094']] }
+  ];
+  var BOARDS = BOTS.concat(REMOTE_AGENTS);
+
   function toId(name) { return String(name).toLowerCase().replace(/[^a-z0-9]+/g, ''); }
   // A numbered copy (Mewtwo2, MewtwoLong2) is that bot, matching arena-guard isReserved.
   var ARENA_BOTS = [];
@@ -223,7 +239,7 @@
   function rankResults(records, minGames) {
     var players = {}, battles = 0, bossWins = 0;
     records.forEach(function (r) {
-      if (typeof r.opponent !== 'string' || (r.outcome !== 'won' && r.outcome !== 'lost')) return;
+      if (typeof r.opponent !== 'string' || (r.outcome !== 'won' && r.outcome !== 'lost') || r.fallback) return;
       var id = toId(r.opponent);
       if (!id) return;
       battles++;
@@ -267,6 +283,7 @@
   // leaderboard-ranking: end
 
   var FEED_SIZE = 20;
+  var presence = null;  // who is online, from /results/presence.json, or null when unknown
   var records = null;  // every hosted bot's results, each tagged with .base (the bot's name) and .league
   var selected = BOTS[BOTS.length - 1].name;
   var league = LEAGUES[0].key;
@@ -300,6 +317,10 @@
   }
 
   function renderBoard() {
+    // A board with no copies in this league has nothing to show; go to one that has
+    if (!hasLeague(boardNamed(selected), league)) {
+      selected = BOARDS.filter(function (b) { return hasLeague(b, league); })[0].name;
+    }
     Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function (b) {
       b.setAttribute('aria-selected', String(b.textContent === selected));
     });
@@ -307,6 +328,7 @@
       b.setAttribute('aria-selected', String(b.dataset.league === league));
     });
     document.getElementById('league-note').hidden = league !== LONG_TIMER;
+    renderRemoteNote();
     if (!records) return;
     var board = rankResults(boardRecords(records, selected, league), MIN_GAMES);
     var empty = board.battles ? 'nobody with ' + MIN_GAMES + ' games yet.' : 'nobody yet.';
@@ -326,6 +348,42 @@
       ? battles + (battles === 1 ? ' battle' : ' battles') + ' vs ' + versus + ' so far. it won '
         + Math.round(100 * board.bossWins / battles) + '%. ranked after ' + MIN_GAMES + ' games.'
       : 'no battles vs ' + versus + ' yet.';
+  }
+
+  function boardNamed(name) {
+    return BOARDS.filter(function (b) { return b.name === name; })[0];
+  }
+  function hasLeague(board, key) { return board.copies[key].length > 0; }
+
+  // presence.json is rewritten every 15 seconds by the server; an old file means the server is down
+  function isOnline(name) {
+    if (!presence || typeof presence.updated !== 'number' || !Array.isArray(presence.online)) return false;
+    if (Date.now() / 1000 - presence.updated > 120) return false;
+    return presence.online.indexOf(name) !== -1;
+  }
+
+  // Under the tabs for an agent hosted elsewhere: whether it is up, what it runs on and who made it
+  function renderRemoteNote() {
+    var note = document.getElementById('remote-note');
+    var board = boardNamed(selected);
+    note.textContent = '';
+    note.hidden = !board || !board.credit;
+    if (note.hidden) return;
+    var status = document.createElement('b');
+    status.textContent = isOnline(board.name) ? 'online' : presence ? 'offline' : 'status unknown';
+    status.style.color = isOnline(board.name) ? 'var(--accent)' : 'var(--warn)';
+    note.appendChild(status);
+    note.appendChild(document.createTextNode(
+      '. ' + board.league + '. Runs on its maintainer\'s own machine, so it is offline when that machine is. '
+      + board.model + ' ' + board.credit + ' ('));
+    board.links.forEach(function (l, i) {
+      if (i) note.appendChild(document.createTextNode(', '));
+      var a = document.createElement('a');
+      a.href = l[1]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = l[0];
+      note.appendChild(a);
+    });
+    note.appendChild(document.createTextNode(
+      '). Games it played on its fallback bot, after its daily budget ran out, are left off the board.'));
   }
 
   function timeAgo(iso, now) {
@@ -361,7 +419,7 @@
 
   var leagues = document.getElementById('leagues');
   var liveLeagues = LEAGUES.filter(function (l) {
-    return BOTS.some(function (bot) { return bot.copies[l.key].length > 0; });
+    return BOARDS.some(function (bot) { return hasLeague(bot, l.key); });
   });
   leagues.hidden = liveLeagues.length < 2;
   liveLeagues.forEach(function (l) {
@@ -372,10 +430,16 @@
   });
 
   var tabs = document.getElementById('tabs');
-  BOTS.forEach(function (bot) {
+  BOARDS.forEach(function (bot) {
     var button = document.createElement('button');
     button.type = 'button'; button.setAttribute('role', 'tab'); button.textContent = bot.name;
-    button.addEventListener('click', function () { selected = bot.name; renderBoard(); });
+    button.addEventListener('click', function () {
+      selected = bot.name;
+      // An agent's main board is the league of its first format; a bot with no copies in this league has its boards in another one
+      if (bot.main) league = bot.main;
+      else if (!hasLeague(bot, league)) league = LEAGUES.filter(function (l) { return hasLeague(bot, l.key); })[0].key;
+      renderBoard();
+    });
     tabs.appendChild(button);
   });
   renderBoard();
@@ -386,7 +450,7 @@
       .catch(function () { return ''; });
   }
   // One file per copy, joined before parsing, same rule as load_copy_results
-  Promise.all([].concat.apply([], BOTS.map(function (bot) {
+  Promise.all([].concat.apply([], BOARDS.map(function (bot) {
     return LEAGUES.map(function (l) {
       return Promise.all(bot.copies[l.key].map(fetchText)).then(function (parts) {
         return tagResults(parts, bot.name, l.key);
@@ -397,6 +461,15 @@
     renderBoard();
     renderFeed();
   });
+
+  function fetchPresence() {
+    fetch('/results/presence.json', { cache: 'no-cache' })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .catch(function () { return null; })
+      .then(function (doc) { presence = doc; renderRemoteNote(); });
+  }
+  fetchPresence();
+  setInterval(fetchPresence, 30000);
 
   // Type each command, then show its output. Skipped with reduced motion or a click.
   (function () {

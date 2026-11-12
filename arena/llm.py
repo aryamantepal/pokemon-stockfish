@@ -1,0 +1,535 @@
+"""Plumbing for an agent that calls an LLM on every move (PokéChamp, PokéLLMon, ...).
+
+An agent author gets four things:
+
+* ``LLMClient``: one OpenAI-compatible ``chat`` call, configured from environment variables
+  (``NVIDIA_API_KEY``, ``DEEPSEEK_API_KEY``, ``MISTRAL_API_KEY``, local Ollama), that prices each
+  call from ``PRICES`` and writes a per-battle JSONL log of prompts, responses, latency, tokens
+  and cost.
+* ``DailyBudget``: a token and dollar cap per day (``ARENA_LLM_DAILY_USD``, default $2, and
+  ``ARENA_LLM_DAILY_TOKENS``). Free-tier models cost $0, so the token cap is what limits them.
+  ``chat`` raises ``BudgetExhausted`` once the day's cap is reached. It is saved to disk, so
+  restarting the agent does not reset it.
+* ``LLMAgent``: a ``BaseAgent`` whose ``decide`` uses the client. When the budget is gone or a call
+  fails, it plays the fallback agent (``HeuristicBot``) instead and sets ``fallback_used``.
+  ``arena.remote`` tells the Arena server about that, and the server leaves those battles off the
+  agent's board (``"fallback": true`` in its result line).
+* Optional Langfuse tracing (``LANGFUSE_PUBLIC_KEY``, ``LANGFUSE_SECRET_KEY``, ``LANGFUSE_HOST``).
+  With any of them unset nothing is sent.
+
+Nothing here runs a model on the Arena server. The calls come from the agent's own machine.
+"""
+
+from __future__ import annotations
+
+import base64
+import json
+import logging
+import os
+import queue
+import re
+import threading
+import time
+import urllib.error
+import urllib.request
+import uuid
+from dataclasses import dataclass
+from datetime import date, datetime, timezone
+from pathlib import Path
+from typing import Any, Callable, Mapping, Optional, Sequence
+
+from pkmn_engine.action import Action
+from pkmn_engine.agent import BaseAgent
+from pkmn_engine.state import BattleState
+
+logger = logging.getLogger(__name__)
+
+DEFAULT_DAILY_USD = 2.0
+DEFAULT_DAILY_TOKENS = 2_000_000
+DEFAULT_LOG_DIR = "logs/llm"
+
+
+class LLMError(Exception):
+    """A call that didn't produce an answer. The agent plays its fallback for that decision."""
+
+
+class BudgetExhausted(LLMError):
+    """The day's token or dollar budget is used up."""
+
+
+class LLMConfigError(ValueError):
+    """Missing key, unknown provider or a model with no price. Raised at start-up, not mid-battle."""
+
+
+@dataclass(frozen=True)
+class Provider:
+    name: str
+    key_variable: Optional[str]  # None: no key needed (local Ollama)
+    url_variable: str
+    default_url: str
+    free_tier: bool  # prices are $0 for every model; the token cap is what limits it
+
+
+PROVIDERS: dict[str, Provider] = {
+    "nvidia": Provider("nvidia", "NVIDIA_API_KEY", "NVIDIA_BASE_URL", "https://integrate.api.nvidia.com/v1", True),
+    "deepseek": Provider("deepseek", "DEEPSEEK_API_KEY", "DEEPSEEK_BASE_URL", "https://api.deepseek.com", False),
+    "mistral": Provider("mistral", "MISTRAL_API_KEY", "MISTRAL_BASE_URL", "https://api.mistral.ai/v1", False),
+    "ollama": Provider("ollama", None, "OLLAMA_BASE_URL", "http://localhost:11434/v1", True),
+}
+
+
+@dataclass(frozen=True)
+class Price:
+    """US dollars per million tokens."""
+
+    input_per_m: float
+    output_per_m: float
+
+    def cost(self, prompt_tokens: int, completion_tokens: int) -> float:
+        return (prompt_tokens * self.input_per_m + completion_tokens * self.output_per_m) / 1_000_000
+
+
+FREE = Price(0.0, 0.0)
+
+# Paid models, rounded up from the providers' public price lists (not checked live; verify
+# before relying on the dollar cap, and pass ``price=`` to ``LLMClient`` for anything else).
+# A paid model that isn't listed here and has no ``price=`` is refused, so the cap can't be
+# bypassed by a model that costs more than $0.
+PRICES: dict[tuple[str, str], Price] = {
+    ("deepseek", "deepseek-chat"): Price(0.30, 1.10),
+    ("deepseek", "deepseek-reasoner"): Price(0.60, 2.50),
+    ("mistral", "mistral-small-latest"): Price(0.20, 0.60),
+    ("mistral", "mistral-medium-latest"): Price(0.50, 2.50),
+    ("mistral", "mistral-large-latest"): Price(2.00, 6.00),
+}
+
+
+def price_for(provider: str, model: str) -> Price:
+    """The price of ``model``; free-tier providers are $0 for any model."""
+    spec = PROVIDERS.get(provider)
+    if spec is None:
+        raise LLMConfigError(f"unknown provider {provider!r}; choose from {sorted(PROVIDERS)}")
+    if spec.free_tier:
+        return FREE
+    try:
+        return PRICES[(provider, model)]
+    except KeyError:
+        raise LLMConfigError(
+            f"no price for {provider} model {model!r} in arena.llm.PRICES; add it or pass price= so the dollar cap works"
+        ) from None
+
+
+def _env_number(env: Mapping[str, str], name: str, default: float) -> float:
+    raw = env.get(name, "").strip()
+    if not raw:
+        return default
+    try:
+        value = float(raw)
+    except ValueError:
+        raise LLMConfigError(f"{name} must be a number, got {raw!r}") from None
+    if value < 0:
+        raise LLMConfigError(f"{name} must not be negative")
+    return value
+
+
+class DailyBudget:
+    """Tokens and dollars spent today, saved in ``path`` so a restart keeps the count.
+
+    A cap of 0 turns that limit off. The day is the machine's local date, and the count starts
+    again at 0 on a new one. ``chat`` checks ``exhausted()`` before a call and ``add``s after it,
+    so a call that crosses the cap finishes and the next one is refused."""
+
+    def __init__(
+        self, path: str | Path, max_usd: float = DEFAULT_DAILY_USD, max_tokens: int = DEFAULT_DAILY_TOKENS,
+        today: Callable[[], date] = date.today,
+    ):
+        self.path = Path(path)
+        self.max_usd = max_usd
+        self.max_tokens = max_tokens
+        self._today = today
+        self._lock = threading.Lock()
+        self._day = ""
+        self._usd = 0.0
+        self._tokens = 0
+        self._load()
+
+    @classmethod
+    def from_env(cls, path: str | Path, env: Optional[Mapping[str, str]] = None) -> "DailyBudget":
+        env = os.environ if env is None else env
+        return cls(
+            path,
+            max_usd=_env_number(env, "ARENA_LLM_DAILY_USD", DEFAULT_DAILY_USD),
+            max_tokens=int(_env_number(env, "ARENA_LLM_DAILY_TOKENS", DEFAULT_DAILY_TOKENS)),
+        )
+
+    def _load(self) -> None:
+        try:
+            data = json.loads(self.path.read_text(encoding="utf-8"))
+            self._day, self._usd, self._tokens = str(data["date"]), float(data["usd"]), int(data["tokens"])
+        except (OSError, ValueError, KeyError, TypeError):
+            self._day, self._usd, self._tokens = "", 0.0, 0
+
+    def _roll(self) -> None:
+        day = self._today().isoformat()
+        if day != self._day:
+            self._day, self._usd, self._tokens = day, 0.0, 0
+
+    @property
+    def spent_usd(self) -> float:
+        with self._lock:
+            self._roll()
+            return self._usd
+
+    @property
+    def spent_tokens(self) -> int:
+        with self._lock:
+            self._roll()
+            return self._tokens
+
+    def exhausted(self) -> bool:
+        with self._lock:
+            self._roll()
+            return (self.max_usd > 0 and self._usd >= self.max_usd) or (self.max_tokens > 0 and self._tokens >= self.max_tokens)
+
+    def add(self, usd: float, tokens: int) -> None:
+        with self._lock:
+            self._roll()
+            self._usd += usd
+            self._tokens += tokens
+            try:
+                self.path.parent.mkdir(parents=True, exist_ok=True)
+                tmp = self.path.with_name(self.path.name + ".tmp")
+                tmp.write_text(json.dumps({"date": self._day, "usd": self._usd, "tokens": self._tokens}), encoding="utf-8")
+                os.replace(tmp, self.path)
+            except OSError as e:  # the count stays in memory; a paid reply must not turn into a crash
+                logger.error("Couldn't save the LLM budget in %s: %s", self.path, e)
+
+
+@dataclass(frozen=True)
+class ChatResult:
+    text: str
+    prompt_tokens: int
+    completion_tokens: int
+    cost_usd: float
+    latency_ms: float
+    model: str
+
+
+Transport = Callable[[str, Mapping[str, str], dict, float], dict]
+
+
+class TransientError(LLMError):
+    """A 429, a 5xx or a timeout: worth one more try."""
+
+
+def urllib_transport(url: str, headers: Mapping[str, str], payload: dict, timeout: float) -> dict:
+    """POSTs JSON and returns the decoded JSON reply. Raises ``LLMError``; the message never holds a header."""
+    request = urllib.request.Request(url, data=json.dumps(payload).encode(), headers=dict(headers), method="POST")
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", "replace")[:300]
+        error = TransientError if e.code == 429 or e.code >= 500 else LLMError
+        raise error(f"HTTP {e.code} from {url}: {detail}") from None
+    except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+        raise TransientError(f"could not reach {url}: {e}") from None
+    except ValueError as e:
+        raise LLMError(f"{url} did not answer with JSON: {e}") from None
+
+
+class NullTracer:
+    """Tracing off. ``tracer_from_env`` returns this when the Langfuse variables aren't all set."""
+
+    enabled = False
+
+    def start_trace(self, trace_id: str, name: str, metadata: Optional[dict] = None) -> None: ...
+
+    def generation(self, trace_id: str, record: dict) -> None: ...
+
+    def flush(self, timeout: float = 5.0) -> None: ...
+
+
+class LangfuseTracer:
+    """Sends one trace per battle and one generation per call to Langfuse's ingestion API.
+
+    Sending happens on a background thread and never raises into the agent. A failed send is
+    dropped with a debug log line."""
+
+    enabled = True
+
+    def __init__(self, public_key: str, secret_key: str, host: str, send: Optional[Callable[[str, dict, dict], None]] = None):
+        self._url = host.rstrip("/") + "/api/public/ingestion"
+        token = base64.b64encode(f"{public_key}:{secret_key}".encode()).decode()
+        self._headers = {"Authorization": f"Basic {token}", "Content-Type": "application/json"}
+        self._send = send or self._post
+        self._queue: queue.Queue = queue.Queue()
+        self._worker: Optional[threading.Thread] = None
+
+    @staticmethod
+    def _post(url: str, headers: dict, body: dict) -> None:
+        urllib_transport(url, headers, body, 10.0)
+
+    def _enqueue(self, kind: str, body: dict) -> None:
+        event = {"id": str(uuid.uuid4()), "type": kind, "timestamp": _iso_now(), "body": body}
+        self._queue.put(event)
+        if self._worker is None or not self._worker.is_alive():
+            self._worker = threading.Thread(target=self._run, name="langfuse", daemon=True)
+            self._worker.start()
+
+    def _run(self) -> None:
+        while True:
+            event = self._queue.get()
+            try:
+                self._send(self._url, self._headers, {"batch": [event]})
+            except Exception as e:
+                logger.debug("Langfuse send failed: %s", e)
+            finally:
+                self._queue.task_done()
+
+    def start_trace(self, trace_id: str, name: str, metadata: Optional[dict] = None) -> None:
+        self._enqueue("trace-create", {"id": trace_id, "name": name, "metadata": metadata or {}})
+
+    def generation(self, trace_id: str, record: dict) -> None:
+        body = {
+            "id": str(uuid.uuid4()),
+            "traceId": trace_id,
+            "name": record.get("name", "chat"),
+            "model": record.get("model"),
+            "input": record.get("messages"),
+            "output": record.get("response"),
+            "startTime": record.get("start"),
+            "endTime": record.get("end"),
+            "usageDetails": {
+                "input": record.get("prompt_tokens", 0),
+                "output": record.get("completion_tokens", 0),
+                "total": record.get("prompt_tokens", 0) + record.get("completion_tokens", 0),
+            },
+            "costDetails": {"total": record.get("cost_usd", 0.0)},
+            "metadata": {"latency_ms": record.get("latency_ms"), **(record.get("meta") or {})},
+        }
+        if record.get("error"):
+            body["level"] = "ERROR"
+            body["statusMessage"] = record["error"]
+        self._enqueue("generation-create", body)
+
+    def flush(self, timeout: float = 5.0) -> None:
+        """Waits for queued events, up to ``timeout`` seconds."""
+        deadline = time.monotonic() + timeout
+        while self._queue.unfinished_tasks and time.monotonic() < deadline:
+            time.sleep(0.01)
+
+
+def tracer_from_env(env: Optional[Mapping[str, str]] = None) -> NullTracer | LangfuseTracer:
+    """A Langfuse tracer when ``LANGFUSE_PUBLIC_KEY``, ``LANGFUSE_SECRET_KEY`` and ``LANGFUSE_HOST`` are all set, else a no-op."""
+    env = os.environ if env is None else env
+    public, secret, host = (env.get(name, "").strip() for name in ("LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY", "LANGFUSE_HOST"))
+    if public and secret and host:
+        return LangfuseTracer(public, secret, host)
+    return NullTracer()
+
+
+def _iso_now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+
+
+_UNSAFE = re.compile(r"[^A-Za-z0-9_.-]+")
+
+
+class LLMClient:
+    """One model on one provider, with a budget, a log and optional tracing.
+
+    ``LLMClient.from_env("deepseek", "deepseek-chat", agent="PokeChamp")`` reads the key and base URL
+    from the environment. Call ``start_battle`` when a battle begins (``LLMAgent.reset`` does), so
+    the log and trace are per battle."""
+
+    def __init__(
+        self,
+        provider: str,
+        model: str,
+        agent: str,
+        env: Optional[Mapping[str, str]] = None,
+        budget: Optional[DailyBudget] = None,
+        log_dir: Optional[str | Path] = None,
+        tracer: Optional[NullTracer | LangfuseTracer] = None,
+        transport: Optional[Transport] = None,
+        price: Optional[Price] = None,
+        timeout: float = 120.0,
+        retries: int = 1,
+        sleep: Callable[[float], None] = time.sleep,
+    ):
+        env = os.environ if env is None else env
+        spec = PROVIDERS.get(provider)
+        if spec is None:
+            raise LLMConfigError(f"unknown provider {provider!r}; choose from {sorted(PROVIDERS)}")
+        self.provider, self.model, self.agent = provider, model, agent
+        self.price = price if price is not None else price_for(provider, model)
+        self._key = ""
+        if spec.key_variable:
+            self._key = env.get(spec.key_variable, "").strip()
+            if not self._key:
+                raise LLMConfigError(f"{spec.key_variable} is not set (put it in .env.local)")
+        self.base_url = (env.get(spec.url_variable, "").strip() or spec.default_url).rstrip("/")
+        self.log_dir = Path(log_dir or env.get("ARENA_LLM_LOG_DIR", "").strip() or DEFAULT_LOG_DIR)
+        self.budget = budget if budget is not None else DailyBudget.from_env(self.log_dir / f"budget-{_UNSAFE.sub('_', agent)}.json", env)
+        self.tracer = tracer if tracer is not None else tracer_from_env(env)
+        self.transport = transport or urllib_transport
+        self.timeout = timeout
+        self.retries = retries
+        self._sleep = sleep
+        self._battle: Optional[str] = None
+        self._lock = threading.Lock()
+
+    @classmethod
+    def from_env(cls, provider: str, model: str, agent: str, env: Optional[Mapping[str, str]] = None, **kwargs: Any) -> "LLMClient":
+        return cls(provider, model, agent, env=env, **kwargs)
+
+    @property
+    def budget_exhausted(self) -> bool:
+        return self.budget.exhausted()
+
+    def start_battle(self, battle_id: str) -> None:
+        """Begins a battle's log and trace."""
+        self._battle = battle_id
+        self.tracer.start_trace(battle_id, f"{self.agent} {battle_id}", {"agent": self.agent, "model": self.model})
+
+    def log_path(self, battle_id: Optional[str] = None) -> Path:
+        day = datetime.now().date().isoformat()
+        name = _UNSAFE.sub("_", battle_id or self._battle or "no-battle").lstrip(".") or "no-battle"
+        return self.log_dir / day / f"{name}.jsonl"
+
+    def chat(
+        self, messages: Sequence[Mapping[str, str]], *, max_tokens: Optional[int] = None,
+        temperature: Optional[float] = None, timeout: Optional[float] = None, meta: Optional[dict] = None,
+        **extra: Any,
+    ) -> ChatResult:
+        """One chat completion. Raises ``BudgetExhausted`` before calling when the day's cap is used up,
+        and ``LLMError`` when the provider fails. Every call is logged, failed ones too. ``meta`` goes into
+        the log line (a turn number, which search node asked). ``extra`` is passed to the API as is, e.g.
+        ``response_format``."""
+        if self.budget.exhausted():
+            raise BudgetExhausted(
+                f"daily budget used up: ${self.budget.spent_usd:.2f} of ${self.budget.max_usd:.2f}, "
+                f"{self.budget.spent_tokens} of {self.budget.max_tokens} tokens"
+            )
+        payload: dict[str, Any] = {"model": self.model, "messages": list(messages), **extra}
+        if max_tokens is not None:
+            payload["max_tokens"] = max_tokens
+        if temperature is not None:
+            payload["temperature"] = temperature
+        headers = {"Content-Type": "application/json"}
+        if self._key:
+            headers["Authorization"] = f"Bearer {self._key}"
+        url = f"{self.base_url}/chat/completions"
+
+        start_wall, started = _iso_now(), time.monotonic()
+        record: dict[str, Any] = {
+            "time": start_wall, "start": start_wall, "agent": self.agent, "provider": self.provider, "model": self.model,
+            "battle": self._battle, "messages": list(messages), "meta": meta or {},
+        }
+        try:
+            data = self._send(url, headers, payload, timeout or self.timeout)
+            text = data["choices"][0]["message"]["content"] or ""
+            usage = data.get("usage") or {}
+            prompt_tokens = int(usage.get("prompt_tokens", _estimate_tokens(json.dumps(list(messages)))))
+            completion_tokens = int(usage.get("completion_tokens", _estimate_tokens(text)))
+        except (KeyError, IndexError, TypeError, ValueError) as e:
+            record.update(response=None, error=f"unreadable reply: {e!r}")
+            self._record(record, started)
+            raise LLMError(f"{self.provider} replied in an unexpected shape: {e!r}") from None
+        except LLMError as e:
+            record.update(response=None, error=str(e))
+            self._record(record, started)
+            raise
+        cost = self.price.cost(prompt_tokens, completion_tokens)
+        self.budget.add(cost, prompt_tokens + completion_tokens)
+        record.update(response=text, prompt_tokens=prompt_tokens, completion_tokens=completion_tokens, cost_usd=cost)
+        latency = self._record(record, started)
+        return ChatResult(text, prompt_tokens, completion_tokens, cost, latency, self.model)
+
+    def _send(self, url: str, headers: Mapping[str, str], payload: dict, timeout: float) -> dict:
+        attempt = 0
+        while True:
+            try:
+                return self.transport(url, headers, payload, timeout)
+            except TransientError:
+                if attempt >= self.retries:
+                    raise
+                attempt += 1
+                self._sleep(min(2.0 * attempt, 10.0))
+
+    def _record(self, record: dict, started: float) -> float:
+        latency = (time.monotonic() - started) * 1000
+        record.update(end=_iso_now(), latency_ms=round(latency, 1))
+        record.setdefault("prompt_tokens", 0)
+        record.setdefault("completion_tokens", 0)
+        record.setdefault("cost_usd", 0.0)
+        path = self.log_path()
+        try:
+            with self._lock:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                with open(path, "a", encoding="utf-8") as f:
+                    f.write(json.dumps(record) + "\n")
+        except OSError as e:
+            logger.error("Couldn't write the LLM log %s: %s", path, e)
+        self.tracer.generation(self._battle or "no-battle", record)
+        return latency
+
+
+def _estimate_tokens(text: str) -> int:
+    return max(1, len(text) // 4)
+
+
+class LLMAgent(BaseAgent):
+    """A ``BaseAgent`` that decides with an LLM and plays a fallback when it can't.
+
+    Subclass it and write ``decide(state)``, calling ``self.llm.chat`` as often as it likes::
+
+        class PokeChampAgent(LLMAgent):
+            def __init__(self):
+                super().__init__("PokeChamp", LLMClient.from_env("deepseek", "deepseek-chat", agent="PokeChamp"))
+
+            def decide(self, state):
+                answer = self.llm.chat([{"role": "user", "content": describe(state)}], meta={"turn": state.turn_number})
+                return parse_action(answer.text, state)
+
+    A decision goes to the fallback when ``chat`` raises ``LLMError`` (budget used up, provider down)
+    or the budget is already gone. ``fallback_used`` then stays True until the next battle's ``reset``.
+    ``arena.remote`` reports it to the server, which leaves that battle off the agent's board.
+    """
+
+    def __init__(self, name: str, llm: LLMClient, fallback: Optional[BaseAgent] = None):
+        super().__init__(name)
+        self.llm = llm
+        self._fallback = fallback
+        self.fallback_used = False
+
+    @property
+    def fallback(self) -> BaseAgent:
+        if self._fallback is None:
+            from arena.runner import load_agent_from_path
+
+            self._fallback = load_agent_from_path("v0-heuristic")
+        return self._fallback
+
+    def reset(self, battle_id: str) -> None:
+        self.fallback_used = False
+        self.llm.start_battle(battle_id)
+        self.fallback.reset(battle_id)
+
+    def decide(self, state: BattleState) -> Action:
+        raise NotImplementedError
+
+    def choose_action(self, state: BattleState) -> Action:
+        if self.llm.budget_exhausted:
+            return self._play_fallback(state, "daily budget used up")
+        try:
+            return self.decide(state)
+        except LLMError as e:
+            return self._play_fallback(state, str(e))
+
+    def _play_fallback(self, state: BattleState, reason: str) -> Action:
+        if not self.fallback_used:
+            logger.warning("%s is playing its fallback for this battle: %s", self.name, reason)
+        self.fallback_used = True
+        return self.fallback.choose_action(state)

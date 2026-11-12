@@ -6,6 +6,8 @@
 // wires these functions into the server; the decisions are pure so tests can
 // run them without a server. See deploy/README.md.
 
+const crypto = require('crypto');
+
 // Same folding Showdown uses for userids: case, spaces and punctuation drop out,
 // so "Aryaman Tepal" and "aryamantepal" are one name.
 function toId(name) {
@@ -76,6 +78,61 @@ function limitsFromEnv(env) {
 	};
 }
 
+// Hosted agents that run on another machine (PokeChamp on the maintainer's Mac).
+// ARENA_REMOTE_AGENTS lists their names; each one's shared secret is in
+// ARENA_SECRET_<NAME> (deploy/README.md, "Hosting a remote agent"). A name with no
+// secret set is reserved and nobody can log in as it, not even the agent.
+const SECRET_PREFIX = 'ARENA_SECRET_';
+const MIN_SECRET_LENGTH = 32;
+const PROOF_PREFIX = 'arena:';
+
+function remoteNames(env) {
+	return new Set(parseList((env || {}).ARENA_REMOTE_AGENTS));
+}
+
+// Map of userid -> secret, for declared remote agents whose secret is long enough.
+function remoteSecrets(env) {
+	const source = env || {};
+	const secrets = new Map();
+	for (const id of remoteNames(source)) {
+		const secret = source[SECRET_PREFIX + id.toUpperCase()];
+		if (typeof secret === 'string' && secret.length >= MIN_SECRET_LENGTH) secrets.set(id, secret);
+	}
+	return secrets;
+}
+
+// What the agent sends in /trn. It is bound to this connection's challstr and to the
+// name, so a recorded login is useless on another connection and the secret itself
+// never crosses the wire. arena/remote.py computes the same value.
+function loginProof(secret, challenge, userid) {
+	return PROOF_PREFIX + crypto.createHmac('sha256', secret)
+		.update(`arena-login:${challenge}:${userid}`).digest('hex');
+}
+
+function isProofToken(token) {
+	return typeof token === 'string' && token.startsWith(PROOF_PREFIX);
+}
+
+// The remote agent a name belongs to: its own id, or the id with digits stripped,
+// the same reading isReserved gives to a numbered copy. ids is a Set or Map of agent ids.
+function remoteIdFor(name, ids) {
+	const id = toId(name);
+	if (!id) return null;
+	if (ids.has(id)) return id;
+	const base = id.replace(/[0-9]+$/, '');
+	return base !== id && ids.has(base) ? base : null;
+}
+
+// Does this token prove the holder of the name's secret? A name without a secret
+// never verifies.
+function verifyLogin(name, token, challenge, secrets) {
+	const owner = remoteIdFor(name, secrets);
+	if (!owner || !isProofToken(token) || !challenge) return false;
+	const expected = Buffer.from(loginProof(secrets.get(owner), challenge, toId(name)));
+	const given = Buffer.from(token);
+	return given.length === expected.length && crypto.timingSafeEqual(given, expected);
+}
+
 // Every bot also runs under its name plus each suffix (MewtwoLong), as in
 // VARIANTS in arena/bots.py. Digits on the end are covered by isReserved.
 function reservedSet(env) {
@@ -89,6 +146,7 @@ function reservedSet(env) {
 		parseList(source.ARENA_RESERVED_NAMES) :
 		DEFAULT_RESERVED;
 	for (const name of extra) names.add(name);
+	for (const name of remoteNames(source)) names.add(name);
 	return names;
 }
 
@@ -101,8 +159,9 @@ function isReserved(name, reserved) {
 }
 
 // '' rejects the name (Showdown then tells the user it contains a banned word).
-function filterName(name, ip, reserved) {
-	if (isLocalIp(ip)) return name;
+// proven is true when this login carried a valid secret for the name (verifyLogin).
+function filterName(name, ip, reserved, proven) {
+	if (isLocalIp(ip) || proven === true) return name;
 	return isReserved(name, reserved) ? '' : name;
 }
 
@@ -173,6 +232,8 @@ class Guard {
 	constructor(env, now) {
 		this.limits = limitsFromEnv(env);
 		this.reserved = reservedSet(env);
+		this.secrets = remoteSecrets(env);
+		this.remote = remoteNames(env);
 		this.now = now || Date.now;
 		this.newConnections = new WindowLimiter(
 			this.limits.maxNewConnections, this.limits.connectionWindowMs, this.now
@@ -182,8 +243,15 @@ class Guard {
 		);
 		this.ops = 0;
 	}
-	filterName(name, ip) {
-		return filterName(name, ip, this.reserved);
+	filterName(name, ip, proven) {
+		return filterName(name, ip, this.reserved, proven);
+	}
+	verifyLogin(name, token, challenge) {
+		return verifyLogin(name, token, challenge, this.secrets);
+	}
+	// The declared remote agent this name is (Name or Name2), whether or not it has a secret.
+	remoteAgent(name) {
+		return remoteIdFor(name, this.remote);
 	}
 	// openCount is how many connections from this IP are already open.
 	// Every remote attempt counts toward the new-connection window, including
@@ -226,10 +294,15 @@ module.exports = {
 	filterName,
 	holderIsLive,
 	isLocalIp,
+	isProofToken,
 	isReserved,
+	loginProof,
 	reclaimAddress,
 	limitsFromEnv,
 	parseList,
+	remoteNames,
+	remoteSecrets,
 	reservedSet,
 	toId,
+	verifyLogin,
 };

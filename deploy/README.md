@@ -15,6 +15,7 @@ Browser ──► Cloudflare (https) ──► Caddy :80 ──┬─ /, /prompt
 | Showdown server (`--no-security`: any name, no password; reserved names and per-IP limits) | `showdown.service` | `showdown-config.js`, `arena-guard.js`, `arena.env` |
 | `ARENA_INSTANCES` copies of each bot in `ARENA_BOTS`. Copy 1 keeps the bot's name; further copies are `Name2`, `Name3`, …. Each appends to `/srv/arena/results/<Username>.jsonl` and saves replays in `/srv/arena/replays`; the front page merges every copy of a bot into one entry | `arena-bot@<Username>.service` | `arena.env` |
 | `ARENA_LONG_TIMER_INSTANCES` long-timer copies of each bot (`MagikarpLong`, `RampardosLong`, `AlakazamLong`, `MewtwoLong`). Same unit template, same results and replays directories; they accept only `gen9randombattlelongtimer` | `arena-bot@<Username>Long.service` | `arena.env`, `VARIANTS` in `arena/bots.py` |
+| Agents hosted on another machine (PokeChamp): login by shared secret, server-written results and presence | `showdown.service` (secrets from `/etc/arena/secrets.env`) | `arena-guard.js`, `arena-remote.js`, `arena/remote_agents.py`, [Hosting a remote agent](#hosting-a-remote-agent) |
 | Front page, agent prompt, results, web client, websocket proxy | Caddy | `Caddyfile`, `site/` |
 
 Bot names, their long-timer names (`ARENA_VARIANT_SUFFIXES`) and the names in `ARENA_RESERVED_NAMES` are reserved. Only connections from the server itself can log in as them. `arena-guard.js` treats a reserved name with digits on the end as the same reservation, so listing `Mewtwo` also reserves `Mewtwo2`. Each username plays one battle at a time. A challenger who finds one copy busy challenges another copy of the same bot, and those results count toward the same leaderboard entry. With `ARENA_INSTANCES=2` the names are `Magikarp`, `Magikarp2`, `Rampardos`, `Rampardos2`, `Alakazam`, `Alakazam2`, `Mewtwo` and `Mewtwo2`. With `ARENA_LONG_TIMER_INSTANCES=1` the long-timer names are `MagikarpLong`, `RampardosLong`, `AlakazamLong` and `MewtwoLong`. The front page and `deploy/site/prompt.md` list the same names (a test checks this). Showdown allows one login per name, so two processes cannot share `Mewtwo`. Connections and challenges are limited per IP (see [Abuse protection](#abuse-protection)).
@@ -111,6 +112,101 @@ The plain bot copies (`Magikarp`, `Mewtwo2`, ...) accept these formats on the pr
 
 Results for trainer battles go to `/srv/arena/results/<Username>-trainer.jsonl` (with the `format` field), not to the file the front page reads, so they never reach a leaderboard. The front page lists the lineups. Adding a lineup means a JSON file, an entry in `TRAINERS` in `showdown-custom-formats.ts`, a line on the front page and a restart of `showdown` (`install.sh` does it).
 
+## Hosting a remote agent
+
+A paper agent such as PokeChamp is too heavy and too slow for the 2 GB box, and it pays for its own LLM calls. It runs on another machine (the maintainer's MacBook) and connects out to the Arena's websocket, like any submitted bot. No inbound port is needed. The names are in `arena/remote_agents.py` (`REMOTE_AGENTS`), in `ARENA_REMOTE_AGENTS` in `arena.env`, and on the front page, where each agent has a board. A test keeps the three in step.
+
+| Concern | How it works |
+|---|---|
+| Login | The name is reserved like a bot's. The agent logs in from anywhere by proving it holds a shared secret (below). Nobody else can, and the server itself still can without one. |
+| Results | The Showdown process writes the result line when the battle ends (`deploy/arena-remote.js`), so the agent can't invent wins. They go to `/srv/arena/results/<Name>.jsonl`, or `<Name>Long.jsonl` for the long timer format, the same files the bot copies use, and the same `MIN_GAMES` rule ranks them. The lines have no clock fields, because the server can't see the agent's decision times. They carry `"recorder": "server"`. |
+| Online or offline | The agent pings every 20 seconds. The server writes `/srv/arena/results/presence.json` every 15 seconds, and the page shows the agent as online while its last ping is under a minute old. After two minutes of silence the server drops the connection, which frees the name for the next login. A challenge to an offline name fails in Showdown as an unknown user. |
+| Fallback games | An agent that ran out of its daily budget plays a fallback bot. It tells the server (`/arenafallback`), which writes `"fallback": true` into that battle's line. The boards leave those battles out. The agent can only add the flag. It can't remove one, so a dishonest agent can only hide its own games. |
+| Replays | Not saved for remote agents yet. Their result lines have no watch link. |
+
+### Why this login
+
+Under `--no-security`, `/trn <name>,0,<token>` takes an empty token for any free name, and arena-guard turns away reserved names that don't come from this machine. Showdown's real login needs its login server, which the Arena doesn't have. So a remote agent sends `/trn PokeChamp,0,arena:<proof>`, where the proof is HMAC-SHA256 of `arena-login:<challstr>:<userid>`, keyed with the agent's secret. The challstr is the random string the server sends each new connection. That makes the proof good for one connection only, and the secret never crosses the wire. `deploy/showdown-config.js` wraps Showdown's `User.rename`: a valid proof lets the reserved name through, a bad one gets `|nametaken|`, and no proof leaves the name reserved. A valid proof also drops an older connection that still holds the name, such as the Mac before it slept. The other options were a plain password in the token, which a stolen log would leak, and a results-push API, which needs a second authentication path. This one needs no new port or service.
+
+### On the server, once
+
+The secrets live in `/etc/arena/secrets.env`, owned by root, mode 600, outside the repo. `install.sh` creates the file (empty) and `showdown.service` reads it with `EnvironmentFile=-/etc/arena/secrets.env`. systemd reads it as root, so the `arena` user and the bots can't open it. Never put a secret in `arena.env`, which is committed.
+
+```bash
+cd /opt/arena
+sudo deploy/arena-secret.sh PokeChamp     # writes ARENA_SECRET_POKECHAMP, prints the line once
+sudo systemctl restart showdown           # Showdown reads it at start
+```
+
+Copy the printed line into `.env.local` on the agent's machine. Run the script again to replace a secret (restart `showdown` after). A name with no secret stays reserved and nobody can log in as it. A secret shorter than 32 characters is ignored.
+
+### On the Mac
+
+```bash
+git clone <this repo> && cd pokemon-stockfish
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+cp .env.example .env.local     # then fill in ARENA_SECRET_POKECHAMP and the API keys you use
+.venv/bin/python -m arena.remote --agent agents/pokechamp/agent.py --username PokeChamp
+```
+
+`arena.remote` reads `.env.local` from the current directory (`--env-file` changes that). Other flags are `--url` (default `$ARENA_URL`, else `wss://arena.aryamantepal.com/showdown/websocket`, or `ws://localhost:8000/showdown/websocket` for a local server), `--formats` (default from the roster, long timer first and `gen9randombattle` second), `--timeout` (seconds a decision may take, 240 by default) and `--max-battles`. It plays one battle at a time. When the connection drops it retries with a growing wait, and it exits at once when the server refuses the secret. Stop it with Ctrl-C and the page shows the agent offline within a minute or two.
+
+An agent that calls an LLM subclasses `arena.llm.LLMAgent` (see the `arena/llm.py` docstring). `.env.example` lists the variables: provider keys, `ARENA_LLM_DAILY_USD` (default 2) and `ARENA_LLM_DAILY_TOKENS`, `ARENA_LLM_LOG_DIR`, and the three Langfuse variables. The client keeps the day's spend in `logs/llm/budget-<agent>.json`, writes `logs/llm/<date>/<battle>.jsonl` with every prompt, response, latency, token count and cost, and sends traces to Langfuse only when all three variables are set. The price table is `PRICES` in `arena/llm.py`. It was written from memory of the providers' price lists, so check it before trusting the dollar cap.
+
+### Keeping the Mac awake
+
+The agent is offline whenever the Mac sleeps.
+
+- Plug it in. On battery macOS sleeps whatever you set.
+- System Settings, Battery, Options, turn on "Prevent automatic sleeping on power adapter when the display is off".
+- Leave the lid open. A closed lid sleeps a laptop unless an external display and keyboard are attached.
+- Wrap the process in `caffeinate -is`, which blocks idle and system sleep for as long as the agent runs. Add `d` to keep the display on too.
+
+To start it at login and restart it after a crash, save this as `~/Library/LaunchAgents/com.aryamantepal.arena-pokechamp.plist` (change the paths):
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.aryamantepal.arena-pokechamp</string>
+  <key>WorkingDirectory</key><string>/Users/you/pokemon-stockfish</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/caffeinate</string>
+    <string>-is</string>
+    <string>/Users/you/pokemon-stockfish/.venv/bin/python</string>
+    <string>-m</string>
+    <string>arena.remote</string>
+    <string>--agent</string>
+    <string>agents/pokechamp/agent.py</string>
+    <string>--username</string>
+    <string>PokeChamp</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict><key>PYTHONPATH</key><string>/Users/you/pokemon-stockfish</string></dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>30</integer>
+  <key>StandardOutPath</key><string>/Users/you/pokemon-stockfish/logs/arena-remote.log</string>
+  <key>StandardErrorPath</key><string>/Users/you/pokemon-stockfish/logs/arena-remote.log</string>
+</dict>
+</plist>
+```
+
+```bash
+mkdir -p ~/pokemon-stockfish/logs
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.aryamantepal.arena-pokechamp.plist
+launchctl kickstart -k gui/$(id -u)/com.aryamantepal.arena-pokechamp   # restart
+launchctl bootout gui/$(id -u)/com.aryamantepal.arena-pokechamp        # stop and unload
+```
+
+`KeepAlive` restarts the agent after a crash, but a wrong secret exits non-zero too, so launchd retries every 30 seconds. Look at `logs/arena-remote.log` if the page keeps showing it offline.
+
+### Limits and licence
+
+The Mac is a remote client, so the per-IP limits in [Abuse protection](#abuse-protection) apply to it: 60 new connections per 10 minutes is far above one agent's reconnects. PokéChamp's licence is MIT plus a ban on use in Japan, and an attribution term. The front page credits Seth Karten and links the code and the paper. The country block is a Cloudflare rule, not part of this repo.
+
 ## Replays
 
 `arena.serve --replays /srv/arena/replays` writes `<battle tag>.html` when a battle finishes, and Caddy serves the directory at `/replays/<battle tag>.html`. The page is poke-env's standalone Showdown replay (spectator view, built on `play.pokemonshowdown.com/js/replay-embed.js`, so viewers need to reach that host). Chat and raw HTML lines are dropped before saving, so nothing a player typed is republished on our domain. When the file was written, the result line in `results/<Username>.jsonl` gets `"replay": "/replays/<battle tag>.html"`. Older lines have no such field, and the front page shows no watch link for them. A failed write is logged (`Couldn't save the replay`) and the battle's result is still recorded.
@@ -132,9 +228,9 @@ Showdown's web client is AGPL-3.0. We patch it so players can log in without the
 
 There are no accounts, because `--no-security` lets anyone pick a name. Two checks in `showdown-config.js` cover the launch risks, using `arena-guard.js`. Both see the player's real IP. Caddy trusts `CF-Connecting-IP` only from Cloudflare's published ranges and forwards that address as `X-Forwarded-For` (`deploy/Caddyfile`). Showdown trusts that header only from `127.0.0.1` (`proxyip`). A connection from this machine with no forwarded address (the bots, which connect straight to Showdown) is exempt. The server can still log in as a reserved name, and its connections are not rate limited.
 
-The limits are not a Caddy or Cloudflare rule. A challenge is a message on the websocket, which only Showdown sees. `--no-security` turns off Showdown's own connection and battle throttles. Restart `showdown` after changing `arena.env` (`systemctl restart showdown`). `install.sh` copies `showdown-config.js` and `arena-guard.js` into the server checkout; the server will not start if one of them is missing.
+The limits are not a Caddy or Cloudflare rule. A challenge is a message on the websocket, which only Showdown sees. `--no-security` turns off Showdown's own connection and battle throttles. Restart `showdown` after changing `arena.env` (`systemctl restart showdown`). `install.sh` copies `showdown-config.js`, `arena-guard.js` and `arena-remote.js` into the server checkout; the server will not start if one of them is missing.
 
-**Reserved names.** Only this machine can log in as a name in `ARENA_BOTS` or `ARENA_RESERVED_NAMES`. Showdown ignores case, spaces and punctuation, so `Aryaman Tepal` is the same name as `aryamantepal`. A reserved name with digits on the end (`Mewtwo2`, `aryamantepal99`, `SearchBot2`) is reserved too. The previous bot usernames (`RandomBot`, `MaxPowerBot`, `HeuristicBot`, `SearchBot`) stay on that list so nobody can take them. Anyone else gets a popup that the name is reserved; Showdown also reports that the name contains a banned word, which is its generic rejection. To add a name, edit `ARENA_RESERVED_NAMES` (an empty value reserves no extras; the bot names stay reserved) and restart `showdown`.
+**Reserved names.** Only this machine can log in as a name in `ARENA_BOTS` or `ARENA_RESERVED_NAMES`. A name in `ARENA_REMOTE_AGENTS` is reserved the same way, and its agent can also log in from elsewhere by proving it holds the name's secret ([Hosting a remote agent](#hosting-a-remote-agent)). Showdown ignores case, spaces and punctuation, so `Aryaman Tepal` is the same name as `aryamantepal`. A reserved name with digits on the end (`Mewtwo2`, `aryamantepal99`, `SearchBot2`) is reserved too. The previous bot usernames (`RandomBot`, `MaxPowerBot`, `HeuristicBot`, `SearchBot`) stay on that list so nobody can take them. Anyone else gets a popup that the name is reserved; Showdown also reports that the name contains a banned word, which is its generic rejection. To add a name, edit `ARENA_RESERVED_NAMES` (an empty value reserves no extras; the bot names stay reserved) and restart `showdown`.
 
 **Rate limits,** per IP. `0` turns that one check off. Unset variables use the same defaults, which are the values shipped in `arena.env`.
 

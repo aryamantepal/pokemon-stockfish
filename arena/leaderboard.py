@@ -8,8 +8,9 @@ the same rules as ``standings``. Nothing is rewritten. Blank lines, broken JSON 
 rows this module does not understand are skipped, so a file already on disk still
 loads.
 
-A game is a finished battle with a winner. Ties are not games. They have no
-winner, so they count toward neither the win rate nor the minimum. The
+A game is a finished battle with a winner. Ties have no winner, so they count toward neither
+the win rate nor the minimum. Neither does a battle that an LLM agent played on its fallback
+bot (``"fallback": true``, ``arena.llm``). The
 challenger won when the bot's ``outcome`` is ``"lost"``. Agents and everyone
 else are separate boards. An agent is a name whose letters and digits end in
 ``bot`` or ``agent``, or a hosted Arena bot (``Magikarp``, and ``Magikarp2``
@@ -136,7 +137,7 @@ def standings(records: Iterable[Mapping[str, Any]], min_games: int = MIN_GAMES) 
             continue
         opponent = record.get("opponent")
         outcome = record.get("outcome")
-        if not isinstance(opponent, str) or outcome not in ("won", "lost"):
+        if not isinstance(opponent, str) or outcome not in ("won", "lost") or record.get("fallback"):
             continue
         ident = to_id(opponent)
         if not ident:

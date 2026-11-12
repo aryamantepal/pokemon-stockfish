@@ -30,6 +30,9 @@ install -d -o arena -g arena /var/lib/arena
 # Battle results and replays, served publicly at /results/ and /replays/: kept apart from the service user's home
 install -d /srv/arena
 install -d -o arena -g arena /srv/arena/results /srv/arena/replays
+# Remote agents' secrets (deploy/arena-secret.sh adds them). Root-only; showdown.service loads the file.
+install -d -m 700 -o root -g root /etc/arena
+[ -e /etc/arena/secrets.env ] || install -m 600 -o root -g root /dev/null /etc/arena/secrets.env
 chown root:root /opt/arena
 find /opt/arena -mindepth 1 -maxdepth 1 ! -name .venv ! -name .showdown ! -name .showdown-client -exec chown -R root:root {} +
 for d in .venv .showdown .showdown-client; do install -d -o arena -g arena "$d"; done
@@ -40,6 +43,7 @@ as_arena .venv/bin/pip install --quiet -r requirements.txt
 as_arena scripts/setup_showdown.sh
 as_arena cp deploy/showdown-config.js .showdown/config/config.js
 as_arena cp deploy/arena-guard.js .showdown/config/arena-guard.js
+as_arena cp deploy/arena-remote.js .showdown/config/arena-remote.js
 as_arena scripts/setup_showdown_client.sh
 
 cp deploy/Caddyfile /etc/caddy/Caddyfile

@@ -6,6 +6,7 @@ const path = require('path');
 
 const root = path.join(__dirname, '..');
 const guardLib = require(path.join(root, 'deploy/arena-guard'));
+const remoteLib = require(path.join(root, 'deploy/arena-remote'));
 const {
 	DEFAULT_LIMITS,
 	DEFAULT_RESERVED,
@@ -13,6 +14,7 @@ const {
 	holderIsLive,
 	isLocalIp,
 	isReserved,
+	loginProof,
 	limitsFromEnv,
 	parseList,
 	reclaimAddress,
@@ -156,6 +158,185 @@ function testArenaEnvMatchesDefaults() {
 	}
 }
 
+const SECRET = '0123456789abcdef0123456789abcdef';
+const REMOTE_ENV = {
+	ARENA_BOTS: 'Mewtwo',
+	ARENA_REMOTE_AGENTS: 'PokeChamp NoSecretBot ShortBot',
+	ARENA_SECRET_POKECHAMP: SECRET,
+	ARENA_SECRET_SHORTBOT: 'too-short',
+	ARENA_SECRET_UNDECLARED: SECRET,
+};
+
+function testRemoteLoginProof() {
+	// The same value arena/remote.py computes; tests/test_remote.py pins the same vector.
+	assert.strictEqual(
+		loginProof(SECRET, 'c0ffee', 'pokechamp'),
+		'arena:44abf764f1d01ba2d14c3d87f6cda8d068b4875b9218c192f0c571efff4fc273'
+	);
+
+	const guard = createGuard(REMOTE_ENV);
+	assert.deepStrictEqual([...guard.secrets.keys()], ['pokechamp']); // short and undeclared secrets are ignored
+	for (const name of ['pokechamp', 'nosecretbot', 'shortbot']) assert.strictEqual(guard.reserved.has(name), true, name);
+	assert.strictEqual(guard.remoteAgent('PokeChamp2'), 'pokechamp');
+	assert.strictEqual(guard.remoteAgent('Pikachu'), null);
+
+	const proof = loginProof(SECRET, 'c0ffee', 'pokechamp');
+	assert.strictEqual(guard.verifyLogin('PokeChamp', proof, 'c0ffee'), true);
+	assert.strictEqual(guard.verifyLogin('Poke Champ', proof, 'c0ffee'), true); // same id
+	assert.strictEqual(guard.verifyLogin('PokeChamp2', loginProof(SECRET, 'c0ffee', 'pokechamp2'), 'c0ffee'), true);
+
+	assert.strictEqual(guard.verifyLogin('PokeChamp', proof, 'another-connection'), false); // not replayable
+	assert.strictEqual(guard.verifyLogin('PokeChamp2', proof, 'c0ffee'), false); // bound to the name
+	assert.strictEqual(guard.verifyLogin('PokeChamp', loginProof('x'.repeat(32), 'c0ffee', 'pokechamp'), 'c0ffee'), false);
+	assert.strictEqual(guard.verifyLogin('PokeChamp', '', 'c0ffee'), false);
+	assert.strictEqual(guard.verifyLogin('PokeChamp', undefined, 'c0ffee'), false);
+	assert.strictEqual(guard.verifyLogin('PokeChamp', 'arena:', 'c0ffee'), false);
+	assert.strictEqual(guard.verifyLogin('PokeChamp', proof.slice(6), 'c0ffee'), false);
+	assert.strictEqual(guard.verifyLogin('PokeChamp', proof, ''), false);
+	assert.strictEqual(guard.verifyLogin('PokeChamp', proof + 'x', 'c0ffee'), false);
+	// No usable secret for the name: nothing verifies, even a proof made with some other secret
+	assert.strictEqual(guard.verifyLogin('NoSecretBot', loginProof(SECRET, 'c0ffee', 'nosecretbot'), 'c0ffee'), false);
+	assert.strictEqual(guard.verifyLogin('ShortBot', loginProof('too-short', 'c0ffee', 'shortbot'), 'c0ffee'), false);
+	assert.strictEqual(guard.verifyLogin('Undeclared', loginProof(SECRET, 'c0ffee', 'undeclared'), 'c0ffee'), false);
+	assert.strictEqual(guard.verifyLogin('Mewtwo', loginProof(SECRET, 'c0ffee', 'mewtwo'), 'c0ffee'), false);
+
+	const remoteIp = '203.0.113.9';
+	assert.strictEqual(guard.filterName('PokeChamp', remoteIp), ''); // no proof
+	assert.strictEqual(guard.filterName('PokeChamp', remoteIp, false), '');
+	assert.strictEqual(guard.filterName('PokeChamp', remoteIp, true), 'PokeChamp');
+	assert.strictEqual(guard.filterName('PokeChamp', ''), 'PokeChamp'); // this machine, like the bots
+	assert.strictEqual(guard.filterName('Mewtwo', remoteIp), '');
+	assert.strictEqual(guard.filterName('Pikachu', remoteIp), 'Pikachu');
+	// A proof does not open a name that is not a remote agent
+	assert.strictEqual(guard.filterName('Mewtwo', remoteIp, guard.verifyLogin('Mewtwo', proof, 'c0ffee')), '');
+}
+
+function arenaEnvRemoteAgents() {
+	const env = parseArenaEnv(fs.readFileSync(path.join(root, 'deploy/arena.env'), 'utf8'));
+	assert.deepStrictEqual(parseList(env.ARENA_REMOTE_AGENTS), ['pokechamp']);
+	assert.ok(!Object.keys(env).some(key => key.startsWith('ARENA_SECRET_')), 'secrets must not be in arena.env');
+	const guard = createGuard(env);
+	assert.strictEqual(guard.reserved.has('pokechamp'), true);
+	assert.strictEqual(guard.filterName('PokeChamp', '198.51.100.8'), ''); // no secret on this server yet
+	assert.strictEqual(guard.filterName('PokeChamp2', '198.51.100.8'), '');
+	assert.strictEqual(guard.filterName('PokeChamp', '127.0.0.1'), 'PokeChamp');
+}
+
+function fakeBattle(overrides) {
+	return Object.assign({
+		roomid: 'battle-gen9randombattlelongtimer-12',
+		format: 'gen9randombattlelongtimer',
+		turn: 17,
+		players: [{id: 'ash', name: 'Ash'}, {id: 'pokechamp', name: 'PokeChamp'}],
+	}, overrides);
+}
+
+function testRemoteResults() {
+	const guard = createGuard(REMOTE_ENV);
+	const remoteAgent = id => guard.remoteAgent(id);
+	const now = Date.UTC(2026, 10, 11, 12, 30, 5);
+
+	const lost = remoteLib.resultRecords(fakeBattle(), 'ash', remoteAgent, now);
+	assert.deepStrictEqual(lost, [{agent: 'pokechamp', record: {
+		time: '2026-11-11T12:30:05+00:00', bot: 'PokeChamp', opponent: 'Ash', outcome: 'lost', turns: 17,
+		battle: 'battle-gen9randombattlelongtimer-12', format: 'gen9randombattlelongtimer', recorder: 'server',
+	}}]);
+	assert.strictEqual(remoteLib.resultRecords(fakeBattle(), 'pokechamp', remoteAgent, now)[0].record.outcome, 'won');
+	assert.strictEqual(remoteLib.resultRecords(fakeBattle(), '', remoteAgent, now)[0].record.outcome, 'tied');
+	const marked = fakeBattle({arenaFallback: new Set(['pokechamp'])});
+	assert.strictEqual(remoteLib.resultRecords(marked, 'ash', remoteAgent, now)[0].record.fallback, true);
+	// Someone else's flag does not mark this agent
+	assert.ok(!('fallback' in remoteLib.resultRecords(fakeBattle({arenaFallback: new Set(['ash'])}), 'ash', remoteAgent, now)[0].record));
+	assert.deepStrictEqual(remoteLib.resultRecords(fakeBattle({
+		players: [{id: 'ash', name: 'Ash'}, {id: 'red', name: 'Red'}],
+	}), 'ash', remoteAgent, now), []);
+
+	assert.strictEqual(remoteLib.resultsFileName('PokeChamp', 'gen9randombattle'), 'PokeChamp.jsonl');
+	assert.strictEqual(remoteLib.resultsFileName('PokeChamp', 'gen9randombattlelongtimer'), 'PokeChampLong.jsonl');
+	assert.strictEqual(remoteLib.resultsFileName('PokeChamp', 'gen9trainercynthiaplatinum'), 'PokeChamp-other.jsonl');
+	assert.strictEqual(remoteLib.resultsFileName('PokeChamp', '[Gen 9] Random Battle', '2'), 'PokeChamp2.jsonl');
+
+	const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'arena-remote-'));
+	const ctx = {guard, env: REMOTE_ENV, resultsDir: dir, now: () => now, log() {}, fs};
+	remoteLib.recordBattle(fakeBattle(), 'ash', ctx);
+	remoteLib.recordBattle(fakeBattle({format: 'gen9randombattle', roomid: 'battle-gen9randombattle-3'}), 'pokechamp', ctx);
+	remoteLib.recordBattle(fakeBattle({players: [{id: 'pokechamp2', name: 'PokeChamp2'}, {id: 'ash', name: 'Ash'}]}), 'ash', ctx);
+	assert.deepStrictEqual(fs.readdirSync(dir).sort(), ['PokeChamp.jsonl', 'PokeChampLong.jsonl', 'PokeChampLong2.jsonl']);
+	const line = JSON.parse(fs.readFileSync(path.join(dir, 'PokeChampLong.jsonl'), 'utf8').trim());
+	assert.strictEqual(line.opponent, 'Ash');
+	assert.strictEqual(JSON.parse(fs.readFileSync(path.join(dir, 'PokeChamp.jsonl'), 'utf8')).outcome, 'won');
+	// A results directory that can't be written is logged, and does not throw into Showdown
+	const logged = [];
+	remoteLib.recordBattle(fakeBattle(), 'ash', Object.assign({}, ctx, {resultsDir: path.join(dir, 'missing'), log: m => logged.push(m)}));
+	assert.strictEqual(logged.length, 1);
+	fs.rmSync(dir, {recursive: true});
+}
+
+function testPresence() {
+	const names = new Map([['pokechamp', 'PokeChamp']]);
+	const now = 1_000_000_000;
+	const seen = new Map([['pokechamp', now - 10_000]]);
+	assert.deepStrictEqual(remoteLib.presenceDoc(names, seen, () => true, now), {updated: 1_000_000, online: ['PokeChamp']});
+	assert.deepStrictEqual(remoteLib.presenceDoc(names, seen, () => false, now).online, []);
+	seen.set('pokechamp', now - remoteLib.PRESENCE_FRESH_MS - 1);
+	assert.deepStrictEqual(remoteLib.presenceDoc(names, seen, () => true, now).online, []);
+	assert.deepStrictEqual(remoteLib.presenceDoc(names, new Map(), () => true, now).online, []);
+}
+
+function testRemoteCommandsAndSweep() {
+	const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'arena-remote-'));
+	let now = Date.UTC(2026, 10, 11, 12, 0, 0);
+	const users = new Map();
+	const logged = [];
+	const ctx = {
+		guard: createGuard(REMOTE_ENV), env: REMOTE_ENV, resultsDir: dir, now: () => now, log: m => logged.push(m), fs,
+		Users: {get: id => users.get(id)},
+	};
+	const remote = remoteLib.createRemote(ctx);
+	const reply = {errors: [], errorReply(m) { this.errors.push(m); }};
+	const champ = {id: 'pokechamp', connected: true, disconnected: 0, disconnectAll() { this.disconnected++; this.connected = false; }};
+	const ash = {id: 'ash', connected: true};
+	users.set('pokechamp', champ);
+	const presence = () => JSON.parse(fs.readFileSync(path.join(dir, remoteLib.PRESENCE_FILE), 'utf8'));
+
+	remote.commands.arenaping.call(reply, '', null, ash);
+	assert.strictEqual(reply.errors.length, 1);
+	assert.strictEqual(remote.lastSeen.size, 0);
+
+	remote.sweep();
+	assert.deepStrictEqual(presence().online, []); // connected but never pinged
+	remote.commands.arenaping.call(reply, '', null, champ);
+	assert.strictEqual(reply.errors.length, 1);
+	remote.sweep();
+	assert.deepStrictEqual(presence().online, ['PokeChamp']);
+
+	// arenafallback marks the battle, only for a player in it, and only for a remote agent
+	const battle = {playerTable: {pokechamp: {}, ash: {}}};
+	remote.commands.arenafallback.call(reply, '', {battle}, ash);
+	assert.strictEqual(battle.arenaFallback, undefined);
+	remote.commands.arenafallback.call(reply, '', {battle: {playerTable: {ash: {}}}}, champ);
+	remote.commands.arenafallback.call(reply, '', null, champ);
+	assert.strictEqual(reply.errors.length, 4);
+	remote.commands.arenafallback.call(reply, '', {battle}, champ);
+	assert.deepStrictEqual([...battle.arenaFallback], ['pokechamp']);
+
+	now += remoteLib.PRESENCE_FRESH_MS + 1000; // silent for a minute: offline on the page, still connected
+	remote.sweep();
+	assert.deepStrictEqual(presence().online, []);
+	assert.strictEqual(champ.disconnected, 0);
+	now += remoteLib.STALE_MS; // silent for minutes: the server drops it and frees the name
+	remote.sweep();
+	assert.strictEqual(champ.disconnected, 1);
+	assert.ok(logged.some(m => m.includes('has not pinged')));
+	remote.sweep();
+	assert.strictEqual(champ.disconnected, 1);
+
+	// The battle-end handler records through the same context
+	remote.handlers.onBattleEnd(fakeBattle(), 'ash');
+	assert.ok(fs.existsSync(path.join(dir, 'PokeChampLong.jsonl')));
+	fs.rmSync(dir, {recursive: true});
+}
+
 function testLegitimateUseFits() {
 	// A person and one agent, same IP. Each finishes a battle every 20 seconds
 	// for the whole window (real battles are slower), and each refreshes a few
@@ -235,8 +416,12 @@ function testWindowExpires() {
 	assert.strictEqual(guard.claimConnection(ip, 0).ok, true);
 }
 
-function testShowdownWiring() {
+async function testShowdownWiring() {
 	process.env.ARENA_BOTS = 'Mewtwo';
+	process.env.ARENA_REMOTE_AGENTS = 'PokeChamp';
+	process.env.ARENA_SECRET_POKECHAMP = SECRET;
+	const resultsDir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'arena-wiring-'));
+	process.env.ARENA_RESULTS_DIR = resultsDir;
 	process.env.ARENA_RESERVED_NAMES = 'aryamantepal';
 	process.env.ARENA_MAX_CONNECTIONS = '2';
 	process.env.ARENA_MAX_NEW_CONNECTIONS = '6';
@@ -268,7 +453,20 @@ function testShowdownWiring() {
 	function socketDisconnect(worker, workerid, socketid) {
 		connections.delete(`${workerid}-${socketid}`);
 	}
-	global.Users = {connections, socketConnect, socketDisconnect};
+	const renames = [];
+	class FakeUser {
+		constructor() {
+			this.sent = [];
+		}
+		send(msg) { this.sent.push(msg); }
+		async rename(name, token, newlyRegistered, connection) {
+			// Showdown calls the namefilter before its first await
+			renames.push({name, token, filtered: config.namefilter(name, this), proven: this.arenaProven});
+			return true;
+		}
+	}
+	const originalRename = FakeUser.prototype.rename;
+	global.Users = {connections, socketConnect, socketDisconnect, User: FakeUser, users: new Map(), get: id => Users.users.get(id)};
 
 	const calls = [];
 	global.Chat = {
@@ -285,6 +483,9 @@ function testShowdownWiring() {
 
 	config.startuphook();
 	config.startuphook(); // a second call must not wrap twice and double-count
+	assert.ok(FakeUser.prototype.rename !== originalRename);
+	assert.deepStrictEqual(Object.keys(config.commands).sort(), ['arenafallback', 'arenaping']);
+	assert.strictEqual(typeof config.handlers.onBattleEnd, 'function');
 
 	const ip = '203.0.113.8';
 	const first = Users.socketConnect(null, 1, '1', ip, 'websocket');
@@ -376,9 +577,56 @@ function testShowdownWiring() {
 	assert.strictEqual(config.namefilter('Mewtwo', requester), '');
 	assert.strictEqual(botHolder.latestIp, '');
 	assert.ok(requester.popups.some(msg => msg.includes('reserved')));
+
+	// A remote agent's login: /trn PokeChamp,0,arena:<proof>
+	const remoteConnection = {challenge: 'c0ffee', ip: ip};
+	const proof = loginProof(SECRET, 'c0ffee', 'pokechamp');
+	const remoteUser = () => Object.assign(new FakeUser(), {id: 'pokechamp', latestIp: ip});
+	renames.length = 0;
+
+	let user = remoteUser();
+	assert.strictEqual(await user.rename('PokeChamp', proof, false, remoteConnection), true);
+	assert.deepStrictEqual(renames, [{name: 'PokeChamp', token: '', filtered: 'PokeChamp', proven: 'pokechamp'}]);
+	assert.strictEqual(user.arenaProven, undefined); // only while the rename runs its synchronous part
+	assert.deepStrictEqual(user.sent, []);
+	assert.strictEqual(config.namefilter('PokeChamp', user), ''); // the proof was for that one login
+
+	renames.length = 0;
+	for (const [name, token, conn] of [
+		['PokeChamp', loginProof('x'.repeat(32), 'c0ffee', 'pokechamp'), remoteConnection], // wrong secret
+		['PokeChamp', proof, {challenge: 'other', ip: ip}], // recorded login on another connection
+		['PokeChamp2', proof, remoteConnection], // proof for another name
+		['Mewtwo', loginProof(SECRET, 'c0ffee', 'mewtwo'), remoteConnection], // a bot's name
+		['Pikachu', loginProof(SECRET, 'c0ffee', 'pikachu'), remoteConnection], // not a remote agent
+	]) {
+		user = remoteUser();
+		assert.strictEqual(await user.rename(name, token, false, conn), false, name);
+		assert.ok(user.sent[0].startsWith(`|nametaken|${name}|`), name);
+	}
+	assert.deepStrictEqual(renames, []); // Showdown's own rename never ran for any of them
+
+	user = remoteUser();
+	await user.rename('PokeChamp', '', false, remoteConnection); // no secret at all
+	assert.deepStrictEqual(renames, [{name: 'PokeChamp', token: '', filtered: '', proven: undefined}]);
+	renames.length = 0;
+	user = Object.assign(new FakeUser(), {latestIp: ''}); // the bots log in from this machine
+	await user.rename('Mewtwo', '', false, {challenge: 'c0ffee', ip: ''});
+	assert.deepStrictEqual(renames, [{name: 'Mewtwo', token: '', filtered: 'Mewtwo', proven: undefined}]);
+
+	// A new login with the proof takes the name from an older live connection of the same agent
+	let dropped = 0;
+	const oldSession = {connected: true, registered: false, latestIp: '198.51.100.5', connections: [{}], disconnectAll() { dropped++; }};
+	global.Users.users = new Map([['pokechamp', oldSession]]);
+	await remoteUser().rename('PokeChamp', proof, false, remoteConnection);
+	assert.strictEqual(dropped, 1);
+	// ...but a wrong proof does not
+	await remoteUser().rename('PokeChamp', 'arena:' + '0'.repeat(64), false, remoteConnection);
+	assert.strictEqual(dropped, 1);
+
+	fs.rmSync(resultsDir, {recursive: true, force: true});
 }
 
-function main() {
+async function main() {
 	testIdsAndReserved();
 	testReclaimAddress();
 	testLocalIps();
@@ -387,13 +635,16 @@ function main() {
 	testLegitimateUseFits();
 	testFloodIsStopped();
 	testWindowExpires();
-	testShowdownWiring();
+	testRemoteLoginProof();
+	arenaEnvRemoteAgents();
+	testRemoteResults();
+	testPresence();
+	testRemoteCommandsAndSweep();
+	await testShowdownWiring();
 	console.log('arena-guard checks passed');
 }
 
-try {
-	main();
-} catch (err) {
+main().catch(err => {
 	console.error(err);
 	process.exit(1);
-}
+});

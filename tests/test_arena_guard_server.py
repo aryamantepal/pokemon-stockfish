@@ -6,24 +6,36 @@ the way Caddy passes CF-Connecting-IP.
 """
 
 import base64
+import json
 import os
+import re
 import shutil
 import signal
 import socket
 import struct
 import subprocess
+import tempfile
 import time
 from pathlib import Path
 
 import pytest
+
+from arena.remote import login_proof
 
 ROOT = Path(__file__).resolve().parents[1]
 SHOWDOWN = ROOT / ".showdown"
 
 # Tight caps so the test can cross them. The defaults that fit real play are
 # checked in tests/arena_guard_check.js.
+SECRET = "0123456789abcdef" * 4
+RESULTS_DIR = Path(tempfile.gettempdir()) / f"arena-guard-results-{os.getpid()}"
+
 SERVER_ENV = {
     "ARENA_BOTS": "Mewtwo",
+    "ARENA_REMOTE_AGENTS": "PokeChamp",
+    "ARENA_SECRET_POKECHAMP": SECRET,
+    "ARENA_RESULTS_DIR": str(RESULTS_DIR),
+    "ARENA_PRESENCE_SEC": "1",
     "ARENA_RESERVED_NAMES": "aryamantepal",
     "ARENA_MAX_CONNECTIONS": "2",
     "ARENA_MAX_NEW_CONNECTIONS": "30",
@@ -40,6 +52,7 @@ class ShowdownClient:
         self.sock = socket.create_connection(("127.0.0.1", port), timeout=10)
         self.buf = b""
         self.ready_done = False
+        self.challenge = None
         self._handshake(forwarded_for)
 
     def close(self):
@@ -165,15 +178,19 @@ def showdown_server():
     config_dir = SHOWDOWN / "config"
     config_path = config_dir / "config.js"
     guard_path = config_dir / "arena-guard.js"
+    remote_path = config_dir / "arena-remote.js"
     if not config_path.exists():
         pytest.skip("Showdown config directory is missing")
 
     backup = config_dir / "config.js.arena-guard-backup"
     had_guard = guard_path.exists()
+    had_remote = remote_path.exists()
     shutil.copy(config_path, backup)
     shutil.copy(ROOT / "deploy" / "showdown-config.js", config_path)
     shutil.copy(ROOT / "deploy" / "arena-guard.js", guard_path)
+    shutil.copy(ROOT / "deploy" / "arena-remote.js", remote_path)
 
+    RESULTS_DIR.mkdir(exist_ok=True)
     port = _free_port()
     log_path = Path("/tmp/arena-guard-showdown.log")
     log = open(log_path, "w")
@@ -203,6 +220,9 @@ def showdown_server():
             backup.unlink(missing_ok=True)
             if not had_guard and guard_path.exists():
                 guard_path.unlink()
+            if not had_remote and remote_path.exists():
+                remote_path.unlink()
+            shutil.rmtree(RESULTS_DIR, ignore_errors=True)
 
     ready = False
     deadline = time.time() + 180
@@ -237,6 +257,8 @@ def _ready(client):
         return
     text, closed = client.collect(10, until="|challstr|")
     assert not closed and "|challstr|" in text, text
+    # |challstr|<key id>|<challenge>
+    client.challenge = text.split("|challstr|", 1)[1].split("\n", 1)[0].split("|", 1)[1]
     client.ready_done = True
 
 
@@ -245,9 +267,9 @@ def _logged_in(text, name):
     return f"|updateuser| {name}|" in text or f"|updateuser|{name}|" in text
 
 
-def _login(client, name, timeout=10):
+def _login(client, name, timeout=10, token=""):
     _ready(client)
-    client.send(f"|/trn {name},0,")
+    client.send(f"|/trn {name},0,{token}")
     deadline = time.time() + timeout
     text = ""
     closed = False
@@ -430,3 +452,170 @@ def test_reserved_name_stays_reserved_after_the_bot_disconnects(showdown_server)
         assert "reserved" not in text
     finally:
         bot.close()
+
+
+def _login_as_remote(client, name, secret=SECRET):
+    _ready(client)
+    return _login(client, name, token=login_proof(secret, client.challenge, name.lower()))
+
+
+def test_remote_agent_logs_in_with_its_secret(showdown_server):
+    port = showdown_server
+    remote = ShowdownClient(port, forwarded_for="203.0.113.80")
+    try:
+        text, _closed = _login(remote, "PokeChamp")  # no secret
+        assert "reserved" in text and not _logged_in(text, "PokeChamp"), text
+
+        text, _closed = _login_as_remote(remote, "PokeChamp", secret="f" * 64)  # wrong secret
+        assert "|nametaken|" in text and not _logged_in(text, "PokeChamp"), text
+
+        # A proof recorded on another connection is useless here
+        other = ShowdownClient(port, forwarded_for="203.0.113.81")
+        try:
+            _ready(other)
+            stolen = login_proof(SECRET, other.challenge, "pokechamp")
+        finally:
+            other.close()
+        text, _closed = _login(remote, "PokeChamp", token=stolen)
+        assert "|nametaken|" in text and not _logged_in(text, "PokeChamp"), text
+
+        # The right secret only opens its own name: a bot's name stays reserved
+        text, _closed = _login_as_remote(remote, "Mewtwo")
+        assert "|nametaken|" in text and not _logged_in(text, "Mewtwo"), text
+
+        text, _closed = _login_as_remote(remote, "PokeChamp")
+        assert _logged_in(text, "PokeChamp"), text
+        assert "|nametaken|" not in text
+    finally:
+        remote.close()
+
+    # The reservation is back once it disconnects: without the secret nobody can take the name
+    time.sleep(0.4)
+    intruder = ShowdownClient(port, forwarded_for="203.0.113.82")
+    try:
+        text, _closed = _login(intruder, "PokeChamp")
+        assert "reserved" in text and not _logged_in(text, "PokeChamp"), text
+    finally:
+        intruder.close()
+
+    # This machine needs no secret, like the bots
+    local = ShowdownClient(port)
+    try:
+        text, _closed = _login(local, "PokeChamp")
+        assert _logged_in(text, "PokeChamp"), text
+    finally:
+        local.close()
+
+
+def test_remote_login_replaces_a_connection_the_server_has_not_noticed_is_gone(showdown_server):
+    port = showdown_server
+    first = ShowdownClient(port, forwarded_for="203.0.113.83")
+    second = ShowdownClient(port, forwarded_for="198.51.100.83")
+    try:
+        text, _closed = _login_as_remote(first, "PokeChamp")
+        assert _logged_in(text, "PokeChamp"), text
+        text, _closed = _login_as_remote(second, "PokeChamp")
+        assert _logged_in(text, "PokeChamp"), text
+        _text, closed = first.collect(3)
+        assert closed, "the older connection should have been dropped"
+        # Someone without the secret still can't push it out
+        intruder = ShowdownClient(port, forwarded_for="192.0.2.83")
+        try:
+            text, _closed = _login(intruder, "PokeChamp")
+            assert not _logged_in(text, "PokeChamp"), text
+        finally:
+            intruder.close()
+        _text, closed = second.collect(0.5)
+        assert not closed
+    finally:
+        first.close()
+        second.close()
+    time.sleep(0.4)
+
+
+def _presence():
+    try:
+        return json.loads((RESULTS_DIR / "presence.json").read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def _wait_for(predicate, timeout=10):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        value = predicate()
+        if value:
+            return value
+        time.sleep(0.2)
+    return predicate()
+
+
+def test_presence_follows_the_agent_pinging(showdown_server):
+    port = showdown_server
+    agent = ShowdownClient(port, forwarded_for="203.0.113.84")
+    try:
+        text, _closed = _login_as_remote(agent, "PokeChamp")
+        assert _logged_in(text, "PokeChamp"), text
+        agent.send("|/arenaping")
+        assert _wait_for(lambda: _presence().get("online") == ["PokeChamp"]), _presence()
+    finally:
+        agent.close()
+    assert _wait_for(lambda: _presence().get("online") == []), _presence()
+
+    stranger = ShowdownClient(port, forwarded_for="203.0.113.85")
+    try:
+        _login(stranger, "Ash")
+        stranger.send("|/arenaping")
+        text, _closed = stranger.collect(2)
+        assert "Only a hosted remote agent" in text, text
+    finally:
+        stranger.close()
+
+
+def _battle_room(text):
+    match = re.search(r">(battle-[a-z0-9]+-\d+)", text)
+    return match.group(1) if match else None
+
+
+def test_the_server_records_a_remote_agents_battle(showdown_server):
+    port = showdown_server
+    agent = ShowdownClient(port, forwarded_for="203.0.113.86")
+    player = ShowdownClient(port, forwarded_for="198.51.100.86")
+    try:
+        text, _closed = _login_as_remote(agent, "PokeChamp")
+        assert _logged_in(text, "PokeChamp"), text
+        text, _closed = _login(player, "Ash")
+        assert _logged_in(text, "Ash"), text
+
+        player.send("|/challenge PokeChamp, gen9randombattle")
+        deadline = time.time() + 30
+        seen = ""
+        while time.time() < deadline and "Ash" not in seen:
+            chunk, _closed = agent.collect(2, until="Ash")
+            seen += chunk
+        agent.send("|/accept ash")
+        room = None
+        battle_text = ""
+        while time.time() < deadline and room is None:
+            battle_text += agent.collect(2, until=">battle-")[0]
+            room = _battle_room(battle_text)
+        assert room, battle_text
+
+        agent.send(f"{room}|/arenafallback")  # the agent says it played on its fallback
+        player.send(f"{room}|/forfeit")
+        results = RESULTS_DIR / "PokeChamp.jsonl"
+        assert _wait_for(results.exists, 15), "no result was recorded"
+        record = json.loads(results.read_text().splitlines()[-1])
+        assert record["bot"] == "PokeChamp" and record["opponent"] == "Ash"
+        assert record["outcome"] == "won" and record["format"] == "gen9randombattle"
+        assert record["battle"] == room and record["recorder"] == "server"
+        assert record["fallback"] is True
+        assert record["time"].endswith("+00:00")
+
+        # Someone who isn't a remote agent can't mark a battle
+        player.send(f"{room}|/arenafallback")
+        text, _closed = player.collect(2)
+        assert "Only a hosted remote agent" in text, text
+    finally:
+        agent.close()
+        player.close()
