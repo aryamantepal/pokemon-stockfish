@@ -2,8 +2,9 @@ import logging
 import random
 import time
 from agents.random.agent import RandomBot
-from agents.v1_search.agent import TERA_COST_EARLY, TERA_COST_LATER, SearchBot, tera_cost
+from agents.v1_search.agent import NOOP_SWITCH_MARGIN, TERA_COST_EARLY, TERA_COST_LATER, SearchBot, tera_cost
 from arena.runner import run_tournament
+from pkmn_engine.action import Action
 from pkmn_engine.deterministic import DeterministicEngine
 from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
 
@@ -545,3 +546,30 @@ def test_lookahead_simulator_is_logged(caplog):
     with caplog.at_level(logging.INFO, logger="agents.v1_search.agent"):
         assert type(bot.engine).__name__ == "DeterministicEngine"
     assert "lookahead simulator: DeterministicEngine" in caplog.text
+
+
+def _no_op_position(bench_species, bench_types):
+    status = lambda id: MoveInfo(id=id, name=id, type="normal", base_power=0, accuracy=1.0, category="status")
+    snorlax = mon("Snorlax", ("normal",), spe=30, moves=[move("bodyslam", "normal", 85, "physical"), status("curse"), status("rest"), status("sleeptalk")])
+    ghost = mon("Gengar", ("ghost",), moves=[move("shadowball", "ghost", 80)])
+    return battle(snorlax, ghost, bench=[mon(bench_species, bench_types, moves=[move("tackle", "normal", 40, "physical")])])
+
+
+def test_when_every_move_is_a_no_op_a_close_switch_wins():
+    # Body Slam cannot hit a Ghost and the other three moves do nothing: the first listed move used to win the tie
+    state = _no_op_position("Umbreon", ("dark",))
+    assert SearchBot(engine=DeterministicEngine(seed=1)).choose_action(state).choice == "umbreon"
+
+
+def test_a_no_op_switch_must_still_be_close():
+    state = _no_op_position("Machamp", ("fighting",))  # takes a full Shadow Ball: well below passing the turn
+    assert SearchBot(engine=DeterministicEngine(seed=1)).choose_action(state).choice == "bodyslam"
+
+
+def test_the_no_op_rule_only_applies_when_every_move_ties():
+    move_a, move_b, switch = Action.create_move("a"), Action.create_move("b"), Action.create_switch("c")
+    tied = {move_a: 2.0, move_b: 2.0, switch: 2.0 - NOOP_SWITCH_MARGIN / 2}
+    assert SearchBot._pick(tied, 5) == switch
+    assert SearchBot._pick({**tied, move_b: 2.1}, 5) == move_b
+    assert SearchBot._pick({**tied, switch: 2.0 - 2 * NOOP_SWITCH_MARGIN}, 5) == move_a
+    assert SearchBot._pick({move_a: 2.0, switch: 1.9}, 5) == move_a  # a single move is no tie

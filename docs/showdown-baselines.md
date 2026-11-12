@@ -134,6 +134,38 @@ Measured 2026-11-12 with the same setup (three Showdown servers, 500 ms). Before
 
 The win rates are within noise (the standard error of a difference is about 2 points). The failed moves per battle fell by two thirds, and no Fake Out or First Impression failed in 800 battles against 21 before. The Protect failures that remain (48) include Protect used last in a turn, which always fails, and gambles the lookahead still values at one in three; the harness doesn't separate them. The one timeout was a single decision in 800 battles with six series running at once. The three Curse counts are too small to compare. In battle 11228 the lookahead did know Snorlax was at +6 and that Curse would change nothing: every move there did nothing to a Ghost, so all options scored the same and the first listed won the tie.
 
+### Why SearchBot is KO'd before it moves (#108), gen9randombattle
+
+Measured 2026-11-12. Diagnosis: 164 SearchBot vs HeuristicBot battles on a local Showdown with every decision's lookahead outcomes logged (each action against each opponent reply: chance our active faints, chance the opponent moves first, evaluation), joined to the protocol. They held 192 turns where SearchBot stayed in and fainted before moving (1.17 per battle, matching #104). Each was sorted by what the lookahead predicted for the move the opponent actually used.
+
+| Cause | Turns |
+|---|---|
+| The lookahead gave the KO under 50% against that move (44 of them a 20 to 50% risk that came true; 19 on revealed moves, 58 on unrevealed ones) | 77 |
+| It predicted a KO of 50% or more, and a switch scored better against that move, but the average over the opponent's replies preferred staying (the best switch was within 0.3 points of staying in 43 of 91 such cases, with a median gap of 0.2) | 44 |
+| It predicted a KO and staying still scored best against the actual move (the switch-ins were hit as hard) | 20 |
+| It predicted a KO and had no switch (last Pokémon or trapped) | 19 |
+| It predicted a KO from unrevealed moves; stay and switch not separable | 15 |
+| It expected to move first and did not (priority such as Sucker Punch and Bullet Punch, or a speed item) | 15 |
+| Every move scored the same (the Snorlax case in #107) | 2 |
+
+The opponent's actual move was always in the sampled sets when it was unrevealed, and the opponent was predicted faster in all but the 15 speed misses, so neither the sampled sets nor the speed estimate explain much. The KO risk is also well calibrated: staying in with a predicted 20 to 40% risk was KO'd 32% of the time (247 decisions), and 178 of the 192 KOs came from decisions where the lookahead itself saw some risk. Pokémon below half HP were KO'd before moving on 15% of stay-in turns, above half on 3%. So most of these turns are gambles the evaluation judged about even with switching, plus low-HP Pokémon with no good switch. Of the 3,832 decisions, 29 had every move scoring the same, mostly a stalemate repeated for several turns (Stealth Rock again, Rest again).
+
+I tried the one change the diagnosis points at: weighting an action's replies by exp(-(value minus its worst reply) / 0.5) in place of the 50/50 worst-case and average mix, so a harmless reply no longer dilutes a hit. Replayed on the logged positions it moved 40 of the 192 KO turns to a switch and 50 other decisions. Live, 800 battles each in three series (267, 267, 266), control (`main`) and change at the same time on each server:
+
+| SearchBot vs HeuristicBot | Win rate | KO'd before moving per battle (per 100 turns) | Voluntary switches per battle | Timeouts | Latency |
+|---|---|---|---|---|---|
+| `main` (control) | 80.8% (646/800) | 1.20 (4.90), 959 | 4.26 | 0 | 224 ms |
+| Reply-weighted average (not merged) | 76.6% (613/800) | 1.22 (5.11), 972 | 4.75 | 2 | 223 ms |
+
+It switched about half a time more per battle and the KO rate did not move, as in #104, and the win rate fell by 4.2 points (the standard error of a difference is about 2). Switching out of a hit moves the KO to the switch-in or to the next turn more often than it removes it. The change is not in `main`.
+
+What is in `main`: when every move scores exactly the same, none of them does anything, so a switch scoring within 0.75 points of staying in now wins the tie (`NOOP_SWITCH_MARGIN`). It affects under 1% of decisions. A check of 300 battles each against a concurrent control (not powered to show a difference):
+
+| SearchBot vs HeuristicBot | Win rate | KO'd before moving per battle (per 100 turns) | Voluntary switches per battle | Timeouts | Latency |
+|---|---|---|---|---|---|
+| `main` (control) | 78.7% (236/300) | 1.33 (5.65) | 4.33 | 0 | 225 ms |
+| No-op tie goes to a close switch | 81.0% (243/300) | 1.21 (5.22) | 4.40 | 0 | 225 ms |
+
 ## Reading the numbers
 
 - **These are win rates, not Elo.** A separate [internal Bradley–Terry report](../results/cross-eval-100/report.md) now fits a pinned reference pool with held-out checks; it does not replace these win rates or measure human ladder Elo.

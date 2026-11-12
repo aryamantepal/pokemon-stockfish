@@ -44,6 +44,9 @@ STICKY_WEB_COST = 0.05  # -1 Speed on the switch-in, in HP fractions
 # survival, or a clear race swing; afterwards a smaller gain is enough.
 TERA_COST_EARLY = 0.30
 TERA_COST_LATER = 0.10
+# When every move does the same thing (all of them no-ops), staying in only passes the turn,
+# and nothing changes next turn either. Then a switch within this many points of that pass wins.
+NOOP_SWITCH_MARGIN = 0.75
 # Don't start a lookahead round the timing estimate puts past this. The harness deadline
 # is 500 ms, and a round sometimes runs about twice the estimate.
 ROUND_CAP_S = 0.30
@@ -406,6 +409,15 @@ class SearchBot(BaseAgent):
 
     @staticmethod
     def _pick(values: Dict[Action, float], turn: int) -> Action:
-        """Best action, charging ``tera_cost(turn)`` for spending Terastallization."""
+        """Best action, charging ``tera_cost(turn)`` for spending Terastallization.
+
+        If every move is worth the same, none of them does anything: a switch within ``NOOP_SWITCH_MARGIN`` of that wins.
+        """
+        moves = [v for a, v in values.items() if a.is_move and not a.terastallize]
+        switches = [a for a in values if a.is_switch]
+        if len(moves) > 1 and switches and max(moves) - min(moves) < 1e-9:
+            best = max(switches, key=values.get)
+            if values[best] >= moves[0] - NOOP_SWITCH_MARGIN:
+                return best
         cost = tera_cost(turn)
         return max(values, key=lambda action: values[action] - (cost if action.terastallize else 0.0))
