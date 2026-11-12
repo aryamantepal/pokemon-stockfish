@@ -357,6 +357,7 @@ def run_showdown_tournament(
     challenger_team: Optional[str] = None,
     benchmark_team: Optional[str] = None,
     battle_timeout_seconds: float = 600.0,
+    on_battle: Optional[Callable[[dict], None]] = None,
 ) -> ArenaStatistics:
     """Runs ``matches`` battles between two agents on a Pokémon Showdown server via poke-env.
 
@@ -394,6 +395,24 @@ def run_showdown_tournament(
         )
     challenger_adapter, benchmark_adapter = adapters
 
+    recorded = set()
+
+    def record_finished() -> None:
+        if on_battle is None:
+            return
+        for battle in challenger_adapter.player.battles.values():
+            if not battle.finished or battle.battle_tag in recorded:
+                continue
+            recorded.add(battle.battle_tag)
+            on_battle({
+                "battle_id": battle.battle_tag,
+                "score": 1.0 if battle.won else 0.0 if battle.lost else 0.5,
+                "turns": battle.turn,
+                "clocks": [dict(adapter.timed.battle_clocks.get(battle.battle_tag, new_battle_clock()))
+                           for adapter in adapters],
+                "protocol": ["|".join(parts) for parts in battle._replay_data],
+            })
+
     async def _play_all() -> int:
         # One battle at a time keeps each agent's latency budget honest (no CPU contention)
         for i in range(matches):
@@ -402,7 +421,9 @@ def run_showdown_tournament(
                     challenger_adapter.player.battle_against(benchmark_adapter.player, n_battles=1),
                     timeout=battle_timeout_seconds,
                 )
+                record_finished()
             except asyncio.TimeoutError:
+                record_finished()
                 # The stuck battle still holds both players' battle slots, so stop the series
                 logger.error(
                     "Battle %d of %s vs %s exceeded %.0fs; stopping this series after %d battles.",

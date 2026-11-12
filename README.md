@@ -121,3 +121,5 @@ Test it with `python -m arena.run --challenger path/to/agent.py --benchmark v0-h
 MIT License. See [`LICENSE`](LICENSE).
 
 [`NOTICE.md`](NOTICE.md) lists third-party data, dependencies and the Pokémon trademark disclaimer. Pokémon Stockfish Arena is an unofficial, non-commercial fan project.
+
+Internal cross-evaluation: see [the reproducible local rating command](docs/cross-eval.md). Ratings are internal to the reference pool, not Showdown ladder Elo.

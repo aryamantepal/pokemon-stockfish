@@ -164,3 +164,5 @@ This section is the shared source of truth for humans and coding agents. If code
 PR [#40](https://github.com/aryamantepal/pokemon-stockfish/pull/40) (a web API on our own engine) is parked: real battles run on the Showdown server.
 
 **Adding a trainer:** add `pkmn_engine/data/bosses/<trainer>-<era>.json` (id, trainer, title, avatar, location, `source` citation, `party` with species/level/moves/items, and stat rules), make sure every species and move exists in `dex_gen9.json`, and add a test in `tests/test_bosses.py`. Moves Gen 9 removed (`past` in `dex_gen9.json`) are replaced by the closest Gen 9 move, and each replacement goes in the JSON's `substitutions` list. Regenerate the dex with `npm install --no-save @pkmn/dex@0.10.11 && node scripts/build_dex_subset.mjs`. To make the lineup battleable, add it to `TRAINERS` in `deploy/showdown-custom-formats.ts` (a test checks the list against the JSON files) and to the front page's trainer list.
+
+Internal cross-evaluation: see [the reproducible local rating command](docs/cross-eval.md). Ratings are internal to the reference pool, not Showdown ladder Elo.
