@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>gen9randombattle replay: v0-heuristic vs. random</title>
+<style>html,body{font-family:Verdana,sans-serif;font-size:10pt;margin:0;padding:0;}body{padding:12px 0;}</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+<input type="hidden" name="replayid" value="battle-gen9randombattle-12463" />
+<div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>
+<h1 style="font-weight:normal;text-align:center"><strong>gen9randombattle</strong><br />v0-heuristic vs. random</h1>
+<script type="text/plain" class="battle-log-data">|init|battle
+|title|HeuristicBot30660 vs. RandomBot30661
+|j|☆HeuristicBot30660
+|j|☆RandomBot30661
+|gametype|singles
+|player|p1|HeuristicBot30660|2|
+|player|p2|RandomBot30661|102|
+|gen|9
+|tier|[Gen 9] Random Battle
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Politoed|Politoed, L88, F|302\/302
+|switch|p2a: Bruxish|Bruxish, L85, F|100\/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|turn|1
+|
+|-terastallize|p2a: Bruxish|Dark
+|move|p2a: Bruxish|Ice Fang|p1a: Politoed
+|-resisted|p1a: Politoed
+|-damage|p1a: Politoed|259\/302
+|move|p1a: Politoed|Hydro Pump|p2a: Bruxish
+|-damage|p2a: Bruxish|0 fnt
+|faint|p2a: Bruxish
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|switch|p2a: Magcargo|Magcargo, L95, F|100\/100
+|turn|2
+|
+|-terastallize|p1a: Politoed|Water
+|move|p1a: Politoed|Hydro Pump|p2a: Magcargo|[miss]
+|-miss|p1a: Politoed|p2a: Magcargo
+|move|p2a: Magcargo|Power Gem|p1a: Politoed
+|-damage|p1a: Politoed|165\/302
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|switch|p2a: Glastrier|Glastrier, L86|100\/100
+|move|p1a: Politoed|Hydro Pump|p2a: Glastrier
+|-crit|p2a: Glastrier
+|-damage|p2a: Glastrier|0 fnt
+|faint|p2a: Glastrier
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|switch|p2a: Magcargo|Magcargo, L95, F|100\/100
+|turn|4
+|
+|move|p1a: Politoed|Hydro Pump|p2a: Magcargo
+|-supereffective|p2a: Magcargo
+|-damage|p2a: Magcargo|0 fnt
+|faint|p2a: Magcargo
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|switch|p2a: Bronzong|Bronzong, L88|100\/100
+|turn|5
+|
+|move|p1a: Politoed|Hydro Pump|p2a: Bronzong
+|-damage|p2a: Bronzong|0 fnt
+|faint|p2a: Bronzong
+|
+|-weather|none
+|upkeep
+|
+|switch|p2a: Hitmonlee|Hitmonlee, L85, M|100\/100
+|turn|6
+|
+|move|p2a: Hitmonlee|High Jump Kick|p1a: Politoed
+|-damage|p1a: Politoed|0 fnt
+|faint|p1a: Politoed
+|
+|upkeep
+|
+|switch|p1a: Lunala|Lunala, L70|308\/308
+|turn|7
+|
+|move|p2a: Hitmonlee|High Jump Kick|p1a: Lunala
+|-immune|p1a: Lunala
+|-damage|p2a: Hitmonlee|51\/100|[from] highjumpkick
+|move|p1a: Lunala|Calm Mind|p1a: Lunala
+|-boost|p1a: Lunala|spa|1
+|-boost|p1a: Lunala|spd|1
+|
+|upkeep
+|turn|8
+|
+|switch|p2a: Rayquaza|Rayquaza, L72|100\/100
+|-ability|p2a: Rayquaza|Air Lock
+|move|p1a: Lunala|Moongeist Beam|p2a: Rayquaza
+|-damage|p2a: Rayquaza|33\/100
+|
+|upkeep
+|turn|9
+|
+|move|p2a: Rayquaza|Earthquake|p1a: Lunala
+|-damage|p1a: Lunala|268\/308
+|move|p1a: Lunala|Moongeist Beam|p2a: Rayquaza
+|-damage|p2a: Rayquaza|0 fnt
+|faint|p2a: Rayquaza
+|
+|-heal|p1a: Lunala|287\/308|[from] item: Leftovers
+|upkeep
+|
+|switch|p2a: Hitmonlee|Hitmonlee, L85, M|51\/100
+|turn|10
+|
+|move|p2a: Hitmonlee|Mach Punch|p1a: Lunala
+|-immune|p1a: Lunala
+|move|p1a: Lunala|Moongeist Beam|p2a: Hitmonlee
+|-damage|p2a: Hitmonlee|0 fnt
+|faint|p2a: Hitmonlee
+|
+|win|HeuristicBot30660
+|deinit</script>
+</div>
+<script>
+let daily = Math.floor(Date.now()/1000/60/60/24);document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version'+daily+'"></'+'script>');
+</script>

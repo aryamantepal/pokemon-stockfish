@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>gen9randombattle replay: v0-heuristic vs. v1-search</title>
+<style>html,body{font-family:Verdana,sans-serif;font-size:10pt;margin:0;padding:0;}body{padding:12px 0;}</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+<input type="hidden" name="replayid" value="battle-gen9randombattle-12403" />
+<div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>
+<h1 style="font-weight:normal;text-align:center"><strong>gen9randombattle</strong><br />v0-heuristic vs. v1-search</h1>
+<script type="text/plain" class="battle-log-data">|init|battle
+|title|HeuristicBot32b10 vs. SearchBotv132b11
+|j|☆HeuristicBot32b10
+|j|☆SearchBotv132b11
+|gametype|singles
+|player|p1|HeuristicBot32b10|170|
+|player|p2|SearchBotv132b11|169|
+|gen|9
+|tier|[Gen 9] Random Battle
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Bellibolt|Bellibolt, L84, F|320\/320
+|switch|p2a: Archaludon|Archaludon, L77, M|100\/100
+|turn|1
+|
+|switch|p1a: Ceruledge|Ceruledge, L78, F|245\/245
+|move|p2a: Archaludon|Swords Dance|p2a: Archaludon
+|-boost|p2a: Archaludon|atk|2
+|
+|upkeep
+|turn|2
+|
+|move|p1a: Ceruledge|Swords Dance|p1a: Ceruledge
+|-boost|p1a: Ceruledge|atk|2
+|move|p2a: Archaludon|Earthquake|p1a: Ceruledge
+|-supereffective|p1a: Ceruledge
+|-damage|p1a: Ceruledge|0 fnt
+|faint|p1a: Ceruledge
+|
+|upkeep
+|
+|switch|p1a: Urshifu|Urshifu-Rapid-Strike, L75, M|274\/274
+|turn|3
+|
+|-terastallize|p2a: Archaludon|Ground
+|move|p1a: Urshifu|Close Combat|p2a: Archaludon
+|-damage|p2a: Archaludon|42\/100
+|-unboost|p1a: Urshifu|def|1
+|-unboost|p1a: Urshifu|spd|1
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Outrage|p1a: Urshifu
+|-damage|p1a: Urshifu|0 fnt
+|faint|p1a: Urshifu
+|
+|upkeep
+|
+|switch|p1a: Minior|Minior-Green, L79|224\/224
+|-formechange|p1a: Minior|Minior-Meteor||[from] ability: Shields Down
+|turn|4
+|
+|move|p2a: Archaludon|Outrage|p1a: Minior|[from] lockedmove
+|-damage|p1a: Minior|0 fnt
+|faint|p1a: Minior
+|
+|upkeep
+|
+|switch|p1a: Ogerpon|Ogerpon-Cornerstone, L76, F|247\/247
+|turn|5
+|
+|move|p1a: Ogerpon|Power Whip|p2a: Archaludon
+|-supereffective|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|
+|upkeep
+|
+|switch|p2a: Raging Bolt|Raging Bolt, L78|100\/100
+|turn|6
+|
+|move|p1a: Ogerpon|Swords Dance|p1a: Ogerpon
+|-boost|p1a: Ogerpon|atk|2
+|move|p2a: Raging Bolt|Draco Meteor|p1a: Ogerpon
+|-damage|p1a: Ogerpon|94\/247
+|-unboost|p2a: Raging Bolt|spa|2
+|
+|upkeep
+|turn|7
+|
+|move|p1a: Ogerpon|Superpower|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|41\/100
+|-unboost|p1a: Ogerpon|atk|1
+|-unboost|p1a: Ogerpon|def|1
+|move|p2a: Raging Bolt|Thunderbolt|p1a: Ogerpon
+|-resisted|p1a: Ogerpon
+|-damage|p1a: Ogerpon|67\/247
+|
+|-heal|p2a: Raging Bolt|47\/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|-end|p2a: Raging Bolt|Protosynthesis|[silent]
+|switch|p2a: Chimecho|Chimecho, L93, F|100\/100
+|move|p1a: Ogerpon|Superpower|p2a: Chimecho
+|-resisted|p2a: Chimecho
+|-damage|p2a: Chimecho|78\/100
+|-unboost|p1a: Ogerpon|atk|1
+|-unboost|p1a: Ogerpon|def|1
+|
+|-heal|p2a: Chimecho|84\/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|move|p1a: Ogerpon|Power Whip|p2a: Chimecho
+|-damage|p2a: Chimecho|34\/100
+|move|p2a: Chimecho|Psychic Noise|p1a: Ogerpon
+|-damage|p1a: Ogerpon|0 fnt
+|faint|p1a: Ogerpon
+|
+|-heal|p2a: Chimecho|40\/100|[from] item: Leftovers
+|upkeep
+|
+|switch|p1a: Rabsca|Rabsca, L91, F|284\/284
+|turn|10
+|
+|-terastallize|p1a: Rabsca|Steel
+|move|p2a: Chimecho|Recover|p2a: Chimecho
+|-heal|p2a: Chimecho|90\/100
+|move|p1a: Rabsca|Bug Buzz|p2a: Chimecho
+|-supereffective|p2a: Chimecho
+|-damage|p2a: Chimecho|8\/100
+|
+|-heal|p2a: Chimecho|14\/100|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|move|p2a: Chimecho|Psychic Noise|p1a: Rabsca
+|-resisted|p1a: Rabsca
+|-damage|p1a: Rabsca|242\/284
+|-start|p1a: Rabsca|move: Heal Block
+|move|p1a: Rabsca|Bug Buzz|p2a: Chimecho
+|-supereffective|p2a: Chimecho
+|-damage|p2a: Chimecho|0 fnt
+|faint|p2a: Chimecho
+|
+|upkeep
+|
+|switch|p2a: Barraskewda|Barraskewda, L81, F|100\/100
+|turn|12
+|
+|move|p2a: Barraskewda|Close Combat|p1a: Rabsca
+|-supereffective|p1a: Rabsca
+|-damage|p1a: Rabsca|0 fnt
+|-unboost|p2a: Barraskewda|def|1
+|-unboost|p2a: Barraskewda|spd|1
+|faint|p1a: Rabsca
+|
+|upkeep
+|
+|switch|p1a: Bellibolt|Bellibolt, L84, F|320\/320
+|turn|13
+|
+|switch|p2a: Raging Bolt|Raging Bolt, L78|47\/100
+|move|p1a: Bellibolt|Thunderbolt|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|39\/100
+|
+|-heal|p2a: Raging Bolt|45\/100|[from] item: Leftovers
+|upkeep
+|turn|14
+|
+|move|p2a: Raging Bolt|Draco Meteor|p1a: Bellibolt
+|-damage|p1a: Bellibolt|155\/320
+|-unboost|p2a: Raging Bolt|spa|2
+|-start|p1a: Bellibolt|Charge|Draco Meteor|[from] ability: Electromorphosis
+|move|p1a: Bellibolt|Muddy Water|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|34\/100
+|
+|-heal|p2a: Raging Bolt|40\/100|[from] item: Leftovers
+|-heal|p1a: Bellibolt|175\/320|[from] item: Leftovers
+|upkeep
+|turn|15
+|
+|move|p2a: Raging Bolt|Calm Mind|p2a: Raging Bolt
+|-boost|p2a: Raging Bolt|spa|1
+|-boost|p2a: Raging Bolt|spd|1
+|move|p1a: Bellibolt|Muddy Water|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|33\/100
+|
+|-heal|p2a: Raging Bolt|39\/100|[from] item: Leftovers
+|-heal|p1a: Bellibolt|195\/320|[from] item: Leftovers
+|upkeep
+|turn|16
+|
+|move|p2a: Raging Bolt|Draco Meteor|p1a: Bellibolt
+|-damage|p1a: Bellibolt|89\/320
+|-unboost|p2a: Raging Bolt|spa|2
+|-start|p1a: Bellibolt|Charge|Draco Meteor|[from] ability: Electromorphosis
+|move|p1a: Bellibolt|Muddy Water|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|31\/100
+|-unboost|p2a: Raging Bolt|accuracy|1
+|
+|-heal|p2a: Raging Bolt|38\/100|[from] item: Leftovers
+|-heal|p1a: Bellibolt|109\/320|[from] item: Leftovers
+|upkeep
+|turn|17
+|
+|move|p2a: Raging Bolt|Draco Meteor|p1a: Bellibolt
+|-damage|p1a: Bellibolt|43\/320
+|-unboost|p2a: Raging Bolt|spa|2
+|-start|p1a: Bellibolt|Charge|Draco Meteor|[from] ability: Electromorphosis
+|move|p1a: Bellibolt|Slack Off|p1a: Bellibolt
+|-heal|p1a: Bellibolt|203\/320
+|
+|-heal|p2a: Raging Bolt|44\/100|[from] item: Leftovers
+|-heal|p1a: Bellibolt|223\/320|[from] item: Leftovers
+|upkeep
+|turn|18
+|
+|move|p2a: Raging Bolt|Calm Mind|p2a: Raging Bolt
+|-boost|p2a: Raging Bolt|spa|1
+|-boost|p2a: Raging Bolt|spd|1
+|move|p1a: Bellibolt|Muddy Water|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|39\/100
+|
+|-heal|p2a: Raging Bolt|45\/100|[from] item: Leftovers
+|-heal|p1a: Bellibolt|243\/320|[from] item: Leftovers
+|upkeep
+|turn|19
+|
+|move|p2a: Raging Bolt|Calm Mind|p2a: Raging Bolt
+|-boost|p2a: Raging Bolt|spa|1
+|-boost|p2a: Raging Bolt|spd|1
+|move|p1a: Bellibolt|Muddy Water|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|41\/100
+|
+|-heal|p2a: Raging Bolt|47\/100|[from] item: Leftovers
+|-heal|p1a: Bellibolt|263\/320|[from] item: Leftovers
+|upkeep
+|turn|20
+|
+|move|p2a: Raging Bolt|Draco Meteor|p1a: Bellibolt
+|-damage|p1a: Bellibolt|200\/320
+|-unboost|p2a: Raging Bolt|spa|2
+|-start|p1a: Bellibolt|Charge|Draco Meteor|[from] ability: Electromorphosis
+|move|p1a: Bellibolt|Slack Off|p1a: Bellibolt
+|-heal|p1a: Bellibolt|320\/320
+|
+|-heal|p2a: Raging Bolt|53\/100|[from] item: Leftovers
+|upkeep
+|turn|21
+|
+|move|p2a: Raging Bolt|Draco Meteor|p1a: Bellibolt
+|-damage|p1a: Bellibolt|271\/320
+|-unboost|p2a: Raging Bolt|spa|1
+|-start|p1a: Bellibolt|Charge|Draco Meteor|[from] ability: Electromorphosis
+|move|p1a: Bellibolt|Slack Off|p1a: Bellibolt
+|-heal|p1a: Bellibolt|320\/320
+|
+|-heal|p2a: Raging Bolt|59\/100|[from] item: Leftovers
+|upkeep
+|turn|22
+|
+|move|p2a: Raging Bolt|Calm Mind|p2a: Raging Bolt
+|-boost|p2a: Raging Bolt|spa|1
+|-boost|p2a: Raging Bolt|spd|1
+|move|p1a: Bellibolt|Slack Off||[still]
+|-fail|p1a: Bellibolt|heal
+|
+|-heal|p2a: Raging Bolt|66\/100|[from] item: Leftovers
+|upkeep
+|turn|23
+|
+|move|p2a: Raging Bolt|Draco Meteor|p1a: Bellibolt|[miss]
+|-miss|p2a: Raging Bolt|p1a: Bellibolt
+|move|p1a: Bellibolt|Slack Off||[still]
+|-fail|p1a: Bellibolt|heal
+|
+|-heal|p2a: Raging Bolt|72\/100|[from] item: Leftovers
+|upkeep
+|turn|24
+|
+|move|p2a: Raging Bolt|Draco Meteor|p1a: Bellibolt
+|-damage|p1a: Bellibolt|271\/320
+|-unboost|p2a: Raging Bolt|spa|1
+|-start|p1a: Bellibolt|Charge|Draco Meteor|[from] ability: Electromorphosis
+|move|p1a: Bellibolt|Slack Off|p1a: Bellibolt
+|-heal|p1a: Bellibolt|320\/320
+|
+|-heal|p2a: Raging Bolt|78\/100|[from] item: Leftovers
+|upkeep
+|turn|25
+|
+|move|p2a: Raging Bolt|Calm Mind|p2a: Raging Bolt
+|-boost|p2a: Raging Bolt|spa|1
+|-boost|p2a: Raging Bolt|spd|1
+|move|p1a: Bellibolt|Slack Off||[still]
+|-fail|p1a: Bellibolt|heal
+|
+|-heal|p2a: Raging Bolt|84\/100|[from] item: Leftovers
+|upkeep
+|turn|26
+|
+|move|p2a: Raging Bolt|Calm Mind|p2a: Raging Bolt
+|-boost|p2a: Raging Bolt|spa|1
+|-boost|p2a: Raging Bolt|spd|1
+|move|p1a: Bellibolt|Slack Off||[still]
+|-fail|p1a: Bellibolt|heal
+|
+|-heal|p2a: Raging Bolt|90\/100|[from] item: Leftovers
+|upkeep
+|turn|27
+|
+|move|p2a: Raging Bolt|Calm Mind|p2a: Raging Bolt
+|-boost|p2a: Raging Bolt|spa|1
+|-boost|p2a: Raging Bolt|spd|0
+|move|p1a: Bellibolt|Muddy Water|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|87\/100
+|
+|-heal|p2a: Raging Bolt|93\/100|[from] item: Leftovers
+|upkeep
+|turn|28
+|
+|move|p2a: Raging Bolt|Calm Mind|p2a: Raging Bolt
+|-boost|p2a: Raging Bolt|spa|1
+|-boost|p2a: Raging Bolt|spd|0
+|move|p1a: Bellibolt|Muddy Water|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|91\/100
+|-unboost|p2a: Raging Bolt|accuracy|1
+|
+|-heal|p2a: Raging Bolt|97\/100|[from] item: Leftovers
+|upkeep
+|turn|29
+|
+|move|p2a: Raging Bolt|Calm Mind|p2a: Raging Bolt
+|-boost|p2a: Raging Bolt|spa|1
+|-boost|p2a: Raging Bolt|spd|0
+|move|p1a: Bellibolt|Muddy Water|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|94\/100
+|
+|-heal|p2a: Raging Bolt|99\/100|[from] item: Leftovers
+|upkeep
+|turn|30
+|
+|move|p2a: Raging Bolt|Calm Mind|p2a: Raging Bolt
+|-boost|p2a: Raging Bolt|spa|1
+|-boost|p2a: Raging Bolt|spd|0
+|move|p1a: Bellibolt|Muddy Water|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|97\/100
+|-unboost|p2a: Raging Bolt|accuracy|1
+|
+|-heal|p2a: Raging Bolt|100\/100|[from] item: Leftovers
+|upkeep
+|turn|31
+|
+|move|p2a: Raging Bolt|Calm Mind|p2a: Raging Bolt
+|-boost|p2a: Raging Bolt|spa|1
+|-boost|p2a: Raging Bolt|spd|0
+|move|p1a: Bellibolt|Muddy Water|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|97\/100
+|
+|-heal|p2a: Raging Bolt|100\/100|[from] item: Leftovers
+|upkeep
+|turn|32
+|
+|move|p2a: Raging Bolt|Thunderbolt|p1a: Bellibolt
+|-resisted|p1a: Bellibolt
+|-damage|p1a: Bellibolt|233\/320
+|-start|p1a: Bellibolt|Charge|Thunderbolt|[from] ability: Electromorphosis
+|move|p1a: Bellibolt|Muddy Water|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|98\/100
+|-unboost|p2a: Raging Bolt|accuracy|1
+|
+|-heal|p2a: Raging Bolt|100\/100|[from] item: Leftovers
+|-heal|p1a: Bellibolt|253\/320|[from] item: Leftovers
+|upkeep
+|turn|33
+|
+|move|p2a: Raging Bolt|Thunderbolt|p1a: Bellibolt
+|-resisted|p1a: Bellibolt
+|-damage|p1a: Bellibolt|163\/320
+|-start|p1a: Bellibolt|Charge|Thunderbolt|[from] ability: Electromorphosis
+|move|p1a: Bellibolt|Muddy Water|p2a: Raging Bolt|[miss]
+|-miss|p1a: Bellibolt|p2a: Raging Bolt
+|
+|-heal|p1a: Bellibolt|183\/320|[from] item: Leftovers
+|upkeep
+|turn|34
+|
+|move|p2a: Raging Bolt|Thunderbolt|p1a: Bellibolt|[miss]
+|-miss|p2a: Raging Bolt|p1a: Bellibolt
+|move|p1a: Bellibolt|Muddy Water|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|98\/100
+|
+|-heal|p2a: Raging Bolt|100\/100|[from] item: Leftovers
+|-heal|p1a: Bellibolt|203\/320|[from] item: Leftovers
+|upkeep
+|turn|35
+|
+|move|p2a: Raging Bolt|Thunderbolt|p1a: Bellibolt|[miss]
+|-miss|p2a: Raging Bolt|p1a: Bellibolt
+|move|p1a: Bellibolt|Muddy Water|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|98\/100
+|
+|-heal|p2a: Raging Bolt|100\/100|[from] item: Leftovers
+|-heal|p1a: Bellibolt|223\/320|[from] item: Leftovers
+|upkeep
+|turn|36
+|
+|move|p2a: Raging Bolt|Thunderbolt|p1a: Bellibolt
+|-resisted|p1a: Bellibolt
+|-damage|p1a: Bellibolt|133\/320
+|-start|p1a: Bellibolt|Charge|Thunderbolt|[from] ability: Electromorphosis
+|move|p1a: Bellibolt|Muddy Water|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|98\/100
+|
+|-heal|p2a: Raging Bolt|100\/100|[from] item: Leftovers
+|-heal|p1a: Bellibolt|153\/320|[from] item: Leftovers
+|upkeep
+|turn|37
+|
+|move|p2a: Raging Bolt|Thunderbolt|p1a: Bellibolt|[miss]
+|-miss|p2a: Raging Bolt|p1a: Bellibolt
+|move|p1a: Bellibolt|Muddy Water|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|98\/100
+|
+|-heal|p2a: Raging Bolt|100\/100|[from] item: Leftovers
+|-heal|p1a: Bellibolt|173\/320|[from] item: Leftovers
+|upkeep
+|turn|38
+|
+|move|p2a: Raging Bolt|Thunderbolt|p1a: Bellibolt
+|-resisted|p1a: Bellibolt
+|-damage|p1a: Bellibolt|89\/320
+|-start|p1a: Bellibolt|Charge|Thunderbolt|[from] ability: Electromorphosis
+|move|p1a: Bellibolt|Thunderbolt|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|96\/100
+|-end|p1a: Bellibolt|Charge|[silent]
+|
+|-heal|p2a: Raging Bolt|100\/100|[from] item: Leftovers
+|-heal|p1a: Bellibolt|109\/320|[from] item: Leftovers
+|upkeep
+|turn|39
+|
+|move|p2a: Raging Bolt|Thunderbolt|p1a: Bellibolt|[miss]
+|-miss|p2a: Raging Bolt|p1a: Bellibolt
+|move|p1a: Bellibolt|Thunderbolt|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|99\/100
+|
+|-heal|p2a: Raging Bolt|100\/100|[from] item: Leftovers
+|-heal|p1a: Bellibolt|129\/320|[from] item: Leftovers
+|upkeep
+|turn|40
+|
+|move|p2a: Raging Bolt|Thunderbolt|p1a: Bellibolt|[miss]
+|-miss|p2a: Raging Bolt|p1a: Bellibolt
+|move|p1a: Bellibolt|Thunderbolt|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|98\/100
+|
+|-heal|p2a: Raging Bolt|100\/100|[from] item: Leftovers
+|-heal|p1a: Bellibolt|149\/320|[from] item: Leftovers
+|upkeep
+|turn|41
+|
+|move|p2a: Raging Bolt|Thunderbolt|p1a: Bellibolt
+|-resisted|p1a: Bellibolt
+|-damage|p1a: Bellibolt|65\/320
+|-start|p1a: Bellibolt|Charge|Thunderbolt|[from] ability: Electromorphosis
+|move|p1a: Bellibolt|Thunderbolt|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|96\/100
+|-end|p1a: Bellibolt|Charge|[silent]
+|
+|-heal|p2a: Raging Bolt|100\/100|[from] item: Leftovers
+|-heal|p1a: Bellibolt|85\/320|[from] item: Leftovers
+|upkeep
+|turn|42
+|
+|move|p2a: Raging Bolt|Thunderbolt|p1a: Bellibolt|[miss]
+|-miss|p2a: Raging Bolt|p1a: Bellibolt
+|move|p1a: Bellibolt|Thunderbolt|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|99\/100
+|
+|-heal|p2a: Raging Bolt|100\/100|[from] item: Leftovers
+|-heal|p1a: Bellibolt|105\/320|[from] item: Leftovers
+|upkeep
+|turn|43
+|
+|move|p2a: Raging Bolt|Thunderbolt|p1a: Bellibolt|[miss]
+|-miss|p2a: Raging Bolt|p1a: Bellibolt
+|move|p1a: Bellibolt|Thunderbolt|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|99\/100
+|
+|-heal|p2a: Raging Bolt|100\/100|[from] item: Leftovers
+|-heal|p1a: Bellibolt|125\/320|[from] item: Leftovers
+|upkeep
+|turn|44
+|
+|move|p2a: Raging Bolt|Thunderbolt|p1a: Bellibolt|[miss]
+|-miss|p2a: Raging Bolt|p1a: Bellibolt
+|move|p1a: Bellibolt|Thunderbolt|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|98\/100
+|
+|-heal|p2a: Raging Bolt|100\/100|[from] item: Leftovers
+|-heal|p1a: Bellibolt|145\/320|[from] item: Leftovers
+|upkeep
+|turn|45
+|
+|move|p2a: Raging Bolt|Thunderbolt|p1a: Bellibolt|[miss]
+|-miss|p2a: Raging Bolt|p1a: Bellibolt
+|move|p1a: Bellibolt|Thunderbolt|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|99\/100
+|
+|-heal|p2a: Raging Bolt|100\/100|[from] item: Leftovers
+|-heal|p1a: Bellibolt|165\/320|[from] item: Leftovers
+|upkeep
+|turn|46
+|
+|move|p2a: Raging Bolt|Thunderbolt|p1a: Bellibolt
+|-resisted|p1a: Bellibolt
+|-damage|p1a: Bellibolt|87\/320
+|-start|p1a: Bellibolt|Charge|Thunderbolt|[from] ability: Electromorphosis
+|move|p1a: Bellibolt|Thunderbolt|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|96\/100
+|-end|p1a: Bellibolt|Charge|[silent]
+|
+|-heal|p2a: Raging Bolt|100\/100|[from] item: Leftovers
+|-heal|p1a: Bellibolt|107\/320|[from] item: Leftovers
+|upkeep
+|turn|47
+|
+|move|p2a: Raging Bolt|Thunderbolt|p1a: Bellibolt
+|-resisted|p1a: Bellibolt
+|-damage|p1a: Bellibolt|17\/320
+|-start|p1a: Bellibolt|Charge|Thunderbolt|[from] ability: Electromorphosis
+|move|p1a: Bellibolt|Thunderbolt|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|96\/100
+|-end|p1a: Bellibolt|Charge|[silent]
+|
+|-heal|p2a: Raging Bolt|100\/100|[from] item: Leftovers
+|-heal|p1a: Bellibolt|37\/320|[from] item: Leftovers
+|upkeep
+|turn|48
+|
+|move|p2a: Raging Bolt|Thunderbolt|p1a: Bellibolt|[miss]
+|-miss|p2a: Raging Bolt|p1a: Bellibolt
+|move|p1a: Bellibolt|Thunderbolt|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|99\/100
+|
+|-heal|p2a: Raging Bolt|100\/100|[from] item: Leftovers
+|-heal|p1a: Bellibolt|57\/320|[from] item: Leftovers
+|upkeep
+|turn|49
+|
+|move|p2a: Raging Bolt|Thunderclap|p1a: Bellibolt|[miss]
+|-miss|p2a: Raging Bolt|p1a: Bellibolt
+|move|p1a: Bellibolt|Thunderbolt|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|98\/100
+|
+|-heal|p2a: Raging Bolt|100\/100|[from] item: Leftovers
+|-heal|p1a: Bellibolt|77\/320|[from] item: Leftovers
+|upkeep
+|turn|50
+|
+|move|p2a: Raging Bolt|Thunderbolt|p1a: Bellibolt|[miss]
+|-miss|p2a: Raging Bolt|p1a: Bellibolt
+|move|p1a: Bellibolt|Thunderbolt|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|99\/100
+|
+|-heal|p2a: Raging Bolt|100\/100|[from] item: Leftovers
+|-heal|p1a: Bellibolt|97\/320|[from] item: Leftovers
+|upkeep
+|turn|51
+|
+|move|p2a: Raging Bolt|Thunderbolt|p1a: Bellibolt|[miss]
+|-miss|p2a: Raging Bolt|p1a: Bellibolt
+|move|p1a: Bellibolt|Thunderbolt|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|99\/100
+|
+|-heal|p2a: Raging Bolt|100\/100|[from] item: Leftovers
+|-heal|p1a: Bellibolt|117\/320|[from] item: Leftovers
+|upkeep
+|turn|52
+|
+|move|p2a: Raging Bolt|Thunderbolt|p1a: Bellibolt|[miss]
+|-miss|p2a: Raging Bolt|p1a: Bellibolt
+|move|p1a: Bellibolt|Thunderbolt|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|98\/100
+|
+|-heal|p2a: Raging Bolt|100\/100|[from] item: Leftovers
+|-heal|p1a: Bellibolt|137\/320|[from] item: Leftovers
+|upkeep
+|turn|53
+|
+|move|p2a: Raging Bolt|Thunderbolt|p1a: Bellibolt
+|-resisted|p1a: Bellibolt
+|-damage|p1a: Bellibolt|44\/320
+|-start|p1a: Bellibolt|Charge|Thunderbolt|[from] ability: Electromorphosis
+|move|p1a: Bellibolt|Thunderbolt|p2a: Raging Bolt
+|-resisted|p2a: Raging Bolt
+|-damage|p2a: Raging Bolt|97\/100
+|-end|p1a: Bellibolt|Charge|[silent]
+|
+|-heal|p2a: Raging Bolt|100\/100|[from] item: Leftovers
+|-heal|p1a: Bellibolt|64\/320|[from] item: Leftovers
+|upkeep
+|turn|54
+|
+|move|p2a: Raging Bolt|Thunderbolt|p1a: Bellibolt
+|-resisted|p1a: Bellibolt
+|-damage|p1a: Bellibolt|0 fnt
+|faint|p1a: Bellibolt
+|
+|win|SearchBotv132b11
+|deinit</script>
+</div>
+<script>
+let daily = Math.floor(Date.now()/1000/60/60/24);document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version'+daily+'"></'+'script>');
+</script>

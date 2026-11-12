@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>gen9randombattle replay: v0-heuristic vs. v1-search</title>
+<style>html,body{font-family:Verdana,sans-serif;font-size:10pt;margin:0;padding:0;}body{padding:12px 0;}</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+<input type="hidden" name="replayid" value="battle-gen9randombattle-12409" />
+<div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>
+<h1 style="font-weight:normal;text-align:center"><strong>gen9randombattle</strong><br />v0-heuristic vs. v1-search</h1>
+<script type="text/plain" class="battle-log-data">|init|battle
+|title|HeuristicBot32b10 vs. SearchBotv132b11
+|j|☆HeuristicBot32b10
+|j|☆SearchBotv132b11
+|gametype|singles
+|player|p1|HeuristicBot32b10|170|
+|player|p2|SearchBotv132b11|169|
+|gen|9
+|tier|[Gen 9] Random Battle
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Kleavor|Kleavor, L78, F|237\/237
+|switch|p2a: Skuntank|Skuntank, L84, F|100\/100
+|turn|1
+|
+|move|p2a: Skuntank|Knock Off|p1a: Kleavor
+|-damage|p1a: Kleavor|131\/237
+|-enditem|p1a: Kleavor|Heavy-Duty Boots|[from] move: Knock Off|[of] p2a: Skuntank
+|move|p1a: Kleavor|Swords Dance|p1a: Kleavor
+|-boost|p1a: Kleavor|atk|2
+|
+|upkeep
+|turn|2
+|
+|move|p2a: Skuntank|Fire Blast|p1a: Kleavor
+|-damage|p1a: Kleavor|47\/237
+|move|p1a: Kleavor|X-Scissor|p2a: Skuntank
+|-damage|p2a: Skuntank|0 fnt
+|-damage|p1a: Kleavor|0 fnt|[from] ability: Aftermath|[of] p2a: Skuntank
+|faint|p2a: Skuntank
+|faint|p1a: Kleavor
+|
+|upkeep
+|
+|switch|p2a: Gothitelle|Gothitelle, L90, M|100\/100
+|switch|p1a: Urshifu|Urshifu, L74, M|270\/270
+|turn|3
+|
+|switch|p2a: Mimikyu|Mimikyu, L79, M|100\/100
+|move|p1a: Urshifu|Swords Dance|p1a: Urshifu
+|-boost|p1a: Urshifu|atk|2
+|
+|upkeep
+|turn|4
+|
+|move|p2a: Mimikyu|Play Rough|p1a: Urshifu
+|-supereffective|p1a: Urshifu
+|-damage|p1a: Urshifu|0 fnt
+|faint|p1a: Urshifu
+|-damage|p2a: Mimikyu|91\/100|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p1a: Pincurchin|Pincurchin, M|258\/258
+|-fieldstart|move: Electric Terrain|[from] ability: Electric Surge|[of] p1a: Pincurchin
+|turn|5
+|
+|move|p2a: Mimikyu|Swords Dance|p2a: Mimikyu
+|-boost|p2a: Mimikyu|atk|2
+|move|p1a: Pincurchin|Zing Zap|p2a: Mimikyu
+|-activate|p2a: Mimikyu|ability: Disguise
+|-damage|p2a: Mimikyu|91\/100
+|detailschange|p2a: Mimikyu|Mimikyu-Busted, L79, M
+|-damage|p2a: Mimikyu|78\/100|[from] pokemon: Mimikyu-Busted
+|
+|upkeep
+|turn|6
+|
+|move|p2a: Mimikyu|Shadow Claw|p1a: Pincurchin
+|-damage|p1a: Pincurchin|129\/258
+|-damage|p2a: Mimikyu|69\/100|[from] item: Life Orb
+|move|p1a: Pincurchin|Zing Zap|p2a: Mimikyu
+|-damage|p2a: Mimikyu|0 fnt
+|faint|p2a: Mimikyu
+|
+|-heal|p1a: Pincurchin|145\/258|[from] item: Leftovers
+|upkeep
+|
+|switch|p2a: Gothitelle|Gothitelle, L90, M|100\/100
+|turn|7
+|
+|move|p2a: Gothitelle|Psychic Noise|p1a: Pincurchin
+|-damage|p1a: Pincurchin|60\/258
+|-start|p1a: Pincurchin|move: Heal Block
+|move|p1a: Pincurchin|Zing Zap|p2a: Gothitelle
+|-damage|p2a: Gothitelle|48\/100
+|
+|-heal|p2a: Gothitelle|55\/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|move|p2a: Gothitelle|Focus Blast|p1a: Pincurchin
+|-damage|p1a: Pincurchin|0 fnt
+|faint|p1a: Pincurchin
+|
+|-heal|p2a: Gothitelle|61\/100|[from] item: Leftovers
+|upkeep
+|
+|switch|p1a: Pachirisu|Pachirisu, L96, F|271\/271
+|turn|9
+|
+|move|p1a: Pachirisu|U-turn|p2a: Gothitelle
+|-supereffective|p2a: Gothitelle
+|-damage|p2a: Gothitelle|37\/100
+|
+|switch|p1a: Mismagius|Mismagius, L86, M|243\/243|[from] U-turn
+|move|p2a: Gothitelle|Psychic Noise|p1a: Mismagius
+|-damage|p1a: Mismagius|165\/243
+|-start|p1a: Mismagius|move: Heal Block
+|
+|-heal|p2a: Gothitelle|44\/100|[from] item: Leftovers
+|-fieldend|move: Electric Terrain
+|upkeep
+|turn|10
+|
+|-terastallize|p1a: Mismagius|Fairy
+|-terastallize|p2a: Gothitelle|Ghost
+|move|p1a: Mismagius|Shadow Ball|p2a: Gothitelle
+|-supereffective|p2a: Gothitelle
+|-damage|p2a: Gothitelle|0 fnt
+|faint|p2a: Gothitelle
+|-damage|p1a: Mismagius|141\/243|[from] item: Life Orb
+|
+|-end|p1a: Mismagius|move: Heal Block
+|upkeep
+|
+|switch|p2a: Basculegion|Basculegion-F, L83, F|100\/100
+|turn|11
+|
+|move|p1a: Mismagius|Shadow Ball|p2a: Basculegion
+|-supereffective|p2a: Basculegion
+|-damage|p2a: Basculegion|47\/100
+|-damage|p1a: Mismagius|117\/243|[from] item: Life Orb
+|move|p2a: Basculegion|Wave Crash|p1a: Mismagius
+|-damage|p1a: Mismagius|0 fnt
+|faint|p1a: Mismagius
+|-damage|p2a: Basculegion|35\/100|[from] Recoil
+|
+|upkeep
+|
+|switch|p1a: Pachirisu|Pachirisu, L96, F|271\/271
+|turn|12
+|
+|move|p1a: Pachirisu|Thunderbolt|p2a: Basculegion
+|-supereffective|p2a: Basculegion
+|-damage|p2a: Basculegion|1\/100
+|move|p2a: Basculegion|Hydro Pump|p1a: Pachirisu
+|-damage|p1a: Pachirisu|181\/271
+|
+|upkeep
+|turn|13
+|
+|switch|p2a: Spidops|Spidops, L96, F|100\/100
+|move|p1a: Pachirisu|Thunderbolt|p2a: Spidops
+|-damage|p2a: Spidops|75\/100
+|
+|upkeep
+|turn|14
+|
+|move|p1a: Pachirisu|Thunderbolt|p2a: Spidops
+|-damage|p2a: Spidops|52\/100
+|move|p2a: Spidops|Circle Throw|p1a: Pachirisu
+|-damage|p1a: Pachirisu|129\/271
+|drag|p1a: Milotic|Milotic, L83, M|293\/293
+|
+|upkeep
+|turn|15
+|
+|move|p1a: Milotic|Scald|p2a: Spidops
+|-damage|p2a: Spidops|23\/100
+|move|p2a: Spidops|Circle Throw|p1a: Milotic
+|-damage|p1a: Milotic|238\/293
+|drag|p1a: Pachirisu|Pachirisu, L96, F|129\/271
+|
+|upkeep
+|turn|16
+|
+|switch|p2a: Ho-Oh|Ho-Oh, L71|100\/100
+|move|p1a: Pachirisu|Thunderbolt|p2a: Ho-Oh
+|-supereffective|p2a: Ho-Oh
+|-damage|p2a: Ho-Oh|59\/100
+|
+|upkeep
+|turn|17
+|
+|move|p1a: Pachirisu|Thunderbolt|p2a: Ho-Oh
+|-supereffective|p2a: Ho-Oh
+|-damage|p2a: Ho-Oh|17\/100
+|move|p2a: Ho-Oh|Recover|p2a: Ho-Oh
+|-heal|p2a: Ho-Oh|67\/100
+|
+|upkeep
+|turn|18
+|
+|move|p1a: Pachirisu|Thunderbolt|p2a: Ho-Oh
+|-supereffective|p2a: Ho-Oh
+|-damage|p2a: Ho-Oh|24\/100
+|move|p2a: Ho-Oh|Earthquake|p1a: Pachirisu
+|-supereffective|p1a: Pachirisu
+|-damage|p1a: Pachirisu|0 fnt
+|faint|p1a: Pachirisu
+|
+|upkeep
+|
+|switch|p1a: Milotic|Milotic, L83, M|238\/293
+|turn|19
+|
+|switch|p2a: Basculegion|Basculegion-F, L83, F|1\/100
+|move|p1a: Milotic|Scald|p2a: Basculegion
+|-resisted|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|-heal|p1a: Milotic|256\/293|[from] item: Leftovers
+|upkeep
+|
+|switch|p2a: Ho-Oh|Ho-Oh, L71|57\/100
+|turn|20
+|
+|move|p1a: Milotic|Scald|p2a: Ho-Oh
+|-supereffective|p2a: Ho-Oh
+|-damage|p2a: Ho-Oh|5\/100
+|move|p2a: Ho-Oh|Recover|p2a: Ho-Oh
+|-heal|p2a: Ho-Oh|55\/100
+|
+|-heal|p1a: Milotic|274\/293|[from] item: Leftovers
+|upkeep
+|turn|21
+|
+|move|p1a: Milotic|Scald|p2a: Ho-Oh
+|-supereffective|p2a: Ho-Oh
+|-damage|p2a: Ho-Oh|3\/100
+|move|p2a: Ho-Oh|Recover|p2a: Ho-Oh
+|-heal|p2a: Ho-Oh|53\/100
+|
+|-heal|p1a: Milotic|292\/293|[from] item: Leftovers
+|upkeep
+|turn|22
+|
+|move|p1a: Milotic|Scald|p2a: Ho-Oh
+|-supereffective|p2a: Ho-Oh
+|-damage|p2a: Ho-Oh|3\/100
+|move|p2a: Ho-Oh|Recover|p2a: Ho-Oh
+|-heal|p2a: Ho-Oh|53\/100
+|
+|-heal|p1a: Milotic|293\/293|[from] item: Leftovers
+|upkeep
+|turn|23
+|
+|move|p1a: Milotic|Scald|p2a: Ho-Oh
+|-supereffective|p2a: Ho-Oh
+|-damage|p2a: Ho-Oh|8\/100
+|move|p2a: Ho-Oh|Recover|p2a: Ho-Oh
+|-heal|p2a: Ho-Oh|58\/100
+|
+|upkeep
+|turn|24
+|
+|move|p1a: Milotic|Scald|p2a: Ho-Oh
+|-supereffective|p2a: Ho-Oh
+|-damage|p2a: Ho-Oh|6\/100
+|move|p2a: Ho-Oh|Recover|p2a: Ho-Oh
+|-heal|p2a: Ho-Oh|56\/100
+|
+|upkeep
+|turn|25
+|
+|move|p1a: Milotic|Scald|p2a: Ho-Oh
+|-supereffective|p2a: Ho-Oh
+|-damage|p2a: Ho-Oh|4\/100
+|move|p2a: Ho-Oh|Recover|p2a: Ho-Oh
+|-heal|p2a: Ho-Oh|54\/100
+|
+|upkeep
+|turn|26
+|
+|move|p1a: Milotic|Scald|p2a: Ho-Oh
+|-supereffective|p2a: Ho-Oh
+|-damage|p2a: Ho-Oh|7\/100
+|move|p2a: Ho-Oh|Recover|p2a: Ho-Oh
+|-heal|p2a: Ho-Oh|57\/100
+|
+|upkeep
+|turn|27
+|
+|move|p1a: Milotic|Scald|p2a: Ho-Oh
+|-supereffective|p2a: Ho-Oh
+|-damage|p2a: Ho-Oh|10\/100
+|move|p2a: Ho-Oh|Sacred Fire|p1a: Milotic
+|-resisted|p1a: Milotic
+|-damage|p1a: Milotic|242\/293
+|-status|p1a: Milotic|brn
+|
+|-heal|p1a: Milotic|260\/293 brn|[from] item: Leftovers
+|-damage|p1a: Milotic|242\/293 brn|[from] brn
+|upkeep
+|turn|28
+|
+|switch|p2a: Spidops|Spidops, L96, F|23\/100
+|move|p1a: Milotic|Scald|p2a: Spidops
+|-damage|p2a: Spidops|0 fnt
+|faint|p2a: Spidops
+|
+|-heal|p1a: Milotic|260\/293 brn|[from] item: Leftovers
+|-damage|p1a: Milotic|242\/293 brn|[from] brn
+|upkeep
+|
+|switch|p2a: Ho-Oh|Ho-Oh, L71|43\/100
+|turn|29
+|
+|move|p1a: Milotic|Scald|p2a: Ho-Oh
+|-supereffective|p2a: Ho-Oh
+|-crit|p2a: Ho-Oh
+|-damage|p2a: Ho-Oh|0 fnt
+|faint|p2a: Ho-Oh
+|
+|win|HeuristicBot32b10
+|deinit</script>
+</div>
+<script>
+let daily = Math.floor(Date.now()/1000/60/60/24);document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version'+daily+'"></'+'script>');
+</script>

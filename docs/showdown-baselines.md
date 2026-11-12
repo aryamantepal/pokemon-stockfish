@@ -136,7 +136,9 @@ The win rates are within noise (the standard error of a difference is about 2 po
 
 ## Reading the numbers
 
-- **These are win rates, not Elo.** With four bots and one run each, a ranking model adds little; we can fit Bradley–Terry once more agents exist (see AGENTS.md, Prior art and references).
+- **These are win rates, not Elo.** A separate [internal Bradley–Terry report](../results/cross-eval-100/report.md) now fits a pinned reference pool with held-out checks; it does not replace these win rates or measure human ladder Elo.
 - **Sample size:** at 100 games, a 95% interval on a win rate near 50% is about ±10 points. An earlier run of the same `gen9ou` setup had SearchBot ahead of HeuristicBot 57–43; this one has it behind 42–58. That head-to-head is noise at this sample size.
 - **SearchBot (Tier 1) beats HeuristicBot (Tier 0) in Random Battles:** 77.8% over 800 battles looking ahead on Showdown's own simulator, with unrevealed opponent moves counted in the KO race (70.3% over 800 without; earlier 78% over 200 and 74% over 300), against 57% for the same search on the fast sim in a concurrent control. On the fast sim it was 55% over 600 battles (95% interval about ±4 points), up from 27.5%. Before, it lost about 70–30: adding priority, crits and status to the fast sim (#68) left it at 26%, while fixing the search (several samples per branch, an evaluation with status and the KO race, guessed opponent attacks) moved it past 50%. Guessing unrevealed opponent attacks matters most (45% without it); a second greedy turn and pure worst-case or pure average scoring did not help (#44).
 - Both sides of every pair use the same agent code as the fast-sim harness; only the referee changed.
+
+Internal cross-evaluation: see [the reproducible local rating command](cross-eval.md). Ratings are internal to the reference pool, not Showdown ladder Elo.

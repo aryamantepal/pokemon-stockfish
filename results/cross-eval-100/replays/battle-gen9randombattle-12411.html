@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>gen9randombattle replay: v0-heuristic vs. v1-search</title>
+<style>html,body{font-family:Verdana,sans-serif;font-size:10pt;margin:0;padding:0;}body{padding:12px 0;}</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+<input type="hidden" name="replayid" value="battle-gen9randombattle-12411" />
+<div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>
+<h1 style="font-weight:normal;text-align:center"><strong>gen9randombattle</strong><br />v0-heuristic vs. v1-search</h1>
+<script type="text/plain" class="battle-log-data">|init|battle
+|title|HeuristicBot32b10 vs. SearchBotv132b11
+|j|☆HeuristicBot32b10
+|j|☆SearchBotv132b11
+|gametype|singles
+|player|p1|HeuristicBot32b10|170|
+|player|p2|SearchBotv132b11|169|
+|gen|9
+|tier|[Gen 9] Random Battle
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Blaziken|Blaziken, L76, F, shiny|247\/247
+|switch|p2a: Meloetta|Meloetta, L82|100\/100
+|turn|1
+|
+|switch|p1a: Spiritomb|Spiritomb, L89, M|234\/234
+|move|p2a: Meloetta|Psyshock|p1a: Spiritomb
+|-immune|p1a: Spiritomb
+|
+|upkeep
+|turn|2
+|
+|switch|p2a: Keldeo|Keldeo-Resolute, L79|100\/100
+|move|p1a: Spiritomb|Foul Play|p2a: Keldeo
+|-resisted|p2a: Keldeo
+|-damage|p2a: Keldeo|90\/100
+|-ability|p2a: Keldeo|Justified|boost
+|-boost|p2a: Keldeo|atk|1
+|
+|upkeep
+|turn|3
+|
+|move|p2a: Keldeo|Calm Mind|p2a: Keldeo
+|-boost|p2a: Keldeo|spa|1
+|-boost|p2a: Keldeo|spd|1
+|move|p1a: Spiritomb|Toxic|p2a: Keldeo
+|-status|p2a: Keldeo|tox
+|
+|-damage|p2a: Keldeo|84\/100 tox|[from] psn
+|upkeep
+|turn|4
+|
+|move|p2a: Keldeo|Air Slash|p1a: Spiritomb
+|-damage|p1a: Spiritomb|139\/234
+|-damage|p2a: Keldeo|74\/100 tox|[from] item: Life Orb
+|move|p1a: Spiritomb|Poltergeist|p2a: Keldeo
+|-activate|p2a: Keldeo|move: Poltergeist|Life Orb
+|-damage|p2a: Keldeo|28\/100 tox
+|
+|-heal|p1a: Spiritomb|153\/234|[from] item: Leftovers
+|-damage|p2a: Keldeo|16\/100 tox|[from] psn
+|upkeep
+|turn|5
+|
+|-terastallize|p1a: Spiritomb|Poison
+|move|p2a: Keldeo|Hydro Pump|p1a: Spiritomb
+|-damage|p1a: Spiritomb|0 fnt
+|faint|p1a: Spiritomb
+|-damage|p2a: Keldeo|6\/100 tox|[from] item: Life Orb
+|
+|-damage|p2a: Keldeo|0 fnt|[from] psn
+|faint|p2a: Keldeo
+|upkeep
+|
+|switch|p2a: Meloetta|Meloetta, L82|100\/100
+|switch|p1a: Braviary|Braviary-Hisui, L85, M|326\/326
+|turn|6
+|
+|switch|p1a: Regigigas|Regigigas, L84|322\/322
+|-start|p1a: Regigigas|ability: Slow Start
+|move|p2a: Meloetta|Hyper Voice|p1a: Regigigas
+|-damage|p1a: Regigigas|186\/322
+|
+|-heal|p1a: Regigigas|206\/322|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|-terastallize|p2a: Meloetta|Fighting
+|move|p2a: Meloetta|Hyper Voice|p1a: Regigigas
+|-damage|p1a: Regigigas|59\/322
+|move|p1a: Regigigas|Knock Off|p2a: Meloetta
+|-resisted|p2a: Meloetta
+|-damage|p2a: Meloetta|90\/100
+|-enditem|p2a: Meloetta|Choice Specs|[from] move: Knock Off|[of] p1a: Regigigas
+|
+|-heal|p1a: Regigigas|79\/322|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|move|p2a: Meloetta|Hyper Voice|p1a: Regigigas
+|-damage|p1a: Regigigas|0 fnt
+|faint|p1a: Regigigas
+|-end|p1a: Regigigas|Slow Start|[silent]
+|
+|upkeep
+|
+|switch|p1a: Braviary|Braviary-Hisui, L85, M|326\/326
+|turn|9
+|
+|switch|p2a: Dusknoir|Dusknoir, L89, F|100\/100
+|-item|p1a: Braviary|Life Orb|[from] ability: Frisk|[of] p2a: Dusknoir
+|move|p1a: Braviary|Psychic|p2a: Dusknoir
+|-damage|p2a: Dusknoir|43\/100
+|
+|-heal|p2a: Dusknoir|49\/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|switch|p2a: Terapagos|Terapagos, L77, F|100\/100
+|-activate|p2a: Terapagos|ability: Tera Shift
+|detailschange|p2a: Terapagos|Terapagos-Terastal, L77, F
+|-heal|p2a: Terapagos|100\/100|[silent]
+|move|p1a: Braviary|Psychic|p2a: Terapagos
+|-activate|p2a: Terapagos|ability: Tera Shell
+|-resisted|p2a: Terapagos
+|-damage|p2a: Terapagos|69\/100
+|
+|upkeep
+|turn|11
+|
+|move|p2a: Terapagos|Rest|p2a: Terapagos
+|-status|p2a: Terapagos|slp|[from] move: Rest
+|-heal|p2a: Terapagos|100\/100 slp|[silent]
+|-enditem|p2a: Terapagos|Chesto Berry|[eat]
+|-curestatus|p2a: Terapagos|slp|[msg]
+|move|p1a: Braviary|Psychic|p2a: Terapagos
+|-activate|p2a: Terapagos|ability: Tera Shell
+|-resisted|p2a: Terapagos
+|-damage|p2a: Terapagos|70\/100
+|
+|upkeep
+|turn|12
+|
+|move|p2a: Terapagos|Calm Mind|p2a: Terapagos
+|-boost|p2a: Terapagos|spa|1
+|-boost|p2a: Terapagos|spd|1
+|move|p1a: Braviary|Psychic|p2a: Terapagos
+|-damage|p2a: Terapagos|25\/100
+|
+|upkeep
+|turn|13
+|
+|move|p2a: Terapagos|Rest|p2a: Terapagos
+|-status|p2a: Terapagos|slp|[from] move: Rest
+|-heal|p2a: Terapagos|100\/100 slp|[silent]
+|move|p1a: Braviary|Psychic|p2a: Terapagos
+|-activate|p2a: Terapagos|ability: Tera Shell
+|-resisted|p2a: Terapagos
+|-damage|p2a: Terapagos|80\/100 slp
+|
+|upkeep
+|turn|14
+|
+|cant|p2a: Terapagos|slp
+|move|p1a: Braviary|Psychic|p2a: Terapagos
+|-damage|p2a: Terapagos|37\/100 slp
+|
+|upkeep
+|turn|15
+|
+|cant|p2a: Terapagos|slp
+|move|p1a: Braviary|Psychic|p2a: Terapagos
+|-damage|p2a: Terapagos|0 fnt
+|faint|p2a: Terapagos
+|
+|upkeep
+|
+|switch|p2a: Arceus|Arceus-Bug, L73|100\/100
+|turn|16
+|
+|move|p2a: Arceus|Judgment|p1a: Braviary
+|-damage|p1a: Braviary|187\/326
+|move|p1a: Braviary|Hurricane|p2a: Arceus
+|-supereffective|p2a: Arceus
+|-damage|p2a: Arceus|0 fnt
+|faint|p2a: Arceus
+|
+|upkeep
+|
+|switch|p2a: Meloetta|Meloetta, L82, tera:Fighting|90\/100
+|turn|17
+|
+|switch|p2a: Frosmoth|Frosmoth, L82, M|100\/100
+|move|p1a: Braviary|Psychic|p2a: Frosmoth
+|-damage|p2a: Frosmoth|64\/100
+|
+|upkeep
+|turn|18
+|
+|move|p1a: Braviary|Heat Wave|p2a: Frosmoth
+|-supereffective|p2a: Frosmoth
+|-damage|p2a: Frosmoth|0 fnt
+|faint|p2a: Frosmoth
+|
+|upkeep
+|
+|switch|p2a: Meloetta|Meloetta, L82, tera:Fighting|90\/100
+|turn|19
+|
+|move|p2a: Meloetta|Hyper Voice|p1a: Braviary
+|-damage|p1a: Braviary|46\/326
+|move|p1a: Braviary|Psychic|p2a: Meloetta
+|-supereffective|p2a: Meloetta
+|-crit|p2a: Meloetta
+|-damage|p2a: Meloetta|0 fnt
+|faint|p2a: Meloetta
+|
+|upkeep
+|
+|switch|p2a: Dusknoir|Dusknoir, L89, F|49\/100
+|-item|p1a: Braviary|Life Orb|[from] ability: Frisk|[of] p2a: Dusknoir
+|turn|20
+|
+|move|p2a: Dusknoir|Shadow Sneak|p1a: Braviary
+|-supereffective|p1a: Braviary
+|-damage|p1a: Braviary|0 fnt
+|faint|p1a: Braviary
+|
+|-heal|p2a: Dusknoir|56\/100|[from] item: Leftovers
+|upkeep
+|
+|switch|p1a: Blaziken|Blaziken, L76, F, shiny|247\/247
+|turn|21
+|
+|move|p1a: Blaziken|Swords Dance|p1a: Blaziken
+|-boost|p1a: Blaziken|atk|2
+|move|p2a: Dusknoir|Pain Split|p1a: Blaziken
+|-sethp|p1a: Blaziken|185\/247|[from] move: Pain Split|[silent]
+|-sethp|p2a: Dusknoir|83\/100|[from] move: Pain Split
+|
+|-heal|p2a: Dusknoir|89\/100|[from] item: Leftovers
+|-ability|p1a: Blaziken|Speed Boost|boost
+|-boost|p1a: Blaziken|spe|1
+|upkeep
+|turn|22
+|
+|move|p1a: Blaziken|Flare Blitz|p2a: Dusknoir
+|-damage|p2a: Dusknoir|0 fnt
+|faint|p2a: Dusknoir
+|-damage|p1a: Blaziken|119\/247|[from] Recoil
+|-damage|p1a: Blaziken|95\/247|[from] item: Life Orb
+|
+|win|HeuristicBot32b10
+|deinit</script>
+</div>
+<script>
+let daily = Math.floor(Date.now()/1000/60/60/24);document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version'+daily+'"></'+'script>');
+</script>

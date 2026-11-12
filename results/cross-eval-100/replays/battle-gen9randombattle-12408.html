@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>gen9randombattle replay: v0-heuristic vs. v1-search</title>
+<style>html,body{font-family:Verdana,sans-serif;font-size:10pt;margin:0;padding:0;}body{padding:12px 0;}</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+<input type="hidden" name="replayid" value="battle-gen9randombattle-12408" />
+<div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>
+<h1 style="font-weight:normal;text-align:center"><strong>gen9randombattle</strong><br />v0-heuristic vs. v1-search</h1>
+<script type="text/plain" class="battle-log-data">|init|battle
+|title|HeuristicBot32b10 vs. SearchBotv132b11
+|j|☆HeuristicBot32b10
+|j|☆SearchBotv132b11
+|gametype|singles
+|player|p1|HeuristicBot32b10|170|
+|player|p2|SearchBotv132b11|169|
+|gen|9
+|tier|[Gen 9] Random Battle
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Arboliva|Arboliva, L91, M|290\/290
+|switch|p2a: Oricorio|Oricorio-Sensu, L85, M|100\/100
+|turn|1
+|
+|switch|p1a: Dialga|Dialga-Origin, L73|266\/266
+|-ability|p1a: Dialga|Pressure
+|move|p2a: Oricorio|Quiver Dance|p2a: Oricorio
+|-boost|p2a: Oricorio|spa|1
+|-boost|p2a: Oricorio|spd|1
+|-boost|p2a: Oricorio|spe|1
+|
+|upkeep
+|turn|2
+|
+|-terastallize|p2a: Oricorio|Fighting
+|move|p2a: Oricorio|Revelation Dance|p1a: Dialga
+|-supereffective|p1a: Dialga
+|-damage|p1a: Dialga|6\/266
+|move|p1a: Dialga|Draco Meteor|p2a: Oricorio
+|-damage|p2a: Oricorio|49\/100
+|-unboost|p1a: Dialga|spa|2
+|
+|upkeep
+|turn|3
+|
+|switch|p1a: Spectrier|Spectrier, L75|274\/274
+|move|p2a: Oricorio|Hurricane|p1a: Spectrier
+|-damage|p1a: Spectrier|45\/274
+|
+|-heal|p1a: Spectrier|62\/274|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|move|p2a: Oricorio|Hurricane|p1a: Spectrier
+|-damage|p1a: Spectrier|0 fnt
+|faint|p1a: Spectrier
+|
+|upkeep
+|
+|switch|p1a: Haxorus|Haxorus, L78, F|247\/247
+|-ability|p1a: Haxorus|Mold Breaker
+|turn|5
+|
+|move|p2a: Oricorio|Revelation Dance|p1a: Haxorus
+|-damage|p1a: Haxorus|46\/247
+|move|p1a: Haxorus|Earthquake|p2a: Oricorio
+|-damage|p2a: Oricorio|14\/100
+|
+|upkeep
+|turn|6
+|
+|-terastallize|p1a: Haxorus|Steel
+|move|p2a: Oricorio|Hurricane|p1a: Haxorus|[miss]
+|-miss|p2a: Oricorio|p1a: Haxorus
+|move|p1a: Haxorus|Earthquake|p2a: Oricorio
+|-damage|p2a: Oricorio|0 fnt
+|faint|p2a: Oricorio
+|
+|upkeep
+|
+|switch|p2a: Chandelure|Chandelure, L83, M|100\/100
+|turn|7
+|
+|move|p2a: Chandelure|Fire Blast|p1a: Haxorus|[miss]
+|-miss|p2a: Chandelure|p1a: Haxorus
+|move|p1a: Haxorus|Earthquake|p2a: Chandelure
+|-supereffective|p2a: Chandelure
+|-damage|p2a: Chandelure|21\/100
+|
+|upkeep
+|turn|8
+|
+|move|p2a: Chandelure|Fire Blast|p1a: Haxorus
+|-supereffective|p1a: Haxorus
+|-damage|p1a: Haxorus|0 fnt
+|faint|p1a: Haxorus
+|
+|upkeep
+|
+|switch|p1a: Keldeo|Keldeo-Resolute, L79|273\/273
+|turn|9
+|
+|move|p2a: Chandelure|Fire Blast|p1a: Keldeo|[miss]
+|-miss|p2a: Chandelure|p1a: Keldeo
+|move|p1a: Keldeo|Hydro Pump|p2a: Chandelure
+|-supereffective|p2a: Chandelure
+|-damage|p2a: Chandelure|0 fnt
+|faint|p2a: Chandelure
+|
+|upkeep
+|
+|switch|p2a: Galvantula|Galvantula, L82, M|100\/100
+|turn|10
+|
+|move|p2a: Galvantula|Volt Switch|p1a: Keldeo
+|-supereffective|p1a: Keldeo
+|-damage|p1a: Keldeo|111\/273
+|
+|switch|p2a: Palkia|Palkia, L75|100\/100|[from] Volt Switch
+|-ability|p2a: Palkia|Pressure
+|move|p1a: Keldeo|Hydro Pump|p2a: Palkia
+|-resisted|p2a: Palkia
+|-damage|p2a: Palkia|84\/100
+|
+|upkeep
+|turn|11
+|
+|move|p1a: Keldeo|Hydro Pump|p2a: Palkia
+|-resisted|p2a: Palkia
+|-damage|p2a: Palkia|67\/100
+|move|p2a: Palkia|Hydro Pump|p1a: Keldeo
+|-resisted|p1a: Keldeo
+|-damage|p1a: Keldeo|34\/273
+|
+|upkeep
+|turn|12
+|
+|move|p1a: Keldeo|Hydro Pump|p2a: Palkia
+|-resisted|p2a: Palkia
+|-damage|p2a: Palkia|50\/100
+|move|p2a: Palkia|Hydro Pump|p1a: Keldeo|[miss]
+|-miss|p2a: Palkia|p1a: Keldeo
+|
+|upkeep
+|turn|13
+|
+|move|p1a: Keldeo|Hydro Pump|p2a: Palkia|[miss]
+|-miss|p1a: Keldeo|p2a: Palkia
+|move|p2a: Palkia|Hydro Pump|p1a: Keldeo|[miss]
+|-miss|p2a: Palkia|p1a: Keldeo
+|
+|upkeep
+|turn|14
+|
+|switch|p2a: Galvantula|Galvantula, L82, M|100\/100
+|-activate|p1a: Keldeo|move: Struggle
+|move|p1a: Keldeo|Struggle|p2a: Galvantula
+|-damage|p2a: Galvantula|88\/100
+|-damage|p1a: Keldeo|0 fnt|[from] recoil
+|faint|p1a: Keldeo
+|
+|upkeep
+|
+|switch|p1a: Dialga|Dialga-Origin, L73|6\/266
+|-ability|p1a: Dialga|Pressure
+|turn|15
+|
+|move|p2a: Galvantula|Bug Buzz|p1a: Dialga
+|-resisted|p1a: Dialga
+|-damage|p1a: Dialga|0 fnt
+|faint|p1a: Dialga
+|
+|upkeep
+|
+|switch|p1a: Arboliva|Arboliva, L91, M|290\/290
+|turn|16
+|
+|move|p2a: Galvantula|Bug Buzz|p1a: Arboliva
+|-supereffective|p1a: Arboliva
+|-damage|p1a: Arboliva|150\/290
+|-fieldstart|move: Grassy Terrain|[from] ability: Seed Sower|[of] p1a: Arboliva
+|move|p1a: Arboliva|Hyper Voice|p2a: Galvantula
+|-damage|p2a: Galvantula|15\/100
+|
+|-heal|p2a: Galvantula|21\/100|[from] Grassy Terrain
+|-heal|p1a: Arboliva|168\/290|[from] Grassy Terrain
+|-heal|p1a: Arboliva|186\/290|[from] item: Leftovers
+|upkeep
+|turn|17
+|
+|move|p2a: Galvantula|Bug Buzz|p1a: Arboliva
+|-supereffective|p1a: Arboliva
+|-damage|p1a: Arboliva|54\/290
+|move|p1a: Arboliva|Hyper Voice|p2a: Galvantula
+|-damage|p2a: Galvantula|0 fnt
+|faint|p2a: Galvantula
+|
+|-heal|p1a: Arboliva|72\/290|[from] Grassy Terrain
+|-heal|p1a: Arboliva|90\/290|[from] item: Leftovers
+|upkeep
+|
+|switch|p2a: Palkia|Palkia, L75|50\/100
+|-ability|p2a: Palkia|Pressure
+|turn|18
+|
+|move|p2a: Palkia|Fire Blast|p1a: Arboliva|[miss]
+|-miss|p2a: Palkia|p1a: Arboliva
+|move|p1a: Arboliva|Energy Ball|p2a: Palkia
+|-damage|p2a: Palkia|0 fnt
+|faint|p2a: Palkia
+|
+|-heal|p1a: Arboliva|108\/290|[from] Grassy Terrain
+|-heal|p1a: Arboliva|126\/290|[from] item: Leftovers
+|upkeep
+|
+|switch|p2a: Comfey|Comfey, L85, F|100\/100
+|turn|19
+|
+|move|p2a: Comfey|Calm Mind|p2a: Comfey
+|-boost|p2a: Comfey|spa|1
+|-boost|p2a: Comfey|spd|1
+|move|p1a: Arboliva|Energy Ball|p2a: Comfey
+|-damage|p2a: Comfey|56\/100
+|
+|-heal|p2a: Comfey|62\/100|[from] Grassy Terrain
+|-heal|p2a: Comfey|68\/100|[from] item: Leftovers
+|-heal|p1a: Arboliva|144\/290|[from] Grassy Terrain
+|-heal|p1a: Arboliva|162\/290|[from] item: Leftovers
+|upkeep
+|turn|20
+|
+|move|p2a: Comfey|Draining Kiss|p1a: Arboliva
+|-damage|p1a: Arboliva|108\/290
+|-heal|p2a: Comfey|87\/100|[from] drain|[of] p1a: Arboliva
+|move|p1a: Arboliva|Energy Ball|p2a: Comfey
+|-damage|p2a: Comfey|45\/100
+|
+|-heal|p2a: Comfey|51\/100|[from] Grassy Terrain
+|-heal|p2a: Comfey|57\/100|[from] item: Leftovers
+|-heal|p1a: Arboliva|126\/290|[from] Grassy Terrain
+|-heal|p1a: Arboliva|144\/290|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|21
+|
+|move|p2a: Comfey|Draining Kiss|p1a: Arboliva
+|-damage|p1a: Arboliva|89\/290
+|-heal|p2a: Comfey|76\/100|[from] drain|[of] p1a: Arboliva
+|-fieldstart|move: Grassy Terrain|[from] ability: Seed Sower|[of] p1a: Arboliva
+|move|p1a: Arboliva|Energy Ball|p2a: Comfey
+|-damage|p2a: Comfey|33\/100
+|-unboost|p2a: Comfey|spd|1
+|
+|-heal|p2a: Comfey|39\/100|[from] Grassy Terrain
+|-heal|p2a: Comfey|45\/100|[from] item: Leftovers
+|-heal|p1a: Arboliva|107\/290|[from] Grassy Terrain
+|-heal|p1a: Arboliva|125\/290|[from] item: Leftovers
+|upkeep
+|turn|22
+|
+|move|p2a: Comfey|Calm Mind|p2a: Comfey
+|-boost|p2a: Comfey|spa|1
+|-boost|p2a: Comfey|spd|1
+|move|p1a: Arboliva|Energy Ball|p2a: Comfey
+|-damage|p2a: Comfey|1\/100
+|
+|-heal|p2a: Comfey|8\/100|[from] Grassy Terrain
+|-heal|p2a: Comfey|14\/100|[from] item: Leftovers
+|-heal|p1a: Arboliva|143\/290|[from] Grassy Terrain
+|-heal|p1a: Arboliva|161\/290|[from] item: Leftovers
+|upkeep
+|turn|23
+|
+|move|p2a: Comfey|Draining Kiss|p1a: Arboliva
+|-damage|p1a: Arboliva|86\/290
+|-heal|p2a: Comfey|39\/100|[from] drain|[of] p1a: Arboliva
+|move|p1a: Arboliva|Energy Ball|p2a: Comfey
+|-damage|p2a: Comfey|0 fnt
+|faint|p2a: Comfey
+|
+|-heal|p1a: Arboliva|104\/290|[from] Grassy Terrain
+|-heal|p1a: Arboliva|122\/290|[from] item: Leftovers
+|upkeep
+|
+|switch|p2a: Rhydon|Rhydon, L85, F|100\/100
+|turn|24
+|
+|move|p1a: Arboliva|Energy Ball|p2a: Rhydon
+|-supereffective|p2a: Rhydon
+|-damage|p2a: Rhydon|0 fnt
+|faint|p2a: Rhydon
+|
+|win|HeuristicBot32b10
+|deinit</script>
+</div>
+<script>
+let daily = Math.floor(Date.now()/1000/60/60/24);document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version'+daily+'"></'+'script>');
+</script>

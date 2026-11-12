@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>gen9randombattle replay: v0-heuristic vs. v1-search</title>
+<style>html,body{font-family:Verdana,sans-serif;font-size:10pt;margin:0;padding:0;}body{padding:12px 0;}</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+<input type="hidden" name="replayid" value="battle-gen9randombattle-12413" />
+<div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>
+<h1 style="font-weight:normal;text-align:center"><strong>gen9randombattle</strong><br />v0-heuristic vs. v1-search</h1>
+<script type="text/plain" class="battle-log-data">|init|battle
+|title|HeuristicBot32b10 vs. SearchBotv132b11
+|j|☆HeuristicBot32b10
+|j|☆SearchBotv132b11
+|gametype|singles
+|player|p1|HeuristicBot32b10|170|
+|player|p2|SearchBotv132b11|169|
+|gen|9
+|tier|[Gen 9] Random Battle
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Alomomola|Alomomola, L87, F|429\/429
+|switch|p2a: Venusaur|Venusaur, L84, F|100\/100
+|turn|1
+|
+|switch|p1a: Overqwil|Overqwil, L82, M|274\/274
+|-ability|p1a: Overqwil|Intimidate|boost
+|-unboost|p2a: Venusaur|atk|1
+|move|p2a: Venusaur|Sludge Bomb|p1a: Overqwil
+|-resisted|p1a: Overqwil
+|-damage|p1a: Overqwil|215\/274
+|
+|upkeep
+|turn|2
+|
+|switch|p2a: Tauros|Tauros-Paldea-Aqua, L81, M|100\/100
+|-ability|p2a: Tauros|Intimidate|boost
+|-unboost|p1a: Overqwil|atk|1
+|move|p1a: Overqwil|Gunk Shot|p2a: Tauros
+|-crit|p2a: Tauros
+|-damage|p2a: Tauros|0 fnt
+|faint|p2a: Tauros
+|
+|upkeep
+|
+|switch|p2a: Tatsugiri|Tatsugiri, L87, M|100\/100
+|turn|3
+|
+|move|p2a: Tatsugiri|Draco Meteor|p1a: Overqwil
+|-crit|p1a: Overqwil
+|-damage|p1a: Overqwil|0 fnt
+|-unboost|p2a: Tatsugiri|spa|2
+|faint|p1a: Overqwil
+|
+|upkeep
+|
+|switch|p1a: Mimikyu|Mimikyu, L79, M|216\/216
+|turn|4
+|
+|switch|p2a: Girafarig|Girafarig, L89, F|100\/100
+|move|p1a: Mimikyu|Play Rough|p2a: Girafarig
+|-damage|p2a: Girafarig|70\/100
+|-damage|p1a: Mimikyu|195\/216|[from] item: Life Orb
+|
+|upkeep
+|turn|5
+|
+|move|p2a: Girafarig|Psyshock|p1a: Mimikyu
+|-activate|p1a: Mimikyu|ability: Disguise
+|-damage|p1a: Mimikyu|195\/216
+|detailschange|p1a: Mimikyu|Mimikyu-Busted, L79, M
+|-damage|p1a: Mimikyu|168\/216|[from] pokemon: Mimikyu-Busted
+|move|p1a: Mimikyu|Swords Dance|p1a: Mimikyu
+|-boost|p1a: Mimikyu|atk|2
+|
+|upkeep
+|turn|6
+|
+|move|p2a: Girafarig|Nasty Plot|p2a: Girafarig
+|-boost|p2a: Girafarig|spa|2
+|move|p1a: Mimikyu|Play Rough|p2a: Girafarig
+|-damage|p2a: Girafarig|7\/100
+|-damage|p1a: Mimikyu|147\/216|[from] item: Life Orb
+|
+|upkeep
+|turn|7
+|
+|-terastallize|p1a: Mimikyu|Fairy
+|move|p2a: Girafarig|Hyper Voice|p1a: Mimikyu
+|-damage|p1a: Mimikyu|0 fnt
+|faint|p1a: Mimikyu
+|
+|upkeep
+|
+|switch|p1a: Houndstone|Houndstone, L86, M|264\/264
+|turn|8
+|
+|move|p2a: Girafarig|Psyshock|p1a: Houndstone
+|-damage|p1a: Houndstone|105\/264
+|move|p1a: Houndstone|Body Press|p2a: Girafarig
+|-damage|p2a: Girafarig|0 fnt
+|faint|p2a: Girafarig
+|
+|-heal|p1a: Houndstone|121\/264|[from] item: Leftovers
+|upkeep
+|
+|switch|p2a: Tatsugiri|Tatsugiri, L87, M|100\/100
+|turn|9
+|
+|move|p2a: Tatsugiri|Draco Meteor|p1a: Houndstone|[miss]
+|-miss|p2a: Tatsugiri|p1a: Houndstone
+|move|p1a: Houndstone|Poltergeist|p2a: Tatsugiri|[miss]
+|-miss|p1a: Houndstone|p2a: Tatsugiri
+|
+|-heal|p1a: Houndstone|137\/264|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|move|p2a: Tatsugiri|Draco Meteor|p1a: Houndstone
+|-damage|p1a: Houndstone|0 fnt
+|-unboost|p2a: Tatsugiri|spa|2
+|faint|p1a: Houndstone
+|
+|upkeep
+|
+|switch|p1a: Meganium|Meganium, L90, F|290\/290
+|turn|11
+|
+|switch|p2a: Arceus|Arceus-Dragon, L71|100\/100
+|move|p1a: Meganium|Energy Ball|p2a: Arceus
+|-resisted|p2a: Arceus
+|-damage|p2a: Arceus|86\/100
+|
+|upkeep
+|turn|12
+|
+|move|p2a: Arceus|Judgment|p1a: Meganium
+|-damage|p1a: Meganium|199\/290
+|move|p1a: Meganium|Energy Ball|p2a: Arceus
+|-resisted|p2a: Arceus
+|-damage|p2a: Arceus|69\/100
+|
+|-heal|p1a: Meganium|217\/290|[from] item: Leftovers
+|upkeep
+|turn|13
+|
+|-terastallize|p2a: Arceus|Fire
+|move|p2a: Arceus|Fire Blast|p1a: Meganium
+|-supereffective|p1a: Meganium
+|-damage|p1a: Meganium|43\/290
+|move|p1a: Meganium|Energy Ball|p2a: Arceus
+|-resisted|p2a: Arceus
+|-damage|p2a: Arceus|46\/100
+|
+|-heal|p1a: Meganium|61\/290|[from] item: Leftovers
+|upkeep
+|turn|14
+|
+|switch|p1a: Volcanion|Volcanion, L79|255\/255
+|move|p2a: Arceus|Judgment|p1a: Volcanion
+|-damage|p1a: Volcanion|179\/255
+|
+|upkeep
+|turn|15
+|
+|switch|p2a: Tatsugiri|Tatsugiri, L87, M|100\/100
+|move|p1a: Volcanion|Steam Eruption|p2a: Tatsugiri
+|-ability|p2a: Tatsugiri|Storm Drain|boost
+|-boost|p2a: Tatsugiri|spa|1
+|
+|upkeep
+|turn|16
+|
+|switch|p1a: Alomomola|Alomomola, L87, F|429\/429
+|move|p2a: Tatsugiri|Draco Meteor|p1a: Alomomola
+|-damage|p1a: Alomomola|50\/429
+|-unboost|p2a: Tatsugiri|spa|2
+|
+|upkeep
+|turn|17
+|
+|move|p2a: Tatsugiri|Draco Meteor|p1a: Alomomola
+|-damage|p1a: Alomomola|0 fnt
+|-unboost|p2a: Tatsugiri|spa|2
+|faint|p1a: Alomomola
+|
+|upkeep
+|
+|switch|p1a: Meganium|Meganium, L90, F|61\/290
+|turn|18
+|
+|switch|p2a: Venusaur|Venusaur, L84, F|100\/100
+|move|p1a: Meganium|Energy Ball|p2a: Venusaur
+|-resisted|p2a: Venusaur
+|-damage|p2a: Venusaur|89\/100
+|-unboost|p2a: Venusaur|spd|1
+|
+|-heal|p1a: Meganium|79\/290|[from] item: Leftovers
+|-heal|p2a: Venusaur|96\/100|[from] item: Leftovers
+|upkeep
+|turn|19
+|
+|move|p1a: Meganium|Knock Off|p2a: Venusaur
+|-damage|p2a: Venusaur|67\/100
+|-enditem|p2a: Venusaur|Leftovers|[from] move: Knock Off|[of] p1a: Meganium
+|move|p2a: Venusaur|Sludge Bomb|p1a: Meganium
+|-supereffective|p1a: Meganium
+|-damage|p1a: Meganium|0 fnt
+|faint|p1a: Meganium
+|
+|upkeep
+|
+|switch|p1a: Volcanion|Volcanion, L79|179\/255
+|turn|20
+|
+|switch|p2a: Tatsugiri|Tatsugiri, L87, M|100\/100
+|move|p1a: Volcanion|Flamethrower|p2a: Tatsugiri
+|-resisted|p2a: Tatsugiri
+|-damage|p2a: Tatsugiri|91\/100
+|
+|upkeep
+|turn|21
+|
+|move|p2a: Tatsugiri|Draco Meteor|p1a: Volcanion
+|-crit|p1a: Volcanion
+|-damage|p1a: Volcanion|13\/255
+|-unboost|p2a: Tatsugiri|spa|2
+|move|p1a: Volcanion|Sludge Bomb|p2a: Tatsugiri
+|-damage|p2a: Tatsugiri|68\/100
+|
+|upkeep
+|turn|22
+|
+|move|p2a: Tatsugiri|Rapid Spin|p1a: Volcanion
+|-damage|p1a: Volcanion|0 fnt
+|-boost|p2a: Tatsugiri|spe|1
+|faint|p1a: Volcanion
+|
+|win|SearchBotv132b11
+|deinit</script>
+</div>
+<script>
+let daily = Math.floor(Date.now()/1000/60/60/24);document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version'+daily+'"></'+'script>');
+</script>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>gen9randombattle replay: v0-heuristic vs. v1-search</title>
+<style>html,body{font-family:Verdana,sans-serif;font-size:10pt;margin:0;padding:0;}body{padding:12px 0;}</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+<input type="hidden" name="replayid" value="battle-gen9randombattle-12405" />
+<div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>
+<h1 style="font-weight:normal;text-align:center"><strong>gen9randombattle</strong><br />v0-heuristic vs. v1-search</h1>
+<script type="text/plain" class="battle-log-data">|init|battle
+|title|HeuristicBot32b10 vs. SearchBotv132b11
+|j|☆HeuristicBot32b10
+|j|☆SearchBotv132b11
+|gametype|singles
+|player|p1|HeuristicBot32b10|170|
+|player|p2|SearchBotv132b11|169|
+|gen|9
+|tier|[Gen 9] Random Battle
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Necrozma|Necrozma, L80|286\/286
+|switch|p2a: Kingdra|Kingdra, L84, F|100\/100
+|turn|1
+|
+|move|p2a: Kingdra|Draco Meteor|p1a: Necrozma
+|-damage|p1a: Necrozma|113\/286
+|-unboost|p2a: Kingdra|spa|2
+|-damage|p2a: Kingdra|91\/100|[from] item: Life Orb
+|move|p1a: Necrozma|Dragon Dance|p1a: Necrozma
+|-boost|p1a: Necrozma|atk|1
+|-boost|p1a: Necrozma|spe|1
+|
+|upkeep
+|turn|2
+|
+|move|p1a: Necrozma|Photon Geyser|p2a: Kingdra
+|-damage|p2a: Kingdra|31\/100
+|move|p2a: Kingdra|Wave Crash|p1a: Necrozma
+|-damage|p1a: Necrozma|0 fnt
+|faint|p1a: Necrozma
+|-damage|p2a: Kingdra|17\/100|[from] Recoil
+|-damage|p2a: Kingdra|7\/100|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p1a: Chimecho|Chimecho, L93, M|290\/290
+|turn|3
+|
+|switch|p2a: Galvantula|Galvantula, L82, F|100\/100
+|-terastallize|p1a: Chimecho|Poison
+|move|p1a: Chimecho|Dazzling Gleam|p2a: Galvantula
+|-crit|p2a: Galvantula
+|-damage|p2a: Galvantula|49\/100
+|
+|upkeep
+|turn|4
+|
+|switch|p2a: Glastrier|Glastrier, L86|100\/100
+|move|p1a: Chimecho|Dazzling Gleam|p2a: Glastrier
+|-damage|p2a: Glastrier|83\/100
+|
+|upkeep
+|turn|5
+|
+|move|p1a: Chimecho|Calm Mind|p1a: Chimecho
+|-boost|p1a: Chimecho|spa|1
+|-boost|p1a: Chimecho|spd|1
+|move|p2a: Glastrier|Heavy Slam|p1a: Chimecho
+|-damage|p1a: Chimecho|178\/290
+|
+|-heal|p1a: Chimecho|196\/290|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|move|p1a: Chimecho|Dazzling Gleam|p2a: Glastrier
+|-damage|p2a: Glastrier|58\/100
+|move|p2a: Glastrier|Icicle Crash|p1a: Chimecho
+|-damage|p1a: Chimecho|70\/290
+|
+|-heal|p1a: Chimecho|88\/290|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|-terastallize|p2a: Glastrier|Fighting
+|move|p1a: Chimecho|Recover|p1a: Chimecho
+|-heal|p1a: Chimecho|233\/290
+|move|p2a: Glastrier|Heavy Slam|p1a: Chimecho
+|-damage|p1a: Chimecho|111\/290
+|
+|-heal|p1a: Chimecho|129\/290|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|switch|p2a: Alomomola|Alomomola, L87, F|100\/100
+|move|p1a: Chimecho|Dazzling Gleam|p2a: Alomomola
+|-damage|p2a: Alomomola|64\/100
+|
+|-heal|p1a: Chimecho|147\/290|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|move|p1a: Chimecho|Dazzling Gleam|p2a: Alomomola
+|-damage|p2a: Alomomola|28\/100
+|move|p2a: Alomomola|Flip Turn|p1a: Chimecho
+|-damage|p1a: Chimecho|90\/290
+|
+|switch|p2a: Toucannon|Toucannon, L88, M|100\/100|[from] Flip Turn
+|
+|-heal|p1a: Chimecho|108\/290|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|-singleturn|p2a: Toucannon|move: Beak Blast
+|move|p1a: Chimecho|Recover|p1a: Chimecho
+|-heal|p1a: Chimecho|253\/290
+|move|p2a: Toucannon|Beak Blast|p1a: Chimecho
+|-damage|p1a: Chimecho|121\/290
+|
+|-heal|p1a: Chimecho|139\/290|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|-singleturn|p2a: Toucannon|move: Beak Blast
+|move|p1a: Chimecho|Recover|p1a: Chimecho
+|-heal|p1a: Chimecho|284\/290
+|move|p2a: Toucannon|Beak Blast|p1a: Chimecho
+|-damage|p1a: Chimecho|158\/290
+|
+|-heal|p1a: Chimecho|176\/290|[from] item: Leftovers
+|upkeep
+|turn|12
+|
+|-singleturn|p2a: Toucannon|move: Beak Blast
+|move|p1a: Chimecho|Dazzling Gleam|p2a: Toucannon
+|-damage|p2a: Toucannon|62\/100
+|move|p2a: Toucannon|Beak Blast|p1a: Chimecho
+|-damage|p1a: Chimecho|53\/290
+|
+|-heal|p1a: Chimecho|71\/290|[from] item: Leftovers
+|upkeep
+|turn|13
+|
+|-singleturn|p2a: Toucannon|move: Beak Blast
+|move|p1a: Chimecho|Recover|p1a: Chimecho
+|-heal|p1a: Chimecho|216\/290
+|move|p2a: Toucannon|Beak Blast|p1a: Chimecho
+|-damage|p1a: Chimecho|84\/290
+|
+|-heal|p1a: Chimecho|102\/290|[from] item: Leftovers
+|upkeep
+|turn|14
+|
+|-singleturn|p2a: Toucannon|move: Beak Blast
+|move|p1a: Chimecho|Recover|p1a: Chimecho
+|-heal|p1a: Chimecho|247\/290
+|move|p2a: Toucannon|Beak Blast|p1a: Chimecho
+|-damage|p1a: Chimecho|121\/290
+|
+|-heal|p1a: Chimecho|139\/290|[from] item: Leftovers
+|upkeep
+|turn|15
+|
+|-singleturn|p2a: Toucannon|move: Beak Blast
+|move|p1a: Chimecho|Recover|p1a: Chimecho
+|-heal|p1a: Chimecho|284\/290
+|move|p2a: Toucannon|Beak Blast|p1a: Chimecho
+|-damage|p1a: Chimecho|155\/290
+|
+|-heal|p1a: Chimecho|173\/290|[from] item: Leftovers
+|upkeep
+|turn|16
+|
+|-singleturn|p2a: Toucannon|move: Beak Blast
+|move|p1a: Chimecho|Dazzling Gleam|p2a: Toucannon
+|-damage|p2a: Toucannon|21\/100
+|move|p2a: Toucannon|Beak Blast|p1a: Chimecho
+|-damage|p1a: Chimecho|47\/290
+|
+|-heal|p1a: Chimecho|65\/290|[from] item: Leftovers
+|upkeep
+|turn|17
+|
+|switch|p2a: Lucario|Lucario, L84, M|100\/100
+|move|p1a: Chimecho|Dazzling Gleam|p2a: Lucario
+|-crit|p2a: Lucario
+|-damage|p2a: Lucario|28\/100
+|
+|-heal|p1a: Chimecho|83\/290|[from] item: Leftovers
+|upkeep
+|turn|18
+|
+|move|p2a: Lucario|Flash Cannon|p1a: Chimecho
+|-damage|p1a: Chimecho|9\/290
+|-damage|p2a: Lucario|18\/100|[from] item: Life Orb
+|move|p1a: Chimecho|Dazzling Gleam|p2a: Lucario
+|-damage|p2a: Lucario|0 fnt
+|faint|p2a: Lucario
+|
+|-heal|p1a: Chimecho|27\/290|[from] item: Leftovers
+|upkeep
+|
+|switch|p2a: Galvantula|Galvantula, L82, F|49\/100
+|turn|19
+|
+|move|p2a: Galvantula|Thunder|p1a: Chimecho|[miss]
+|-miss|p2a: Galvantula|p1a: Chimecho
+|move|p1a: Chimecho|Dazzling Gleam|p2a: Galvantula
+|-damage|p2a: Galvantula|0 fnt
+|faint|p2a: Galvantula
+|
+|-heal|p1a: Chimecho|45\/290|[from] item: Leftovers
+|upkeep
+|
+|switch|p2a: Kingdra|Kingdra, L84, F|7\/100
+|turn|20
+|
+|move|p2a: Kingdra|Draco Meteor|p1a: Chimecho
+|-damage|p1a: Chimecho|0 fnt
+|-unboost|p2a: Kingdra|spa|2
+|faint|p1a: Chimecho
+|-damage|p2a: Kingdra|0 fnt|[from] item: Life Orb
+|faint|p2a: Kingdra
+|
+|upkeep
+|
+|switch|p2a: Alomomola|Alomomola, L87, F|61\/100
+|switch|p1a: Venusaur|Venusaur, L84, M|272\/272
+|turn|21
+|
+|move|p1a: Venusaur|Giga Drain|p2a: Alomomola
+|-supereffective|p2a: Alomomola
+|-damage|p2a: Alomomola|3\/100
+|move|p2a: Alomomola|Flip Turn|p1a: Venusaur
+|-resisted|p1a: Venusaur
+|-damage|p1a: Venusaur|243\/272
+|
+|switch|p2a: Glastrier|Glastrier, L86, tera:Fighting|58\/100|[from] Flip Turn
+|
+|-heal|p1a: Venusaur|260\/272|[from] item: Leftovers
+|upkeep
+|turn|22
+|
+|move|p1a: Venusaur|Sludge Bomb|p2a: Glastrier
+|-damage|p2a: Glastrier|31\/100
+|-status|p2a: Glastrier|psn
+|move|p2a: Glastrier|Icicle Crash|p1a: Venusaur
+|-supereffective|p1a: Venusaur
+|-damage|p1a: Venusaur|0 fnt
+|faint|p1a: Venusaur
+|-ability|p2a: Glastrier|Chilling Neigh|boost
+|-boost|p2a: Glastrier|atk|1
+|
+|-damage|p2a: Glastrier|18\/100 psn|[from] psn
+|upkeep
+|
+|switch|p1a: Garchomp|Garchomp, L74, F|282\/282
+|turn|23
+|
+|move|p1a: Garchomp|Earthquake|p2a: Glastrier
+|-damage|p2a: Glastrier|0 fnt
+|faint|p2a: Glastrier
+|
+|upkeep
+|
+|switch|p2a: Toucannon|Toucannon, L88, M|21\/100
+|turn|24
+|
+|move|p1a: Garchomp|Iron Head|p2a: Toucannon
+|-crit|p2a: Toucannon
+|-damage|p2a: Toucannon|0 fnt
+|faint|p2a: Toucannon
+|
+|upkeep
+|
+|switch|p2a: Alomomola|Alomomola, L87, F|36\/100
+|turn|25
+|
+|move|p1a: Garchomp|Earthquake|p2a: Alomomola
+|-damage|p2a: Alomomola|9\/100
+|move|p2a: Alomomola|Scald|p1a: Garchomp
+|-damage|p1a: Garchomp|222\/282
+|
+|upkeep
+|turn|26
+|
+|move|p2a: Alomomola|Protect|p2a: Alomomola
+|-singleturn|p2a: Alomomola|Protect
+|move|p1a: Garchomp|Earthquake|p2a: Alomomola
+|-activate|p2a: Alomomola|move: Protect
+|
+|upkeep
+|turn|27
+|
+|move|p2a: Alomomola|Protect||[still]
+|-fail|p2a: Alomomola
+|move|p1a: Garchomp|Earthquake|p2a: Alomomola
+|-damage|p2a: Alomomola|0 fnt
+|faint|p2a: Alomomola
+|
+|win|HeuristicBot32b10
+|deinit</script>
+</div>
+<script>
+let daily = Math.floor(Date.now()/1000/60/60/24);document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version'+daily+'"></'+'script>');
+</script>

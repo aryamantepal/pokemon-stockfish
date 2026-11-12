@@ -1,0 +1,25 @@
+{
+  "agents": [
+    "random",
+    "max-power",
+    "v0-heuristic",
+    "v1-search"
+  ],
+  "git_sha": "9b0296c80aafc9d083d7dce2bcd1ae03fbb1e875",
+  "dirty": false,
+  "showdown_sha": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+  "showdown_dirty": false,
+  "format": "gen9randombattle",
+  "decision_seconds": 0.5,
+  "watchdog_seconds": 600,
+  "model": null,
+  "temperature": null,
+  "token_cap": 0,
+  "spend_cap_usd": 0,
+  "search_engine": "automatic Showdown lookahead with fast-sim fallback",
+  "seed": 100,
+  "seed_scope": "pair ordering only; Showdown teams/rolls and agent RNG are not seeded",
+  "fit_per_directed_pair": 25,
+  "held_out_per_directed_pair": 5,
+  "stalled_battles": 0
+}

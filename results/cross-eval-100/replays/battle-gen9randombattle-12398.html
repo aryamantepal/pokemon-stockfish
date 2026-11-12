@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>gen9randombattle replay: v0-heuristic vs. v1-search</title>
+<style>html,body{font-family:Verdana,sans-serif;font-size:10pt;margin:0;padding:0;}body{padding:12px 0;}</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+<input type="hidden" name="replayid" value="battle-gen9randombattle-12398" />
+<div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>
+<h1 style="font-weight:normal;text-align:center"><strong>gen9randombattle</strong><br />v0-heuristic vs. v1-search</h1>
+<script type="text/plain" class="battle-log-data">|init|battle
+|title|HeuristicBot32b10 vs. SearchBotv132b11
+|j|☆HeuristicBot32b10
+|j|☆SearchBotv132b11
+|gametype|singles
+|player|p1|HeuristicBot32b10|170|
+|player|p2|SearchBotv132b11|169|
+|gen|9
+|tier|[Gen 9] Random Battle
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Swalot|Swalot, L90, M|326\/326
+|switch|p2a: Salazzle|Salazzle, L83, F|100\/100
+|turn|1
+|
+|switch|p2a: Mudsdale|Mudsdale, L83, F|100\/100
+|move|p1a: Swalot|Thunder Wave|p2a: Mudsdale
+|-immune|p2a: Mudsdale
+|
+|upkeep
+|turn|2
+|
+|move|p1a: Swalot|Thunder Wave|p2a: Mudsdale
+|-immune|p2a: Mudsdale
+|move|p2a: Mudsdale|Earthquake|p1a: Swalot
+|-supereffective|p1a: Swalot
+|-damage|p1a: Swalot|74\/326
+|
+|-heal|p1a: Swalot|94\/326|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|move|p1a: Swalot|Thunder Wave|p2a: Mudsdale
+|-immune|p2a: Mudsdale
+|move|p2a: Mudsdale|Earthquake|p1a: Swalot
+|-supereffective|p1a: Swalot
+|-damage|p1a: Swalot|0 fnt
+|faint|p1a: Swalot
+|
+|upkeep
+|
+|switch|p1a: Corviknight|Corviknight, L80, F|288\/288
+|turn|4
+|
+|switch|p2a: Politoed|Politoed, L88, M|100\/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|move|p1a: Corviknight|Brave Bird|p2a: Politoed
+|-damage|p2a: Politoed|64\/100
+|-damage|p1a: Corviknight|251\/288|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Politoed|70\/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|-terastallize|p2a: Politoed|Steel
+|move|p2a: Politoed|Surf|p1a: Corviknight
+|-damage|p1a: Corviknight|85\/288
+|move|p1a: Corviknight|Brave Bird|p2a: Politoed
+|-resisted|p2a: Politoed
+|-damage|p2a: Politoed|51\/100
+|-damage|p1a: Corviknight|67\/288|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Politoed|57\/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|move|p2a: Politoed|Surf|p1a: Corviknight
+|-damage|p1a: Corviknight|0 fnt
+|faint|p1a: Corviknight
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Politoed|63\/100|[from] item: Leftovers
+|upkeep
+|
+|switch|p1a: Grafaiai|Grafaiai, L86, M|249\/249
+|turn|7
+|
+|move|p1a: Grafaiai|Swords Dance|p1a: Grafaiai
+|-boost|p1a: Grafaiai|atk|2
+|move|p2a: Politoed|Surf|p1a: Grafaiai
+|-damage|p1a: Grafaiai|75\/249
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Politoed|69\/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|switch|p2a: Mudsdale|Mudsdale, L83, F|100\/100
+|move|p1a: Grafaiai|Knock Off|p2a: Mudsdale
+|-damage|p2a: Mudsdale|45\/100
+|-ability|p2a: Mudsdale|Stamina|boost
+|-boost|p2a: Mudsdale|def|1
+|-status|p2a: Mudsdale|psn|[from] ability: Poison Touch|[of] p1a: Grafaiai
+|-enditem|p2a: Mudsdale|Leftovers|[from] move: Knock Off|[of] p1a: Grafaiai
+|-damage|p1a: Grafaiai|51\/249|[from] item: Life Orb
+|
+|-weather|none
+|-damage|p2a: Mudsdale|33\/100 psn|[from] psn
+|upkeep
+|turn|9
+|
+|move|p1a: Grafaiai|Gunk Shot|p2a: Mudsdale
+|-resisted|p2a: Mudsdale
+|-damage|p2a: Mudsdale|0 fnt
+|faint|p2a: Mudsdale
+|-damage|p1a: Grafaiai|27\/249|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p2a: Noivern|Noivern, L82, M|100\/100
+|turn|10
+|
+|move|p2a: Noivern|Flamethrower|p1a: Grafaiai
+|-damage|p1a: Grafaiai|0 fnt
+|faint|p1a: Grafaiai
+|
+|upkeep
+|
+|switch|p1a: Dugtrio|Dugtrio, L84, M|196\/196
+|turn|11
+|
+|move|p1a: Dugtrio|Swords Dance|p1a: Dugtrio
+|-boost|p1a: Dugtrio|atk|2
+|move|p2a: Noivern|Draco Meteor|p1a: Dugtrio
+|-crit|p1a: Dugtrio
+|-damage|p1a: Dugtrio|0 fnt
+|-unboost|p2a: Noivern|spa|2
+|faint|p1a: Dugtrio
+|
+|upkeep
+|
+|switch|p1a: Dudunsparce|Dudunsparce, L83, M|343\/343
+|turn|12
+|
+|switch|p2a: Hitmonlee|Hitmonlee, L85, M|100\/100
+|move|p1a: Dudunsparce|Toxic|p2a: Hitmonlee
+|-status|p2a: Hitmonlee|tox
+|
+|-damage|p2a: Hitmonlee|94\/100 tox|[from] psn
+|upkeep
+|turn|13
+|
+|move|p2a: Hitmonlee|Close Combat|p1a: Dudunsparce
+|-supereffective|p1a: Dudunsparce
+|-damage|p1a: Dudunsparce|31\/343
+|-unboost|p2a: Hitmonlee|def|1
+|-unboost|p2a: Hitmonlee|spd|1
+|-enditem|p2a: Hitmonlee|White Herb
+|-clearnegativeboost|p2a: Hitmonlee|[silent]
+|move|p1a: Dudunsparce|Boomburst|p2a: Hitmonlee
+|-damage|p2a: Hitmonlee|43\/100 tox
+|
+|-heal|p1a: Dudunsparce|52\/343|[from] item: Leftovers
+|-damage|p2a: Hitmonlee|30\/100 tox|[from] psn
+|upkeep
+|turn|14
+|
+|-terastallize|p1a: Dudunsparce|Ground
+|move|p2a: Hitmonlee|Poison Jab|p1a: Dudunsparce
+|-resisted|p1a: Dudunsparce
+|-crit|p1a: Dudunsparce
+|-damage|p1a: Dudunsparce|0 fnt
+|faint|p1a: Dudunsparce
+|
+|-damage|p2a: Hitmonlee|12\/100 tox|[from] psn
+|upkeep
+|
+|switch|p1a: Suicune|Suicune, L82|298\/298
+|-ability|p1a: Suicune|Pressure
+|turn|15
+|
+|switch|p2a: Munkidori|Munkidori, L79, M|100\/100
+|move|p1a: Suicune|Scald|p2a: Munkidori
+|-damage|p2a: Munkidori|82\/100
+|-status|p2a: Munkidori|brn
+|
+|-damage|p2a: Munkidori|76\/100 brn|[from] brn
+|upkeep
+|turn|16
+|
+|switch|p2a: Noivern|Noivern, L82, M|100\/100
+|move|p1a: Suicune|Calm Mind|p1a: Suicune
+|-boost|p1a: Suicune|spa|1
+|-boost|p1a: Suicune|spd|1
+|
+|upkeep
+|turn|17
+|
+|move|p2a: Noivern|Hurricane|p1a: Suicune|[miss]
+|-miss|p2a: Noivern|p1a: Suicune
+|move|p1a: Suicune|Calm Mind|p1a: Suicune
+|-boost|p1a: Suicune|spa|1
+|-boost|p1a: Suicune|spd|1
+|
+|upkeep
+|turn|18
+|
+|switch|p2a: Munkidori|Munkidori, L79, M|76\/100 brn
+|move|p1a: Suicune|Calm Mind|p1a: Suicune
+|-boost|p1a: Suicune|spa|1
+|-boost|p1a: Suicune|spd|1
+|
+|-damage|p2a: Munkidori|70\/100 brn|[from] brn
+|upkeep
+|turn|19
+|
+|move|p2a: Munkidori|Sludge Wave|p1a: Suicune
+|-crit|p1a: Suicune
+|-damage|p1a: Suicune|162\/298
+|-status|p1a: Suicune|tox|[from] ability: Toxic Chain|[of] p2a: Munkidori
+|move|p1a: Suicune|Scald|p2a: Munkidori
+|-damage|p2a: Munkidori|24\/100 brn
+|
+|-heal|p1a: Suicune|180\/298 tox|[from] item: Leftovers
+|-damage|p1a: Suicune|162\/298 tox|[from] psn
+|-damage|p2a: Munkidori|18\/100 brn|[from] brn
+|upkeep
+|turn|20
+|
+|move|p2a: Munkidori|Psychic Noise|p1a: Suicune
+|-damage|p1a: Suicune|131\/298 tox
+|-start|p1a: Suicune|move: Heal Block
+|move|p1a: Suicune|Scald|p2a: Munkidori
+|-damage|p2a: Munkidori|0 fnt
+|faint|p2a: Munkidori
+|
+|-damage|p1a: Suicune|95\/298 tox|[from] psn
+|upkeep
+|
+|switch|p2a: Hitmonlee|Hitmonlee, L85, M|12\/100 tox
+|turn|21
+|
+|move|p2a: Hitmonlee|Close Combat|p1a: Suicune
+|-damage|p1a: Suicune|0 fnt
+|-unboost|p2a: Hitmonlee|def|1
+|-unboost|p2a: Hitmonlee|spd|1
+|faint|p1a: Suicune
+|
+|win|SearchBotv132b11
+|deinit</script>
+</div>
+<script>
+let daily = Math.floor(Date.now()/1000/60/60/24);document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version'+daily+'"></'+'script>');
+</script>

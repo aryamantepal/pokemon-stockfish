@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>gen9randombattle replay: v0-heuristic vs. v1-search</title>
+<style>html,body{font-family:Verdana,sans-serif;font-size:10pt;margin:0;padding:0;}body{padding:12px 0;}</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+<input type="hidden" name="replayid" value="battle-gen9randombattle-12393" />
+<div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>
+<h1 style="font-weight:normal;text-align:center"><strong>gen9randombattle</strong><br />v0-heuristic vs. v1-search</h1>
+<script type="text/plain" class="battle-log-data">|init|battle
+|title|HeuristicBot32b10 vs. SearchBotv132b11
+|j|☆HeuristicBot32b10
+|j|☆SearchBotv132b11
+|gametype|singles
+|player|p1|HeuristicBot32b10|170|
+|player|p2|SearchBotv132b11|169|
+|gen|9
+|tier|[Gen 9] Random Battle
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Comfey|Comfey, L85, M|225\/225
+|switch|p2a: Hoopa|Hoopa, L85|100\/100
+|turn|1
+|
+|move|p1a: Comfey|Calm Mind|p1a: Comfey
+|-boost|p1a: Comfey|spa|1
+|-boost|p1a: Comfey|spd|1
+|move|p2a: Hoopa|Psyshock|p1a: Comfey
+|-damage|p1a: Comfey|65\/225
+|-damage|p2a: Hoopa|91\/100|[from] item: Life Orb
+|
+|-heal|p1a: Comfey|79\/225|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|move|p1a: Comfey|Draining Kiss|p2a: Hoopa
+|-damage|p2a: Hoopa|72\/100
+|-heal|p1a: Comfey|118\/225|[from] drain|[of] p2a: Hoopa
+|move|p2a: Hoopa|Psyshock|p1a: Comfey
+|-damage|p1a: Comfey|0 fnt
+|faint|p1a: Comfey
+|-damage|p2a: Hoopa|62\/100|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p1a: Flapple|Flapple, L88, F|266\/266
+|turn|3
+|
+|switch|p2a: Skeledirge|Skeledirge, L79, M|100\/100
+|-terastallize|p1a: Flapple|Dragon
+|move|p1a: Flapple|Sucker Punch||[still]
+|-fail|p1a: Flapple
+|
+|upkeep
+|turn|4
+|
+|move|p1a: Flapple|Dragon Dance|p1a: Flapple
+|-boost|p1a: Flapple|atk|1
+|-boost|p1a: Flapple|spe|1
+|move|p2a: Skeledirge|Will-O-Wisp|p1a: Flapple
+|-status|p1a: Flapple|brn
+|-enditem|p1a: Flapple|Lum Berry|[eat]
+|-curestatus|p1a: Flapple|brn|[msg]
+|
+|upkeep
+|turn|5
+|
+|-terastallize|p2a: Skeledirge|Water
+|move|p1a: Flapple|Outrage|p2a: Skeledirge|[miss]
+|-miss|p1a: Flapple|p2a: Skeledirge
+|move|p2a: Skeledirge|Hex|p1a: Flapple
+|-damage|p1a: Flapple|179\/266
+|
+|upkeep
+|turn|6
+|
+|switch|p2a: Hoopa|Hoopa, L85|62\/100
+|move|p1a: Flapple|Outrage|p2a: Hoopa
+|-damage|p2a: Hoopa|0 fnt
+|faint|p2a: Hoopa
+|
+|upkeep
+|
+|switch|p2a: Mewtwo|Mewtwo, L72|100\/100
+|-ability|p2a: Mewtwo|Unnerve
+|turn|7
+|
+|move|p1a: Flapple|Outrage|p2a: Mewtwo|[from] lockedmove
+|-damage|p2a: Mewtwo|0 fnt
+|faint|p2a: Mewtwo
+|
+|upkeep
+|
+|switch|p2a: Venomoth|Venomoth, L84, F|100\/100
+|turn|8
+|
+|move|p1a: Flapple|Outrage|p2a: Venomoth|[from] lockedmove
+|-damage|p2a: Venomoth|0 fnt
+|faint|p2a: Venomoth
+|-start|p1a: Flapple|confusion|[fatigue]
+|
+|upkeep
+|
+|switch|p2a: Skeledirge|Skeledirge, L79, M, tera:Water|100\/100
+|turn|9
+|
+|-activate|p1a: Flapple|confusion
+|move|p1a: Flapple|Outrage|p2a: Skeledirge|[miss]
+|-miss|p1a: Flapple|p2a: Skeledirge
+|move|p2a: Skeledirge|Hex|p1a: Flapple
+|-damage|p1a: Flapple|91\/266
+|
+|upkeep
+|turn|10
+|
+|-end|p1a: Flapple|confusion
+|move|p1a: Flapple|Outrage|p2a: Skeledirge
+|-damage|p2a: Skeledirge|5\/100
+|move|p2a: Skeledirge|Hex|p1a: Flapple
+|-damage|p1a: Flapple|4\/266
+|
+|upkeep
+|turn|11
+|
+|move|p1a: Flapple|Outrage|p2a: Skeledirge|[from] lockedmove|[miss]
+|-miss|p1a: Flapple|p2a: Skeledirge
+|move|p2a: Skeledirge|Will-O-Wisp|p1a: Flapple
+|-status|p1a: Flapple|brn
+|
+|-damage|p1a: Flapple|0 fnt|[from] brn
+|faint|p1a: Flapple
+|upkeep
+|
+|switch|p1a: Phione|Phione, L91|293\/293
+|turn|12
+|
+|switch|p2a: Crawdaunt|Crawdaunt, L84, M|100\/100
+|move|p1a: Phione|Scald|p2a: Crawdaunt
+|-resisted|p2a: Crawdaunt
+|-damage|p2a: Crawdaunt|75\/100
+|-status|p2a: Crawdaunt|brn
+|
+|-damage|p2a: Crawdaunt|69\/100 brn|[from] brn
+|upkeep
+|turn|13
+|
+|move|p1a: Phione|Scald|p2a: Crawdaunt
+|-resisted|p2a: Crawdaunt
+|-damage|p2a: Crawdaunt|44\/100 brn
+|move|p2a: Crawdaunt|Knock Off|p1a: Phione
+|-damage|p1a: Phione|197\/293
+|-enditem|p1a: Phione|Leftovers|[from] move: Knock Off|[of] p2a: Crawdaunt
+|-damage|p2a: Crawdaunt|34\/100 brn|[from] item: Life Orb
+|
+|-damage|p2a: Crawdaunt|28\/100 brn|[from] brn
+|upkeep
+|turn|14
+|
+|move|p1a: Phione|Scald|p2a: Crawdaunt
+|-resisted|p2a: Crawdaunt
+|-damage|p2a: Crawdaunt|2\/100 brn
+|move|p2a: Crawdaunt|Knock Off|p1a: Phione
+|-damage|p1a: Phione|123\/293
+|-damage|p2a: Crawdaunt|0 fnt|[from] item: Life Orb
+|faint|p2a: Crawdaunt
+|
+|upkeep
+|
+|switch|p2a: Lycanroc|Lycanroc-Dusk, L81, F|100\/100
+|turn|15
+|
+|move|p2a: Lycanroc|Psychic Fangs|p1a: Phione
+|-damage|p1a: Phione|0 fnt
+|faint|p1a: Phione
+|
+|upkeep
+|
+|switch|p1a: Deoxys|Deoxys-Attack, L72|191\/191
+|-ability|p1a: Deoxys|Pressure
+|turn|16
+|
+|move|p1a: Deoxys|Superpower|p2a: Lycanroc
+|-supereffective|p2a: Lycanroc
+|-damage|p2a: Lycanroc|0 fnt
+|-unboost|p1a: Deoxys|atk|1
+|-unboost|p1a: Deoxys|def|1
+|faint|p2a: Lycanroc
+|-damage|p1a: Deoxys|172\/191|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p2a: Skeledirge|Skeledirge, L79, M, tera:Water|5\/100
+|turn|17
+|
+|move|p1a: Deoxys|Psycho Boost|p2a: Skeledirge
+|-damage|p2a: Skeledirge|0 fnt
+|-unboost|p1a: Deoxys|spa|2
+|faint|p2a: Skeledirge
+|-damage|p1a: Deoxys|153\/191|[from] item: Life Orb
+|
+|win|HeuristicBot32b10
+|deinit</script>
+</div>
+<script>
+let daily = Math.floor(Date.now()/1000/60/60/24);document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version'+daily+'"></'+'script>');
+</script>

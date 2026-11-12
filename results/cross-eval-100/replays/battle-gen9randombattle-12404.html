@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>gen9randombattle replay: v0-heuristic vs. v1-search</title>
+<style>html,body{font-family:Verdana,sans-serif;font-size:10pt;margin:0;padding:0;}body{padding:12px 0;}</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+<input type="hidden" name="replayid" value="battle-gen9randombattle-12404" />
+<div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>
+<h1 style="font-weight:normal;text-align:center"><strong>gen9randombattle</strong><br />v0-heuristic vs. v1-search</h1>
+<script type="text/plain" class="battle-log-data">|init|battle
+|title|HeuristicBot32b10 vs. SearchBotv132b11
+|j|☆HeuristicBot32b10
+|j|☆SearchBotv132b11
+|gametype|singles
+|player|p1|HeuristicBot32b10|170|
+|player|p2|SearchBotv132b11|169|
+|gen|9
+|tier|[Gen 9] Random Battle
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Dugtrio|Dugtrio-Alola, L84, F|196\/196
+|switch|p2a: Banette|Banette, L93, M|100\/100
+|turn|1
+|
+|move|p1a: Dugtrio|Earthquake|p2a: Banette
+|-damage|p2a: Banette|36\/100
+|-start|p1a: Dugtrio|Disable|Earthquake|[from] ability: Cursed Body|[of] p2a: Banette
+|move|p2a: Banette|Poltergeist|p1a: Dugtrio
+|-activate|p1a: Dugtrio|move: Poltergeist|Choice Band
+|-damage|p1a: Dugtrio|0 fnt
+|faint|p1a: Dugtrio
+|-damage|p2a: Banette|26\/100|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p1a: Shiftry|Shiftry, L89, M|305\/305
+|turn|2
+|
+|switch|p2a: Rotom|Rotom-Fan, L86|100\/100
+|-terastallize|p1a: Shiftry|Dark
+|move|p1a: Shiftry|Knock Off|p2a: Rotom
+|-damage|p2a: Rotom|24\/100
+|-enditem|p2a: Rotom|Heavy-Duty Boots|[from] move: Knock Off|[of] p1a: Shiftry
+|-damage|p1a: Shiftry|275\/305|[from] item: Life Orb
+|
+|upkeep
+|turn|3
+|
+|switch|p2a: Mienshao|Mienshao, L83, M|100\/100
+|move|p1a: Shiftry|Knock Off|p2a: Mienshao
+|-resisted|p2a: Mienshao
+|-damage|p2a: Mienshao|48\/100
+|-enditem|p2a: Mienshao|Assault Vest|[from] move: Knock Off|[of] p1a: Shiftry
+|-damage|p1a: Shiftry|245\/305|[from] item: Life Orb
+|
+|upkeep
+|turn|4
+|
+|move|p2a: Mienshao|Close Combat|p1a: Shiftry
+|-supereffective|p1a: Shiftry
+|-damage|p1a: Shiftry|0 fnt
+|-unboost|p2a: Mienshao|def|1
+|-unboost|p2a: Mienshao|spd|1
+|faint|p1a: Shiftry
+|
+|upkeep
+|
+|switch|p1a: Dondozo|Dondozo, L78, M|362\/362
+|turn|5
+|
+|switch|p2a: Rabsca|Rabsca, L91, F|100\/100
+|move|p1a: Dondozo|Wave Crash|p2a: Rabsca
+|-damage|p2a: Rabsca|65\/100
+|-damage|p1a: Dondozo|328\/362|[from] Recoil
+|
+|-heal|p1a: Dondozo|350\/362|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|move|p2a: Rabsca|Bug Buzz|p1a: Dondozo
+|-damage|p1a: Dondozo|184\/362
+|move|p1a: Dondozo|Wave Crash|p2a: Rabsca
+|-damage|p2a: Rabsca|28\/100
+|-damage|p1a: Dondozo|149\/362|[from] Recoil
+|
+|-heal|p1a: Dondozo|171\/362|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|move|p2a: Rabsca|Bug Buzz|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|
+|upkeep
+|
+|switch|p1a: Raikou|Raikou, L82|282\/282
+|-ability|p1a: Raikou|Pressure
+|turn|8
+|
+|switch|p2a: Flutter Mane|Flutter Mane, L74|100\/100
+|move|p1a: Raikou|Shadow Ball|p2a: Flutter Mane
+|-supereffective|p2a: Flutter Mane
+|-damage|p2a: Flutter Mane|33\/100
+|
+|upkeep
+|turn|9
+|
+|-end|p2a: Flutter Mane|Protosynthesis|[silent]
+|switch|p2a: Sneasler|Sneasler, L74, F|100\/100
+|move|p1a: Raikou|Shadow Ball|p2a: Sneasler
+|-damage|p2a: Sneasler|56\/100
+|
+|upkeep
+|turn|10
+|
+|move|p1a: Raikou|Shadow Ball|p2a: Sneasler
+|-damage|p2a: Sneasler|7\/100
+|move|p2a: Sneasler|Close Combat|p1a: Raikou
+|-damage|p1a: Raikou|134\/282
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|
+|upkeep
+|turn|11
+|
+|move|p2a: Sneasler|Dire Claw|p1a: Raikou
+|-damage|p1a: Raikou|43\/282
+|-status|p1a: Raikou|psn
+|move|p1a: Raikou|Shadow Ball|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-damage|p1a: Raikou|8\/282 psn|[from] psn
+|upkeep
+|
+|switch|p2a: Mienshao|Mienshao, L83, M|81\/100
+|turn|12
+|
+|move|p2a: Mienshao|Fake Out|p1a: Raikou
+|-damage|p1a: Raikou|0 fnt
+|faint|p1a: Raikou
+|
+|upkeep
+|
+|switch|p1a: Infernape|Infernape, L82, M|259\/259
+|turn|13
+|
+|move|p2a: Mienshao|Fake Out||[still]
+|-hint|Fake Out only works on your first turn out.
+|-fail|p2a: Mienshao
+|move|p1a: Infernape|Close Combat|p2a: Mienshao
+|-damage|p2a: Mienshao|0 fnt
+|-unboost|p1a: Infernape|def|1
+|-unboost|p1a: Infernape|spd|1
+|faint|p2a: Mienshao
+|-damage|p1a: Infernape|234\/259|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p2a: Flutter Mane|Flutter Mane, L74|33\/100
+|turn|14
+|
+|move|p2a: Flutter Mane|Moonblast|p1a: Infernape
+|-damage|p1a: Infernape|0 fnt
+|faint|p1a: Infernape
+|-damage|p2a: Flutter Mane|23\/100|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p1a: Flygon|Flygon, L82, F|265\/265
+|turn|15
+|
+|move|p1a: Flygon|Earthquake|p2a: Flutter Mane
+|-damage|p2a: Flutter Mane|0 fnt
+|faint|p2a: Flutter Mane
+|-end|p2a: Flutter Mane|Protosynthesis|[silent]
+|
+|upkeep
+|
+|switch|p2a: Rabsca|Rabsca, L91, F|28\/100
+|turn|16
+|
+|move|p1a: Flygon|Earthquake|p2a: Rabsca
+|-resisted|p2a: Rabsca
+|-damage|p2a: Rabsca|10\/100
+|move|p2a: Rabsca|Revival Blessing|p2a: Rabsca
+|
+|-heal|p2: Mienshao|50\/100|[from] move: Revival Blessing
+|
+|upkeep
+|turn|17
+|
+|switch|p2a: Rotom|Rotom-Fan, L86|24\/100
+|move|p1a: Flygon|Earthquake|p2a: Rotom
+|-immune|p2a: Rotom
+|
+|upkeep
+|turn|18
+|
+|-terastallize|p2a: Rotom|Electric
+|move|p1a: Flygon|Earthquake|p2a: Rotom
+|-immune|p2a: Rotom|[from] ability: Levitate
+|move|p2a: Rotom|Air Slash|p1a: Flygon
+|-damage|p1a: Flygon|163\/265
+|
+|upkeep
+|turn|19
+|
+|move|p1a: Flygon|Earthquake|p2a: Rotom
+|-immune|p2a: Rotom|[from] ability: Levitate
+|move|p2a: Rotom|Air Slash|p1a: Flygon
+|-damage|p1a: Flygon|69\/265
+|
+|upkeep
+|turn|20
+|
+|move|p1a: Flygon|Earthquake|p2a: Rotom
+|-immune|p2a: Rotom|[from] ability: Levitate
+|move|p2a: Rotom|Air Slash|p1a: Flygon
+|-damage|p1a: Flygon|0 fnt
+|faint|p1a: Flygon
+|
+|win|SearchBotv132b11
+|deinit</script>
+</div>
+<script>
+let daily = Math.floor(Date.now()/1000/60/60/24);document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version'+daily+'"></'+'script>');
+</script>

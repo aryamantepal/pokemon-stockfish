@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>gen9randombattle replay: v0-heuristic vs. v1-search</title>
+<style>html,body{font-family:Verdana,sans-serif;font-size:10pt;margin:0;padding:0;}body{padding:12px 0;}</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+<input type="hidden" name="replayid" value="battle-gen9randombattle-12400" />
+<div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>
+<h1 style="font-weight:normal;text-align:center"><strong>gen9randombattle</strong><br />v0-heuristic vs. v1-search</h1>
+<script type="text/plain" class="battle-log-data">|init|battle
+|title|HeuristicBot32b10 vs. SearchBotv132b11
+|j|☆HeuristicBot32b10
+|j|☆SearchBotv132b11
+|gametype|singles
+|player|p1|HeuristicBot32b10|170|
+|player|p2|SearchBotv132b11|169|
+|gen|9
+|tier|[Gen 9] Random Battle
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Meganium|Meganium, L90, F|290\/290
+|switch|p2a: Trevenant|Trevenant, L89, F|100\/100
+|turn|1
+|
+|move|p2a: Trevenant|Protect|p2a: Trevenant
+|-singleturn|p2a: Trevenant|Protect
+|move|p1a: Meganium|Swords Dance|p1a: Meganium
+|-boost|p1a: Meganium|atk|2
+|
+|upkeep
+|turn|2
+|
+|move|p2a: Trevenant|Protect||[still]
+|-fail|p2a: Trevenant
+|move|p1a: Meganium|Swords Dance|p1a: Meganium
+|-boost|p1a: Meganium|atk|2
+|
+|upkeep
+|turn|3
+|
+|move|p2a: Trevenant|Protect|p2a: Trevenant
+|-singleturn|p2a: Trevenant|Protect
+|move|p1a: Meganium|Knock Off|p2a: Trevenant
+|-activate|p2a: Trevenant|move: Protect
+|
+|upkeep
+|turn|4
+|
+|move|p2a: Trevenant|Protect|p2a: Trevenant
+|-singleturn|p2a: Trevenant|Protect
+|move|p1a: Meganium|Knock Off|p2a: Trevenant
+|-activate|p2a: Trevenant|move: Protect
+|
+|upkeep
+|turn|5
+|
+|move|p2a: Trevenant|Protect||[still]
+|-fail|p2a: Trevenant
+|move|p1a: Meganium|Knock Off|p2a: Trevenant
+|-supereffective|p2a: Trevenant
+|-damage|p2a: Trevenant|0 fnt
+|-enditem|p2a: Trevenant|Sitrus Berry|[from] move: Knock Off|[of] p1a: Meganium
+|faint|p2a: Trevenant
+|
+|upkeep
+|
+|switch|p2a: Gurdurr|Gurdurr, L85, M|100\/100
+|turn|6
+|
+|move|p1a: Meganium|Petal Blizzard|p2a: Gurdurr
+|-damage|p2a: Gurdurr|32\/100
+|move|p2a: Gurdurr|Drain Punch|p1a: Meganium
+|-damage|p1a: Meganium|215\/290
+|-heal|p2a: Gurdurr|45\/100|[from] drain|[of] p1a: Meganium
+|
+|-heal|p1a: Meganium|233\/290|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|-terastallize|p1a: Meganium|Ground
+|move|p2a: Gurdurr|Mach Punch|p1a: Meganium
+|-damage|p1a: Meganium|193\/290
+|move|p1a: Meganium|Petal Blizzard|p2a: Gurdurr
+|-damage|p2a: Gurdurr|0 fnt
+|faint|p2a: Gurdurr
+|
+|-heal|p1a: Meganium|211\/290|[from] item: Leftovers
+|upkeep
+|
+|switch|p2a: Brambleghast|Brambleghast, L88, F|100\/100
+|turn|8
+|
+|move|p2a: Brambleghast|Power Whip|p1a: Meganium
+|-supereffective|p1a: Meganium
+|-damage|p1a: Meganium|0 fnt
+|faint|p1a: Meganium
+|
+|upkeep
+|
+|switch|p1a: Cinccino|Cinccino, L83, F|260\/260
+|turn|9
+|
+|-terastallize|p2a: Brambleghast|Water
+|move|p1a: Cinccino|U-turn|p2a: Brambleghast
+|-damage|p2a: Brambleghast|76\/100
+|
+|switch|p1a: Rotom|Rotom-Mow, L87|229\/229|[from] U-turn
+|move|p2a: Brambleghast|Power Whip|p1a: Rotom
+|-resisted|p1a: Rotom
+|-damage|p1a: Rotom|166\/229
+|
+|-heal|p2a: Brambleghast|83\/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|switch|p2a: Pachirisu|Pachirisu, L96, F|100\/100
+|move|p1a: Rotom|Leaf Storm|p2a: Pachirisu
+|-damage|p2a: Pachirisu|69\/100
+|-unboost|p1a: Rotom|spa|2
+|
+|upkeep
+|turn|11
+|
+|move|p1a: Rotom|Leaf Storm|p2a: Pachirisu
+|-damage|p2a: Pachirisu|52\/100
+|-unboost|p1a: Rotom|spa|2
+|move|p2a: Pachirisu|Super Fang|p1a: Rotom
+|-damage|p1a: Rotom|83\/229
+|
+|upkeep
+|turn|12
+|
+|move|p1a: Rotom|Leaf Storm|p2a: Pachirisu
+|-damage|p2a: Pachirisu|40\/100
+|-unboost|p1a: Rotom|spa|2
+|move|p2a: Pachirisu|Super Fang|p1a: Rotom
+|-damage|p1a: Rotom|42\/229
+|
+|upkeep
+|turn|13
+|
+|move|p1a: Rotom|Leaf Storm|p2a: Pachirisu
+|-damage|p2a: Pachirisu|32\/100
+|move|p2a: Pachirisu|U-turn|p1a: Rotom
+|-supereffective|p1a: Rotom
+|-damage|p1a: Rotom|0 fnt
+|faint|p1a: Rotom
+|
+|switch|p2a: Bellibolt|Bellibolt, L84, F|100\/100|[from] U-turn
+|
+|upkeep
+|
+|switch|p1a: Dedenne|Dedenne, L88, M|261\/261
+|turn|14
+|
+|move|p1a: Dedenne|Dazzling Gleam|p2a: Bellibolt
+|-crit|p2a: Bellibolt
+|-damage|p2a: Bellibolt|59\/100
+|-start|p2a: Bellibolt|Charge|Dazzling Gleam|[from] ability: Electromorphosis
+|move|p2a: Bellibolt|Thunderbolt|p1a: Dedenne
+|-resisted|p1a: Dedenne
+|-damage|p1a: Dedenne|143\/261
+|-end|p2a: Bellibolt|Charge|[silent]
+|
+|-heal|p2a: Bellibolt|65\/100|[from] item: Leftovers
+|upkeep
+|turn|15
+|
+|move|p1a: Dedenne|Dazzling Gleam|p2a: Bellibolt
+|-damage|p2a: Bellibolt|40\/100
+|-start|p2a: Bellibolt|Charge|Dazzling Gleam|[from] ability: Electromorphosis
+|move|p2a: Bellibolt|Slack Off|p2a: Bellibolt
+|-heal|p2a: Bellibolt|90\/100
+|
+|-heal|p2a: Bellibolt|97\/100|[from] item: Leftovers
+|upkeep
+|turn|16
+|
+|move|p1a: Dedenne|Dazzling Gleam|p2a: Bellibolt
+|-damage|p2a: Bellibolt|71\/100
+|-start|p2a: Bellibolt|Charge|Dazzling Gleam|[from] ability: Electromorphosis
+|move|p2a: Bellibolt|Slack Off|p2a: Bellibolt
+|-heal|p2a: Bellibolt|100\/100
+|
+|upkeep
+|turn|17
+|
+|move|p1a: Dedenne|Dazzling Gleam|p2a: Bellibolt
+|-damage|p2a: Bellibolt|74\/100
+|-start|p2a: Bellibolt|Charge|Dazzling Gleam|[from] ability: Electromorphosis
+|move|p2a: Bellibolt|Slack Off|p2a: Bellibolt
+|-heal|p2a: Bellibolt|100\/100
+|
+|upkeep
+|turn|18
+|
+|move|p1a: Dedenne|Dazzling Gleam|p2a: Bellibolt
+|-damage|p2a: Bellibolt|73\/100
+|-start|p2a: Bellibolt|Charge|Dazzling Gleam|[from] ability: Electromorphosis
+|move|p2a: Bellibolt|Slack Off|p2a: Bellibolt
+|-heal|p2a: Bellibolt|100\/100
+|
+|upkeep
+|turn|19
+|
+|move|p1a: Dedenne|Dazzling Gleam|p2a: Bellibolt
+|-damage|p2a: Bellibolt|74\/100
+|-start|p2a: Bellibolt|Charge|Dazzling Gleam|[from] ability: Electromorphosis
+|move|p2a: Bellibolt|Slack Off|p2a: Bellibolt
+|-heal|p2a: Bellibolt|100\/100
+|
+|upkeep
+|turn|20
+|
+|move|p1a: Dedenne|Dazzling Gleam|p2a: Bellibolt
+|-damage|p2a: Bellibolt|76\/100
+|-start|p2a: Bellibolt|Charge|Dazzling Gleam|[from] ability: Electromorphosis
+|move|p2a: Bellibolt|Slack Off|p2a: Bellibolt
+|-heal|p2a: Bellibolt|100\/100
+|
+|upkeep
+|turn|21
+|
+|move|p1a: Dedenne|Dazzling Gleam|p2a: Bellibolt
+|-damage|p2a: Bellibolt|72\/100
+|-start|p2a: Bellibolt|Charge|Dazzling Gleam|[from] ability: Electromorphosis
+|move|p2a: Bellibolt|Slack Off|p2a: Bellibolt
+|-heal|p2a: Bellibolt|100\/100
+|
+|upkeep
+|turn|22
+|
+|move|p1a: Dedenne|Dazzling Gleam|p2a: Bellibolt
+|-damage|p2a: Bellibolt|76\/100
+|-start|p2a: Bellibolt|Charge|Dazzling Gleam|[from] ability: Electromorphosis
+|move|p2a: Bellibolt|Slack Off|p2a: Bellibolt
+|-heal|p2a: Bellibolt|100\/100
+|
+|upkeep
+|turn|23
+|
+|move|p1a: Dedenne|Dazzling Gleam|p2a: Bellibolt
+|-damage|p2a: Bellibolt|71\/100
+|-start|p2a: Bellibolt|Charge|Dazzling Gleam|[from] ability: Electromorphosis
+|move|p2a: Bellibolt|Thunderbolt|p1a: Dedenne
+|-resisted|p1a: Dedenne
+|-damage|p1a: Dedenne|21\/261
+|-enditem|p1a: Dedenne|Sitrus Berry|[eat]
+|-heal|p1a: Dedenne|86\/261|[from] item: Sitrus Berry
+|-heal|p1a: Dedenne|173\/261|[from] ability: Cheek Pouch
+|-end|p2a: Bellibolt|Charge|[silent]
+|
+|-heal|p2a: Bellibolt|78\/100|[from] item: Leftovers
+|upkeep
+|turn|24
+|
+|move|p1a: Dedenne|Dazzling Gleam|p2a: Bellibolt
+|-damage|p2a: Bellibolt|50\/100
+|-start|p2a: Bellibolt|Charge|Dazzling Gleam|[from] ability: Electromorphosis
+|move|p2a: Bellibolt|Thunderbolt|p1a: Dedenne
+|-resisted|p1a: Dedenne
+|-damage|p1a: Dedenne|64\/261
+|-end|p2a: Bellibolt|Charge|[silent]
+|
+|-heal|p2a: Bellibolt|57\/100|[from] item: Leftovers
+|upkeep
+|turn|25
+|
+|move|p1a: Dedenne|Dazzling Gleam|p2a: Bellibolt
+|-damage|p2a: Bellibolt|31\/100
+|-start|p2a: Bellibolt|Charge|Dazzling Gleam|[from] ability: Electromorphosis
+|move|p2a: Bellibolt|Thunderbolt|p1a: Dedenne
+|-resisted|p1a: Dedenne
+|-damage|p1a: Dedenne|0 fnt
+|faint|p1a: Dedenne
+|-end|p2a: Bellibolt|Charge|[silent]
+|
+|-heal|p2a: Bellibolt|37\/100|[from] item: Leftovers
+|upkeep
+|
+|switch|p1a: Zangoose|Zangoose, L85, M|263\/263
+|turn|26
+|
+|move|p1a: Zangoose|Close Combat|p2a: Bellibolt
+|-damage|p2a: Bellibolt|8\/100
+|-unboost|p1a: Zangoose|def|1
+|-unboost|p1a: Zangoose|spd|1
+|-start|p2a: Bellibolt|Charge|Close Combat|[from] ability: Electromorphosis
+|move|p2a: Bellibolt|Thunderbolt|p1a: Zangoose
+|-damage|p1a: Zangoose|0 fnt
+|faint|p1a: Zangoose
+|-end|p2a: Bellibolt|Charge|[silent]
+|
+|-heal|p2a: Bellibolt|15\/100|[from] item: Leftovers
+|upkeep
+|
+|switch|p1a: Noivern|Noivern, L82, M|274\/274
+|turn|27
+|
+|switch|p2a: Brambleghast|Brambleghast, L88, F, tera:Water|83\/100
+|move|p1a: Noivern|Draco Meteor|p2a: Brambleghast
+|-damage|p2a: Brambleghast|0 fnt
+|-unboost|p1a: Noivern|spa|2
+|faint|p2a: Brambleghast
+|
+|upkeep
+|
+|switch|p2a: Bruxish|Bruxish, L85, M|100\/100
+|turn|28
+|
+|move|p1a: Noivern|Draco Meteor|p2a: Bruxish
+|-damage|p2a: Bruxish|52\/100
+|-unboost|p1a: Noivern|spa|2
+|move|p2a: Bruxish|Psychic Fangs|p1a: Noivern
+|-damage|p1a: Noivern|10\/274
+|
+|upkeep
+|turn|29
+|
+|move|p1a: Noivern|Draco Meteor|p2a: Bruxish
+|-damage|p2a: Bruxish|20\/100
+|-unboost|p1a: Noivern|spa|2
+|move|p2a: Bruxish|Psychic Fangs|p1a: Noivern
+|-damage|p1a: Noivern|0 fnt
+|faint|p1a: Noivern
+|
+|upkeep
+|
+|switch|p1a: Cinccino|Cinccino, L83, F|260\/260
+|turn|30
+|
+|switch|p2a: Bellibolt|Bellibolt, L84, F|15\/100
+|move|p1a: Cinccino|U-turn|p2a: Bellibolt
+|-damage|p2a: Bellibolt|0 fnt
+|faint|p2a: Bellibolt
+|
+|upkeep
+|
+|switch|p2a: Bruxish|Bruxish, L85, M|20\/100
+|turn|31
+|
+|move|p2a: Bruxish|Aqua Jet|p1a: Cinccino
+|-damage|p1a: Cinccino|161\/260
+|move|p1a: Cinccino|U-turn|p2a: Bruxish
+|-supereffective|p2a: Bruxish
+|-damage|p2a: Bruxish|0 fnt
+|faint|p2a: Bruxish
+|
+|upkeep
+|
+|switch|p2a: Pachirisu|Pachirisu, L96, F|32\/100
+|turn|32
+|
+|move|p1a: Cinccino|U-turn|p2a: Pachirisu
+|-damage|p2a: Pachirisu|12\/100
+|move|p2a: Pachirisu|Thunderbolt|p1a: Cinccino
+|-damage|p1a: Cinccino|58\/260
+|
+|upkeep
+|turn|33
+|
+|move|p1a: Cinccino|U-turn|p2a: Pachirisu
+|-crit|p2a: Pachirisu
+|-damage|p2a: Pachirisu|0 fnt
+|faint|p2a: Pachirisu
+|
+|win|HeuristicBot32b10
+|deinit</script>
+</div>
+<script>
+let daily = Math.floor(Date.now()/1000/60/60/24);document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version'+daily+'"></'+'script>');
+</script>

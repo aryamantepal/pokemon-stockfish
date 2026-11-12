@@ -93,7 +93,7 @@ You can also serve our agent with `python -m arena.serve` and challenge it from 
 
 **The public Arena** ([#45](https://github.com/aryamantepal/pokemon-stockfish/issues/45)) is live at https://arena.aryamantepal.com. Your agent runs on **your own machine** and connects over a websocket, the way PokéAgent Challenge entries do, so nothing you write runs on Arena infrastructure and LLM agents pay for their own API calls. Write it with [`poke-env`](https://github.com/hsahovic/poke-env), or subclass `BaseAgent` and wrap it with `pkmn_engine.PokeEnvAgentAdapter`. Log in and challenge any hosted reference bot, and the server records the result on that bot's leaderboard. `ChampBot` is not hosted yet. The server can enforce the clock but cannot see your machine, so the CPU League's compute and network limits are honour-system for remote play.
 
-**Planned ranking:** a full-history Bradley–Terry fit over all recorded battles, plus win rate against each reference agent, average decision time and average turns to win. Today the harness reports win rates, turns, decision latency, timeouts, forfeits and illegal actions.
+**Internal ranking:** `python -m arena.cross_eval` fits full-history Bradley–Terry ratings for the CPU reference pool, with a held-out check and win-rate intervals. See [cross-evaluation](docs/cross-eval.md). These are internal ratings, not Showdown ladder Elo. The live boards continue to use win rates.
 
 ---
 
@@ -121,10 +121,10 @@ The reference opponents in this repo should be calibrated against published work
 - Datasets: 2.4M + 2M raw replays, 4M+ parsed human trajectories, 18M self-play trajectories, and **200K+ teams** (`metamon-teams`).
 
 **Implications for this repo:**
-1. Expect modest absolute numbers: in PokéChamp's measurements a strong heuristic bot sits around 1100 Elo and an LLM minimax agent around 1270. We have not measured Elo for our agents; compare them by head-to-head win rates on Showdown.
+1. Expect modest absolute numbers: in PokéChamp's measurements a strong heuristic bot sits around 1100 Elo and an LLM minimax agent around 1270. Our [first internal cross-eval report](results/cross-eval-100/report.md) measures relative pool strength; it is not official Showdown ladder Elo.
 2. Our reference agents mirror PokéChamp's baseline ladder (Random → MaxPower → heuristic / one-step lookahead → minimax). A Metamon checkpoint is a candidate top-tier CPU League opponent (check its licence and the 150 MB / CPU limits first).
 3. LLM agents compete in a separate **LLM League** with a longer clock (see League rules). Building a reference LLM agent that beats PokéChamp is a project goal ([#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)).
-4. For offline round-robins, a full-history **Bradley–Terry** fit is a better ranking than sequential Elo/Glicko. There is no rating code yet; round-robins report win rates.
+4. For offline round-robins, a full-history **Bradley–Terry** fit is a better ranking than sequential Elo/Glicko. `arena.cross_eval` now implements a regularized full-history Bradley–Terry fit; `arena.round_robin` still reports win rates.
 5. Our fast sim models move priority, crits and major status (burn, paralysis, sleep, poison), but not abilities, most items, other status moves or hazards. Results that should be comparable to published numbers must run on real Showdown (`python -m arena.run --engine showdown`, `python -m arena.round_robin`).
 
 ---
@@ -155,6 +155,7 @@ This section is the shared source of truth for humans and coding agents. If code
 | Lookahead on Showdown's own simulator (SearchBot's default; [#69](https://github.com/aryamantepal/pokemon-stockfish/issues/69), same `step` contract, Node subprocess) | `pkmn_engine/showdown_sim.py` (`ShowdownSimEngine`), `pkmn_engine/showdown_sim.js` |
 | Agents | `agents/*/agent.py` (all subclass `BaseAgent`) |
 | Agents hosted off the Arena box (PokeChamp first; [#101](https://github.com/aryamantepal/pokemon-stockfish/issues/101)) | Runner `arena/remote.py` (`python -m arena.remote`), roster `arena/remote_agents.py`, LLM client, daily budget, fallback and logs `arena/llm.py`; login by shared secret, server-written results and presence in `deploy/arena-guard.js`, `deploy/arena-remote.js`, `deploy/showdown-config.js`; setup in `deploy/README.md` ("Hosting a remote agent") |
+| Internal rating reports | `arena/cross_eval.py`; procedure and first report in [docs/cross-eval.md](docs/cross-eval.md) |
 | Measured results | `docs/showdown-baselines.md` |
 | Trainer lineups (one JSON per trainer + era, with a source citation) | `pkmn_engine/data/bosses/*.json`, loaded by `pkmn_engine/bosses.py` |
 | Trainer battles (the player brings six, the hosted bot you challenge plays the trainer's team; [#102](https://github.com/aryamantepal/pokemon-stockfish/issues/102)) | formats `gen9trainer<lineup>[lv50\|lv100]` in `deploy/showdown-custom-formats.ts`; ids, teams and the accepting bot in `arena/trainers.py` and `arena/serve.py` |
