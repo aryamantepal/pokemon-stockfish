@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>gen9randombattle replay: v1-search vs. v0-heuristic</title>
+<style>html,body{font-family:Verdana,sans-serif;font-size:10pt;margin:0;padding:0;}body{padding:12px 0;}</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+<input type="hidden" name="replayid" value="battle-gen9randombattle-12471" />
+<div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>
+<h1 style="font-weight:normal;text-align:center"><strong>gen9randombattle</strong><br />v1-search vs. v0-heuristic</h1>
+<script type="text/plain" class="battle-log-data">|init|battle
+|title|SearchBotv1de220 vs. HeuristicBotde221
+|j|☆SearchBotv1de220
+|j|☆HeuristicBotde221
+|gametype|singles
+|player|p1|SearchBotv1de220|265|
+|player|p2|HeuristicBotde221|102|
+|gen|9
+|tier|[Gen 9] Random Battle
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Toxicroak|Toxicroak, L84, F|277\/277
+|switch|p2a: Hypno|Hypno, L95, M|100\/100
+|turn|1
+|
+|-terastallize|p1a: Toxicroak|Dark
+|-terastallize|p2a: Hypno|Fighting
+|move|p1a: Toxicroak|Knock Off|p2a: Hypno
+|-resisted|p2a: Hypno
+|-damage|p2a: Hypno|75\/100
+|-enditem|p2a: Hypno|Leftovers|[from] move: Knock Off|[of] p1a: Toxicroak
+|move|p2a: Hypno|Psychic Noise|p1a: Toxicroak
+|-immune|p1a: Toxicroak
+|
+|upkeep
+|turn|2
+|
+|switch|p1a: Gothitelle|Gothitelle, L90, F|272\/272
+|move|p2a: Hypno|Focus Blast|p1a: Gothitelle
+|-resisted|p1a: Gothitelle
+|-damage|p1a: Gothitelle|224\/272
+|
+|-heal|p1a: Gothitelle|241\/272|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|move|p2a: Hypno|Toxic|p1a: Gothitelle
+|-status|p1a: Gothitelle|tox
+|move|p1a: Gothitelle|Psychic Noise|p2a: Hypno
+|-supereffective|p2a: Hypno
+|-damage|p2a: Hypno|33\/100
+|-start|p2a: Hypno|move: Heal Block
+|
+|-heal|p1a: Gothitelle|258\/272 tox|[from] item: Leftovers
+|-damage|p1a: Gothitelle|241\/272 tox|[from] psn
+|upkeep
+|turn|4
+|
+|move|p2a: Hypno|Focus Blast|p1a: Gothitelle
+|-resisted|p1a: Gothitelle
+|-damage|p1a: Gothitelle|189\/272 tox
+|move|p1a: Gothitelle|Psychic Noise|p2a: Hypno
+|-supereffective|p2a: Hypno
+|-damage|p2a: Hypno|0 fnt
+|faint|p2a: Hypno
+|
+|-heal|p1a: Gothitelle|206\/272 tox|[from] item: Leftovers
+|-damage|p1a: Gothitelle|172\/272 tox|[from] psn
+|upkeep
+|
+|switch|p2a: Farigiraf|Farigiraf, L89, F|100\/100
+|turn|5
+|
+|switch|p1a: Greninja|Greninja, L80, M|246\/246
+|move|p2a: Farigiraf|Body Slam|p1a: Greninja
+|-damage|p1a: Greninja|134\/246
+|
+|upkeep
+|turn|6
+|
+|move|p1a: Greninja|Dark Pulse|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf
+|-damage|p2a: Farigiraf|31\/100
+|-damage|p1a: Greninja|110\/246|[from] item: Life Orb
+|move|p2a: Farigiraf|Body Slam|p1a: Greninja
+|-damage|p1a: Greninja|0 fnt
+|faint|p1a: Greninja
+|
+|-heal|p2a: Farigiraf|37\/100|[from] item: Leftovers
+|upkeep
+|
+|switch|p1a: Magmortar|Magmortar, L88, F|275\/275
+|turn|7
+|
+|move|p1a: Magmortar|Fire Blast|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|upkeep
+|
+|switch|p2a: Infernape|Infernape, L82, M|100\/100
+|turn|8
+|
+|switch|p1a: Toxapex|Toxapex, L82, M|216\/216
+|move|p2a: Infernape|Swords Dance|p2a: Infernape
+|-boost|p2a: Infernape|atk|2
+|
+|upkeep
+|turn|9
+|
+|move|p2a: Infernape|Swords Dance|p2a: Infernape
+|-boost|p2a: Infernape|atk|2
+|move|p1a: Toxapex|Liquidation|p2a: Infernape
+|-supereffective|p2a: Infernape
+|-damage|p2a: Infernape|38\/100
+|-unboost|p2a: Infernape|def|1
+|
+|upkeep
+|turn|10
+|
+|move|p2a: Infernape|Close Combat|p1a: Toxapex
+|-resisted|p1a: Toxapex
+|-damage|p1a: Toxapex|47\/216
+|-unboost|p2a: Infernape|def|1
+|-unboost|p2a: Infernape|spd|1
+|-damage|p2a: Infernape|21\/100|[from] item: Rocky Helmet|[of] p1a: Toxapex
+|-damage|p2a: Infernape|12\/100|[from] item: Life Orb
+|move|p1a: Toxapex|Liquidation|p2a: Infernape
+|-supereffective|p2a: Infernape
+|-damage|p2a: Infernape|0 fnt
+|faint|p2a: Infernape
+|
+|upkeep
+|
+|switch|p2a: Copperajah|Copperajah, L86, M, shiny|100\/100
+|turn|11
+|
+|move|p1a: Toxapex|Recover|p1a: Toxapex
+|-heal|p1a: Toxapex|155\/216
+|move|p2a: Copperajah|Earthquake|p1a: Toxapex
+|-supereffective|p1a: Toxapex
+|-damage|p1a: Toxapex|0 fnt
+|faint|p1a: Toxapex
+|
+|upkeep
+|
+|switch|p1a: Magmortar|Magmortar, L88, F|275\/275
+|turn|12
+|
+|move|p1a: Magmortar|Fire Blast|p2a: Copperajah
+|-supereffective|p2a: Copperajah
+|-damage|p2a: Copperajah|1\/100
+|move|p2a: Copperajah|Earthquake|p1a: Magmortar
+|-supereffective|p1a: Magmortar
+|-damage|p1a: Magmortar|0 fnt
+|faint|p1a: Magmortar
+|
+|upkeep
+|
+|switch|p1a: Gothitelle|Gothitelle, L90, F|172\/272 tox
+|turn|13
+|
+|move|p1a: Gothitelle|Thunderbolt|p2a: Copperajah
+|-damage|p2a: Copperajah|0 fnt
+|faint|p2a: Copperajah
+|
+|-heal|p1a: Gothitelle|189\/272 tox|[from] item: Leftovers
+|-damage|p1a: Gothitelle|172\/272 tox|[from] psn
+|upkeep
+|
+|switch|p2a: Beartic|Beartic, L91, M|100\/100
+|turn|14
+|
+|move|p1a: Gothitelle|Focus Blast|p2a: Beartic|[miss]
+|-miss|p1a: Gothitelle|p2a: Beartic
+|move|p2a: Beartic|Swords Dance|p2a: Beartic
+|-boost|p2a: Beartic|atk|2
+|
+|-heal|p1a: Gothitelle|189\/272 tox|[from] item: Leftovers
+|-damage|p1a: Gothitelle|155\/272 tox|[from] psn
+|upkeep
+|turn|15
+|
+|move|p1a: Gothitelle|Focus Blast|p2a: Beartic|[miss]
+|-miss|p1a: Gothitelle|p2a: Beartic
+|move|p2a: Beartic|Icicle Crash|p1a: Gothitelle
+|-damage|p1a: Gothitelle|0 fnt
+|faint|p1a: Gothitelle
+|
+|upkeep
+|
+|switch|p1a: Toxicroak|Toxicroak, L84, F, tera:Dark|277\/277
+|turn|16
+|
+|move|p1a: Toxicroak|Close Combat|p2a: Beartic
+|-supereffective|p2a: Beartic
+|-damage|p2a: Beartic|0 fnt
+|-unboost|p1a: Toxicroak|def|1
+|-unboost|p1a: Toxicroak|spd|1
+|faint|p2a: Beartic
+|
+|upkeep
+|
+|switch|p2a: Vespiquen|Vespiquen, L99, F|100\/100
+|-ability|p2a: Vespiquen|Pressure
+|turn|17
+|
+|move|p1a: Toxicroak|Close Combat|p2a: Vespiquen
+|-resisted|p2a: Vespiquen
+|-damage|p2a: Vespiquen|88\/100
+|-unboost|p1a: Toxicroak|def|1
+|-unboost|p1a: Toxicroak|spd|1
+|move|p2a: Vespiquen|Air Slash|p1a: Toxicroak
+|-damage|p1a: Toxicroak|31\/277
+|
+|upkeep
+|turn|18
+|
+|move|p1a: Toxicroak|Close Combat|p2a: Vespiquen
+|-resisted|p2a: Vespiquen
+|-damage|p2a: Vespiquen|76\/100
+|-unboost|p1a: Toxicroak|def|1
+|-unboost|p1a: Toxicroak|spd|1
+|move|p2a: Vespiquen|Air Slash|p1a: Toxicroak
+|-damage|p1a: Toxicroak|0 fnt
+|faint|p1a: Toxicroak
+|
+|upkeep
+|
+|switch|p1a: Deoxys|Deoxys-Attack, L72|191\/191
+|-ability|p1a: Deoxys|Pressure
+|turn|19
+|
+|move|p1a: Deoxys|Psycho Boost|p2a: Vespiquen
+|-damage|p2a: Vespiquen|18\/100
+|-unboost|p1a: Deoxys|spa|2
+|-damage|p1a: Deoxys|172\/191|[from] item: Life Orb
+|move|p2a: Vespiquen|Air Slash|p1a: Deoxys|[miss]
+|-miss|p2a: Vespiquen|p1a: Deoxys
+|
+|upkeep
+|turn|20
+|
+|move|p1a: Deoxys|Extreme Speed|p2a: Vespiquen
+|-damage|p2a: Vespiquen|0 fnt
+|faint|p2a: Vespiquen
+|-damage|p1a: Deoxys|153\/191|[from] item: Life Orb
+|
+|win|SearchBotv1de220
+|deinit</script>
+</div>
+<script>
+let daily = Math.floor(Date.now()/1000/60/60/24);document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version'+daily+'"></'+'script>');
+</script>

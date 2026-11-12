@@ -121,7 +121,7 @@ The reference opponents in this repo should be calibrated against published work
 - Datasets: 2.4M + 2M raw replays, 4M+ parsed human trajectories, 18M self-play trajectories, and **200K+ teams** (`metamon-teams`).
 
 **Implications for this repo:**
-1. Expect modest absolute numbers: in PokéChamp's measurements a strong heuristic bot sits around 1100 Elo and an LLM minimax agent around 1270. We have not measured Elo for our agents; compare them by head-to-head win rates on Showdown.
+1. Expect modest absolute numbers: in PokéChamp's measurements a strong heuristic bot sits around 1100 Elo and an LLM minimax agent around 1270. Our [first internal cross-eval report](results/cross-eval-100/report.md) measures relative pool strength; it is not official Showdown ladder Elo.
 2. Our reference agents mirror PokéChamp's baseline ladder (Random → MaxPower → heuristic / one-step lookahead → minimax). A Metamon checkpoint is a candidate top-tier CPU League opponent (check its licence and the 150 MB / CPU limits first).
 3. LLM agents compete in a separate **LLM League** with a longer clock (see League rules). Building a reference LLM agent that beats PokéChamp is a project goal ([#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)).
 4. For offline round-robins, a full-history **Bradley–Terry** fit is a better ranking than sequential Elo/Glicko. `arena.cross_eval` now implements a regularized full-history Bradley–Terry fit; `arena.round_robin` still reports win rates.

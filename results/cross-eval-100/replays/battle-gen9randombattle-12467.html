@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>gen9randombattle replay: v1-search vs. v0-heuristic</title>
+<style>html,body{font-family:Verdana,sans-serif;font-size:10pt;margin:0;padding:0;}body{padding:12px 0;}</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+<input type="hidden" name="replayid" value="battle-gen9randombattle-12467" />
+<div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>
+<h1 style="font-weight:normal;text-align:center"><strong>gen9randombattle</strong><br />v1-search vs. v0-heuristic</h1>
+<script type="text/plain" class="battle-log-data">|init|battle
+|title|SearchBotv1de220 vs. HeuristicBotde221
+|j|☆SearchBotv1de220
+|j|☆HeuristicBotde221
+|gametype|singles
+|player|p1|SearchBotv1de220|265|
+|player|p2|HeuristicBotde221|102|
+|gen|9
+|tier|[Gen 9] Random Battle
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Hawlucha|Hawlucha, L80, F|256\/256
+|switch|p2a: Poliwrath|Poliwrath, L88, M|100\/100
+|turn|1
+|
+|switch|p2a: Flutter Mane|Flutter Mane, L74|100\/100
+|move|p1a: Hawlucha|Brave Bird|p2a: Flutter Mane
+|-damage|p2a: Flutter Mane|19\/100
+|-damage|p1a: Hawlucha|202\/256|[from] Recoil
+|
+|upkeep
+|turn|2
+|
+|switch|p1a: Cetitan|Cetitan, L82, M|413\/413
+|-terastallize|p2a: Flutter Mane|Fire
+|move|p2a: Flutter Mane|Moonblast|p1a: Cetitan
+|-damage|p1a: Cetitan|206\/413
+|-damage|p2a: Flutter Mane|9\/100|[from] item: Life Orb
+|
+|upkeep
+|turn|3
+|
+|switch|p1a: Dodrio|Dodrio, L85, M|241\/241
+|move|p2a: Flutter Mane|Mystical Fire|p1a: Dodrio
+|-damage|p1a: Dodrio|107\/241
+|-unboost|p1a: Dodrio|spa|1
+|-damage|p2a: Flutter Mane|0 fnt|[from] item: Life Orb
+|faint|p2a: Flutter Mane
+|-end|p2a: Flutter Mane|Protosynthesis|[silent]
+|
+|upkeep
+|
+|switch|p2a: Pawmot|Pawmot, L80, F|100\/100
+|turn|4
+|
+|move|p1a: Dodrio|Brave Bird|p2a: Pawmot
+|-damage|p2a: Pawmot|0 fnt
+|faint|p2a: Pawmot
+|-damage|p1a: Dodrio|27\/241|[from] Recoil
+|
+|upkeep
+|
+|switch|p2a: Milotic|Milotic, L83, F|100\/100
+|turn|5
+|
+|-terastallize|p1a: Dodrio|Flying
+|move|p1a: Dodrio|Brave Bird|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|-damage|p1a: Dodrio|0 fnt|[from] Recoil
+|faint|p1a: Dodrio
+|
+|upkeep
+|
+|switch|p1a: Haxorus|Haxorus, L78, M|247\/247
+|switch|p2a: Fezandipiti|Fezandipiti, L82, M|100\/100
+|-ability|p1a: Haxorus|Mold Breaker
+|turn|6
+|
+|move|p2a: Fezandipiti|Moonblast|p1a: Haxorus
+|-supereffective|p1a: Haxorus
+|-damage|p1a: Haxorus|71\/247
+|-status|p1a: Haxorus|tox|[from] ability: Toxic Chain|[of] p2a: Fezandipiti
+|-enditem|p1a: Haxorus|Lum Berry|[eat]
+|-curestatus|p1a: Haxorus|tox|[msg]
+|move|p1a: Haxorus|Earthquake|p2a: Fezandipiti
+|-supereffective|p2a: Fezandipiti
+|-damage|p2a: Fezandipiti|39\/100
+|
+|-heal|p2a: Fezandipiti|45\/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|switch|p1a: Blastoise|Blastoise, L80, M|258\/258
+|move|p2a: Fezandipiti|Moonblast|p1a: Blastoise
+|-damage|p1a: Blastoise|185\/258
+|-unboost|p1a: Blastoise|spa|1
+|-enditem|p1a: Blastoise|White Herb
+|-clearnegativeboost|p1a: Blastoise|[silent]
+|
+|-heal|p2a: Fezandipiti|52\/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|move|p2a: Fezandipiti|Gunk Shot|p1a: Blastoise
+|-damage|p1a: Blastoise|76\/258
+|-status|p1a: Blastoise|psn
+|move|p1a: Blastoise|Earthquake|p2a: Fezandipiti
+|-supereffective|p2a: Fezandipiti
+|-damage|p2a: Fezandipiti|9\/100
+|
+|-heal|p2a: Fezandipiti|15\/100|[from] item: Leftovers
+|-damage|p1a: Blastoise|44\/258 psn|[from] psn
+|upkeep
+|turn|9
+|
+|switch|p1a: Infernape|Infernape, L82, M|259\/259
+|move|p2a: Fezandipiti|Gunk Shot|p1a: Infernape|[miss]
+|-miss|p2a: Fezandipiti|p1a: Infernape
+|
+|-heal|p2a: Fezandipiti|21\/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|move|p1a: Infernape|Overheat|p2a: Fezandipiti
+|-damage|p2a: Fezandipiti|0 fnt
+|-unboost|p1a: Infernape|spa|2
+|faint|p2a: Fezandipiti
+|-damage|p1a: Infernape|234\/259|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p2a: Poliwrath|Poliwrath, L88, M|100\/100
+|turn|11
+|
+|switch|p1a: Hawlucha|Hawlucha, L80, F|202\/256
+|move|p2a: Poliwrath|Liquidation|p1a: Hawlucha
+|-damage|p1a: Hawlucha|93\/256
+|
+|upkeep
+|turn|12
+|
+|move|p1a: Hawlucha|Brave Bird|p2a: Poliwrath
+|-supereffective|p2a: Poliwrath
+|-damage|p2a: Poliwrath|32\/100
+|-damage|p1a: Hawlucha|25\/256|[from] Recoil
+|move|p2a: Poliwrath|Liquidation|p1a: Hawlucha
+|-crit|p1a: Hawlucha
+|-damage|p1a: Hawlucha|0 fnt
+|faint|p1a: Hawlucha
+|
+|-heal|p2a: Poliwrath|38\/100|[from] item: Leftovers
+|upkeep
+|
+|switch|p1a: Haxorus|Haxorus, L78, M|71\/247
+|-ability|p1a: Haxorus|Mold Breaker
+|turn|13
+|
+|move|p1a: Haxorus|Outrage|p2a: Poliwrath
+|-damage|p2a: Poliwrath|0 fnt
+|faint|p2a: Poliwrath
+|
+|upkeep
+|
+|switch|p2a: Maushold|Maushold-Four, L76|100\/100
+|turn|14
+|
+|move|p2a: Maushold|Bite|p1a: Haxorus
+|-damage|p1a: Haxorus|22\/247
+|move|p1a: Haxorus|Outrage|p2a: Maushold|[from] lockedmove
+|-damage|p2a: Maushold|22\/100
+|-start|p1a: Haxorus|confusion|[fatigue]
+|
+|upkeep
+|turn|15
+|
+|move|p2a: Maushold|Bite|p1a: Haxorus
+|-damage|p1a: Haxorus|0 fnt
+|faint|p1a: Haxorus
+|
+|upkeep
+|
+|switch|p1a: Infernape|Infernape, L82, M|234\/259
+|turn|16
+|
+|move|p1a: Infernape|Mach Punch|p2a: Maushold
+|-supereffective|p2a: Maushold
+|-damage|p2a: Maushold|0 fnt
+|faint|p2a: Maushold
+|-damage|p1a: Infernape|209\/259|[from] item: Life Orb
+|
+|win|SearchBotv1de220
+|deinit</script>
+</div>
+<script>
+let daily = Math.floor(Date.now()/1000/60/60/24);document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version'+daily+'"></'+'script>');
+</script>

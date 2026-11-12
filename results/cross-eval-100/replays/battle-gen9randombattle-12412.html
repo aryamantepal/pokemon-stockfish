@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>gen9randombattle replay: v0-heuristic vs. v1-search</title>
+<style>html,body{font-family:Verdana,sans-serif;font-size:10pt;margin:0;padding:0;}body{padding:12px 0;}</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+<input type="hidden" name="replayid" value="battle-gen9randombattle-12412" />
+<div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>
+<h1 style="font-weight:normal;text-align:center"><strong>gen9randombattle</strong><br />v0-heuristic vs. v1-search</h1>
+<script type="text/plain" class="battle-log-data">|init|battle
+|title|HeuristicBot32b10 vs. SearchBotv132b11
+|j|☆HeuristicBot32b10
+|j|☆SearchBotv132b11
+|gametype|singles
+|player|p1|HeuristicBot32b10|170|
+|player|p2|SearchBotv132b11|169|
+|gen|9
+|tier|[Gen 9] Random Battle
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Breloom|Breloom, L83, F|235\/235
+|switch|p2a: Dondozo|Dondozo, L78, F|100\/100
+|turn|1
+|
+|switch|p2a: Altaria|Altaria, L89, M|100\/100
+|move|p1a: Breloom|Spore|p2a: Altaria
+|-status|p2a: Altaria|slp|[from] move: Spore
+|
+|upkeep
+|turn|2
+|
+|-curestatus|p2a: Altaria|slp|[from] ability: Natural Cure|[silent]
+|switch|p2a: Annihilape|Annihilape, L76, M|100\/100
+|switch|p1a: Empoleon|Empoleon, L84, F|278\/278
+|
+|upkeep
+|turn|3
+|
+|switch|p1a: Volbeat|Volbeat, L90, M|263\/263
+|move|p2a: Annihilape|Drain Punch|p1a: Volbeat
+|-resisted|p1a: Volbeat
+|-damage|p1a: Volbeat|221\/263
+|
+|upkeep
+|turn|4
+|
+|move|p1a: Volbeat|Thunder Wave|p2a: Annihilape|[miss]
+|-miss|p1a: Volbeat|p2a: Annihilape
+|move|p2a: Annihilape|Gunk Shot|p1a: Volbeat
+|-damage|p1a: Volbeat|141\/263
+|
+|upkeep
+|turn|5
+|
+|move|p1a: Volbeat|Thunder Wave|p2a: Annihilape
+|-status|p2a: Annihilape|par
+|move|p2a: Annihilape|Gunk Shot|p1a: Volbeat
+|-damage|p1a: Volbeat|51\/263
+|
+|upkeep
+|turn|6
+|
+|move|p1a: Volbeat|Roost|p1a: Volbeat
+|-heal|p1a: Volbeat|183\/263
+|-singleturn|p1a: Volbeat|move: Roost
+|move|p2a: Annihilape|Gunk Shot|p1a: Volbeat
+|-damage|p1a: Volbeat|93\/263
+|
+|upkeep
+|turn|7
+|
+|move|p1a: Volbeat|Roost|p1a: Volbeat
+|-heal|p1a: Volbeat|225\/263
+|-singleturn|p1a: Volbeat|move: Roost
+|move|p2a: Annihilape|Gunk Shot|p1a: Volbeat
+|-damage|p1a: Volbeat|135\/263
+|
+|upkeep
+|turn|8
+|
+|move|p1a: Volbeat|Thunder Wave|p2a: Annihilape
+|-fail|p2a: Annihilape|par
+|move|p2a: Annihilape|Gunk Shot|p1a: Volbeat|[miss]
+|-miss|p2a: Annihilape|p1a: Volbeat
+|
+|upkeep
+|turn|9
+|
+|move|p1a: Volbeat|Thunder Wave|p2a: Annihilape
+|-fail|p2a: Annihilape|par
+|move|p2a: Annihilape|Gunk Shot|p1a: Volbeat
+|-damage|p1a: Volbeat|50\/263
+|
+|upkeep
+|turn|10
+|
+|move|p1a: Volbeat|Roost|p1a: Volbeat
+|-heal|p1a: Volbeat|182\/263
+|-singleturn|p1a: Volbeat|move: Roost
+|move|p2a: Annihilape|Gunk Shot|p1a: Volbeat
+|-damage|p1a: Volbeat|103\/263
+|
+|upkeep
+|turn|11
+|
+|move|p1a: Volbeat|Roost|p1a: Volbeat
+|-heal|p1a: Volbeat|235\/263
+|-singleturn|p1a: Volbeat|move: Roost
+|move|p2a: Annihilape|Gunk Shot|p1a: Volbeat|[miss]
+|-miss|p2a: Annihilape|p1a: Volbeat
+|
+|upkeep
+|turn|12
+|
+|move|p1a: Volbeat|Thunder Wave|p2a: Annihilape
+|-fail|p2a: Annihilape|par
+|move|p2a: Annihilape|Drain Punch|p1a: Volbeat
+|-resisted|p1a: Volbeat
+|-damage|p1a: Volbeat|197\/263
+|
+|upkeep
+|turn|13
+|
+|move|p1a: Volbeat|Thunder Wave|p2a: Annihilape
+|-fail|p2a: Annihilape|par
+|cant|p2a: Annihilape|par
+|
+|upkeep
+|turn|14
+|
+|move|p1a: Volbeat|Thunder Wave|p2a: Annihilape
+|-fail|p2a: Annihilape|par
+|move|p2a: Annihilape|Rage Fist|p1a: Volbeat
+|-damage|p1a: Volbeat|139\/263
+|
+|upkeep
+|turn|15
+|
+|move|p1a: Volbeat|Thunder Wave|p2a: Annihilape|[miss]
+|-miss|p1a: Volbeat|p2a: Annihilape
+|move|p2a: Annihilape|Rage Fist|p1a: Volbeat
+|-damage|p1a: Volbeat|85\/263
+|
+|upkeep
+|turn|16
+|
+|move|p1a: Volbeat|Roost|p1a: Volbeat
+|-heal|p1a: Volbeat|217\/263
+|-singleturn|p1a: Volbeat|move: Roost
+|move|p2a: Annihilape|Rage Fist|p1a: Volbeat
+|-damage|p1a: Volbeat|160\/263
+|
+|upkeep
+|turn|17
+|
+|move|p1a: Volbeat|Thunder Wave|p2a: Annihilape
+|-fail|p2a: Annihilape|par
+|cant|p2a: Annihilape|par
+|
+|upkeep
+|turn|18
+|
+|move|p1a: Volbeat|Thunder Wave|p2a: Annihilape
+|-fail|p2a: Annihilape|par
+|cant|p2a: Annihilape|par
+|
+|upkeep
+|turn|19
+|
+|move|p1a: Volbeat|Thunder Wave|p2a: Annihilape
+|-fail|p2a: Annihilape|par
+|move|p2a: Annihilape|Rage Fist|p1a: Volbeat
+|-damage|p1a: Volbeat|109\/263
+|
+|upkeep
+|turn|20
+|
+|move|p1a: Volbeat|Roost|p1a: Volbeat
+|-heal|p1a: Volbeat|241\/263
+|-singleturn|p1a: Volbeat|move: Roost
+|move|p2a: Annihilape|Rage Fist|p1a: Volbeat
+|-damage|p1a: Volbeat|189\/263
+|
+|upkeep
+|turn|21
+|
+|move|p1a: Volbeat|Thunder Wave|p2a: Annihilape
+|-fail|p2a: Annihilape|par
+|move|p2a: Annihilape|Rage Fist|p1a: Volbeat
+|-damage|p1a: Volbeat|140\/263
+|
+|upkeep
+|turn|22
+|
+|move|p1a: Volbeat|Thunder Wave|p2a: Annihilape
+|-fail|p2a: Annihilape|par
+|move|p2a: Annihilape|Rage Fist|p1a: Volbeat
+|-damage|p1a: Volbeat|91\/263
+|
+|upkeep
+|turn|23
+|
+|move|p1a: Volbeat|Roost|p1a: Volbeat
+|-heal|p1a: Volbeat|223\/263
+|-singleturn|p1a: Volbeat|move: Roost
+|cant|p2a: Annihilape|par
+|
+|upkeep
+|turn|24
+|
+|move|p1a: Volbeat|Thunder Wave|p2a: Annihilape
+|-fail|p2a: Annihilape|par
+|cant|p2a: Annihilape|par
+|
+|upkeep
+|turn|25
+|
+|move|p1a: Volbeat|Thunder Wave|p2a: Annihilape
+|-fail|p2a: Annihilape|par
+|move|p2a: Annihilape|Rage Fist|p1a: Volbeat
+|-crit|p1a: Volbeat
+|-damage|p1a: Volbeat|139\/263
+|
+|upkeep
+|turn|26
+|
+|move|p1a: Volbeat|Thunder Wave|p2a: Annihilape
+|-fail|p2a: Annihilape|par
+|move|p2a: Annihilape|Rage Fist|p1a: Volbeat
+|-damage|p1a: Volbeat|84\/263
+|
+|upkeep
+|turn|27
+|
+|move|p1a: Volbeat|Roost|p1a: Volbeat
+|-heal|p1a: Volbeat|216\/263
+|-singleturn|p1a: Volbeat|move: Roost
+|move|p2a: Annihilape|Rage Fist|p1a: Volbeat
+|-damage|p1a: Volbeat|164\/263
+|
+|upkeep
+|turn|28
+|
+|move|p1a: Volbeat|Thunder Wave|p2a: Annihilape
+|-fail|p2a: Annihilape|par
+|move|p2a: Annihilape|Rage Fist|p1a: Volbeat
+|-damage|p1a: Volbeat|106\/263
+|
+|upkeep
+|turn|29
+|
+|move|p1a: Volbeat|Thunder Wave|p2a: Annihilape
+|-fail|p2a: Annihilape|par
+|move|p2a: Annihilape|Rage Fist|p1a: Volbeat
+|-damage|p1a: Volbeat|54\/263
+|
+|upkeep
+|turn|30
+|
+|move|p1a: Volbeat|Thunder Wave|p2a: Annihilape
+|-fail|p2a: Annihilape|par
+|move|p2a: Annihilape|Drain Punch|p1a: Volbeat
+|-resisted|p1a: Volbeat
+|-damage|p1a: Volbeat|12\/263
+|
+|upkeep
+|turn|31
+|
+|move|p1a: Volbeat|Thunder Wave|p2a: Annihilape
+|-fail|p2a: Annihilape|par
+|cant|p2a: Annihilape|par
+|
+|upkeep
+|turn|32
+|
+|move|p1a: Volbeat|Thunder Wave|p2a: Annihilape
+|-fail|p2a: Annihilape|par
+|cant|p2a: Annihilape|par
+|
+|upkeep
+|turn|33
+|
+|move|p1a: Volbeat|Thunder Wave|p2a: Annihilape
+|-fail|p2a: Annihilape|par
+|move|p2a: Annihilape|Drain Punch|p1a: Volbeat
+|-resisted|p1a: Volbeat
+|-damage|p1a: Volbeat|0 fnt
+|faint|p1a: Volbeat
+|
+|upkeep
+|
+|switch|p1a: Hoopa|Hoopa-Unbound, L80|259\/259
+|turn|34
+|
+|-terastallize|p2a: Annihilape|Ghost
+|move|p1a: Hoopa|Zen Headbutt|p2a: Annihilape
+|-damage|p2a: Annihilape|31\/100 par
+|move|p2a: Annihilape|Drain Punch|p1a: Hoopa
+|-damage|p1a: Hoopa|157\/259
+|-heal|p2a: Annihilape|49\/100 par|[from] drain|[of] p1a: Hoopa
+|
+|-heal|p2a: Annihilape|55\/100 par|[from] item: Leftovers
+|upkeep
+|turn|35
+|
+|switch|p2a: Dondozo|Dondozo, L78, F|100\/100
+|move|p1a: Hoopa|Zen Headbutt|p2a: Dondozo
+|-crit|p2a: Dondozo
+|-damage|p2a: Dondozo|33\/100
+|
+|-heal|p2a: Dondozo|39\/100|[from] item: Leftovers
+|upkeep
+|turn|36
+|
+|switch|p2a: Altaria|Altaria, L89, M|100\/100
+|move|p1a: Hoopa|Zen Headbutt|p2a: Altaria
+|-damage|p2a: Altaria|44\/100
+|
+|upkeep
+|turn|37
+|
+|move|p2a: Altaria|Brave Bird|p1a: Hoopa
+|-damage|p1a: Hoopa|0 fnt
+|faint|p1a: Hoopa
+|-damage|p2a: Altaria|25\/100|[from] Recoil
+|
+|upkeep
+|
+|switch|p1a: Empoleon|Empoleon, L84, F|278\/278
+|turn|38
+|
+|switch|p2a: Ampharos|Ampharos, L88, M|100\/100
+|-terastallize|p1a: Empoleon|Grass
+|move|p1a: Empoleon|Ice Beam|p2a: Ampharos
+|-damage|p2a: Ampharos|80\/100
+|
+|upkeep
+|turn|39
+|
+|move|p1a: Empoleon|Ice Beam|p2a: Ampharos
+|-damage|p2a: Ampharos|59\/100
+|move|p2a: Ampharos|Dazzling Gleam|p1a: Empoleon
+|-damage|p1a: Empoleon|190\/278
+|-damage|p2a: Ampharos|50\/100|[from] item: Life Orb
+|
+|-heal|p1a: Empoleon|207\/278|[from] item: Leftovers
+|upkeep
+|turn|40
+|
+|move|p1a: Empoleon|Ice Beam|p2a: Ampharos
+|-damage|p2a: Ampharos|28\/100
+|move|p2a: Ampharos|Dazzling Gleam|p1a: Empoleon
+|-damage|p1a: Empoleon|125\/278
+|-damage|p2a: Ampharos|18\/100|[from] item: Life Orb
+|
+|-heal|p1a: Empoleon|142\/278|[from] item: Leftovers
+|upkeep
+|turn|41
+|
+|switch|p2a: Indeedee|Indeedee, L84, M|100\/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|move|p1a: Empoleon|Ice Beam|p2a: Indeedee
+|-damage|p2a: Indeedee|72\/100
+|
+|-heal|p1a: Empoleon|159\/278|[from] item: Leftovers
+|upkeep
+|turn|42
+|
+|move|p2a: Indeedee|Expanding Force|p1a: Empoleon
+|-damage|p1a: Empoleon|3\/278
+|move|p1a: Empoleon|Ice Beam|p2a: Indeedee
+|-crit|p2a: Indeedee
+|-damage|p2a: Indeedee|33\/100
+|
+|-heal|p1a: Empoleon|20\/278|[from] item: Leftovers
+|upkeep
+|turn|43
+|
+|move|p2a: Indeedee|Expanding Force|p1a: Empoleon
+|-crit|p1a: Empoleon
+|-damage|p1a: Empoleon|0 fnt
+|faint|p1a: Empoleon
+|
+|upkeep
+|
+|switch|p1a: Dragapult|Dragapult, L77, F|262\/262
+|turn|44
+|
+|move|p2a: Indeedee|Expanding Force|p1a: Dragapult
+|-damage|p1a: Dragapult|54\/262
+|move|p1a: Dragapult|Dragon Darts|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|faint|p2a: Indeedee
+|-damage|p1a: Dragapult|28\/262|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p2a: Feraligatr|Feraligatr, L79, F|100\/100
+|turn|45
+|
+|move|p1a: Dragapult|Tera Blast|p2a: Feraligatr
+|-damage|p2a: Feraligatr|72\/100
+|-damage|p1a: Dragapult|2\/262|[from] item: Life Orb
+|move|p2a: Feraligatr|Ice Punch|p1a: Dragapult
+|-supereffective|p1a: Dragapult
+|-damage|p1a: Dragapult|0 fnt
+|faint|p1a: Dragapult
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|switch|p1a: Cinccino|Cinccino, L83, M|260\/260
+|turn|46
+|
+|move|p1a: Cinccino|U-turn|p2a: Feraligatr
+|-damage|p2a: Feraligatr|56\/100
+|
+|switch|p1a: Breloom|Breloom, L83, F|235\/235|[from] U-turn
+|move|p2a: Feraligatr|Ice Punch|p1a: Breloom
+|-supereffective|p1a: Breloom
+|-damage|p1a: Breloom|35\/235
+|
+|upkeep
+|turn|47
+|
+|move|p2a: Feraligatr|Liquidation|p1a: Breloom
+|-resisted|p1a: Breloom
+|-damage|p1a: Breloom|0 fnt
+|faint|p1a: Breloom
+|
+|upkeep
+|
+|switch|p1a: Cinccino|Cinccino, L83, M|260\/260
+|turn|48
+|
+|switch|p2a: Annihilape|Annihilape, L76, M, tera:Ghost|55\/100 par
+|move|p1a: Cinccino|U-turn|p2a: Annihilape
+|-resisted|p2a: Annihilape
+|-damage|p2a: Annihilape|46\/100 par
+|
+|-heal|p2a: Annihilape|52\/100 par|[from] item: Leftovers
+|upkeep
+|turn|49
+|
+|move|p1a: Cinccino|U-turn|p2a: Annihilape
+|-resisted|p2a: Annihilape
+|-damage|p2a: Annihilape|43\/100 par
+|move|p2a: Annihilape|Drain Punch|p1a: Cinccino
+|-supereffective|p1a: Cinccino
+|-damage|p1a: Cinccino|72\/260
+|-heal|p2a: Annihilape|75\/100 par|[from] drain|[of] p1a: Cinccino
+|
+|-heal|p2a: Annihilape|81\/100 par|[from] item: Leftovers
+|upkeep
+|turn|50
+|
+|move|p1a: Cinccino|U-turn|p2a: Annihilape
+|-resisted|p2a: Annihilape
+|-crit|p2a: Annihilape
+|-damage|p2a: Annihilape|65\/100 par
+|move|p2a: Annihilape|Drain Punch|p1a: Cinccino
+|-supereffective|p1a: Cinccino
+|-damage|p1a: Cinccino|0 fnt
+|-heal|p2a: Annihilape|78\/100 par|[from] drain|[of] p1a: Cinccino
+|faint|p1a: Cinccino
+|
+|win|SearchBotv132b11
+|deinit</script>
+</div>
+<script>
+let daily = Math.floor(Date.now()/1000/60/60/24);document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version'+daily+'"></'+'script>');
+</script>

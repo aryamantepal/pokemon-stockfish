@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>gen9randombattle replay: v0-heuristic vs. v1-search</title>
+<style>html,body{font-family:Verdana,sans-serif;font-size:10pt;margin:0;padding:0;}body{padding:12px 0;}</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+<input type="hidden" name="replayid" value="battle-gen9randombattle-12592" />
+<div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>
+<h1 style="font-weight:normal;text-align:center"><strong>gen9randombattle</strong><br />v0-heuristic vs. v1-search</h1>
+<script type="text/plain" class="battle-log-data">|init|battle
+|title|HeuristicBotd5240 vs. SearchBotv1d5241
+|j|☆HeuristicBotd5240
+|j|☆SearchBotv1d5241
+|gametype|singles
+|player|p1|HeuristicBotd5240|169|
+|player|p2|SearchBotv1d5241|2|
+|gen|9
+|tier|[Gen 9] Random Battle
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Sunflora|Sunflora, M|312\/312
+|switch|p2a: Scyther|Scyther, L82, M|100\/100
+|turn|1
+|
+|switch|p1a: Arceus|Arceus-Steel, L70|284\/284
+|move|p2a: Scyther|Dual Wingbeat|p1a: Arceus
+|-resisted|p1a: Arceus
+|-damage|p1a: Arceus|254\/284
+|-resisted|p1a: Arceus
+|-damage|p1a: Arceus|224\/284
+|-hitcount|p1a: Arceus|2
+|
+|upkeep
+|turn|2
+|
+|-terastallize|p2a: Scyther|Fighting
+|move|p2a: Scyther|Close Combat|p1a: Arceus
+|-supereffective|p1a: Arceus
+|-damage|p1a: Arceus|0 fnt
+|-unboost|p2a: Scyther|def|1
+|-unboost|p2a: Scyther|spd|1
+|faint|p1a: Arceus
+|
+|upkeep
+|
+|switch|p1a: Deoxys|Deoxys, L74|196\/196
+|-ability|p1a: Deoxys|Pressure
+|turn|3
+|
+|-terastallize|p1a: Deoxys|Fighting
+|move|p1a: Deoxys|Psycho Boost|p2a: Scyther|[miss]
+|-miss|p1a: Deoxys|p2a: Scyther
+|move|p2a: Scyther|U-turn|p1a: Deoxys
+|-resisted|p1a: Deoxys
+|-damage|p1a: Deoxys|135\/196
+|
+|switch|p2a: Oranguru|Oranguru, L92, M|100\/100|[from] U-turn
+|
+|upkeep
+|turn|4
+|
+|move|p1a: Deoxys|Superpower|p2a: Oranguru
+|-damage|p2a: Oranguru|44\/100
+|-unboost|p1a: Deoxys|atk|1
+|-unboost|p1a: Deoxys|def|1
+|-damage|p1a: Deoxys|116\/196|[from] item: Life Orb
+|move|p2a: Oranguru|Psyshock|p1a: Deoxys
+|-supereffective|p1a: Deoxys
+|-damage|p1a: Deoxys|0 fnt
+|faint|p1a: Deoxys
+|
+|-heal|p2a: Oranguru|50\/100|[from] item: Leftovers
+|upkeep
+|
+|switch|p1a: Roaring Moon|Roaring Moon, L72|270\/270
+|-enditem|p1a: Roaring Moon|Booster Energy
+|-activate|p1a: Roaring Moon|ability: Protosynthesis|[fromitem]
+|-start|p1a: Roaring Moon|protosynthesisatk
+|turn|5
+|
+|switch|p2a: Regigigas|Regigigas, L84, shiny|100\/100
+|-start|p2a: Regigigas|ability: Slow Start
+|move|p1a: Roaring Moon|Knock Off|p2a: Regigigas
+|-damage|p2a: Regigigas|67\/100
+|-enditem|p2a: Regigigas|Leftovers|[from] move: Knock Off|[of] p1a: Roaring Moon
+|
+|upkeep
+|turn|6
+|
+|move|p1a: Roaring Moon|Dragon Dance|p1a: Roaring Moon
+|-boost|p1a: Roaring Moon|atk|1
+|-boost|p1a: Roaring Moon|spe|1
+|move|p2a: Regigigas|Body Slam|p1a: Roaring Moon
+|-damage|p1a: Roaring Moon|182\/270
+|-status|p1a: Roaring Moon|par
+|
+|upkeep
+|turn|7
+|
+|move|p1a: Roaring Moon|Outrage|p2a: Regigigas
+|-damage|p2a: Regigigas|4\/100
+|move|p2a: Regigigas|Body Slam|p1a: Roaring Moon
+|-damage|p1a: Roaring Moon|92\/270 par
+|
+|upkeep
+|turn|8
+|
+|move|p1a: Roaring Moon|Outrage|p2a: Regigigas|[from] lockedmove
+|-damage|p2a: Regigigas|0 fnt
+|faint|p2a: Regigigas
+|-end|p2a: Regigigas|Slow Start|[silent]
+|
+|upkeep
+|
+|switch|p2a: Scyther|Scyther, L82, M, tera:Fighting|100\/100
+|turn|9
+|
+|move|p2a: Scyther|Dual Wingbeat|p1a: Roaring Moon
+|-damage|p1a: Roaring Moon|0 fnt
+|faint|p1a: Roaring Moon
+|-end|p1a: Roaring Moon|Protosynthesis|[silent]
+|-hitcount|p1: Roaring Moon|1
+|
+|upkeep
+|
+|switch|p1a: Sunflora|Sunflora, M|312\/312
+|turn|10
+|
+|move|p2a: Scyther|Dual Wingbeat|p1a: Sunflora
+|-supereffective|p1a: Sunflora
+|-damage|p1a: Sunflora|150\/312
+|-supereffective|p1a: Sunflora
+|-damage|p1a: Sunflora|4\/312
+|-hitcount|p1a: Sunflora|2
+|move|p1a: Sunflora|Leaf Storm|p2a: Scyther
+|-damage|p2a: Scyther|0 fnt
+|-unboost|p1a: Sunflora|spa|2
+|faint|p2a: Scyther
+|
+|upkeep
+|
+|switch|p2a: Oranguru|Oranguru, L92, M|50\/100
+|turn|11
+|
+|move|p2a: Oranguru|Psyshock|p1a: Sunflora
+|-damage|p1a: Sunflora|0 fnt
+|faint|p1a: Sunflora
+|
+|-heal|p2a: Oranguru|56\/100|[from] item: Leftovers
+|upkeep
+|
+|switch|p1a: Floatzel|Floatzel, L86, F|286\/286
+|turn|12
+|
+|move|p1a: Floatzel|Wave Crash|p2a: Oranguru
+|-damage|p2a: Oranguru|12\/100
+|-damage|p1a: Floatzel|239\/286|[from] Recoil
+|move|p2a: Oranguru|Thunderbolt|p1a: Floatzel
+|-supereffective|p1a: Floatzel
+|-damage|p1a: Floatzel|47\/286
+|
+|-heal|p1a: Floatzel|64\/286|[from] item: Leftovers
+|-heal|p2a: Oranguru|18\/100|[from] item: Leftovers
+|upkeep
+|turn|13
+|
+|switch|p2a: Klawf|Klawf, L90, F|100\/100
+|move|p1a: Floatzel|Wave Crash|p2a: Klawf
+|-supereffective|p2a: Klawf
+|-damage|p2a: Klawf|14\/100
+|-damage|p1a: Floatzel|0 fnt|[from] Recoil
+|-ability|p2a: Klawf|Anger Shell|boost
+|-boost|p2a: Klawf|atk|1
+|-boost|p2a: Klawf|spa|1
+|-boost|p2a: Klawf|spe|1
+|-unboost|p2a: Klawf|def|1
+|-unboost|p2a: Klawf|spd|1
+|faint|p1a: Floatzel
+|-enditem|p2a: Klawf|Sitrus Berry|[eat]
+|-heal|p2a: Klawf|39\/100|[from] item: Sitrus Berry
+|
+|upkeep
+|
+|switch|p1a: Pyroar|Pyroar, L88, M|295\/295
+|-ability|p1a: Pyroar|Unnerve
+|turn|14
+|
+|move|p2a: Klawf|Stone Edge|p1a: Pyroar
+|-supereffective|p1a: Pyroar
+|-damage|p1a: Pyroar|0 fnt
+|faint|p1a: Pyroar
+|
+|win|SearchBotv1d5241
+|deinit</script>
+</div>
+<script>
+let daily = Math.floor(Date.now()/1000/60/60/24);document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version'+daily+'"></'+'script>');
+</script>

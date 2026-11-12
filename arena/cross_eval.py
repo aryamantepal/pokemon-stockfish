@@ -69,7 +69,7 @@ def wilson(wins, count):
     p, z = wins / count, 1.96
     center = (p + z*z/(2*count)) / (1 + z*z/count)
     radius = z * math.sqrt(p*(1-p)/count + z*z/(4*count*count)) / (1+z*z/count)
-    return f'{100*p:.1f}% [{100*(center-radius):.1f}, {100*(center+radius):.1f}] (n={count})'
+    return f'{100*p:.1f}% [{100*max(0, center-radius):.1f}, {100*min(1, center+radius):.1f}] (n={count})'
 
 
 def report(names, games, metadata, ratings=None):

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>gen9randombattle replay: v0-heuristic vs. v1-search</title>
+<style>html,body{font-family:Verdana,sans-serif;font-size:10pt;margin:0;padding:0;}body{padding:12px 0;}</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+<input type="hidden" name="replayid" value="battle-gen9randombattle-12394" />
+<div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>
+<h1 style="font-weight:normal;text-align:center"><strong>gen9randombattle</strong><br />v0-heuristic vs. v1-search</h1>
+<script type="text/plain" class="battle-log-data">|init|battle
+|title|HeuristicBot32b10 vs. SearchBotv132b11
+|j|☆HeuristicBot32b10
+|j|☆SearchBotv132b11
+|gametype|singles
+|player|p1|HeuristicBot32b10|170|
+|player|p2|SearchBotv132b11|169|
+|gen|9
+|tier|[Gen 9] Random Battle
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Emboar|Emboar, L84, M|322\/322
+|switch|p2a: Morpeko|Morpeko, L88, F|100\/100
+|turn|1
+|
+|switch|p2a: Talonflame|Talonflame, L83, M|100\/100
+|move|p1a: Emboar|Drain Punch|p2a: Talonflame
+|-resisted|p2a: Talonflame
+|-damage|p2a: Talonflame|80\/100
+|
+|upkeep
+|turn|2
+|
+|switch|p1a: Alomomola|Alomomola, L87, M|429\/429
+|move|p2a: Talonflame|Brave Bird|p1a: Alomomola
+|-damage|p1a: Alomomola|306\/429
+|-damage|p2a: Talonflame|65\/100|[from] Recoil
+|
+|-heal|p1a: Alomomola|332\/429|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|switch|p2a: Mew|Mew, L82|100\/100
+|move|p1a: Alomomola|Flip Turn|p2a: Mew
+|-damage|p2a: Mew|84\/100
+|
+|switch|p1a: Gliscor|Gliscor, L76, F|239\/239|[from] Flip Turn
+|
+|-heal|p2a: Mew|90\/100|[from] item: Leftovers
+|-status|p1a: Gliscor|tox|[from] item: Toxic Orb
+|upkeep
+|turn|4
+|
+|move|p2a: Mew|Psychic|p1a: Gliscor
+|-damage|p1a: Gliscor|122\/239 tox
+|move|p1a: Gliscor|Earthquake|p2a: Mew
+|-damage|p2a: Mew|62\/100
+|
+|-heal|p2a: Mew|68\/100|[from] item: Leftovers
+|-heal|p1a: Gliscor|151\/239 tox|[from] ability: Poison Heal
+|upkeep
+|turn|5
+|
+|move|p2a: Mew|Psychic|p1a: Gliscor
+|-damage|p1a: Gliscor|42\/239 tox
+|move|p1a: Gliscor|Earthquake|p2a: Mew
+|-damage|p2a: Mew|42\/100
+|
+|-heal|p2a: Mew|48\/100|[from] item: Leftovers
+|-heal|p1a: Gliscor|71\/239 tox|[from] ability: Poison Heal
+|upkeep
+|turn|6
+|
+|move|p2a: Mew|Psychic|p1a: Gliscor
+|-damage|p1a: Gliscor|0 fnt
+|faint|p1a: Gliscor
+|
+|-heal|p2a: Mew|54\/100|[from] item: Leftovers
+|upkeep
+|
+|switch|p1a: Sinistcha|Sinistcha, L83|254\/254
+|turn|7
+|
+|switch|p2a: Moltres|Moltres-Galar, L79|100\/100
+|-terastallize|p1a: Sinistcha|Steel
+|move|p1a: Sinistcha|Shadow Ball|p2a: Moltres
+|-resisted|p2a: Moltres
+|-damage|p2a: Moltres|86\/100
+|-unboost|p2a: Moltres|spd|1
+|
+|upkeep
+|turn|8
+|
+|move|p2a: Moltres|Nasty Plot|p2a: Moltres
+|-boost|p2a: Moltres|spa|2
+|move|p1a: Sinistcha|Calm Mind|p1a: Sinistcha
+|-boost|p1a: Sinistcha|spa|1
+|-boost|p1a: Sinistcha|spd|1
+|
+|upkeep
+|turn|9
+|
+|move|p2a: Moltres|Hurricane|p1a: Sinistcha
+|-resisted|p1a: Sinistcha
+|-crit|p1a: Sinistcha
+|-damage|p1a: Sinistcha|79\/254
+|move|p1a: Sinistcha|Calm Mind|p1a: Sinistcha
+|-boost|p1a: Sinistcha|spa|1
+|-boost|p1a: Sinistcha|spd|1
+|
+|-heal|p1a: Sinistcha|94\/254|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|-terastallize|p2a: Moltres|Steel
+|move|p2a: Moltres|Fiery Wrath|p1a: Sinistcha
+|-damage|p1a: Sinistcha|7\/254
+|cant|p1a: Sinistcha|flinch
+|
+|-heal|p1a: Sinistcha|22\/254|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|move|p2a: Moltres|Fiery Wrath|p1a: Sinistcha
+|-damage|p1a: Sinistcha|0 fnt
+|faint|p1a: Sinistcha
+|
+|upkeep
+|
+|switch|p1a: Emboar|Emboar, L84, M|322\/322
+|turn|12
+|
+|move|p2a: Moltres|Hurricane|p1a: Emboar
+|-supereffective|p1a: Emboar
+|-damage|p1a: Emboar|0 fnt
+|faint|p1a: Emboar
+|
+|upkeep
+|
+|switch|p1a: Jirachi|Jirachi, L80|291\/291
+|turn|13
+|
+|move|p1a: Jirachi|Iron Head|p2a: Moltres
+|-resisted|p2a: Moltres
+|-damage|p2a: Moltres|71\/100
+|move|p2a: Moltres|Fiery Wrath|p1a: Jirachi
+|-supereffective|p1a: Jirachi
+|-damage|p1a: Jirachi|0 fnt
+|faint|p1a: Jirachi
+|
+|upkeep
+|
+|switch|p1a: Hitmontop|Hitmontop, L88, M|231\/231
+|turn|14
+|
+|move|p2a: Moltres|Hurricane|p1a: Hitmontop
+|-supereffective|p1a: Hitmontop
+|-crit|p1a: Hitmontop
+|-damage|p1a: Hitmontop|0 fnt
+|faint|p1a: Hitmontop
+|
+|upkeep
+|
+|switch|p1a: Alomomola|Alomomola, L87, M|429\/429
+|turn|15
+|
+|move|p2a: Moltres|Fiery Wrath|p1a: Alomomola
+|-damage|p1a: Alomomola|176\/429
+|move|p1a: Alomomola|Scald|p2a: Moltres
+|-damage|p2a: Moltres|50\/100
+|-status|p2a: Moltres|brn
+|-ability|p2a: Moltres|Berserk|boost
+|-boost|p2a: Moltres|spa|1
+|
+|-heal|p1a: Alomomola|202\/429|[from] item: Leftovers
+|-damage|p2a: Moltres|44\/100 brn|[from] brn
+|upkeep
+|turn|16
+|
+|move|p2a: Moltres|Fiery Wrath|p1a: Alomomola
+|-damage|p1a: Alomomola|0 fnt
+|faint|p1a: Alomomola
+|
+|win|SearchBotv132b11
+|deinit</script>
+</div>
+<script>
+let daily = Math.floor(Date.now()/1000/60/60/24);document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version'+daily+'"></'+'script>');
+</script>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>gen9randombattle replay: v0-heuristic vs. v1-search</title>
+<style>html,body{font-family:Verdana,sans-serif;font-size:10pt;margin:0;padding:0;}body{padding:12px 0;}</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+<input type="hidden" name="replayid" value="battle-gen9randombattle-12397" />
+<div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>
+<h1 style="font-weight:normal;text-align:center"><strong>gen9randombattle</strong><br />v0-heuristic vs. v1-search</h1>
+<script type="text/plain" class="battle-log-data">|init|battle
+|title|HeuristicBot32b10 vs. SearchBotv132b11
+|j|☆HeuristicBot32b10
+|j|☆SearchBotv132b11
+|gametype|singles
+|player|p1|HeuristicBot32b10|170|
+|player|p2|SearchBotv132b11|169|
+|gen|9
+|tier|[Gen 9] Random Battle
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Gyarados|Gyarados, L79, F|280\/280
+|switch|p2a: Magcargo|Magcargo, L95, M|100\/100
+|turn|1
+|
+|-terastallize|p2a: Magcargo|Grass
+|move|p1a: Gyarados|Waterfall|p2a: Magcargo
+|-resisted|p2a: Magcargo
+|-damage|p2a: Magcargo|88\/100
+|-ability|p2a: Magcargo|Weak Armor|boost
+|-unboost|p2a: Magcargo|def|1
+|-boost|p2a: Magcargo|spe|2
+|move|p2a: Magcargo|Power Gem|p1a: Gyarados
+|-supereffective|p1a: Gyarados
+|-crit|p1a: Gyarados
+|-damage|p1a: Gyarados|2\/280
+|
+|upkeep
+|turn|2
+|
+|switch|p1a: Muk|Muk-Alola, L82, F|306\/306
+|move|p2a: Magcargo|Power Gem|p1a: Muk
+|-damage|p1a: Muk|245\/306
+|
+|upkeep
+|turn|3
+|
+|switch|p2a: Gouging Fire|Gouging Fire, L74|100\/100
+|move|p1a: Muk|Gunk Shot|p2a: Gouging Fire|[miss]
+|-miss|p1a: Muk|p2a: Gouging Fire
+|
+|upkeep
+|turn|4
+|
+|move|p2a: Gouging Fire|Heat Crash|p1a: Muk
+|-damage|p1a: Muk|115\/306
+|move|p1a: Muk|Gunk Shot|p2a: Gouging Fire|[miss]
+|-miss|p1a: Muk|p2a: Gouging Fire
+|
+|upkeep
+|turn|5
+|
+|move|p2a: Gouging Fire|Heat Crash|p1a: Muk
+|-damage|p1a: Muk|0 fnt
+|faint|p1a: Muk
+|
+|upkeep
+|
+|switch|p1a: Blastoise|Blastoise, L80, F|258\/258
+|turn|6
+|
+|move|p2a: Gouging Fire|Outrage|p1a: Blastoise
+|-damage|p1a: Blastoise|158\/258
+|move|p1a: Blastoise|Earthquake|p2a: Gouging Fire
+|-supereffective|p2a: Gouging Fire
+|-damage|p2a: Gouging Fire|61\/100
+|
+|upkeep
+|turn|7
+|
+|move|p2a: Gouging Fire|Outrage|p1a: Blastoise|[from] lockedmove
+|-damage|p1a: Blastoise|52\/258
+|-start|p2a: Gouging Fire|confusion|[fatigue]
+|move|p1a: Blastoise|Earthquake|p2a: Gouging Fire
+|-supereffective|p2a: Gouging Fire
+|-damage|p2a: Gouging Fire|21\/100
+|
+|upkeep
+|turn|8
+|
+|-terastallize|p1a: Blastoise|Ground
+|-activate|p2a: Gouging Fire|confusion
+|-damage|p2a: Gouging Fire|13\/100|[from] confusion
+|move|p1a: Blastoise|Earthquake|p2a: Gouging Fire
+|-supereffective|p2a: Gouging Fire
+|-damage|p2a: Gouging Fire|0 fnt
+|faint|p2a: Gouging Fire
+|-end|p2a: Gouging Fire|Protosynthesis|[silent]
+|
+|upkeep
+|
+|switch|p2a: Hydreigon|Hydreigon, L79, F|100\/100
+|turn|9
+|
+|move|p2a: Hydreigon|Flash Cannon|p1a: Blastoise
+|-damage|p1a: Blastoise|0 fnt
+|faint|p1a: Blastoise
+|
+|upkeep
+|
+|switch|p1a: Cinccino|Cinccino, L83, M|260\/260
+|turn|10
+|
+|move|p1a: Cinccino|U-turn|p2a: Hydreigon
+|-supereffective|p2a: Hydreigon
+|-damage|p2a: Hydreigon|63\/100
+|
+|switch|p1a: Bronzong|Bronzong, L88|261\/261|[from] U-turn
+|move|p2a: Hydreigon|Flash Cannon|p1a: Bronzong
+|-resisted|p1a: Bronzong
+|-damage|p1a: Bronzong|224\/261
+|
+|upkeep
+|turn|11
+|
+|switch|p2a: Magcargo|Magcargo, L95, M, tera:Grass|88\/100
+|move|p1a: Bronzong|Body Press|p2a: Magcargo
+|-damage|p2a: Magcargo|68\/100
+|-ability|p2a: Magcargo|Weak Armor|boost
+|-unboost|p2a: Magcargo|def|1
+|-boost|p2a: Magcargo|spe|2
+|
+|upkeep
+|turn|12
+|
+|move|p2a: Magcargo|Fire Blast|p1a: Bronzong
+|-supereffective|p1a: Bronzong
+|-damage|p1a: Bronzong|8\/261
+|move|p1a: Bronzong|Psychic Noise|p2a: Magcargo
+|-damage|p2a: Magcargo|42\/100
+|-start|p2a: Magcargo|move: Heal Block
+|
+|upkeep
+|turn|13
+|
+|move|p2a: Magcargo|Fire Blast|p1a: Bronzong
+|-supereffective|p1a: Bronzong
+|-damage|p1a: Bronzong|0 fnt
+|faint|p1a: Bronzong
+|
+|-end|p2a: Magcargo|move: Heal Block
+|upkeep
+|
+|switch|p1a: Cinccino|Cinccino, L83, M|260\/260
+|turn|14
+|
+|switch|p2a: Decidueye|Decidueye, L88, F|100\/100
+|move|p1a: Cinccino|U-turn|p2a: Decidueye
+|-damage|p2a: Decidueye|82\/100
+|
+|switch|p1a: Rotom|Rotom, L88|231\/231|[from] U-turn
+|
+|upkeep
+|turn|15
+|
+|move|p1a: Rotom|Shadow Ball|p2a: Decidueye
+|-supereffective|p2a: Decidueye
+|-damage|p2a: Decidueye|29\/100
+|move|p2a: Decidueye|Poltergeist|p1a: Rotom
+|-activate|p1a: Rotom|move: Poltergeist|Choice Scarf
+|-supereffective|p1a: Rotom
+|-damage|p1a: Rotom|0 fnt
+|faint|p1a: Rotom
+|-damage|p2a: Decidueye|19\/100|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p1a: Cinccino|Cinccino, L83, M|260\/260
+|turn|16
+|
+|move|p1a: Cinccino|U-turn|p2a: Decidueye
+|-damage|p2a: Decidueye|0 fnt
+|faint|p2a: Decidueye
+|
+|switch|p1a: Gyarados|Gyarados, L79, F|2\/280|[from] U-turn
+|
+|upkeep
+|
+|switch|p2a: Hydreigon|Hydreigon, L79, F|63\/100
+|turn|17
+|
+|move|p2a: Hydreigon|Dark Pulse|p1a: Gyarados
+|-damage|p1a: Gyarados|0 fnt
+|faint|p1a: Gyarados
+|
+|upkeep
+|
+|switch|p1a: Cinccino|Cinccino, L83, M|260\/260
+|turn|18
+|
+|move|p1a: Cinccino|U-turn|p2a: Hydreigon
+|-supereffective|p2a: Hydreigon
+|-damage|p2a: Hydreigon|29\/100
+|move|p2a: Hydreigon|Dark Pulse|p1a: Cinccino
+|-damage|p1a: Cinccino|85\/260
+|
+|upkeep
+|turn|19
+|
+|switch|p2a: Amoonguss|Amoonguss, L82, F|100\/100
+|move|p1a: Cinccino|U-turn|p2a: Amoonguss
+|-damage|p2a: Amoonguss|81\/100
+|
+|-heal|p2a: Amoonguss|88\/100|[from] item: Leftovers
+|upkeep
+|turn|20
+|
+|move|p1a: Cinccino|U-turn|p2a: Amoonguss
+|-crit|p2a: Amoonguss
+|-damage|p2a: Amoonguss|62\/100
+|move|p2a: Amoonguss|Sludge Bomb|p1a: Cinccino
+|-damage|p1a: Cinccino|0 fnt
+|faint|p1a: Cinccino
+|
+|win|SearchBotv132b11
+|deinit</script>
+</div>
+<script>
+let daily = Math.floor(Date.now()/1000/60/60/24);document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version'+daily+'"></'+'script>');
+</script>

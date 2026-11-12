@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>gen9randombattle replay: v0-heuristic vs. v1-search</title>
+<style>html,body{font-family:Verdana,sans-serif;font-size:10pt;margin:0;padding:0;}body{padding:12px 0;}</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+<input type="hidden" name="replayid" value="battle-gen9randombattle-12389" />
+<div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>
+<h1 style="font-weight:normal;text-align:center"><strong>gen9randombattle</strong><br />v0-heuristic vs. v1-search</h1>
+<script type="text/plain" class="battle-log-data">|init|battle
+|title|HeuristicBot32b10 vs. SearchBotv132b11
+|j|☆HeuristicBot32b10
+|j|☆SearchBotv132b11
+|gametype|singles
+|player|p1|HeuristicBot32b10|170|
+|player|p2|SearchBotv132b11|169|
+|gen|9
+|tier|[Gen 9] Random Battle
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Lycanroc|Lycanroc-Dusk, L81, M|254\/254
+|switch|p2a: Mandibuzz|Mandibuzz, L85, F|100\/100
+|turn|1
+|
+|switch|p2a: Magearna|Magearna-Original, L77|100\/100
+|move|p1a: Lycanroc|Swords Dance|p1a: Lycanroc
+|-boost|p1a: Lycanroc|atk|2
+|
+|upkeep
+|turn|2
+|
+|move|p1a: Lycanroc|Swords Dance|p1a: Lycanroc
+|-boost|p1a: Lycanroc|atk|2
+|move|p2a: Magearna|Flash Cannon|p1a: Lycanroc
+|-supereffective|p1a: Lycanroc
+|-damage|p1a: Lycanroc|38\/254
+|
+|upkeep
+|turn|3
+|
+|move|p1a: Lycanroc|Close Combat|p2a: Magearna
+|-damage|p2a: Magearna|0 fnt
+|-unboost|p1a: Lycanroc|def|1
+|-unboost|p1a: Lycanroc|spd|1
+|faint|p2a: Magearna
+|-damage|p1a: Lycanroc|13\/254|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p2a: Seviper|Seviper, L93, F|100\/100
+|turn|4
+|
+|-terastallize|p2a: Seviper|Fire
+|-terastallize|p1a: Lycanroc|Fighting
+|move|p2a: Seviper|Flamethrower|p1a: Lycanroc
+|-damage|p1a: Lycanroc|0 fnt
+|faint|p1a: Lycanroc
+|
+|upkeep
+|
+|switch|p1a: Cramorant|Cramorant, L86, M|261\/261
+|turn|5
+|
+|switch|p2a: Mandibuzz|Mandibuzz, L85, F|100\/100
+|move|p1a: Cramorant|Surf|p2a: Mandibuzz
+|-formechange|p1a: Cramorant|Cramorant-Gulping|
+|-damage|p2a: Mandibuzz|74\/100
+|
+|upkeep
+|turn|6
+|
+|move|p1a: Cramorant|Brave Bird|p2a: Mandibuzz
+|-damage|p2a: Mandibuzz|42\/100
+|-damage|p1a: Cramorant|227\/261|[from] Recoil
+|move|p2a: Mandibuzz|Roost|p2a: Mandibuzz
+|-heal|p2a: Mandibuzz|92\/100
+|-singleturn|p2a: Mandibuzz|move: Roost
+|
+|upkeep
+|turn|7
+|
+|move|p1a: Cramorant|Brave Bird|p2a: Mandibuzz
+|-damage|p2a: Mandibuzz|60\/100
+|-damage|p1a: Cramorant|192\/261|[from] Recoil
+|move|p2a: Mandibuzz|Foul Play|p1a: Cramorant
+|-damage|p1a: Cramorant|71\/261
+|-damage|p2a: Mandibuzz|35\/100|[from] ability: Gulp Missile|[of] p1a: Cramorant
+|-unboost|p2a: Mandibuzz|def|1
+|-formechange|p1a: Cramorant|Cramorant|
+|
+|upkeep
+|turn|8
+|
+|switch|p2a: Yanmega|Yanmega, L82, M|100\/100
+|move|p1a: Cramorant|Brave Bird|p2a: Yanmega
+|-supereffective|p2a: Yanmega
+|-damage|p2a: Yanmega|15\/100
+|-damage|p1a: Cramorant|0 fnt|[from] Recoil
+|faint|p1a: Cramorant
+|
+|upkeep
+|
+|switch|p1a: Electivire|Electivire, L84, F|263\/263
+|turn|9
+|
+|move|p2a: Yanmega|Protect|p2a: Yanmega
+|-singleturn|p2a: Yanmega|Protect
+|move|p1a: Electivire|Supercell Slam|p2a: Yanmega
+|-activate|p2a: Yanmega|move: Protect
+|-damage|p1a: Electivire|132\/263|[from] supercellslam
+|
+|-ability|p2a: Yanmega|Speed Boost|boost
+|-boost|p2a: Yanmega|spe|1
+|upkeep
+|turn|10
+|
+|switch|p2a: Scovillain|Scovillain, L91, F|100\/100
+|move|p1a: Electivire|Supercell Slam|p2a: Scovillain
+|-resisted|p2a: Scovillain
+|-damage|p2a: Scovillain|66\/100
+|-damage|p1a: Electivire|106\/263|[from] item: Life Orb
+|
+|-heal|p2a: Scovillain|72\/100|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|move|p1a: Electivire|Earthquake|p2a: Scovillain
+|-damage|p2a: Scovillain|25\/100
+|-damage|p1a: Electivire|80\/263|[from] item: Life Orb
+|move|p2a: Scovillain|Flamethrower|p1a: Electivire
+|-damage|p1a: Electivire|0 fnt
+|faint|p1a: Electivire
+|
+|-heal|p2a: Scovillain|31\/100|[from] item: Leftovers
+|upkeep
+|
+|switch|p1a: Haxorus|Haxorus, L78, M|247\/247
+|-ability|p1a: Haxorus|Mold Breaker
+|turn|12
+|
+|move|p2a: Scovillain|Protect|p2a: Scovillain
+|-singleturn|p2a: Scovillain|Protect
+|move|p1a: Haxorus|Outrage|p2a: Scovillain
+|-activate|p2a: Scovillain|move: Protect
+|
+|-heal|p2a: Scovillain|37\/100|[from] item: Leftovers
+|upkeep
+|turn|13
+|
+|move|p2a: Scovillain|Protect|p2a: Scovillain
+|-singleturn|p2a: Scovillain|Protect
+|move|p1a: Haxorus|Outrage|p2a: Scovillain
+|-activate|p2a: Scovillain|move: Protect
+|
+|-heal|p2a: Scovillain|43\/100|[from] item: Leftovers
+|upkeep
+|turn|14
+|
+|move|p2a: Scovillain|Protect||[still]
+|-fail|p2a: Scovillain
+|move|p1a: Haxorus|Outrage|p2a: Scovillain
+|-damage|p2a: Scovillain|0 fnt
+|faint|p2a: Scovillain
+|
+|upkeep
+|
+|switch|p2a: Cacturne|Cacturne, L92, M|100\/100
+|turn|15
+|
+|move|p1a: Haxorus|Outrage|p2a: Cacturne|[from] lockedmove
+|-damage|p2a: Cacturne|37\/100
+|move|p2a: Cacturne|Knock Off|p1a: Haxorus
+|-damage|p1a: Haxorus|48\/247
+|-enditem|p1a: Haxorus|Lum Berry|[from] move: Knock Off|[of] p2a: Cacturne
+|-damage|p2a: Cacturne|27\/100|[from] item: Life Orb
+|
+|upkeep
+|turn|16
+|
+|move|p2a: Cacturne|Sucker Punch|p1a: Haxorus
+|-damage|p1a: Haxorus|0 fnt
+|faint|p1a: Haxorus
+|-damage|p2a: Cacturne|17\/100|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p1a: Zamazenta|Zamazenta, L71|248\/248
+|-ability|p1a: Zamazenta|Dauntless Shield|boost
+|-boost|p1a: Zamazenta|def|1
+|turn|17
+|
+|switch|p2a: Seviper|Seviper, L93, F, tera:Fire|100\/100
+|move|p1a: Zamazenta|Close Combat|p2a: Seviper
+|-damage|p2a: Seviper|27\/100
+|-unboost|p1a: Zamazenta|def|1
+|-unboost|p1a: Zamazenta|spd|1
+|
+|upkeep
+|turn|18
+|
+|move|p2a: Seviper|Flamethrower|p1a: Zamazenta
+|-damage|p1a: Zamazenta|64\/248
+|move|p1a: Zamazenta|Close Combat|p2a: Seviper
+|-damage|p2a: Seviper|0 fnt
+|-unboost|p1a: Zamazenta|def|1
+|-unboost|p1a: Zamazenta|spd|1
+|faint|p2a: Seviper
+|
+|upkeep
+|
+|switch|p2a: Cacturne|Cacturne, L92, M|17\/100
+|turn|19
+|
+|move|p2a: Cacturne|Sucker Punch|p1a: Zamazenta
+|-resisted|p1a: Zamazenta
+|-damage|p1a: Zamazenta|0 fnt
+|faint|p1a: Zamazenta
+|-damage|p2a: Cacturne|8\/100|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p1a: Zekrom|Zekrom, L71|259\/259
+|-ability|p1a: Zekrom|Teravolt
+|turn|20
+|
+|move|p2a: Cacturne|Sucker Punch|p1a: Zekrom
+|-damage|p1a: Zekrom|133\/259
+|-damage|p2a: Cacturne|0 fnt|[from] item: Life Orb
+|faint|p2a: Cacturne
+|move|p1a: Zekrom|Outrage|p2: Cacturne|[notarget]
+|-fail|p1a: Zekrom
+|
+|-heal|p1a: Zekrom|149\/259|[from] item: Leftovers
+|upkeep
+|
+|switch|p2a: Mandibuzz|Mandibuzz, L85, F|35\/100
+|turn|21
+|
+|move|p2a: Mandibuzz|Roost|p2a: Mandibuzz
+|-heal|p2a: Mandibuzz|85\/100
+|-singleturn|p2a: Mandibuzz|move: Roost
+|move|p1a: Zekrom|Bolt Strike|p2a: Mandibuzz
+|-damage|p2a: Mandibuzz|48\/100
+|-status|p2a: Mandibuzz|par
+|
+|-heal|p1a: Zekrom|165\/259|[from] item: Leftovers
+|upkeep
+|turn|22
+|
+|move|p1a: Zekrom|Bolt Strike|p2a: Mandibuzz
+|-supereffective|p2a: Mandibuzz
+|-damage|p2a: Mandibuzz|0 fnt
+|faint|p2a: Mandibuzz
+|
+|-heal|p1a: Zekrom|181\/259|[from] item: Leftovers
+|upkeep
+|
+|switch|p2a: Yanmega|Yanmega, L82, M|15\/100
+|turn|23
+|
+|move|p2a: Yanmega|Bug Buzz|p1a: Zekrom
+|-damage|p1a: Zekrom|70\/259
+|move|p1a: Zekrom|Bolt Strike|p2a: Yanmega|[miss]
+|-miss|p1a: Zekrom|p2a: Yanmega
+|
+|-heal|p1a: Zekrom|86\/259|[from] item: Leftovers
+|-ability|p2a: Yanmega|Speed Boost|boost
+|-boost|p2a: Yanmega|spe|1
+|upkeep
+|turn|24
+|
+|move|p2a: Yanmega|Bug Buzz|p1a: Zekrom
+|-damage|p1a: Zekrom|0 fnt
+|faint|p1a: Zekrom
+|
+|win|SearchBotv132b11
+|deinit</script>
+</div>
+<script>
+let daily = Math.floor(Date.now()/1000/60/60/24);document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version'+daily+'"></'+'script>');
+</script>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>gen9randombattle replay: v0-heuristic vs. v1-search</title>
+<style>html,body{font-family:Verdana,sans-serif;font-size:10pt;margin:0;padding:0;}body{padding:12px 0;}</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+<input type="hidden" name="replayid" value="battle-gen9randombattle-12395" />
+<div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>
+<h1 style="font-weight:normal;text-align:center"><strong>gen9randombattle</strong><br />v0-heuristic vs. v1-search</h1>
+<script type="text/plain" class="battle-log-data">|init|battle
+|title|HeuristicBot32b10 vs. SearchBotv132b11
+|j|☆HeuristicBot32b10
+|j|☆SearchBotv132b11
+|gametype|singles
+|player|p1|HeuristicBot32b10|170|
+|player|p2|SearchBotv132b11|169|
+|gen|9
+|tier|[Gen 9] Random Battle
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Flapple|Flapple, L88, F|266\/266
+|switch|p2a: Ursaluna|Ursaluna, L79, M|100\/100
+|turn|1
+|
+|switch|p2a: Crabominable|Crabominable, L90, F|100\/100
+|move|p1a: Flapple|Grav Apple|p2a: Crabominable|[miss]
+|-miss|p1a: Flapple|p2a: Crabominable
+|
+|upkeep
+|turn|2
+|
+|move|p1a: Flapple|Grav Apple|p2a: Crabominable|[miss]
+|-miss|p1a: Flapple|p2a: Crabominable
+|move|p2a: Crabominable|Ice Hammer|p1a: Flapple
+|-supereffective|p1a: Flapple
+|-damage|p1a: Flapple|0 fnt
+|-unboost|p2a: Crabominable|spe|1
+|faint|p1a: Flapple
+|
+|upkeep
+|
+|switch|p1a: Ariados|Ariados, L95, M|287\/287
+|turn|3
+|
+|move|p1a: Ariados|Poison Jab|p2a: Crabominable
+|-damage|p2a: Crabominable|69\/100
+|move|p2a: Crabominable|Ice Hammer|p1a: Ariados
+|-damage|p1a: Ariados|97\/287
+|-unboost|p2a: Crabominable|spe|1
+|
+|upkeep
+|turn|4
+|
+|move|p1a: Ariados|Poison Jab|p2a: Crabominable
+|-damage|p2a: Crabominable|34\/100
+|move|p2a: Crabominable|Earthquake|p1a: Ariados
+|-damage|p1a: Ariados|0 fnt
+|faint|p1a: Ariados
+|
+|upkeep
+|
+|switch|p1a: Frosmoth|Frosmoth, L82, M|249\/249
+|turn|5
+|
+|-terastallize|p2a: Crabominable|Water
+|move|p1a: Frosmoth|Giga Drain|p2a: Crabominable
+|-supereffective|p2a: Crabominable
+|-damage|p2a: Crabominable|8\/100
+|move|p2a: Crabominable|Drain Punch|p1a: Frosmoth
+|-damage|p1a: Frosmoth|59\/249
+|-heal|p2a: Crabominable|37\/100|[from] drain|[of] p1a: Frosmoth
+|
+|upkeep
+|turn|6
+|
+|-terastallize|p1a: Frosmoth|Water
+|move|p1a: Frosmoth|Giga Drain|p2a: Crabominable
+|-supereffective|p2a: Crabominable
+|-damage|p2a: Crabominable|9\/100
+|-heal|p1a: Frosmoth|105\/249|[from] drain|[of] p2a: Crabominable
+|move|p2a: Crabominable|Drain Punch|p1a: Frosmoth
+|-damage|p1a: Frosmoth|0 fnt
+|-heal|p2a: Crabominable|25\/100|[from] drain|[of] p1a: Frosmoth
+|faint|p1a: Frosmoth
+|
+|upkeep
+|
+|switch|p1a: Regieleki|Regieleki, L79|256\/256
+|turn|7
+|
+|switch|p2a: Virizion|Virizion, L82|100\/100
+|move|p1a: Regieleki|Thunderbolt|p2a: Virizion
+|-resisted|p2a: Virizion
+|-damage|p2a: Virizion|81\/100
+|
+|upkeep
+|turn|8
+|
+|move|p1a: Regieleki|Explosion|p2a: Virizion
+|-damage|p2a: Virizion|14\/100
+|faint|p1a: Regieleki
+|move|p2a: Virizion|Close Combat|p1: Regieleki|[notarget]
+|-fail|p2a: Virizion
+|
+|upkeep
+|
+|switch|p1a: Persian|Persian-Alola, L86, F|252\/252
+|turn|9
+|
+|switch|p2a: Muk|Muk-Alola, L82, F|100\/100
+|move|p1a: Persian|Burning Jealousy|p2a: Muk
+|-damage|p2a: Muk|89\/100
+|-damage|p1a: Persian|227\/252|[from] item: Life Orb
+|
+|upkeep
+|turn|10
+|
+|move|p1a: Persian|Nasty Plot|p1a: Persian
+|-boost|p1a: Persian|spa|2
+|move|p2a: Muk|Drain Punch|p1a: Persian
+|-supereffective|p1a: Persian
+|-damage|p1a: Persian|163\/252
+|-heal|p2a: Muk|99\/100|[from] drain|[of] p1a: Persian
+|-status|p1a: Persian|psn|[from] ability: Poison Touch|[of] p2a: Muk
+|
+|-damage|p1a: Persian|132\/252 psn|[from] psn
+|upkeep
+|turn|11
+|
+|move|p1a: Persian|Thunderbolt|p2a: Muk
+|-damage|p2a: Muk|70\/100
+|-damage|p1a: Persian|107\/252 psn|[from] item: Life Orb
+|move|p2a: Muk|Drain Punch|p1a: Persian
+|-supereffective|p1a: Persian
+|-damage|p1a: Persian|35\/252 psn
+|-heal|p2a: Muk|82\/100|[from] drain|[of] p1a: Persian
+|
+|-damage|p1a: Persian|4\/252 psn|[from] psn
+|upkeep
+|turn|12
+|
+|move|p2a: Muk|Shadow Sneak|p1a: Persian
+|-resisted|p1a: Persian
+|-damage|p1a: Persian|0 fnt
+|faint|p1a: Persian
+|
+|upkeep
+|
+|switch|p1a: Chi-Yu|Chi-Yu, L77|211\/211
+|-ability|p1a: Chi-Yu|Beads of Ruin
+|turn|13
+|
+|move|p1a: Chi-Yu|Overheat|p2a: Muk
+|-damage|p2a: Muk|39\/100
+|-unboost|p1a: Chi-Yu|spa|2
+|move|p2a: Muk|Drain Punch|p1a: Chi-Yu
+|-supereffective|p1a: Chi-Yu
+|-damage|p1a: Chi-Yu|77\/211
+|-heal|p2a: Muk|61\/100|[from] drain|[of] p1a: Chi-Yu
+|-status|p1a: Chi-Yu|psn|[from] ability: Poison Touch|[of] p2a: Muk
+|
+|-damage|p1a: Chi-Yu|51\/211 psn|[from] psn
+|upkeep
+|turn|14
+|
+|move|p1a: Chi-Yu|Overheat|p2a: Muk
+|-damage|p2a: Muk|39\/100
+|-unboost|p1a: Chi-Yu|spa|2
+|move|p2a: Muk|Drain Punch|p1a: Chi-Yu
+|-supereffective|p1a: Chi-Yu
+|-damage|p1a: Chi-Yu|0 fnt
+|-heal|p2a: Muk|48\/100|[from] drain|[of] p1a: Chi-Yu
+|faint|p1a: Chi-Yu
+|
+|win|SearchBotv132b11
+|deinit</script>
+</div>
+<script>
+let daily = Math.floor(Date.now()/1000/60/60/24);document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version'+daily+'"></'+'script>');
+</script>

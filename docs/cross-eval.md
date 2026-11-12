@@ -34,3 +34,18 @@ protocols and pinned source versions support auditing, not bit-identical reruns.
 The watchdog is a harness limit, separate from the per-decision deadline; no
 Showdown ladder timer is claimed. This command intentionally supports only the
 CPU reference pool; LLM controls and OU/team experiments remain future work.
+
+## First report
+
+[The 360-game report](../results/cross-eval-100/report.md) includes 300 fitting
+and 60 held-out battles on the pinned Showdown commit. All games completed;
+no decision misses, forfeits or watchdog stalls were recorded. The run log
+records one automatic fast-simulator lookahead fallback; Showdown refereed every
+battle. The held-out sample is small (10 games per unordered pair), so its
+intervals are wide and this first run does not establish rating stability.
+
+Artifacts: [battle results](../results/cross-eval-100/battles.jsonl),
+[rating history](../results/cross-eval-100/ratings.csv),
+[metadata](../results/cross-eval-100/metadata.json), and
+[run log](../results/cross-eval-100/run.log). Each battle result points to its
+saved replay under `replays/`.
