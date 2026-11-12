@@ -37,6 +37,10 @@ class PokemonState:
     terastallized: bool = False
     tera_type: Optional[str] = None
     level: int = 100
+    # Turns it has been out, counting the one it is about to play (poke-env's active_turns; 1 on the
+    # turn after it came in). Fake Out and First Impression only work while this is 1. 0 means unknown.
+    active_turns: int = 0
+    protect_counter: int = 0  # Protect-like moves it has used in a row that worked
 
     @property
     def is_fainted(self) -> bool:
@@ -252,4 +256,6 @@ def _pokemon_from_poke_env(p: Any, own: bool) -> PokemonState:
         terastallized=bool(p.is_terastallized),
         tera_type=p.tera_type.name.lower() if p.tera_type else None,
         level=level,
+        active_turns=getattr(p, "_active_turns", 0),  # poke-env only exposes first_turn, which can't tell turn 2 from 9; 0 if a version drops it
+        protect_counter=p.protect_counter,
     )

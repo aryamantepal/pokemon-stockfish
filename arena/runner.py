@@ -9,7 +9,7 @@ import random
 import sys
 import threading
 import time
-from dataclasses import dataclass
+from dataclasses import astuple, dataclass
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
@@ -46,6 +46,21 @@ class SwitchingStats:
 
 
 @dataclass
+class FailedMoveStats:
+    moves: int = 0  # moves the challenger used
+    first_turn_moves: int = 0  # Fake Out, First Impression or Mat Block used after the first turn out
+    protects: int = 0  # Protect-like moves that failed
+    curses: int = 0  # Curse that changed no stat (every boost already at its limit)
+
+    def __add__(self, other: "FailedMoveStats") -> "FailedMoveStats":
+        return FailedMoveStats(*(a + b for a, b in zip(astuple(self), astuple(other))))
+
+    @property
+    def failed(self) -> int:
+        return self.first_turn_moves + self.protects + self.curses
+
+
+@dataclass
 class ArenaStatistics:
     challenger_name: str
     benchmark_name: str
@@ -70,6 +85,7 @@ class ArenaStatistics:
     tera_turns: Optional[List[Optional[int]]] = None
     # Showdown only: how the challenger's turns went (see ``challenger_switching``)
     switching: Optional["SwitchingStats"] = None
+    failed_moves: Optional["FailedMoveStats"] = None
 
     @property
     def challenger_win_rate(self) -> float:
@@ -438,6 +454,7 @@ def run_showdown_tournament(
         stalled_battles=stalled,
         tera_turns=tera_turns,
         switching=sum((challenger_switching(b) for b in battles), SwitchingStats()),
+        failed_moves=sum((challenger_failed_moves(b) for b in battles), FailedMoveStats()),
     )
 
 
@@ -512,6 +529,59 @@ def challenger_switching(battle: Any) -> SwitchingStats:
     return stats
 
 
+PROTECT_MOVES = {"Protect", "Detect", "Spiky Shield", "King's Shield", "Baneful Bunker", "Burning Bulwark", "Obstruct", "Silk Trap", "Endure", "Quick Guard", "Wide Guard", "Max Guard"}
+
+
+def challenger_failed_moves(battle: Any) -> FailedMoveStats:
+    """Counts, from the protocol, the challenger's moves that failed because of a counter it could have tracked.
+
+    A first-turn move is reported by Showdown's ``|-hint|`` ("only works on your first turn out"),
+    a Protect that failed by ``|-fail|`` right after it, and a Curse that did nothing by the
+    lack of any stat change before the next move or turn.
+    """
+    role = getattr(battle, "player_role", None)
+    stats = FailedMoveStats()
+    if role not in ("p1", "p2"):
+        return stats
+    ours = False  # the last move on the protocol was ours
+    last = ""
+    curse_open = False  # our Curse has not changed a stat yet
+
+    def close_curse() -> None:
+        nonlocal curse_open
+        stats.curses += curse_open
+        curse_open = False
+
+    for parts in getattr(battle, "_replay_data", ()):
+        if len(parts) < 3:
+            continue
+        kind, who = parts[1], str(parts[2])
+        if kind in ("move", "cant", "turn", "upkeep", "faint", "switch", "drag"):
+            close_curse()
+        if kind == "move":
+            ours, last = who.startswith(role), str(parts[3]) if len(parts) > 3 else ""
+            if ours:
+                stats.moves += 1
+                curse_open = last == "Curse" and str(parts[4] if len(parts) > 4 else "").startswith(role)  # a Ghost's Curse targets the foe
+        elif kind == "-hint" and ours and "first turn out" in who:
+            stats.first_turn_moves += 1
+        elif kind == "-fail" and ours and who.startswith(role) and last in PROTECT_MOVES:
+            stats.protects += 1
+        elif kind in ("-boost", "-unboost", "-start") and who.startswith(role):
+            curse_open = False
+    close_curse()
+    return stats
+
+
+def format_failed_moves_summary(stats: FailedMoveStats, battles: int) -> str:
+    """One line on the challenger's moves that failed for want of a counter."""
+    per_battle = lambda n: n / battles if battles else 0.0
+    return (
+        f"Failed repeats: {stats.failed} ({per_battle(stats.failed):.2f} per battle, {stats.moves} moves): "
+        f"first-turn moves {stats.first_turn_moves}, Protect {stats.protects}, Curse with nothing to raise {stats.curses}"
+    )
+
+
 def format_switching_summary(stats: SwitchingStats, battles: int) -> str:
     """One line on the challenger's switching and its KOs before moving."""
     per_battle = lambda n: n / battles if battles else 0.0
@@ -574,4 +644,6 @@ def print_scorecard(stats: ArenaStatistics) -> None:
         print(format_tera_summary(stats.tera_turns))
     if stats.switching is not None:
         print(format_switching_summary(stats.switching, stats.total_matches))
+    if stats.failed_moves is not None:
+        print(format_failed_moves_summary(stats.failed_moves, stats.total_matches))
     print()
