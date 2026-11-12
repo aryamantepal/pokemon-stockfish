@@ -205,7 +205,6 @@ async def serve(
 
     ``trainers`` also accepts the trainer-lineup formats and plays the trainer's team in each."""
     from poke_env import AccountConfiguration
-    from poke_env.concurrency import handle_threaded_coroutines
 
     adapter = PokeEnvAgentAdapter(
         agent,
@@ -220,8 +219,18 @@ async def serve(
         start_timer_on_battle_start=True,
         log_level=logging.WARNING,  # poke-env logs every protocol message at INFO
     )
-    logger.info("%s is waiting for %s challenges on %s:%d", username, battle_format, server_host, server_port)
-    player = adapter.player
+    await run_player(adapter.player, username, battle_format, f"{server_host}:{server_port}", max_battles, results, replays)
+
+
+async def run_player(
+    player: Any, username: str, battle_format: str, where: str, max_battles: Optional[int] = None,
+    results: Optional[str] = None, replays: Optional[str] = None,
+) -> None:
+    """Accepts ``player``'s challenges until ``max_battles``, or until the connection to the server
+    (``where``, for the error message) drops. Shared by ``serve`` and ``arena.remote``."""
+    from poke_env.concurrency import handle_threaded_coroutines
+
+    logger.info("%s is waiting for %s challenges on %s", username, battle_format, where)
     accepting = asyncio.ensure_future(
         handle_threaded_coroutines(_accept_loop(player, username, max_battles, results, replays, battle_format), player.ps_client.loop)
     )
@@ -234,7 +243,7 @@ async def serve(
         await asyncio.wait({accepting, listening}, return_when=asyncio.FIRST_COMPLETED)
         if listening.done():
             accepting.cancel()
-            raise ConnectionError(f"Lost the connection to the Showdown server at {server_host}:{server_port}")
+            raise ConnectionError(f"Lost the connection to the Showdown server at {where}")
     await accepting
 
 

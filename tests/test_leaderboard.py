@@ -378,6 +378,9 @@ def test_front_page_matches_the_python_ranking():
         results("Kid", wins=2, losses=2) + results("Mia", wins=1, losses=3) + results("zed", wins=1, losses=3)
         + results("Few", wins=1) + results("Magikarp", losses=2) + results("OnlyTies", ties=5),
         [],
+        results("Ann", wins=3, losses=3) + [{"opponent": "Ann", "outcome": "lost", "fallback": True}] * 4
+        + [{"opponent": "OnlyFallbackBot", "outcome": "lost", "fallback": True}] * 3
+        + [{"opponent": "Cy", "outcome": "won", "fallback": False}] * 2,
     ]
     # Truncated last line: a reader can catch the file mid-append. It must not count.
     junk = (
@@ -403,3 +406,15 @@ def test_front_page_matches_the_python_ranking():
             (row["name"], row["wins"], row["games"]) for row in js["provisional"]]
         assert (js["battles"], js["bossWins"]) == (board.battles, board.boss_wins)
     assert reports[0]["rates"] == ["0%", "50%", "57.5%", "33.3%", "100%"]
+
+
+def test_games_an_agent_played_on_its_fallback_are_not_counted():
+    rows = results("Ash", wins=MIN_GAMES - 1) + [{"opponent": "Ash", "outcome": "lost", "fallback": True}] * 5
+    board = standings(rows)
+    assert board.people == () and [(s.name, s.games) for s in board.provisional] == [("Ash", MIN_GAMES - 1)]
+    assert board.battles == MIN_GAMES - 1
+    board = standings(rows + results("Ash", wins=1))
+    assert [(s.name, s.wins, s.games) for s in board.people] == [("Ash", MIN_GAMES, MIN_GAMES)]
+    only = standings([{"opponent": "Bo", "outcome": "won", "fallback": True}])
+    assert (only.battles, only.provisional) == (0, ())
+    assert standings([{"opponent": "Bo", "outcome": "won", "fallback": False}]).battles == 1

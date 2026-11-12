@@ -43,6 +43,9 @@ yarn-error.log*
 .vscode/
 replays/
 
+# LLM agent logs and budgets (arena/llm.py)
+logs/
+
 # Local Pokémon Showdown server (scripts/setup_showdown.sh)
 .showdown
 .showdown-client

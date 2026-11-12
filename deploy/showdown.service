@@ -5,8 +5,11 @@ After=network.target
 [Service]
 User=arena
 WorkingDirectory=/opt/arena/.showdown
-# ARENA_BOTS, ARENA_VARIANT_SUFFIXES, ARENA_RESERVED_NAMES and the per-IP limits (deploy/README.md)
+# ARENA_BOTS, ARENA_VARIANT_SUFFIXES, ARENA_REMOTE_AGENTS, ARENA_RESERVED_NAMES and the per-IP limits (deploy/README.md)
 EnvironmentFile=/opt/arena/deploy/arena.env
+# The remote agents' secrets (ARENA_SECRET_POKECHAMP=...): root-owned, mode 600, outside the repo.
+# systemd reads it as root, so the arena user cannot read the file itself. The - makes it optional.
+EnvironmentFile=-/etc/arena/secrets.env
 # Listen on localhost only; Caddy serves the public websocket (Showdown reads BIND_IP, not Config.bindaddress)
 Environment=BIND_IP=127.0.0.1
 ExecStart=/usr/bin/node pokemon-showdown start --no-security
