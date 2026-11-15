@@ -1,0 +1,39 @@
+"""PokeChamp: an LLM inside depth-limited minimax (Karten, Nguyen & Jin, ICML 2025, arXiv:2503.04094).
+
+The LLM plays three roles in the search (``search.py``):
+  1. proposes candidate actions for us,
+  2. predicts the opponent's likely replies,
+  3. scores leaf positions.
+
+Run it on the Arena with ``python -m arena.remote --agent agents/pokechamp/agent.py --username PokeChamp``.
+``LLMAgent`` plays HeuristicBot whenever ``decide`` raises ``LLMError`` or the daily budget is gone.
+"""
+
+from __future__ import annotations
+
+from typing import Optional
+
+from agents.pokechamp.search import minimax
+from arena.llm import LLMAgent, LLMClient
+from pkmn_engine.action import Action
+from pkmn_engine.state import BattleState
+
+PROVIDER = "deepseek"
+MODEL = "deepseek-chat"
+DEPTH = 2
+
+
+class PokeChampAgent(LLMAgent):
+    def __init__(self, name: str = "PokeChamp", llm: Optional[LLMClient] = None):
+        super().__init__(name, llm or LLMClient.from_env(PROVIDER, MODEL, agent=name))
+
+    def reset(self, battle_id: str) -> None:
+        super().reset(battle_id)
+        # TODO: per-battle opponent model (revealed moves/items, usage-stat priors)
+
+    def decide(self, state: BattleState) -> Action:
+        legal = state.get_legal_actions()
+        if len(legal) == 1:
+            return legal[0]
+        # TODO: forced switches may want a cheaper path than full search
+        return minimax(self.llm, state, depth=DEPTH)
