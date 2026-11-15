@@ -13,7 +13,8 @@ from __future__ import annotations
 
 from typing import Optional
 
-from agents.pokechamp.search import minimax
+from agents.pokechamp.search import llm_roles, minimax
+from agents.v1_search.agent import default_engine
 from arena.llm import LLMAgent, LLMClient
 from pkmn_engine.action import Action
 from pkmn_engine.state import BattleState
@@ -26,6 +27,13 @@ DEPTH = 2
 class PokeChampAgent(LLMAgent):
     def __init__(self, name: str = "PokeChamp", llm: Optional[LLMClient] = None):
         super().__init__(name, llm or LLMClient.from_env(PROVIDER, MODEL, agent=name))
+        self._engine = None  # started on first use: Showdown's simulator spawns a Node process
+
+    @property
+    def engine(self):
+        if self._engine is None:
+            self._engine = default_engine()
+        return self._engine
 
     def reset(self, battle_id: str) -> None:
         super().reset(battle_id)
@@ -36,4 +44,4 @@ class PokeChampAgent(LLMAgent):
         if len(legal) == 1:
             return legal[0]
         # TODO: forced switches may want a cheaper path than full search
-        return minimax(self.llm, state, depth=DEPTH)
+        return minimax(state, DEPTH, llm_roles(self.llm), self.engine)

@@ -1,0 +1,119 @@
+"""PokeChamp, built in steps. Every test here runs without an API key and costs nothing.
+
+Tests marked ``todo`` fail until you write the function they exercise, and pass once you do
+(pytest shows them as XFAIL, then XPASS). Run just these with ``pytest tests/test_pokechamp.py -v``.
+Suggested order: prompts -> search with heuristic roles -> LLM roles -> the whole agent.
+"""
+
+import pytest
+
+from agents.pokechamp import prompts, search
+from agents.pokechamp.agent import PokeChampAgent
+from agents.pokechamp.fake_llm import FakeLLM
+from arena.llm import LLMError
+from pkmn_engine.action import Action
+from pkmn_engine.deterministic import DeterministicEngine
+from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
+
+todo = pytest.mark.xfail(raises=NotImplementedError, reason="not written yet", strict=False)
+
+STATS = {"hp": 200, "atk": 100, "def": 100, "spa": 100, "spd": 100, "spe": 100}
+
+
+def mon(species, types, hp=200, spe=100, spa=100, moves=()):
+    return PokemonState(species=species, types=types, current_hp=hp, max_hp=200,
+                        stats={**STATS, "spe": spe, "spa": spa}, moves=list(moves))
+
+
+def move(id, type, power=80):
+    return MoveInfo(id=id, name=id, type=type, base_power=power, accuracy=1.0, category="special")
+
+
+def lethal_position():
+    """Gengar outspeeds and KOs a 40 HP Alakazam with Shadow Ball; Tackle doesn't."""
+    gengar = mon("Gengar", ("ghost",), spe=300, spa=350, moves=[move("shadowball", "ghost"), move("tackle", "normal", 40)])
+    alakazam = mon("Alakazam", ("psychic",), hp=40, spe=250, moves=[move("psychic", "psychic", 90)])
+    return BattleState("b1", 1, gengar, [gengar], alakazam, [alakazam], BattleField())
+
+
+# --- Free tools you get for nothing ------------------------------------------
+
+
+def test_fake_llm_replays_its_script_and_records_calls():
+    llm = FakeLLM(["first", "second"])
+    assert llm.chat([{"role": "user", "content": "hi"}], meta={"role": "propose"}).text == "first"
+    assert llm.chat([]).text == "second"
+    assert [c.meta for c in llm.calls] == [{"role": "propose"}, {}]
+    with pytest.raises(LLMError):
+        llm.chat([])
+
+
+def test_agent_plays_heuristic_bot_once_the_budget_is_gone():
+    llm = FakeLLM()
+    llm.budget_exhausted = True
+    agent = PokeChampAgent(llm=llm)
+    agent.reset("b1")
+    state = lethal_position()
+    assert agent.choose_action(state) in state.get_legal_actions()
+    assert agent.fallback_used
+
+
+# --- Step 1: prompts.py ------------------------------------------------------
+
+
+@todo
+def test_parse_actions_keeps_legal_actions_in_order():
+    state = lethal_position()
+    actions = prompts.parse_actions("1. Tackle\n2. Shadow Ball\n3. Hyper Beam", state)
+    assert [a.choice for a in actions] == ["tackle", "shadowball"]  # Hyper Beam isn't legal
+
+
+@todo
+def test_parse_score_reads_a_number_out_of_prose():
+    assert prompts.parse_score("Score: 0.75 because Gengar is ahead") == pytest.approx(0.75)
+
+
+@todo
+def test_describe_mentions_both_actives_and_hp():
+    text = prompts.describe(lethal_position())
+    assert "Gengar" in text and "Alakazam" in text and "40" in text
+
+
+# --- Step 2: search with heuristic roles (no LLM) ----------------------------
+
+
+@todo
+def test_depth_1_heuristic_search_finds_the_ko():
+    engine = DeterministicEngine(seed=42)
+    action = search.minimax(lethal_position(), 1, search.heuristic_roles(engine), engine)
+    assert action == Action.create_move("shadowball")
+
+
+@todo
+def test_depth_0_search_is_just_the_evaluation():
+    engine = DeterministicEngine(seed=42)
+    roles = search.heuristic_roles(engine)
+    state = lethal_position()
+    opp = search.opponent_view(state)
+    assert search.search(engine, state, opp, 0, roles) == roles.evaluate(state, opp)
+
+
+# --- Step 3: the LLM roles, counted with FakeLLM ------------------------------
+
+
+@todo
+def test_count_llm_calls_for_one_decision():
+    """Fixed scripts: propose 2 moves, predict 1 reply, score every leaf 0.5. How many calls is that?"""
+    def reply(messages):
+        role = messages[-1]["content"]
+        if "opponent" in role.lower():
+            return "psychic"
+        if "score" in role.lower():
+            return "0.5"
+        return "shadowball\ntackle"
+
+    llm = FakeLLM(reply)
+    engine = DeterministicEngine(seed=42)
+    search.minimax(lethal_position(), 1, search.llm_roles(llm), engine)
+    # Your answer: 1 propose + 2 predicts (or 1, if you cache) + 2 leaf scores. Write down what you expect, then check.
+    assert len(llm.calls) > 0

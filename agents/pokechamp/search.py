@@ -1,41 +1,109 @@
-"""Depth-limited minimax with the LLM at the nodes.
+"""Depth-limited minimax with pluggable "roles" at the nodes.
 
-World model: ``ShowdownSimEngine`` (``pkmn_engine/showdown_sim.py``), same ``step`` contract as
-``DeterministicEngine``. ``agents/v1_search/agent.py`` has helpers worth borrowing:
-``_opponent_view`` (flip perspective), ``_replies`` (opponent actions incl. unrevealed moves),
-``evaluate_state`` and ``_turns_to_ko``.
+A search node needs three things, bundled in ``Roles``:
+  1. ``propose(state)``: our candidate actions,
+  2. ``predict(opp_state)``: the opponent's likely replies (``opp_state`` is the battle from their side),
+  3. ``evaluate(state, opp_state)``: a score for a position, from our side (higher is better).
+
+``heuristic_roles`` fills them in with SearchBot's code: every legal action, every reply, and
+``evaluate_state``. It is free and fast, so write ``search`` against it first. ``llm_roles`` fills them
+in with the LLM functions below; swap them in one at a time once the search works.
+
+Pokémon turns are simultaneous: both sides pick, then the turn resolves. So one ply of minimax is
+"for each of our actions, for each of their replies, step the engine once":
+
+    result = engine.step(state, opp_state, ours, theirs)
+    result.state1, result.state2   # the next position, from our side and from theirs
+    result.winner                  # "p1" (us), "p2", "draw", or None while the battle goes on
+
+Call count: with ``a`` candidates and ``r`` replies, depth ``d`` reaches ``(a * r) ** d`` leaves.
+4 x 4 at depth 2 is 256 leaves, so an LLM ``evaluate`` at every leaf is 256 calls per decision.
+Count them with ``FakeLLM`` before you spend money.
 """
 
 from __future__ import annotations
 
-from typing import List
+from dataclasses import dataclass
+from typing import Callable, List, Protocol
 
 from agents.pokechamp import prompts
+from agents.v1_search.agent import SearchBot
 from arena.llm import LLMClient
 from pkmn_engine.action import Action
+from pkmn_engine.deterministic import StepResult
 from pkmn_engine.state import BattleState
 
 
+class Engine(Protocol):
+    """``DeterministicEngine`` (fast, rough) or ``ShowdownSimEngine`` (Showdown's own rules, needs Node)."""
+
+    def step(self, s1: BattleState, s2: BattleState, action1: Action, action2: Action) -> StepResult: ...
+
+
+@dataclass
+class Roles:
+    propose: Callable[[BattleState], List[Action]]
+    predict: Callable[[BattleState], List[Action]]
+    evaluate: Callable[[BattleState, BattleState], float]
+
+
+def heuristic_roles(engine: Engine) -> Roles:
+    """No LLM: every legal action, every opponent reply, SearchBot's evaluation."""
+    bot = SearchBot(engine=engine)
+    return Roles(
+        propose=lambda state: state.get_legal_actions(),
+        predict=lambda opp_state: SearchBot._replies(engine, opp_state),
+        evaluate=bot.evaluate_state,
+    )
+
+
+def llm_roles(llm: LLMClient) -> Roles:
+    return Roles(
+        propose=lambda state: candidate_actions(llm, state),
+        predict=lambda opp_state: opponent_actions(llm, opp_state),
+        evaluate=lambda state, opp_state: evaluate_leaf(llm, state),
+    )
+
+
+def opponent_view(state: BattleState) -> BattleState:
+    """The battle from the opponent's side, with guessed attacks for moves it hasn't shown."""
+    return SearchBot()._opponent_view(state)
+
+
+# --- The LLM's three roles --------------------------------------------------
+
+
 def candidate_actions(llm: LLMClient, state: BattleState) -> List[Action]:
-    """Role 1: the LLM's shortlist of our actions, plus tool picks (best one-step move, best switch)."""
+    """Role 1: the LLM's shortlist of our actions (use ``prompts.propose_prompt`` and ``prompts.parse_actions``).
+
+    PokeChamp adds tool picks to the shortlist (the best one-step move, the best switch), so a bad
+    LLM answer can't leave the search with nothing good to try. Never return an empty list."""
     raise NotImplementedError
 
 
-def opponent_actions(llm: LLMClient, state: BattleState) -> List[Action]:
-    """Role 2: the opponent's likely replies, from its point of view."""
+def opponent_actions(llm: LLMClient, opp_state: BattleState) -> List[Action]:
+    """Role 2: the opponent's likely replies. ``opp_state`` is already from their side."""
     raise NotImplementedError
 
 
 def evaluate_leaf(llm: LLMClient, state: BattleState) -> float:
-    """Role 3: the LLM's score for a position, from our side (higher is better)."""
+    """Role 3: the LLM's score for a position, from our side (use ``prompts.evaluate_prompt`` and ``parse_score``)."""
     raise NotImplementedError
 
 
-def search(llm: LLMClient, engine, state: BattleState, opp_state: BattleState, depth: int) -> float:
-    """Value of ``state`` with ``depth`` turns left: max over our candidates of min over their replies."""
+# --- Search ----------------------------------------------------------------
+
+
+def search(engine: Engine, state: BattleState, opp_state: BattleState, depth: int, roles: Roles) -> float:
+    """Value of the position with ``depth`` turns left: max over ``roles.propose`` of min over ``roles.predict``.
+
+    At ``depth == 0``, return ``roles.evaluate(state, opp_state)``. When a step ends the battle
+    (``result.winner``), score it as a large win or loss instead of searching further."""
     raise NotImplementedError
 
 
-def minimax(llm: LLMClient, state: BattleState, depth: int) -> Action:
-    """The root: the candidate action with the best minimax value."""
+def minimax(state: BattleState, depth: int, roles: Roles, engine: Engine) -> Action:
+    """The root: build ``opponent_view(state)``, then return the proposed action with the best value.
+
+    The root is ``search``'s top layer, except it remembers which action produced the best value."""
     raise NotImplementedError
