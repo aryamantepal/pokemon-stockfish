@@ -127,12 +127,20 @@ def minimax(state: BattleState, depth: int, roles: Roles, engine: Engine) -> Act
     """The root: build ``opponent_view(state)``, then return the proposed action with the best value.
 
     The root is ``search``'s top layer, except it remembers which action produced the best value."""
+    assert depth >= 1
     opp_state = opponent_view(state)
     best = -float("inf")
-    worst = float("inf")
-    best_action = ""
+    best_action = None
     for ours in roles.propose(state):
+        worst = float("inf")
+        for theirs in roles.predict(opp_state):
+            result = engine.step(state, opp_state, ours, theirs)
+            if result.winner:
+                value = _terminal_value(result.winner)
+            else:
+                value = search(engine, result.state1, result.state2, depth - 1, roles)
+            worst = min(worst, value)
         if worst > best:
-            best = max(best, 1)
-            best_action = ""
+            best = worst
+            best_action = ours
     return best_action
