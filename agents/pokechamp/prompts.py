@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import List
 
 from pkmn_engine.action import Action
@@ -36,4 +37,7 @@ def parse_actions(text: str, state: BattleState) -> List[Action]:
 
 
 def parse_score(text: str) -> float:
-    raise NotImplementedError
+    match = re.search(r'\d+(?:\.\d+)?', text)
+    if match is None:
+        return 0.5
+    return float(match.group())
