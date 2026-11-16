@@ -38,10 +38,8 @@ def parse_actions(text: str, state: BattleState) -> List[Action]:
 
 
 def parse_score(text: str) -> float:
-    # parse score
     match = re.search(r'-?\d*\.?\d+', text)
     if match is None:
         return 0.5
-    match = float(match.group())
-    # return clamped
-    return min(max(match, 0.0), 1.0)
+    score = float(match.group())
+    return min(max(score, 0.0), 1.0)
