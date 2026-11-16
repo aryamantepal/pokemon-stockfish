@@ -94,12 +94,32 @@ def evaluate_leaf(llm: LLMClient, state: BattleState) -> float:
 # --- Search ----------------------------------------------------------------
 
 
+def _terminal_value(winner: str) -> float:
+    if winner == "p1":
+        return float(1000)
+    elif winner == "p2":
+        return float(-1000)
+    
+
 def search(engine: Engine, state: BattleState, opp_state: BattleState, depth: int, roles: Roles) -> float:
     """Value of the position with ``depth`` turns left: max over ``roles.propose`` of min over ``roles.predict``.
 
     At ``depth == 0``, return ``roles.evaluate(state, opp_state)``. When a step ends the battle
     (``result.winner``), score it as a large win or loss instead of searching further."""
-    raise NotImplementedError
+    if depth == 0:
+        return roles.evaluate(state, opp_state)
+    best = -float("inf")
+    for ours in roles.propose(state):
+        worst = float("inf")
+        for theirs in roles.predict(opp_state):
+            result = engine.step(state, opp_state, ours, theirs)
+            if result.winner:
+                value = _terminal_value(result.winner)
+            else:
+                value = search(engine, result.state1, result.state2, depth - 1, roles)
+            worst = min(worst, value)
+        best = max(best, worst)
+    return best
 
 
 def minimax(state: BattleState, depth: int, roles: Roles, engine: Engine) -> Action:
