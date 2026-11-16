@@ -96,10 +96,10 @@ def evaluate_leaf(llm: LLMClient, state: BattleState) -> float:
 
 def _terminal_value(winner: str) -> float:
     if winner == "p1":
-        return float(1000)
+        return 1000.0
     elif winner == "p2":
-        return float(-1000)
-    
+        return -1000.0
+
 
 def search(engine: Engine, state: BattleState, opp_state: BattleState, depth: int, roles: Roles) -> float:
     """Value of the position with ``depth`` turns left: max over ``roles.propose`` of min over ``roles.predict``.
