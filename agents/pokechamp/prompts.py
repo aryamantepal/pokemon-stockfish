@@ -8,7 +8,10 @@ from typing import List
 from pkmn_engine.action import Action
 from pkmn_engine.state import BattleState, MoveInfo, PokemonState
 
-SYSTEM = """You are a competitive Pokémon battler."""  # TODO
+SYSTEM = (
+    "You are an expert competitive Pokémon player in Gen 9 Random Battles. "
+    "Follow the reply format exactly."
+)
 
 
 def _describe_move(m: MoveInfo) -> str:
@@ -108,15 +111,16 @@ def propose_prompt(state: BattleState) -> List[dict]:
 def predict_prompt(state: BattleState) -> List[dict]:
     """Messages asking for the opponent's likely actions (``state`` is from their side)."""
     ask = (
-    f"You are this player: legal actions:\n{_legal_actions_text(state)}\n\n"
-    f"List your {TOP_N} best actions, best first, one per line. Write each exactly as it appears "
-    "above (for a switch, only the Pokémon's name). No explanation."
+        f"You are the player labelled \"Your\" above. Your legal actions:\n{_legal_actions_text(state)}\n\n"
+        f"List the {TOP_N} actions you are most likely to choose, most likely first, one per line. Write each "
+        "exactly as it appears above (for a switch, only the Pokémon's name). No explanation."
     )
     return _messages(state, ask)
 
 
 def evaluate_prompt(state: BattleState) -> List[dict]:
-    ask = "Calculate the probability that your side wins, as a number from [0,1]. Reply only with the number. "
+    """Messages asking for a position score."""
+    ask = "Estimate the probability that Your side wins, as a number from 0 to 1. Reply only with the number."
     return _messages(state, ask)
 
 
