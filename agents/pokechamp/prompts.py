@@ -107,12 +107,17 @@ def propose_prompt(state: BattleState) -> List[dict]:
 
 def predict_prompt(state: BattleState) -> List[dict]:
     """Messages asking for the opponent's likely actions (``state`` is from their side)."""
-    raise NotImplementedError
+    ask = (
+    f"You are this player: legal actions:\n{_legal_actions_text(state)}\n\n"
+    f"List your {TOP_N} best actions, best first, one per line. Write each exactly as it appears "
+    "above (for a switch, only the Pokémon's name). No explanation."
+    )
+    return _messages(state, ask)
 
 
 def evaluate_prompt(state: BattleState) -> List[dict]:
-    """Messages asking for a position score."""
-    raise NotImplementedError
+    ask = "Calculate the probability that your side wins, as a number from [0,1]. Reply only with the number. "
+    return _messages(state, ask)
 
 
 def _normalize(name: str) -> str:
