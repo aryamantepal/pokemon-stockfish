@@ -31,10 +31,23 @@ def evaluate_prompt(state: BattleState) -> List[dict]:
     raise NotImplementedError
 
 
+def _normalize(name: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", name.lower())
+
+
 def parse_actions(text: str, state: BattleState) -> List[Action]:
     """Legal actions named in the reply, in order. Drop anything not in ``state.get_legal_actions()``."""
     actions = state.get_legal_actions()
-    raise NotImplementedError
+    by_name = {}
+    for action in actions:
+        by_name[_normalize(action.choice)] = action
+    res = []
+    for line in text.splitlines():
+        line = re.sub(r"^\s*\d+[.)]\s*", "", line)
+        found = by_name.get(_normalize(line))
+        if found not in res and found is not None:
+            res.append(found)
+    return res
 
 
 def parse_score(text: str) -> float:
