@@ -6,14 +6,67 @@ import re
 from typing import List
 
 from pkmn_engine.action import Action
-from pkmn_engine.state import BattleState
+from pkmn_engine.state import BattleState, MoveInfo, PokemonState
 
 SYSTEM = """You are a competitive Pokémon battler."""  # TODO
 
 
+def _describe_move(m: MoveInfo) -> str:
+    power = f"{m.base_power} BP" if m.base_power else m.category
+    extra = f", priority {m.priority:+d}" if m.priority else ""
+    return f"{m.name} ({m.type}, {power}{extra})"
+
+
+def _describe_mon(p: PokemonState) -> str:
+    text = f"{p.species} ({'/'.join(p.types)}) {p.current_hp}/{p.max_hp} HP, Spe {p.stats['spe']}"
+    if p.terastallized and p.tera_type:
+        text += f", Tera {p.tera_type}"
+    if p.status:
+        text += f", {p.status}"
+    boosts = [f"{stat} {n:+d}" for stat, n in p.boosts.items() if n]
+    if boosts:
+        text += f", boosts {' '.join(boosts)}"
+    if p.item:
+        text += f", item {p.item}"
+    if p.ability:
+        text += f", ability {p.ability}"
+    return text
+
+
+def _describe_side(label: str, active: PokemonState | None, team: List[PokemonState],
+                   conditions: dict, moves_label: str) -> List[str]:
+    lines = []
+    if active is not None:
+        lines.append(f"{label} active: {_describe_mon(active)}")
+        if active.moves:
+            lines.append(f"  {moves_label}: " + ", ".join(_describe_move(m) for m in active.moves))
+    bench = [p for p in team if p is not active and not p.is_fainted]
+    if bench:
+        lines.append(f"{label} bench: " + "; ".join(_describe_mon(p) for p in bench))
+    fainted = [p.species for p in team if p.is_fainted]
+    if fainted:
+        lines.append(f"{label} fainted: " + ", ".join(fainted))
+    if conditions:
+        lines.append(f"{label} side: " + ", ".join(f"{k} x{v}" if v > 1 else k for k, v in conditions.items()))
+    return lines
+
+
 def describe(state: BattleState) -> str:
     """The battle as text: actives, HP, status, boosts, field, revealed opponent team, damage/KO hints."""
-    raise NotImplementedError
+    lines = [f"Turn {state.turn_number}"]
+    if state.force_switch:
+        lines.append("Your active Pokémon fainted: you must switch.")
+    lines += _describe_side("Your", state.active_pokemon, state.team,
+                            state.field.side_conditions, "Moves")
+    lines += _describe_side("Opponent", state.opponent_active, state.opponent_revealed_team,
+                            state.field.opponent_side_conditions, "Known moves")
+    if state.field.weather:
+        lines.append(f"Weather: {state.field.weather}")
+    if state.field.terrain:
+        lines.append(f"Terrain: {state.field.terrain}")
+    if state.can_terastallize:
+        lines.append("You can still Terastallize.")
+    return "\n".join(lines)
 
 
 def propose_prompt(state: BattleState) -> List[dict]:
