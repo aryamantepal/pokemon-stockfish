@@ -105,15 +105,16 @@ def test_depth_0_search_is_just_the_evaluation():
 def test_count_llm_calls_for_one_decision():
     """Fixed scripts: propose 2 moves, predict 1 reply, score every leaf 0.5. How many calls is that?"""
     def reply(messages):
-        role = messages[-1]["content"]
-        if "opponent" in role.lower():
+        ask = messages[-1]["content"].lower()  # every prompt describes the battle, so match the ask itself
+        if "most likely to choose" in ask:
             return "psychic"
-        if "score" in role.lower():
+        if "probability" in ask:
             return "0.5"
         return "shadowball\ntackle"
 
     llm = FakeLLM(reply)
     engine = DeterministicEngine(seed=42)
     search.minimax(lethal_position(), 1, search.llm_roles(llm), engine)
-    # Your answer: 1 propose + 2 predicts (or 1, if you cache) + 2 leaf scores. Write down what you expect, then check.
+    # Count propose, predict and evaluate calls separately. Hint: does every leaf reach evaluate?
+    # Write down what you expect, then check.
     assert len(llm.calls) > 0
