@@ -33,11 +33,15 @@ def evaluate_prompt(state: BattleState) -> List[dict]:
 
 def parse_actions(text: str, state: BattleState) -> List[Action]:
     """Legal actions named in the reply, in order. Drop anything not in ``state.get_legal_actions()``."""
+    actions = state.get_legal_actions()
     raise NotImplementedError
 
 
 def parse_score(text: str) -> float:
-    match = re.search(r'\d+(?:\.\d+)?', text)
+    # parse score
+    match = re.search(r'-?\d*\.?\d+', text)
     if match is None:
         return 0.5
-    return float(match.group())
+    match = float(match.group())
+    # return clamped
+    return min(max(match, 0.0), 1.0)
