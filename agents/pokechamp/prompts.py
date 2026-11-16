@@ -69,9 +69,40 @@ def describe(state: BattleState) -> str:
     return "\n".join(lines)
 
 
+TOP_N = 3  # actions asked for per propose/predict call: the a and r in (a·r)^d
+
+
+def _legal_actions_text(state: BattleState) -> str:
+    """The legal actions, spelled as ``parse_actions`` expects them back. Moves and switches go on
+    separate lines so the reply can name a switch by the Pokémon alone."""
+    moves, switches = [], []
+    for a in state.get_legal_actions():
+        names = moves if a.is_move else switches
+        if a.choice not in names:  # a Tera move shares its name with the plain one
+            names.append(a.choice)
+    lines = []
+    if moves:
+        lines.append("Moves: " + ", ".join(moves))
+    if switches:
+        lines.append("Switches: " + ", ".join(switches))
+    return "\n".join(lines)
+
+
+def _messages(state: BattleState, ask: str) -> List[dict]:
+    return [
+        {"role": "system", "content": SYSTEM},
+        {"role": "user", "content": f"{describe(state)}\n\n{ask}"},
+    ]
+
+
 def propose_prompt(state: BattleState) -> List[dict]:
     """Messages asking for our candidate actions."""
-    raise NotImplementedError
+    ask = (
+        f"Your legal actions:\n{_legal_actions_text(state)}\n\n"
+        f"List your {TOP_N} best actions, best first, one per line. Write each exactly as it appears "
+        "above (for a switch, only the Pokémon's name). No explanation."
+    )
+    return _messages(state, ask)
 
 
 def predict_prompt(state: BattleState) -> List[dict]:
