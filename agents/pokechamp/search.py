@@ -99,6 +99,7 @@ def _terminal_value(winner: str) -> float:
         return 1000.0
     elif winner == "p2":
         return -1000.0
+    return 0.0
 
 
 def search(engine: Engine, state: BattleState, opp_state: BattleState, depth: int, roles: Roles) -> float:
@@ -126,4 +127,12 @@ def minimax(state: BattleState, depth: int, roles: Roles, engine: Engine) -> Act
     """The root: build ``opponent_view(state)``, then return the proposed action with the best value.
 
     The root is ``search``'s top layer, except it remembers which action produced the best value."""
-    raise NotImplementedError
+    opp_state = opponent_view(state)
+    best = -float("inf")
+    worst = float("inf")
+    best_action = ""
+    for ours in roles.propose(state):
+        if worst > best:
+            best = max(best, 1)
+            best_action = ""
+    return best_action
