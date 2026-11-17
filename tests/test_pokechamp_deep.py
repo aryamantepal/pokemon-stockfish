@@ -90,6 +90,7 @@ def test_cache_does_not_keep_failures():
 
 def test_agent_decides_with_a_fake_llm_and_falls_back_when_broke():
     agent = PokeChampDeep(llm=flat_llm())
+    agent._engine = DeterministicEngine(seed=42)  # not Showdown's simulator: the result mustn't depend on what's installed
     agent.reset("b1")
     state = lethal_position()
     assert agent.name == "PokeChampDeep"
@@ -104,7 +105,9 @@ def test_agent_decides_with_a_fake_llm_and_falls_back_when_broke():
 
 def test_plain_pokechamp_still_searches_depth_1():
     llm = flat_llm("tackle\nshadowball")
-    PokeChampAgent(llm=llm).choose_action(lethal_position())
+    agent = PokeChampAgent(llm=llm)
+    agent._engine = DeterministicEngine(seed=42)  # on Showdown's simulator Tackle also KOs, leaving nothing to evaluate
+    agent.choose_action(lethal_position())
     assert [c.meta["role"] for c in llm.calls] == ["propose", "predict", "evaluate"]
 
 
@@ -112,3 +115,16 @@ def test_loads_from_its_path(monkeypatch):
     monkeypatch.setenv("MISTRAL_API_KEY", "not-a-real-key")  # building the client needs one; no call is made
     agent = load_agent_from_path("agents/pokechamp_deep/agent.py")
     assert type(agent).__name__ == "PokeChampDeep"
+
+
+def test_a_second_ply_node_with_no_replies_keeps_its_first_ply_score():
+    assert deep._deeper_value([[], []], 0.3) == 0.3  # no replies: an empty min would be inf, a sure win
+    assert deep._deeper_value([], 0.3) == 0.3  # no actions
+    assert deep._deeper_value([[0.2, 0.5], [0.4, 0.1]], 0.3) == 0.2  # max over ours of min over theirs
+
+
+def test_no_replies_at_the_root_does_not_crash_or_call_everything_a_win():
+    engine = DeterministicEngine(seed=42)
+    heuristic = search.heuristic_roles(engine)
+    roles = search.Roles(propose=heuristic.propose, predict=lambda opp_state: [], evaluate=heuristic.evaluate)
+    assert deep.minimax_deep(lethal_position(), roles, engine) == lethal_position().get_legal_actions()[0]

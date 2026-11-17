@@ -113,10 +113,19 @@ def _row_min(row: Sequence[Optional[float]]) -> float:
     return min((v for v in row if v is not None), default=float("inf"))
 
 
+def _deeper_value(node_values: Sequence[Sequence[Optional[float]]], ply_1: float) -> float:
+    """A second-ply node's value: max over our actions of min over their replies. A node with no
+    actions or no replies keeps its ply-1 score, since an empty min is inf and would read as a sure win."""
+    rows = [row for row in node_values if any(v is not None for v in row)]
+    return max(_row_min(row) for row in rows) if rows else ply_1
+
+
 def minimax_deep(state: BattleState, roles: Roles, engine: Engine) -> Action:
     """Depth-2 minimax, pruned. See the module docstring. On a tie the action proposed first wins."""
     opp = opponent_view(state)
     candidates, replies = _run_together(roles, [lambda: roles.propose(state), lambda: roles.predict(opp)])
+    if not replies:  # nothing to search against; an empty min would make every action a sure win
+        return candidates[0]
 
     # Ply 1: every pair, all leaves scored in one batch.
     root = _Node(state, opp, candidates, replies)
@@ -148,7 +157,6 @@ def minimax_deep(state: BattleState, roles: Roles, engine: Engine) -> Action:
     for (n, i, j, _), value in zip(all_leaves, roles.evaluate_all([position for *_, position in all_leaves])):
         grids[n][0][i][j] = value
     for (i, j, _), (node_values, _) in zip(targets, grids):
-        if node_values:  # max over our actions of min over their replies; keep the ply-1 score if empty
-            values[i][j] = max(_row_min(row) for row in node_values)
+        values[i][j] = _deeper_value(node_values, values[i][j])
 
     return candidates[max(kept, key=lambda i: _row_min(values[i]))]
