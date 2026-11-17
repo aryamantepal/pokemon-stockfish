@@ -45,6 +45,7 @@ class Engine(Protocol):
 LEAF_WORKERS = 8  # LLM leaf scores sent at once; each is an independent HTTP call
 
 Position = Tuple[BattleState, BattleState]  # (our view, the opponent's view)
+Reduce = Callable[[List[float]], float]  # folds one action's values over the opponent's replies, in reply order
 
 
 @dataclass
@@ -139,45 +140,56 @@ def _terminal_value(winner: str, depth: int) -> float:
     return 0.0
 
 
-def _action_values(engine: Engine, state: BattleState, opp_state: BattleState, depth: int, roles: Roles) -> List[Tuple[Action, float]]:
-    """Each proposed action with its worst case over the opponent's replies, ``depth`` turns deep.
+def _action_values(engine: Engine, state: BattleState, opp_state: BattleState, depth: int, roles: Roles,
+                   reduce: Reduce = min) -> List[Tuple[Action, float]]:
+    """Each proposed action with its value over the opponent's replies, ``depth`` turns deep.
+
+    ``reduce`` folds an action's per-reply values, listed in the order ``roles.predict`` returned the
+    replies. The default, ``min``, is the worst case.
 
     ``predict`` runs once per node: the opponent's options don't depend on which action we pick.
     On the last turn the positions are collected first and scored in one ``evaluate_all`` batch,
     so LLM leaf scores go out in parallel."""
     candidates = roles.propose(state)
     replies = roles.predict(opp_state)
-    values: List[List[float]] = [[] for _ in candidates]
-    leaves: List[Tuple[int, Position]] = []
+    if not replies:
+        # Nothing to search the opponent's side with: score the position as it stands rather than
+        # call every action a sure win, which an empty min or mean would.
+        here = roles.evaluate(state, opp_state)
+        return [(ours, here) for ours in candidates]
+    values: List[List[float]] = [[0.0] * len(replies) for _ in candidates]
+    leaves: List[Tuple[int, int, Position]] = []
     for i, ours in enumerate(candidates):
-        for theirs in replies:
+        for j, theirs in enumerate(replies):
             result = engine.step(state, opp_state, ours, theirs)
             if result.winner:
-                values[i].append(_terminal_value(result.winner, depth))
+                values[i][j] = _terminal_value(result.winner, depth)
             elif depth == 1:
-                leaves.append((i, (result.state1, result.state2)))
+                leaves.append((i, j, (result.state1, result.state2)))
             else:
-                values[i].append(search(engine, result.state1, result.state2, depth - 1, roles))
-    for (i, _), value in zip(leaves, roles.evaluate_all([position for _, position in leaves])):
-        values[i].append(value)
-    return [(ours, min(vs, default=float("inf"))) for ours, vs in zip(candidates, values)]
+                values[i][j] = search(engine, result.state1, result.state2, depth - 1, roles, reduce)
+    for (i, j, _), value in zip(leaves, roles.evaluate_all([position for _, _, position in leaves])):
+        values[i][j] = value
+    return [(ours, reduce(vs)) for ours, vs in zip(candidates, values)]
 
 
-def search(engine: Engine, state: BattleState, opp_state: BattleState, depth: int, roles: Roles) -> float:
-    """Value of the position with ``depth`` turns left: max over ``roles.propose`` of min over ``roles.predict``.
+def search(engine: Engine, state: BattleState, opp_state: BattleState, depth: int, roles: Roles,
+           reduce: Reduce = min) -> float:
+    """Value of the position with ``depth`` turns left: max over ``roles.propose`` of ``reduce`` over
+    ``roles.predict`` (``min`` by default).
 
     At ``depth == 0``, return ``roles.evaluate(state, opp_state)``. When a step ends the battle
     (``result.winner``), score it as a large win or loss instead of searching further."""
     if depth == 0:
         return roles.evaluate(state, opp_state)
-    return max((value for _, value in _action_values(engine, state, opp_state, depth, roles)), default=-float("inf"))
+    return max((value for _, value in _action_values(engine, state, opp_state, depth, roles, reduce)), default=-float("inf"))
 
 
-def minimax(state: BattleState, depth: int, roles: Roles, engine: Engine) -> Action:
+def minimax(state: BattleState, depth: int, roles: Roles, engine: Engine, reduce: Reduce = min) -> Action:
     """The root: build ``opponent_view(state)``, then return the proposed action with the best value.
 
     The root is ``search``'s top layer, except it remembers which action produced the best value.
     On a tie, the action proposed first wins."""
     assert depth >= 1, "minimax needs at least one turn of lookahead"
-    values = _action_values(engine, state, opponent_view(state), depth, roles)
+    values = _action_values(engine, state, opponent_view(state), depth, roles, reduce)
     return max(values, key=lambda pair: pair[1])[0]
