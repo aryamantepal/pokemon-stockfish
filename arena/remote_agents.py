@@ -40,7 +40,7 @@ REMOTE_AGENTS: tuple[RemoteAgent, ...] = (
     RemoteAgent(
         name="PokeChamp",
         league="LLM League",
-        model="An LLM inside depth-limited minimax search. The model is named here when the agent goes live.",
+        model="DeepSeek (deepseek-chat) inside one turn of minimax search: it proposes our moves, predicts the opponent's and scores each outcome.",
         credit="PokéChamp by Seth Karten, Nguyen and Jin (ICML 2025)",
         credit_url="https://github.com/sethkarten/pokechamp",
         paper_url="https://arxiv.org/abs/2503.04094",

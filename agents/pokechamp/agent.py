@@ -21,7 +21,7 @@ from pkmn_engine.state import BattleState
 
 PROVIDER = "deepseek"
 MODEL = "deepseek-chat"
-DEPTH = 2
+DEPTH = 1  # depth 2 is about 341 sequential calls a decision, past the 300 s turn limit
 
 
 class PokeChampAgent(LLMAgent):

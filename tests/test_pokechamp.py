@@ -5,6 +5,8 @@ Tests marked ``todo`` fail until you write the function they exercise, and pass 
 Suggested order: prompts -> search with heuristic roles -> LLM roles -> the whole agent.
 """
 
+import re
+
 import pytest
 
 from agents.pokechamp import prompts, search
@@ -115,9 +117,9 @@ def test_count_llm_calls_for_one_decision():
     llm = FakeLLM(reply)
     engine = DeterministicEngine(seed=42)
     search.minimax(lethal_position(), 1, search.llm_roles(llm), engine)
-    # One propose at the root, one predict per proposed action, and one evaluate for the Tackle leaf:
-    # the Shadow Ball leaf ends the battle, so it never reaches evaluate.
-    assert [c.meta["role"] for c in llm.calls] == ["propose", "predict", "predict", "evaluate"]
+    # One propose and one predict at the root (the opponent's options don't depend on ours), and one
+    # evaluate for the Tackle leaf: the Shadow Ball leaf ends the battle, so it never reaches evaluate.
+    assert [c.meta["role"] for c in llm.calls] == ["propose", "predict", "evaluate"]
 
 
 def test_search_prefers_the_ko_now_over_one_next_turn():
@@ -132,3 +134,18 @@ def test_search_prefers_the_ko_now_over_one_next_turn():
 
     action = search.minimax(lethal_position(), 2, search.llm_roles(FakeLLM(reply)), DeterministicEngine(seed=42))
     assert action == Action.create_move("shadowball")
+
+
+def test_leaf_scores_come_back_in_order_when_sent_in_parallel():
+    def reply(messages):  # the score is the opponent's HP in tenths, so each position's answer differs
+        hp = int(re.search(r"Opponent active: \S+ \(\w+\) (\d+)/", messages[-1]["content"]).group(1))
+        return str(hp / 1000)
+
+    states = []
+    for hp in (10, 50, 90, 130, 170):
+        state = lethal_position()
+        state.opponent_active.current_hp = hp
+        states.append(state)
+    llm = FakeLLM(reply)
+    assert search.evaluate_leaves(llm, states) == [0.01, 0.05, 0.09, 0.13, 0.17]
+    assert len(llm.calls) == 5
