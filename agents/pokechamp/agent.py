@@ -14,7 +14,7 @@ from __future__ import annotations
 import os
 from typing import Optional
 
-from agents.pokechamp.search import llm_roles, minimax
+from agents.pokechamp.search import candidate_actions, llm_roles, minimax
 from agents.v1_search.agent import default_engine
 from arena.llm import LLMAgent, LLMClient
 from pkmn_engine.action import Action
@@ -50,5 +50,7 @@ class PokeChampAgent(LLMAgent):
         legal = state.get_legal_actions()
         if len(legal) == 1:
             return legal[0]
-        # TODO: forced switches may want a cheaper path than full search
+        if all(action.is_switch for action in legal):
+            # A forced switch, such as after a faint: one propose call, not a full search (8-14 calls).
+            return candidate_actions(self.llm, state)[0]
         return minimax(state, DEPTH, llm_roles(self.llm), self.engine)

@@ -149,3 +149,46 @@ def test_leaf_scores_come_back_in_order_when_sent_in_parallel():
     llm = FakeLLM(reply)
     assert search.evaluate_leaves(llm, states) == [0.01, 0.05, 0.09, 0.13, 0.17]
     assert len(llm.calls) == 5
+
+
+# --- Fixes from the first live battle -----------------------------------------
+
+
+def test_parse_actions_finds_a_legal_name_inside_extra_words():
+    state = lethal_position()
+    reply = "1. shadowball (ghost, 80 BP)\n2. gengar tackle\n3. Use Psychic"
+    assert [a.choice for a in prompts.parse_actions(reply, state)] == ["shadowball", "tackle"]
+
+
+def test_parse_actions_prefers_the_longer_of_two_overlapping_names():
+    state = lethal_position()
+    state.active_pokemon.moves.append(move("psychicnoise", "psychic", 75))
+    state.active_pokemon.moves.append(move("psychic", "psychic", 90))
+    assert [a.choice for a in prompts.parse_actions("psychicnoise, for the heal block", state)] == ["psychicnoise"]
+
+
+def test_placeholder_moves_read_as_unrevealed_attacks():
+    state = lethal_position()
+    state.opponent_active.moves = []  # nothing revealed yet, so the opponent's view gets a guessed attack
+    opp = search.opponent_view(state)
+    text = prompts.predict_prompt(opp)[1]["content"]
+    guesses = [a.choice for a in opp.get_legal_actions() if a.choice.startswith("guess")]
+    assert guesses, "opponent_view should add a guessed attack for unrevealed moves"
+    assert f"{guesses[0]} (an unrevealed" in text
+
+
+def test_evaluate_prompt_anchors_the_scale():
+    text = prompts.evaluate_prompt(lethal_position())[1]["content"]
+    assert "0.5: even" in text and "Reply only with the number" in text
+
+
+def test_a_forced_switch_costs_one_llm_call():
+    alakazam = lethal_position().opponent_active
+    fainted = mon("Mew", ("psychic",), hp=0)
+    bench = [mon("Garchomp", ("dragon", "ground")), mon("Corviknight", ("flying", "steel"))]
+    state = BattleState("b1", 3, fainted, [fainted, *bench], alakazam, [alakazam], BattleField(), force_switch=True)
+    llm = FakeLLM(lambda messages: "corviknight\ngarchomp")
+    agent = PokeChampAgent(llm=llm)
+    agent.reset("b1")
+    assert agent.choose_action(state) == Action.create_switch("corviknight")
+    assert [c.meta["role"] for c in llm.calls] == ["propose"]
