@@ -30,9 +30,9 @@ def move(id, type, power=80):
 
 
 def lethal_position():
-    """Gengar outspeeds and KOs a 40 HP Alakazam with Shadow Ball; Tackle doesn't."""
+    """Gengar outspeeds and KOs a 180 HP Alakazam with Shadow Ball; Tackle (about 110 damage) doesn't."""
     gengar = mon("Gengar", ("ghost",), spe=300, spa=350, moves=[move("shadowball", "ghost"), move("tackle", "normal", 40)])
-    alakazam = mon("Alakazam", ("psychic",), hp=40, spe=250, moves=[move("psychic", "psychic", 90)])
+    alakazam = mon("Alakazam", ("psychic",), hp=180, spe=250, moves=[move("psychic", "psychic", 90)])
     return BattleState("b1", 1, gengar, [gengar], alakazam, [alakazam], BattleField())
 
 
@@ -76,7 +76,7 @@ def test_parse_score_reads_a_number_out_of_prose():
 @todo
 def test_describe_mentions_both_actives_and_hp():
     text = prompts.describe(lethal_position())
-    assert "Gengar" in text and "Alakazam" in text and "40" in text
+    assert "Gengar" in text and "Alakazam" in text and "180" in text
 
 
 # --- Step 2: search with heuristic roles (no LLM) ----------------------------
@@ -115,6 +115,6 @@ def test_count_llm_calls_for_one_decision():
     llm = FakeLLM(reply)
     engine = DeterministicEngine(seed=42)
     search.minimax(lethal_position(), 1, search.llm_roles(llm), engine)
-    # Count propose, predict and evaluate calls separately. Hint: does every leaf reach evaluate?
-    # Write down what you expect, then check.
-    assert len(llm.calls) > 0
+    # One propose at the root, one predict per proposed action, and one evaluate for the Tackle leaf:
+    # the Shadow Ball leaf ends the battle, so it never reaches evaluate.
+    assert [c.meta["role"] for c in llm.calls] == ["propose", "predict", "predict", "evaluate"]

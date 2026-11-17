@@ -27,6 +27,7 @@ from dataclasses import dataclass
 from typing import Callable, List, Protocol
 
 from agents.pokechamp import prompts
+from agents.v0_heuristic.agent import HeuristicBot
 from agents.v1_search.agent import SearchBot
 from arena.llm import LLMClient
 from pkmn_engine.action import Action
@@ -73,22 +74,35 @@ def opponent_view(state: BattleState) -> BattleState:
 # --- The LLM's three roles --------------------------------------------------
 
 
+def _with_tool_pick(actions: List[Action], state: BattleState) -> List[Action]:
+    """The LLM's shortlist plus HeuristicBot's pick, so a bad answer still leaves a sound action to try.
+    Falls back to every legal action when the LLM named none."""
+    shortlist = list(actions) or list(state.get_legal_actions())
+    pick = HeuristicBot().choose_action(state)
+    if pick not in shortlist:
+        shortlist.append(pick)
+    return shortlist
+
+
 def candidate_actions(llm: LLMClient, state: BattleState) -> List[Action]:
     """Role 1: the LLM's shortlist of our actions (use ``prompts.propose_prompt`` and ``prompts.parse_actions``).
 
     PokeChamp adds tool picks to the shortlist (the best one-step move, the best switch), so a bad
     LLM answer can't leave the search with nothing good to try. Never return an empty list."""
-    raise NotImplementedError
+    reply = llm.chat(prompts.propose_prompt(state), meta={"role": "propose", "turn": state.turn_number})
+    return _with_tool_pick(prompts.parse_actions(reply.text, state), state)
 
 
 def opponent_actions(llm: LLMClient, opp_state: BattleState) -> List[Action]:
     """Role 2: the opponent's likely replies. ``opp_state`` is already from their side."""
-    raise NotImplementedError
+    reply = llm.chat(prompts.predict_prompt(opp_state), meta={"role": "predict", "turn": opp_state.turn_number})
+    return _with_tool_pick(prompts.parse_actions(reply.text, opp_state), opp_state)
 
 
 def evaluate_leaf(llm: LLMClient, state: BattleState) -> float:
     """Role 3: the LLM's score for a position, from our side (use ``prompts.evaluate_prompt`` and ``parse_score``)."""
-    raise NotImplementedError
+    reply = llm.chat(prompts.evaluate_prompt(state), meta={"role": "evaluate", "turn": state.turn_number})
+    return prompts.parse_score(reply.text)
 
 
 # --- Search ----------------------------------------------------------------
