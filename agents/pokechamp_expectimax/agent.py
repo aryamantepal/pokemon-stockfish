@@ -20,5 +20,5 @@ class PokeChampExpectimax(PokeChampAgent):
     def __init__(self, name: str = "PokeChampExpectimax", llm: Optional[LLMClient] = None):
         super().__init__(name=name, llm=llm)
 
-    def search(self, state: BattleState) -> Action:
+    def _search(self, state: BattleState) -> Action:
         return expectimax(state, DEPTH, llm_roles(self.llm), self.engine)

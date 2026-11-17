@@ -192,3 +192,11 @@ def test_a_forced_switch_costs_one_llm_call():
     agent.reset("b1")
     assert agent.choose_action(state) == Action.create_switch("corviknight")
     assert [c.meta["role"] for c in llm.calls] == ["propose"]
+
+
+def test_no_opponent_replies_scores_the_position_instead_of_a_sure_win():
+    engine = DeterministicEngine(seed=42)
+    heuristic = search.heuristic_roles(engine)
+    roles = search.Roles(propose=heuristic.propose, predict=lambda opp_state: [], evaluate=lambda s, o: 0.4)
+    state = lethal_position()
+    assert search.search(engine, state, search.opponent_view(state), 1, roles) == 0.4

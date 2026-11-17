@@ -152,6 +152,11 @@ def _action_values(engine: Engine, state: BattleState, opp_state: BattleState, d
     so LLM leaf scores go out in parallel."""
     candidates = roles.propose(state)
     replies = roles.predict(opp_state)
+    if not replies:
+        # Nothing to search the opponent's side with: score the position as it stands rather than
+        # call every action a sure win, which an empty min or mean would.
+        here = roles.evaluate(state, opp_state)
+        return [(ours, here) for ours in candidates]
     values: List[List[float]] = [[0.0] * len(replies) for _ in candidates]
     leaves: List[Tuple[int, int, Position]] = []
     for i, ours in enumerate(candidates):
@@ -165,7 +170,7 @@ def _action_values(engine: Engine, state: BattleState, opp_state: BattleState, d
                 values[i][j] = search(engine, result.state1, result.state2, depth - 1, roles, reduce)
     for (i, j, _), value in zip(leaves, roles.evaluate_all([position for _, _, position in leaves])):
         values[i][j] = value
-    return [(ours, reduce(vs) if vs else float("inf")) for ours, vs in zip(candidates, values)]
+    return [(ours, reduce(vs)) for ours, vs in zip(candidates, values)]
 
 
 def search(engine: Engine, state: BattleState, opp_state: BattleState, depth: int, roles: Roles,

@@ -53,8 +53,8 @@ class PokeChampAgent(LLMAgent):
         if all(action.is_switch for action in legal):
             # A forced switch, such as after a faint: one propose call, not a full search (8-14 calls).
             return candidate_actions(self.llm, state)[0]
-        return self.search(state)
+        return self._search(state)
 
-    def search(self, state: BattleState) -> Action:
+    def _search(self, state: BattleState) -> Action:
         """The search a full decision runs; subclasses swap it."""
         return minimax(state, DEPTH, llm_roles(self.llm), self.engine)
