@@ -69,3 +69,10 @@ def test_round_robin_timeout_reaches_harness():
             patch("arena.round_robin.format_results", return_value=""):
         round_robin.main(["--agents", "random", "max-power", "--matches", "1", "--timeout", "60"])
     assert tournament.call_args.kwargs["timeout_seconds"] == 60.0
+
+
+def test_a_slow_llm_agent_gets_a_longer_battle_limit():
+    from arena.run import battle_timeout
+    assert battle_timeout(None, 0.5) == 600  # CPU League bots keep the 10-minute cap
+    assert battle_timeout(None, 120) == 4800  # 40 decisions at a 2-minute clock
+    assert battle_timeout(900, 120) == 900  # --battle-timeout wins
