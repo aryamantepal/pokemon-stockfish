@@ -6,6 +6,11 @@ import sys
 from arena.runner import is_fixed_team_format, load_agent_from_path, print_scorecard, run_tournament
 
 
+def battle_timeout(explicit, decision_timeout: float) -> float:
+    """``--battle-timeout`` if given, else 600 s or 40 decisions at the decision clock, whichever is longer."""
+    return explicit if explicit is not None else max(600.0, 40 * decision_timeout)
+
+
 def _configure_logging() -> None:
     """Show SearchBot's simulator choice and Terastallization decisions; keep other logs quiet."""
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
@@ -87,6 +92,13 @@ def main() -> None:
         help="Seconds per decision: 0.5 for the CPU League (default), 60 for the LLM League.",
     )
     parser.add_argument(
+        "--battle-timeout",
+        type=float,
+        default=None,
+        help="Seconds one Showdown battle may take before the series stops. "
+        "Default: 600, or 40 decisions at --timeout when that is longer (an LLM agent at 20 s a turn needs it).",
+    )
+    parser.add_argument(
         "--replay-dir",
         type=str,
         default=None,
@@ -142,6 +154,7 @@ def main() -> None:
             server_host=host,
             server_port=port,
             timeout_seconds=args.timeout,
+            battle_timeout_seconds=battle_timeout(args.battle_timeout, args.timeout),
             challenger_team=load_team(args.challenger_team or args.team),
             benchmark_team=load_team(args.benchmark_team or args.team),
         )
