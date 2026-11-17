@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Sets up this Mac to host a remote agent (PokeChamp by default) on the Arena, and keeps it running.
 #
-#   scripts/setup_remote_agent_mac.sh                 # PokeChamp
+#   scripts/setup_remote_agent_mac.sh                 # install or update PokeChamp, then (re)start it
 #   scripts/setup_remote_agent_mac.sh --check         # only report what is missing
 #   AGENT=agents/x/agent.py USERNAME=X scripts/setup_remote_agent_mac.sh
 #
-# Re-running is safe. It makes the venv, installs Showdown's simulator (the agent's lookahead
+# Re-running is safe, and it is also how to update: it pulls the latest main, makes the venv, installs Showdown's simulator (the agent's lookahead
 # engine), checks .env.local, then installs a launchd agent that starts at login, restarts after
 # a crash and keeps the Mac awake while it runs. See "Hosting a remote agent" in deploy/README.md.
 set -euo pipefail
@@ -35,7 +35,9 @@ if [ -f "$ROOT/.env.local" ]; then
   ok ".env.local"
   secret="$(env_value "$SECRET_VAR")"
   [ "${#secret}" -ge 32 ] && ok "$SECRET_VAR" || fail "$SECRET_VAR is missing or under 32 characters (from sudo deploy/arena-secret.sh $USERNAME on the server)"
-  [ -n "$(env_value DEEPSEEK_API_KEY)$(env_value MISTRAL_API_KEY)" ] && ok "an LLM API key" || fail "no DEEPSEEK_API_KEY or MISTRAL_API_KEY in .env.local"
+  provider="$(env_value POKECHAMP_PROVIDER)"; provider="${provider:-mistral}"
+  key_var="$(echo "$provider" | tr '[:lower:]' '[:upper:]')_API_KEY"
+  [ "$provider" = ollama ] || { [ -n "$(env_value "$key_var")" ] && ok "$key_var (provider $provider)" || fail "$key_var is missing from .env.local (provider $provider)"; }
   [ -n "$(env_value LANGFUSE_PUBLIC_KEY)" ] && ok "Langfuse tracing" || echo "  - Langfuse not set: no traces (optional)"
 else
   fail ".env.local is missing (cp .env.example .env.local, then fill it in)"
@@ -48,6 +50,11 @@ fi
 [ "$problems" = 0 ] || { echo "Fix the problems above, then run this again." >&2; exit 1; }
 
 echo "Installing"
+if [ -z "$(git -C "$ROOT" status --porcelain --untracked-files=no)" ]; then
+  git -C "$ROOT" switch --quiet main && git -C "$ROOT" pull --quiet --ff-only && ok "code at $(git -C "$ROOT" log --oneline -1)"
+else
+  echo "  - local changes in $ROOT: not pulling (commit or discard them to update)"
+fi
 [ -x "$ROOT/.venv/bin/python" ] || python3 -m venv "$ROOT/.venv"
 "$ROOT/.venv/bin/pip" install --quiet --upgrade pip
 "$ROOT/.venv/bin/pip" install --quiet -r "$ROOT/requirements.txt"
