@@ -11,6 +11,7 @@ Run it on the Arena with ``python -m arena.remote --agent agents/pokechamp/agent
 
 from __future__ import annotations
 
+import os
 from typing import Optional
 
 from agents.pokechamp.search import llm_roles, minimax
@@ -19,14 +20,20 @@ from arena.llm import LLMAgent, LLMClient
 from pkmn_engine.action import Action
 from pkmn_engine.state import BattleState
 
-PROVIDER = "deepseek"
-MODEL = "deepseek-chat"
+# Mistral Small costs about two thirds of deepseek-chat per token (arena.llm.PRICES). Set
+# POKECHAMP_PROVIDER and POKECHAMP_MODEL in .env.local to run another model without a code change.
+PROVIDER = "mistral"
+MODEL = "mistral-small-latest"
 DEPTH = 1  # depth 2 is about 341 sequential calls a decision, past the 300 s turn limit
 
 
 class PokeChampAgent(LLMAgent):
     def __init__(self, name: str = "PokeChamp", llm: Optional[LLMClient] = None):
-        super().__init__(name, llm or LLMClient.from_env(PROVIDER, MODEL, agent=name))
+        if llm is None:
+            provider = os.environ.get("POKECHAMP_PROVIDER", "").strip() or PROVIDER
+            model = os.environ.get("POKECHAMP_MODEL", "").strip() or MODEL
+            llm = LLMClient.from_env(provider, model, agent=name)
+        super().__init__(name, llm)
         self._engine = None  # started on first use: Showdown's simulator spawns a Node process
 
     @property
