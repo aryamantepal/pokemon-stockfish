@@ -14,7 +14,16 @@ SYSTEM = (
 )
 
 
+GUESS_PREFIX = "guess"  # SearchBot's stand-ins for moves the opponent hasn't shown, e.g. "guessfire"
+
+
+def _is_guess(move_id: str) -> bool:
+    return move_id.startswith(GUESS_PREFIX)
+
+
 def _describe_move(m: MoveInfo) -> str:
+    if _is_guess(m.id):
+        return f"{m.id} (an unrevealed {m.type} attack, about {m.base_power} BP)"
     power = f"{m.base_power} BP" if m.base_power else m.category
     extra = f", priority {m.priority:+d}" if m.priority else ""
     return f"{m.name} ({m.type}, {power}{extra})"
@@ -85,7 +94,9 @@ def _legal_actions_text(state: BattleState) -> str:
             names.append(a.choice)
     lines = []
     if moves:
-        lines.append("Moves: " + ", ".join(moves))
+        lines.append("Moves: " + ", ".join(
+            f"{m} (an unrevealed {m[len(GUESS_PREFIX):]} attack)" if _is_guess(m) else m for m in moves
+        ))
     if switches:
         lines.append("Switches: " + ", ".join(switches))
     return "\n".join(lines)
@@ -120,7 +131,14 @@ def predict_prompt(state: BattleState) -> List[dict]:
 
 def evaluate_prompt(state: BattleState) -> List[dict]:
     """Messages asking for a position score."""
-    ask = "Estimate the probability that Your side wins, as a number from 0 to 1. Reply only with the number."
+    ask = (
+        "Estimate the probability that Your side wins, as a number from 0 to 1. Use the whole scale:\n"
+        "- 0.5: even. Both sides have about the same Pokémon left, with similar HP and threats.\n"
+        "- 0.65 or 0.35: one side is ahead by about one healthy Pokémon, or a clear matchup edge.\n"
+        "- 0.85 or 0.15: one side is well ahead: two or more Pokémon up, or the other side can't stop a sweep.\n"
+        "- Above 0.95 or below 0.05: only when the battle is all but over.\n"
+        "Count the Pokémon and HP each side has left before you answer. Reply only with the number."
+    )
     return _messages(state, ask)
 
 
@@ -136,11 +154,19 @@ def parse_actions(text: str, state: BattleState) -> List[Action]:
         by_name[_normalize(action.choice)] = action
     res = []
     for line in text.splitlines():
-        line = re.sub(r"^\s*\d+[.)]\s*", "", line)
-        found = by_name.get(_normalize(line))
+        line = _normalize(re.sub(r"^\s*\d+[.)]\s*", "", line))
+        found = by_name.get(line) or _first_named(line, by_name)
         if found not in res and found is not None:
             res.append(found)
     return res
+
+
+def _first_named(line: str, by_name: dict) -> Action | None:
+    """The legal action named earliest in a line with extra words, such as "shadowball (ghost, 80 BP)",
+    "switch to garchomp" or "roaringmoon ironhead". Where names overlap ("psychic" inside
+    "psychicnoise"), the longer one wins."""
+    hits = [(line.find(name), -len(name), name) for name in by_name if name and name in line]
+    return by_name[min(hits)[2]] if hits else None
 
 
 def parse_score(text: str) -> float:
