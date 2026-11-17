@@ -14,7 +14,7 @@ class MoveInfo:
     base_power: int
     accuracy: float
     category: str  # "physical", "special", "status"
-    current_pp: int = 10
+    current_pp: Optional[int] = 10  # None when unknown: Showdown's simulator reports no PP for some opponent moves
     max_pp: int = 10
     priority: int = 0
     status: Optional[str] = None  # major status it inflicts on the target, e.g. "par" (Thunder Wave, Nuzzle)
@@ -110,7 +110,7 @@ class BattleState:
             return actions
 
         for move in self.active_pokemon.moves:
-            if move.current_pp > 0:
+            if move.current_pp is None or move.current_pp > 0:  # None: PP not known, as for an opponent's move
                 actions.append(Action.create_move(move.id, terastallize=False))
                 if self.can_terastallize and not self.active_pokemon.terastallized:
                     actions.append(Action.create_move(move.id, terastallize=True))

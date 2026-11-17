@@ -96,3 +96,19 @@ def test_effective_types_and_hp_fraction():
     p.current_hp = 0
     assert p.is_fainted is True
     assert p.hp_fraction == 0.0
+
+
+def test_a_move_with_unknown_pp_is_legal():
+    # Showdown's simulator reports no PP for some of the opponent's moves; that used to crash on None > 0.
+    p1 = create_dummy_pokemon("Charizard", ("fire", "flying"), hp=100)
+    p1.moves[0].current_pp = None
+    state = BattleState(
+        battle_id="b4",
+        turn_number=3,
+        active_pokemon=p1,
+        team=[p1],
+        opponent_active=create_dummy_pokemon("Venusaur", ("grass", "poison")),
+        opponent_revealed_team=[],
+        field=BattleField(),
+    )
+    assert p1.moves[0].id in [a.choice for a in state.get_legal_actions()]
