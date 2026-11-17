@@ -118,3 +118,17 @@ def test_count_llm_calls_for_one_decision():
     # One propose at the root, one predict per proposed action, and one evaluate for the Tackle leaf:
     # the Shadow Ball leaf ends the battle, so it never reaches evaluate.
     assert [c.meta["role"] for c in llm.calls] == ["propose", "predict", "predict", "evaluate"]
+
+
+def test_search_prefers_the_ko_now_over_one_next_turn():
+    """Tackle listed first and a KO either way by turn 2: the sooner win has to score higher."""
+    def reply(messages):
+        ask = messages[-1]["content"].lower()
+        if "most likely to choose" in ask:
+            return "psychic"
+        if "probability" in ask:
+            return "0.5"
+        return "tackle\nshadowball"
+
+    action = search.minimax(lethal_position(), 2, search.llm_roles(FakeLLM(reply)), DeterministicEngine(seed=42))
+    assert action == Action.create_move("shadowball")

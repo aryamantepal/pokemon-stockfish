@@ -108,11 +108,13 @@ def evaluate_leaf(llm: LLMClient, state: BattleState) -> float:
 # --- Search ----------------------------------------------------------------
 
 
-def _terminal_value(winner: str) -> float:
+def _terminal_value(winner: str, depth: int) -> float:
+    """A finished battle's score. ``depth`` is the turns left when it ended, so a sooner win scores
+    higher and a sooner loss lower: the search takes a KO now over the same KO next turn."""
     if winner == "p1":
-        return 1000.0
+        return 1000.0 + depth
     elif winner == "p2":
-        return -1000.0
+        return -1000.0 - depth
     return 0.0
 
 
@@ -129,7 +131,7 @@ def search(engine: Engine, state: BattleState, opp_state: BattleState, depth: in
         for theirs in roles.predict(opp_state):
             result = engine.step(state, opp_state, ours, theirs)
             if result.winner:
-                value = _terminal_value(result.winner)
+                value = _terminal_value(result.winner, depth)
             else:
                 value = search(engine, result.state1, result.state2, depth - 1, roles)
             worst = min(worst, value)
@@ -150,7 +152,7 @@ def minimax(state: BattleState, depth: int, roles: Roles, engine: Engine) -> Act
         for theirs in roles.predict(opp_state):
             result = engine.step(state, opp_state, ours, theirs)
             if result.winner:
-                value = _terminal_value(result.winner)
+                value = _terminal_value(result.winner, depth)
             else:
                 value = search(engine, result.state1, result.state2, depth - 1, roles)
             worst = min(worst, value)
