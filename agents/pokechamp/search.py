@@ -54,6 +54,7 @@ class Roles:
     predict: Callable[[BattleState], List[Action]]
     evaluate: Callable[[BattleState, BattleState], float]
     evaluate_many: Optional[Callable[[List[Position]], List[float]]] = None  # scores a batch at once
+    parallel_safe: bool = False  # True when propose/predict only make LLM calls, so threads may run them
 
     def evaluate_all(self, positions: List[Position]) -> List[float]:
         if self.evaluate_many is not None:
@@ -77,6 +78,7 @@ def llm_roles(llm: LLMClient) -> Roles:
         predict=lambda opp_state: opponent_actions(llm, opp_state),
         evaluate=lambda state, opp_state: evaluate_leaf(llm, state),
         evaluate_many=lambda positions: evaluate_leaves(llm, [state for state, _ in positions]),
+        parallel_safe=True,
     )
 
 
