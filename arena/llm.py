@@ -23,6 +23,10 @@ Nothing here runs a model on the Arena server. The calls come from the agent's o
 from __future__ import annotations
 
 import base64
+try:
+    import fcntl  # file locks for a budget shared between processes; absent on Windows
+except ImportError:
+    fcntl = None
 import hashlib
 import json
 import logging
@@ -138,7 +142,11 @@ class DailyBudget:
 
     A cap of 0 turns that limit off. The day is the machine's local date, and the count starts
     again at 0 on a new one. ``chat`` checks ``exhausted()`` before a call and ``add``s after it,
-    so a call that crosses the cap finishes and the next one is refused."""
+    so a call that crosses the cap finishes and the next one is refused.
+
+    Several processes can share one file, such as parallel benchmark runs: ``add`` takes a file
+    lock, adds to the total on disk and writes it back, and ``exhausted`` reads that total, so
+    the cap covers them together."""
 
     def __init__(
         self, path: str | Path, max_usd: float = DEFAULT_DAILY_USD, max_tokens: int = DEFAULT_DAILY_TOKENS,
@@ -170,6 +178,18 @@ class DailyBudget:
         except (OSError, ValueError, KeyError, TypeError):
             self._day, self._usd, self._tokens = "", 0.0, 0
 
+    def _refresh(self) -> None:
+        """Picks up what other processes have added today. Keeps the count in memory when the
+        file can't be read, and never lowers it."""
+        try:
+            data = json.loads(self.path.read_text(encoding="utf-8"))
+            day, usd, tokens = str(data["date"]), float(data["usd"]), int(data["tokens"])
+        except (OSError, ValueError, KeyError, TypeError):
+            day = None
+        self._roll()
+        if day == self._day:
+            self._usd, self._tokens = max(self._usd, usd), max(self._tokens, tokens)
+
     def _roll(self) -> None:
         day = self._today().isoformat()
         if day != self._day:
@@ -189,21 +209,31 @@ class DailyBudget:
 
     def exhausted(self) -> bool:
         with self._lock:
-            self._roll()
+            self._refresh()
             return (self.max_usd > 0 and self._usd >= self.max_usd) or (self.max_tokens > 0 and self._tokens >= self.max_tokens)
 
     def add(self, usd: float, tokens: int) -> None:
         with self._lock:
-            self._roll()
-            self._usd += usd
-            self._tokens += tokens
+            counted = False
             try:
                 self.path.parent.mkdir(parents=True, exist_ok=True)
-                tmp = self.path.with_name(self.path.name + ".tmp")
-                tmp.write_text(json.dumps({"date": self._day, "usd": self._usd, "tokens": self._tokens}), encoding="utf-8")
-                os.replace(tmp, self.path)
+                with open(self.path.with_name(self.path.name + ".lock"), "a") as lock:
+                    if fcntl is not None:
+                        fcntl.flock(lock, fcntl.LOCK_EX)  # released when the file closes
+                    self._refresh()
+                    self._usd += usd
+                    self._tokens += tokens
+                    counted = True
+                    # A temp name per process and thread: a shared one let two writers rename the same file.
+                    tmp = self.path.with_name(f"{self.path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+                    tmp.write_text(json.dumps({"date": self._day, "usd": self._usd, "tokens": self._tokens}), encoding="utf-8")
+                    os.replace(tmp, self.path)
             except OSError as e:  # the count stays in memory; a paid reply must not turn into a crash
                 logger.error("Couldn't save the LLM budget in %s: %s", self.path, e)
+                if not counted:
+                    self._roll()
+                    self._usd += usd
+                    self._tokens += tokens
 
 
 @dataclass(frozen=True)

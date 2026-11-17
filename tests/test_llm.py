@@ -1,4 +1,5 @@
 import json
+import threading
 from datetime import date
 
 import pytest
@@ -131,6 +132,31 @@ def test_the_budget_starts_again_the_next_day(tmp_path):
     assert not budget.exhausted() and budget.spent_usd == 0
     budget.add(0.25, 5)
     assert json.loads((tmp_path / "b.json").read_text()) == {"date": "2026-11-12", "usd": 0.25, "tokens": 5}
+
+
+def test_processes_sharing_a_budget_file_add_up_and_share_the_cap(tmp_path):
+    path = tmp_path / "b.json"
+    first = llm.DailyBudget(path, max_usd=1.0, max_tokens=0)
+    second = llm.DailyBudget(path, max_usd=1.0, max_tokens=0)  # another process, same file
+    first.add(0.25, 10)
+    second.add(0.5, 20)
+    first.add(0.125, 5)
+    assert json.loads(path.read_text())["usd"] == pytest.approx(0.875)
+    assert json.loads(path.read_text())["tokens"] == 35
+    assert not second.exhausted()
+    first.add(0.25, 1)
+    assert second.exhausted()  # the other process's spend counts against this one's cap
+
+
+def test_parallel_threads_never_lose_a_save(tmp_path):
+    budget = llm.DailyBudget(tmp_path / "b.json", max_usd=0, max_tokens=0)
+    threads = [threading.Thread(target=lambda: [budget.add(0.01, 1) for _ in range(50)]) for _ in range(4)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert json.loads((tmp_path / "b.json").read_text())["tokens"] == 200
+    assert not list(tmp_path.glob("*.tmp"))
 
 
 def test_zero_turns_a_cap_off(tmp_path):
