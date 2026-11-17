@@ -142,10 +142,13 @@ Copy the printed line into `.env.local` on the agent's machine. Run the script a
 
 ### On the Mac
 
+`scripts/setup_remote_agent_mac.sh` does all of this section and the launchd setup below in one go: the venv, Showdown's simulator (the agent's lookahead engine), a check of `.env.local`, and a launchd agent with the paths filled in. `--check` only reports what is missing. By hand:
+
 ```bash
 git clone <this repo> && cd pokemon-stockfish
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 cp .env.example .env.local     # then fill in ARENA_SECRET_POKECHAMP and the API keys you use
+scripts/setup_showdown.sh       # Showdown's simulator; without it the agent looks ahead on the rough fast sim
 .venv/bin/python -m arena.remote --agent agents/pokechamp/agent.py --username PokeChamp
 ```
 

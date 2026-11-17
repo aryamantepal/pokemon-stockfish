@@ -23,6 +23,7 @@ Nothing here runs a model on the Arena server. The calls come from the agent's o
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import logging
 import os
@@ -251,79 +252,124 @@ class NullTracer:
 
 
 class LangfuseTracer:
-    """Sends one trace per battle and one generation per call to Langfuse's ingestion API.
+    """Sends one trace per battle, with one generation per call, to Langfuse's OpenTelemetry endpoint
+    (``/api/public/otel/v1/traces``, OTLP over HTTP as JSON). Langfuse switched off its older
+    ingestion API for traces on 2026-11-16.
 
-    Sending happens on a background thread and never raises into the agent. A failed send is
-    dropped with a debug log line."""
+    Sending happens on a background thread and never raises into the agent. The first failed send
+    is logged as a warning, later ones at debug level."""
 
     enabled = True
 
     def __init__(self, public_key: str, secret_key: str, host: str, send: Optional[Callable[[str, dict, dict], None]] = None):
-        self._url = host.rstrip("/") + "/api/public/ingestion"
+        self._url = host.rstrip("/") + "/api/public/otel/v1/traces"
         token = base64.b64encode(f"{public_key}:{secret_key}".encode()).decode()
         self._headers = {"Authorization": f"Basic {token}", "Content-Type": "application/json"}
         self._send = send or self._post
+        self._traces: dict[str, tuple[str, dict]] = {}  # battle id -> (trace name, metadata)
         self._queue: queue.Queue = queue.Queue()
         self._worker: Optional[threading.Thread] = None
+        self._warned = False
 
     @staticmethod
     def _post(url: str, headers: dict, body: dict) -> None:
-        urllib_transport(url, headers, body, 10.0)
+        request = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers, method="POST")
+        with urllib.request.urlopen(request, timeout=10.0) as response:
+            response.read()
 
-    def _enqueue(self, kind: str, body: dict) -> None:
-        event = {"id": str(uuid.uuid4()), "type": kind, "timestamp": _iso_now(), "body": body}
-        self._queue.put(event)
+    def _enqueue(self, body: dict) -> None:
+        self._queue.put(body)
         if self._worker is None or not self._worker.is_alive():
             self._worker = threading.Thread(target=self._run, name="langfuse", daemon=True)
             self._worker.start()
 
     def _run(self) -> None:
         while True:
-            event = self._queue.get()
+            body = self._queue.get()
             try:
-                self._send(self._url, self._headers, {"batch": [event]})
+                self._send(self._url, self._headers, body)
             except Exception as e:
-                logger.debug("Langfuse send failed: %s", e)
+                (logger.debug if self._warned else logger.warning)("Langfuse send failed: %s", e)
+                self._warned = True
             finally:
                 self._queue.task_done()
 
     def start_trace(self, trace_id: str, name: str, metadata: Optional[dict] = None) -> None:
-        self._enqueue("trace-create", {"id": trace_id, "name": name, "metadata": metadata or {}})
+        """Remembers the battle's name and metadata; they go out on each of its generations."""
+        self._traces[trace_id] = (name, metadata or {})
 
     def generation(self, trace_id: str, record: dict) -> None:
-        body = {
-            "id": str(uuid.uuid4()),
-            "traceId": trace_id,
-            "name": record.get("name", "chat"),
-            "model": record.get("model"),
-            "input": record.get("messages"),
-            "output": record.get("response"),
-            "startTime": record.get("start"),
-            "endTime": record.get("end"),
-            "usageDetails": {
+        name, metadata = self._traces.get(trace_id, (trace_id, {}))
+        meta = record.get("meta") or {}
+        attributes = {
+            "langfuse.trace.name": name,
+            "langfuse.session.id": trace_id,
+            **{f"langfuse.trace.metadata.{k}": v for k, v in metadata.items()},
+            "langfuse.observation.type": "generation",
+            "langfuse.observation.model.name": record.get("model"),
+            "langfuse.observation.input": json.dumps(record.get("messages")),
+            "langfuse.observation.output": json.dumps(record.get("response")),
+            "langfuse.observation.usage_details": json.dumps({
                 "input": record.get("prompt_tokens", 0),
                 "output": record.get("completion_tokens", 0),
-                "total": record.get("prompt_tokens", 0) + record.get("completion_tokens", 0),
-            },
-            "costDetails": {"total": record.get("cost_usd", 0.0)},
-            "metadata": {"latency_ms": record.get("latency_ms"), **(record.get("meta") or {})},
+            }),
+            "langfuse.observation.cost_details": json.dumps({"total": record.get("cost_usd", 0.0)}),
+            "langfuse.observation.metadata.latency_ms": record.get("latency_ms"),
+            **{f"langfuse.observation.metadata.{k}": v for k, v in meta.items()},
         }
         if record.get("error"):
-            body["level"] = "ERROR"
-            body["statusMessage"] = record["error"]
-        self._enqueue("generation-create", body)
+            attributes["langfuse.observation.level"] = "ERROR"
+            attributes["langfuse.observation.status_message"] = record["error"]
+        span = {
+            "traceId": _otel_id(trace_id, 32),
+            "spanId": uuid.uuid4().hex[:16],
+            "name": str(meta.get("role") or record.get("name") or "chat"),
+            "kind": 1,
+            "startTimeUnixNano": _unix_nanos(record.get("start")),
+            "endTimeUnixNano": _unix_nanos(record.get("end")),
+            "attributes": [_otel_attribute(k, v) for k, v in attributes.items() if v is not None],
+            "status": {"code": 2, "message": record["error"]} if record.get("error") else {"code": 1},
+        }
+        self._enqueue({"resourceSpans": [{
+            "resource": {"attributes": [_otel_attribute("service.name", "pokemon-stockfish-arena")]},
+            "scopeSpans": [{"scope": {"name": "arena.llm"}, "spans": [span]}],
+        }]})
 
     def flush(self, timeout: float = 5.0) -> None:
-        """Waits for queued events, up to ``timeout`` seconds."""
+        """Waits for queued spans, up to ``timeout`` seconds."""
         deadline = time.monotonic() + timeout
         while self._queue.unfinished_tasks and time.monotonic() < deadline:
             time.sleep(0.01)
 
 
+def _otel_id(key: str, hex_chars: int) -> str:
+    """A stable OpenTelemetry id for ``key``: every call in one battle lands in the same trace."""
+    return hashlib.sha256(key.encode()).hexdigest()[:hex_chars]
+
+
+def _unix_nanos(iso: Optional[str]) -> str:
+    when = datetime.fromisoformat(iso.replace("Z", "+00:00")) if iso else datetime.now(timezone.utc)
+    return str(int(when.timestamp() * 1_000_000_000))
+
+
+def _otel_attribute(key: str, value: Any) -> dict:
+    if isinstance(value, bool):
+        typed = {"boolValue": value}
+    elif isinstance(value, int):
+        typed = {"intValue": str(value)}
+    elif isinstance(value, float):
+        typed = {"doubleValue": value}
+    else:
+        typed = {"stringValue": value if isinstance(value, str) else json.dumps(value)}
+    return {"key": key, "value": typed}
+
+
 def tracer_from_env(env: Optional[Mapping[str, str]] = None) -> NullTracer | LangfuseTracer:
-    """A Langfuse tracer when ``LANGFUSE_PUBLIC_KEY``, ``LANGFUSE_SECRET_KEY`` and ``LANGFUSE_HOST`` are all set, else a no-op."""
+    """A Langfuse tracer when ``LANGFUSE_PUBLIC_KEY``, ``LANGFUSE_SECRET_KEY`` and ``LANGFUSE_HOST`` are all set, else a no-op.
+    ``LANGFUSE_BASE_URL``, the name Langfuse's own setup page now uses, works in place of ``LANGFUSE_HOST``."""
     env = os.environ if env is None else env
-    public, secret, host = (env.get(name, "").strip() for name in ("LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY", "LANGFUSE_HOST"))
+    public, secret = (env.get(name, "").strip() for name in ("LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY"))
+    host = env.get("LANGFUSE_HOST", "").strip() or env.get("LANGFUSE_BASE_URL", "").strip()
     if public and secret and host:
         return LangfuseTracer(public, secret, host)
     return NullTracer()

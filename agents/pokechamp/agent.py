@@ -1,0 +1,47 @@
+"""PokeChamp: an LLM inside depth-limited minimax (Karten, Nguyen & Jin, ICML 2025, arXiv:2503.04094).
+
+The LLM plays three roles in the search (``search.py``):
+  1. proposes candidate actions for us,
+  2. predicts the opponent's likely replies,
+  3. scores leaf positions.
+
+Run it on the Arena with ``python -m arena.remote --agent agents/pokechamp/agent.py --username PokeChamp``.
+``LLMAgent`` plays HeuristicBot whenever ``decide`` raises ``LLMError`` or the daily budget is gone.
+"""
+
+from __future__ import annotations
+
+from typing import Optional
+
+from agents.pokechamp.search import llm_roles, minimax
+from agents.v1_search.agent import default_engine
+from arena.llm import LLMAgent, LLMClient
+from pkmn_engine.action import Action
+from pkmn_engine.state import BattleState
+
+PROVIDER = "deepseek"
+MODEL = "deepseek-chat"
+DEPTH = 1  # depth 2 is about 341 sequential calls a decision, past the 300 s turn limit
+
+
+class PokeChampAgent(LLMAgent):
+    def __init__(self, name: str = "PokeChamp", llm: Optional[LLMClient] = None):
+        super().__init__(name, llm or LLMClient.from_env(PROVIDER, MODEL, agent=name))
+        self._engine = None  # started on first use: Showdown's simulator spawns a Node process
+
+    @property
+    def engine(self):
+        if self._engine is None:
+            self._engine = default_engine()
+        return self._engine
+
+    def reset(self, battle_id: str) -> None:
+        super().reset(battle_id)
+        # TODO: per-battle opponent model (revealed moves/items, usage-stat priors)
+
+    def decide(self, state: BattleState) -> Action:
+        legal = state.get_legal_actions()
+        if len(legal) == 1:
+            return legal[0]
+        # TODO: forced switches may want a cheaper path than full search
+        return minimax(state, DEPTH, llm_roles(self.llm), self.engine)

@@ -1,0 +1,183 @@
+"""Depth-limited minimax with pluggable "roles" at the nodes.
+
+A search node needs three things, bundled in ``Roles``:
+  1. ``propose(state)``: our candidate actions,
+  2. ``predict(opp_state)``: the opponent's likely replies (``opp_state`` is the battle from their side),
+  3. ``evaluate(state, opp_state)``: a score for a position, from our side (higher is better).
+
+``heuristic_roles`` fills them in with SearchBot's code: every legal action, every reply, and
+``evaluate_state``. It is free and fast, so write ``search`` against it first. ``llm_roles`` fills them
+in with the LLM functions below; swap them in one at a time once the search works.
+
+Pokémon turns are simultaneous: both sides pick, then the turn resolves. So one ply of minimax is
+"for each of our actions, for each of their replies, step the engine once":
+
+    result = engine.step(state, opp_state, ours, theirs)
+    result.state1, result.state2   # the next position, from our side and from theirs
+    result.winner                  # "p1" (us), "p2", "draw", or None while the battle goes on
+
+Call count: with ``a`` candidates and ``r`` replies, depth ``d`` reaches ``(a * r) ** d`` leaves.
+4 x 4 at depth 2 is 256 leaves, so an LLM ``evaluate`` at every leaf is 256 calls per decision.
+Count them with ``FakeLLM`` before you spend money.
+"""
+
+from __future__ import annotations
+
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
+from typing import Callable, List, Optional, Protocol, Tuple
+
+from agents.pokechamp import prompts
+from agents.v0_heuristic.agent import HeuristicBot
+from agents.v1_search.agent import SearchBot
+from arena.llm import LLMClient
+from pkmn_engine.action import Action
+from pkmn_engine.deterministic import StepResult
+from pkmn_engine.state import BattleState
+
+
+class Engine(Protocol):
+    """``DeterministicEngine`` (fast, rough) or ``ShowdownSimEngine`` (Showdown's own rules, needs Node)."""
+
+    def step(self, s1: BattleState, s2: BattleState, action1: Action, action2: Action) -> StepResult: ...
+
+
+LEAF_WORKERS = 8  # LLM leaf scores sent at once; each is an independent HTTP call
+
+Position = Tuple[BattleState, BattleState]  # (our view, the opponent's view)
+
+
+@dataclass
+class Roles:
+    propose: Callable[[BattleState], List[Action]]
+    predict: Callable[[BattleState], List[Action]]
+    evaluate: Callable[[BattleState, BattleState], float]
+    evaluate_many: Optional[Callable[[List[Position]], List[float]]] = None  # scores a batch at once
+
+    def evaluate_all(self, positions: List[Position]) -> List[float]:
+        if self.evaluate_many is not None:
+            return self.evaluate_many(positions)
+        return [self.evaluate(state, opp_state) for state, opp_state in positions]
+
+
+def heuristic_roles(engine: Engine) -> Roles:
+    """No LLM: every legal action, every opponent reply, SearchBot's evaluation."""
+    bot = SearchBot(engine=engine)
+    return Roles(
+        propose=lambda state: state.get_legal_actions(),
+        predict=lambda opp_state: SearchBot._replies(engine, opp_state),
+        evaluate=bot.evaluate_state,
+    )
+
+
+def llm_roles(llm: LLMClient) -> Roles:
+    return Roles(
+        propose=lambda state: candidate_actions(llm, state),
+        predict=lambda opp_state: opponent_actions(llm, opp_state),
+        evaluate=lambda state, opp_state: evaluate_leaf(llm, state),
+        evaluate_many=lambda positions: evaluate_leaves(llm, [state for state, _ in positions]),
+    )
+
+
+def opponent_view(state: BattleState) -> BattleState:
+    """The battle from the opponent's side, with guessed attacks for moves it hasn't shown."""
+    return SearchBot()._opponent_view(state)
+
+
+# --- The LLM's three roles --------------------------------------------------
+
+
+def _with_tool_pick(actions: List[Action], state: BattleState) -> List[Action]:
+    """The LLM's shortlist plus HeuristicBot's pick, so a bad answer still leaves a sound action to try.
+    Falls back to every legal action when the LLM named none."""
+    shortlist = list(actions) or list(state.get_legal_actions())
+    pick = HeuristicBot().choose_action(state)
+    if pick not in shortlist:
+        shortlist.append(pick)
+    return shortlist
+
+
+def candidate_actions(llm: LLMClient, state: BattleState) -> List[Action]:
+    """Role 1: the LLM's shortlist of our actions (use ``prompts.propose_prompt`` and ``prompts.parse_actions``).
+
+    PokeChamp adds tool picks to the shortlist (the best one-step move, the best switch), so a bad
+    LLM answer can't leave the search with nothing good to try. Never return an empty list."""
+    reply = llm.chat(prompts.propose_prompt(state), meta={"role": "propose", "turn": state.turn_number})
+    return _with_tool_pick(prompts.parse_actions(reply.text, state), state)
+
+
+def opponent_actions(llm: LLMClient, opp_state: BattleState) -> List[Action]:
+    """Role 2: the opponent's likely replies. ``opp_state`` is already from their side."""
+    reply = llm.chat(prompts.predict_prompt(opp_state), meta={"role": "predict", "turn": opp_state.turn_number})
+    return _with_tool_pick(prompts.parse_actions(reply.text, opp_state), opp_state)
+
+
+def evaluate_leaf(llm: LLMClient, state: BattleState) -> float:
+    """Role 3: the LLM's score for a position, from our side (use ``prompts.evaluate_prompt`` and ``parse_score``)."""
+    reply = llm.chat(prompts.evaluate_prompt(state), meta={"role": "evaluate", "turn": state.turn_number})
+    return prompts.parse_score(reply.text)
+
+
+def evaluate_leaves(llm: LLMClient, states: List[BattleState]) -> List[float]:
+    """``evaluate_leaf`` for several positions, ``LEAF_WORKERS`` calls at a time, in the order given."""
+    if len(states) <= 1:
+        return [evaluate_leaf(llm, state) for state in states]
+    with ThreadPoolExecutor(max_workers=min(LEAF_WORKERS, len(states))) as pool:
+        return list(pool.map(lambda state: evaluate_leaf(llm, state), states))
+
+
+# --- Search ----------------------------------------------------------------
+
+
+def _terminal_value(winner: str, depth: int) -> float:
+    """A finished battle's score. ``depth`` is the turns left when it ended, so a sooner win scores
+    higher and a sooner loss lower: the search takes a KO now over the same KO next turn."""
+    if winner == "p1":
+        return 1000.0 + depth
+    elif winner == "p2":
+        return -1000.0 - depth
+    return 0.0
+
+
+def _action_values(engine: Engine, state: BattleState, opp_state: BattleState, depth: int, roles: Roles) -> List[Tuple[Action, float]]:
+    """Each proposed action with its worst case over the opponent's replies, ``depth`` turns deep.
+
+    ``predict`` runs once per node: the opponent's options don't depend on which action we pick.
+    On the last turn the positions are collected first and scored in one ``evaluate_all`` batch,
+    so LLM leaf scores go out in parallel."""
+    candidates = roles.propose(state)
+    replies = roles.predict(opp_state)
+    values: List[List[float]] = [[] for _ in candidates]
+    leaves: List[Tuple[int, Position]] = []
+    for i, ours in enumerate(candidates):
+        for theirs in replies:
+            result = engine.step(state, opp_state, ours, theirs)
+            if result.winner:
+                values[i].append(_terminal_value(result.winner, depth))
+            elif depth == 1:
+                leaves.append((i, (result.state1, result.state2)))
+            else:
+                values[i].append(search(engine, result.state1, result.state2, depth - 1, roles))
+    for (i, _), value in zip(leaves, roles.evaluate_all([position for _, position in leaves])):
+        values[i].append(value)
+    return [(ours, min(vs, default=float("inf"))) for ours, vs in zip(candidates, values)]
+
+
+def search(engine: Engine, state: BattleState, opp_state: BattleState, depth: int, roles: Roles) -> float:
+    """Value of the position with ``depth`` turns left: max over ``roles.propose`` of min over ``roles.predict``.
+
+    At ``depth == 0``, return ``roles.evaluate(state, opp_state)``. When a step ends the battle
+    (``result.winner``), score it as a large win or loss instead of searching further."""
+    if depth == 0:
+        return roles.evaluate(state, opp_state)
+    return max((value for _, value in _action_values(engine, state, opp_state, depth, roles)), default=-float("inf"))
+
+
+def minimax(state: BattleState, depth: int, roles: Roles, engine: Engine) -> Action:
+    """The root: build ``opponent_view(state)``, then return the proposed action with the best value.
+
+    The root is ``search``'s top layer, except it remembers which action produced the best value.
+    On a tie, the action proposed first wins."""
+    assert depth >= 1, "minimax needs at least one turn of lookahead"
+    values = _action_values(engine, state, opponent_view(state), depth, roles)
+    return max(values, key=lambda pair: pair[1])[0]

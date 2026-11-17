@@ -245,6 +245,7 @@ def test_tracing_is_off_unless_all_three_langfuse_variables_are_set():
     assert isinstance(llm.tracer_from_env(both), llm.NullTracer)
     assert isinstance(llm.tracer_from_env({**both, "LANGFUSE_HOST": ""}), llm.NullTracer)
     assert isinstance(llm.tracer_from_env({**both, "LANGFUSE_HOST": "https://cloud.langfuse.com"}), llm.LangfuseTracer)
+    assert isinstance(llm.tracer_from_env({**both, "LANGFUSE_BASE_URL": "https://cloud.langfuse.com"}), llm.LangfuseTracer)
     null = llm.NullTracer()
     null.start_trace("t", "n")
     null.generation("t", {})
@@ -261,15 +262,19 @@ def test_langfuse_gets_a_trace_per_battle_and_a_generation_per_call(tmp_path):
         c.chat([])
     tracer.flush()
 
-    kinds = [body["batch"][0]["type"] for _url, _headers, body in sent.events]
-    assert kinds == ["trace-create", "generation-create", "generation-create"]
+    spans = [body["resourceSpans"][0]["scopeSpans"][0]["spans"][0] for _url, _headers, body in sent.events]
+    assert len(spans) == 2  # one per call; the battle's trace has no span of its own
     url, headers, _body = sent.events[0]
-    assert url == "https://cloud.langfuse.com/api/public/ingestion"
+    assert url == "https://cloud.langfuse.com/api/public/otel/v1/traces"
     assert headers["Authorization"] == "Basic cGs6c2s="
-    generation = sent.events[1][2]["batch"][0]["body"]
-    assert generation["traceId"] == "battle-1" and generation["output"] == "e4"
-    assert generation["usageDetails"] == {"input": 10, "output": 5, "total": 15}
-    assert sent.events[2][2]["batch"][0]["body"]["level"] == "ERROR"
+    attributes = [{a["key"]: next(iter(a["value"].values())) for a in span["attributes"]} for span in spans]
+    assert spans[0]["traceId"] == spans[1]["traceId"] and len(spans[0]["traceId"]) == 32
+    assert attributes[0]["langfuse.trace.name"] == attributes[1]["langfuse.trace.name"]
+    assert attributes[0]["langfuse.observation.type"] == "generation"
+    assert json.loads(attributes[0]["langfuse.observation.output"]) == "e4"
+    assert json.loads(attributes[0]["langfuse.observation.usage_details"]) == {"input": 10, "output": 5}
+    assert int(spans[0]["endTimeUnixNano"]) >= int(spans[0]["startTimeUnixNano"])
+    assert attributes[1]["langfuse.observation.level"] == "ERROR" and spans[1]["status"]["code"] == 2
 
 
 def test_a_langfuse_failure_never_reaches_the_agent(tmp_path):
