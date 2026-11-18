@@ -60,6 +60,10 @@ class CachingLLM:
         self._cache: dict = {}
         self.calls = 0
 
+    def __getattr__(self, name):
+        # Anything else (such as the agent's ``decision_trace``) comes from the wrapped client
+        return getattr(self._llm, name)
+
     def chat(self, messages, **kwargs):
         key = json.dumps(list(messages), sort_keys=True)
         with self._lock:
