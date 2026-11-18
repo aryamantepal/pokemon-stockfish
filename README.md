@@ -70,6 +70,16 @@ PYTHONPATH=. pytest -q
 
 `--challenger` and `--benchmark` take an agent name (`random`, `max-power`, `v0-heuristic`, `v1-search`) or a path to an agent file. The fast sim plays its own sample teams and rejects fixed-team formats such as `gen9ou` (use `--engine showdown`). `--timeout` sets the seconds per decision (default 0.5). Mewtwo (`v1-search`) looks ahead on Showdown's own simulator once `scripts/setup_showdown.sh` has run, which is much stronger, and on the fast sim otherwise. Add `--replay-dir replays` to save each fast-sim battle as a Showdown replay you can open in a browser.
 
+### Per-battle results and a decision dataset
+
+`--results-jsonl results.jsonl` (either engine) writes one line per battle: the outcome for the challenger, turns, the challenger's mean and max decision latency, timeouts, random moves (the runner's stand-ins for a missed deadline, an exception or an illegal move) and agent exceptions. For an LLM challenger it also has `llm_fallback` and its reason, and the battle's LLM calls, tokens and cost. The file is replaced at the start of each run. The scorecard then adds the battles that used an LLM fallback, the agent exceptions, and a **clean win rate** over the battles with neither, next to the raw win rate.
+
+```json
+{"battle_id": "battle-1", "format": "gen9randombattle", "challenger": "PokeChamp", "benchmark": "HeuristicBot-v0", "outcome": "win", "turns": 9, "latency_mean_ms": 8120.4, "latency_max_ms": 15210.7, "timeouts": 0, "random_moves": 0, "agent_exceptions": 0, "llm_fallback": false, "llm_fallback_reason": null, "llm_calls": 61, "llm_prompt_tokens": 52210, "llm_completion_tokens": 880, "llm_cost_usd": 0.0}
+```
+
+`PokeChampAgent` (and its variants) also write a `decision` line per decision into the battle's LLM log (`logs/llm/<date>/<battle>.jsonl`): the turn, the chosen action, the candidates with the search's value for each, the replies considered, whether it was a forced switch, and SearchBot's evaluation terms for the position. `scripts/export_decisions.py` joins those logs with a results file into a dataset, and `scripts/fit_evaluation.py` fits SearchBot's evaluation weights from outcomes, on that dataset or on free fast-sim self-play (`--selfplay 40`). Both scripts document their options in their docstrings.
+
 ### Real battles on Showdown
 Set up the server once, then start it in another terminal:
 

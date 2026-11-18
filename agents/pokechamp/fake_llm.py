@@ -29,10 +29,14 @@ class FakeLLM:
     def __init__(self, replies: Union[Sequence[Reply], Callable[[List[Mapping[str, str]]], Reply]] = ()):
         self._script = replies if callable(replies) else list(replies)
         self.calls: List[Call] = []
+        self.events: List[dict] = []  # what ``log_event`` was given: {"event": ..., **data}
         self.budget_exhausted = False
 
     def start_battle(self, battle_id: str) -> None:
         pass
+
+    def log_event(self, event: str, data: dict, battle_id=None) -> None:
+        self.events.append({"event": event, **data})
 
     def chat(self, messages, *, meta=None, **_ignored) -> ChatResult:
         messages = list(messages)

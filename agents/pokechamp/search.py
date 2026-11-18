@@ -23,8 +23,9 @@ Count them with ``FakeLLM`` before you spend money.
 
 from __future__ import annotations
 
+import threading
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Callable, List, Optional, Protocol, Tuple
 
 from agents.pokechamp import prompts
@@ -48,6 +49,49 @@ Position = Tuple[BattleState, BattleState]  # (our view, the opponent's view)
 Reduce = Callable[[List[float]], float]  # folds one action's values over the opponent's replies, in reply order
 
 
+def describe_action(action: Action) -> str:
+    """An action as a short string for logs: ``move:earthquake``, ``move:earthquake+tera``, ``switch:garchomp``."""
+    return f"{action.type.value}:{action.choice}" + ("+tera" if action.terastallize else "")
+
+
+@dataclass
+class DecisionTrace:
+    """What one decision's search saw at the root, for ``PokeChampAgent`` to log. Set on the LLM client
+    (``llm.decision_trace``) before the search. Each field keeps the first thing offered, which is the
+    root's: the proposed actions, the predicted replies, and, when the search is ``_action_values``
+    (minimax, expectimax), each candidate's value. MCTS and the deep search expose no values."""
+
+    proposed: Optional[List[Action]] = None
+    replies: Optional[List[Action]] = None
+    values: Optional[List[Tuple[Action, float]]] = None
+    _claimed: bool = False
+    _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
+
+    def note_proposed(self, actions: List[Action]) -> None:
+        with self._lock:
+            if self.proposed is None:
+                self.proposed = list(actions)
+
+    def note_replies(self, actions: List[Action]) -> None:
+        with self._lock:
+            if self.replies is None:
+                self.replies = list(actions)
+
+    def claim_values(self) -> bool:
+        """True for the first caller only: the root ``_action_values`` call."""
+        with self._lock:
+            first, self._claimed = not self._claimed, True
+            return first
+
+    def to_log(self) -> dict:
+        """The candidates (with a value where the search gave one) and the replies, as JSON-ready data."""
+        if self.values is not None:
+            candidates = [{"action": describe_action(a), "value": round(v, 4)} for a, v in self.values]
+        else:
+            candidates = [{"action": describe_action(a), "value": None} for a in self.proposed or []]
+        return {"candidates": candidates, "replies": [describe_action(a) for a in self.replies or []]}
+
+
 @dataclass
 class Roles:
     propose: Callable[[BattleState], List[Action]]
@@ -55,6 +99,7 @@ class Roles:
     evaluate: Callable[[BattleState, BattleState], float]
     evaluate_many: Optional[Callable[[List[Position]], List[float]]] = None  # scores a batch at once
     parallel_safe: bool = False  # True when propose/predict only make LLM calls, so threads may run them
+    trace: Optional[DecisionTrace] = None  # filled with the root's candidates and values when set
 
     def evaluate_all(self, positions: List[Position]) -> List[float]:
         if self.evaluate_many is not None:
@@ -79,6 +124,7 @@ def llm_roles(llm: LLMClient) -> Roles:
         evaluate=lambda state, opp_state: evaluate_leaf(llm, state),
         evaluate_many=lambda positions: evaluate_leaves(llm, [state for state, _ in positions]),
         parallel_safe=True,
+        trace=getattr(llm, "decision_trace", None),
     )
 
 
@@ -106,13 +152,21 @@ def candidate_actions(llm: LLMClient, state: BattleState) -> List[Action]:
     PokeChamp adds tool picks to the shortlist (the best one-step move, the best switch), so a bad
     LLM answer can't leave the search with nothing good to try. Never return an empty list."""
     reply = llm.chat(prompts.propose_prompt(state), meta={"role": "propose", "turn": state.turn_number})
-    return _with_tool_pick(prompts.parse_actions(reply.text, state), state)
+    actions = _with_tool_pick(prompts.parse_actions(reply.text, state), state)
+    trace = getattr(llm, "decision_trace", None)
+    if trace is not None:
+        trace.note_proposed(actions)
+    return actions
 
 
 def opponent_actions(llm: LLMClient, opp_state: BattleState) -> List[Action]:
     """Role 2: the opponent's likely replies. ``opp_state`` is already from their side."""
     reply = llm.chat(prompts.predict_prompt(opp_state), meta={"role": "predict", "turn": opp_state.turn_number})
-    return _with_tool_pick(prompts.parse_actions(reply.text, opp_state), opp_state)
+    actions = _with_tool_pick(prompts.parse_actions(reply.text, opp_state), opp_state)
+    trace = getattr(llm, "decision_trace", None)
+    if trace is not None:
+        trace.note_replies(actions)
+    return actions
 
 
 def evaluate_leaf(llm: LLMClient, state: BattleState) -> float:
@@ -152,13 +206,17 @@ def _action_values(engine: Engine, state: BattleState, opp_state: BattleState, d
     ``predict`` runs once per node: the opponent's options don't depend on which action we pick.
     On the last turn the positions are collected first and scored in one ``evaluate_all`` batch,
     so LLM leaf scores go out in parallel."""
+    root = roles.trace is not None and roles.trace.claim_values()
     candidates = roles.propose(state)
     replies = roles.predict(opp_state)
     if not replies:
         # Nothing to search the opponent's side with: score the position as it stands rather than
         # call every action a sure win, which an empty min or mean would.
         here = roles.evaluate(state, opp_state)
-        return [(ours, here) for ours in candidates]
+        flat = [(ours, here) for ours in candidates]
+        if root:
+            roles.trace.values = flat
+        return flat
     values: List[List[float]] = [[0.0] * len(replies) for _ in candidates]
     leaves: List[Tuple[int, int, Position]] = []
     for i, ours in enumerate(candidates):
@@ -172,7 +230,10 @@ def _action_values(engine: Engine, state: BattleState, opp_state: BattleState, d
                 values[i][j] = search(engine, result.state1, result.state2, depth - 1, roles, reduce)
     for (i, j, _), value in zip(leaves, roles.evaluate_all([position for _, _, position in leaves])):
         values[i][j] = value
-    return [(ours, reduce(vs)) for ours, vs in zip(candidates, values)]
+    result = [(ours, reduce(vs)) for ours, vs in zip(candidates, values)]
+    if root:
+        roles.trace.values = result
+    return result
 
 
 def search(engine: Engine, state: BattleState, opp_state: BattleState, depth: int, roles: Roles,

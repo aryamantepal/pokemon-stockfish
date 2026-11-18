@@ -455,6 +455,7 @@ class LLMClient:
         self._sleep = sleep
         self._battle: Optional[str] = None
         self._lock = threading.Lock()
+        self._usage: dict[str, dict[str, Any]] = {}
 
     @classmethod
     def from_env(cls, provider: str, model: str, agent: str, env: Optional[Mapping[str, str]] = None, **kwargs: Any) -> "LLMClient":
@@ -468,6 +469,18 @@ class LLMClient:
         """Begins a battle's log and trace."""
         self._battle = battle_id
         self.tracer.start_trace(battle_id, f"{self.agent} {battle_id}", {"agent": self.agent, "model": self.model})
+
+    def pop_usage(self, battle_id: str) -> dict:
+        """The calls, tokens and cost a battle has used so far (zeros for an unknown battle), then forgets it."""
+        with self._lock:
+            return self._usage.pop(battle_id, None) or {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "cost_usd": 0.0}
+
+    def log_event(self, event: str, data: dict, battle_id: Optional[str] = None) -> None:
+        """Writes a non-call line to the battle's log, next to the call lines and under the same lock.
+        It has an ``event`` field (such as ``"decision"``) in place of a prompt and a response."""
+        record = {"time": _iso_now(), "event": event, "agent": self.agent, "provider": self.provider,
+                  "model": self.model, "battle": battle_id or self._battle, **data}
+        self._append(record, self.log_path(battle_id))
 
     def log_path(self, battle_id: Optional[str] = None) -> Path:
         day = datetime.now().date().isoformat()
@@ -540,7 +553,18 @@ class LLMClient:
         record.setdefault("prompt_tokens", 0)
         record.setdefault("completion_tokens", 0)
         record.setdefault("cost_usd", 0.0)
-        path = self.log_path()
+        self._append(record, self.log_path())
+        with self._lock:
+            usage = self._usage.setdefault(
+                self._battle or "no-battle", {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "cost_usd": 0.0})
+            usage["calls"] += 1
+            usage["prompt_tokens"] += record["prompt_tokens"]
+            usage["completion_tokens"] += record["completion_tokens"]
+            usage["cost_usd"] += record["cost_usd"]
+        self.tracer.generation(self._battle or "no-battle", record)
+        return latency
+
+    def _append(self, record: dict, path: Path) -> None:
         try:
             with self._lock:
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -548,8 +572,6 @@ class LLMClient:
                     f.write(json.dumps(record) + "\n")
         except OSError as e:
             logger.error("Couldn't write the LLM log %s: %s", path, e)
-        self.tracer.generation(self._battle or "no-battle", record)
-        return latency
 
 
 def _estimate_tokens(text: str) -> int:
@@ -579,6 +601,8 @@ class LLMAgent(BaseAgent):
         self.llm = llm
         self._fallback = fallback
         self.fallback_used = False
+        self._battle_id = ""
+        self.fallback_reasons: dict[str, str] = {}  # battle id -> why the first fallback decision happened
 
     @property
     def fallback(self) -> BaseAgent:
@@ -590,8 +614,24 @@ class LLMAgent(BaseAgent):
 
     def reset(self, battle_id: str) -> None:
         self.fallback_used = False
+        self._battle_id = battle_id
         self.llm.start_battle(battle_id)
         self.fallback.reset(battle_id)
+
+    def llm_battle_summary(self, battle_id: str) -> dict:
+        """What ``arena.run --results-jsonl`` records for a finished battle: whether the agent played its
+        fallback (and why) and the LLM calls, tokens and cost it used. Forgets the battle's counts."""
+        reason = self.fallback_reasons.pop(battle_id, None)
+        pop_usage = getattr(self.llm, "pop_usage", None)
+        usage = pop_usage(battle_id) if pop_usage else {}
+        return {
+            "llm_fallback": reason is not None,
+            "llm_fallback_reason": reason,
+            "llm_calls": usage.get("calls", 0),
+            "llm_prompt_tokens": usage.get("prompt_tokens", 0),
+            "llm_completion_tokens": usage.get("completion_tokens", 0),
+            "llm_cost_usd": round(usage.get("cost_usd", 0.0), 6),
+        }
 
     def decide(self, state: BattleState) -> Action:
         raise NotImplementedError
@@ -608,4 +648,5 @@ class LLMAgent(BaseAgent):
         if not self.fallback_used:
             logger.warning("%s is playing its fallback for this battle: %s", self.name, reason)
         self.fallback_used = True
+        self.fallback_reasons.setdefault(self._battle_id, reason)
         return self.fallback.choose_action(state)

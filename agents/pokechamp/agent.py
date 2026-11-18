@@ -14,8 +14,8 @@ from __future__ import annotations
 import os
 from typing import Optional
 
-from agents.pokechamp.search import candidate_actions, llm_roles, minimax
-from agents.v1_search.agent import default_engine
+from agents.pokechamp.search import DecisionTrace, candidate_actions, describe_action, llm_roles, minimax, opponent_view
+from agents.v1_search.agent import SearchBot, default_engine
 from arena.llm import LLMAgent, LLMClient
 from pkmn_engine.action import Action
 from pkmn_engine.state import BattleState
@@ -47,6 +47,12 @@ class PokeChampAgent(LLMAgent):
         # TODO: per-battle opponent model (revealed moves/items, usage-stat priors)
 
     def decide(self, state: BattleState) -> Action:
+        trace = self.llm.decision_trace = DecisionTrace()
+        action = self._decide(state)
+        self._log_decision(state, action, trace)
+        return action
+
+    def _decide(self, state: BattleState) -> Action:
         legal = state.get_legal_actions()
         if len(legal) == 1:
             return legal[0]
@@ -54,6 +60,26 @@ class PokeChampAgent(LLMAgent):
             # A forced switch, such as after a faint: one propose call, not a full search (8-14 calls).
             return candidate_actions(self.llm, state)[0]
         return self._search(state)
+
+    def _log_decision(self, state: BattleState, action: Action, trace: DecisionTrace) -> None:
+        """Writes a ``decision`` line to the battle's LLM log: the turn, our pick, the candidates with the
+        search's value for each (None where the search gives none), the replies considered, whether it was
+        a forced switch, and SearchBot's evaluation components for the position (for ``scripts/fit_evaluation.py``)."""
+        legal = state.get_legal_actions()
+        data = trace.to_log()
+        if not data["candidates"]:  # a single legal action: no search ran
+            data["candidates"] = [{"action": describe_action(a), "value": None} for a in legal]
+        try:
+            components = SearchBot().evaluation_components(state, opponent_view(state)) if state.active_pokemon else None
+        except Exception:  # a log field must never cost a move
+            components = None
+        self.llm.log_event("decision", {
+            "turn": state.turn_number,
+            "chosen": describe_action(action),
+            "forced_switch": bool(legal) and all(a.is_switch for a in legal),
+            **data,
+            "eval_components": components,
+        }, battle_id=state.battle_id)
 
     def _search(self, state: BattleState) -> Action:
         """The search a full decision runs; subclasses swap it."""

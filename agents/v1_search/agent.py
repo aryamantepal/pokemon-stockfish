@@ -54,6 +54,11 @@ ROUND_CAP_S = 0.30
 ENGINE_RECYCLE_BATTLES = 150
 
 
+# What ``evaluate_state`` multiplies each of ``evaluation_components`` by. The hazard weight is already
+# inside the hazard terms (HAZARD_WEIGHT); ``scripts/fit_evaluation.py`` fits these from game outcomes.
+EVAL_WEIGHTS = {"material": 1.0, "boosts": 1.0, "hazards": 1.0, "matchup": 0.3}
+
+
 def _guessed_moves(mon: PokemonState) -> List[MoveInfo]:
     """A stand-in attack of each of ``mon``'s types (its Tera type once it has Terastallized) it hasn't revealed one of."""
     free = 4 - len(mon.moves)
@@ -253,17 +258,27 @@ class SearchBot(BaseAgent):
         cost = sum(self._hazard_cost(conditions, p) for p in bench) + max(0, team_size - len(team)) * self._hazard_cost(conditions, None)
         return HAZARD_WEIGHT * cost
 
+    def evaluation_components(self, my_state: BattleState, opp_state: BattleState) -> Dict[str, float]:
+        """The unweighted terms of ``evaluate_state``, from our side: ``material`` (HP and status of each
+        side's team), ``boosts`` (active stat stages), ``hazards`` (entry hazards on their side minus
+        ours) and ``matchup`` (who wins the active matchup)."""
+        me, opp = my_state.active_pokemon, opp_state.active_pokemon
+        field, team_size = my_state.field, len(my_state.team)
+        matchup = 0.0
+        if me and opp and not me.is_fainted and not opp.is_fainted:
+            matchup = self._matchup(me, opp)
+        return {
+            "material": sum(map(self._mon_value, my_state.team)) - sum(map(self._mon_value, opp_state.team)),
+            "boosts": self._boost_value(me) - self._boost_value(opp),
+            "hazards": self._hazards_against(field.opponent_side_conditions, opp_state.team, opp, team_size)
+            - self._hazards_against(field.side_conditions, my_state.team, me, team_size),
+            "matchup": matchup,
+        }
+
     def evaluate_state(self, my_state: BattleState, opp_state: BattleState) -> float:
         """Material and HP (with status) for each side, stat stages, entry hazards, and who wins the active matchup."""
-        score = sum(map(self._mon_value, my_state.team)) - sum(map(self._mon_value, opp_state.team))
-        me, opp = my_state.active_pokemon, opp_state.active_pokemon
-        score += self._boost_value(me) - self._boost_value(opp)
-        field, team_size = my_state.field, len(my_state.team)
-        score += self._hazards_against(field.opponent_side_conditions, opp_state.team, opp, team_size)
-        score -= self._hazards_against(field.side_conditions, my_state.team, me, team_size)
-        if me and opp and not me.is_fainted and not opp.is_fainted:
-            score += 0.3 * self._matchup(me, opp)
-        return score
+        components = self.evaluation_components(my_state, opp_state)
+        return sum(EVAL_WEIGHTS[name] * value for name, value in components.items())
 
     # --- Opponent model -----------------------------------------------------
 

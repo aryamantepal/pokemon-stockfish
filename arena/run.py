@@ -111,6 +111,14 @@ def main() -> None:
         help="RNG seed for reproducible fast-sim battles (damage rolls, accuracy, speed ties). Default: random.",
     )
 
+    parser.add_argument(
+        "--results-jsonl",
+        type=str,
+        default=None,
+        help="Write one JSON line per battle (outcome, turns, latency, timeouts, random moves, agent exceptions, "
+        "and for an LLM challenger its fallback, calls, tokens and cost) to this file. Replaced at the start of a run.",
+    )
+
     args = parser.parse_args()
     _configure_logging()
 
@@ -157,6 +165,7 @@ def main() -> None:
             battle_timeout_seconds=battle_timeout(args.battle_timeout, args.timeout),
             challenger_team=load_team(args.challenger_team or args.team),
             benchmark_team=load_team(args.benchmark_team or args.team),
+            results_jsonl=args.results_jsonl,
         )
     else:
         stats = run_tournament(
@@ -167,9 +176,12 @@ def main() -> None:
             replay_dir=args.replay_dir,
             seed=args.seed,
             timeout_seconds=args.timeout,
+            results_jsonl=args.results_jsonl,
         )
 
     print_scorecard(stats)
+    if args.results_jsonl:
+        print(f"Per-battle results written to {args.results_jsonl}")
     if args.replay_dir:
         print(f"🎬 Showdown replays saved to {args.replay_dir}/ (open any .html file in a browser)")
 

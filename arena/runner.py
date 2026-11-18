@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import importlib.util
+import json
 import logging
 import random
 import sys
@@ -27,8 +28,12 @@ logger = logging.getLogger(__name__)
 def new_battle_clock() -> Dict[str, Any]:
     """One battle's record of the clock: missed deadlines, moves that weren't the agent's own
     choice (missed deadlines, exceptions, no or illegal action), the slowest decision, and
-    whether the agent forfeited."""
-    return {"timeouts": 0, "random_moves": 0, "max_decision_ms": 0.0, "forfeited": False}
+    whether the agent forfeited. Also the exceptions the agent raised, and its decision count and
+    total latency (for a per-battle mean)."""
+    return {
+        "timeouts": 0, "random_moves": 0, "max_decision_ms": 0.0, "forfeited": False,
+        "errors": 0, "decisions": 0, "latency_total_ms": 0.0,
+    }
 
 
 @dataclass
@@ -86,12 +91,26 @@ class ArenaStatistics:
     # Showdown only: how the challenger's turns went (see ``challenger_switching``)
     switching: Optional["SwitchingStats"] = None
     failed_moves: Optional["FailedMoveStats"] = None
+    # From the per-battle records: battles where an LLM challenger played its fallback (None when the
+    # challenger is not an LLM agent), battles with an agent exception, and the wins among the
+    # clean battles (neither of those)
+    llm_fallback_battles: Optional[int] = None
+    exception_battles: int = 0
+    clean_matches: Optional[int] = None
+    clean_wins: int = 0
 
     @property
     def challenger_win_rate(self) -> float:
         if self.total_matches == 0:
             return 0.0
         return (self.challenger_wins / self.total_matches) * 100.0
+
+    @property
+    def clean_win_rate(self) -> float:
+        """Win rate over the battles with no LLM fallback and no agent exception."""
+        if not self.clean_matches:
+            return 0.0
+        return self.clean_wins / self.clean_matches * 100.0
 
 
 class TimedAgentWrapper(BaseAgent):
@@ -184,7 +203,9 @@ class TimedAgentWrapper(BaseAgent):
             if timeout <= 0:
                 self._forfeit(battle_id, "still running a call from a previous battle")
 
+        errors_before = self.error_count
         finished, _ = self._call_with_deadline(self.agent.reset, battle_id, timeout=timeout)
+        self._clock(battle_id)["errors"] += self.error_count - errors_before
         if not finished:
             self._forfeit(battle_id, f"reset did not finish within {self.reset_timeout_seconds:.1f}s")
 
@@ -192,6 +213,7 @@ class TimedAgentWrapper(BaseAgent):
         # Agents get a private copy so they (or an abandoned thread) cannot mutate the live battle
         agent_state = copy.deepcopy(state)
 
+        errors_before = self.error_count
         start = time.perf_counter()
         finished, action = self._call_with_deadline(
             self.agent.choose_action, agent_state, timeout=self.timeout_seconds
@@ -200,6 +222,9 @@ class TimedAgentWrapper(BaseAgent):
         self.latencies_ms.append(latency_ms)
         clock = self._clock(state.battle_id)
         clock["max_decision_ms"] = max(clock["max_decision_ms"], latency_ms)
+        clock["decisions"] += 1
+        clock["latency_total_ms"] += latency_ms
+        clock["errors"] += self.error_count - errors_before
 
         legal = state.get_legal_actions()
 
@@ -284,6 +309,62 @@ def load_agent_from_path(agent_path_or_keyword: str) -> BaseAgent:
     return (own or found)[0]()
 
 
+def battle_record(
+    battle_id: str, battle_format: str, challenger: TimedAgentWrapper, benchmark_name: str,
+    outcome: str, turns: int, clock: Dict[str, Any],
+) -> Dict[str, Any]:
+    """One battle's line for ``--results-jsonl``: the outcome for the challenger and how it played.
+
+    ``clock`` is the challenger's ``new_battle_clock`` record. When the challenger is an
+    ``LLMAgent`` the record also carries ``llm_fallback`` (and the reason) and that battle's
+    LLM calls, tokens and cost."""
+    decisions = clock["decisions"]
+    record: Dict[str, Any] = {
+        "battle_id": battle_id,
+        "format": battle_format,
+        "challenger": challenger.name,
+        "benchmark": benchmark_name,
+        "outcome": outcome,
+        "turns": turns,
+        "latency_mean_ms": round(clock["latency_total_ms"] / decisions, 2) if decisions else 0.0,
+        "latency_max_ms": round(clock["max_decision_ms"], 2),
+        "timeouts": clock["timeouts"],
+        "random_moves": clock["random_moves"],
+        "agent_exceptions": clock["errors"],
+    }
+    summary = getattr(challenger.agent, "llm_battle_summary", None)
+    if summary is not None:
+        record.update(summary(battle_id))
+    return record
+
+
+def _summarize_records(stats: ArenaStatistics, records: List[Dict[str, Any]]) -> ArenaStatistics:
+    """Fills the fallback and clean-win fields of ``stats`` from the per-battle records."""
+    if any("llm_fallback" in r for r in records):
+        stats.llm_fallback_battles = sum(1 for r in records if r.get("llm_fallback"))
+    stats.exception_battles = sum(1 for r in records if r["agent_exceptions"])
+    clean = [r for r in records if not r.get("llm_fallback") and not r["agent_exceptions"]]
+    stats.clean_matches = len(clean)
+    stats.clean_wins = sum(1 for r in clean if r["outcome"] == "win")
+    return stats
+
+
+class ResultsWriter:
+    """Appends one JSON line per battle to ``path`` (created or emptied when the run starts)."""
+
+    def __init__(self, path: Optional[str]):
+        self.path = Path(path) if path else None
+        if self.path is not None:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            self.path.write_text("", encoding="utf-8")
+
+    def write(self, record: Dict[str, Any]) -> None:
+        if self.path is None:
+            return
+        with open(self.path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(record) + "\n")
+
+
 def _summarize(
     challenger: TimedAgentWrapper,
     benchmark_name: str,
@@ -303,6 +384,7 @@ def _summarize(
         avg_challenger_latency_ms=sum(latencies) / len(latencies) if latencies else 0.0,
         challenger_timeouts=challenger.timeout_count,
         challenger_forfeits=challenger.forfeit_count,
+        challenger_errors=challenger.error_count,
     )
 
 
@@ -315,8 +397,11 @@ def run_tournament(
     seed: Optional[int] = None,
     timeout_seconds: float = 0.500,
     reset_timeout_seconds: float = 10.0,
+    results_jsonl: Optional[str] = None,
 ) -> ArenaStatistics:
     """Runs a series of matches between challenger and benchmark agents.
+
+    ``results_jsonl`` is a file that gets one line per battle (see ``battle_record``).
 
     If ``replay_dir`` is set, every match is also saved there as a Pokémon Showdown replay.
     With a ``seed``, battle randomness and timeout fallbacks are reproducible
@@ -333,15 +418,22 @@ def run_tournament(
     )
 
     results: List[MatchResult] = []
+    records: List[Dict[str, Any]] = []
+    writer = ResultsWriter(results_jsonl)
     for i in range(matches):
         # Alternate sides (player 1 / player 2) to prevent side-advantage bias
         p1, p2 = (timed_challenger, timed_benchmark) if i % 2 == 0 else (timed_benchmark, timed_challenger)
         res = sim.run_battle(p1, p2, battle_id=f"battle-{i+1}")
         results.append(res)
+        outcome = "win" if res.winner == timed_challenger.name else "draw" if res.winner == "draw" else "loss"
+        record = battle_record(f"battle-{i+1}", battle_format, timed_challenger, benchmark.name, outcome, res.turns,
+                               timed_challenger.pop_battle_clock(f"battle-{i+1}"))
+        records.append(record)
+        writer.write(record)
         if replay_dir:
             write_replay(replay_dir, f"battle-{i+1}", res.protocol, p1.name, p2.name)
 
-    return _summarize(timed_challenger, benchmark.name, results)
+    return _summarize_records(_summarize(timed_challenger, benchmark.name, results), records)
 
 
 def showdown_username(agent_name: str, tag: str) -> str:
@@ -374,6 +466,7 @@ def run_showdown_tournament(
     benchmark_team: Optional[str] = None,
     battle_timeout_seconds: float = 600.0,
     on_battle: Optional[Callable[[dict], None]] = None,
+    results_jsonl: Optional[str] = None,
 ) -> ArenaStatistics:
     """Runs ``matches`` battles between two agents on a Pokémon Showdown server via poke-env.
 
@@ -382,6 +475,7 @@ def run_showdown_tournament(
     ``gen9ou``) need ``challenger_team`` and ``benchmark_team`` (Showdown export text).
     ``battle_timeout_seconds`` bounds each battle: a battle that exceeds it is counted in
     ``stalled_battles`` and the series stops there, returning the battles completed so far.
+    ``results_jsonl`` is a file that gets one line per battle (see ``battle_record``).
     """
     import asyncio
     import uuid
@@ -412,22 +506,29 @@ def run_showdown_tournament(
     challenger_adapter, benchmark_adapter = adapters
 
     recorded = set()
+    records: List[Dict[str, Any]] = []
+    writer = ResultsWriter(results_jsonl)
 
     def record_finished() -> None:
-        if on_battle is None:
-            return
         for battle in challenger_adapter.player.battles.values():
             if not battle.finished or battle.battle_tag in recorded:
                 continue
             recorded.add(battle.battle_tag)
-            on_battle({
-                "battle_id": battle.battle_tag,
-                "score": 1.0 if battle.won else 0.0 if battle.lost else 0.5,
-                "turns": battle.turn,
-                "clocks": [adapter.timed.pop_battle_clock(battle.battle_tag)
-                           for adapter in adapters],
-                "protocol": ["|".join(parts) for parts in getattr(battle, "_replay_data", ())],
-            })
+            clocks = [adapter.timed.pop_battle_clock(battle.battle_tag) for adapter in adapters]
+            record = battle_record(
+                battle.battle_tag, battle_format, challenger_adapter.timed, benchmark.name,
+                "win" if battle.won else "loss" if battle.lost else "draw", battle.turn, clocks[0],
+            )
+            records.append(record)
+            writer.write(record)
+            if on_battle is not None:
+                on_battle({
+                    "battle_id": battle.battle_tag,
+                    "score": 1.0 if battle.won else 0.0 if battle.lost else 0.5,
+                    "turns": battle.turn,
+                    "clocks": clocks,
+                    "protocol": ["|".join(parts) for parts in getattr(battle, "_replay_data", ())],
+                })
 
     async def _play_all() -> int:
         # One battle at a time keeps each agent's latency budget honest (no CPU contention)
@@ -455,7 +556,7 @@ def run_showdown_tournament(
     tera_turns = [challenger_tera_turn(b) for b in battles]
     benchmark_wins = sum(1 for b in battles if b.lost)
     latencies = challenger_adapter.turn_latencies_ms
-    return ArenaStatistics(
+    return _summarize_records(ArenaStatistics(
         challenger_name=challenger.name,
         benchmark_name=benchmark.name,
         total_matches=len(battles),
@@ -476,7 +577,7 @@ def run_showdown_tournament(
         tera_turns=tera_turns,
         switching=sum((challenger_switching(b) for b in battles), SwitchingStats()),
         failed_moves=sum((challenger_failed_moves(b) for b in battles), FailedMoveStats()),
-    )
+    ), records)
 
 
 def challenger_tera_turn(battle: Any) -> Optional[int]:
@@ -653,6 +754,13 @@ def print_scorecard(stats: ArenaStatistics) -> None:
         ["Forfeits", stats.challenger_forfeits],
         ["Illegal Actions / Agent Errors", f"{stats.challenger_invalid_actions} / {stats.challenger_errors}"],
     ]
+    if stats.clean_matches is not None:
+        fallbacks = "n/a" if stats.llm_fallback_battles is None else stats.llm_fallback_battles
+        table_data += [
+            ["LLM fallback battles", fallbacks],
+            ["Agent exceptions (battles)", f"{stats.challenger_errors} ({stats.exception_battles})"],
+            ["Clean Win Rate", f"{stats.clean_win_rate:.1f}% ({stats.clean_wins}/{stats.clean_matches} battles, no fallback or exception)"],
+        ]
     if stats.stalled_battles:
         table_data.append(["Stalled Battles (series stopped)", stats.stalled_battles])
 
