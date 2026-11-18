@@ -88,7 +88,9 @@ def decisions_in_log(path: Path) -> Iterator[dict]:
             pending.append(record)
             continue
         turn = record.get("turn")
-        calls = [c for c in pending if (c.get("meta") or {}).get("turn", turn) >= turn]
+        # A call or decision with no turn number belongs to this decision; comparing None would raise.
+        calls = [c for c in pending
+                 if turn is None or (c.get("meta") or {}).get("turn") is None or c["meta"]["turn"] >= turn]
         pending = []
         propose = next((c for c in calls if (c.get("meta") or {}).get("role") == "propose"
                         and (c.get("meta") or {}).get("turn") == turn), None)

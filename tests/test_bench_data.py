@@ -305,3 +305,14 @@ def test_pipeline_from_battles_to_fit(tmp_path):
     assert rows and all(r["position"] and r["eval_components"] and r["leaf_scores"] for r in rows if not r["forced_switch"])
     positions = fit.Positions()
     assert fit.load_dataset(dataset, positions) > 0
+
+
+def test_export_survives_records_without_a_turn(tmp_path):
+    export = load_script("export_decisions")
+    logs = tmp_path / "logs"
+    no_turn = call("evaluate", None, "0.6")
+    write_log(logs / "2026-11-17" / "b1.jsonl", [call("propose", 1, "1. tackle"), no_turn, decision(1), decision(None)])
+    results = tmp_path / "results.jsonl"
+    write_log(results, [{"battle_id": "b1", "challenger": "PokeChamp", "outcome": "win"}])
+    rows = export.export(logs, export.load_results(results))
+    assert [r["turn"] for r in rows] == [1, None]
