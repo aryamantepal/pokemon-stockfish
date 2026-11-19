@@ -1,0 +1,73 @@
+SearchBot-v1 lookahead simulator: ShowdownSimEngine
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13903 turn=6 species=lanturn move=thunderwave
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13906 turn=2 species=yanmega move=bugbuzz
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13908 turn=13 species=entei move=extremespeed
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13910 turn=7 species=mudsdale move=heavyslam
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13912 turn=5 species=eiscue move=terablast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13915 turn=4 species=mienshao move=highjumpkick
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13916 turn=16 species=tyranitar move=stoneedge
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13918 turn=1 species=bastiodon move=rest
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13921 turn=6 species=lurantis move=superpower
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13922 turn=10 species=copperajah move=heatcrash
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13924 turn=1 species=morpeko move=aurawheel
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13926 turn=2 species=bronzong move=bodypress
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13927 turn=3 species=flygon move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13930 turn=6 species=hippowdon move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13932 turn=9 species=porygon2 move=terablast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13933 turn=4 species=rhyperior move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13934 turn=12 species=slowking move=psyshock
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13935 turn=8 species=infernape move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13936 turn=5 species=houndstone move=bodypress
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13937 turn=4 species=ironcrown move=tachyoncutter
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13938 turn=6 species=kyuremwhite move=dracometeor
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13939 turn=6 species=glalie move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13940 turn=5 species=rotom move=thunderbolt
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13941 turn=7 species=arceusbug move=earthpower
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13942 turn=8 species=mightyena move=throatchop
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13943 turn=3 species=farigiraf move=bodyslam
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13944 turn=3 species=landorustherian move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13945 turn=1 species=okidogi move=knockoff
+🚀 Initializing arena: Challenger 'results/pokechamp-2026-11-18/pc_vs_Mewtwo.py' vs Benchmark 'v1-search'
+🎮 Format: gen9randombattle | Engine: showdown | Matches: 28
+
+=======================================================
+🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD
+=======================================================
+╒════════════════════════════════╤═══════════════════════════════════════════════╕
+│ Challenger                     │ PCFullvsMewtwo                                │
+├────────────────────────────────┼───────────────────────────────────────────────┤
+│ Benchmark                      │ SearchBot-v1                                  │
+├────────────────────────────────┼───────────────────────────────────────────────┤
+│ Matches Played                 │ 28                                            │
+├────────────────────────────────┼───────────────────────────────────────────────┤
+│ Challenger Wins                │ 2                                             │
+├────────────────────────────────┼───────────────────────────────────────────────┤
+│ Benchmark Wins                 │ 26                                            │
+├────────────────────────────────┼───────────────────────────────────────────────┤
+│ Draws                          │ 0                                             │
+├────────────────────────────────┼───────────────────────────────────────────────┤
+│ Challenger Win Rate            │ 7.1%                                          │
+├────────────────────────────────┼───────────────────────────────────────────────┤
+│ Avg Turns per Match            │ 20.1                                          │
+├────────────────────────────────┼───────────────────────────────────────────────┤
+│ Avg Decision Latency           │ 2021.77 ms                                    │
+├────────────────────────────────┼───────────────────────────────────────────────┤
+│ Timeout Violations             │ 0                                             │
+├────────────────────────────────┼───────────────────────────────────────────────┤
+│ Forfeits                       │ 0                                             │
+├────────────────────────────────┼───────────────────────────────────────────────┤
+│ Illegal Actions / Agent Errors │ 0 / 0                                         │
+├────────────────────────────────┼───────────────────────────────────────────────┤
+│ LLM fallback battles           │ 0                                             │
+├────────────────────────────────┼───────────────────────────────────────────────┤
+│ Agent exceptions (battles)     │ 0 (0)                                         │
+├────────────────────────────────┼───────────────────────────────────────────────┤
+│ Clean Win Rate                 │ 7.1% (2/28 battles, no fallback or exception) │
+╘════════════════════════════════╧═══════════════════════════════════════════════╛
+=======================================================
+Tera: 28/28 battles, median turn 1, turns 1-2: 25 (89.3%)
+Tera turns: 1:18, 2:7, 3:3
+Switching: 45 voluntary switches (1.61 per battle); stayed in and KO'd before moving: 79 (2.82 per battle, 14.01 per 100 turns, 564 turns)
+Failed repeats: 6 (0.21 per battle, 435 moves): first-turn moves 0, Protect 6, Curse with nothing to raise 0
+
+Per-battle results written to results/pokechamp-2026-11-18/pc-mistral-mewtwo-3.jsonl

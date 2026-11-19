@@ -14,7 +14,8 @@ from agents.pokechamp.fake_llm import FakeLLM
 from agents.v0_heuristic.agent import HeuristicBot
 from agents.v1_search.agent import EVAL_WEIGHTS, SearchBot
 from arena import llm
-from arena.runner import print_scorecard, run_tournament
+from arena.runner import (ArenaStatistics, TimedAgentWrapper, _summarize_records, battle_record, new_battle_clock,
+                          print_scorecard, run_tournament)
 from arena.sim import BattleSimulator, create_sample_team
 from pkmn_engine.agent import BaseAgent
 from pkmn_engine.deterministic import DeterministicEngine
@@ -97,6 +98,25 @@ def test_agent_exceptions_are_counted_and_leave_the_clean_win_rate(tmp_path, cap
     print_scorecard(stats)
     shown = capsys.readouterr().out
     assert "Agent exceptions (battles)" in shown and "Clean Win Rate" in shown and "LLM fallback battles" in shown
+
+
+def test_a_battle_the_challenger_never_played_is_marked_and_not_clean(capsys):
+    """A hung reset or a crashed handler ends the battle before the challenger's first decision. That
+    loss says nothing about the agent, so it must not count against its clean win rate."""
+    wrapper = TimedAgentWrapper(HeuristicBot("H"))
+    played = {**new_battle_clock(), "decisions": 12, "latency_total_ms": 120.0}
+    records = [
+        battle_record("battle-1", "gen9randombattle", wrapper, "O", "win", 20, played),
+        battle_record("battle-2", "gen9randombattle", wrapper, "O", "loss", 1, new_battle_clock()),
+    ]
+    assert [r["unplayed"] for r in records] == [False, True]
+    blank = ArenaStatistics(challenger_name="H", benchmark_name="O", total_matches=2, challenger_wins=1,
+                            benchmark_wins=1, draws=0, avg_turns=10.5, avg_challenger_latency_ms=10.0,
+                            challenger_timeouts=0)
+    stats = _summarize_records(blank, records)
+    assert stats.unplayed_battles == 1 and stats.clean_matches == 1 and stats.clean_wins == 1
+    print_scorecard(stats)
+    assert "Unplayed battles" in capsys.readouterr().out
 
 
 def test_llm_battles_report_calls_tokens_and_cost(tmp_path):

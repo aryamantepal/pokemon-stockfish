@@ -166,6 +166,28 @@ What is in `main`: when every move scores exactly the same, none of them does an
 | `main` (control) | 78.7% (236/300) | 1.33 (5.65) | 4.33 | 0 | 225 ms |
 | No-op tie goes to a close switch | 81.0% (243/300) | 1.21 (5.22) | 4.40 | 0 | 225 ms |
 
+### PokeChamp (LLM minimax) against SearchBot and HeuristicBot, gen9randombattle
+
+PokeChamp (`agents/pokechamp`) reproduces the paper's depth-1 minimax: the LLM proposes our actions, predicts the opponent's, and scores the leaves. PokeChampMCTS (`agents/pokechamp_mcts`) spends the same LLM roles on a Monte Carlo tree search. All runs used real Showdown battles with a 60 s decision clock (`--timeout 60`). Per-battle results are in `results/mcts-2026-11-17/`, `results/pokechamp-2026-11-18/` and `results/pokechamp-fixed-2026-11-18/`. Intervals are 95% Wilson intervals.
+
+| Agent (model) | Opponent | Wins | Win rate (95% CI) | Cost per battle |
+|---|---|---|---|---|
+| PokeChampMCTS (Mistral Small) | SearchBot | 13/137 | 9.5% (6–16%) | $0.019 |
+| PokeChampMCTS (DeepSeek chat) | SearchBot | 3/40 | 7.5% (3–20%) | $0.022 |
+| PokeChamp (Mistral Small) | SearchBot | 9/100 | 9% (5–16%) | $0.028 |
+| PokeChamp (Mistral Small) | HeuristicBot | 12/100 | 12% (7–20%) | $0.021 |
+| PokeChamp after #122 (Mistral Small) | SearchBot | 0/24 | 0% (0–14%) | $0.029 |
+
+The paper's PokeChamp on Llama 3.1 8B beat its heuristic bot (Abyssal) 56% of the time in Gen 9 OU. Ours beats HeuristicBot 12% of the time in Random Battles. The logs of the 200 battles above showed three differences from the paper's code, fixed in #122:
+
+- A parsing bug read every move the LLM named as a Tera move while Tera was available, so it Terastallized on turn 1 or 2 in every battle. After the fix the median first Tera is turn 4.
+- The leaf scores used coarse 0–1 anchors, and 62% of decisions (2,680 of 4,358) tied for the best value and fell back to the first proposal. On the paper's 1–100 scale 27% tie.
+- The prompt had no damage calculator lines. It now gives each move's expected damage and turns to KO both ways, and who moves first, as the paper does.
+
+The fixed version won 0 of 24 against SearchBot. At its earlier 9% rate that happens about 10% of the time, so the fixes did not show an improvement, and these bugs do not explain the gap. The remaining differences from the paper are the model (Mistral Small against GPT-4o and Llama 8B), the format (Random Battles with sampled sets, against Gen 9 OU with usage statistics) and the opponents.
+
+A wifi outage on 2026-11-18 ended 44 battles before PokeChamp made a decision, and the harness recorded them as losses. Those battles were replayed, and the table counts only battles that were played. The harness now marks a battle with no decision `unplayed` and leaves it out of the clean win rate.
+
 ## Reading the numbers
 
 - **These are win rates, not Elo.** A separate [internal Bradley–Terry report](../results/cross-eval-100/report.md) now fits a pinned reference pool with held-out checks; it does not replace these win rates or measure human ladder Elo.

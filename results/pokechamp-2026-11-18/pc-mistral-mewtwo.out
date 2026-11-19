@@ -1,0 +1,15 @@
+SearchBot-v1 lookahead simulator: ShowdownSimEngine
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13700 turn=7 species=floatzel move=wavecrash
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13701 turn=9 species=raikou move=thunderbolt
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13704 turn=11 species=slaking move=gigaimpact
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13707 turn=7 species=dragapult move=terablast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13710 turn=2 species=duraludon move=bodypress
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13711 turn=17 species=rhyperior move=megahorn
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13715 turn=4 species=armarouge move=meteorbeam
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13716 turn=7 species=whiscash move=liquidation
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13719 turn=4 species=latios move=lusterpurge
+WARNING arena.runner: Agent PCFullvsMewtwo exceeded 60000ms budget in battle-gen9randombattle-13720, turn 1 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PCFullvsMewtwo exceeded 60000ms budget in battle-gen9randombattle-13720, turn 2 (2 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13720 turn=7 species=crabominable move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13723 turn=8 species=porygon2 move=discharge
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13727 turn=1 species=muk move=knockoff

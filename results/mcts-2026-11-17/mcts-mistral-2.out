@@ -1,0 +1,147 @@
+SearchBot-v1 lookahead simulator: ShowdownSimEngine
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13558 turn=7 species=bellossom move=terablast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13560 turn=4 species=magnezone move=thunderbolt
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13562 turn=1 species=roaringmoon move=outrage
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13563 turn=3 species=rhydon move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13565 turn=3 species=heatran move=magmastorm
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13567 turn=5 species=heatran move=magmastorm
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13568 turn=10 species=flamigo move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13570 turn=12 species=ambipom move=knockoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13572 turn=10 species=zamazenta move=bodypress
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13573 turn=12 species=taurospaldeacombat move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13574 turn=11 species=swampert move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13575 turn=13 species=alcremierubyswirl move=terablast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13577 turn=1 species=ironjugulis move=earthpower
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13578 turn=3 species=skeledirge move=torchsong
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13579 turn=19 species=calyrex move=psyshock
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13580 turn=2 species=entei move=sacredfire
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13581 turn=8 species=terrakion move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13582 turn=13 species=rillaboom move=grassyglide
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13583 turn=4 species=taurospaldeaaqua move=liquidation
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13584 turn=4 species=magnezone move=thunderbolt
+WARNING arena.runner: Agent PCMvsMewtwo2 exceeded 60000ms budget in battle-gen9randombattle-13584, turn 19 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PCMvsMewtwo2 exceeded 60000ms budget in battle-gen9randombattle-13584, turn 20 (2 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13585 turn=8 species=arboliva move=strengthsap
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13586 turn=9 species=vespiquen move=roost
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13587 turn=8 species=whimsicott move=moonblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13588 turn=4 species=cyclizar move=dracometeor
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13589 turn=7 species=wigglytuff move=fireblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13590 turn=10 species=solgaleo move=sunsteelstrike
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13591 turn=10 species=wyrdeer move=psychicnoise
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13592 turn=2 species=palkia move=spacialrend
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13593 turn=9 species=sinistcha move=matchagotcha
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13595 turn=1 species=flareon move=facade
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13596 turn=3 species=chienpao move=iciclecrash
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13598 turn=15 species=articuno move=roost
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13599 turn=7 species=lucario move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13600 turn=13 species=malamar move=superpower
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13601 turn=3 species=indeedeef move=psyshock
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13602 turn=8 species=miraidon move=electrodrift
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13603 turn=1 species=goodra move=sludgebomb
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13604 turn=4 species=piloswine move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13605 turn=7 species=hypno move=psychicnoise
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13606 turn=3 species=typhlosion move=fireblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13607 turn=3 species=comfey move=terablast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13608 turn=5 species=lilligant move=terablast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13609 turn=11 species=dunsparce move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13610 turn=27 species=mandibuzz move=foulplay
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13611 turn=7 species=alcremiesaltedcream move=terablast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13612 turn=3 species=dragonite move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13613 turn=2 species=sandslashalola move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13614 turn=9 species=lapras move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13615 turn=12 species=inteleon move=hydropump
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13616 turn=9 species=ironjugulis move=earthpower
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13617 turn=11 species=magmortar move=thunderbolt
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13618 turn=4 species=basculinbluestriped move=wavecrash
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13619 turn=3 species=greattusk move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13620 turn=6 species=cacturne move=knockoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13621 turn=1 species=squawkabillyyellow move=bravebird
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13622 turn=2 species=shiftry move=knockoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13623 turn=11 species=ursaring move=facade
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13624 turn=1 species=registeel move=bodypress
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13625 turn=5 species=zacian move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13626 turn=2 species=fluttermane move=moonblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13627 turn=2 species=decidueye move=spiritshackle
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13628 turn=5 species=bellibolt move=thunderbolt
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13629 turn=2 species=hooh move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13630 turn=10 species=magcargo move=shellsmash
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13631 turn=5 species=misdreavus move=drainingkiss
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13632 turn=10 species=mew move=knockoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13633 turn=5 species=scizor move=bulletpunch
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13634 turn=5 species=arboliva move=energyball
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13635 turn=5 species=bronzong move=ironhead
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13636 turn=5 species=scovillain move=overheat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13637 turn=20 species=vespiquen move=uturn
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13638 turn=1 species=regirock move=bodypress
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13639 turn=5 species=greattusk move=headlongrush
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13640 turn=9 species=flareon move=facade
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13641 turn=3 species=regice move=thunderbolt
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13642 turn=3 species=arbok move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13643 turn=5 species=appletun move=appleacid
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13644 turn=7 species=florgesorange move=terablast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13645 turn=3 species=floatzel move=wavecrash
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13646 turn=10 species=skeledirge move=slackoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13648 turn=13 species=giratinaorigin move=poltergeist
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13649 turn=15 species=decidueye move=uturn
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13650 turn=18 species=walkingwake move=flamethrower
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13651 turn=13 species=dondozo move=wavecrash
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13652 turn=6 species=avalugghisui move=bodypress
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13654 turn=2 species=grafaiai move=knockoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13655 turn=11 species=gumshoos move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13656 turn=15 species=palkiaorigin move=spacialrend
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13657 turn=1 species=clawitzer move=dragonpulse
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13658 turn=4 species=illumise move=bugbuzz
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13659 turn=4 species=moltresgalar move=rest
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13660 turn=3 species=deoxysspeed move=psychoboost
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13661 turn=5 species=appletun move=recover
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13662 turn=18 species=ironboulder move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13663 turn=1 species=indeedee move=expandingforce
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13664 turn=19 species=porygon2 move=discharge
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13665 turn=5 species=decidueyehisui move=knockoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13666 turn=10 species=clodsire move=recover
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13667 turn=5 species=hatterene move=drainingkiss
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13668 turn=12 species=gastrodon move=icebeam
+🚀 Initializing arena: Challenger '/private/tmp/claude-501/-Users-aryamantepal-Documents-pokemon-stockfish/37eb0caa-dac8-4fee-9f76-e889c91058e8/scratchpad/agents/mcts_mistral.py' vs Benchmark 'v1-search'
+🎮 Format: gen9randombattle | Engine: showdown | Matches: 106
+
+=======================================================
+🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD
+=======================================================
+╒════════════════════════════════╤═════════════════════════════════════════════════╕
+│ Challenger                     │ PCMvsMewtwo2                                    │
+├────────────────────────────────┼─────────────────────────────────────────────────┤
+│ Benchmark                      │ SearchBot-v1                                    │
+├────────────────────────────────┼─────────────────────────────────────────────────┤
+│ Matches Played                 │ 106                                             │
+├────────────────────────────────┼─────────────────────────────────────────────────┤
+│ Challenger Wins                │ 10                                              │
+├────────────────────────────────┼─────────────────────────────────────────────────┤
+│ Benchmark Wins                 │ 96                                              │
+├────────────────────────────────┼─────────────────────────────────────────────────┤
+│ Draws                          │ 0                                               │
+├────────────────────────────────┼─────────────────────────────────────────────────┤
+│ Challenger Win Rate            │ 9.4%                                            │
+├────────────────────────────────┼─────────────────────────────────────────────────┤
+│ Avg Turns per Match            │ 23.2                                            │
+├────────────────────────────────┼─────────────────────────────────────────────────┤
+│ Avg Decision Latency           │ 3649.32 ms                                      │
+├────────────────────────────────┼─────────────────────────────────────────────────┤
+│ Timeout Violations             │ 2                                               │
+├────────────────────────────────┼─────────────────────────────────────────────────┤
+│ Forfeits                       │ 0                                               │
+├────────────────────────────────┼─────────────────────────────────────────────────┤
+│ Illegal Actions / Agent Errors │ 0 / 0                                           │
+├────────────────────────────────┼─────────────────────────────────────────────────┤
+│ LLM fallback battles           │ 0                                               │
+├────────────────────────────────┼─────────────────────────────────────────────────┤
+│ Agent exceptions (battles)     │ 0 (0)                                           │
+├────────────────────────────────┼─────────────────────────────────────────────────┤
+│ Clean Win Rate                 │ 9.4% (10/106 battles, no fallback or exception) │
+╘════════════════════════════════╧═════════════════════════════════════════════════╛
+=======================================================
+Tera: 106/106 battles, median turn 1, turns 1-2: 82 (77.4%)
+Tera turns: 1:56, 2:26, 3:16, 4:6, 5:2
+Switching: 506 voluntary switches (4.77 per battle); stayed in and KO'd before moving: 288 (2.72 per battle, 11.69 per 100 turns, 2464 turns)
+Failed repeats: 4 (0.04 per battle, 1631 moves): first-turn moves 0, Protect 4, Curse with nothing to raise 0
+
+Per-battle results written to /private/tmp/claude-501/-Users-aryamantepal-Documents-pokemon-stockfish/37eb0caa-dac8-4fee-9f76-e889c91058e8/scratchpad/mcts-mistral-2.jsonl

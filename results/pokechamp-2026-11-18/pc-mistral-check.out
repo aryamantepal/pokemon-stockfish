@@ -1,0 +1,64 @@
+SearchBot-v1 lookahead simulator: ShowdownSimEngine
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13679 turn=7 species=wyrdeer move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13680 turn=6 species=coalossal move=stoneedge
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13681 turn=18 species=latios move=dracometeor
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13683 turn=2 species=girafarig move=thunderbolt
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13684 turn=14 species=zamazentacrowned move=bodypress
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13685 turn=2 species=zamazenta move=crunch
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13686 turn=1 species=zapdosgalar move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13687 turn=1 species=arboliva move=earthpower
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13688 turn=5 species=skeledirge move=torchsong
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13689 turn=7 species=magcargo move=lavaplume
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13690 turn=17 species=zarude move=knockoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13691 turn=11 species=alomomola move=scald
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13692 turn=5 species=dedenne move=superfang
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13693 turn=4 species=trevenant move=poltergeist
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13694 turn=3 species=malamar move=rest
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13695 turn=8 species=luxray move=throatchop
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13696 turn=2 species=oricoriopompom move=revelationdance
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13697 turn=6 species=braviary move=roost
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13698 turn=3 species=excadrill move=earthquake
+🚀 Initializing arena: Challenger 'results/pokechamp-2026-11-18/pc_mistral.py' vs Benchmark 'v1-search'
+🎮 Format: gen9randombattle | Engine: showdown | Matches: 20
+
+=======================================================
+🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD
+=======================================================
+╒════════════════════════════════╤════════════════════════════════════════════════╕
+│ Challenger                     │ PCvsMewtwo                                     │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Benchmark                      │ SearchBot-v1                                   │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Matches Played                 │ 20                                             │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Challenger Wins                │ 4                                              │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Benchmark Wins                 │ 16                                             │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Draws                          │ 0                                              │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Challenger Win Rate            │ 20.0%                                          │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Avg Turns per Match            │ 24.0                                           │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Avg Decision Latency           │ 3259.67 ms                                     │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Timeout Violations             │ 0                                              │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Forfeits                       │ 0                                              │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Illegal Actions / Agent Errors │ 0 / 0                                          │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ LLM fallback battles           │ 0                                              │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Agent exceptions (battles)     │ 0 (0)                                          │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Clean Win Rate                 │ 20.0% (4/20 battles, no fallback or exception) │
+╘════════════════════════════════╧════════════════════════════════════════════════╛
+=======================================================
+Tera: 20/20 battles, median turn 1, turns 1-2: 20 (100.0%)
+Tera turns: 1:15, 2:5
+Switching: 50 voluntary switches (2.50 per battle); stayed in and KO'd before moving: 63 (3.15 per battle, 13.12 per 100 turns, 480 turns)
+Failed repeats: 1 (0.05 per battle, 356 moves): first-turn moves 0, Protect 1, Curse with nothing to raise 0
+
+Per-battle results written to results/pokechamp-2026-11-18/pc-mistral-check.jsonl
