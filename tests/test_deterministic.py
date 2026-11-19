@@ -1,3 +1,5 @@
+import copy
+
 from pkmn_engine.action import Action
 from pkmn_engine.deterministic import DeterministicEngine, apply_residual, switch_out
 from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
@@ -218,3 +220,13 @@ def test_secondary_status_chance():
         eng.attack(create_combatant("A", speed=100), target, scald, None)
         burned += target.status == "brn"
     assert 0.27 < burned / 2000 < 0.33
+
+
+def test_ko_of_the_last_revealed_opponent_ends_the_battle_only_when_its_team_is_complete():
+    attacker, defender = create_combatant("Charizard", speed=120), create_combatant("Arcanine", speed=80, hp=1)
+    for team_size, winner in ((None, "p1"), (1, "p1"), (6, None)):
+        s1, s2 = build_test_state(copy.deepcopy(attacker), copy.deepcopy(defender))
+        s1.opponent_team_size = team_size
+        r = DeterministicEngine(seed=1).step(s1, s2, Action.create_move("flamethrower"), Action.create_move("flamethrower"))
+        assert r.state2.active_pokemon.is_fainted
+        assert r.winner == winner

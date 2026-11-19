@@ -54,7 +54,7 @@ class MyAgent(BaseAgent):
         return state.get_legal_actions()[0]
 ```
 
-- `BattleState` (`pkmn_engine/state.py`) is the agent's view: `active_pokemon`, `team`, `opponent_active`, `opponent_revealed_team`, `field` (weather, terrain, side conditions), `turn_number`, `force_switch`, `can_terastallize`, and `get_legal_actions()`.
+- `BattleState` (`pkmn_engine/state.py`) is the agent's view: `active_pokemon`, `team`, `opponent_active`, `opponent_revealed_team`, `opponent_team_size` (how many Pokémon the opponent brought; `None` when the revealed team is all of it), `field` (weather, terrain, side conditions), `turn_number`, `force_switch`, `can_terastallize`, and `get_legal_actions()`.
 - `Action` (`pkmn_engine/action.py`) is a move or a switch: `Action.create_move("earthquake", terastallize=False)`, `Action.create_switch("garchomp")`.
 - The same agent runs on the fast sim and on Showdown; `pkmn_engine.PokeEnvAgentAdapter` converts between `BattleState`/`Action` and poke-env.
 

@@ -80,6 +80,9 @@ class BattleState:
     field: BattleField
     can_terastallize: bool = False
     force_switch: bool = False
+    # How many Pokémon the opponent brought (Showdown's |teamsize|). None means
+    # opponent_revealed_team is its whole team, as in a hand-built position.
+    opponent_team_size: Optional[int] = None
     # Set when the legal options are known exactly (from a live Showdown request);
     # otherwise they are derived from the team and PP below. They only apply to the
     # position they were issued for (see ``_request_key``), so a copied-and-edited
@@ -156,6 +159,8 @@ class BattleState:
             opponent_side_conditions={_enum_id(k): v for k, v in battle.opponent_side_conditions.items()},
         )
 
+        team_size = getattr(battle, "_team_size", {}).get(getattr(battle, "opponent_role", None))
+
         can_tera = bool(getattr(battle, "can_tera", False))
         available: List[Action] = []
         for move in battle.available_moves:
@@ -175,6 +180,7 @@ class BattleState:
             field=field_state,
             can_terastallize=can_tera,
             force_switch=bool(battle.force_switch),
+            opponent_team_size=team_size if isinstance(team_size, int) else None,
             available_actions=available or None,
         )
         state.available_actions_key = state._request_key()

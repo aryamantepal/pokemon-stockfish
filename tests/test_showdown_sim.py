@@ -53,6 +53,24 @@ def test_hidden_opponent_set_is_sampled_and_ko_wins(engine):
     assert r.state2.active_pokemon.is_fainted and r.state1.opponent_active is r.state2.active_pokemon
 
 
+def test_ko_of_the_last_revealed_opponent_is_no_win_while_others_are_unseen(engine):
+    s1, s2 = views([mon("garchomp", ["earthquake", "swordsdance"], ability="roughskin")], [mon("tyranitar", ["stoneedge"], hp=1, item="unknown_item")])
+    s1.opponent_team_size = 6
+    r = engine.step(s1, s2, Action.create_move("earthquake"), Action.create_move("stoneedge"))
+    assert r.winner is None and r.state2.active_pokemon.is_fainted
+    assert r.state1.opponent_team_size == 6
+    # The next turn has no opponent Pokémon to play: still no winner
+    after = engine.step(r.state1, r.state2, Action.create_move("swordsdance"), Action.create_move("struggle"))
+    assert after.winner is None
+
+
+def test_a_complete_one_pokemon_team_still_loses_on_its_ko(engine):
+    s1, s2 = views([mon("garchomp", ["earthquake", "swordsdance"], ability="roughskin")], [mon("tyranitar", ["stoneedge"], hp=1, item="unknown_item")])
+    s1.opponent_team_size = 1
+    r = engine.step(s1, s2, Action.create_move("earthquake"), Action.create_move("stoneedge"))
+    assert r.winner == "p1"
+
+
 def test_forced_switch_is_a_switch_in_only(engine):
     s1, s2 = views([mon("garchomp", ["earthquake"], hp=0), mon("gholdengo", ["shadowball"])], [mon("tyranitar", ["stoneedge"])])
     s1.force_switch = True

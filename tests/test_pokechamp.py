@@ -242,3 +242,59 @@ def test_no_opponent_replies_scores_the_position_instead_of_a_sure_win():
     roles = search.Roles(propose=heuristic.propose, predict=lambda opp_state: [], evaluate=lambda s, o: 0.4)
     state = lethal_position()
     assert search.search(engine, state, search.opponent_view(state), 1, roles) == 0.4
+
+
+# --- The last revealed opponent is not always the last one (#124) -------------
+
+
+def early_ko_position(team_size):
+    """``lethal_position``, but the opponent has shown only Alakazam out of ``team_size``."""
+    state = lethal_position()
+    state.opponent_team_size = team_size
+    return state
+
+
+def scored_leaves(position, depth, engine):
+    """Every value the root saw, and the opponent's living revealed Pokémon in each scored leaf."""
+    leaves = []
+
+    def evaluate(messages):
+        leaves.append(messages[-1]["content"])
+        return "50"
+
+    def reply(messages):
+        ask = messages[-1]["content"].lower()
+        if "most likely to choose" in ask:
+            return "psychic"
+        if "probability" in ask or "score" in ask:
+            return evaluate(messages)
+        return "shadowball\ntackle"
+
+    llm = FakeLLM(reply)
+    roles = search.llm_roles(llm)
+    values = search._action_values(engine, position, search.opponent_view(position), depth, roles)
+    return dict((search.describe_action(a), v) for a, v in values), leaves
+
+
+def test_a_ko_with_hidden_teammates_left_is_scored_not_a_win():
+    values, leaves = scored_leaves(early_ko_position(6), 1, DeterministicEngine(seed=42))
+    assert all(0 <= v <= 1 for v in values.values()), values
+    assert len(leaves) == 2  # the Shadow Ball KO is a leaf like the Tackle one
+    assert any("Opponent active: Alakazam (psychic) 0/200" in leaf for leaf in leaves)
+
+
+def test_the_final_ko_of_a_complete_team_is_still_a_win():
+    for team_size in (None, 1):
+        values, _ = scored_leaves(early_ko_position(team_size), 1, DeterministicEngine(seed=42))
+        assert values["move:shadowball"] > 1000
+
+
+def test_search_goes_on_after_the_last_revealed_opponent_faints():
+    values, leaves = scored_leaves(early_ko_position(6), 2, DeterministicEngine(seed=42))
+    assert all(0 <= v <= 1 for v in values.values()), values
+    assert any("Opponent active: Alakazam (psychic) 0/200" in leaf for leaf in leaves)
+
+
+def test_describe_counts_the_opponents_not_seen_yet():
+    assert "Opponent Pokémon not seen yet: 5" in prompts.describe(early_ko_position(6))
+    assert "not seen yet" not in prompts.describe(lethal_position())
