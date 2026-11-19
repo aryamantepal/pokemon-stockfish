@@ -179,7 +179,43 @@ def test_placeholder_moves_read_as_unrevealed_attacks():
 
 def test_evaluate_prompt_anchors_the_scale():
     text = prompts.evaluate_prompt(lethal_position())[1]["content"]
-    assert "0.5: even" in text and "Reply only with the number" in text
+    assert "from 1 to 100" in text and "Start at 50" in text and "Reply only with the number" in text
+
+
+def test_parse_score_reads_the_1_to_100_scale():
+    assert prompts.parse_score("73") == pytest.approx(0.73)
+    assert prompts.parse_score("0.4") == pytest.approx(0.4)
+    assert prompts.parse_score("150") == 1.0
+
+
+def tera_position():
+    state = lethal_position()
+    state.can_terastallize = True
+    return state
+
+
+def test_a_bare_move_name_is_the_plain_move_even_when_tera_is_available():
+    actions = prompts.parse_actions("shadowball\ntackle", tera_position())
+    assert [(a.choice, a.terastallize) for a in actions] == [("shadowball", False), ("tackle", False)]
+
+
+def test_a_move_followed_by_tera_terastallizes():
+    actions = prompts.parse_actions("1. shadowball tera\n2. shadowball", tera_position())
+    assert [(a.choice, a.terastallize) for a in actions] == [("shadowball", True), ("shadowball", False)]
+
+
+def test_propose_prompt_explains_how_to_terastallize():
+    text = prompts.propose_prompt(tera_position())[1]["content"]
+    assert "'tera' after it" in text
+    assert "'tera' after it" not in prompts.propose_prompt(lethal_position())[1]["content"]
+
+
+def test_describe_gives_damage_calc_and_speed_both_ways():
+    text = prompts.describe(lethal_position())
+    assert "Damage calc, your Gengar vs Alakazam: shadowball: about" in text
+    assert "1 turn to KO" in text  # Shadow Ball KOs the 180 HP Alakazam
+    assert "Damage calc, their Alakazam vs your Gengar: psychic:" in text
+    assert "Speed: you move first." in text
 
 
 def test_a_forced_switch_costs_one_llm_call():
