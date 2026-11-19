@@ -197,7 +197,8 @@ def parse_actions(text: str, state: BattleState) -> List[Action]:
         found = by_name.get(line) or _first_named(line, by_name)
         if found is not None and found.is_move:
             name = _normalize(found.choice)
-            if TERA_WORD in line.replace(name, "", 1) and name in tera:
+            # Only "<move> tera" as the whole line: "shadowball (no tera)" must not spend it.
+            if name in tera and line.endswith(name + TERA_WORD):
                 found = tera[name]
         if found not in res and found is not None:
             res.append(found)
@@ -213,11 +214,12 @@ def _first_named(line: str, by_name: dict) -> Action | None:
 
 
 def parse_score(text: str) -> float:
-    """The reply's score as a win probability from 0 to 1. Scores above 1 are read on the 1-100 scale."""
+    """The reply's score as a win probability from 0 to 1. The prompt asks for 1-100, so a whole 1 or more
+    is a percent; a fraction below 1 is read as a probability."""
     match = re.search(r'-?\d*\.?\d+', text)
     if match is None:
         return 0.5
     score = float(match.group())
-    if score > 1:
+    if score >= 1:
         score /= 100
     return min(max(score, 0.0), 1.0)

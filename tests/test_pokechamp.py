@@ -186,6 +186,7 @@ def test_parse_score_reads_the_1_to_100_scale():
     assert prompts.parse_score("73") == pytest.approx(0.73)
     assert prompts.parse_score("0.4") == pytest.approx(0.4)
     assert prompts.parse_score("150") == 1.0
+    assert prompts.parse_score("1") == pytest.approx(0.01)  # the bottom of 1-100, not a sure win
 
 
 def tera_position():
@@ -202,6 +203,11 @@ def test_a_bare_move_name_is_the_plain_move_even_when_tera_is_available():
 def test_a_move_followed_by_tera_terastallizes():
     actions = prompts.parse_actions("1. shadowball tera\n2. shadowball", tera_position())
     assert [(a.choice, a.terastallize) for a in actions] == [("shadowball", True), ("shadowball", False)]
+
+
+def test_tera_mentioned_in_passing_does_not_terastallize():
+    actions = prompts.parse_actions("shadowball (no tera)\ntackle, saving tera", tera_position())
+    assert [(a.choice, a.terastallize) for a in actions] == [("shadowball", False), ("tackle", False)]
 
 
 def test_propose_prompt_explains_how_to_terastallize():
