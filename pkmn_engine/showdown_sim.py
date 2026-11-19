@@ -36,7 +36,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from pkmn_engine.action import Action
-from pkmn_engine.deterministic import StepResult, battle_winner
+from pkmn_engine.deterministic import StepResult, battle_winner, link_views
 from pkmn_engine.state import BattleField, BattleState, PokemonState
 
 SHOWDOWN_DIR = Path(os.environ.get("SHOWDOWN_DIR", Path(__file__).resolve().parent.parent / ".showdown"))
@@ -162,7 +162,7 @@ class ShowdownSimEngine:
             sides = r["sides"]
             _apply(st1, sides[0], BattleField(r["weather"], r["terrain"], sides[0]["conditions"], sides[1]["conditions"]))
             _apply(st2, sides[1], BattleField(r["weather"], r["terrain"], sides[1]["conditions"], sides[0]["conditions"]))
-            st1.opponent_active, st2.opponent_active = st2.active_pokemon, st1.active_pokemon
+            link_views(st1, st2)
             st1.turn_number = st2.turn_number = max(s1.turn_number, s2.turn_number) + 1
             # Showdown ends the battle once a side's listed team is gone, but that side may have Pokémon we haven't seen
             winner = battle_winner(st1, st2) if r["winner"] else None

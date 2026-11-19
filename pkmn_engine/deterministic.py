@@ -52,6 +52,19 @@ def switch_out(mon: Optional[PokemonState]) -> None:
         mon.status_turns = 0
 
 
+def link_views(st1: BattleState, st2: BattleState) -> None:
+    """Points each stepped view's opponent active and revealed roster at the other view's post-turn
+    Pokémon, so the two agree on HP, status and boosts. A roster keeps to the species it held before
+    the turn, plus the opponent's active (a switch-in shows itself)."""
+    for view, other in ((st1, st2), (st2, st1)):
+        after = {p.species: p for p in other.team}
+        known = view.opponent_revealed_team or [p for p in (view.opponent_active,) if p is not None]
+        roster = [after.get(p.species, p) for p in known]
+        if other.active_pokemon is not None and all(p is not other.active_pokemon for p in roster):
+            roster.append(other.active_pokemon)
+        view.opponent_active, view.opponent_revealed_team = other.active_pokemon, roster
+
+
 @dataclass
 class StepResult:
     state1: BattleState
@@ -130,8 +143,7 @@ class DeterministicEngine:
                     switch_out(st.active_pokemon)
                     st.active_pokemon = target
                     st.force_switch = False
-        st1.opponent_active = st2.active_pokemon
-        st2.opponent_active = st1.active_pokemon
+        link_views(st1, st2)  # the turn below changes both views' Pokémon in place
 
         p1_mon, p2_mon = st1.active_pokemon, st2.active_pokemon
         if p1_mon and p2_mon and not p1_mon.is_fainted and not p2_mon.is_fainted:
