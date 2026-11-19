@@ -59,6 +59,21 @@ class StepResult:
     winner: Optional[str] = None  # "p1", "p2" or "draw" once the battle is over
 
 
+def _has_pokemon_left(side: BattleState, team_size: Optional[int]) -> bool:
+    return any(not p.is_fainted for p in side.team) or (team_size or 0) > len(side.team)
+
+
+def battle_winner(s1: BattleState, s2: BattleState) -> Optional[str]:
+    """``"p1"``, ``"p2"`` or ``"draw"`` once a side has no Pokémon left, else None. Pokémon a side
+    hasn't shown yet (its opponent's ``opponent_team_size`` beyond those it lists) are still
+    standing, so knocking out the last revealed one doesn't end the battle."""
+    p1 = _has_pokemon_left(s1, s2.opponent_team_size)
+    p2 = _has_pokemon_left(s2, s1.opponent_team_size)
+    if p1 and p2:
+        return None
+    return "p1" if p1 else "p2" if p2 else "draw"
+
+
 class DeterministicEngine:
     """Pure, deterministic state transition engine driven by a seeded PRNG."""
 
@@ -140,9 +155,4 @@ class DeterministicEngine:
                 if apply_residual(st.active_pokemon) and st.active_pokemon.is_fainted:
                     st.force_switch = True
 
-        p1_alive = any(not p.is_fainted for p in st1.team)
-        p2_alive = any(not p.is_fainted for p in st2.team)
-        winner = None
-        if not (p1_alive and p2_alive):
-            winner = "p1" if p1_alive else "p2" if p2_alive else "draw"
-        return StepResult(state1=st1, state2=st2, winner=winner)
+        return StepResult(state1=st1, state2=st2, winner=battle_winner(st1, st2))

@@ -149,6 +149,7 @@ class BattleSimulator:
                 team=teams[pid],
                 opponent_active=opp,
                 opponent_revealed_team=[p for p in teams[3 - pid] if p.species == opp.species],
+                opponent_team_size=len(teams[3 - pid]),
                 field=fields[pid],
                 can_terastallize=not force_switch and not tera_used[pid],
                 force_switch=force_switch,

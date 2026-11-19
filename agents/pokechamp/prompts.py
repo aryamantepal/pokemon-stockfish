@@ -102,6 +102,9 @@ def describe(state: BattleState) -> str:
                             state.field.side_conditions, "Moves")
     lines += _describe_side("Opponent", state.opponent_active, state.opponent_revealed_team,
                             state.field.opponent_side_conditions, "Known moves")
+    unseen = (state.opponent_team_size or 0) - len(state.opponent_revealed_team)
+    if unseen > 0:
+        lines.append(f"Opponent Pokémon not seen yet: {unseen}")
     if state.field.weather:
         lines.append(f"Weather: {state.field.weather}")
     if state.field.terrain:

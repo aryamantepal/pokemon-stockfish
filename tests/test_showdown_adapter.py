@@ -297,3 +297,8 @@ def test_showdown_integration_heuristic_vs_random():
     assert stats.challenger_wins + stats.benchmark_wins + stats.draws == 2
     assert stats.challenger_forfeits == stats.stalled_battles == 0
     assert stats.challenger_invalid_actions == stats.benchmark_invalid_actions == 0
+
+
+def test_from_poke_env_carries_the_opponent_team_size():
+    assert BattleState.from_poke_env(fake_battle(_team_size={"p1": 6, "p2": 6}, opponent_role="p2")).opponent_team_size == 6
+    assert BattleState.from_poke_env(fake_battle()).opponent_team_size is None

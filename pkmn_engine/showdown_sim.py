@@ -14,7 +14,9 @@ using the checkout from ``scripts/setup_showdown.sh``. Each step builds a fresh
   preferring sets that contain the moves already revealed.
 - Lost: volatiles (Substitute, Choice lock, Encore, confusion, Leech Seed...), turns left
   on weather, terrain and screens, unrevealed
-  opponent bench Pokémon (a side's team is only what its view lists).
+  opponent bench Pokémon (a side's team is only what its view lists). Their number is
+  kept: a side whose listed Pokémon have all fainted but which has some we haven't seen
+  (``opponent_team_size``) has not lost, so the step reports no winner.
 
 A forced switch is played as a switch-in only, with no turn. A mid-turn switch (U-turn,
 Eject Button) takes Showdown's default replacement so the turn can finish.
@@ -34,7 +36,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from pkmn_engine.action import Action
-from pkmn_engine.deterministic import StepResult
+from pkmn_engine.deterministic import StepResult, battle_winner
 from pkmn_engine.state import BattleField, BattleState, PokemonState
 
 SHOWDOWN_DIR = Path(os.environ.get("SHOWDOWN_DIR", Path(__file__).resolve().parent.parent / ".showdown"))
@@ -162,7 +164,9 @@ class ShowdownSimEngine:
             _apply(st2, sides[1], BattleField(r["weather"], r["terrain"], sides[1]["conditions"], sides[0]["conditions"]))
             st1.opponent_active, st2.opponent_active = st2.active_pokemon, st1.active_pokemon
             st1.turn_number = st2.turn_number = max(s1.turn_number, s2.turn_number) + 1
-            results.append(ShowdownStepResult(state1=st1, state2=st2, winner=r["winner"], first=r["first"]))
+            # Showdown ends the battle once a side's listed team is gone, but that side may have Pokémon we haven't seen
+            winner = battle_winner(st1, st2) if r["winner"] else None
+            results.append(ShowdownStepResult(state1=st1, state2=st2, winner=winner, first=r["first"]))
         return results
 
     @property
