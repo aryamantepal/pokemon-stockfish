@@ -10,7 +10,7 @@ from tests.test_pokechamp import lethal_position
 
 def reply(messages):
     text = messages[-1]["content"]
-    return "0.5" if "probability that" in text else "1. shadowball\n2. tackle\n3. psychic"
+    return "0.5" if "from 1 to 100" in text else "1. shadowball\n2. tackle\n3. psychic"
 
 
 def run(llm=None, seed=0, **kwargs):

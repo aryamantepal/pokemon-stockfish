@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import math
 import re
 from typing import List
 
 from pkmn_engine.action import Action
+from pkmn_engine.damage_calc import calculate_damage, effective_speed
 from pkmn_engine.state import BattleState, MoveInfo, PokemonState
 
 SYSTEM = (
@@ -63,6 +65,34 @@ def _describe_side(label: str, active: PokemonState | None, team: List[PokemonSt
     return lines
 
 
+def _damage_line(attacker: PokemonState, defender: PokemonState, move: MoveInfo, weather) -> str:
+    """One move's expected damage to ``defender`` (accuracy included) and the hits it takes to KO."""
+    damage = calculate_damage(attacker, defender, move, weather) * move.accuracy
+    name = move.id if _is_guess(move.id) else move.name
+    if damage <= 0:
+        return f"{name}: no damage"
+    turns = math.ceil(defender.current_hp / damage)
+    return f"{name}: about {100 * damage / defender.max_hp:.0f}% per hit, {turns} turn{'s' if turns > 1 else ''} to KO"
+
+
+def damage_hints(state: BattleState) -> List[str]:
+    """The damage calculator's view of the two actives, as PokeChamp grounds its LLM: each move's
+    expected damage and turns to KO both ways, and who moves first."""
+    me, opp = state.active_pokemon, state.opponent_active
+    if me is None or opp is None or me.is_fainted or opp.is_fainted:
+        return []
+    weather = state.field.weather
+    lines = [f"Damage calc, your {me.species} vs {opp.species}: "
+             + "; ".join(_damage_line(me, opp, m, weather) for m in me.moves)]
+    if opp.moves:
+        lines.append(f"Damage calc, their {opp.species} vs your {me.species}: "
+                     + "; ".join(_damage_line(opp, me, m, weather) for m in opp.moves))
+    mine, theirs = effective_speed(me), effective_speed(opp)
+    lines.append("Speed: " + ("you move first." if mine > theirs else "they move first." if theirs > mine
+                              else "speed tie."))
+    return lines
+
+
 def describe(state: BattleState) -> str:
     """The battle as text: actives, HP, status, boosts, field, revealed opponent team, damage/KO hints."""
     lines = [f"Turn {state.turn_number}"]
@@ -77,10 +107,12 @@ def describe(state: BattleState) -> str:
     if state.field.terrain:
         lines.append(f"Terrain: {state.field.terrain}")
     if state.can_terastallize:
-        lines.append("You can still Terastallize.")
+        lines.append("You can still Terastallize (once per battle).")
+    lines += damage_hints(state)
     return "\n".join(lines)
 
 
+TERA_WORD = "tera"
 TOP_N = 3  # actions asked for per propose/predict call: the a and r in (a·r)^d
 
 
@@ -99,6 +131,9 @@ def _legal_actions_text(state: BattleState) -> str:
         ))
     if switches:
         lines.append("Switches: " + ", ".join(switches))
+    if state.can_terastallize and any(a.terastallize for a in state.get_legal_actions()):
+        lines.append(f"To Terastallize with a move, write {TERA_WORD!r} after it, e.g. \"{moves[0]} {TERA_WORD}\". "
+                     "You can do it only once per battle, so save it for when it wins or saves a key fight.")
     return "\n".join(lines)
 
 
@@ -132,12 +167,12 @@ def predict_prompt(state: BattleState) -> List[dict]:
 def evaluate_prompt(state: BattleState) -> List[dict]:
     """Messages asking for a position score."""
     ask = (
-        "Estimate the probability that Your side wins, as a number from 0 to 1. Use the whole scale:\n"
-        "- 0.5: even. Both sides have about the same Pokémon left, with similar HP and threats.\n"
-        "- 0.65 or 0.35: one side is ahead by about one healthy Pokémon, or a clear matchup edge.\n"
-        "- 0.85 or 0.15: one side is well ahead: two or more Pokémon up, or the other side can't stop a sweep.\n"
-        "- Above 0.95 or below 0.05: only when the battle is all but over.\n"
-        "Count the Pokémon and HP each side has left before you answer. Reply only with the number."
+        "Score how likely Your side is to win, from 1 to 100. Start at 50 (even) and move it for each edge:\n"
+        "- Pokémon left and their HP on each side.\n"
+        "- The damage calc above: who KOs the other's active first, counting who moves first.\n"
+        "- Threats on the bench, status, boosts and hazards.\n"
+        "About 65 or 35 is one healthy Pokémon ahead; 85 or 15 is a sweep the other side can't stop. "
+        "Use exact numbers such as 57 or 71, not only round ones. Reply only with the number."
     )
     return _messages(state, ask)
 
@@ -149,13 +184,22 @@ def _normalize(name: str) -> str:
 def parse_actions(text: str, state: BattleState) -> List[Action]:
     """Legal actions named in the reply, in order. Drop anything not in ``state.get_legal_actions()``."""
     actions = state.get_legal_actions()
-    by_name = {}
+    by_name, tera = {}, {}
     for action in actions:
-        by_name[_normalize(action.choice)] = action
+        name = _normalize(action.choice)
+        if action.terastallize:
+            tera[name] = action
+        else:  # a Tera move shares its name with the plain one: a bare name means the plain move
+            by_name[name] = action
     res = []
     for line in text.splitlines():
         line = _normalize(re.sub(r"^\s*\d+[.)]\s*", "", line))
         found = by_name.get(line) or _first_named(line, by_name)
+        if found is not None and found.is_move:
+            name = _normalize(found.choice)
+            # Only "<move> tera" as the whole line: "shadowball (no tera)" must not spend it.
+            if name in tera and line.endswith(name + TERA_WORD):
+                found = tera[name]
         if found not in res and found is not None:
             res.append(found)
     return res
@@ -170,8 +214,12 @@ def _first_named(line: str, by_name: dict) -> Action | None:
 
 
 def parse_score(text: str) -> float:
+    """The reply's score as a win probability from 0 to 1. The prompt asks for 1-100, so a whole 1 or more
+    is a percent; a fraction below 1 is read as a probability."""
     match = re.search(r'-?\d*\.?\d+', text)
     if match is None:
         return 0.5
     score = float(match.group())
+    if score >= 1:
+        score /= 100
     return min(max(score, 0.0), 1.0)

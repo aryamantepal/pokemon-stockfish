@@ -46,7 +46,7 @@ def scripted_transport(fail=False):
     def transport(url, headers, payload, timeout):
         if fail:
             raise llm.LLMError("HTTP 400: no")
-        text = "0.6" if "Estimate the probability" in payload["messages"][-1]["content"] else ""
+        text = "0.6" if "from 1 to 100" in payload["messages"][-1]["content"] else ""
         return {"choices": [{"message": {"content": text}}], "usage": {"prompt_tokens": 100, "completion_tokens": 10}}
     return transport
 
@@ -155,7 +155,7 @@ def sample_state(turn=3):
 
 
 def test_pokechamp_logs_a_decision_with_candidate_values():
-    fake = FakeLLM(lambda messages: "0.5" if "Estimate the probability" in messages[-1]["content"] else "")
+    fake = FakeLLM(lambda messages: "0.5" if "from 1 to 100" in messages[-1]["content"] else "")
     agent = PokeChampAgent(llm=fake)
     agent._engine = DeterministicEngine(seed=1)
     agent.reset("b1")
