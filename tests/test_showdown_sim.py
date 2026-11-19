@@ -233,3 +233,48 @@ def test_a_boost_at_plus_six_stays_there(engine):
     s1.active_pokemon.boosts.update(atk=6, **{"def": 6}, spe=-6)
     r = engine.step(s1, s2, Action.create_move("curse"), Action.create_move("recover"))
     assert (r.state1.active_pokemon.boosts["atk"], r.state1.active_pokemon.boosts["def"], r.state1.active_pokemon.boosts["spe"]) == (6, 6, -6)
+
+
+def _pp(state: BattleState) -> dict:
+    return {m.id: m.current_pp for m in state.active_pokemon.moves}
+
+
+def test_a_rejected_choice_is_reported_not_silent(engine):
+    # "guessrock" is SearchBot's fast-sim stand-in. Even listed in the view it is no Showdown move, so
+    # Showdown plays its default instead
+    s1, s2 = views([mon("garchomp", ["swordsdance"], ability="roughskin")], [mon("tyranitar", ["stoneedge", "guessrock"], item="unknown_item")])
+    guessed, real = engine.step_many(s1, s2, [
+        (Action.create_move("swordsdance"), Action.create_move("guessrock")),
+        (Action.create_move("swordsdance"), Action.create_move("stoneedge")),
+    ])
+    assert guessed.defaulted == (False, True)
+    assert real.defaulted == (False, False)
+    past_the_set = engine.step(s1, s2, Action.create_move("swordsdance"), Action.create_move("unrevealed4"))
+    assert past_the_set.defaulted == (False, True)  # one real move is listed, so the set has three more
+
+
+def test_a_revealed_move_with_unknown_pp_is_played(engine):
+    s1, s2 = views([mon("garchomp", ["swordsdance"], ability="roughskin")], [mon("tyranitar", ["stoneedge"], item="unknown_item")])
+    s2.active_pokemon.moves[0].current_pp = None  # as poke-env reports some opponent moves
+    r = engine.step(s1, s2, Action.create_move("swordsdance"), Action.create_move("stoneedge"))
+    assert r.defaulted == (False, False)
+    assert _pp(r.state2)["stoneedge"] == 7  # Stone Edge has 8 PP with PP Ups; one was spent
+
+
+def test_a_sampled_set_is_the_set_step_plays(engine):
+    # Many draws, so sets with status moves and with Assault Vest (which forbids them) both turn up
+    for _ in range(25):
+        s1, s2 = views([mon("garchomp", ["swordsdance"], ability="roughskin")], [mon("tyranitar", ["stoneedge"], item="unknown_item")])
+        [drawn] = engine.sample_sets(s2.team)
+        assert len(drawn.moves) == 3 and all(m.sampled and m.current_pp == m.max_pp for m in drawn.moves)
+        assert "stoneedge" not in {m.id for m in drawn.moves}
+        s2.active_pokemon.moves += drawn.moves
+        s2.active_pokemon.moves[0].current_pp = 8  # Stone Edge's full PP
+        s2.active_pokemon.item = drawn.item
+        before = _pp(s2)
+        for m in s2.active_pokemon.moves:
+            r = engine.step(s1, s2, Action.create_move("swordsdance"), Action.create_move(m.id))
+            assert r.defaulted == (False, False), (m.id, drawn.item)
+            after = _pp(r.state2)
+            assert after[m.id] == before[m.id] - 1, m.id  # the chosen move is the one that spent PP
+            assert all(after[k] == before[k] for k in before if k != m.id), m.id

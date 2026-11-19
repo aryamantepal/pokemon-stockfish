@@ -127,7 +127,7 @@ def mcts(
 ) -> Action:
     """Pick our action for ``state``. Raises ``LLMError`` like the other PokeChamp roles."""
     rng = random.Random(seed)
-    opp_state = opponent_view(state)
+    opp_state = opponent_view(state, engine)
     ours_list = candidate_actions(llm, state)
     theirs_list = opponent_actions(llm, opp_state)
     us = Side(ours_list, rank_priors(len(ours_list)))

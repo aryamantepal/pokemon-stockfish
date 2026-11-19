@@ -20,6 +20,10 @@ using the checkout from ``scripts/setup_showdown.sh``. Each step builds a fresh
 
 A forced switch is played as a switch-in only, with no turn. A mid-turn switch (U-turn,
 Eject Button) takes Showdown's default replacement so the turn can finish.
+
+A choice Showdown rejects (a move the Pokémon doesn't have, such as SearchBot's ``guessfire``
+stand-ins, or an ``unrevealedK`` past the sampled set) is replaced by Showdown's default choice.
+``ShowdownStepResult.defaulted`` says which sides that happened to.
 """
 
 from __future__ import annotations
@@ -37,7 +41,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from pkmn_engine.action import Action
 from pkmn_engine.deterministic import StepResult, battle_winner, link_views
-from pkmn_engine.state import BattleField, BattleState, PokemonState
+from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
 
 SHOWDOWN_DIR = Path(os.environ.get("SHOWDOWN_DIR", Path(__file__).resolve().parent.parent / ".showdown"))
 HELPER = Path(__file__).with_name("showdown_sim.js")
@@ -51,6 +55,13 @@ def available() -> bool:
 @dataclass
 class ShowdownStepResult(StepResult):
     first: Optional[str] = None  # "p1" or "p2", the side that moved (or couldn't) first
+    defaulted: Tuple[bool, bool] = (False, False)  # per side: its choice was rejected and Showdown's default played
+
+
+@dataclass
+class SampledSet:
+    moves: List[MoveInfo]  # the moves the Pokémon's view doesn't list
+    item: str  # "" for none
 
 
 def _mon(mon: PokemonState) -> Dict[str, Any]:
@@ -110,7 +121,8 @@ class ShowdownSimEngine:
     """Seeded turn transitions on Showdown's simulator. Close it (or use ``with``) to stop Node.
 
     A move choice ``unrevealedK`` (K = 1..4) plays the Kth move of the active's sampled set that
-    the view doesn't list, so a searcher can reply with moves it hasn't seen.
+    the view doesn't list, so a searcher can reply with moves it hasn't seen. ``sample_sets``
+    names such moves instead, so a searcher can show them and choose them by name.
     """
 
     fills_hidden_info = True  # samples unknown sets itself: callers needn't guess moves
@@ -140,21 +152,14 @@ class ShowdownSimEngine:
             # A side has no Pokémon left that we know of (its next one is unrevealed): no turn to play
             return [ShowdownStepResult(state1=copy.deepcopy(s1), state2=copy.deepcopy(s2), winner=None) for _ in pairs]
         field = s1.field
-        request = {
+        reply = self._send({
             "seed": self.rng.getrandbits(31) if seed is None else seed & 0x7fffffff,
             "field": {"weather": field.weather, "terrain": field.terrain},
             "sides": [_side(s1, field.side_conditions), _side(s2, field.opponent_side_conditions)],
             "pairs": [[_choice(s1, a1), _choice(s2, a2)] for a1, a2 in pairs],
-        }
-        with self._lock:
-            try:
-                self.proc.stdin.write(json.dumps(request) + "\n")
-                self.proc.stdin.flush()
-                reply = json.loads(self.proc.stdout.readline() or '{"error": "the Showdown sim process exited"}')
-            except (OSError, ValueError) as e:  # a dead process (broken pipe) or a garbled reply
-                raise RuntimeError(f"the Showdown sim process failed: {e!r}") from e
-        if "error" in reply or len(reply.get("results", ())) != len(pairs):
-            raise RuntimeError(reply.get("error", "the Showdown sim returned the wrong number of results"))
+        })
+        if len(reply.get("results", ())) != len(pairs):
+            raise RuntimeError("the Showdown sim returned the wrong number of results")
 
         results = []
         for r in reply["results"]:
@@ -166,8 +171,36 @@ class ShowdownSimEngine:
             st1.turn_number = st2.turn_number = max(s1.turn_number, s2.turn_number) + 1
             # Showdown ends the battle once a side's listed team is gone, but that side may have Pokémon we haven't seen
             winner = battle_winner(st1, st2) if r["winner"] else None
-            results.append(ShowdownStepResult(state1=st1, state2=st2, winner=winner, first=r["first"]))
+            results.append(ShowdownStepResult(state1=st1, state2=st2, winner=winner, first=r["first"],
+                                              defaulted=tuple(r["defaulted"])))
         return results
+
+    def sample_sets(self, mons: Sequence[PokemonState]) -> List[SampledSet]:
+        """For each Pokémon, one gen9 random-battle set sampled the way ``step`` samples one
+        (preferring sets with the listed moves). ``moves`` are the ones it doesn't list, with
+        ``sampled=True`` and full PP. Write them and the item into a view and ``step`` plays this
+        set: its move choices are exactly these moves, and an item such as Assault Vest, which
+        forbids status moves, can't change between steps."""
+        reply = self._send({"seed": self.rng.getrandbits(31), "sample": [_mon(m) for m in mons]})
+        if len(reply.get("sets", ())) != len(mons):
+            raise RuntimeError("the Showdown sim returned the wrong number of sampled sets")
+        return [SampledSet([MoveInfo(
+            id=m["id"], name=m["name"], type=m["type"], base_power=m["basePower"], accuracy=m["accuracy"],
+            category=m["category"], current_pp=m["pp"], max_pp=m["pp"], priority=m["priority"],
+            status=m["status"], status_chance=m["statusChance"], sampled=True,
+        ) for m in s["moves"]], s["item"]) for s in reply["sets"]]
+
+    def _send(self, request: Dict[str, Any]) -> Dict[str, Any]:
+        with self._lock:
+            try:
+                self.proc.stdin.write(json.dumps(request) + "\n")
+                self.proc.stdin.flush()
+                reply = json.loads(self.proc.stdout.readline() or '{"error": "the Showdown sim process exited"}')
+            except (OSError, ValueError) as e:  # a dead process (broken pipe) or a garbled reply
+                raise RuntimeError(f"the Showdown sim process failed: {e!r}") from e
+        if "error" in reply:
+            raise RuntimeError(reply["error"])
+        return reply
 
     @property
     def alive(self) -> bool:

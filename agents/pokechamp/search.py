@@ -128,9 +128,23 @@ def llm_roles(llm: LLMClient) -> Roles:
     )
 
 
-def opponent_view(state: BattleState) -> BattleState:
-    """The battle from the opponent's side, with guessed attacks for moves it hasn't shown."""
-    return SearchBot()._opponent_view(state)
+def opponent_view(state: BattleState, engine: Optional[Engine] = None) -> BattleState:
+    """The battle from the opponent's side, with moves filled in for the ones it hasn't shown.
+
+    The filler has to be something ``engine`` can play. Showdown's simulator rejects SearchBot's
+    ``guessTYPE`` stand-ins, so on an engine with ``sample_sets`` each revealed opponent gets the
+    rest of one sampled random-battle set: real moves marked ``sampled``, and the set's item if
+    its own is unknown, so every step plays the same set. Otherwise, as on the fast sim, it gets
+    the guessed STAB attacks."""
+    sample = getattr(engine, "sample_sets", None)
+    if sample is None:
+        return SearchBot()._opponent_view(state)
+    opp = SearchBot()._opponent_view(state, guess=False)
+    for mon, drawn in zip(opp.team, sample(opp.team)):
+        mon.moves.extend(drawn.moves)
+        if mon.item == "unknown_item":
+            mon.item, mon.item_sampled = drawn.item, True
+    return opp
 
 
 # --- The LLM's three roles --------------------------------------------------
@@ -249,10 +263,10 @@ def search(engine: Engine, state: BattleState, opp_state: BattleState, depth: in
 
 
 def minimax(state: BattleState, depth: int, roles: Roles, engine: Engine, reduce: Reduce = min) -> Action:
-    """The root: build ``opponent_view(state)``, then return the proposed action with the best value.
+    """The root: build ``opponent_view(state, engine)``, then return the proposed action with the best value.
 
     The root is ``search``'s top layer, except it remembers which action produced the best value.
     On a tie, the action proposed first wins."""
     assert depth >= 1, "minimax needs at least one turn of lookahead"
-    values = _action_values(engine, state, opponent_view(state), depth, roles, reduce)
+    values = _action_values(engine, state, opponent_view(state, engine), depth, roles, reduce)
     return max(values, key=lambda pair: pair[1])[0]

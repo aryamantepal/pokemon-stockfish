@@ -6,6 +6,7 @@
 // Reads one JSON request per line on stdin and writes one JSON reply per line:
 //   {seed, field, sides: [side, side], pairs: [[choice1, choice2], ...]}
 //   -> {results: [result, ...]}   (one per pair, each played from a fresh Battle)
+//   {seed, sample: [mon, ...]} -> {sets: [{moves, item}, ...]}   (one sampled set per mon: the moves it doesn't list, and its item)
 // A side is {team: [mon, ...], active, canTera, forceSwitch, conditions}; see showdown_sim.py.
 const path = require('path');
 const readline = require('readline');
@@ -32,8 +33,10 @@ function sampleSet(species) {
 
 // A full set for one of our mons: what the observation knows, the rest sampled from
 // gen9 random-battle sets, preferring sets that contain the moves already revealed.
+// A move id Showdown doesn't know (such as SearchBot's `guessrock`) gets no slot: Showdown
+// would otherwise accept it as a choice and play a move that does nothing.
 function completeSet(mon) {
-	const known = mon.moves.map(m => m.id);
+	const known = mon.moves.map(m => m.id).filter(id => generator.dex.moves.get(id).exists);
 	let best = null, bestHits = -1;
 	// Up to 16 samples while moves, item or ability are unknown; one for a missing Tera type
 	const tries = known.length < 4 || !mon.ability || mon.item === null ? 16 : mon.teraType ? 0 : 1;
@@ -52,6 +55,17 @@ function completeSet(mon) {
 		item: mon.item ?? best?.item ?? '',
 		teraType: generator.dex.types.get(mon.teraType || best?.teraType || species.types[0]).name, // views use lowercase
 		evs: {hp: 84, atk: 84, def: 84, spa: 84, spd: 84, spe: 84}, ivs: {hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31},
+	};
+}
+
+function moveData(id) {
+	const m = generator.dex.moves.get(id);
+	const status = m.status || m.secondary?.status || null;
+	return {
+		id: m.id, name: m.name, type: m.type.toLowerCase(), basePower: m.basePower,
+		accuracy: m.accuracy === true ? 1 : m.accuracy / 100, category: m.category.toLowerCase(),
+		pp: m.noPPBoosts ? m.pp : Math.floor(m.pp * 8 / 5), priority: m.priority,
+		status, statusChance: m.status || !status ? 1 : m.secondary.chance / 100,
 	};
 }
 
@@ -92,7 +106,7 @@ function patch(battle, p, mon, isActive) {
 	}
 	for (const slot of p.moveSlots) {
 		const m = mon.moves.find(x => x.id === slot.id);
-		if (m) slot.pp = Math.min(m.pp, slot.maxpp);
+		if (m && m.pp !== null) slot.pp = Math.min(m.pp, slot.maxpp); // null: PP unknown, so full
 	}
 }
 
@@ -143,10 +157,14 @@ function play(req, sets, pair) {
 	});
 	const {battle, orders} = build(req, sets, leads);
 	const mark = battle.log.length;
+	const defaulted = [false, false];
 	if (!forced.some(Boolean)) {
 		battle.sides.forEach((s, i) => {
 			const text = choiceText(pair[i], orders[i], req.sides[i], s.active[0]);
-			if (!battle.choose(s.id, text) && !battle.choose(s.id, text.replace(' terastallize', ''))) battle.choose(s.id, 'default');
+			if (text === 'default' || (!battle.choose(s.id, text) && !battle.choose(s.id, text.replace(' terastallize', '')))) {
+				battle.choose(s.id, 'default');
+				defaulted[i] = true;
+			}
 		});
 		// A mid-turn switch (U-turn, Eject Button) is not ours to pick: take Showdown's default and finish the turn
 		while (!battle.ended && battle.requestState === 'switch' && battle.queue.list.length) {
@@ -157,6 +175,7 @@ function play(req, sets, pair) {
 	return {
 		winner: battle.ended ? (battle.winner || 'draw') : null,
 		first: first ? first.split('|')[2].slice(0, 2) : null,
+		defaulted,
 		weather: battle.field.weather || null,
 		terrain: battle.field.terrain || null,
 		sides: battle.sides.map((s, i) => ({
@@ -179,8 +198,15 @@ readline.createInterface({input: process.stdin}).on('line', line => {
 	try {
 		const req = JSON.parse(line);
 		generator.setSeed(seedOf(req.seed + 1));
-		const sets = req.sides.map(side => side.team.map(completeSet)); // shared by every pair
-		reply = {results: req.pairs.map(pair => play(req, sets, pair))};
+		if (req.sample) {
+			reply = {sets: req.sample.map(mon => {
+				const known = mon.moves.map(m => m.id), set = completeSet(mon);
+				return {moves: set.moves.filter(id => !known.includes(id)).map(moveData), item: toID(set.item)};
+			})};
+		} else {
+			const sets = req.sides.map(side => side.team.map(completeSet)); // shared by every pair
+			reply = {results: req.pairs.map(pair => play(req, sets, pair))};
+		}
 	} catch (e) {
 		reply = {error: String(e?.stack || e)};
 	}

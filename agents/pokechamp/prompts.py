@@ -19,6 +19,9 @@ SYSTEM = (
 GUESS_PREFIX = "guess"  # SearchBot's stand-ins for moves the opponent hasn't shown, e.g. "guessfire"
 
 
+SAMPLED_NOTE = "not revealed yet, a guess sampled from its random-battle sets"  # MoveInfo.sampled
+
+
 def _is_guess(move_id: str) -> bool:
     return move_id.startswith(GUESS_PREFIX)
 
@@ -28,6 +31,8 @@ def _describe_move(m: MoveInfo) -> str:
         return f"{m.id} (an unrevealed {m.type} attack, about {m.base_power} BP)"
     power = f"{m.base_power} BP" if m.base_power else m.category
     extra = f", priority {m.priority:+d}" if m.priority else ""
+    if m.sampled:
+        extra += f", {SAMPLED_NOTE}"
     return f"{m.name} ({m.type}, {power}{extra})"
 
 
@@ -41,7 +46,7 @@ def _describe_mon(p: PokemonState) -> str:
     if boosts:
         text += f", boosts {' '.join(boosts)}"
     if p.item:
-        text += f", item {p.item}"
+        text += f", item {p.item}" + (" (a guess)" if p.item_sampled else "")
     if p.ability:
         text += f", ability {p.ability}"
     return text
@@ -127,10 +132,12 @@ def _legal_actions_text(state: BattleState) -> str:
         names = moves if a.is_move else switches
         if a.choice not in names:  # a Tera move shares its name with the plain one
             names.append(a.choice)
+    sampled = {m.id for m in state.active_pokemon.moves if m.sampled} if state.active_pokemon else set()
     lines = []
     if moves:
         lines.append("Moves: " + ", ".join(
-            f"{m} (an unrevealed {m[len(GUESS_PREFIX):]} attack)" if _is_guess(m) else m for m in moves
+            f"{m} (an unrevealed {m[len(GUESS_PREFIX):]} attack)" if _is_guess(m)
+            else f"{m} ({SAMPLED_NOTE})" if m in sampled else m for m in moves
         ))
     if switches:
         lines.append("Switches: " + ", ".join(switches))
