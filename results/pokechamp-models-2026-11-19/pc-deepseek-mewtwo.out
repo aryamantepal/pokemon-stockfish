@@ -1,0 +1,63 @@
+SearchBot-v1 lookahead simulator: ShowdownSimEngine
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13974 turn=14 species=brutebonnet move=seedbomb
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13976 turn=1 species=sinistchamasterpiece move=shadowball
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13978 turn=5 species=metagross move=knockoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13982 turn=15 species=sawsbuckwinter move=highhorsepower
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13986 turn=4 species=rampardos move=zenheadbutt
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13988 turn=8 species=bronzong move=psychic
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13990 turn=3 species=indeedeef move=psyshock
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13992 turn=4 species=polteageist move=storedpower
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13994 turn=15 species=decidueye move=spiritshackle
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14004 turn=7 species=stonjourner move=heatcrash
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14010 turn=5 species=pelipper move=hydropump
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14011 turn=4 species=comfey move=terablast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14012 turn=3 species=mewtwo move=aurasphere
+SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 5.92 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 5.92 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 5.92 ms each
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14013 turn=8 species=sandslash move=stoneedge
+WARNING arena.llm: PCDeepSeekvsMewtwo is playing its fallback for this battle: daily budget used up
+🚀 Initializing arena: Challenger 'results/pokechamp-models-2026-11-19/pc_DeepSeek.py' vs Benchmark 'v1-search'
+🎮 Format: gen9randombattle | Engine: showdown | Matches: 14
+
+=======================================================
+🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD
+=======================================================
+╒════════════════════════════════╤════════════════════════════════════════════════╕
+│ Challenger                     │ PCDeepSeekvsMewtwo                             │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Benchmark                      │ SearchBot-v1                                   │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Matches Played                 │ 14                                             │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Challenger Wins                │ 3                                              │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Benchmark Wins                 │ 11                                             │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Draws                          │ 0                                              │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Challenger Win Rate            │ 21.4%                                          │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Avg Turns per Match            │ 24.6                                           │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Avg Decision Latency           │ 3933.80 ms                                     │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Timeout Violations             │ 0                                              │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Forfeits                       │ 0                                              │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Illegal Actions / Agent Errors │ 0 / 0                                          │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ LLM fallback battles           │ 1                                              │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Agent exceptions (battles)     │ 0 (0)                                          │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Clean Win Rate                 │ 23.1% (3/13 battles, no fallback or exception) │
+╘════════════════════════════════╧════════════════════════════════════════════════╛
+=======================================================
+Tera: 9/14 battles, median turn 9, turns 1-2: 0 (0.0%)
+Tera turns: 4:1, 5:2, 6:1, 9:1, 10:1, 14:1, 16:1, 21:1
+Switching: 50 voluntary switches (3.57 per battle); stayed in and KO'd before moving: 32 (2.29 per battle, 9.30 per 100 turns, 344 turns)
+Failed repeats: 1 (0.07 per battle, 253 moves): first-turn moves 0, Protect 1, Curse with nothing to raise 0
+
+Per-battle results written to results/pokechamp-models-2026-11-19/pc-deepseek-mewtwo.jsonl

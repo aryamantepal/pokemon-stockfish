@@ -96,6 +96,7 @@ class ArenaStatistics:
     # clean battles (neither of those)
     llm_fallback_battles: Optional[int] = None
     exception_battles: int = 0
+    unplayed_battles: int = 0  # the challenger never chose an action; left out of the clean win rate
     clean_matches: Optional[int] = None
     clean_wins: int = 0
 
@@ -159,9 +160,10 @@ class TimedAgentWrapper(BaseAgent):
         only start fn if it finishes in time, so an agent never runs two calls at once.
         """
         deadline = time.perf_counter() + timeout
-        if self._inflight is not None:
-            self._inflight.join(max(0.0, deadline - time.perf_counter()))
-            if self._inflight.is_alive():
+        inflight = self._inflight  # read once: another battle's handler may clear it meanwhile
+        if inflight is not None:
+            inflight.join(max(0.0, deadline - time.perf_counter()))
+            if inflight.is_alive():
                 return False, None
             self._inflight = None
 
@@ -197,7 +199,8 @@ class TimedAgentWrapper(BaseAgent):
     def reset(self, battle_id: str) -> None:
         self.consecutive_timeouts = 0
         timeout = self.reset_timeout_seconds
-        if self._inflight is not None and self._inflight.is_alive():
+        inflight = self._inflight
+        if inflight is not None and inflight.is_alive():
             # A call that has already outlived the reset budget is treated as hung: don't wait again
             timeout -= time.perf_counter() - self._inflight_started
             if timeout <= 0:
@@ -331,6 +334,9 @@ def battle_record(
         "timeouts": clock["timeouts"],
         "random_moves": clock["random_moves"],
         "agent_exceptions": clock["errors"],
+        # The challenger never chose an action: the battle broke before it played (a hung reset, a
+        # crashed handler), so the result says nothing about its strength.
+        "unplayed": decisions == 0,
     }
     summary = getattr(challenger.agent, "llm_battle_summary", None)
     if summary is not None:
@@ -343,7 +349,8 @@ def _summarize_records(stats: ArenaStatistics, records: List[Dict[str, Any]]) ->
     if any("llm_fallback" in r for r in records):
         stats.llm_fallback_battles = sum(1 for r in records if r.get("llm_fallback"))
     stats.exception_battles = sum(1 for r in records if r["agent_exceptions"])
-    clean = [r for r in records if not r.get("llm_fallback") and not r["agent_exceptions"]]
+    stats.unplayed_battles = sum(1 for r in records if r.get("unplayed"))
+    clean = [r for r in records if not r.get("llm_fallback") and not r["agent_exceptions"] and not r.get("unplayed")]
     stats.clean_matches = len(clean)
     stats.clean_wins = sum(1 for r in clean if r["outcome"] == "win")
     return stats
@@ -759,7 +766,9 @@ def print_scorecard(stats: ArenaStatistics) -> None:
         table_data += [
             ["LLM fallback battles", fallbacks],
             ["Agent exceptions (battles)", f"{stats.challenger_errors} ({stats.exception_battles})"],
-            ["Clean Win Rate", f"{stats.clean_win_rate:.1f}% ({stats.clean_wins}/{stats.clean_matches} battles, no fallback or exception)"],
+            ["Unplayed battles (no decision made)", stats.unplayed_battles],
+            ["Clean Win Rate", f"{stats.clean_win_rate:.1f}% ({stats.clean_wins}/{stats.clean_matches} battles, "
+                               "no fallback, exception or unplayed battle)"],
         ]
     if stats.stalled_battles:
         table_data.append(["Stalled Battles (series stopped)", stats.stalled_battles])

@@ -1,0 +1,95 @@
+WARNING arena.runner: Agent PCFullvsAlakazam exceeded 60000ms budget in battle-gen9randombattle-13751, turn 8 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PCFullvsAlakazam exceeded 60000ms budget in battle-gen9randombattle-13853, turn 1 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PCFullvsAlakazam exceeded 60000ms budget in battle-gen9randombattle-13858, turn 16 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PCFullvsAlakazam exceeded 60000ms budget in battle-gen9randombattle-13858, turn 16 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PCFullvsAlakazam exceeded 60000ms budget in battle-gen9randombattle-13858, turn 17 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PCFullvsAlakazam forfeits battle-gen9randombattle-13858: 3 consecutive timeouts
+WARNING arena.runner: Agent PCFullvsAlakazam forfeits battle-gen9randombattle-13872: still running a call from a previous battle
+2026-11-18 18:22:37,375 - HeuristicBot49bc1 - WARNING - Popup message received: |popup|You tried to send "/choose move thunderwave" to the room "battle-gen9randombattle-13872" but it failed because you were not in that room.
+WARNING HeuristicBot49bc1: Popup message received: |popup|You tried to send "/choose move thunderwave" to the room "battle-gen9randombattle-13872" but it failed because you were not in that room.
+WARNING arena.runner: Agent PCFullvsAlakazam forfeits battle-gen9randombattle-13873: still running a call from a previous battle
+2026-11-18 18:22:37,385 - HeuristicBot49bc1 - WARNING - Popup message received: |popup|You tried to send "/choose move poltergeist" to the room "battle-gen9randombattle-13873" but it failed because you were not in that room.
+WARNING HeuristicBot49bc1: Popup message received: |popup|You tried to send "/choose move poltergeist" to the room "battle-gen9randombattle-13873" but it failed because you were not in that room.
+WARNING arena.runner: Agent PCFullvsAlakazam forfeits battle-gen9randombattle-13874: still running a call from a previous battle
+2026-11-18 18:22:37,395 - HeuristicBot49bc1 - WARNING - Popup message received: |popup|You tried to send "/choose move swordsdance" to the room "battle-gen9randombattle-13874" but it failed because you were not in that room.
+WARNING HeuristicBot49bc1: Popup message received: |popup|You tried to send "/choose move swordsdance" to the room "battle-gen9randombattle-13874" but it failed because you were not in that room.
+WARNING arena.runner: Agent PCFullvsAlakazam forfeits battle-gen9randombattle-13875: still running a call from a previous battle
+2026-11-18 18:22:37,404 - HeuristicBot49bc1 - WARNING - Popup message received: |popup|You tried to send "/choose move pyroball" to the room "battle-gen9randombattle-13875" but it failed because you were not in that room.
+WARNING HeuristicBot49bc1: Popup message received: |popup|You tried to send "/choose move pyroball" to the room "battle-gen9randombattle-13875" but it failed because you were not in that room.
+WARNING arena.runner: Agent PCFullvsAlakazam forfeits battle-gen9randombattle-13876: still running a call from a previous battle
+2026-11-18 18:22:37,413 - HeuristicBot49bc1 - WARNING - Popup message received: |popup|You tried to send "/choose move gigaimpact" to the room "battle-gen9randombattle-13876" but it failed because you were not in that room.
+WARNING HeuristicBot49bc1: Popup message received: |popup|You tried to send "/choose move gigaimpact" to the room "battle-gen9randombattle-13876" but it failed because you were not in that room.
+WARNING arena.runner: Agent PCFullvsAlakazam forfeits battle-gen9randombattle-13877: still running a call from a previous battle
+2026-11-18 18:22:37,422 - HeuristicBot49bc1 - WARNING - Popup message received: |popup|You tried to send "/choose move leafblade" to the room "battle-gen9randombattle-13877" but it failed because you were not in that room.
+WARNING HeuristicBot49bc1: Popup message received: |popup|You tried to send "/choose move leafblade" to the room "battle-gen9randombattle-13877" but it failed because you were not in that room.
+WARNING arena.runner: Agent PCFullvsAlakazam forfeits battle-gen9randombattle-13878: still running a call from a previous battle
+2026-11-18 18:22:37,431 - HeuristicBot49bc1 - WARNING - Popup message received: |popup|You tried to send "/choose move drainpunch" to the room "battle-gen9randombattle-13878" but it failed because you were not in that room.
+WARNING HeuristicBot49bc1: Popup message received: |popup|You tried to send "/choose move drainpunch" to the room "battle-gen9randombattle-13878" but it failed because you were not in that room.
+WARNING arena.runner: Agent PCFullvsAlakazam forfeits battle-gen9randombattle-13879: still running a call from a previous battle
+2026-11-18 18:22:37,441 - HeuristicBot49bc1 - WARNING - Popup message received: |popup|You tried to send "/choose move swordsdance" to the room "battle-gen9randombattle-13879" but it failed because you were not in that room.
+WARNING HeuristicBot49bc1: Popup message received: |popup|You tried to send "/choose move swordsdance" to the room "battle-gen9randombattle-13879" but it failed because you were not in that room.
+WARNING arena.runner: Agent PCFullvsAlakazam forfeits battle-gen9randombattle-13880: still running a call from a previous battle
+2026-11-18 18:22:37,450 - HeuristicBot49bc1 - WARNING - Popup message received: |popup|You tried to send "/choose move sludgewave" to the room "battle-gen9randombattle-13880" but it failed because you were not in that room.
+WARNING HeuristicBot49bc1: Popup message received: |popup|You tried to send "/choose move sludgewave" to the room "battle-gen9randombattle-13880" but it failed because you were not in that room.
+WARNING arena.runner: Agent PCFullvsAlakazam forfeits battle-gen9randombattle-13882: still running a call from a previous battle
+2026-11-18 18:22:37,460 - HeuristicBot49bc1 - WARNING - Popup message received: |popup|You tried to send "/choose move encore" to the room "battle-gen9randombattle-13882" but it failed because you were not in that room.
+WARNING HeuristicBot49bc1: Popup message received: |popup|You tried to send "/choose move encore" to the room "battle-gen9randombattle-13882" but it failed because you were not in that room.
+WARNING arena.runner: Agent PCFullvsAlakazam forfeits battle-gen9randombattle-13883: still running a call from a previous battle
+2026-11-18 18:22:37,469 - HeuristicBot49bc1 - WARNING - Popup message received: |popup|You tried to send "/choose move ironhead" to the room "battle-gen9randombattle-13883" but it failed because you were not in that room.
+WARNING HeuristicBot49bc1: Popup message received: |popup|You tried to send "/choose move ironhead" to the room "battle-gen9randombattle-13883" but it failed because you were not in that room.
+WARNING arena.runner: Agent PCFullvsAlakazam forfeits battle-gen9randombattle-13884: still running a call from a previous battle
+2026-11-18 18:22:37,477 - HeuristicBot49bc1 - WARNING - Popup message received: |popup|You tried to send "/choose move calmmind" to the room "battle-gen9randombattle-13884" but it failed because you were not in that room.
+WARNING HeuristicBot49bc1: Popup message received: |popup|You tried to send "/choose move calmmind" to the room "battle-gen9randombattle-13884" but it failed because you were not in that room.
+WARNING arena.runner: Agent PCFullvsAlakazam forfeits battle-gen9randombattle-13885: still running a call from a previous battle
+2026-11-18 18:22:37,485 - HeuristicBot49bc1 - WARNING - Popup message received: |popup|You tried to send "/choose move thunderwave" to the room "battle-gen9randombattle-13885" but it failed because you were not in that room.
+WARNING HeuristicBot49bc1: Popup message received: |popup|You tried to send "/choose move thunderwave" to the room "battle-gen9randombattle-13885" but it failed because you were not in that room.
+WARNING arena.runner: Agent PCFullvsAlakazam forfeits battle-gen9randombattle-13886: still running a call from a previous battle
+2026-11-18 18:22:37,494 - HeuristicBot49bc1 - WARNING - Popup message received: |popup|You tried to send "/choose move closecombat terastallize" to the room "battle-gen9randombattle-13886" but it failed because you were not in that room.
+WARNING HeuristicBot49bc1: Popup message received: |popup|You tried to send "/choose move closecombat terastallize" to the room "battle-gen9randombattle-13886" but it failed because you were not in that room.
+WARNING arena.runner: Agent PCFullvsAlakazam forfeits battle-gen9randombattle-13887: still running a call from a previous battle
+2026-11-18 18:22:37,502 - HeuristicBot49bc1 - WARNING - Popup message received: |popup|You tried to send "/choose move volttackle" to the room "battle-gen9randombattle-13887" but it failed because you were not in that room.
+WARNING HeuristicBot49bc1: Popup message received: |popup|You tried to send "/choose move volttackle" to the room "battle-gen9randombattle-13887" but it failed because you were not in that room.
+🚀 Initializing arena: Challenger 'results/pokechamp-2026-11-18/pc_vs_Alakazam.py' vs Benchmark 'v0-heuristic'
+🎮 Format: gen9randombattle | Engine: showdown | Matches: 84
+
+=======================================================
+🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD
+=======================================================
+╒════════════════════════════════╤════════════════════════════════════════════════╕
+│ Challenger                     │ PCFullvsAlakazam                               │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Benchmark                      │ HeuristicBot-v0                                │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Matches Played                 │ 84                                             │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Challenger Wins                │ 9                                              │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Benchmark Wins                 │ 75                                             │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Draws                          │ 0                                              │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Challenger Win Rate            │ 10.7%                                          │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Avg Turns per Match            │ 18.2                                           │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Avg Decision Latency           │ 3184.29 ms                                     │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Timeout Violations             │ 5                                              │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Forfeits                       │ 16                                             │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Illegal Actions / Agent Errors │ 0 / 0                                          │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ LLM fallback battles           │ 0                                              │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Agent exceptions (battles)     │ 0 (0)                                          │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Clean Win Rate                 │ 10.7% (9/84 battles, no fallback or exception) │
+╘════════════════════════════════╧════════════════════════════════════════════════╛
+=======================================================
+Tera: 69/84 battles, median turn 1, turns 1-2: 65 (77.4%)
+Tera turns: 1:53, 2:12, 3:3, 4:1
+Switching: 196 voluntary switches (2.33 per battle); stayed in and KO'd before moving: 204 (2.43 per battle, 13.34 per 100 turns, 1529 turns)
+Failed repeats: 11 (0.13 per battle, 1068 moves): first-turn moves 2, Protect 9, Curse with nothing to raise 0
+
+Per-battle results written to results/pokechamp-2026-11-18/pc-mistral-alakazam-2.jsonl

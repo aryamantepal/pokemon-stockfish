@@ -1,0 +1,79 @@
+SearchBot-v1 lookahead simulator: ShowdownSimEngine
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13948 turn=6 species=hitmontop move=stoneedge
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13949 turn=18 species=electrodehisui move=gigadrain
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13950 turn=17 species=crabominable move=icehammer
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13951 turn=7 species=rotomfrost move=thunderbolt
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13952 turn=3 species=weezing move=sludgebomb
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13954 turn=10 species=uxie move=drainingkiss
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13955 turn=12 species=mudsdale move=heavyslam
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13956 turn=9 species=tinglu move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13957 turn=4 species=reuniclus move=focusblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13958 turn=2 species=delphox move=fireblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13959 turn=7 species=arboliva move=earthpower
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13961 turn=5 species=manaphy move=surf
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13962 turn=2 species=dialgaorigin move=dracometeor
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13963 turn=4 species=samurott move=hydropump
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13964 turn=8 species=altaria move=bravebird
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13965 turn=5 species=bombirdier move=knockoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13966 turn=2 species=hoopa move=psychic
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13967 turn=3 species=vikavolt move=thunderbolt
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13968 turn=4 species=tentacruel move=surf
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13970 turn=20 species=appletun move=appleacid
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13971 turn=13 species=greedent move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13972 turn=2 species=hitmontop move=tripleaxel
+WARNING arena.runner: Agent PCFixedvsMewtwo exceeded 60000ms budget in battle-gen9randombattle-13972, turn 6 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PCFixedvsMewtwo exceeded 60000ms budget in battle-gen9randombattle-13972, turn 6 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PCFixedvsMewtwo exceeded 60000ms budget in battle-gen9randombattle-13972, turn 8 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PCFixedvsMewtwo exceeded 60000ms budget in battle-gen9randombattle-13972, turn 9 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PCFixedvsMewtwo exceeded 60000ms budget in battle-gen9randombattle-13972, turn 17 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PCFixedvsMewtwo exceeded 60000ms budget in battle-gen9randombattle-13972, turn 18 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PCFixedvsMewtwo exceeded 60000ms budget in battle-gen9randombattle-13972, turn 21 (1 consecutive). Playing a random legal move.
+2026-11-18 21:50:25,586 - PCFixedvsMew7e980 - WARNING - Received pm: |pm| PCFixedvsMew7e980|~|/error /choose - must be used in a chat room, not a console
+WARNING PCFixedvsMew7e980: Received pm: |pm| PCFixedvsMew7e980|~|/error /choose - must be used in a chat room, not a console
+ERROR arena.runner: Battle 25 of PCFixedvsMewtwo vs SearchBot-v1 exceeded 2400s; stopping this series after 24 battles.
+🚀 Initializing arena: Challenger 'results/pokechamp-fixed-2026-11-18/pc_fixed.py' vs Benchmark 'v1-search'
+🎮 Format: gen9randombattle | Engine: showdown | Matches: 50
+
+=======================================================
+🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD
+=======================================================
+╒══════════════════════════════════╤═══════════════════════════════════════════════╕
+│ Challenger                       │ PCFixedvsMewtwo                               │
+├──────────────────────────────────┼───────────────────────────────────────────────┤
+│ Benchmark                        │ SearchBot-v1                                  │
+├──────────────────────────────────┼───────────────────────────────────────────────┤
+│ Matches Played                   │ 24                                            │
+├──────────────────────────────────┼───────────────────────────────────────────────┤
+│ Challenger Wins                  │ 0                                             │
+├──────────────────────────────────┼───────────────────────────────────────────────┤
+│ Benchmark Wins                   │ 24                                            │
+├──────────────────────────────────┼───────────────────────────────────────────────┤
+│ Draws                            │ 0                                             │
+├──────────────────────────────────┼───────────────────────────────────────────────┤
+│ Challenger Win Rate              │ 0.0%                                          │
+├──────────────────────────────────┼───────────────────────────────────────────────┤
+│ Avg Turns per Match              │ 22.4                                          │
+├──────────────────────────────────┼───────────────────────────────────────────────┤
+│ Avg Decision Latency             │ 2679.69 ms                                    │
+├──────────────────────────────────┼───────────────────────────────────────────────┤
+│ Timeout Violations               │ 7                                             │
+├──────────────────────────────────┼───────────────────────────────────────────────┤
+│ Forfeits                         │ 0                                             │
+├──────────────────────────────────┼───────────────────────────────────────────────┤
+│ Illegal Actions / Agent Errors   │ 0 / 0                                         │
+├──────────────────────────────────┼───────────────────────────────────────────────┤
+│ LLM fallback battles             │ 0                                             │
+├──────────────────────────────────┼───────────────────────────────────────────────┤
+│ Agent exceptions (battles)       │ 0 (0)                                         │
+├──────────────────────────────────┼───────────────────────────────────────────────┤
+│ Clean Win Rate                   │ 0.0% (0/24 battles, no fallback or exception) │
+├──────────────────────────────────┼───────────────────────────────────────────────┤
+│ Stalled Battles (series stopped) │ 1                                             │
+╘══════════════════════════════════╧═══════════════════════════════════════════════╛
+=======================================================
+Tera: 22/24 battles, median turn 4, turns 1-2: 5 (20.8%)
+Tera turns: 1:2, 2:3, 3:5, 4:2, 5:1, 7:3, 8:2, 10:1, 12:2, 20:1
+Switching: 74 voluntary switches (3.08 per battle); stayed in and KO'd before moving: 67 (2.79 per battle, 12.48 per 100 turns, 537 turns)
+Failed repeats: 3 (0.12 per battle, 394 moves): first-turn moves 0, Protect 3, Curse with nothing to raise 0
+
+Per-battle results written to results/pokechamp-fixed-2026-11-18/pc-fixed-mewtwo.jsonl
