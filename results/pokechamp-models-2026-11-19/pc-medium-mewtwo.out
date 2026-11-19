@@ -1,0 +1,84 @@
+SearchBot-v1 lookahead simulator: ShowdownSimEngine
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13973 turn=12 species=falinks move=ironhead
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13975 turn=3 species=spiritomb move=poltergeist
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13977 turn=14 species=arceusice move=thunderbolt
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13981 turn=1 species=coalossal move=stoneedge
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13983 turn=4 species=bombirdier move=knockoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13984 turn=3 species=tentacruel move=surf
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13985 turn=6 species=cryogonal move=terablast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13987 turn=21 species=zarudedada move=knockoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13989 turn=3 species=probopass move=bodypress
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13991 turn=5 species=heatran move=lavaplume
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13993 turn=7 species=stonjourner move=stoneedge
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13995 turn=12 species=oricoriosensu move=revelationdance
+WARNING arena.llm: PCMediumvsMewtwo is playing its fallback for this battle: HTTP 402 from https://api.mistral.ai/v1/chat/completions: {"object":"error","message":"API budget exhausted.","type":"billing_api_budget_exhausted","param":null,"code":"2303","raw_status_code":402}
+WARNING arena.llm: PCMediumvsMewtwo is playing its fallback for this battle: HTTP 402 from https://api.mistral.ai/v1/chat/completions: {"object":"error","message":"API budget exhausted.","type":"billing_api_budget_exhausted","param":null,"code":"2303","raw_status_code":402}
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13996 turn=12 species=goodrahisui move=dracometeor
+WARNING arena.llm: PCMediumvsMewtwo is playing its fallback for this battle: HTTP 402 from https://api.mistral.ai/v1/chat/completions: {"object":"error","message":"API budget exhausted.","type":"billing_api_budget_exhausted","param":null,"code":"2303","raw_status_code":402}
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13997 turn=3 species=lurantis move=leafstorm
+WARNING arena.llm: PCMediumvsMewtwo is playing its fallback for this battle: HTTP 402 from https://api.mistral.ai/v1/chat/completions: {"object":"error","message":"API budget exhausted.","type":"billing_api_budget_exhausted","param":null,"code":"2303","raw_status_code":402}
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13998 turn=4 species=greedent move=earthquake
+WARNING arena.llm: PCMediumvsMewtwo is playing its fallback for this battle: HTTP 402 from https://api.mistral.ai/v1/chat/completions: {"object":"error","message":"API budget exhausted.","type":"billing_api_budget_exhausted","param":null,"code":"2303","raw_status_code":402}
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-13999 turn=4 species=brambleghast move=powerwhip
+WARNING arena.llm: PCMediumvsMewtwo is playing its fallback for this battle: HTTP 402 from https://api.mistral.ai/v1/chat/completions: {"object":"error","message":"API budget exhausted.","type":"billing_api_budget_exhausted","param":null,"code":"2303","raw_status_code":402}
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14000 turn=5 species=ironhands move=closecombat
+WARNING arena.llm: PCMediumvsMewtwo is playing its fallback for this battle: HTTP 402 from https://api.mistral.ai/v1/chat/completions: {"object":"error","message":"API budget exhausted.","type":"billing_api_budget_exhausted","param":null,"code":"2303","raw_status_code":402}
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14001 turn=12 species=toedscruel move=earthpower
+WARNING arena.llm: PCMediumvsMewtwo is playing its fallback for this battle: HTTP 402 from https://api.mistral.ai/v1/chat/completions: {"object":"error","message":"API budget exhausted.","type":"billing_api_budget_exhausted","param":null,"code":"2303","raw_status_code":402}
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14002 turn=5 species=ogerponcornerstone move=ivycudgel
+WARNING arena.llm: PCMediumvsMewtwo is playing its fallback for this battle: HTTP 402 from https://api.mistral.ai/v1/chat/completions: {"object":"error","message":"API budget exhausted.","type":"billing_api_budget_exhausted","param":null,"code":"2303","raw_status_code":402}
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14003 turn=6 species=meowscarada move=flowertrick
+WARNING arena.llm: PCMediumvsMewtwo is playing its fallback for this battle: HTTP 402 from https://api.mistral.ai/v1/chat/completions: {"object":"error","message":"API budget exhausted.","type":"billing_api_budget_exhausted","param":null,"code":"2303","raw_status_code":402}
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14005 turn=8 species=basculegion move=aquajet
+WARNING arena.llm: PCMediumvsMewtwo is playing its fallback for this battle: HTTP 402 from https://api.mistral.ai/v1/chat/completions: {"object":"error","message":"API budget exhausted.","type":"billing_api_budget_exhausted","param":null,"code":"2303","raw_status_code":402}
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14006 turn=16 species=carbink move=bodypress
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14007 turn=1 species=chiyu move=fireblast
+WARNING arena.llm: PCMediumvsMewtwo is playing its fallback for this battle: HTTP 402 from https://api.mistral.ai/v1/chat/completions: {"object":"error","message":"API budget exhausted.","type":"billing_api_budget_exhausted","param":null,"code":"2303","raw_status_code":402}
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14008 turn=1 species=hydreigon move=fireblast
+WARNING arena.llm: PCMediumvsMewtwo is playing its fallback for this battle: HTTP 402 from https://api.mistral.ai/v1/chat/completions: {"object":"error","message":"API budget exhausted.","type":"billing_api_budget_exhausted","param":null,"code":"2303","raw_status_code":402}
+WARNING arena.llm: PCMediumvsMewtwo is playing its fallback for this battle: HTTP 402 from https://api.mistral.ai/v1/chat/completions: {"object":"error","message":"API budget exhausted.","type":"billing_api_budget_exhausted","param":null,"code":"2303","raw_status_code":402}
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14009 turn=14 species=garganacl move=recover
+🚀 Initializing arena: Challenger 'results/pokechamp-models-2026-11-19/pc_Medium.py' vs Benchmark 'v1-search'
+🎮 Format: gen9randombattle | Engine: showdown | Matches: 25
+
+=======================================================
+🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD
+=======================================================
+╒════════════════════════════════╤════════════════════════════════════════════════╕
+│ Challenger                     │ PCMediumvsMewtwo                               │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Benchmark                      │ SearchBot-v1                                   │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Matches Played                 │ 25                                             │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Challenger Wins                │ 7                                              │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Benchmark Wins                 │ 18                                             │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Draws                          │ 0                                              │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Challenger Win Rate            │ 28.0%                                          │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Avg Turns per Match            │ 21.0                                           │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Avg Decision Latency           │ 1427.11 ms                                     │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Timeout Violations             │ 0                                              │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Forfeits                       │ 0                                              │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Illegal Actions / Agent Errors │ 0 / 0                                          │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ LLM fallback battles           │ 14                                             │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Agent exceptions (battles)     │ 0 (0)                                          │
+├────────────────────────────────┼────────────────────────────────────────────────┤
+│ Clean Win Rate                 │ 27.3% (3/11 battles, no fallback or exception) │
+╘════════════════════════════════╧════════════════════════════════════════════════╛
+=======================================================
+Tera: 17/25 battles, median turn 4, turns 1-2: 4 (16.0%)
+Tera turns: 1:1, 2:3, 3:4, 4:2, 5:2, 8:1, 10:1, 12:1, 18:2
+Switching: 37 voluntary switches (1.48 per battle); stayed in and KO'd before moving: 62 (2.48 per battle, 11.79 per 100 turns, 526 turns)
+Failed repeats: 0 (0.00 per battle, 420 moves): first-turn moves 0, Protect 0, Curse with nothing to raise 0
+
+Per-battle results written to results/pokechamp-models-2026-11-19/pc-medium-mewtwo.jsonl

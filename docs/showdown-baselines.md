@@ -168,7 +168,7 @@ What is in `main`: when every move scores exactly the same, none of them does an
 
 ### PokeChamp (LLM minimax) against SearchBot and HeuristicBot, gen9randombattle
 
-PokeChamp (`agents/pokechamp`) reproduces the paper's depth-1 minimax: the LLM proposes our actions, predicts the opponent's, and scores the leaves. PokeChampMCTS (`agents/pokechamp_mcts`) spends the same LLM roles on a Monte Carlo tree search. All runs used real Showdown battles with a 60 s decision clock (`--timeout 60`). Per-battle results are in `results/mcts-2026-11-17/`, `results/pokechamp-2026-11-18/` and `results/pokechamp-fixed-2026-11-18/`. Intervals are 95% Wilson intervals.
+PokeChamp (`agents/pokechamp`) reproduces the paper's depth-1 minimax: the LLM proposes our actions, predicts the opponent's, and scores the leaves. PokeChampMCTS (`agents/pokechamp_mcts`) spends the same LLM roles on a Monte Carlo tree search. All runs used real Showdown battles with a 60 s decision clock (`--timeout 60`). Per-battle results are in `results/mcts-2026-11-17/`, `results/pokechamp-2026-11-18/`, `results/pokechamp-fixed-2026-11-18/` and `results/pokechamp-models-2026-11-19/`. Intervals are 95% Wilson intervals.
 
 | Agent (model) | Opponent | Wins | Win rate (95% CI) | Cost per battle |
 |---|---|---|---|---|
@@ -177,6 +177,8 @@ PokeChamp (`agents/pokechamp`) reproduces the paper's depth-1 minimax: the LLM p
 | PokeChamp (Mistral Small) | SearchBot | 9/100 | 9% (5–16%) | $0.028 |
 | PokeChamp (Mistral Small) | HeuristicBot | 12/100 | 12% (7–20%) | $0.021 |
 | PokeChamp after #122 (Mistral Small) | SearchBot | 0/24 | 0% (0–14%) | $0.029 |
+| PokeChamp after #122 (Mistral Medium) | SearchBot | 3/11 | 27% (10–57%) | $0.071 |
+| PokeChamp after #122 (DeepSeek chat) | SearchBot | 3/13 | 23% (8–50%) | $0.044 |
 
 The paper's PokeChamp on Llama 3.1 8B beat its heuristic bot (Abyssal) 56% of the time in Gen 9 OU. Ours beats HeuristicBot 12% of the time in Random Battles. The logs of the 200 battles above showed three differences from the paper's code, fixed in #122:
 
@@ -184,7 +186,7 @@ The paper's PokeChamp on Llama 3.1 8B beat its heuristic bot (Abyssal) 56% of th
 - The leaf scores used coarse 0–1 anchors, and 62% of decisions (2,680 of 4,358) tied for the best value and fell back to the first proposal. On the paper's 1–100 scale 27% tie.
 - The prompt had no damage calculator lines. It now gives each move's expected damage and turns to KO both ways, and who moves first, as the paper does.
 
-The fixed version won 0 of 24 against SearchBot. At its earlier 9% rate that happens about 10% of the time, so the fixes did not show an improvement, and these bugs do not explain the gap. The remaining differences from the paper are the model (Mistral Small against GPT-4o and Llama 8B), the format (Random Battles with sampled sets, against Gen 9 OU with usage statistics) and the opponents.
+The fixed version on Mistral Small won 0 of 24 against SearchBot. At its earlier 9% rate that happens about 10% of the time, so the fixes did not show an improvement on that model. Larger models did better: Mistral Medium won 3 of 11 and DeepSeek chat 3 of 13, about 25% together (6/24) against 9% for Mistral Small over 124 battles. The samples are small; the Mistral Medium run stopped when the account's API budget ran out (14 more battles played on the fallback are left out). So the model matters more than the three bugs, and SearchBot still wins about three battles in four against the best of these. The remaining differences from the paper are the model (it used GPT-4o and Llama 8B), the format (Random Battles with sampled sets, against Gen 9 OU with usage statistics) and the opponents.
 
 A wifi outage on 2026-11-18 ended 44 battles before PokeChamp made a decision, and the harness recorded them as losses. Those battles were replayed, and the table counts only battles that were played. The harness now marks a battle with no decision `unplayed` and leaves it out of the clean win rate.
 
