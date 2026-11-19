@@ -19,6 +19,7 @@ class MoveInfo:
     priority: int = 0
     status: Optional[str] = None  # major status it inflicts on the target, e.g. "par" (Thunder Wave, Nuzzle)
     status_chance: float = 1.0  # e.g. 0.1 for Flamethrower's burn
+    sampled: bool = False  # not revealed: drawn from the species' random-battle sets (ShowdownSimEngine.sample_sets)
 
 
 @dataclass
@@ -34,6 +35,7 @@ class PokemonState:
     moves: List[MoveInfo] = field(default_factory=list)
     ability: Optional[str] = None
     item: Optional[str] = None
+    item_sampled: bool = False  # ``item`` is a guess from a sampled random-battle set, not revealed
     terastallized: bool = False
     tera_type: Optional[str] = None
     level: int = 100

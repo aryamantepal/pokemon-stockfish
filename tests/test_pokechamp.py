@@ -15,6 +15,8 @@ from agents.pokechamp.fake_llm import FakeLLM
 from arena.llm import LLMError
 from pkmn_engine.action import Action
 from pkmn_engine.deterministic import DeterministicEngine
+from pkmn_engine.showdown_sim import ShowdownSimEngine
+from pkmn_engine.showdown_sim import available as showdown_available
 from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
 
 todo = pytest.mark.xfail(raises=NotImplementedError, reason="not written yet", strict=False)
@@ -298,3 +300,108 @@ def test_search_goes_on_after_the_last_revealed_opponent_faints():
 def test_describe_counts_the_opponents_not_seen_yet():
     assert "Opponent Pokémon not seen yet: 5" in prompts.describe(early_ko_position(6))
     assert "not seen yet" not in prompts.describe(lethal_position())
+
+
+# --- Opponent replies the engine can play (#126) ------------------------------
+
+needs_showdown = pytest.mark.skipif(not showdown_available(), reason="needs node and a built Showdown (scripts/setup_showdown.sh)")
+
+
+def test_on_the_fast_sim_unrevealed_moves_are_still_guessed_attacks():
+    state = lethal_position()
+    state.opponent_active.moves = []
+    opp = search.opponent_view(state, DeterministicEngine(seed=1))
+    assert {a.choice for a in opp.get_legal_actions()} == {"guesspsychic"}
+
+
+def unrevealed_tyranitar():
+    """Garchomp against a Tyranitar and a Volcarona that have shown no moves and no item."""
+    full = {"hp": 300, "atk": 250, "def": 200, "spa": 200, "spd": 200, "spe": 200}
+    garchomp = PokemonState("garchomp", ("dragon", "ground"), 300, 300, stats=dict(full), level=80, ability="roughskin", item="",
+                            moves=[MoveInfo("swordsdance", "Swords Dance", "normal", 0, 1.0, "status"),
+                                   MoveInfo("earthquake", "Earthquake", "ground", 100, 1.0, "physical")])
+    tyranitar = PokemonState("tyranitar", ("rock", "dark"), 300, 300, stats=dict(full), level=80, item="unknown_item")
+    volcarona = PokemonState("volcarona", ("bug", "fire"), 300, 300, stats=dict(full), level=80, item="unknown_item")
+    return BattleState("b126", 3, garchomp, [garchomp], tyranitar, [tyranitar, volcarona], BattleField())
+
+
+class Recording:
+    """A Showdown engine that keeps every step it plays: the opponent's view, its reply, the result."""
+
+    def __init__(self, engine):
+        self.engine, self.steps = engine, []
+        self.sample_sets = engine.sample_sets
+
+    def step(self, s1, s2, a1, a2):
+        result = self.engine.step(s1, s2, a1, a2)
+        self.steps.append((s2, a2, result))
+        return result
+
+
+def sampled_names(text):
+    return re.findall(r"\b([a-z0-9]+) \(not revealed yet", text)
+
+
+def every_reply_llm():
+    """Proposes Swords Dance, predicts every move the prompt offers plus a switch, scores every leaf 50."""
+    def reply(messages):
+        text = messages[-1]["content"]
+        if "most likely to choose" in text:
+            offered = next(line for line in text.splitlines() if line.startswith("Moves: "))
+            return "\n".join(re.findall(r"(?:Moves: |\), |^)([a-z0-9]+)", offered) + ["volcarona"])
+        return "swordsdance" if "best actions" in text else "50"
+    return FakeLLM(reply)
+
+
+def assert_replies_were_played(recording):
+    """Showdown took every reply as given, and a Tyranitar move reply spent that move's PP and no other's."""
+    assert recording.steps
+    for opp_view, reply, result in recording.steps:
+        assert result.defaulted == (False, False), search.describe_action(reply)
+        before = opp_view.active_pokemon
+        after = result.state2.team[opp_view.team.index(before)]
+        if reply.is_move and before.species == "tyranitar" and not after.is_fainted:
+            spent = {m.id: b.current_pp - m.current_pp for m, b in zip(after.moves, before.moves)}
+            assert spent == {m.id: int(m.id == reply.choice) for m in before.moves}, (reply.choice, spent)
+
+
+@needs_showdown
+def test_on_showdown_the_opponent_view_offers_sampled_moves_it_can_play():
+    state = unrevealed_tyranitar()
+    with ShowdownSimEngine(seed=3) as engine:
+        opp = search.opponent_view(state, engine)
+    tyranitar, volcarona = opp.team
+    assert len(tyranitar.moves) == 4 and all(m.sampled for m in tyranitar.moves)
+    assert len(volcarona.moves) == 4 and all(m.sampled for m in volcarona.moves)
+    assert tyranitar.item_sampled and tyranitar.item not in ("", "unknown_item")
+    choices = {a.choice for a in opp.get_legal_actions()}
+    assert choices == {m.id for m in tyranitar.moves} | {"volcarona"}
+    text = prompts.predict_prompt(opp)[1]["content"]
+    assert set(sampled_names(text)) == {m.id for m in tyranitar.moves}
+    assert "(a guess)" in text
+
+
+@needs_showdown
+@pytest.mark.parametrize("variant", ["minimax", "expectimax", "deep", "mcts"])
+def test_every_pokechamp_search_plays_the_replies_it_predicts(variant):
+    from agents.pokechamp_deep.search import minimax_deep
+    from agents.pokechamp_expectimax.search import expectimax
+    from agents.pokechamp_mcts.search import mcts
+
+    state = unrevealed_tyranitar()
+    llm = every_reply_llm()
+    trace = llm.decision_trace = search.DecisionTrace()
+    with ShowdownSimEngine(seed=5) as engine:
+        recording = Recording(engine)
+        run = {
+            "minimax": lambda: search.minimax(state, 1, search.llm_roles(llm), recording),
+            "expectimax": lambda: expectimax(state, 1, search.llm_roles(llm), recording),
+            "deep": lambda: minimax_deep(state, search.llm_roles(llm), recording),
+            "mcts": lambda: mcts(llm, state, recording, max_iterations=30, time_limit=30.0),
+        }[variant]
+        assert run() in state.get_legal_actions()
+    assert_replies_were_played(recording)
+    root_replies = {a.choice for a in trace.replies}
+    assert len(root_replies - {"volcarona"}) >= 2  # the LLM picked sampled moves, and they were offered as replies
+    if variant != "mcts":  # MCTS samples replies, so it may never try a low-ranked one
+        assert root_replies <= {a.choice for _, a, _ in recording.steps}

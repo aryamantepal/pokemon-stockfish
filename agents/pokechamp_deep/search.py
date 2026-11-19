@@ -126,7 +126,7 @@ def _deeper_value(node_values: Sequence[Sequence[Optional[float]]], ply_1: float
 
 def minimax_deep(state: BattleState, roles: Roles, engine: Engine) -> Action:
     """Depth-2 minimax, pruned. See the module docstring. On a tie the action proposed first wins."""
-    opp = opponent_view(state)
+    opp = opponent_view(state, engine)
     candidates, replies = _run_together(roles, [lambda: roles.propose(state), lambda: roles.predict(opp)])
     if not replies:  # nothing to search against; an empty min would make every action a sure win
         return candidates[0]
