@@ -1,0 +1,54 @@
+SearchBot-v1 lookahead simulator: ShowdownSimEngine
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14848 turn=7 species=latias move=recover
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14862 turn=21 species=necrozma move=photongeyser
+2026-11-20 07:46:11,511 - PokeChampLLM41eb0 - WARNING - Received pm: |pm| PokeChampLLM41eb0|~|/error /choose - must be used in a chat room, not a console
+WARNING PokeChampLLM41eb0: Received pm: |pm| PokeChampLLM41eb0|~|/error /choose - must be used in a chat room, not a console
+ERROR arena.runner: Battle 3 of PokeChampLLM-leaf vs SearchBot-v1 exceeded 2400s; stopping this series after 2 battles.
+🚀 Initializing arena: Challenger 'agents/pokechamp_ablation/agent.py' vs Benchmark 'v1-search'
+🎮 Format: gen9randombattle | Engine: showdown | Matches: 50
+
+=======================================================
+🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD
+=======================================================
+╒═════════════════════════════════════╤═══════════════════════════════════════════════════════════════╕
+│ Challenger                          │ PokeChampLLM-leaf                                             │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Benchmark                           │ SearchBot-v1                                                  │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Matches Played                      │ 2                                                             │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Challenger Wins                     │ 0                                                             │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Benchmark Wins                      │ 2                                                             │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Draws                               │ 0                                                             │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Challenger Win Rate                 │ 0.0%                                                          │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Avg Turns per Match                 │ 34.5                                                          │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Avg Decision Latency                │ 7590.03 ms                                                    │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Timeout Violations                  │ 0                                                             │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Forfeits                            │ 0                                                             │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Illegal Actions / Agent Errors      │ 0 / 0                                                         │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ LLM fallback battles                │ 0                                                             │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Agent exceptions (battles)          │ 0 (0)                                                         │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Unplayed battles (no decision made) │ 0                                                             │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Clean Win Rate                      │ 0.0% (0/2 battles, no fallback, exception or unplayed battle) │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Stalled Battles (series stopped)    │ 1                                                             │
+╘═════════════════════════════════════╧═══════════════════════════════════════════════════════════════╛
+=======================================================
+Tera: 2/2 battles, median turn 3, turns 1-2: 1 (50.0%)
+Tera turns: 1:1, 5:1
+Switching: 18 voluntary switches (9.00 per battle); stayed in and KO'd before moving: 5 (2.50 per battle, 7.25 per 100 turns, 69 turns)
+Failed repeats: 0 (0.00 per battle, 46 moves): first-turn moves 0, Protect 0, Curse with nothing to raise 0
+
+Per-battle results written to results/pokechamp-ablation-2026-11-20/leaf.jsonl

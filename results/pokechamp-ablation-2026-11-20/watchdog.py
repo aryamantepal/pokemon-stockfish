@@ -4,7 +4,7 @@ while they still run."""
 import json, os, signal, sys, time
 from pathlib import Path
 D = Path("results/pokechamp-ablation-2026-11-20")
-TOTAL, CHEAP, MARGIN = 5.0, 1.0, 0.05
+TOTAL, CHEAP, MARGIN = float(os.environ.get("ABLATION_TOTAL", 5.0)), 1.0, 0.05
 pids = dict(arg.split("=") for arg in sys.argv[1:])  # role=pid
 def spent(role):
     try: return json.loads((D / f"llm-{role}" / f"total-budget-{role}.json").read_text())["usd"]

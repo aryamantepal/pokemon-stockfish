@@ -1,0 +1,8 @@
+SearchBot-v1 lookahead simulator: ShowdownSimEngine
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14755 turn=8 species=zaciancrowned move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14758 turn=2 species=mandibuzz move=foulplay
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14760 turn=10 species=archaludon move=bodypress
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14762 turn=3 species=giratina move=dragonpulse
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14765 turn=7 species=donphan move=earthquake
+WARNING arena.runner: Agent PokeChampLLM-propose exceeded 60000ms budget in battle-gen9randombattle-14765, turn 118 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampLLM-propose exceeded 60000ms budget in battle-gen9randombattle-14765, turn 119 (2 consecutive). Playing a random legal move.
