@@ -23,4 +23,5 @@ The paper reports PokeChamp beating Abyssal 56% on Llama 3.1 8B and 84% on GPT-4
 - In Random Battles their code warns `gen9randombattle moves set not found, using empty dict`, so it plays without its set data there.
 - In Gen 9 OU it picks one of its 10 bundled teams that our server accepts. Current Showdown bans Tera Blast in OU, which rules out 4 of the 14 (`gen9ou3`, `4`, `9`, `12`). Mewtwo always plays `gen9ou1`.
 - Decision times are wall clock on this Mac, with two runs sometimes sharing one Ollama model. One Gen 9 OU battle took about 1.5 hours.
+- A third Gen 9 OU battle stalled: after about 1.5 hours of play, neither their process nor Ollama used any CPU and nothing was logged for 35 minutes. It was stopped and isn't counted.
 - Three battles played to the end is too few to estimate a win rate.
