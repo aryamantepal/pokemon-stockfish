@@ -1,0 +1,43 @@
+SearchBot-v1 lookahead simulator: ShowdownSimEngine
+WARNING arena.runner: Agent PokeChampLLM-leaf-dsv4pro exceeded 60000ms budget in battle-gen9randombattle-15139, turn 1 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15139 turn=2 species=golemalola move=earthquake
+WARNING arena.llm: PokeChampLLM-leaf-dsv4pro is playing its fallback for this battle: could not reach https://api.deepseek.com/chat/completions: The read operation timed out
+WARNING arena.runner: Agent PokeChampLLM-leaf-dsv4pro exceeded 60000ms budget in battle-gen9randombattle-15139, turn 2 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampLLM-leaf-dsv4pro exceeded 60000ms budget in battle-gen9randombattle-15139, turn 2 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampLLM-leaf-dsv4pro forfeits battle-gen9randombattle-15139: 3 consecutive timeouts
+WARNING arena.runner: Agent PokeChampLLM-leaf-dsv4pro forfeits battle-gen9randombattle-15172: reset did not finish within 10.0s
+WARNING arena.runner: Agent PokeChampLLM-leaf-dsv4pro forfeits battle-gen9randombattle-15173: still running a call from a previous battle
+WARNING arena.runner: Agent PokeChampLLM-leaf-dsv4pro forfeits battle-gen9randombattle-15174: still running a call from a previous battle
+2026-11-20 13:56:10,983 - SearchBotv1355c1 - WARNING - Popup message received: |popup|You tried to send "/choose switch Zarude" to the room "battle-gen9randombattle-15173" but it failed because you were not in that room.
+WARNING SearchBotv1355c1: Popup message received: |popup|You tried to send "/choose switch Zarude" to the room "battle-gen9randombattle-15173" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf-dsv4pro forfeits battle-gen9randombattle-15175: still running a call from a previous battle
+2026-11-20 13:56:11,437 - SearchBotv1355c1 - WARNING - Popup message received: |popup|You tried to send "/choose move thunderbolt" to the room "battle-gen9randombattle-15174" but it failed because you were not in that room.
+WARNING SearchBotv1355c1: Popup message received: |popup|You tried to send "/choose move thunderbolt" to the room "battle-gen9randombattle-15174" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf-dsv4pro forfeits battle-gen9randombattle-15176: still running a call from a previous battle
+2026-11-20 13:56:11,869 - SearchBotv1355c1 - WARNING - Popup message received: |popup|You tried to send "/choose move uturn" to the room "battle-gen9randombattle-15175" but it failed because you were not in that room.
+WARNING SearchBotv1355c1: Popup message received: |popup|You tried to send "/choose move uturn" to the room "battle-gen9randombattle-15175" but it failed because you were not in that room.
+node:events:487
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: write EPIPE
+    at afterWriteDispatched (node:internal/stream_base_commons:159:15)
+    at writeGeneric (node:internal/stream_base_commons:150:3)
+    at Socket._writeGeneric (node:net:1171:11)
+    at Socket._write (node:net:1183:8)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Interface.<anonymous> (/Users/aryamantepal/Documents/pokemon-stockfish/pkmn_engine/showdown_sim.js:213:17)
+    at Interface.emit (node:events:509:20)
+    at [_onLine] [as _onLine] (node:internal/readline/interface:465:12)
+Emitted 'error' event on Socket instance at:
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  errno: -32,
+  code: 'EPIPE',
+  syscall: 'write'
+}
+
+Node.js v26.5.0

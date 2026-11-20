@@ -15,6 +15,8 @@ day is pinned to the day the agent starts. Past it, ``LLMAgent`` plays its fallb
 
 from __future__ import annotations
 
+import functools
+import json
 import os
 from dataclasses import replace
 from datetime import date
@@ -22,7 +24,7 @@ from datetime import date
 from agents.pokechamp.agent import PokeChampAgent
 from agents.pokechamp import search
 from agents.pokechamp.search import heuristic_roles, llm_roles, minimax
-from arena.llm import DailyBudget, LLMClient
+from arena.llm import DailyBudget, LLMClient, Price
 from pkmn_engine.action import Action
 from pkmn_engine.state import BattleState
 
@@ -35,9 +37,10 @@ CALL_TIMEOUT = 20.0  # seconds; DeepSeek took at most 7.2 s per call over 3,000 
 class PokeChampAblation(PokeChampAgent):
     def __init__(self, name: str = ""):
         self.role = os.environ.get("POKECHAMP_LLM_ROLE", "").strip()
+        tag = os.environ.get("POKECHAMP_RUN_TAG", "").strip()
         if self.role not in ROLES:
             raise ValueError(f"POKECHAMP_LLM_ROLE must be one of {ROLES}, not {self.role!r}")
-        name = name or f"PokeChampLLM-{self.role}"
+        name = name or f"PokeChampLLM-{self.role}{('-' + tag) if tag else ''}"
         provider = os.environ.get("POKECHAMP_PROVIDER", "").strip() or "deepseek"
         model = os.environ.get("POKECHAMP_MODEL", "").strip() or "deepseek-chat"
         cap = float(os.environ.get("POKECHAMP_TOTAL_USD", "").strip() or 1.0)
@@ -45,8 +48,15 @@ class PokeChampAblation(PokeChampAgent):
         # A stalled provider must fail inside the 60 s clock: two tries of CALL_TIMEOUT, then the fallback plays
         # that decision and the battle is flagged. At 120 s a stuck call forfeits every battle until it returns.
         timeout = float(os.environ.get("POKECHAMP_CALL_TIMEOUT", "").strip() or CALL_TIMEOUT)
-        llm = LLMClient.from_env(provider, model, agent=name, timeout=timeout)
-        llm.budget = DailyBudget(llm.log_dir / f"total-budget-{self.role}.json", max_usd=cap, max_tokens=0, today=lambda: day)
+        # POKECHAMP_PRICE_IN / _OUT (USD per million tokens) override arena.llm.PRICES, for a model it doesn't list
+        price_in = os.environ.get("POKECHAMP_PRICE_IN", "").strip()
+        price = Price(float(price_in), float(os.environ["POKECHAMP_PRICE_OUT"])) if price_in else None
+        llm = LLMClient.from_env(provider, model, agent=name, timeout=timeout, price=price)
+        # POKECHAMP_EXTRA_BODY: JSON merged into every request, e.g. {"thinking": {"type": "disabled"}} for a reasoning model
+        extra = json.loads(os.environ.get("POKECHAMP_EXTRA_BODY", "").strip() or "{}")
+        if extra:
+            llm.chat = functools.partial(llm.chat, **extra)
+        llm.budget = DailyBudget(llm.log_dir / f"total-budget-{self.role}{('-' + tag) if tag else ''}.json", max_usd=cap, max_tokens=0, today=lambda: day)
         super().__init__(name=name, llm=llm)
 
     def roles(self):
