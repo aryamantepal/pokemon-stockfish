@@ -101,6 +101,9 @@ class Roles:
     evaluate_many: Optional[Callable[[List[Position]], List[float]]] = None  # scores a batch at once
     parallel_safe: bool = False  # True when propose/predict only make LLM calls, so threads may run them
     trace: Optional[DecisionTrace] = None  # filled with the root's candidates and values when set
+    # With several samples, score only the first unfinished sim of each pair and give that score to all of
+    # its unfinished sims; finished ones still count as wins or losses. One LLM leaf call per pair, not N.
+    one_leaf_per_pair: bool = False
 
     def evaluate_all(self, positions: List[Position]) -> List[float]:
         if self.evaluate_many is not None:
@@ -267,8 +270,18 @@ def _action_values(engine: Engine, state: BattleState, opp_state: BattleState, d
                 leaves.append((i, j, (result.state1, result.state2)))
             else:
                 totals[i][j] += search(engine, result.state1, result.state2, depth - 1, roles, reduce, samples)
-    for (i, j, _), value in zip(leaves, roles.evaluate_all([position for _, _, position in leaves])):
-        totals[i][j] += value
+    if roles.one_leaf_per_pair:
+        unfinished: dict = {}
+        for i, j, _ in leaves:
+            unfinished[i, j] = unfinished.get((i, j), 0) + 1
+        firsts = {}
+        for i, j, position in leaves:
+            firsts.setdefault((i, j), position)
+        for (i, j), value in zip(firsts, roles.evaluate_all(list(firsts.values()))):
+            totals[i][j] += value * unfinished[i, j]
+    else:
+        for (i, j, _), value in zip(leaves, roles.evaluate_all([position for _, _, position in leaves])):
+            totals[i][j] += value
     n = max(1, samples)
     result = [(ours, reduce([v / n for v in vs])) for ours, vs in zip(candidates, totals)]
     if root:

@@ -435,3 +435,21 @@ def test_samples_average_each_pair_over_step_many_rounds():
     assert engine.rounds == 3
     # Leaves come back round by round: a gets 0, 2, 4 and b gets 1, 3, 5
     assert [v for _, v in values] == [2.0, 3.0]
+
+
+def test_one_leaf_per_pair_scores_the_first_unfinished_sim_for_all_of_them():
+    class Counting:
+        def step_many(self, s1, s2, pairs):
+            return [StepResult(state1=s1, state2=s2, winner=None) for _ in pairs]
+
+    calls = []
+    roles = search.Roles(
+        propose=lambda state: [Action.create_move("a"), Action.create_move("b")],
+        predict=lambda opp: [Action.create_move("x")],
+        evaluate=lambda state, opp: 0.0,
+        evaluate_many=lambda positions: calls.append(len(positions)) or [0.25, 0.75][:len(positions)],
+        one_leaf_per_pair=True,
+    )
+    values = search._action_values(Counting(), object(), object(), 1, roles, samples=8)
+    assert calls == [2]  # one leaf per pair, not 16
+    assert [v for _, v in values] == [0.25, 0.75]
