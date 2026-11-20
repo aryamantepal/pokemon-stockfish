@@ -1,0 +1,4 @@
+2026-11-20 10:47:46,700 MewtwoLocal is waiting for gen9randombattlelongtimer challenges on localhost:8000
+2026-11-20 10:48:02,950 SearchBot-v1 lookahead simulator: ShowdownSimEngine
+2026-11-20 10:59:06,442 SearchBot-v1 terastallizes battle=battle-gen9randombattlelongtimer-14967 turn=10 species=tatsugiri move=surf
+2026-11-20 11:19:37,393 MewtwoLocal won vs pokechamp1339 in 19 turns (battle-gen9randombattlelongtimer-14967)

@@ -1,0 +1,2 @@
+{"battle_id": "battle-gen9randombattle-14957", "player": "abyssal", "algo": "heuristic", "backend": "None", "opponent": "MewtwoLocal", "outcome": "win", "turns": 48, "decisions": 52, "decision_mean_s": 0.0, "decision_max_s": 0.0}
+{"battle_id": "battle-gen9randombattle-14959", "player": "abyssal", "algo": "heuristic", "backend": "None", "opponent": "MewtwoLocal", "outcome": "loss", "turns": 18, "decisions": 24, "decision_mean_s": 0.0, "decision_max_s": 0.0}

@@ -1,0 +1,1 @@
+{"battle_id": "battle-gen9randombattlelongtimer-14967", "player": "pokechamp", "algo": "minimax", "backend": "ollama/llama3.1:8b", "opponent": "MewtwoLocal", "outcome": "loss", "turns": 19, "decisions": 23, "decision_mean_s": 104.43, "decision_max_s": 578.03}

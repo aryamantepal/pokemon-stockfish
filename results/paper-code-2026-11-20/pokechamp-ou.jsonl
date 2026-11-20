@@ -1,0 +1,2 @@
+{"battle_id": "battle-gen9ou-14969", "player": "pokechamp", "algo": "minimax", "backend": "ollama/llama3.1:8b", "opponent": "MewtwoOU2", "outcome": "loss", "turns": 28, "decisions": 33, "decision_mean_s": 156.53, "decision_max_s": 475.75}
+{"battle_id": "battle-gen9ou-14970", "player": "pokechamp", "algo": "minimax", "backend": "ollama/llama3.1:8b", "opponent": "MewtwoOU2", "outcome": "loss", "turns": 27, "decisions": 35, "decision_mean_s": 161.41, "decision_max_s": 1313.96}
