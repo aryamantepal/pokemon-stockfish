@@ -59,7 +59,7 @@ Scores below 20 are 0.9% of replies and above 80 are 0.8%. The replies are not c
 
 Edge cases of `parse_score` (table in `parse_audit.py` output): `53.`, `0.6`, `100`, `65%`, `57.5` parse as a reader would. `Score: 7/10` gives 0.07 (a reader means 0.7), `Turn 3: 55` gives 0.03, and `I'd say 60-65` gives 0.6. `1` gives 0.01. I did not change `parse_score`.
 
-### 5. Paid scoring (`score_models.py`, written and tested with a fake client, NOT run)
+### 5. Paid scoring (`score_models.py`, run on 2026-11-21 by `run_paid.sh`)
 
 ```bash
 python results/pokechamp-leaf-diagnostic-2026-11-20/score_models.py \
@@ -96,6 +96,44 @@ DeepSeek prices are off-peak, cache-miss. Peak hours (01:00 to 04:00 and 06:00 t
 ### 6. Analysis (`analyze.py`)
 
 Writes `analysis.md` and `analysis_scatter.png`. Today it fills the heuristic row only. After `score_models.py` runs, rerunning it adds a row per `scores-*.jsonl` with: Spearman vs the heuristic and vs ground truth, whether the scorer's best pair per decision matches the heuristic's and the ground truth's (with the chance rate), mean SD over the 3 repeats of a single, SD across the 8 sims of a pair next to the ground truth's, parse failures and errors, and a score histogram. It also prints the Spearman matrix between all scorers and the ground truth. The question it is built to answer is whether model scores track the ground truth and each other, not which scorer scores highest.
+
+## Results of the paid run (2026-11-21)
+
+495 calls per model on the same 309 positions, prompt unchanged from the battles. Full tables in `analysis.md`.
+
+| scorer | Spearman vs filled truth | vs strict truth (n=190) | vs heuristic | repeat SD, pts | SD over a pair's 8 sims, pts | within-pair corr with truth | parse failures |
+|---|---|---|---|---|---|---|---|
+| heuristic | 0.24 | -0.22 | n/a | 0 | n/a | 0.30 | 0 |
+| claude-haiku-5-5 | 0.30 | 0.52 | -0.12 | 7.1 | 6.0 | -0.06 | 0 |
+| claude-sonnet-5-5 | 0.47 | 0.42 | 0.18 | 2.8 | 4.3 | -0.04 | 0 |
+| deepseek-flash | 0.21 | 0.14 | 0.14 | 8.0 | 8.1 | -0.01 | 7 |
+| deepseek-v4-pro | 0.18 | 0.18 | 0.02 | 10.9 | 11.7 | -0.07 | 0 |
+
+Ground truth's own SD over a pair's 8 sims is 4.8 points.
+
+Within a decision, the pair-mean ground truth of the best pair beats the second-best by a median of 2.9 points (mean 7.4, 9 decisions).
+
+What was measured:
+- **Parsing is not the cause.** 0 to 7 failures in 495 per model. Flash's 7 were replies that began reasoning in prose and were cut off at 16 tokens.
+- **Across positions, the models track the playouts at least as well as the heuristic does.** Sonnet tracks them best, at 0.47. The models also agree with each other (Haiku–Sonnet 0.46, Sonnet–v4-pro 0.36) more than with the heuristic.
+- **Within one pair, no model tracks the 8 sims.** Correlation with the truth is -0.07 to -0.01, against 0.30 for the heuristic. Each model's spread over the 8 sims is about the size of its spread when the same position is asked 3 times. So the differences it reports between sims look like repeat noise.
+- **One DeepSeek call varies by 8 to 11 points on the same position.** That is larger than the median 2.9-point gap between the best and second-best pair.
+
+Hypothesis, not tested in battles: with one leaf per pair, each pair's value is one noisy draw, and minimax takes the minimum over the replies. Noise of 8 to 11 points against gaps of about 3 would then pick pairs nearly at random, which would fit 0/15 and 1/8. The heuristic is deterministic and follows within-pair differences. It ranks positions across battles worse than the models do, yet it wins 57%. That fits search needing consistent small comparisons more than a good absolute estimate. Sonnet has the lowest repeat noise (2.8). It would be the one model worth a battle test, at about $1.27 a battle.
+
+Run notes:
+- Sonnet 5.5 ignored "Reply only with the number". Its one test reply, `sonnet-prose-reply.jsonl`, was 256 tokens of prose, and the parser read its first number as 6. It was scored with a JSON schema of one integer (`output_config`, in `run_paid.sh`), which adds about 185 input tokens a call. The other models got the plain prompt.
+- `deepseek-flash` thinks by default. A first run (`flash-thinking-on-empty.jsonl`) billed 256 thinking tokens a call and returned empty text, so every call was a parse failure. It was rerun with `{"thinking": {"type": "disabled"}}` and `--max-tokens 16`. The ablation's `deepseek-chat` id did not think.
+- A rerun used to skip calls that had failed. `score_models.py` now retries them.
+
+| model | calls | input / output tokens per call | latency mean / max | cost |
+|---|---|---|---|---|
+| claude-haiku-5-5 | 495 | 943 / 15 | 0.64 s / 2.1 s | $0.050 |
+| claude-sonnet-5-5 | 495 (+1 prose test) | 1,128 / 8 | 1.43 s / 2.9 s | $1.160 |
+| deepseek-flash | 495 (+495 thinking-on) | 637 / 1 | 0.93 s / 36.2 s | $0.173 |
+| deepseek-v4-pro | 495 | 636 / 1 | 1.29 s / 36.1 s | $0.209 |
+
+Total: $1.21 Anthropic, $0.38 DeepSeek, $1.59 in all. Every model stayed under its cap.
 
 ## Limits
 

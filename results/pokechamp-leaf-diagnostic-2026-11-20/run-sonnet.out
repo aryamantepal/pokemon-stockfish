@@ -1,0 +1,10 @@
+495 calls planned; worst case per call $0.00321 (count_tokens on 12 sampled prompts)
+{
+ "done_before": 3,
+ "attempted": 492,
+ "errors": 0,
+ "skipped_for_cap": 0,
+ "consecutive_errors": 0,
+ "spent_usd": 1.1557,
+ "left_to_do": 0
+}

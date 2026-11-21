@@ -161,7 +161,8 @@ def run(args, calls: list[dict], chat: Callable, max_input: float) -> dict:
     done, spent = set(), 0.0
     if out.exists():
         for row in read_jsonl(out):
-            done.add((row["id"], row["rep"]))
+            if row.get("error") is None:  # a failed call is retried
+                done.add((row["id"], row["rep"]))
             spent += row.get("cost_usd") or 0.0
     todo = [c for c in calls if (c["id"], c["rep"]) not in done]
     price = Price(args.price_in, args.price_out)
