@@ -65,6 +65,12 @@ class DecisionTrace:
     proposed: Optional[List[Action]] = None
     replies: Optional[List[Action]] = None
     values: Optional[List[Tuple[Action, float]]] = None
+    # From the root ``_action_values``, for callers that look inside the search (``pokechamp_tiebreak``):
+    # ``pair_values[i][j]`` is candidate i against reply j (mean over the sims), ``root_replies`` the replies in
+    # that order, ``leaves[i, j]`` the first unfinished sim's resulting position (absent when every sim ended the battle).
+    pair_values: Optional[List[List[float]]] = None
+    root_replies: Optional[List[Action]] = None
+    leaves: Optional[dict] = None
     _claimed: bool = False
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
 
@@ -286,6 +292,11 @@ def _action_values(engine: Engine, state: BattleState, opp_state: BattleState, d
     result = [(ours, reduce([v / n for v in vs])) for ours, vs in zip(candidates, totals)]
     if root:
         roles.trace.values = result
+        roles.trace.pair_values = [[v / n for v in vs] for vs in totals]
+        roles.trace.root_replies = list(replies)
+        roles.trace.leaves = {}
+        for i, j, position in leaves:
+            roles.trace.leaves.setdefault((i, j), position)
     return result
 
 

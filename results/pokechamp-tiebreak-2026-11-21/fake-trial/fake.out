@@ -1,0 +1,52 @@
+SearchBot-v1 lookahead simulator: ShowdownSimEngine
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15253 turn=2 species=pyroar move=fireblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15254 turn=13 species=beartic move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15255 turn=7 species=ludicolo move=hydropump
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15256 turn=9 species=farigiraf move=psychicnoise
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15257 turn=6 species=hydreigon move=dracometeor
+🚀 Initializing arena: Challenger 'agents/pokechamp_tiebreak/agent.py' vs Benchmark 'v1-search'
+🎮 Format: gen9randombattle | Engine: showdown | Matches: 6
+
+=======================================================
+🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD
+=======================================================
+╒═════════════════════════════════════╤════════════════════════════════════════════════════════════════╕
+│ Challenger                          │ PokeChampTiebreak                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Benchmark                           │ SearchBot-v1                                                   │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Matches Played                      │ 6                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Challenger Wins                     │ 2                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Benchmark Wins                      │ 4                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Draws                               │ 0                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Challenger Win Rate                 │ 33.3%                                                          │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Avg Turns per Match                 │ 29.7                                                           │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Avg Decision Latency                │ 280.84 ms                                                      │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Timeout Violations                  │ 0                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Forfeits                            │ 0                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Illegal Actions / Agent Errors      │ 0 / 0                                                          │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ LLM fallback battles                │ 0                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Agent exceptions (battles)          │ 0 (0)                                                          │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Unplayed battles (no decision made) │ 0                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Clean Win Rate                      │ 33.3% (2/6 battles, no fallback, exception or unplayed battle) │
+╘═════════════════════════════════════╧════════════════════════════════════════════════════════════════╛
+=======================================================
+Tera: 6/6 battles, median turn 1.5, turns 1-2: 4 (66.7%)
+Tera turns: 1:3, 2:1, 7:1, 13:1
+Switching: 39 voluntary switches (6.50 per battle); stayed in and KO'd before moving: 7 (1.17 per battle, 3.93 per 100 turns, 178 turns)
+Failed repeats: 1 (0.17 per battle, 127 moves): first-turn moves 0, Protect 1, Curse with nothing to raise 0
+
+Per-battle results written to results/pokechamp-tiebreak-2026-11-21/fake-trial/fake.jsonl
