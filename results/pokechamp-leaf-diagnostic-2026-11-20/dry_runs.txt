@@ -1,0 +1,77 @@
+{
+ "model": "claude-haiku-5-5",
+ "provider": "anthropic",
+ "calls": 495,
+ "mean_input_tokens": 973.8,
+ "input_tokens_total": 482040,
+ "input_estimate": "count_tokens on 12 sampled prompts",
+ "assumed_output_tokens_per_call": 3.0,
+ "projected_usd": 0.048946,
+ "ceiling_usd_if_every_call_hits_max_tokens": 0.134838,
+ "max_tokens": 256,
+ "extra_body": {
+  "thinking": {
+   "type": "disabled"
+  }
+ }
+}
+{
+ "model": "claude-sonnet-5-5",
+ "provider": "anthropic",
+ "calls": 495,
+ "mean_input_tokens": 973.8,
+ "input_tokens_total": 482040,
+ "input_estimate": "count_tokens on 12 sampled prompts",
+ "assumed_output_tokens_per_call": 3.0,
+ "projected_usd": 0.97893,
+ "ceiling_usd_if_every_call_hits_max_tokens": 2.69676,
+ "max_tokens": 256,
+ "extra_body": {
+  "thinking": {
+   "type": "between_tools"
+  }
+ }
+}
+{
+ "model": "claude-opus-5-5",
+ "provider": "anthropic",
+ "calls": 495,
+ "mean_input_tokens": 973.8,
+ "input_tokens_total": 482040,
+ "input_estimate": "count_tokens on 12 sampled prompts",
+ "assumed_output_tokens_per_call": 3.0,
+ "projected_usd": 1.95786,
+ "ceiling_usd_if_every_call_hits_max_tokens": 12.99672,
+ "max_tokens": 1024,
+ "extra_body": {}
+}
+{
+ "model": "deepseek-flash",
+ "provider": "deepseek",
+ "calls": 495,
+ "mean_input_tokens": 636.7,
+ "input_tokens_total": 315184,
+ "input_estimate": "logged DeepSeek ratio 0.304 tokens/char",
+ "assumed_output_tokens_per_call": 3.0,
+ "projected_usd": 0.048169,
+ "ceiling_usd_if_every_call_hits_max_tokens": 0.148129,
+ "max_tokens": 256,
+ "extra_body": {}
+}
+{
+ "model": "deepseek-v4-pro",
+ "provider": "deepseek",
+ "calls": 495,
+ "mean_input_tokens": 636.7,
+ "input_tokens_total": 315184,
+ "input_estimate": "logged DeepSeek ratio 0.304 tokens/char",
+ "assumed_output_tokens_per_call": 3.0,
+ "projected_usd": 0.210962,
+ "ceiling_usd_if_every_call_hits_max_tokens": 0.568131,
+ "max_tokens": 256,
+ "extra_body": {
+  "thinking": {
+   "type": "disabled"
+  }
+ }
+}
