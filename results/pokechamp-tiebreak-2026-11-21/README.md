@@ -40,7 +40,7 @@ Logs: `tiebreak-decisions.jsonl` in `ARENA_LLM_LOG_DIR`, one line per searched d
 | LLM calls | 246 (41 per battle, 4.7 per tiebreak) |
 | max decision latency | 517 ms (the search; the stub is instant) |
 
-## Paid projection (not run)
+## Paid projection
 
 Haiku 5.5 at $0.10 / $0.50 per million tokens. The diagnostic measured 943 input and 15 output tokens a call, so one call is $0.000102 (checked through `LLMClient` with a stub transport).
 
@@ -52,7 +52,7 @@ Haiku 5.5 at $0.10 / $0.50 per million tokens. The diagnostic measured 943 input
 
 A real model's latency adds about 0.6 s a tiebreak (the diagnostic's Haiku mean was 0.64 s, max 2.1 s), well inside the 60 s clock.
 
-## Run (written, not run)
+## Run
 
 ```bash
 nohup caffeinate -is results/pokechamp-tiebreak-2026-11-21/launch.sh 50 1.00 > results/pokechamp-tiebreak-2026-11-21/launch.log 2>&1 &
@@ -61,3 +61,16 @@ nohup caffeinate -is results/pokechamp-tiebreak-2026-11-21/launch.sh 50 1.00 > r
 `launch.sh <matches> <usd cap> [margin]` starts `run.sh tiebreak` and `run.sh control` together (the control is `pokechamp_nollm`, same N, lambda, clock and opponent, $0), then `watchdog.py` on the tiebreak run. Both play `v1-search` in `gen9randombattle` on the local Showdown server with `--timeout 60`. The tiebreak run's spend is capped twice: `POKECHAMP_TOTAL_USD` (a `DailyBudget` pinned to the start day, past which every decision is the heuristic's and is counted as a `budget` fallback) and the watchdog, which stops the run at cap minus $0.02. The cap is far above the projection; a real number is about $0.25.
 
 Report from `tiebreak.jsonl` and `control.jsonl` (wins, `tb_*` sums, `llm_cost_usd` per battle) and `llm-tiebreak/tiebreak-decisions.jsonl` (what the LLM changed). 50 battles against 57/100 cannot separate a few points: run more battles or read the pick-change rate and fallback count before a win rate.
+
+## Results (2026-11-21, 100 battles each, run side by side against Mewtwo)
+
+| agent | wins vs Mewtwo | 95% Wilson | mean / max decision | timeouts, exceptions, unplayed |
+|---|---|---|---|---|
+| tiebreak (Haiku on near-ties, margin 0.05) | 44/100 | 35–54% | 474 ms / 1,608 ms | 0 |
+| control (`pokechamp_nollm`, N=8, λ=1.0) | 41/100 | 32–51% | 282 ms / 644 ms | 0 |
+
+- **Ties:** 990 of 3,397 searched decisions went to Haiku (29%). It scored 972 of them and changed the heuristic's pick in 474 (49% of those scored).
+- **Fallbacks:** 18, all replies with no number (Haiku reasoned in prose).
+- **Haiku use:** 4,750 calls, $0.43 in all, $0.0043 a battle.
+- **The tiebreak and control can't be told apart.** Haiku changed the pick in about 14% of all decisions, and the win rate moved 3 points, well inside the intervals.
+- **The control did worse than in phase 1.** It won 41/100, against 57/100 for the same config in `results/pokechamp-search-2026-11-20/` (47–66%). The two intervals barely overlap. Phase 1 ran four runs at once, this run two. Showdown can't seed Random Battles, so the teams differ between runs. Why the rate moved is not known. The N=8 run in `results/pokechamp-samples16-2026-11-21/` (150 battles, same night) gives a third measurement.
