@@ -135,7 +135,7 @@ class PokeChampTiebreak(PokeChampAgent):
             self.samples = DEFAULT_SAMPLES
         self.margin = float(os.environ.get("POKECHAMP_TIE_MARGIN", "").strip() or DEFAULT_MARGIN)
         self.tie_max = int(os.environ.get("POKECHAMP_TIE_MAX", "").strip() or 3)
-        self.tie_calls = int(os.environ.get("POKECHAMP_TIE_CALLS", "").strip() or 2)
+        self.tie_calls = max(1, int(os.environ.get("POKECHAMP_TIE_CALLS", "").strip() or 2))
         self._stats: Dict[str, Counter] = defaultdict(Counter)
         self._log_lock = threading.Lock()
         log_dir = getattr(llm, "log_dir", None) or Path(os.environ.get("ARENA_LLM_LOG_DIR", "").strip() or DEFAULT_LOG_DIR)
