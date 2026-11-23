@@ -1,0 +1,53 @@
+SearchBot-v1 lookahead simulator: ShowdownSimEngine
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15966 turn=7 species=crabominable move=drainpunch
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15970 turn=18 species=perrserker move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15974 turn=4 species=glimmora move=earthpower
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15976 turn=3 species=stantler move=terablast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15978 turn=4 species=mudsdale move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15981 turn=14 species=houndstone move=bodypress
+🚀 Initializing arena: Challenger 'agents/pokechamp_nollm/agent.py' vs Benchmark 'v1-search'
+🎮 Format: gen9randombattle | Engine: showdown | Matches: 6
+
+=======================================================
+🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD
+=======================================================
+╒═════════════════════════════════════╤════════════════════════════════════════════════════════════════╕
+│ Challenger                          │ PokeChampNoLLM                                                 │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Benchmark                           │ SearchBot-v1                                                   │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Matches Played                      │ 6                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Challenger Wins                     │ 3                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Benchmark Wins                      │ 3                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Draws                               │ 0                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Challenger Win Rate                 │ 50.0%                                                          │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Avg Turns per Match                 │ 31.2                                                           │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Avg Decision Latency                │ 865.38 ms                                                      │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Timeout Violations                  │ 0                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Forfeits                            │ 0                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Illegal Actions / Agent Errors      │ 0 / 0                                                          │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ LLM fallback battles                │ n/a                                                            │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Agent exceptions (battles)          │ 0 (0)                                                          │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Unplayed battles (no decision made) │ 0                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Clean Win Rate                      │ 50.0% (3/6 battles, no fallback, exception or unplayed battle) │
+╘═════════════════════════════════════╧════════════════════════════════════════════════════════════════╛
+=======================================================
+Tera: 6/6 battles, median turn 2, turns 1-2: 4 (66.7%)
+Tera turns: 1:2, 2:2, 3:1, 8:1
+Switching: 36 voluntary switches (6.00 per battle); stayed in and KO'd before moving: 8 (1.33 per battle, 4.28 per 100 turns, 187 turns)
+Failed repeats: 3 (0.50 per battle, 135 moves): first-turn moves 0, Protect 3, Curse with nothing to raise 0
+
+Per-battle results written to pilot/k2.jsonl
