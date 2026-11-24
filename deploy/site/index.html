@@ -24,7 +24,7 @@
   .cursor::after { content: "▌"; animation: blink 1s steps(1) infinite; color: var(--accent); }
   @keyframes blink { 50% { opacity: 0; } }
   .out { margin: 0 0 0 2ch; }
-  .out[hidden] { display: none; }
+  [hidden] { display: none !important; }
   .dim { color: var(--dim); }
   .boards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   @media (max-width: 640px) { .boards { grid-template-columns: 1fr; } }
@@ -39,7 +39,14 @@
   .bots td.name { white-space: nowrap; }
   ol { margin: 0; padding-left: 3ch; }
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
-  .tabs button[aria-selected="true"] { background: var(--accent); color: var(--bg); }
+  .tabs button[aria-selected="true"], .tabs button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+  #picker h2 { margin-top: 20px; }
+  #lineup { margin: 8px 0 4px; }
+  #lineup ul { list-style: none; margin: 6px 0; padding: 0; }
+  #lineup li { margin: 0 0 4px; }
+  #lineup details { margin: 4px 0; }
+  #lineup summary { cursor: pointer; color: var(--dim); }
+  .prompt textarea { flex: 1; min-width: 0; font: inherit; color: var(--fg); background: none; border: 0; padding: 0; resize: vertical; }
   .unranked { margin-top: 24px; }
   .prompt { display: flex; gap: 1ch; align-items: flex-start; border: 1px dashed var(--line); padding: 10px 12px; margin: 8px 0; }
   .prompt code { flex: 1; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -90,7 +97,7 @@
 
 <div class="cmd" data-cmd="arena --play"></div>
 <div class="out" hidden>
-  <a class="play" id="play" href="/testclient-new.html">&gt; play in your browser</a>
+  <a class="play client" href="/testclient-new.html">&gt; play in your browser</a>
   <ol>
     <li>Click <b>Choose name</b> (top right). Any free name, no password. Our bots' names and the owner's name are reserved.</li>
     <li>Click <b>Find a user</b>, type an opponent below, click <b>Challenge</b>.</li>
@@ -101,21 +108,45 @@
 
 <div class="cmd" data-cmd="arena --trainers"></div>
 <div class="out" hidden>
-  <p>Battle a famous trainer's team with six Pokémon of your own. The bot you challenge plays the trainer, so Magikarp is the easy way in and Mewtwo the hard one.</p>
-  <ol>
-    <li>Click <b>Teambuilder</b> and build any six for a <b>[Gen 9] Trainer</b> format.</li>
-    <li>Challenge a bot, pick the same format, and choose your team.</li>
-  </ol>
-  <table class="bots">
-    <tr><td class="name">Red</td><td class="dim">Crystal, HeartGold / SoulSilver</td></tr>
-    <tr><td class="name">Blue</td><td class="dim">Red / Blue (the Blastoise team)</td></tr>
-    <tr><td class="name">Lance</td><td class="dim">Gold / Silver / Crystal</td></tr>
-    <tr><td class="name">Cynthia</td><td class="dim">Platinum</td></tr>
-    <tr><td class="name">Steven</td><td class="dim">Omega Ruby / Alpha Sapphire</td></tr>
-    <tr><td class="name">Leon</td><td class="dim">Sword / Shield</td></tr>
-    <tr><td class="name">Geeta</td><td class="dim">Scarlet / Violet</td></tr>
-  </table>
-  <p class="dim">Each lineup comes with the trainer's own levels, or every Pokémon set to Lv. 50 or Lv. 100 on both sides. You see the team in team preview. Nothing checks that your sets could be bred or caught, so any Pokémon, move and ability is allowed. These battles are not on the boards.</p>
+  <p>Battle a famous trainer's team with six Pokémon of your own. Pick a lineup, a level rule and the bot that plays it, bring a team, then copy the command.</p>
+  <p class="dim" id="picker-status">loading trainers…</p>
+  <div id="picker" hidden>
+    <h2>1. TRAINER</h2>
+    <div class="tabs" id="pick-trainer" role="group" aria-label="trainer"></div>
+    <div id="lineup"></div>
+
+    <h2>2. LEVELS</h2>
+    <div class="tabs" id="pick-level" role="group" aria-label="level rule"></div>
+    <p class="dim" id="level-note"></p>
+
+    <h2>3. OPPONENT</h2>
+    <div class="tabs" id="pick-bot" role="group" aria-label="bot"></div>
+    <p class="dim" id="bot-note"></p>
+
+    <h2>4. YOUR TEAM</h2>
+    <p>Bring any six Pokémon. Nothing checks that your sets could be bred or caught.</p>
+    <button type="button" id="random-six">random six</button>
+    <span class="dim" id="random-note"></span>
+    <div class="prompt" id="team-box" hidden>
+      <textarea id="team-text" readonly rows="12" spellcheck="false" aria-label="your team"></textarea>
+      <button type="button" id="copy-team">copy</button>
+    </div>
+    <p class="dim">The six come from Showdown's Random Battle sets. Press again for another six. To build your own, use the teambuilder in step 5.</p>
+
+    <h2>5. BATTLE</h2>
+    <ol>
+      <li>Open the <a class="client" href="/testclient-new.html">browser client</a> and click <b>Choose name</b>. Any free name works.</li>
+      <li>Click <b>Teambuilder</b>, then <b>New team</b>. Set the format to <b id="step-format"></b>. Paste your six with <b>Import from text</b>, or add Pokémon by hand. Save it.</li>
+      <li>Type this in any chat box. Pick your team when it asks, then send the challenge:
+        <div class="prompt">
+          <code id="challenge-text"></code>
+          <button type="button" id="copy-challenge">copy</button>
+        </div>
+      </li>
+    </ol>
+    <p class="dim" id="busy-note"></p>
+  </div>
+  <p class="dim">You see the trainer's team in team preview. Levels are the trainer's own, or every Pokémon on both sides set to Lv. 50 or Lv. 100. These battles are not on the boards.</p>
 </div>
 
 <div class="cmd" data-cmd="arena --opponents"></div>
@@ -156,15 +187,140 @@
 <script>
   // The web client finds the server from ?~~host:port; that's this site, which proxies it
   var port = location.port || (location.protocol === 'https:' ? 443 : 80);
-  document.getElementById('play').href = '/testclient-new.html?~~' + location.hostname + ':' + port;
-
-  document.getElementById('copy').addEventListener('click', function () {
-    var button = this, text = document.getElementById('prompt-text');
-    function done(label) { button.textContent = label; setTimeout(function () { button.textContent = 'copy'; }, 1500); }
-    function select() { getSelection().selectAllChildren(text); done('press ⌘C'); }
-    if (navigator.clipboard) navigator.clipboard.writeText(text.textContent).then(function () { done('copied'); }, select);
-    else select();  // no clipboard API outside https
+  Array.prototype.forEach.call(document.querySelectorAll('a.client'), function (a) {
+    a.href = '/testclient-new.html?~~' + location.hostname + ':' + port;
   });
+
+  // Copies getText() on a click; without the clipboard API (no https) it selects the text instead
+  function wireCopy(button, getText, select) {
+    button.addEventListener('click', function () {
+      function done(label) { button.textContent = label; setTimeout(function () { button.textContent = 'copy'; }, 1500); }
+      function fallback() { select(); done('press ⌘C'); }
+      if (navigator.clipboard) navigator.clipboard.writeText(getText()).then(function () { done('copied'); }, fallback);
+      else fallback();
+    });
+  }
+  var promptText = document.getElementById('prompt-text');
+  wireCopy(document.getElementById('copy'), function () { return promptText.textContent; },
+    function () { getSelection().selectAllChildren(promptText); });
+
+  // Trainer picker. trainers.json (from scripts/build_site_trainers.py) holds the lineups, format ids and
+  // bots, and random-sets.json the sets for the random six. This only shows them and joins them into text to paste.
+  (function () {
+    var data = null, pool = null;
+    var pick = { trainer: null, level: 'canon', bot: null };
+    function el(id) { return document.getElementById(id); }
+    function node(tag, text, className) {
+      var n = document.createElement(tag);
+      if (text) n.textContent = text;
+      if (className) n.className = className;
+      return n;
+    }
+    function find(list, test) { return list.filter(test)[0]; }
+
+    // items are [label, value]; the one equal to current is pressed
+    function renderGroup(container, items, current, onPick) {
+      container.textContent = '';
+      items.forEach(function (item) {
+        var b = node('button', item[0]);
+        b.type = 'button';
+        b.setAttribute('aria-pressed', String(item[1] === current));
+        b.addEventListener('click', function () { onPick(item[1]); render(); });
+        container.appendChild(b);
+      });
+    }
+
+    function render() {
+      var trainer = find(data.trainers, function (t) { return t.id === pick.trainer; });
+      var level = find(data.levels, function (l) { return l.key === pick.level; });
+      var botIndex = data.bots.map(function (b) { return b.name; }).indexOf(pick.bot);
+      var bot = data.bots[botIndex];
+      var format = trainer.formats[pick.level];
+
+      renderGroup(el('pick-trainer'), data.trainers.map(function (t) { return [t.name, t.id]; }), pick.trainer,
+        function (v) { pick.trainer = v; });
+      renderGroup(el('pick-level'), data.levels.map(function (l) { return [l.label, l.key]; }), pick.level,
+        function (v) { pick.level = v; });
+      renderGroup(el('pick-bot'), data.bots.map(function (b, i) {
+        var tag = i === 0 ? ' (easiest)' : i === data.bots.length - 1 ? ' (hardest)' : '';
+        return [b.name + tag, b.name];
+      }), pick.bot, function (v) { pick.bot = v; });
+
+      var lineup = el('lineup');
+      lineup.textContent = '';
+      lineup.appendChild(node('div', trainer.title + ', ' + trainer.location + '. ' + trainer.game + '.', 'dim'));
+      var list = node('ul');
+      trainer.party.forEach(function (mon) {
+        var li = node('li');
+        li.appendChild(node('b', mon.species));
+        li.appendChild(document.createTextNode(' Lv. ' + (level.level || mon.level) + ' '));
+        li.appendChild(node('span', (mon.item ? '@ ' + mon.item + ' · ' : '') + mon.moves.join(', '), 'dim'));
+        list.appendChild(li);
+      });
+      lineup.appendChild(list);
+      var details = node('details');
+      details.appendChild(node('summary', 'source'));
+      var source = node('p', trainer.source + ' ', 'dim');
+      var link = node('a', trainer.source_url);
+      link.href = trainer.source_url; link.target = '_blank'; link.rel = 'noopener';
+      source.appendChild(link);
+      details.appendChild(source);
+      lineup.appendChild(details);
+
+      el('level-note').textContent = level.level
+        ? 'Every Pokémon on both sides is set to Lv. ' + level.level + '.'
+        : 'Each Pokémon keeps the level the trainer has in the game. Your Pokémon keep the levels in your team.';
+      el('bot-note').textContent = bot.name + ' will play ' + trainer.trainer + '. The opponents list below says how each bot plays.';
+      el('step-format').textContent = format.name;
+      el('challenge-text').textContent = '/challenge ' + bot.name + ', ' + format.id;
+      el('busy-note').hidden = bot.copies.length < 2;
+      el('busy-note').textContent = bot.copies.length < 2 ? '' : 'If ' + bot.name + ' is busy, use ' +
+        bot.copies.slice(1).join(' or ') + ' in the command instead. The copies play the same.';
+    }
+
+    function sixFrom(sets) {
+      var names = Object.keys(sets);
+      for (var i = names.length - 1; i > 0; i--) {  // shuffle, then take the first six
+        var j = Math.floor(Math.random() * (i + 1)), tmp = names[i]; names[i] = names[j]; names[j] = tmp;
+      }
+      return names.slice(0, 6).map(function (name) {
+        var options = sets[name];
+        return options[Math.floor(Math.random() * options.length)];
+      }).join('\n\n');
+    }
+    function showSix(sets) {
+      el('team-text').value = sixFrom(sets);
+      el('team-box').hidden = false;
+      el('random-note').textContent = '';
+    }
+    el('random-six').addEventListener('click', function () {
+      if (pool) return showSix(pool);
+      el('random-note').textContent = ' loading…';
+      fetch('/random-sets.json')
+        .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
+        .then(function (sets) { pool = sets; showSix(pool); })
+        .catch(function () { el('random-note').textContent = ' could not load the sets. Build a team in the teambuilder instead.'; });
+    });
+
+    wireCopy(el('copy-team'), function () { return el('team-text').value; }, function () { el('team-text').select(); });
+    var challenge = el('challenge-text');
+    wireCopy(el('copy-challenge'), function () { return challenge.textContent; },
+      function () { getSelection().selectAllChildren(challenge); });
+
+    fetch('/trainers.json')
+      .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
+      .then(function (doc) {
+        data = doc;
+        pick.trainer = data.trainers[0].id;
+        pick.bot = data.bots[0].name;
+        el('picker-status').hidden = true;
+        el('picker').hidden = false;
+        render();
+      })
+      .catch(function () {
+        el('picker-status').textContent = 'Could not load the lineups. Open the Teambuilder in the browser client and pick a [Gen 9] Trainer format there.';
+      });
+  })();
 
   // leaderboard-ranking: begin
   // Same rules as arena.leaderboard.standings. MIN_GAMES must match arena.leaderboard.MIN_GAMES.

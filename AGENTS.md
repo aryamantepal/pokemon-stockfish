@@ -159,6 +159,7 @@ This section is the shared source of truth for humans and coding agents. If code
 | Measured results | `docs/showdown-baselines.md` |
 | Trainer lineups (one JSON per trainer + era, with a source citation) | `pkmn_engine/data/bosses/*.json`, loaded by `pkmn_engine/bosses.py` |
 | Trainer battles (the player brings six, the hosted bot you challenge plays the trainer's team; [#102](https://github.com/aryamantepal/pokemon-stockfish/issues/102)) | formats `gen9trainer<lineup>[lv50\|lv100]` in `deploy/showdown-custom-formats.ts`; ids, teams and the accepting bot in `arena/trainers.py` and `arena/serve.py` |
+| Trainer picker on the front page (lineup, level rule, bot, random six, copyable `/challenge`; [#45](https://github.com/aryamantepal/pokemon-stockfish/issues/45)) | Data is generated, never written by hand: `python scripts/build_site_trainers.py` writes `deploy/site/trainers.json` and `deploy/site/random-sets.json`, and `tests/test_site_trainers.py` fails when they drift. The page in `deploy/site/index.html` only renders them. |
 | Species/move data (from Pokémon Showdown's dex) | `pkmn_engine/data/dex_gen9.json` |
 | Web UI (planned, [#45](https://github.com/aryamantepal/pokemon-stockfish/issues/45)) | Render-only. Battles come from the Showdown server and data/AI from Python; never re-implement battle logic in JavaScript. |
 
