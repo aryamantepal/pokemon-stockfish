@@ -1,0 +1,1 @@
+{"battle_id": "battle-gen9randombattle-17138", "format": "gen9randombattle", "challenger": "PokeChampNoLLM", "benchmark": "SearchBot-v1", "outcome": "loss", "turns": 31, "latency_mean_ms": 5105.16, "latency_max_ms": 7613.68, "timeouts": 0, "random_moves": 0, "agent_exceptions": 0, "unplayed": false}
