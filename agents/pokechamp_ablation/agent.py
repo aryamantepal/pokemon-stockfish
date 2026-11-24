@@ -6,7 +6,8 @@
 * ``opponent``: the LLM's prediction of the opponent's replies (plus HeuristicBot's pick)
 * ``leaf``: the LLM scores leaf positions, one call per (ours, theirs) pair (``Roles.one_leaf_per_pair``)
 
-The search is ``POKECHAMP_SAMPLES`` sims per pair with ``POKECHAMP_LAMBDA`` (``search.search_settings``).
+The search is ``POKECHAMP_SAMPLES`` sims per pair with ``POKECHAMP_LAMBDA`` (``search.search_settings``), and
+``POKECHAMP_DEPTH``, ``POKECHAMP_TOPK`` and ``POKECHAMP_SAMPLES2`` set how deep (``search.depth_settings``; depth 1 by default).
 Every decision with more than one legal action searches, forced switches included.
 
 ``POKECHAMP_TOTAL_USD`` is a spend cap for the whole run that doesn't reset at midnight: the budget's
@@ -23,7 +24,7 @@ from datetime import date
 
 from agents.pokechamp.agent import PokeChampAgent
 from agents.pokechamp import search
-from agents.pokechamp.search import heuristic_roles, llm_roles, minimax
+from agents.pokechamp.search import depth_settings, heuristic_roles, llm_roles, minimax
 from arena.llm import DailyBudget, LLMClient, Price
 from pkmn_engine.action import Action
 from pkmn_engine.state import BattleState
@@ -32,6 +33,20 @@ ROLES = ("propose", "opponent", "leaf")
 # The leaf role sends one call per pair, about 100 a decision: twice PokeChamp's 8 at once keeps it inside the 60 s clock
 search.LEAF_WORKERS = 16
 CALL_TIMEOUT = 20.0  # seconds; DeepSeek took at most 7.2 s per call over 3,000 calls
+
+
+def _root_only(root, inner):
+    """``root`` for the first call (the decision's own position), ``inner`` after it. Deeper searches call
+    ``propose`` once per node, so without this an LLM proposer would be asked at every node of depth 2."""
+    called = False
+
+    def propose(state):
+        nonlocal called
+        if called:
+            return inner(state)
+        called = True
+        return root(state)
+    return propose
 
 
 class PokeChampAblation(PokeChampAgent):
@@ -62,7 +77,7 @@ class PokeChampAblation(PokeChampAgent):
     def roles(self):
         heuristic, llm = heuristic_roles(self.engine), llm_roles(self.llm)
         if self.role == "propose":
-            return replace(heuristic, propose=llm.propose, trace=llm.trace)
+            return replace(heuristic, propose=_root_only(llm.propose, heuristic.propose), trace=llm.trace)
         if self.role == "opponent":
             return replace(heuristic, predict=llm.predict, trace=llm.trace)
         return replace(heuristic, evaluate=llm.evaluate, evaluate_many=llm.evaluate_many, trace=llm.trace,
@@ -72,4 +87,6 @@ class PokeChampAblation(PokeChampAgent):
         legal = state.get_legal_actions()
         if len(legal) <= 1 or state.opponent_active is None:
             return legal[0] if legal else Action.create_move("struggle")
-        return minimax(state, 1, self.roles(), self.engine, reduce=self.reduce, samples=self.samples)
+        depth, top_k, samples2 = depth_settings()
+        return minimax(state, depth, self.roles(), self.engine, reduce=self.reduce, samples=self.samples,
+                       top_k=top_k, samples2=samples2)
