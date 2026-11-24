@@ -22,7 +22,7 @@
 			header_up X-Forwarded-For {client_ip}
 		}
 	}
-	@site path / /prompt.md
+	@site path / /prompt.md /trainers.json /random-sets.json
 	handle @site {
 		root * /opt/arena/deploy/site
 		file_server
