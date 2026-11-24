@@ -273,8 +273,9 @@
       el('bot-note').textContent = bot.name + ' will play ' + trainer.trainer + '. The opponents list below says how each bot plays.';
       el('step-format').textContent = format.name;
       el('challenge-text').textContent = '/challenge ' + bot.name + ', ' + format.id;
-      el('busy-note').textContent = 'If ' + bot.name + ' is busy, use ' + bot.copies.slice(1).join(' or ') +
-        ' in the command instead. The copies play the same.';
+      el('busy-note').hidden = bot.copies.length < 2;
+      el('busy-note').textContent = bot.copies.length < 2 ? '' : 'If ' + bot.name + ' is busy, use ' +
+        bot.copies.slice(1).join(' or ') + ' in the command instead. The copies play the same.';
     }
 
     function sixFrom(sets) {
