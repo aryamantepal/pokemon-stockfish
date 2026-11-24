@@ -11,7 +11,7 @@ actions, and replies to each, get the second turn, and ``POKECHAMP_SAMPLES2`` (d
 there (``search.depth_settings``, ``search._pruned_values``).
 
 ``POKECHAMP_BUDGET_MS`` (default 0, no budget) makes depth 2 an anytime search that fits the CPU League's 500 ms
-clock. The clock starts when ``choose_action`` is called. Depth 1 always runs first. Then the kept (action, reply)
+clock (with ``POKECHAMP_TOPK`` above 0; the unpruned search ignores it). The clock starts when ``choose_action`` is called. Depth 1 always runs first. Then the kept (action, reply)
 pairs get their second turn, best action first and its worst replies first, until every one is done or the budget
 runs out. If it runs out, the depth-1 best action is played, because depth-1 and depth-2 values can't be compared.
 Set it a little below the clock (400 for 500 ms) to leave room for Showdown and the websocket.
@@ -51,7 +51,7 @@ class PokeChampNoLLM(BaseAgent):
         if len(legal) <= 1 or state.opponent_active is None:
             return legal[0] if legal else Action.create_move("struggle")
         roles = heuristic_roles(self.engine)
-        if self.budget_ms > 0 and self.depth == 2:
+        if self.budget_ms > 0 and self.depth == 2 and self.top_k > 0:  # only the pruned search checks the budget
             roles.budget = Budget(deadline=started + self.budget_ms / 1000)
         action = minimax(state, self.depth, roles, self.engine, reduce=self.reduce,
                          samples=self.samples, top_k=self.top_k, samples2=self.samples2)
