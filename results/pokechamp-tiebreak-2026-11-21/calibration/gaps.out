@@ -1,0 +1,63 @@
+SearchBot-v1 lookahead simulator: ShowdownSimEngine
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15258 turn=9 species=houndstone move=bodypress
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15259 turn=2 species=medicham move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15260 turn=5 species=gardevoir move=moonblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15261 turn=8 species=toxicroak move=gunkshot
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15262 turn=9 species=mismagius move=thunderbolt
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15263 turn=20 species=perrserker move=uturn
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15264 turn=7 species=dachsbun move=playrough
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15265 turn=6 species=tyranitar move=stoneedge
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15266 turn=3 species=basculinbluestriped move=wavecrash
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15267 turn=1 species=zebstrika move=highhorsepower
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15268 turn=2 species=espeon move=alluringvoice
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15269 turn=4 species=ampharos move=discharge
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15270 turn=3 species=slaking move=gigaimpact
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15271 turn=3 species=deoxysdefense move=nightshade
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15272 turn=11 species=uxie move=psychicnoise
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15273 turn=2 species=magearna move=terablast
+🚀 Initializing arena: Challenger 'agents/pokechamp_tiebreak/agent.py' vs Benchmark 'v1-search'
+🎮 Format: gen9randombattle | Engine: showdown | Matches: 16
+
+=======================================================
+🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD
+=======================================================
+╒═════════════════════════════════════╤══════════════════════════════════════════════════════════════════╕
+│ Challenger                          │ PokeChampTiebreak                                                │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Benchmark                           │ SearchBot-v1                                                     │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Matches Played                      │ 16                                                               │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Challenger Wins                     │ 10                                                               │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Benchmark Wins                      │ 6                                                                │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Draws                               │ 0                                                                │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Challenger Win Rate                 │ 62.5%                                                            │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Avg Turns per Match                 │ 32.0                                                             │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Avg Decision Latency                │ 267.22 ms                                                        │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Timeout Violations                  │ 0                                                                │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Forfeits                            │ 0                                                                │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Illegal Actions / Agent Errors      │ 0 / 0                                                            │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ LLM fallback battles                │ 0                                                                │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Agent exceptions (battles)          │ 0 (0)                                                            │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Unplayed battles (no decision made) │ 0                                                                │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Clean Win Rate                      │ 62.5% (10/16 battles, no fallback, exception or unplayed battle) │
+╘═════════════════════════════════════╧══════════════════════════════════════════════════════════════════╛
+=======================================================
+Tera: 16/16 battles, median turn 3, turns 1-2: 7 (43.8%)
+Tera turns: 1:3, 2:4, 3:3, 4:3, 6:1, 10:1, 22:1
+Switching: 113 voluntary switches (7.06 per battle); stayed in and KO'd before moving: 21 (1.31 per battle, 4.10 per 100 turns, 512 turns)
+Failed repeats: 1 (0.06 per battle, 372 moves): first-turn moves 0, Protect 1, Curse with nothing to raise 0
+
+Per-battle results written to results/pokechamp-tiebreak-2026-11-21/calibration/gaps.jsonl

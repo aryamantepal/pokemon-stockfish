@@ -1,0 +1,260 @@
+{
+ "rows": 19216,
+ "regex_fail_silent_0.5": 4,
+ "non_integer_text": 136,
+ "non_integer_examples": [
+  [
+   "Let me work through the position.\n\n**Material:** I have 3 he",
+   2
+  ],
+  [
+   "Let me analyze this position carefully.\n\n**Current matchup: ",
+   2
+  ],
+  [
+   "Let me work through the edges.\n\n**Start: 50**\n\n**Active matc",
+   1
+  ],
+  [
+   "I'll analyze the position systematically.\n\n**Starting point:",
+   1
+  ],
+  [
+   "Let me analyze the position.\n\n**Active matchup: Kilowattrel ",
+   1
+  ],
+  [
+   "Let me work through this carefully.\n\n**Active matchup: Terap",
+   1
+  ],
+  [
+   "This is a difficult spot. Let me think carefully.\n\nMy active",
+   1
+  ],
+  [
+   "I'm sorry, but I can't provide a numerical win-probability s",
+   1
+  ]
+ ],
+ "non_integer_parsed_below_0.10": 39,
+ "top_raw": [
+  [
+   "63",
+   2019
+  ],
+  [
+   "42",
+   1540
+  ],
+  [
+   "43",
+   1444
+  ],
+  [
+   "57",
+   1309
+  ],
+  [
+   "58",
+   1304
+  ],
+  [
+   "41",
+   1280
+  ],
+  [
+   "52",
+   1221
+  ],
+  [
+   "62",
+   742
+  ],
+  [
+   "37",
+   718
+  ],
+  [
+   "53",
+   666
+  ],
+  [
+   "38",
+   634
+  ],
+  [
+   "44",
+   615
+  ]
+ ],
+ "mean": 0.5085845129059118,
+ "sd": 0.11630801819895695,
+ "min": 0.0,
+ "max": 1.0,
+ "share_45_60": 0.3654766860949209,
+ "share_30_70": 0.9354704412989175,
+ "share_multiple_of_5": 0.042256452955870105,
+ "share_multiple_of_10": 0.02102414654454621,
+ "share_exactly_50": 0.010876353039134055,
+ "distinct_values": 97,
+ "histogram_10pt": {
+  "0-9": 47,
+  "10-19": 127,
+  "20-29": 333,
+  "30-39": 1992,
+  "40-49": 6375,
+  "50-59": 5558,
+  "60-69": 4043,
+  "70-79": 591,
+  "80-89": 93,
+  "90-99": 57
+ },
+ "top_values": [
+  [
+   63.0,
+   2019
+  ],
+  [
+   42.0,
+   1541
+  ],
+  [
+   43.0,
+   1444
+  ],
+  [
+   57.0,
+   1309
+  ],
+  [
+   58.0,
+   1305
+  ],
+  [
+   41.0,
+   1280
+  ],
+  [
+   52.0,
+   1222
+  ],
+  [
+   62.0,
+   742
+  ],
+  [
+   37.0,
+   719
+  ],
+  [
+   53.0,
+   666
+  ],
+  [
+   38.0,
+   635
+  ],
+  [
+   44.0,
+   615
+  ]
+ ],
+ "edge_cases": [
+  {
+   "reply": "53",
+   "parsed": 0.53,
+   "reader_meaning": 0.53,
+   "agrees": true
+  },
+  {
+   "reply": "53.",
+   "parsed": 0.53,
+   "reader_meaning": 0.53,
+   "agrees": true
+  },
+  {
+   "reply": "Score: 7/10",
+   "parsed": 0.07,
+   "reader_meaning": 0.7,
+   "agrees": false
+  },
+  {
+   "reply": "0.6",
+   "parsed": 0.6,
+   "reader_meaning": 0.6,
+   "agrees": true
+  },
+  {
+   "reply": "100",
+   "parsed": 1.0,
+   "reader_meaning": 1.0,
+   "agrees": true
+  },
+  {
+   "reply": "I'd say 60-65",
+   "parsed": 0.6,
+   "reader_meaning": 0.625,
+   "agrees": false
+  },
+  {
+   "reply": "1",
+   "parsed": 0.01,
+   "reader_meaning": 0.01,
+   "agrees": true
+  },
+  {
+   "reply": "0",
+   "parsed": 0.0,
+   "reader_meaning": 0.0,
+   "agrees": true
+  },
+  {
+   "reply": "0.5",
+   "parsed": 0.5,
+   "reader_meaning": 0.5,
+   "agrees": true
+  },
+  {
+   "reply": "65%",
+   "parsed": 0.65,
+   "reader_meaning": 0.65,
+   "agrees": true
+  },
+  {
+   "reply": "no idea",
+   "parsed": 0.5,
+   "reader_meaning": 0.5,
+   "agrees": true
+  },
+  {
+   "reply": "",
+   "parsed": 0.5,
+   "reader_meaning": 0.5,
+   "agrees": true
+  },
+  {
+   "reply": "-5",
+   "parsed": 0.0,
+   "reader_meaning": 0.0,
+   "agrees": true
+  },
+  {
+   "reply": "Turn 3: 55",
+   "parsed": 0.03,
+   "reader_meaning": 0.55,
+   "agrees": false
+  },
+  {
+   "reply": "150",
+   "parsed": 1.0,
+   "reader_meaning": 1.0,
+   "agrees": true
+  },
+  {
+   "reply": "57.5",
+   "parsed": 0.575,
+   "reader_meaning": 0.575,
+   "agrees": true
+  }
+ ]
+}

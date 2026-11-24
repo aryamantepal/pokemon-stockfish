@@ -1,0 +1,103 @@
+2026-11-21 11:42:57,196 - abyssal9132 - WARNING - Received pm: |pm| abyssal9132|~|/raw <img src="https://play.pokemonshowdown.com/sprites/trainers/pokemonbreeder-gen4.png" alt="pokemonbreeder-gen4" width="80" height="80" class="pixelated" style="vertical-align:middle;"/>
+9132
+[38;2;0;10;255m   _________   ________  ________[0m
+[38;2;0;25;255m  / ____/   | / ____/ / / / ____/[0m
+[38;2;0;40;255m / /   / /| |/ /   / /_/ / __/   [0m
+[38;2;0;55;255m/ /___/ ___ / /___/ __  / /___   [0m
+[38;2;0;70;255m\____/_/  |_\____/_/ /_/_____/   [0m
+[38;2;0;85;255m                                 [0m
+
+Loading static game data...
+[38;2;0;255;100m _    ___   _   ___  ___ ___  [0m
+[38;2;0;255;115m| |  / _ \ /_\ |   \| __|   \ [0m
+[38;2;0;255;130m| |_| (_) / _ \| |) | _|| |) |[0m
+[38;2;0;255;145m|____\___/_/ \_\___/|___|___/ [0m
+[38;2;0;255;160m                              [0m
+
+[1/100] loss turns=18 mean=0.0s max=0.0s wins=0/1
+[2/100] loss turns=17 mean=0.0s max=0.0s wins=0/2
+[3/100] loss turns=13 mean=0.0s max=0.0s wins=0/3
+[4/100] win turns=13 mean=0.0s max=0.0s wins=1/4
+[5/100] loss turns=13 mean=0.0s max=0.0s wins=1/5
+[6/100] loss turns=38 mean=0.0s max=0.0s wins=1/6
+[7/100] loss turns=19 mean=0.0s max=0.0s wins=1/7
+[8/100] win turns=21 mean=0.0s max=0.0s wins=2/8
+[9/100] loss turns=18 mean=0.0s max=0.0s wins=2/9
+[10/100] loss turns=24 mean=0.0s max=0.0s wins=2/10
+[11/100] loss turns=12 mean=0.0s max=0.0s wins=2/11
+[12/100] win turns=18 mean=0.0s max=0.0s wins=3/12
+[13/100] loss turns=34 mean=0.0s max=0.0s wins=3/13
+[14/100] loss turns=47 mean=0.0s max=0.0s wins=3/14
+[15/100] loss turns=22 mean=0.0s max=0.0s wins=3/15
+[16/100] win turns=18 mean=0.0s max=0.0s wins=4/16
+[17/100] loss turns=19 mean=0.0s max=0.0s wins=4/17
+[18/100] loss turns=34 mean=0.0s max=0.0s wins=4/18
+[19/100] win turns=21 mean=0.0s max=0.0s wins=5/19
+[20/100] loss turns=23 mean=0.0s max=0.0s wins=5/20
+[21/100] loss turns=25 mean=0.0s max=0.0s wins=5/21
+[22/100] loss turns=14 mean=0.0s max=0.0s wins=5/22
+[23/100] loss turns=15 mean=0.0s max=0.0s wins=5/23
+[24/100] loss turns=15 mean=0.0s max=0.0s wins=5/24
+[25/100] loss turns=18 mean=0.0s max=0.0s wins=5/25
+[26/100] loss turns=16 mean=0.0s max=0.0s wins=5/26
+[27/100] win turns=16 mean=0.0s max=0.0s wins=6/27
+[28/100] loss turns=18 mean=0.0s max=0.0s wins=6/28
+[29/100] loss turns=23 mean=0.0s max=0.0s wins=6/29
+[30/100] loss turns=33 mean=0.0s max=0.0s wins=6/30
+[31/100] loss turns=17 mean=0.0s max=0.0s wins=6/31
+[32/100] win turns=21 mean=0.0s max=0.0s wins=7/32
+[33/100] loss turns=20 mean=0.0s max=0.0s wins=7/33
+[34/100] win turns=20 mean=0.0s max=0.0s wins=8/34
+[35/100] loss turns=30 mean=0.0s max=0.0s wins=8/35
+[36/100] win turns=27 mean=0.0s max=0.0s wins=9/36
+[37/100] win turns=22 mean=0.0s max=0.0s wins=10/37
+[38/100] loss turns=19 mean=0.0s max=0.0s wins=10/38
+[39/100] loss turns=23 mean=0.0s max=0.0s wins=10/39
+[40/100] loss turns=9 mean=0.0s max=0.0s wins=10/40
+[41/100] win turns=14 mean=0.0s max=0.0s wins=11/41
+[42/100] loss turns=17 mean=0.0s max=0.0s wins=11/42
+[43/100] loss turns=26 mean=0.0s max=0.0s wins=11/43
+[44/100] loss turns=20 mean=0.0s max=0.0s wins=11/44
+[45/100] win turns=18 mean=0.0s max=0.0s wins=12/45
+[46/100] win turns=23 mean=0.0s max=0.0s wins=13/46
+[47/100] loss turns=25 mean=0.0s max=0.0s wins=13/47
+[48/100] win turns=20 mean=0.0s max=0.0s wins=14/48
+[49/100] win turns=31 mean=0.0s max=0.0s wins=15/49
+[50/100] loss turns=18 mean=0.0s max=0.0s wins=15/50
+[51/100] loss turns=35 mean=0.0s max=0.0s wins=15/51
+[52/100] win turns=17 mean=0.0s max=0.0s wins=16/52
+[53/100] loss turns=32 mean=0.0s max=0.0s wins=16/53
+[54/100] loss turns=30 mean=0.0s max=0.0s wins=16/54
+[55/100] win turns=22 mean=0.0s max=0.0s wins=17/55
+[56/100] loss turns=30 mean=0.0s max=0.0s wins=17/56
+[57/100] loss turns=18 mean=0.0s max=0.0s wins=17/57
+[58/100] loss turns=17 mean=0.0s max=0.0s wins=17/58
+[59/100] win turns=18 mean=0.0s max=0.0s wins=18/59
+[60/100] loss turns=19 mean=0.0s max=0.0s wins=18/60
+[61/100] win turns=35 mean=0.0s max=0.0s wins=19/61
+[62/100] loss turns=14 mean=0.0s max=0.0s wins=19/62
+[63/100] loss turns=16 mean=0.0s max=0.0s wins=19/63
+[64/100] win turns=27 mean=0.0s max=0.0s wins=20/64
+[65/100] win turns=19 mean=0.0s max=0.0s wins=21/65
+[66/100] win turns=24 mean=0.0s max=0.0s wins=22/66
+[67/100] loss turns=24 mean=0.0s max=0.0s wins=22/67
+[68/100] win turns=16 mean=0.0s max=0.0s wins=23/68
+[69/100] loss turns=31 mean=0.0s max=0.0s wins=23/69
+[70/100] loss turns=19 mean=0.0s max=0.0s wins=23/70
+[71/100] win turns=31 mean=0.0s max=0.0s wins=24/71
+[72/100] win turns=32 mean=0.0s max=0.0s wins=25/72
+[73/100] loss turns=16 mean=0.0s max=0.0s wins=25/73
+[74/100] loss turns=31 mean=0.0s max=0.0s wins=25/74
+[75/100] loss turns=26 mean=0.0s max=0.0s wins=25/75
+[76/100] win turns=18 mean=0.0s max=0.0s wins=26/76
+[77/100] win turns=25 mean=0.0s max=0.0s wins=27/77
+[78/100] win turns=20 mean=0.0s max=0.0s wins=28/78
+[79/100] loss turns=24 mean=0.0s max=0.0s wins=28/79
+[80/100] win turns=16 mean=0.0s max=0.0s wins=29/80
+[81/100] loss turns=25 mean=0.0s max=0.0s wins=29/81
+[82/100] loss turns=19 mean=0.0s max=0.0s wins=29/82
+[83/100] loss turns=23 mean=0.0s max=0.0s wins=29/83
+[84/100] loss turns=25 mean=0.0s max=0.0s wins=29/84
+[85/100] loss turns=16 mean=0.0s max=0.0s wins=29/85
+[86/100] loss turns=14 mean=0.0s max=0.0s wins=29/86
+[87/100] win turns=16 mean=0.0s max=0.0s wins=30/87

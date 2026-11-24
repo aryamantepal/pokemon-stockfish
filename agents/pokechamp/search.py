@@ -23,6 +23,7 @@ Count them with ``FakeLLM`` before you spend money.
 
 from __future__ import annotations
 
+import os
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
@@ -64,6 +65,12 @@ class DecisionTrace:
     proposed: Optional[List[Action]] = None
     replies: Optional[List[Action]] = None
     values: Optional[List[Tuple[Action, float]]] = None
+    # From the root ``_action_values``, for callers that look inside the search (``pokechamp_tiebreak``):
+    # ``pair_values[i][j]`` is candidate i against reply j (mean over the sims), ``root_replies`` the replies in
+    # that order, ``leaves[i, j]`` the first unfinished sim's resulting position (absent when every sim ended the battle).
+    pair_values: Optional[List[List[float]]] = None
+    root_replies: Optional[List[Action]] = None
+    leaves: Optional[dict] = None
     _claimed: bool = False
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
 
@@ -100,6 +107,9 @@ class Roles:
     evaluate_many: Optional[Callable[[List[Position]], List[float]]] = None  # scores a batch at once
     parallel_safe: bool = False  # True when propose/predict only make LLM calls, so threads may run them
     trace: Optional[DecisionTrace] = None  # filled with the root's candidates and values when set
+    # With several samples, score only the first unfinished sim of each pair and give that score to all of
+    # its unfinished sims; finished ones still count as wins or losses. One LLM leaf call per pair, not N.
+    one_leaf_per_pair: bool = False
 
     def evaluate_all(self, positions: List[Position]) -> List[float]:
         if self.evaluate_many is not None:
@@ -200,6 +210,20 @@ def evaluate_leaves(llm: LLMClient, states: List[BattleState]) -> List[float]:
 # --- Search ----------------------------------------------------------------
 
 
+def mixed_reduce(lam: float) -> Reduce:
+    """``lam`` times the worst reply plus ``1 - lam`` times the mean over replies; 1.0 is plain ``min``."""
+    if lam >= 1.0:
+        return min
+    return lambda values: lam * min(values) + (1 - lam) * sum(values) / len(values)
+
+
+def search_settings() -> Tuple[int, Reduce]:
+    """``(samples, reduce)`` from ``POKECHAMP_SAMPLES`` (default 1) and ``POKECHAMP_LAMBDA`` (default 1.0)."""
+    samples = int(os.environ.get("POKECHAMP_SAMPLES", "").strip() or 1)
+    lam = float(os.environ.get("POKECHAMP_LAMBDA", "").strip() or 1.0)
+    return samples, mixed_reduce(lam)
+
+
 def _terminal_value(winner: str, depth: int) -> float:
     """A finished battle's score. ``depth`` is the turns left when it ended, so a sooner win scores
     higher and a sooner loss lower: the search takes a KO now over the same KO next turn."""
@@ -211,11 +235,16 @@ def _terminal_value(winner: str, depth: int) -> float:
 
 
 def _action_values(engine: Engine, state: BattleState, opp_state: BattleState, depth: int, roles: Roles,
-                   reduce: Reduce = min) -> List[Tuple[Action, float]]:
+                   reduce: Reduce = min, samples: int = 1) -> List[Tuple[Action, float]]:
     """Each proposed action with its value over the opponent's replies, ``depth`` turns deep.
 
     ``reduce`` folds an action's per-reply values, listed in the order ``roles.predict`` returned the
     replies. The default, ``min``, is the worst case.
+
+    ``samples`` is how many times each (ours, theirs) pair is simulated; a pair's value is the mean
+    over them, so one unlucky damage roll, crit or miss can't decide it. With more than one sample,
+    an engine with ``step_many`` plays each sample in one round trip for every pair, sharing one seed;
+    one sample steps each pair on its own, as before.
 
     ``predict`` runs once per node: the opponent's options don't depend on which action we pick.
     On the last turn the positions are collected first and scored in one ``evaluate_all`` batch,
@@ -231,27 +260,48 @@ def _action_values(engine: Engine, state: BattleState, opp_state: BattleState, d
         if root:
             roles.trace.values = flat
         return flat
-    values: List[List[float]] = [[0.0] * len(replies) for _ in candidates]
+    pairs = [(i, j) for i in range(len(candidates)) for j in range(len(replies))]
+    totals: List[List[float]] = [[0.0] * len(replies) for _ in candidates]
     leaves: List[Tuple[int, int, Position]] = []
-    for i, ours in enumerate(candidates):
-        for j, theirs in enumerate(replies):
-            result = engine.step(state, opp_state, ours, theirs)
+    step_many = getattr(engine, "step_many", None) if samples > 1 else None
+    for _ in range(max(1, samples)):
+        if step_many is not None:
+            results = step_many(state, opp_state, [(candidates[i], replies[j]) for i, j in pairs])
+        else:
+            results = [engine.step(state, opp_state, candidates[i], replies[j]) for i, j in pairs]
+        for (i, j), result in zip(pairs, results):
             if result.winner:
-                values[i][j] = _terminal_value(result.winner, depth)
+                totals[i][j] += _terminal_value(result.winner, depth)
             elif depth == 1:
                 leaves.append((i, j, (result.state1, result.state2)))
             else:
-                values[i][j] = search(engine, result.state1, result.state2, depth - 1, roles, reduce)
-    for (i, j, _), value in zip(leaves, roles.evaluate_all([position for _, _, position in leaves])):
-        values[i][j] = value
-    result = [(ours, reduce(vs)) for ours, vs in zip(candidates, values)]
+                totals[i][j] += search(engine, result.state1, result.state2, depth - 1, roles, reduce, samples)
+    if roles.one_leaf_per_pair:
+        unfinished: dict = {}
+        for i, j, _ in leaves:
+            unfinished[i, j] = unfinished.get((i, j), 0) + 1
+        firsts = {}
+        for i, j, position in leaves:
+            firsts.setdefault((i, j), position)
+        for (i, j), value in zip(firsts, roles.evaluate_all(list(firsts.values()))):
+            totals[i][j] += value * unfinished[i, j]
+    else:
+        for (i, j, _), value in zip(leaves, roles.evaluate_all([position for _, _, position in leaves])):
+            totals[i][j] += value
+    n = max(1, samples)
+    result = [(ours, reduce([v / n for v in vs])) for ours, vs in zip(candidates, totals)]
     if root:
         roles.trace.values = result
+        roles.trace.pair_values = [[v / n for v in vs] for vs in totals]
+        roles.trace.root_replies = list(replies)
+        roles.trace.leaves = {}
+        for i, j, position in leaves:
+            roles.trace.leaves.setdefault((i, j), position)
     return result
 
 
 def search(engine: Engine, state: BattleState, opp_state: BattleState, depth: int, roles: Roles,
-           reduce: Reduce = min) -> float:
+           reduce: Reduce = min, samples: int = 1) -> float:
     """Value of the position with ``depth`` turns left: max over ``roles.propose`` of ``reduce`` over
     ``roles.predict`` (``min`` by default).
 
@@ -259,14 +309,15 @@ def search(engine: Engine, state: BattleState, opp_state: BattleState, depth: in
     (``result.winner``), score it as a large win or loss instead of searching further."""
     if depth == 0:
         return roles.evaluate(state, opp_state)
-    return max((value for _, value in _action_values(engine, state, opp_state, depth, roles, reduce)), default=-float("inf"))
+    return max((value for _, value in _action_values(engine, state, opp_state, depth, roles, reduce, samples)), default=-float("inf"))
 
 
-def minimax(state: BattleState, depth: int, roles: Roles, engine: Engine, reduce: Reduce = min) -> Action:
+def minimax(state: BattleState, depth: int, roles: Roles, engine: Engine, reduce: Reduce = min,
+            samples: int = 1) -> Action:
     """The root: build ``opponent_view(state, engine)``, then return the proposed action with the best value.
 
     The root is ``search``'s top layer, except it remembers which action produced the best value.
     On a tie, the action proposed first wins."""
     assert depth >= 1, "minimax needs at least one turn of lookahead"
-    values = _action_values(engine, state, opponent_view(state, engine), depth, roles, reduce)
+    values = _action_values(engine, state, opponent_view(state, engine), depth, roles, reduce, samples)
     return max(values, key=lambda pair: pair[1])[0]

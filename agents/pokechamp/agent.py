@@ -14,7 +14,8 @@ from __future__ import annotations
 import os
 from typing import Optional
 
-from agents.pokechamp.search import DecisionTrace, candidate_actions, describe_action, llm_roles, minimax, opponent_view
+from agents.pokechamp.search import (DecisionTrace, candidate_actions, describe_action, llm_roles, minimax, opponent_view,
+                                     search_settings)
 from agents.v1_search.agent import SearchBot, default_engine
 from arena.llm import LLMAgent, LLMClient
 from pkmn_engine.action import Action
@@ -35,6 +36,8 @@ class PokeChampAgent(LLMAgent):
             llm = LLMClient.from_env(provider, model, agent=name)
         super().__init__(name, llm)
         self._engine = None  # started on first use: Showdown's simulator spawns a Node process
+        # Sims per (ours, theirs) pair and the worst-case/mean mix; the defaults are the paper's 1 and pure min
+        self.samples, self.reduce = search_settings()
 
     @property
     def engine(self):
@@ -83,4 +86,4 @@ class PokeChampAgent(LLMAgent):
 
     def _search(self, state: BattleState) -> Action:
         """The search a full decision runs; subclasses swap it."""
-        return minimax(state, DEPTH, llm_roles(self.llm), self.engine)
+        return minimax(state, DEPTH, llm_roles(self.llm), self.engine, reduce=self.reduce, samples=self.samples)

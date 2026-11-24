@@ -1,0 +1,147 @@
+SearchBot-v1 lookahead simulator: ShowdownSimEngine
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14754 turn=2 species=sandaconda move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14759 turn=10 species=gastrodon move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14767 turn=5 species=keldeoresolute move=secretsword
+WARNING arena.runner: Agent PokeChampLLM-leaf exceeded 60000ms budget in battle-gen9randombattle-14769, turn 12 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampLLM-leaf exceeded 60000ms budget in battle-gen9randombattle-14769, turn 13 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampLLM-leaf exceeded 60000ms budget in battle-gen9randombattle-14769, turn 14 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14769: 3 consecutive timeouts
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14772: still running a call from a previous battle
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14773: still running a call from a previous battle
+2026-11-20 02:02:25,487 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move focusblast" to the room "battle-gen9randombattle-14772" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move focusblast" to the room "battle-gen9randombattle-14772" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14774: still running a call from a previous battle
+2026-11-20 02:02:25,951 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose switch Empoleon" to the room "battle-gen9randombattle-14773" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose switch Empoleon" to the room "battle-gen9randombattle-14773" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14775: still running a call from a previous battle
+2026-11-20 02:02:26,378 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move poltergeist" to the room "battle-gen9randombattle-14774" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move poltergeist" to the room "battle-gen9randombattle-14774" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14776: still running a call from a previous battle
+2026-11-20 02:02:26,859 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose switch Illumise" to the room "battle-gen9randombattle-14775" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose switch Illumise" to the room "battle-gen9randombattle-14775" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14777: still running a call from a previous battle
+2026-11-20 02:02:27,301 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move uturn" to the room "battle-gen9randombattle-14776" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move uturn" to the room "battle-gen9randombattle-14776" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14778: still running a call from a previous battle
+2026-11-20 02:02:27,778 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move fireblast" to the room "battle-gen9randombattle-14777" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move fireblast" to the room "battle-gen9randombattle-14777" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14779: still running a call from a previous battle
+2026-11-20 02:02:28,251 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move nastyplot" to the room "battle-gen9randombattle-14778" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move nastyplot" to the room "battle-gen9randombattle-14778" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14780: still running a call from a previous battle
+2026-11-20 02:02:28,715 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose switch Pecharunt" to the room "battle-gen9randombattle-14779" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose switch Pecharunt" to the room "battle-gen9randombattle-14779" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14781: still running a call from a previous battle
+2026-11-20 02:02:29,185 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move doubleedge" to the room "battle-gen9randombattle-14780" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move doubleedge" to the room "battle-gen9randombattle-14780" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14782: still running a call from a previous battle
+2026-11-20 02:02:29,655 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move dragondance" to the room "battle-gen9randombattle-14781" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move dragondance" to the room "battle-gen9randombattle-14781" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14783: still running a call from a previous battle
+2026-11-20 02:02:30,100 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move psyshock" to the room "battle-gen9randombattle-14782" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move psyshock" to the room "battle-gen9randombattle-14782" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14784: still running a call from a previous battle
+2026-11-20 02:02:30,565 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose switch Donphan" to the room "battle-gen9randombattle-14783" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose switch Donphan" to the room "battle-gen9randombattle-14783" but it failed because you were not in that room.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14784 turn=1 species=rampardos move=earthquake
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14785: still running a call from a previous battle
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14784 turn=1 species=rampardos move=rockslide
+2026-11-20 02:02:31,032 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move rockslide terastallize" to the room "battle-gen9randombattle-14784" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move rockslide terastallize" to the room "battle-gen9randombattle-14784" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14786: still running a call from a previous battle
+2026-11-20 02:02:31,502 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose switch Moltres" to the room "battle-gen9randombattle-14785" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose switch Moltres" to the room "battle-gen9randombattle-14785" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14788: still running a call from a previous battle
+2026-11-20 02:02:31,966 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move scaleshot" to the room "battle-gen9randombattle-14786" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move scaleshot" to the room "battle-gen9randombattle-14786" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14791: still running a call from a previous battle
+2026-11-20 02:02:32,427 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move psyshock" to the room "battle-gen9randombattle-14788" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move psyshock" to the room "battle-gen9randombattle-14788" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14793: still running a call from a previous battle
+2026-11-20 02:02:32,915 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move earthquake" to the room "battle-gen9randombattle-14791" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move earthquake" to the room "battle-gen9randombattle-14791" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14795: still running a call from a previous battle
+2026-11-20 02:02:33,396 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move uturn" to the room "battle-gen9randombattle-14793" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move uturn" to the room "battle-gen9randombattle-14793" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14797: still running a call from a previous battle
+2026-11-20 02:02:33,852 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose switch Klawf" to the room "battle-gen9randombattle-14795" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose switch Klawf" to the room "battle-gen9randombattle-14795" but it failed because you were not in that room.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14797 turn=1 species=magearna move=fleurcannon
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14799: still running a call from a previous battle
+2026-11-20 02:02:34,300 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move fleurcannon" to the room "battle-gen9randombattle-14797" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move fleurcannon" to the room "battle-gen9randombattle-14797" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14801: still running a call from a previous battle
+2026-11-20 02:02:34,765 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move airslash" to the room "battle-gen9randombattle-14799" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move airslash" to the room "battle-gen9randombattle-14799" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14803: still running a call from a previous battle
+2026-11-20 02:02:35,218 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move judgment" to the room "battle-gen9randombattle-14801" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move judgment" to the room "battle-gen9randombattle-14801" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14805: still running a call from a previous battle
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14803 turn=1 species=ogerponhearthflame move=stompingtantrum
+2026-11-20 02:02:35,678 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move stompingtantrum terastallize" to the room "battle-gen9randombattle-14803" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move stompingtantrum terastallize" to the room "battle-gen9randombattle-14803" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14807: still running a call from a previous battle
+2026-11-20 02:02:36,131 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move psychicnoise" to the room "battle-gen9randombattle-14805" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move psychicnoise" to the room "battle-gen9randombattle-14805" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14809: still running a call from a previous battle
+2026-11-20 02:02:36,603 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose switch Mismagius" to the room "battle-gen9randombattle-14807" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose switch Mismagius" to the room "battle-gen9randombattle-14807" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14811: still running a call from a previous battle
+2026-11-20 02:02:37,066 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move fleurcannon" to the room "battle-gen9randombattle-14809" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move fleurcannon" to the room "battle-gen9randombattle-14809" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14813: still running a call from a previous battle
+2026-11-20 02:02:37,522 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose switch Entei" to the room "battle-gen9randombattle-14811" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose switch Entei" to the room "battle-gen9randombattle-14811" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14815: still running a call from a previous battle
+2026-11-20 02:02:37,983 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move energyball" to the room "battle-gen9randombattle-14813" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move energyball" to the room "battle-gen9randombattle-14813" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14817: still running a call from a previous battle
+2026-11-20 02:02:38,444 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move fireblast" to the room "battle-gen9randombattle-14815" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move fireblast" to the room "battle-gen9randombattle-14815" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14819: still running a call from a previous battle
+2026-11-20 02:02:38,912 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose switch Armarouge" to the room "battle-gen9randombattle-14817" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose switch Armarouge" to the room "battle-gen9randombattle-14817" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14821: still running a call from a previous battle
+2026-11-20 02:02:39,377 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose switch Golem" to the room "battle-gen9randombattle-14819" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose switch Golem" to the room "battle-gen9randombattle-14819" but it failed because you were not in that room.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14821 turn=1 species=wyrdeer move=earthquake
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14823: still running a call from a previous battle
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14821 turn=1 species=wyrdeer move=earthquake
+2026-11-20 02:02:39,770 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move earthquake terastallize" to the room "battle-gen9randombattle-14821" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move earthquake terastallize" to the room "battle-gen9randombattle-14821" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14825: still running a call from a previous battle
+2026-11-20 02:02:40,230 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move psychic" to the room "battle-gen9randombattle-14823" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move psychic" to the room "battle-gen9randombattle-14823" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14827: still running a call from a previous battle
+2026-11-20 02:02:40,720 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move willowisp" to the room "battle-gen9randombattle-14825" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move willowisp" to the room "battle-gen9randombattle-14825" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14829: still running a call from a previous battle
+2026-11-20 02:02:41,169 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose switch Whiscash" to the room "battle-gen9randombattle-14827" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose switch Whiscash" to the room "battle-gen9randombattle-14827" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14831: still running a call from a previous battle
+2026-11-20 02:02:41,624 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move bodypress" to the room "battle-gen9randombattle-14829" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move bodypress" to the room "battle-gen9randombattle-14829" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14833: still running a call from a previous battle
+2026-11-20 02:02:42,073 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move uturn" to the room "battle-gen9randombattle-14831" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move uturn" to the room "battle-gen9randombattle-14831" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14835: still running a call from a previous battle
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14833 turn=1 species=noivern move=flamethrower
+2026-11-20 02:02:42,526 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move flamethrower terastallize" to the room "battle-gen9randombattle-14833" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move flamethrower terastallize" to the room "battle-gen9randombattle-14833" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14837: still running a call from a previous battle
+2026-11-20 02:02:43,013 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move gigaimpact" to the room "battle-gen9randombattle-14835" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move gigaimpact" to the room "battle-gen9randombattle-14835" but it failed because you were not in that room.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14837 turn=1 species=bastiodon move=bodypress
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14839: still running a call from a previous battle
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14837 turn=1 species=bastiodon move=bodypress
+2026-11-20 02:02:43,476 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move bodypress terastallize" to the room "battle-gen9randombattle-14837" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move bodypress terastallize" to the room "battle-gen9randombattle-14837" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14841: still running a call from a previous battle
+2026-11-20 02:02:43,917 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move extremespeed" to the room "battle-gen9randombattle-14839" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move extremespeed" to the room "battle-gen9randombattle-14839" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14843: still running a call from a previous battle
+2026-11-20 02:02:44,377 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move moonblast" to the room "battle-gen9randombattle-14841" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move moonblast" to the room "battle-gen9randombattle-14841" but it failed because you were not in that room.
+WARNING arena.runner: Agent PokeChampLLM-leaf forfeits battle-gen9randombattle-14845: still running a call from a previous battle
+2026-11-20 02:02:44,843 - SearchBotv11d3f1 - WARNING - Popup message received: |popup|You tried to send "/choose move closecombat" to the room "battle-gen9randombattle-14843" but it failed because you were not in that room.
+WARNING SearchBotv11d3f1: Popup message received: |popup|You tried to send "/choose move closecombat" to the room "battle-gen9randombattle-14843" but it failed because you were not in that room.

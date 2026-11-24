@@ -1,0 +1,90 @@
+SearchBot-v1 lookahead simulator: ShowdownSimEngine
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14849 turn=29 species=latios move=lusterpurge
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14854 turn=3 species=ampharos move=discharge
+SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.88 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 7.88 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 7.88 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 7.88 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 7.88 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 7.88 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 7.88 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 7.88 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 7.88 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 7.88 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 7.88 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 7.88 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 7.88 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 7.88 ms each
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14857 turn=13 species=irontreads move=earthquake
+SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 7.88 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 7.88 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 7.88 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 7.88 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 7.88 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 49 pairs at 7.88 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 49 pairs at 7.88 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 49 pairs at 7.88 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 49 pairs at 7.88 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 7.88 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 7.88 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 7.88 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 7.88 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 7.88 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 7.88 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 7.88 ms each
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14859 turn=3 species=slaking move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14861 turn=5 species=crabominable move=knockoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14863 turn=9 species=typhlosion move=eruption
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14865 turn=3 species=honchkrow move=bravebird
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14868 turn=15 species=hatterene move=drainingkiss
+2026-11-20 07:46:22,929 - PokeChampLLMccfd0 - WARNING - Received pm: |pm| PokeChampLLMccfd0|~|/error /choose - must be used in a chat room, not a console
+WARNING PokeChampLLMccfd0: Received pm: |pm| PokeChampLLMccfd0|~|/error /choose - must be used in a chat room, not a console
+ERROR arena.runner: Battle 9 of PokeChampLLM-opponent vs SearchBot-v1 exceeded 2400s; stopping this series after 8 battles.
+🚀 Initializing arena: Challenger 'agents/pokechamp_ablation/agent.py' vs Benchmark 'v1-search'
+🎮 Format: gen9randombattle | Engine: showdown | Matches: 50
+
+=======================================================
+🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD
+=======================================================
+╒═════════════════════════════════════╤════════════════════════════════════════════════════════════════╕
+│ Challenger                          │ PokeChampLLM-opponent                                          │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Benchmark                           │ SearchBot-v1                                                   │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Matches Played                      │ 8                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Challenger Wins                     │ 2                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Benchmark Wins                      │ 6                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Draws                               │ 0                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Challenger Win Rate                 │ 25.0%                                                          │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Avg Turns per Match                 │ 37.4                                                           │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Avg Decision Latency                │ 1805.81 ms                                                     │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Timeout Violations                  │ 0                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Forfeits                            │ 0                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Illegal Actions / Agent Errors      │ 0 / 0                                                          │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ LLM fallback battles                │ 0                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Agent exceptions (battles)          │ 0 (0)                                                          │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Unplayed battles (no decision made) │ 0                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Clean Win Rate                      │ 25.0% (2/8 battles, no fallback, exception or unplayed battle) │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│ Stalled Battles (series stopped)    │ 1                                                              │
+╘═════════════════════════════════════╧════════════════════════════════════════════════════════════════╛
+=======================================================
+Tera: 8/8 battles, median turn 2, turns 1-2: 6 (75.0%)
+Tera turns: 1:2, 2:4, 4:1, 15:1
+Switching: 81 voluntary switches (10.12 per battle); stayed in and KO'd before moving: 12 (1.50 per battle, 4.01 per 100 turns, 299 turns)
+Failed repeats: 2 (0.25 per battle, 197 moves): first-turn moves 0, Protect 2, Curse with nothing to raise 0
+
+Per-battle results written to results/pokechamp-ablation-2026-11-20/opponent.jsonl

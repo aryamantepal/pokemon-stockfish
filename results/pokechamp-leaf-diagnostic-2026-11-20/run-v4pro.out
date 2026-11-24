@@ -1,0 +1,10 @@
+495 calls planned; worst case per call $0.00115 (logged DeepSeek ratio 0.304 tokens/char)
+{
+ "done_before": 0,
+ "attempted": 495,
+ "errors": 0,
+ "skipped_for_cap": 0,
+ "consecutive_errors": 0,
+ "spent_usd": 0.2089,
+ "left_to_do": 0
+}

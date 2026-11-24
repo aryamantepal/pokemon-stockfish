@@ -378,3 +378,68 @@ def test_env_files_are_parsed_and_never_override_the_shell(tmp_path):
     assert load_env_file(path, environ, override=True) == ["FOO", "NEW"]
     assert environ["FOO"] == "from-file"
     assert load_env_file(tmp_path / "missing", {}) == []
+
+
+class FakeAnthropic:
+    """Stands in for ``anthropic.Anthropic``: ``messages.create`` takes the next scripted reply or raises it."""
+
+    def __init__(self, *replies):
+        self.replies, self.calls = list(replies), []
+        self.messages = self
+
+    def create(self, **kwargs):
+        from types import SimpleNamespace as NS
+
+        self.calls.append(kwargs)
+        item = self.replies.pop(0) if self.replies else NS(content=[NS(type="text", text="57")], usage=NS(input_tokens=10, output_tokens=2))
+        if isinstance(item, Exception):
+            raise item
+        return item
+
+
+def test_the_anthropic_provider_sends_through_the_sdk_and_prices_the_call(tmp_path):
+    from types import SimpleNamespace as NS
+
+    fake = FakeAnthropic(NS(content=[NS(type="thinking", text="hm"), NS(type="text", text="6"), NS(type="text", text="3")],
+                            usage=NS(input_tokens=1_000_000, output_tokens=500_000, cache_creation_input_tokens=None, cache_read_input_tokens=0)))
+    transport = llm.AnthropicTransport("ak-secret", client=fake)
+    c = client(tmp_path, transport, provider="anthropic", model="claude-sonnet-5-5", env={"ANTHROPIC_API_KEY": "ak-secret"})
+    result = c.chat([{"role": "system", "content": "be brief"}, {"role": "user", "content": "score?"}],
+                    max_tokens=16, temperature=0.7, thinking={"type": "between_tools"})
+    assert result.text == "63"  # thinking blocks are not part of the answer
+    assert result.cost_usd == pytest.approx(2.0 + 0.5 * 10.0)
+    (sent,) = fake.calls
+    assert "temperature" not in sent  # the API rejects it
+    assert sent["system"] == "be brief" and sent["messages"] == [{"role": "user", "content": "score?"}]
+    assert sent["max_tokens"] == 16 and sent["thinking"] == {"type": "between_tools"} and sent["model"] == "claude-sonnet-5-5"
+
+
+def test_the_anthropic_provider_needs_a_key_and_a_default_max_tokens(tmp_path):
+    with pytest.raises(llm.LLMConfigError, match="ANTHROPIC_API_KEY"):
+        client(tmp_path, provider="anthropic", model="claude-haiku-5-5", env={"ANTHROPIC_API_KEY": ""})
+    fake = FakeAnthropic()
+    c = client(tmp_path, llm.AnthropicTransport("k", client=fake), provider="anthropic", model="claude-haiku-5-5",
+               env={"ANTHROPIC_API_KEY": "k"})
+    c.chat([{"role": "user", "content": "x"}])
+    assert fake.calls[0]["max_tokens"] == llm.AnthropicTransport.DEFAULT_MAX_TOKENS
+
+
+def test_anthropic_errors_map_to_transient_or_final(tmp_path):
+    import anthropic
+    try:
+        import httpx2 as httpx  # the SDK's own HTTP library since 2.x
+    except ImportError:
+        import httpx
+
+    request = httpx.Request("POST", "https://api.anthropic.com/v1/messages")
+    rate = anthropic.RateLimitError("slow down", response=httpx.Response(429, request=request), body=None)
+    bad = anthropic.BadRequestError("temperature is not allowed", response=httpx.Response(400, request=request), body=None)
+    fake = FakeAnthropic(rate, rate, bad)
+    transport = llm.AnthropicTransport("k", client=fake)
+    messages = {"messages": [{"role": "user", "content": "x"}]}
+    c = client(tmp_path, transport, provider="anthropic", model="claude-haiku-5-5", env={"ANTHROPIC_API_KEY": "k"})
+    with pytest.raises(llm.TransientError):  # one retry, then the second 429 gets through
+        c.chat(messages["messages"])
+    with pytest.raises(llm.LLMError) as e:
+        c.chat(messages["messages"])
+    assert not isinstance(e.value, llm.TransientError) and "HTTP 400" in str(e.value)

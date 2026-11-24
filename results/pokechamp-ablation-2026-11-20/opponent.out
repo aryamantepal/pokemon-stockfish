@@ -1,0 +1,88 @@
+SearchBot-v1 lookahead simulator: ShowdownSimEngine
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14912 turn=21 species=minun move=thunderbolt
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14913 turn=2 species=landorustherian move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14914 turn=6 species=ironvaliant move=spiritbreak
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14916 turn=12 species=dunsparce move=roost
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14917 turn=3 species=oranguru move=psyshock
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14919 turn=5 species=terrakion move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14920 turn=3 species=groudon move=heatcrash
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14921 turn=7 species=magcargo move=powergem
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14922 turn=14 species=ironbundle move=freezedry
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14924 turn=43 species=rabsca move=bugbuzz
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14925 turn=4 species=lunala move=psyshock
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14926 turn=16 species=seviper move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14928 turn=4 species=misdreavus move=drainingkiss
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14929 turn=2 species=manaphy move=hydropump
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14930 turn=2 species=regice move=thunderbolt
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14931 turn=11 species=mabosstiff move=crunch
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14932 turn=5 species=phione move=scald
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14933 turn=15 species=ninetales move=fireblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14934 turn=14 species=brambleghast move=poltergeist
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14935 turn=3 species=bruxish move=psychicfangs
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14936 turn=20 species=hitmonchan move=knockoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14937 turn=3 species=diancie move=diamondstorm
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14939 turn=13 species=mudsdale move=heavyslam
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14940 turn=6 species=yanmega move=bugbuzz
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14942 turn=14 species=cresselia move=psyshock
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14943 turn=10 species=hitmontop move=tripleaxel
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14945 turn=5 species=bisharp move=throatchop
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14946 turn=1 species=rillaboom move=woodhammer
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14947 turn=8 species=oranguru move=thunderbolt
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14949 turn=16 species=chandelure move=fireblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14950 turn=3 species=fezandipiti move=moonblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14952 turn=6 species=torterra move=headlongrush
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14953 turn=22 species=clawitzer move=dragonpulse
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14954 turn=3 species=golduck move=hydropump
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14956 turn=15 species=cyclizar move=dracometeor
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14958 turn=5 species=masquerain move=hurricane
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14961 turn=24 species=ironcrown move=tachyoncutter
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14962 turn=4 species=garchomp move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14964 turn=10 species=farigiraf move=psychicnoise
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14965 turn=3 species=maushold move=populationbomb
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-14966 turn=10 species=rampardos move=rockslide
+🚀 Initializing arena: Challenger 'agents/pokechamp_ablation/agent.py' vs Benchmark 'v1-search'
+🎮 Format: gen9randombattle | Engine: showdown | Matches: 42
+
+=======================================================
+🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD
+=======================================================
+╒═════════════════════════════════════╤══════════════════════════════════════════════════════════════════╕
+│ Challenger                          │ PokeChampLLM-opponent                                            │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Benchmark                           │ SearchBot-v1                                                     │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Matches Played                      │ 42                                                               │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Challenger Wins                     │ 13                                                               │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Benchmark Wins                      │ 29                                                               │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Draws                               │ 0                                                                │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Challenger Win Rate                 │ 31.0%                                                            │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Avg Turns per Match                 │ 28.4                                                             │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Avg Decision Latency                │ 1115.18 ms                                                       │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Timeout Violations                  │ 0                                                                │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Forfeits                            │ 0                                                                │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Illegal Actions / Agent Errors      │ 0 / 0                                                            │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ LLM fallback battles                │ 0                                                                │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Agent exceptions (battles)          │ 0 (0)                                                            │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Unplayed battles (no decision made) │ 0                                                                │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Clean Win Rate                      │ 31.0% (13/42 battles, no fallback, exception or unplayed battle) │
+╘═════════════════════════════════════╧══════════════════════════════════════════════════════════════════╛
+=======================================================
+Tera: 42/42 battles, median turn 2, turns 1-2: 28 (66.7%)
+Tera turns: 1:18, 2:10, 3:2, 4:3, 5:7, 7:2
+Switching: 324 voluntary switches (7.71 per battle); stayed in and KO'd before moving: 77 (1.83 per battle, 6.47 per 100 turns, 1191 turns)
+Failed repeats: 2 (0.05 per battle, 748 moves): first-turn moves 0, Protect 2, Curse with nothing to raise 0
+
+Per-battle results written to results/pokechamp-ablation-2026-11-20/opponent.jsonl

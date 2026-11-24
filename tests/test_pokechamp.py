@@ -14,7 +14,7 @@ from agents.pokechamp.agent import PokeChampAgent
 from agents.pokechamp.fake_llm import FakeLLM
 from arena.llm import LLMError
 from pkmn_engine.action import Action
-from pkmn_engine.deterministic import DeterministicEngine
+from pkmn_engine.deterministic import DeterministicEngine, StepResult
 from pkmn_engine.showdown_sim import ShowdownSimEngine
 from pkmn_engine.showdown_sim import available as showdown_available
 from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
@@ -405,3 +405,51 @@ def test_every_pokechamp_search_plays_the_replies_it_predicts(variant):
     assert len(root_replies - {"volcarona"}) >= 2  # the LLM picked sampled moves, and they were offered as replies
     if variant != "mcts":  # MCTS samples replies, so it may never try a low-ranked one
         assert root_replies <= {a.choice for _, a, _ in recording.steps}
+
+
+def test_mixed_reduce_weights_worst_case_against_mean():
+    assert search.mixed_reduce(1.0) is min
+    assert search.mixed_reduce(0.5)([0.0, 10.0]) == 2.5
+    assert search.mixed_reduce(0.0)([0.0, 10.0, 20.0]) == 10.0
+
+
+def test_samples_average_each_pair_over_step_many_rounds():
+    """Each sample is one ``step_many`` round for every pair, and a pair's leaf value is the mean."""
+
+    class Counting:
+        def __init__(self):
+            self.rounds = 0
+
+        def step_many(self, s1, s2, pairs):
+            self.rounds += 1
+            return [StepResult(state1=s1, state2=s2, winner=None) for _ in pairs]
+
+    engine = Counting()
+    scores = iter(range(100))
+    roles = search.Roles(
+        propose=lambda state: [Action.create_move("a"), Action.create_move("b")],
+        predict=lambda opp: [Action.create_move("x")],
+        evaluate=lambda state, opp: float(next(scores)),
+    )
+    values = search._action_values(engine, object(), object(), 1, roles, samples=3)
+    assert engine.rounds == 3
+    # Leaves come back round by round: a gets 0, 2, 4 and b gets 1, 3, 5
+    assert [v for _, v in values] == [2.0, 3.0]
+
+
+def test_one_leaf_per_pair_scores_the_first_unfinished_sim_for_all_of_them():
+    class Counting:
+        def step_many(self, s1, s2, pairs):
+            return [StepResult(state1=s1, state2=s2, winner=None) for _ in pairs]
+
+    calls = []
+    roles = search.Roles(
+        propose=lambda state: [Action.create_move("a"), Action.create_move("b")],
+        predict=lambda opp: [Action.create_move("x")],
+        evaluate=lambda state, opp: 0.0,
+        evaluate_many=lambda positions: calls.append(len(positions)) or [0.25, 0.75][:len(positions)],
+        one_leaf_per_pair=True,
+    )
+    values = search._action_values(Counting(), object(), object(), 1, roles, samples=8)
+    assert calls == [2]  # one leaf per pair, not 16
+    assert [v for _, v in values] == [0.25, 0.75]

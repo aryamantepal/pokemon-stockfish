@@ -3,7 +3,7 @@
 An agent author gets four things:
 
 * ``LLMClient``: one OpenAI-compatible ``chat`` call, configured from environment variables
-  (``NVIDIA_API_KEY``, ``DEEPSEEK_API_KEY``, ``MISTRAL_API_KEY``, local Ollama), that prices each
+  (``NVIDIA_API_KEY``, ``DEEPSEEK_API_KEY``, ``MISTRAL_API_KEY``, local Ollama; ``ANTHROPIC_API_KEY`` goes through the official SDK), that prices each
   call from ``PRICES`` and writes a per-battle JSONL log of prompts, responses, latency, tokens
   and cost.
 * ``DailyBudget``: a token and dollar cap per day (``ARENA_LLM_DAILY_USD``, default $2, and
@@ -80,6 +80,8 @@ PROVIDERS: dict[str, Provider] = {
     "deepseek": Provider("deepseek", "DEEPSEEK_API_KEY", "DEEPSEEK_BASE_URL", "https://api.deepseek.com", False),
     "mistral": Provider("mistral", "MISTRAL_API_KEY", "MISTRAL_BASE_URL", "https://api.mistral.ai/v1", False),
     "ollama": Provider("ollama", None, "OLLAMA_BASE_URL", "http://localhost:11434/v1", True),
+    # Not OpenAI-compatible: ``LLMClient`` sends it through the official SDK (``AnthropicTransport``)
+    "anthropic": Provider("anthropic", "ANTHROPIC_API_KEY", "ANTHROPIC_BASE_URL", "https://api.anthropic.com", False),
 }
 
 
@@ -106,6 +108,9 @@ PRICES: dict[tuple[str, str], Price] = {
     ("mistral", "mistral-small-latest"): Price(0.20, 0.60),
     ("mistral", "mistral-medium-latest"): Price(0.50, 2.50),
     ("mistral", "mistral-large-latest"): Price(2.00, 6.00),
+    ("anthropic", "claude-haiku-5-5"): Price(0.10, 0.50),  # prompts up to 100k tokens
+    ("anthropic", "claude-sonnet-5-5"): Price(2.00, 10.00),
+    ("anthropic", "claude-opus-5-5"): Price(4.00, 20.00),
 }
 
 
@@ -267,6 +272,55 @@ def urllib_transport(url: str, headers: Mapping[str, str], payload: dict, timeou
         raise TransientError(f"could not reach {url}: {e}") from None
     except ValueError as e:
         raise LLMError(f"{url} did not answer with JSON: {e}") from None
+
+
+class AnthropicTransport:
+    """The ``Transport`` for the ``anthropic`` provider: one ``messages.create`` call through the official SDK,
+    with the request and reply converted to and from the OpenAI chat shape ``LLMClient.chat`` uses.
+
+    System messages go to ``system``. ``max_tokens`` is required by the API (``DEFAULT_MAX_TOKENS`` when the
+    caller sets none). ``temperature`` is dropped: the API rejects it on these models. Other ``extra`` keys,
+    such as ``thinking``, pass through. ``client`` is only for tests; the SDK's own retries are off because
+    ``LLMClient`` retries ``TransientError`` itself."""
+
+    DEFAULT_MAX_TOKENS = 64
+
+    def __init__(self, api_key: str, base_url: str = "https://api.anthropic.com", client: Any = None):
+        self._api_key, self._base_url, self._client = api_key, base_url, client
+
+    def _sdk(self) -> Any:
+        if self._client is None:
+            import anthropic  # imported here so the other providers work without the SDK
+
+            self._client = anthropic.Anthropic(api_key=self._api_key, base_url=self._base_url, max_retries=0)
+        return self._client
+
+    def __call__(self, url: str, headers: Mapping[str, str], payload: dict, timeout: float) -> dict:
+        try:
+            import anthropic
+        except ImportError:
+            raise LLMConfigError("the anthropic provider needs the SDK: pip install anthropic") from None
+
+        request = {k: v for k, v in payload.items() if k not in ("messages", "temperature")}
+        request.setdefault("max_tokens", self.DEFAULT_MAX_TOKENS)
+        system = [m["content"] for m in payload["messages"] if m["role"] == "system"]
+        if system:
+            request["system"] = "\n\n".join(system)
+        request["messages"] = [m for m in payload["messages"] if m["role"] != "system"]
+        try:
+            reply = self._sdk().messages.create(timeout=timeout, **request)
+        except (anthropic.RateLimitError, anthropic.InternalServerError, anthropic.APIConnectionError) as e:
+            raise TransientError(f"anthropic: {type(e).__name__}: {str(e)[:200]}") from None
+        except anthropic.APIStatusError as e:
+            error = TransientError if e.status_code >= 500 or e.status_code in (408, 409) else LLMError
+            raise error(f"anthropic: HTTP {e.status_code}: {str(e.message)[:300]}") from None
+        except anthropic.APIError as e:
+            raise LLMError(f"anthropic: {type(e).__name__}: {str(e)[:200]}") from None
+        text = "".join(block.text for block in reply.content if getattr(block, "type", "") == "text")
+        usage = reply.usage
+        prompt = usage.input_tokens + (getattr(usage, "cache_creation_input_tokens", 0) or 0) + (getattr(usage, "cache_read_input_tokens", 0) or 0)
+        return {"choices": [{"message": {"content": text}}],
+                "usage": {"prompt_tokens": prompt, "completion_tokens": usage.output_tokens}}
 
 
 class NullTracer:
@@ -449,7 +503,7 @@ class LLMClient:
         self.log_dir = Path(log_dir or env.get("ARENA_LLM_LOG_DIR", "").strip() or DEFAULT_LOG_DIR)
         self.budget = budget if budget is not None else DailyBudget.from_env(self.log_dir / f"budget-{_UNSAFE.sub('_', agent)}.json", env)
         self.tracer = tracer if tracer is not None else tracer_from_env(env)
-        self.transport = transport or urllib_transport
+        self.transport = transport or (AnthropicTransport(self._key, self.base_url) if provider == "anthropic" else urllib_transport)
         self.timeout = timeout
         self.retries = retries
         self._sleep = sleep
