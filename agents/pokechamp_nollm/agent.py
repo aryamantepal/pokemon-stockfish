@@ -5,11 +5,26 @@ It isolates the search from the LLM: if this loses as often as PokeChamp does, t
 
 ``POKECHAMP_SAMPLES`` (default 1) is how many sims each (ours, theirs) pair gets, and ``POKECHAMP_LAMBDA``
 (default 1.0, pure worst case) weights the worst reply against the mean in ``search.mixed_reduce``.
+
+``POKECHAMP_DEPTH`` (default 1) is how many turns deep. At 2, ``POKECHAMP_TOPK`` (default 3) is how many of our
+actions, and replies to each, get the second turn, and ``POKECHAMP_SAMPLES2`` (default 2) is the sims per pair
+there (``search.depth_settings``, ``search._pruned_values``).
+
+``POKECHAMP_BUDGET_MS`` (default 0, no budget) makes depth 2 an anytime search that fits the CPU League's 500 ms
+clock (with ``POKECHAMP_TOPK`` above 0; the unpruned search ignores it). The clock starts when ``choose_action`` is called. Depth 1 always runs first. Then the kept (action, reply)
+pairs get their second turn, best action first and its worst replies first, until every one is done or the budget
+runs out. If it runs out, the depth-1 best action is played, because depth-1 and depth-2 values can't be compared.
+Set it a little below the clock (400 for 500 ms) to leave room for Showdown and the websocket.
+``POKECHAMP_DECISION_LOG``, when set to a path, gets one JSON line per decision: its time and whether depth 2 finished.
 """
 
 from __future__ import annotations
 
-from agents.pokechamp.search import heuristic_roles, minimax, search_settings
+import json
+import os
+import time
+
+from agents.pokechamp.search import Budget, depth_settings, heuristic_roles, minimax, search_settings
 from agents.v1_search.agent import default_engine
 from pkmn_engine.action import Action
 from pkmn_engine.agent import BaseAgent
@@ -20,6 +35,8 @@ class PokeChampNoLLM(BaseAgent):
     def __init__(self, name: str = "PokeChampNoLLM"):
         super().__init__(name=name)
         self.samples, self.reduce = search_settings()
+        self.depth, self.top_k, self.samples2 = depth_settings()
+        self.budget_ms = float(os.environ.get("POKECHAMP_BUDGET_MS", "").strip() or 0)
         self._engine = None
 
     @property
@@ -29,7 +46,18 @@ class PokeChampNoLLM(BaseAgent):
         return self._engine
 
     def choose_action(self, state: BattleState) -> Action:
+        started = time.monotonic()
         legal = state.get_legal_actions()
         if len(legal) <= 1 or state.opponent_active is None:
             return legal[0] if legal else Action.create_move("struggle")
-        return minimax(state, 1, heuristic_roles(self.engine), self.engine, reduce=self.reduce, samples=self.samples)
+        roles = heuristic_roles(self.engine)
+        if self.budget_ms > 0 and self.depth == 2 and self.top_k > 0:  # only the pruned search checks the budget
+            roles.budget = Budget(deadline=started + self.budget_ms / 1000)
+        action = minimax(state, self.depth, roles, self.engine, reduce=self.reduce,
+                         samples=self.samples, top_k=self.top_k, samples2=self.samples2)
+        log = os.environ.get("POKECHAMP_DECISION_LOG", "").strip()
+        if log:
+            done = roles.budget.depth2_completed if roles.budget is not None else None
+            with open(log, "a") as f:
+                f.write(json.dumps({"ms": round((time.monotonic() - started) * 1000, 1), "depth2_completed": done}) + "\n")
+        return action

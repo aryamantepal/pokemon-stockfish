@@ -1,0 +1,373 @@
+SearchBot-v1 lookahead simulator: ShowdownSimEngine
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16732, turn 1 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16732 turn=4 species=barraskewda move=closecombat
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16732, turn 9 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16732, turn 10 (2 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16735 turn=14 species=heatran move=magmastorm
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16736 turn=3 species=ampharos move=discharge
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16736, turn 20 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16738 turn=12 species=mienshao move=highjumpkick
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16739 turn=2 species=cetitan move=iciclecrash
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16741 turn=6 species=basculin move=wavecrash
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16743, turn 1 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16743 turn=5 species=sudowoodo move=headsmash
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16744 turn=3 species=cobalion move=ironhead
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16745 turn=5 species=mew move=psychic
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16747 turn=3 species=ironmoth move=fireblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16750 turn=2 species=granbull move=playrough
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16751 turn=5 species=annihilape move=ragefist
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16753 turn=11 species=rotomfan move=thunderbolt
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16754 turn=9 species=terapagosterastal move=terastarstorm
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16756 turn=6 species=stantler move=terablast
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16759, turn 4 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16759 turn=7 species=lucario move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16761 turn=12 species=terrakion move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16763 turn=3 species=donphan move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16765 turn=2 species=golem move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16767 turn=1 species=perrserker move=closecombat
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16767, turn 6 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16767, turn 15 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16769 turn=6 species=eternatus move=dynamaxcannon
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16770 turn=4 species=hydreigon move=dracometeor
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16770, turn 14 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16772 turn=4 species=moltres move=willowisp
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16773 turn=22 species=vigoroth move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16774 turn=7 species=slowbro move=scald
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16776 turn=4 species=haxorus move=outrage
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16776, turn 4 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16776, turn 5 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16776, turn 6 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM forfeits battle-gen9randombattle-16776: 3 consecutive timeouts
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16777 turn=3 species=cinderace move=highjumpkick
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16779 turn=26 species=vigoroth move=bodyslam
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16781 turn=1 species=arceussteel move=judgment
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16782 turn=6 species=regidrago move=dragonclaw
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16784 turn=3 species=suicune move=scald
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16784, turn 13 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16788 turn=3 species=ironhands move=drainpunch
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16788, turn 3 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16788, turn 4 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16788, turn 5 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM forfeits battle-gen9randombattle-16788: 3 consecutive timeouts
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16789 turn=3 species=tinglu move=spikes
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16791 turn=3 species=regieleki move=terablast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16793 turn=1 species=bombirdier move=knockoff
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16793, turn 5 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16794 turn=6 species=chandelure move=fireblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16796 turn=1 species=sudowoodo move=woodhammer
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16798, turn 5 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16798, turn 6 (2 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16798 turn=7 species=cacturne move=leafstorm
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16798, turn 7 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM forfeits battle-gen9randombattle-16798: 3 consecutive timeouts
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16799 turn=11 species=piloswine move=earthquake
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16799, turn 14 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16799, turn 15 (2 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16800 turn=8 species=venusaur move=gigadrain
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16802 turn=6 species=golduck move=hydropump
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16803 turn=3 species=articunogalar move=psyshock
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16805 turn=7 species=noctowl move=roost
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16807 turn=7 species=darkrai move=sludgebomb
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16808 turn=8 species=regice move=thunderbolt
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16811, turn 13 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16811 turn=14 species=wyrdeer move=earthquake
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16811, turn 14 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16813, turn 4 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16813, turn 5 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16813, turn 6 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM forfeits battle-gen9randombattle-16813: 3 consecutive timeouts
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16814 turn=4 species=manaphy move=energyball
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16815 turn=22 species=oinkolognef move=bodyslam
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16818 turn=5 species=spiritomb move=poltergeist
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16818, turn 10 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16821 turn=3 species=regice move=icebeam
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16823 turn=1 species=wugtrio move=throatchop
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16825 turn=5 species=flapple move=outrage
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16827, turn 8 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16827, turn 9 (2 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16827 turn=13 species=oranguru move=focusblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16828 turn=3 species=kilowattrel move=roost
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16828, turn 13 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16828, turn 14 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16828, turn 17 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16828, turn 20 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16828, turn 21 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16830 turn=7 species=comfey move=terablast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16832 turn=15 species=granbull move=earthquake
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16832, turn 34 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16835 turn=4 species=okidogi move=knockoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16837 turn=3 species=pawmot move=doubleshock
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16837, turn 21 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16837, turn 23 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16837, turn 24 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16837, turn 25 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM forfeits battle-gen9randombattle-16837: 3 consecutive timeouts
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16839 turn=5 species=hatterene move=drainingkiss
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16841 turn=3 species=latios move=lusterpurge
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16843 turn=4 species=whiscash move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16844 turn=9 species=feraligatr move=liquidation
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16845 turn=1 species=walkingwake move=flamethrower
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16846 turn=3 species=darkrai move=sludgebomb
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16846, turn 19 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16846, turn 20 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16846, turn 22 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16846, turn 23 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16846, turn 24 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM forfeits battle-gen9randombattle-16846: 3 consecutive timeouts
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16847 turn=2 species=plusle move=thunderbolt
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16849 turn=9 species=cacturne move=knockoff
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16851, turn 13 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16851, turn 14 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16851, turn 15 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM forfeits battle-gen9randombattle-16851: 3 consecutive timeouts
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16853 turn=6 species=ampharos move=dazzlinggleam
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16855 turn=13 species=comfey move=storedpower
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16855, turn 16 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16855, turn 18 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16857 turn=3 species=bisharp move=ironhead
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16857, turn 16 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16858 turn=3 species=walkingwake move=flamethrower
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16860 turn=11 species=walkingwake move=flamethrower
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16861 turn=16 species=vaporeon move=scald
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16863, turn 5 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16863 turn=15 species=oranguru move=psyshock
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16863, turn 22 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16863, turn 23 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16863, turn 28 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16866 turn=3 species=skuntank move=fireblast
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16866, turn 14 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16868 turn=4 species=sinistcha move=strengthsap
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16869 turn=2 species=gumshoos move=doubleedge
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16869, turn 14 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16871 turn=9 species=magmortar move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16872 turn=6 species=zamazentacrowned move=bodypress
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16874 turn=35 species=avalugghisui move=stoneedge
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16874, turn 37 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16874, turn 38 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16874, turn 39 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM forfeits battle-gen9randombattle-16874: 3 consecutive timeouts
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16877 turn=2 species=zamazentacrowned move=bodypress
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16878 turn=7 species=toucannon move=knockoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16880 turn=8 species=umbreon move=toxic
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16884 turn=4 species=yanmega move=bugbuzz
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16884, turn 5 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16885 turn=4 species=blastoise move=terablast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16886 turn=4 species=alcremierubyswirl move=terablast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16888 turn=9 species=gumshoos move=doubleedge
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16888, turn 16 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16888, turn 17 (2 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16891 turn=10 species=exeggutor move=gigadrain
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16892 turn=5 species=rotom move=shadowball
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16893 turn=4 species=weezinggalar move=strangesteam
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16896 turn=4 species=chienpao move=throatchop
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16898 turn=5 species=heatran move=lavaplume
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16899 turn=5 species=munkidori move=sludgewave
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16901 turn=11 species=tentacruel move=sludgebomb
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16904 turn=26 species=wigglytuff move=dazzlinggleam
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16907 turn=3 species=diancie move=diamondstorm
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16907, turn 12 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16909 turn=4 species=wochien move=ruination
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16911 turn=4 species=gumshoos move=doubleedge
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16911, turn 7 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16912 turn=3 species=arceussteel move=judgment
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16914 turn=5 species=regidrago move=outrage
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16916, turn 5 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16916 turn=12 species=muk move=knockoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16917 turn=3 species=reuniclus move=focusblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16919 turn=5 species=cinderace move=pyroball
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16921 turn=12 species=typhlosion move=eruption
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16922 turn=6 species=glalie move=earthquake
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16922, turn 15 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16922, turn 22 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16922, turn 32 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16925 turn=6 species=ribombee move=terablast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16927 turn=2 species=medicham move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16929 turn=3 species=dialgaorigin move=heavyslam
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16930 turn=4 species=cacturne move=knockoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16931 turn=3 species=barraskewda move=closecombat
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16933, turn 4 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16933 turn=8 species=phione move=rest
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16933, turn 8 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16933, turn 10 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16935, turn 10 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16935, turn 11 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16935, turn 12 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM forfeits battle-gen9randombattle-16935: 3 consecutive timeouts
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16936 turn=2 species=ironvaliant move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16938 turn=7 species=hydreigon move=dracometeor
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16941 turn=13 species=slaking move=gigaimpact
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16943 turn=2 species=magnezone move=discharge
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16943, turn 5 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16945 turn=5 species=hypno move=knockoff
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16947, turn 4 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16947 turn=15 species=hooh move=earthquake
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16947, turn 18 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16947, turn 19 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16947, turn 20 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM forfeits battle-gen9randombattle-16947: 3 consecutive timeouts
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16948, turn 4 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16948 turn=6 species=inteleon move=hydropump
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16950 turn=1 species=copperajah move=playrough
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16951 turn=5 species=dudunsparcethreesegment move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16952 turn=5 species=gastrodoneast move=earthquake
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16954, turn 3 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16954 turn=4 species=uxie move=psychicnoise
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16954, turn 4 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16954, turn 44 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16954, turn 45 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16954, turn 46 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM forfeits battle-gen9randombattle-16954: 3 consecutive timeouts
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16956 turn=5 species=weezing move=fireblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16957 turn=8 species=granbull move=playrough
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16959 turn=4 species=volcanion move=flamethrower
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16959, turn 8 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16961 turn=3 species=lurantis move=superpower
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16962 turn=12 species=vigoroth move=bodyslam
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16962, turn 12 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16962, turn 15 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16962, turn 16 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16962, turn 17 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM forfeits battle-gen9randombattle-16962: 3 consecutive timeouts
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16964 turn=5 species=tropius move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16966 turn=3 species=groudon move=heatcrash
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16968 turn=4 species=tropius move=dualwingbeat
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16968, turn 11 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16969 turn=5 species=flareon move=facade
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16972 turn=6 species=corviknight move=bravebird
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16973 turn=4 species=quaquaval move=roost
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16975 turn=4 species=houndoom move=fireblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16977 turn=7 species=braviary move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16979 turn=4 species=kingdra move=dragondance
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16980 turn=4 species=ampharos move=dazzlinggleam
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16980, turn 11 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16980, turn 13 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16980, turn 17 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16982 turn=2 species=magnezone move=thunderbolt
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16984 turn=4 species=mightyena move=playrough
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16984, turn 9 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16986 turn=2 species=ogerponwellspring move=ivycudgel
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16988 turn=3 species=appletun move=appleacid
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16991 turn=4 species=emboar move=flareblitz
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16992 turn=3 species=dodrio move=bravebird
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16994 turn=3 species=enamorus move=superpower
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16995 turn=3 species=mudsdale move=heavyslam
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16997 turn=27 species=greedent move=earthquake
+SearchBot-v1 lookahead simulator: ShowdownSimEngine
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16999, turn 5 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16999, turn 6 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16999 turn=11 species=lycanrocmidnight move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17000 turn=8 species=houndoom move=darkpulse
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-17002, turn 6 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17002 turn=7 species=bellossom move=terablast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17004 turn=6 species=milotic move=recover
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17006 turn=6 species=taurospaldeaaqua move=closecombat
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-17006, turn 16 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17007 turn=4 species=alomomola move=scald
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17009 turn=9 species=fezandipiti move=roost
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17012 turn=8 species=mandibuzz move=bravebird
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17014 turn=8 species=vaporeon move=haze
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17016 turn=8 species=stantler move=earthpower
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17017 turn=5 species=chesnaught move=woodhammer
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17019 turn=9 species=noctowl move=hypervoice
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17021 turn=2 species=zoroarkhisui move=hypervoice
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17022 turn=3 species=zarudedada move=knockoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17023 turn=1 species=thundurus move=terablast
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-17023, turn 9 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17024 turn=31 species=armarouge move=armorcannon
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17026 turn=3 species=mimikyu move=playrough
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17027 turn=4 species=greedent move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17029 turn=3 species=gastrodoneast move=sludgebomb
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17031 turn=1 species=lucario move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17033 turn=4 species=mimikyu move=drainpunch
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17035 turn=11 species=stonjourner move=heatcrash
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17036 turn=24 species=zangoose move=facade
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17038 turn=10 species=politoed move=surf
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-17038, turn 11 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-17038, turn 12 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-17038, turn 13 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM forfeits battle-gen9randombattle-17038: 3 consecutive timeouts
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17040 turn=3 species=floatzel move=wavecrash
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17041 turn=19 species=venusaur move=knockoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17043 turn=16 species=seviper move=gigadrain
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17045 turn=17 species=raichualola move=thunderbolt
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17046 turn=3 species=scizor move=bulletpunch
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17047 turn=5 species=weavile move=knockoff
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-17047, turn 7 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-17047, turn 8 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-17047, turn 9 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM forfeits battle-gen9randombattle-17047: 3 consecutive timeouts
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17048 turn=3 species=azelf move=psychic
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17050 turn=4 species=oricoriopau move=quiverdance
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17052 turn=3 species=zamazentacrowned move=bodypress
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-17052, turn 22 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-17052, turn 23 (2 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17054 turn=4 species=porygonz move=shadowball
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17056 turn=3 species=eiscue move=icespinner
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17057 turn=3 species=armarouge move=armorcannon
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17059 turn=2 species=mandibuzz move=bravebird
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17060 turn=6 species=kyogre move=thunder
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-17060, turn 18 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-17060, turn 19 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-17060, turn 20 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM forfeits battle-gen9randombattle-17060: 3 consecutive timeouts
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17062 turn=7 species=zapdosgalar move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17066 turn=13 species=noivern move=hurricane
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17067 turn=1 species=mabosstiff move=playrough
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17069 turn=4 species=misdreavus move=drainingkiss
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17070 turn=16 species=regigigas move=sleeptalk
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17072 turn=1 species=ribombee move=terablast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17074 turn=3 species=fezandipiti move=terablast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17075 turn=4 species=sudowoodo move=headsmash
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17077 turn=3 species=ironhands move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17079 turn=6 species=pelipper move=hurricane
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-17080, turn 3 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17080 turn=4 species=ironhands move=closecombat
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-17080, turn 8 (1 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17082 turn=5 species=regidrago move=outrage
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-17083 turn=9 species=passimian move=knockoff
+🚀 Initializing arena: Challenger 'agents/pokechamp_nollm/agent.py' vs Benchmark 'v1-search'
+🎮 Format: gen9randombattle | Engine: showdown | Matches: 200
+
+=======================================================
+🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD
+=======================================================
+╒═════════════════════════════════════╤═══════════════════════════════════════════════════════════════════╕
+│ Challenger                          │ PokeChampNoLLM                                                    │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Benchmark                           │ SearchBot-v1                                                      │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Matches Played                      │ 200                                                               │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Challenger Wins                     │ 75                                                                │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Benchmark Wins                      │ 125                                                               │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Draws                               │ 0                                                                 │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Challenger Win Rate                 │ 37.5%                                                             │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Avg Turns per Match                 │ 29.9                                                              │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Avg Decision Latency                │ 290.96 ms                                                         │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Timeout Violations                  │ 114                                                               │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Forfeits                            │ 15                                                                │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Illegal Actions / Agent Errors      │ 0 / 0                                                             │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ LLM fallback battles                │ n/a                                                               │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Agent exceptions (battles)          │ 0 (0)                                                             │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Unplayed battles (no decision made) │ 0                                                                 │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Clean Win Rate                      │ 37.5% (75/200 battles, no fallback, exception or unplayed battle) │
+╘═════════════════════════════════════╧═══════════════════════════════════════════════════════════════════╛
+=======================================================
+Tera: 196/200 battles, median turn 2, turns 1-2: 103 (51.5%)
+Tera turns: 1:78, 2:25, 3:30, 4:20, 5:12, 6:8, 7:7, 8:4, 9:2, 10:3, 11:1, 13:2, 14:2, 15:1, 16:1
+Switching: 1422 voluntary switches (7.11 per battle); stayed in and KO'd before moving: 338 (1.69 per battle, 5.66 per 100 turns, 5971 turns)
+Failed repeats: 26 (0.13 per battle, 4101 moves): first-turn moves 0, Protect 26, Curse with nothing to raise 0
+
+Per-battle results written to results/pokechamp-depth2-budget-2026-11-23/d1-control.jsonl

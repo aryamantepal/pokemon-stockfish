@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import os
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from typing import Callable, List, Optional, Protocol, Tuple
@@ -71,6 +72,9 @@ class DecisionTrace:
     pair_values: Optional[List[List[float]]] = None
     root_replies: Optional[List[Action]] = None
     leaves: Optional[dict] = None
+    # At depth 2 (``_pruned_values``): True when every kept action got its second turn (the values are depth-2 values),
+    # False when the time budget ran out first (the values are the depth-1 ones), None when depth 2 wasn't tried.
+    depth2_completed: Optional[bool] = None
     _claimed: bool = False
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
 
@@ -99,6 +103,26 @@ class DecisionTrace:
         return {"candidates": candidates, "replies": [describe_action(a) for a in self.replies or []]}
 
 
+class SearchTimeout(Exception):
+    """The time budget ran out inside a second-turn search."""
+
+
+@dataclass
+class Budget:
+    """One decision's time limit: ``expired()`` turns true ``ms`` after ``Budget.start``. ``clock`` is injectable for tests."""
+
+    deadline: float
+    clock: Callable[[], float] = time.monotonic
+    depth2_completed: Optional[bool] = None  # set by ``_pruned_values``; None until it has run
+
+    @classmethod
+    def start(cls, ms: float, clock: Callable[[], float] = time.monotonic) -> "Budget":
+        return cls(deadline=clock() + ms / 1000.0, clock=clock)
+
+    def expired(self) -> bool:
+        return self.clock() >= self.deadline
+
+
 @dataclass
 class Roles:
     propose: Callable[[BattleState], List[Action]]
@@ -110,6 +134,7 @@ class Roles:
     # With several samples, score only the first unfinished sim of each pair and give that score to all of
     # its unfinished sims; finished ones still count as wins or losses. One LLM leaf call per pair, not N.
     one_leaf_per_pair: bool = False
+    budget: Optional[Budget] = None  # when set, ``_pruned_values`` stops deepening once it expires
 
     def evaluate_all(self, positions: List[Position]) -> List[float]:
         if self.evaluate_many is not None:
@@ -224,6 +249,15 @@ def search_settings() -> Tuple[int, Reduce]:
     return samples, mixed_reduce(lam)
 
 
+def depth_settings() -> Tuple[int, int, int]:
+    """``(depth, top_k, samples2)`` from ``POKECHAMP_DEPTH`` (default 1), ``POKECHAMP_TOPK`` (default 3, 0 = no
+    pruning) and ``POKECHAMP_SAMPLES2`` (default 2). ``top_k`` and ``samples2`` only matter at depth 2."""
+    def read(name: str, default: int) -> int:
+        return int(os.environ.get(name, "").strip() or default)
+
+    return read("POKECHAMP_DEPTH", 1), read("POKECHAMP_TOPK", 3), max(1, read("POKECHAMP_SAMPLES2", 2))
+
+
 def _terminal_value(winner: str, depth: int) -> float:
     """A finished battle's score. ``depth`` is the turns left when it ended, so a sooner win scores
     higher and a sooner loss lower: the search takes a KO now over the same KO next turn."""
@@ -235,7 +269,8 @@ def _terminal_value(winner: str, depth: int) -> float:
 
 
 def _action_values(engine: Engine, state: BattleState, opp_state: BattleState, depth: int, roles: Roles,
-                   reduce: Reduce = min, samples: int = 1) -> List[Tuple[Action, float]]:
+                   reduce: Reduce = min, samples: int = 1, keep: Optional[dict] = None,
+                   interruptible: bool = False) -> List[Tuple[Action, float]]:
     """Each proposed action with its value over the opponent's replies, ``depth`` turns deep.
 
     ``reduce`` folds an action's per-reply values, listed in the order ``roles.predict`` returned the
@@ -246,9 +281,16 @@ def _action_values(engine: Engine, state: BattleState, opp_state: BattleState, d
     an engine with ``step_many`` plays each sample in one round trip for every pair, sharing one seed;
     one sample steps each pair on its own, as before.
 
+    ``keep``, when given, is filled for ``_pruned_values`` with ``candidates``, ``replies``, ``pairs`` (the
+    pair list), ``pair_values`` (mean per pair) and ``rounds`` (each sample's step results, parallel to ``pairs``).
+    It is left empty when there are no replies.
+
     ``predict`` runs once per node: the opponent's options don't depend on which action we pick.
     On the last turn the positions are collected first and scored in one ``evaluate_all`` batch,
-    so LLM leaf scores go out in parallel."""
+    so LLM leaf scores go out in parallel.
+
+    ``interruptible`` raises ``SearchTimeout`` between sample rounds once ``roles.budget`` has expired
+    (``_pruned_values`` sets it for its second-turn searches)."""
     root = roles.trace is not None and roles.trace.claim_values()
     candidates = roles.propose(state)
     replies = roles.predict(opp_state)
@@ -263,12 +305,16 @@ def _action_values(engine: Engine, state: BattleState, opp_state: BattleState, d
     pairs = [(i, j) for i in range(len(candidates)) for j in range(len(replies))]
     totals: List[List[float]] = [[0.0] * len(replies) for _ in candidates]
     leaves: List[Tuple[int, int, Position]] = []
+    rounds: List[list] = []
     step_many = getattr(engine, "step_many", None) if samples > 1 else None
     for _ in range(max(1, samples)):
+        if interruptible and roles.budget is not None and roles.budget.expired():
+            raise SearchTimeout
         if step_many is not None:
             results = step_many(state, opp_state, [(candidates[i], replies[j]) for i, j in pairs])
         else:
             results = [engine.step(state, opp_state, candidates[i], replies[j]) for i, j in pairs]
+        rounds.append(results)
         for (i, j), result in zip(pairs, results):
             if result.winner:
                 totals[i][j] += _terminal_value(result.winner, depth)
@@ -290,6 +336,9 @@ def _action_values(engine: Engine, state: BattleState, opp_state: BattleState, d
             totals[i][j] += value
     n = max(1, samples)
     result = [(ours, reduce([v / n for v in vs])) for ours, vs in zip(candidates, totals)]
+    if keep is not None:
+        keep.update(candidates=candidates, replies=replies, pairs=pairs, rounds=rounds,
+                    pair_values=[[v / n for v in vs] for vs in totals])
     if root:
         roles.trace.values = result
         roles.trace.pair_values = [[v / n for v in vs] for vs in totals]
@@ -301,23 +350,91 @@ def _action_values(engine: Engine, state: BattleState, opp_state: BattleState, d
 
 
 def search(engine: Engine, state: BattleState, opp_state: BattleState, depth: int, roles: Roles,
-           reduce: Reduce = min, samples: int = 1) -> float:
+           reduce: Reduce = min, samples: int = 1, interruptible: bool = False) -> float:
     """Value of the position with ``depth`` turns left: max over ``roles.propose`` of ``reduce`` over
     ``roles.predict`` (``min`` by default).
 
     At ``depth == 0``, return ``roles.evaluate(state, opp_state)``. When a step ends the battle
-    (``result.winner``), score it as a large win or loss instead of searching further."""
+    (``result.winner``), score it as a large win or loss instead of searching further. ``interruptible``
+    is for ``_action_values``."""
     if depth == 0:
         return roles.evaluate(state, opp_state)
-    return max((value for _, value in _action_values(engine, state, opp_state, depth, roles, reduce, samples)), default=-float("inf"))
+    return max((value for _, value in _action_values(engine, state, opp_state, depth, roles, reduce, samples, interruptible=interruptible)), default=-float("inf"))
+
+
+def _pruned_values(engine: Engine, state: BattleState, opp_state: BattleState, roles: Roles, reduce: Reduce,
+                   samples: int, top_k: int, samples2: int) -> List[Tuple[Action, float]]:
+    """Two turns deep for the ``top_k`` actions that look best after one turn, and only those.
+
+    1. Search every (ours, theirs) pair one turn deep with ``samples`` sims each, as at depth 1.
+    2. Keep our ``top_k`` actions by that value. For each, keep the ``top_k`` replies that scored lowest
+       for us (the opponent's best answers).
+    3. For each kept pair, take its first ``samples2`` sims from step 1 and search the position each
+       reached one more turn (every action against every reply, ``samples2`` sims per pair). A pair's
+       value is the mean over those sims of that second turn's best-action value; a sim that ended the
+       battle scores as a win or loss.
+    4. An action's value is ``reduce`` over its kept replies.
+
+    Only the kept actions come back, each scored two turns deep, so their values compare with each
+    other and not with a depth-1 value. A reply dropped in step 2 is assumed weaker for the opponent
+    than the kept ones, and an action dropped there is never chosen, so ``top_k`` at or above the
+    number of actions and replies searches all of them (at ``samples2`` sims) and prunes nothing.
+
+    With ``roles.budget`` the second turn is anytime: kept pairs are searched best action first, worst replies
+    first, and the deadline is checked before each pair and between sample rounds inside it. If time runs out
+    before every kept action is done, the depth-1 values of all actions come back instead (a partial depth-2
+    value for some actions can't be compared with a depth-1 value for the rest)."""
+    keep: dict = {}
+    first = _action_values(engine, state, opp_state, 1, roles, reduce, samples, keep=keep)
+    if not keep:
+        return first
+    pair_values, rounds, pairs = keep["pair_values"], keep["rounds"], keep["pairs"]
+    index = {pair: k for k, pair in enumerate(pairs)}
+    ranked = sorted(range(len(first)), key=lambda i: -first[i][1])  # stable: a tie keeps the proposed order
+    values = {}
+    try:
+        for i in ranked[:top_k]:  # best first, so a budget that runs out has spent its time on the likeliest actions
+            worst_first = sorted(range(len(keep["replies"])), key=lambda j: pair_values[i][j])
+            per_reply = []
+            for j in worst_first[:top_k]:
+                if roles.budget is not None and roles.budget.expired():
+                    raise SearchTimeout
+                outcomes = [r[index[i, j]] for r in rounds[:samples2]]
+                per_reply.append(sum(
+                    _terminal_value(o.winner, 2) if o.winner
+                    else search(engine, o.state1, o.state2, 1, roles, reduce, samples2, interruptible=True)
+                    for o in outcomes) / len(outcomes))
+            values[i] = reduce(per_reply)
+    except SearchTimeout:
+        _note_depth2(roles, False)
+        return first
+    _note_depth2(roles, True)
+    result = [(keep["candidates"][i], values[i]) for i in sorted(values)]
+    if roles.trace is not None:
+        roles.trace.values = result
+    return result
+
+
+def _note_depth2(roles: Roles, completed: bool) -> None:
+    """Record whether the second turn finished for every kept action."""
+    if roles.budget is not None:
+        roles.budget.depth2_completed = completed
+    if roles.trace is not None:
+        roles.trace.depth2_completed = completed
 
 
 def minimax(state: BattleState, depth: int, roles: Roles, engine: Engine, reduce: Reduce = min,
-            samples: int = 1) -> Action:
+            samples: int = 1, top_k: int = 0, samples2: int = 2) -> Action:
     """The root: build ``opponent_view(state, engine)``, then return the proposed action with the best value.
 
     The root is ``search``'s top layer, except it remembers which action produced the best value.
-    On a tie, the action proposed first wins."""
+    On a tie, the action proposed first wins. At ``depth == 2`` with ``top_k > 0`` the second turn is
+    searched only for the best ``top_k`` actions and replies (``_pruned_values``); ``top_k = 0`` searches
+    every pair at every level, which is ``(pairs * samples) ** 2`` steps."""
     assert depth >= 1, "minimax needs at least one turn of lookahead"
-    values = _action_values(engine, state, opponent_view(state, engine), depth, roles, reduce, samples)
+    opp_state = opponent_view(state, engine)
+    if depth == 2 and top_k > 0:
+        values = _pruned_values(engine, state, opp_state, roles, reduce, samples, top_k, samples2)
+    else:
+        values = _action_values(engine, state, opp_state, depth, roles, reduce, samples)
     return max(values, key=lambda pair: pair[1])[0]

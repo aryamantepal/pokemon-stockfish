@@ -1,0 +1,341 @@
+SearchBot-v1 lookahead simulator: ShowdownSimEngine
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15989 turn=4 species=glaceon move=freezedry
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15992 turn=5 species=palafin move=wavecrash
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15993 turn=6 species=poliwrath move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15994 turn=3 species=persian move=doubleedge
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15995 turn=1 species=perrserker move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15996 turn=3 species=lumineon move=hydropump
+SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 12.95 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 12.95 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 12.95 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 12.95 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 84 pairs at 12.95 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 12.95 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 77 pairs at 12.95 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 77 pairs at 12.95 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 77 pairs at 12.95 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 12.95 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 70 pairs at 12.95 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 12.95 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 12.95 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 12.95 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 12.95 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 12.95 ms each
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-15999 turn=11 species=tsareena move=highjumpkick
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16000 turn=4 species=slaking move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16001 turn=5 species=arceusrock move=judgment
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16004 turn=9 species=swampert move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16005 turn=3 species=bruxish move=wavecrash
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16006 turn=3 species=munkidori move=focusblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16008 turn=4 species=slitherwing move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16009 turn=17 species=ampharos move=dazzlinggleam
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16010 turn=3 species=braviary move=roost
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16011 turn=6 species=ironhands move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16014 turn=5 species=pyroar move=fireblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16015 turn=8 species=grumpig move=psychic
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16019 turn=13 species=gurdurr move=knockoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16021 turn=5 species=raikou move=thunderbolt
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16022 turn=9 species=mamoswine move=iciclecrash
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16024 turn=1 species=regigigas move=bodyslam
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16025 turn=3 species=carbink move=bodypress
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16026 turn=8 species=cresselia move=moonlight
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16029 turn=7 species=politoed move=weatherball
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16030 turn=5 species=baxcalibur move=glaiverush
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16032 turn=10 species=sandyshocks move=earthpower
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16033 turn=15 species=gyarados move=terablast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16035 turn=3 species=rotomfan move=thunderbolt
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16036 turn=5 species=mabosstiff move=crunch
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16038 turn=10 species=ludicolo move=hydropump
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16041 turn=17 species=fluttermane move=moonblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16042 turn=5 species=taurospaldeacombat move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16045 turn=9 species=mamoswine move=iciclecrash
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16046 turn=3 species=inteleon move=scald
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16047 turn=5 species=heatran move=lavaplume
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16048 turn=17 species=fluttermane move=moonblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16050 turn=9 species=zarude move=knockoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16052 turn=6 species=bisharp move=throatchop
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16053 turn=5 species=rhyperior move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16056 turn=4 species=mightyena move=suckerpunch
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16057 turn=1 species=sandyshocks move=earthpower
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16059 turn=6 species=glastrier move=highhorsepower
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16061 turn=1 species=krookodile move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16063 turn=6 species=skarmory move=roost
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16064 turn=7 species=palkia move=fireblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16065 turn=3 species=comfey move=drainingkiss
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16067 turn=3 species=dondozo move=wavecrash
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16069 turn=10 species=ironvaliant move=moonblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16070 turn=1 species=latias move=dracometeor
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16073 turn=6 species=gholdengo move=recover
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16075 turn=28 species=gogoat move=hornleech
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16076 turn=1 species=ironboulder move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16077 turn=9 species=jolteon move=alluringvoice
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16080 turn=2 species=beartic move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16081 turn=6 species=dudunsparcethreesegment move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16082 turn=2 species=lucario move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16084 turn=3 species=espeon move=psychic
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16085 turn=7 species=mukalola move=drainpunch
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16086 turn=6 species=meloetta move=relicsong
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16088 turn=11 species=hariyama move=facade
+SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 5.75 ms each
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16090 turn=10 species=chiyu move=flamethrower
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16091 turn=9 species=oinkologne move=highhorsepower
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16093 turn=4 species=zacian move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16095 turn=6 species=lucario move=aurasphere
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16096 turn=21 species=archaludon move=dracometeor
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16097 turn=6 species=walkingwake move=hydropump
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16098 turn=3 species=grafaiai move=knockoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16099 turn=7 species=hydreigon move=darkpulse
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16100 turn=8 species=magearnaoriginal move=fleurcannon
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16103 turn=4 species=sinistchamasterpiece move=calmmind
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16104 turn=8 species=hippowdon move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16106 turn=10 species=latios move=recover
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16107 turn=2 species=regice move=icebeam
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16109 turn=15 species=dialga move=heavyslam
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16112 turn=8 species=greedent move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16113 turn=6 species=corviknight move=roost
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16115 turn=3 species=gogoat move=hornleech
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16116 turn=9 species=diancie move=drainingkiss
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16117 turn=7 species=braviary move=roost
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16119 turn=1 species=stonjourner move=heatcrash
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16120 turn=7 species=cresselia move=moonlight
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16123 turn=3 species=zarude move=powerwhip
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16124 turn=13 species=reuniclus move=psychic
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16125 turn=9 species=groudon move=heatcrash
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16127 turn=10 species=gyarados move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16128 turn=8 species=suicune move=scald
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16129 turn=1 species=probopass move=bodypress
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16131 turn=1 species=ragingbolt move=voltswitch
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16132 turn=6 species=hippowdon move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16134 turn=6 species=terapagosterastal move=terastarstorm
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16135 turn=13 species=glaceon move=freezedry
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16137 turn=5 species=clawitzer move=darkpulse
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16140 turn=19 species=groudon move=heatcrash
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16141 turn=6 species=manaphy move=hydropump
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16142 turn=16 species=arceus move=extremespeed
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16143 turn=4 species=eiscue move=liquidation
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16145 turn=5 species=manaphy move=hydropump
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16146 turn=4 species=tentacruel move=knockoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16149 turn=1 species=staraptor move=bravebird
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16150 turn=3 species=typhlosionhisui move=fireblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16152 turn=6 species=chiyu move=fireblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16153 turn=6 species=oricoriosensu move=revelationdance
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16155 turn=5 species=magmortar move=thunderbolt
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16157 turn=21 species=leafeon move=leafblade
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16159 turn=9 species=entei move=flareblitz
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16160 turn=10 species=decidueyehisui move=leafblade
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16161 turn=7 species=volcarona move=gigadrain
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16163 turn=10 species=breloom move=machpunch
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16164 turn=8 species=ogerpon move=ivycudgel
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16166 turn=1 species=bruxish move=psychicfangs
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16167 turn=14 species=tsareena move=powerwhip
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16168 turn=10 species=sinistchamasterpiece move=shadowball
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16169 turn=3 species=eelektross move=knockoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16170 turn=7 species=decidueye move=spiritshackle
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16173 turn=4 species=ironhands move=wildcharge
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16175 turn=8 species=pyroar move=fireblast
+SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 7.68 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 7.68 ms each
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16177 turn=6 species=calyrex move=psyshock
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16179 turn=3 species=goodra move=fireblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16181 turn=1 species=mamoswine move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16183 turn=1 species=glastrier move=heavyslam
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16185 turn=6 species=hydrapple move=leafstorm
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16186 turn=18 species=indeedeef move=psychic
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16188 turn=5 species=granbull move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16189 turn=5 species=eelektross move=closecombat
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16192 turn=7 species=gyarados move=terablast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16193 turn=5 species=glastrier move=heavyslam
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16194 turn=5 species=sudowoodo move=headsmash
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16196 turn=1 species=ogerponhearthflame move=ivycudgel
+SearchBot-v1: lookahead engine too slow, using the fast sim: 30 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 30 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 30 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 30 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 25 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 25 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 25 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 84 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 77 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 77 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 70 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 70 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 63 pairs at 16.07 ms each
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16197 turn=16 species=taurospaldeablaze move=closecombat
+SearchBot-v1: lookahead engine too slow, using the fast sim: 35 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 66 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 77 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 77 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 77 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 77 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 77 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 70 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 63 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 56 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 91 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 91 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 104 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 96 pairs at 16.07 ms each
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16201 turn=13 species=ironvaliant move=moonblast
+SearchBot-v1: lookahead engine too slow, using the fast sim: 64 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 64 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 64 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 64 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 64 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 64 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 56 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 16.07 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 49 pairs at 16.07 ms each
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16203 turn=34 species=alcremierubyswirl move=recover
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16204 turn=8 species=dusknoir move=focuspunch
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16205 turn=3 species=milotic move=icebeam
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16208 turn=3 species=basculegionf move=wavecrash
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16209 turn=1 species=victreebel move=knockoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16211 turn=4 species=vespiquen move=roost
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16213 turn=7 species=azelf move=psychic
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16214 turn=8 species=squawkabillyyellow move=bravebird
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16216 turn=17 species=braviaryhisui move=esperwing
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16217 turn=1 species=gumshoos move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16219 turn=5 species=altaria move=roost
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16221 turn=8 species=klawf move=highhorsepower
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16222 turn=3 species=espeon move=psyshock
+SearchBot-v1 lookahead simulator: ShowdownSimEngine
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16223 turn=7 species=sawsbuckwinter move=doubleedge
+🚀 Initializing arena: Challenger 'agents/pokechamp_nollm/agent.py' vs Benchmark 'v1-search'
+🎮 Format: gen9randombattle | Engine: showdown | Matches: 150
+
+=======================================================
+🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD
+=======================================================
+╒═════════════════════════════════════╤═══════════════════════════════════════════════════════════════════╕
+│ Challenger                          │ PokeChampNoLLM                                                    │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Benchmark                           │ SearchBot-v1                                                      │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Matches Played                      │ 150                                                               │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Challenger Wins                     │ 75                                                                │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Benchmark Wins                      │ 75                                                                │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Draws                               │ 0                                                                 │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Challenger Win Rate                 │ 50.0%                                                             │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Avg Turns per Match                 │ 32.2                                                              │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Avg Decision Latency                │ 329.42 ms                                                         │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Timeout Violations                  │ 0                                                                 │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Forfeits                            │ 0                                                                 │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Illegal Actions / Agent Errors      │ 0 / 0                                                             │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ LLM fallback battles                │ n/a                                                               │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Agent exceptions (battles)          │ 0 (0)                                                             │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Unplayed battles (no decision made) │ 0                                                                 │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Clean Win Rate                      │ 50.0% (75/150 battles, no fallback, exception or unplayed battle) │
+╘═════════════════════════════════════╧═══════════════════════════════════════════════════════════════════╛
+=======================================================
+Tera: 150/150 battles, median turn 2, turns 1-2: 95 (63.3%)
+Tera turns: 1:71, 2:24, 3:7, 4:8, 5:8, 6:10, 7:6, 8:6, 9:4, 10:1, 12:1, 13:1, 14:1, 18:1, 41:1
+Switching: 1116 voluntary switches (7.44 per battle); stayed in and KO'd before moving: 216 (1.44 per battle, 4.47 per 100 turns, 4833 turns)
+Failed repeats: 23 (0.15 per battle, 3429 moves): first-turn moves 0, Protect 19, Curse with nothing to raise 4
+
+Per-battle results written to results/pokechamp-depth2-2026-11-21/d1-control.jsonl

@@ -1,0 +1,89 @@
+SearchBot-v1 lookahead simulator: ShowdownSimEngine
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16721, turn 1 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16721, turn 2 (2 consecutive). Playing a random legal move.
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16721 turn=3 species=avalugghisui move=avalanche
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16721, turn 3 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM forfeits battle-gen9randombattle-16721: 3 consecutive timeouts
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16722, turn 1 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16722, turn 2 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16722, turn 3 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM forfeits battle-gen9randombattle-16722: 3 consecutive timeouts
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16723, turn 1 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16723, turn 2 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16723, turn 3 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM forfeits battle-gen9randombattle-16723: 3 consecutive timeouts
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16724, turn 1 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16724, turn 2 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16724, turn 2 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM forfeits battle-gen9randombattle-16724: 3 consecutive timeouts
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16725, turn 1 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16725, turn 1 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16725, turn 2 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM forfeits battle-gen9randombattle-16725: 3 consecutive timeouts
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-16726 turn=1 species=mamoswine move=earthquake
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16726, turn 5 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16726, turn 6 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM exceeded 500ms budget in battle-gen9randombattle-16726, turn 7 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent PokeChampNoLLM forfeits battle-gen9randombattle-16726: 3 consecutive timeouts
+🚀 Initializing arena: Challenger 'agents/pokechamp_nollm/agent.py' vs Benchmark 'v1-search'
+🎮 Format: gen9randombattle | Engine: showdown | Matches: 6
+
+=======================================================
+🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD
+=======================================================
+╒═════════════════════════════════════╤═══════════════════════════════════════════════════════════════╕
+│ Challenger                          │ PokeChampNoLLM                                                │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Benchmark                           │ SearchBot-v1                                                  │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Matches Played                      │ 6                                                             │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Challenger Wins                     │ 0                                                             │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Benchmark Wins                      │ 6                                                             │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Draws                               │ 0                                                             │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Challenger Win Rate                 │ 0.0%                                                          │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Avg Turns per Match                 │ 3.3                                                           │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Avg Decision Latency                │ 473.42 ms                                                     │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Timeout Violations                  │ 18                                                            │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Forfeits                            │ 6                                                             │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Illegal Actions / Agent Errors      │ 0 / 0                                                         │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ LLM fallback battles                │ n/a                                                           │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Agent exceptions (battles)          │ 0 (0)                                                         │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Unplayed battles (no decision made) │ 0                                                             │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────┤
+│ Clean Win Rate                      │ 0.0% (0/6 battles, no fallback, exception or unplayed battle) │
+╘═════════════════════════════════════╧═══════════════════════════════════════════════════════════════╛
+=======================================================
+Tera: 3/6 battles, median turn 2, turns 1-2: 2 (33.3%)
+Tera turns: 1:1, 2:1, 6:1
+Switching: 5 voluntary switches (0.83 per battle); stayed in and KO'd before moving: 1 (0.17 per battle, 5.00 per 100 turns, 20 turns)
+Failed repeats: 0 (0.00 per battle, 9 moves): first-turn moves 0, Protect 0, Curse with nothing to raise 0
+
+Per-battle results written to results/pokechamp-depth2-budget-2026-11-23/pilot/b0.jsonl
+node:events:487
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: write EPIPE
+    at WriteWrap.onWriteComplete [as oncomplete] (node:internal/stream_base_commons:87:19)
+Emitted 'error' event on Socket instance at:
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  errno: -32,
+  code: 'EPIPE',
+  syscall: 'write'
+}
+
+Node.js v26.5.0
