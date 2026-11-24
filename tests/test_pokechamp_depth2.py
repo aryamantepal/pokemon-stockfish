@@ -110,3 +110,84 @@ def test_minimax_depth_2_with_pruning_finds_the_ko_with_heuristic_roles():
     engine = DeterministicEngine(seed=42)
     action = search.minimax(lethal_position(), 2, search.heuristic_roles(engine), engine, top_k=2, samples2=1)
     assert action == Action.create_move("shadowball")
+
+
+class Clock:
+    """A fake clock: it advances ``tick`` seconds each time it is read, and never sleeps."""
+
+    def __init__(self, tick):
+        self.now, self.tick = 0.0, tick
+
+    def __call__(self):
+        self.now += self.tick
+        return self.now
+
+
+def budgeted(ms, tick, trace=None):
+    roles = path_roles(lambda path: {"a": 3, "b": 2, "c": 1}[path[0][0]] if len(path) == 1 else 0)
+    roles.budget = search.Budget(deadline=ms / 1000.0, clock=Clock(tick))
+    roles.trace = trace
+    return roles
+
+
+def test_budget_unlimited_in_effect_gives_the_same_values_and_reports_depth_2_done():
+    trace = search.DecisionTrace()
+    roles = budgeted(10**9, 0.001, trace)
+    values = search._pruned_values(PathEngine(), (), (), roles, min, 1, top_k=2, samples2=1)
+    plain = search._pruned_values(PathEngine(), (), (), path_roles(lambda p: {"a": 3, "b": 2, "c": 1}[p[0][0]] if len(p) == 1 else 0),
+                                  min, 1, top_k=2, samples2=1)
+    assert values == plain
+    assert roles.budget.depth2_completed is True and trace.depth2_completed is True
+
+
+def test_budget_that_runs_out_returns_the_depth_1_values_of_every_action():
+    trace = search.DecisionTrace()
+    # The clock reads 1 ms more each time; the deadline is 3 ms, so it expires during the second turn.
+    roles = budgeted(3, 0.001, trace)
+    engine = PathEngine()
+    values = search._pruned_values(engine, (), (), roles, min, 1, top_k=2, samples2=1)
+    assert [(a.choice, v) for a, v in values] == [("a", 3.0), ("b", 2.0), ("c", 1.0)]  # depth-1 values, all three actions
+    assert roles.budget.depth2_completed is False and trace.depth2_completed is False
+
+
+def test_budget_already_spent_after_depth_1_skips_the_second_turn():
+    roles = budgeted(0, 0.001)
+    engine = PathEngine()
+    search._pruned_values(engine, (), (), roles, min, 1, top_k=2, samples2=1)
+    assert len(engine.steps) == 6  # only the first turn's pairs
+    assert roles.budget.depth2_completed is False
+
+
+def test_deadline_is_checked_inside_a_pair_between_sample_rounds():
+    class Rounds:
+        """``step_many`` engine that makes time run out once ``expire_after`` rounds have been played."""
+
+        def __init__(self, clock, expire_after):
+            self.calls, self.clock, self.expire_after = 0, clock, expire_after
+
+        def step_many(self, s1, s2, pairs):
+            self.calls += 1
+            if self.calls == self.expire_after:
+                self.clock.now = 1.0
+            return [StepResult(state1=s1, state2=s2, winner=None) for _ in pairs]
+
+    clock = type("C", (), {"now": 0.0, "__call__": lambda self: self.now})()
+    engine = Rounds(clock, expire_after=3)
+    roles = search.Roles(
+        propose=lambda state: [Action.create_move("a"), Action.create_move("b")],
+        predict=lambda opp: [Action.create_move("x"), Action.create_move("y")],
+        evaluate=lambda state, opp: 0.0,
+        budget=search.Budget(deadline=0.5, clock=clock),
+    )
+    values = search._pruned_values(engine, object(), object(), roles, min, 2, top_k=1, samples2=2)
+    assert engine.calls == 3  # 2 first-turn rounds, 1 round of the first second-turn pair, then it stopped
+    assert roles.budget.depth2_completed is False and len(values) == 2  # both actions, depth-1 values
+
+
+def test_minimax_depth_2_with_a_budget_still_finds_the_ko(monkeypatch):
+    engine = DeterministicEngine(seed=42)
+    roles = search.heuristic_roles(engine)
+    roles.budget = search.Budget.start(10_000)
+    action = search.minimax(lethal_position(), 2, roles, engine, top_k=2, samples2=1)
+    assert action == Action.create_move("shadowball")
+    assert roles.budget.depth2_completed is True
