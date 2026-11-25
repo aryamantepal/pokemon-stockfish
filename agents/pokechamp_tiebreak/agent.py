@@ -22,6 +22,7 @@ Settings (environment):
   POKECHAMP_CALL_TIMEOUT                 seconds per call (default 10)
   POKECHAMP_EXTRA_BODY                   JSON merged into each request; for Haiku the default turns thinking off
   POKECHAMP_TIE_MARGIN / _MAX / _CALLS   default ``DEFAULT_MARGIN`` / 3 / 2
+  POKECHAMP_TIE_DEADLINE                 seconds for all of a decision's tiebreak calls (default 15)
   POKECHAMP_RUN_TAG                      names the budget file, so concurrent runs don't share one
 Every searched decision appends a line to ``<ARENA_LLM_LOG_DIR>/tiebreak-decisions.jsonl``, and each battle's
 result line carries the ``tb_*`` counts.
@@ -35,7 +36,7 @@ import random
 import re
 import threading
 from collections import Counter, defaultdict
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait
 from dataclasses import replace
 from datetime import date
 from pathlib import Path
@@ -45,7 +46,7 @@ from agents.pokechamp import prompts
 from agents.pokechamp.agent import PokeChampAgent
 from agents.pokechamp.fake_llm import FakeLLM
 from agents.pokechamp.search import DecisionTrace, describe_action, heuristic_roles, minimax
-from arena.llm import DEFAULT_LOG_DIR, DailyBudget, LLMClient, Price
+from arena.llm import price_from_env, DEFAULT_LOG_DIR, DailyBudget, LLMClient, Price
 from pkmn_engine.action import Action
 from pkmn_engine.state import BattleState
 
@@ -53,6 +54,7 @@ DEFAULT_MARGIN = 0.05  # heuristic units: a tiebreak on 28% of searched decision
 DEFAULT_SAMPLES = 8
 DEFAULT_PROVIDER, DEFAULT_MODEL = "anthropic", "claude-haiku-5-5"
 CALL_TIMEOUT = 10.0
+TIE_DEADLINE = 15.0  # seconds for all of a decision's tiebreak calls; past it the heuristic pick stands
 MAX_TOKENS = 32  # a score is a couple of tokens; Haiku's replies averaged 15 output tokens
 TERMINAL = 500.0  # search values are +-1000 and up for a finished battle: nothing for a score to break
 NUMBER = re.compile(r"-?\d*\.?\d+")
@@ -70,10 +72,14 @@ def tied_candidates(values: Sequence[Tuple[Action, float]], margin: float, cap: 
     return [k for k in order if best - values[k][1] <= margin][:cap]
 
 
+class UnparsedScore(ValueError):
+    """A reply with no number in it."""
+
+
 def parse_llm_score(text: str) -> float:
-    """``prompts.parse_score``, but a reply with no number raises instead of reading as 0.5."""
+    """``prompts.parse_score``, but a reply with no number raises ``UnparsedScore`` instead of reading as 0.5."""
     if NUMBER.search(text) is None:
-        raise ValueError(f"no number in reply: {text[:40]!r}")
+        raise UnparsedScore(f"no number in reply: {text[:40]!r}")
     return prompts.parse_score(text)
 
 
@@ -90,6 +96,9 @@ class RandomScoreLLM(FakeLLM):
 
     def start_battle(self, battle_id: str) -> None:
         self._battle = battle_id
+        with self._lock:  # FakeLLM keeps every call and event; a long trial only needs the usage counts
+            self.calls.clear()
+            self.events.clear()
 
     def chat(self, messages, **kwargs):
         with self._lock:
@@ -114,8 +123,7 @@ def make_llm(name: str) -> Tuple[object, dict]:
     day = date.today()
     tag = os.environ.get("POKECHAMP_RUN_TAG", "").strip()
     timeout = float(os.environ.get("POKECHAMP_CALL_TIMEOUT", "").strip() or CALL_TIMEOUT)
-    price_in = os.environ.get("POKECHAMP_PRICE_IN", "").strip()
-    price = Price(float(price_in), float(os.environ["POKECHAMP_PRICE_OUT"])) if price_in else None
+    price = price_from_env()
     llm = LLMClient.from_env(provider, model, agent=name, timeout=timeout, price=price)
     llm.budget = DailyBudget(llm.log_dir / f"total-budget-tiebreak{('-' + tag) if tag else ''}.json", max_usd=cap,
                              max_tokens=0, today=lambda: day)
@@ -136,6 +144,7 @@ class PokeChampTiebreak(PokeChampAgent):
         self.margin = float(os.environ.get("POKECHAMP_TIE_MARGIN", "").strip() or DEFAULT_MARGIN)
         self.tie_max = int(os.environ.get("POKECHAMP_TIE_MAX", "").strip() or 3)
         self.tie_calls = max(1, int(os.environ.get("POKECHAMP_TIE_CALLS", "").strip() or 2))
+        self.tie_deadline = float(os.environ.get("POKECHAMP_TIE_DEADLINE", "").strip() or TIE_DEADLINE)
         self._stats: Dict[str, Counter] = defaultdict(Counter)
         self._log_lock = threading.Lock()
         log_dir = getattr(llm, "log_dir", None) or Path(os.environ.get("ARENA_LLM_LOG_DIR", "").strip() or DEFAULT_LOG_DIR)
@@ -173,7 +182,8 @@ class PokeChampTiebreak(PokeChampAgent):
                   "gap": round(ranked[0] - ranked[1], 4) if len(ranked) > 1 else None, "margin": self.margin,
                   "tie": False, "heuristic_pick": describe_action(best), "pick": describe_action(best),
                   "changed": False, "fallback": None}
-        cands = tied_candidates(values, self.margin, self.tie_max)
+        # No pair values (the opponent had no replies to search): every value is the same, so nothing to break
+        cands = tied_candidates(values, self.margin, self.tie_max) if trace.pair_values else []
         pick = best
         if len(cands) >= 2:
             stats["ties"] += 1
@@ -198,15 +208,21 @@ class PokeChampTiebreak(PokeChampAgent):
 
         if self.llm.budget_exhausted:
             return fail("budget")
-        positions = []
+        # A candidate whose worst reply ended the battle in every sim has no position to score: drop it, and
+        # break the tie among the rest if at least two are left
+        kept = []
         for k, row in zip(cands, rows):
             pair = trace.pair_values[k] if trace.pair_values else None
             j = min(range(len(pair)), key=pair.__getitem__) if pair else None
             leaf = trace.leaves.get((k, j)) if trace.leaves is not None and j is not None else None
-            if leaf is None:
-                return fail("no_position")
-            row["reply"] = describe_action(trace.root_replies[j])
-            positions.append(leaf[0])
+            if leaf is not None:
+                row["reply"] = describe_action(trace.root_replies[j])
+                kept.append((k, row, leaf[0]))
+        if len(kept) < 2:
+            return fail("no_position")
+        cands = [k for k, _, _ in kept]
+        rows = [row for _, row, _ in kept]
+        positions = [position for _, _, position in kept]
         jobs = [(row, prompts.evaluate_prompt(position)) for row, position in zip(rows, positions) for _ in range(self.tie_calls)]
 
         def ask(job):
@@ -215,16 +231,20 @@ class PokeChampTiebreak(PokeChampAgent):
                                   meta={"role": "tiebreak", "turn": state.turn_number, "candidate": row["action"]}, **self.extra)
             return parse_llm_score(reply.text)
 
-        with ThreadPoolExecutor(max_workers=len(jobs)) as pool:
-            futures = [pool.submit(ask, job) for job in jobs]
-            errors = []
-            for (row, _), future in zip(jobs, futures):
-                try:
-                    row["llm_scores"].append(round(future.result(), 4))
-                except ValueError as e:
-                    errors.append(("unparsed", e))
-                except Exception as e:  # LLMError, a timeout, a bad key: the heuristic pick stands
-                    errors.append(("error", e))
+        pool = ThreadPoolExecutor(max_workers=len(jobs))
+        futures = [pool.submit(ask, job) for job in jobs]
+        done, late = wait(futures, timeout=self.tie_deadline)
+        pool.shutdown(wait=False, cancel_futures=True)  # a stalled call finishes in the background, unused
+        if late:
+            return fail(f"deadline: {len(late)} of {len(futures)} calls unfinished after {self.tie_deadline:g} s")
+        errors = []
+        for (row, _), future in zip(jobs, futures):
+            try:
+                row["llm_scores"].append(round(future.result(), 4))
+            except UnparsedScore as e:
+                errors.append(("unparsed", e))
+            except Exception as e:  # LLMError, a timeout, a bad key: the heuristic pick stands
+                errors.append(("error", e))
         if errors:
             kind, e = errors[0]
             return fail(f"{kind}: {str(e)[:120]}")

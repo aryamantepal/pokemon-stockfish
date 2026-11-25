@@ -453,3 +453,12 @@ def test_one_leaf_per_pair_scores_the_first_unfinished_sim_for_all_of_them():
     values = search._action_values(Counting(), object(), object(), 1, roles, samples=8)
     assert calls == [2]  # one leaf per pair, not 16
     assert [v for _, v in values] == [0.25, 0.75]
+
+
+def test_llm_roles_score_one_leaf_per_pair_and_the_ablation_import_leaves_the_global_alone():
+    import agents.pokechamp.search as search
+    import agents.pokechamp_ablation.agent  # noqa: F401  (it used to set search.LEAF_WORKERS on import)
+    from agents.pokechamp.fake_llm import FakeLLM
+
+    assert search.LEAF_WORKERS == 8
+    assert search.llm_roles(FakeLLM(lambda m: "50")).one_leaf_per_pair

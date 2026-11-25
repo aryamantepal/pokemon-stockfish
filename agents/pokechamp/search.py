@@ -152,13 +152,16 @@ def heuristic_roles(engine: Engine) -> Roles:
     )
 
 
-def llm_roles(llm: LLMClient) -> Roles:
+def llm_roles(llm: LLMClient, leaf_workers: int = LEAF_WORKERS) -> Roles:
+    """The paper's three LLM roles. Leaves are one call per (ours, theirs) pair however many sims each pair
+    has, so ``POKECHAMP_SAMPLES`` adds simulator work, not paid calls."""
     return Roles(
         propose=lambda state: candidate_actions(llm, state),
         predict=lambda opp_state: opponent_actions(llm, opp_state),
         evaluate=lambda state, opp_state: evaluate_leaf(llm, state),
-        evaluate_many=lambda positions: evaluate_leaves(llm, [state for state, _ in positions]),
+        evaluate_many=lambda positions: evaluate_leaves(llm, [state for state, _ in positions], leaf_workers),
         parallel_safe=True,
+        one_leaf_per_pair=True,
         trace=getattr(llm, "decision_trace", None),
     )
 
@@ -224,11 +227,11 @@ def evaluate_leaf(llm: LLMClient, state: BattleState) -> float:
     return prompts.parse_score(reply.text)
 
 
-def evaluate_leaves(llm: LLMClient, states: List[BattleState]) -> List[float]:
-    """``evaluate_leaf`` for several positions, ``LEAF_WORKERS`` calls at a time, in the order given."""
+def evaluate_leaves(llm: LLMClient, states: List[BattleState], workers: int = LEAF_WORKERS) -> List[float]:
+    """``evaluate_leaf`` for several positions, ``workers`` calls at a time, in the order given."""
     if len(states) <= 1:
         return [evaluate_leaf(llm, state) for state in states]
-    with ThreadPoolExecutor(max_workers=min(LEAF_WORKERS, len(states))) as pool:
+    with ThreadPoolExecutor(max_workers=min(workers, len(states))) as pool:
         return list(pool.map(lambda state: evaluate_leaf(llm, state), states))
 
 

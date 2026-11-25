@@ -62,6 +62,10 @@ class BudgetExhausted(LLMError):
     """The day's token or dollar budget is used up."""
 
 
+# Anthropic bills cached input at these multiples of the input price (5-minute cache writes and reads)
+CACHE_WRITE, CACHE_READ = 1.25, 0.1
+
+
 class LLMConfigError(ValueError):
     """Missing key, unknown provider or a model with no price. Raised at start-up, not mid-battle."""
 
@@ -112,6 +116,23 @@ PRICES: dict[tuple[str, str], Price] = {
     ("anthropic", "claude-sonnet-5-5"): Price(2.00, 10.00),
     ("anthropic", "claude-opus-5-5"): Price(4.00, 20.00),
 }
+
+
+def price_from_env(env: Optional[Mapping[str, str]] = None) -> Optional[Price]:
+    """``POKECHAMP_PRICE_IN`` / ``_OUT`` (USD per million tokens), overriding ``PRICES`` for a model it doesn't
+    list. None when neither is set; both are needed when either is."""
+    env = os.environ if env is None else env
+    raw_in = env.get("POKECHAMP_PRICE_IN", "").strip()
+    raw_out = env.get("POKECHAMP_PRICE_OUT", "").strip()
+    if not raw_in and not raw_out:
+        return None
+    if not (raw_in and raw_out):
+        missing = "POKECHAMP_PRICE_OUT" if raw_in else "POKECHAMP_PRICE_IN"
+        raise LLMConfigError(f"{missing} is not set: set both POKECHAMP_PRICE_IN and POKECHAMP_PRICE_OUT, or neither")
+    try:
+        return Price(float(raw_in), float(raw_out))
+    except ValueError:
+        raise LLMConfigError(f"POKECHAMP_PRICE_IN/_OUT must be numbers, got {raw_in!r} / {raw_out!r}") from None
 
 
 def price_for(provider: str, model: str) -> Price:
@@ -298,8 +319,8 @@ class AnthropicTransport:
     def __call__(self, url: str, headers: Mapping[str, str], payload: dict, timeout: float) -> dict:
         try:
             import anthropic
-        except ImportError:
-            raise LLMConfigError("the anthropic provider needs the SDK: pip install anthropic") from None
+        except ImportError:  # LLMClient checks at construction; this covers a transport built on its own
+            raise LLMError("the anthropic provider needs the SDK: pip install anthropic") from None
 
         request = {k: v for k, v in payload.items() if k not in ("messages", "temperature")}
         request.setdefault("max_tokens", self.DEFAULT_MAX_TOKENS)
@@ -318,9 +339,13 @@ class AnthropicTransport:
             raise LLMError(f"anthropic: {type(e).__name__}: {str(e)[:200]}") from None
         text = "".join(block.text for block in reply.content if getattr(block, "type", "") == "text")
         usage = reply.usage
-        prompt = usage.input_tokens + (getattr(usage, "cache_creation_input_tokens", 0) or 0) + (getattr(usage, "cache_read_input_tokens", 0) or 0)
+        written = getattr(usage, "cache_creation_input_tokens", 0) or 0
+        read = getattr(usage, "cache_read_input_tokens", 0) or 0
+        # prompt_tokens is what the input is billed as: a cache write costs 1.25x the input price, a read 0.1x
+        prompt = usage.input_tokens + round(CACHE_WRITE * written + CACHE_READ * read)
         return {"choices": [{"message": {"content": text}}],
-                "usage": {"prompt_tokens": prompt, "completion_tokens": usage.output_tokens}}
+                "usage": {"prompt_tokens": prompt, "completion_tokens": usage.output_tokens,
+                          "cache_creation_input_tokens": written, "cache_read_input_tokens": read}}
 
 
 class NullTracer:
@@ -503,6 +528,11 @@ class LLMClient:
         self.log_dir = Path(log_dir or env.get("ARENA_LLM_LOG_DIR", "").strip() or DEFAULT_LOG_DIR)
         self.budget = budget if budget is not None else DailyBudget.from_env(self.log_dir / f"budget-{_UNSAFE.sub('_', agent)}.json", env)
         self.tracer = tracer if tracer is not None else tracer_from_env(env)
+        if transport is None and provider == "anthropic":
+            try:
+                import anthropic  # noqa: F401
+            except ImportError:
+                raise LLMConfigError("the anthropic provider needs the SDK: pip install anthropic") from None
         self.transport = transport or (AnthropicTransport(self._key, self.base_url) if provider == "anthropic" else urllib_transport)
         self.timeout = timeout
         self.retries = retries

@@ -23,15 +23,14 @@ from dataclasses import replace
 from datetime import date
 
 from agents.pokechamp.agent import PokeChampAgent
-from agents.pokechamp import search
 from agents.pokechamp.search import depth_settings, heuristic_roles, llm_roles, minimax
-from arena.llm import DailyBudget, LLMClient, Price
+from arena.llm import price_from_env, DailyBudget, LLMClient, Price
 from pkmn_engine.action import Action
 from pkmn_engine.state import BattleState
 
 ROLES = ("propose", "opponent", "leaf")
 # The leaf role sends one call per pair, about 100 a decision: twice PokeChamp's 8 at once keeps it inside the 60 s clock
-search.LEAF_WORKERS = 16
+LEAF_WORKERS = 16
 CALL_TIMEOUT = 20.0  # seconds; DeepSeek took at most 7.2 s per call over 3,000 calls
 
 
@@ -64,8 +63,7 @@ class PokeChampAblation(PokeChampAgent):
         # that decision and the battle is flagged. At 120 s a stuck call forfeits every battle until it returns.
         timeout = float(os.environ.get("POKECHAMP_CALL_TIMEOUT", "").strip() or CALL_TIMEOUT)
         # POKECHAMP_PRICE_IN / _OUT (USD per million tokens) override arena.llm.PRICES, for a model it doesn't list
-        price_in = os.environ.get("POKECHAMP_PRICE_IN", "").strip()
-        price = Price(float(price_in), float(os.environ["POKECHAMP_PRICE_OUT"])) if price_in else None
+        price = price_from_env()
         llm = LLMClient.from_env(provider, model, agent=name, timeout=timeout, price=price)
         # POKECHAMP_EXTRA_BODY: JSON merged into every request, e.g. {"thinking": {"type": "disabled"}} for a reasoning model
         extra = json.loads(os.environ.get("POKECHAMP_EXTRA_BODY", "").strip() or "{}")
@@ -75,13 +73,13 @@ class PokeChampAblation(PokeChampAgent):
         super().__init__(name=name, llm=llm)
 
     def roles(self):
-        heuristic, llm = heuristic_roles(self.engine), llm_roles(self.llm)
+        heuristic, llm = heuristic_roles(self.engine), llm_roles(self.llm, leaf_workers=LEAF_WORKERS)
         if self.role == "propose":
             return replace(heuristic, propose=_root_only(llm.propose, heuristic.propose), trace=llm.trace)
         if self.role == "opponent":
             return replace(heuristic, predict=llm.predict, trace=llm.trace)
         return replace(heuristic, evaluate=llm.evaluate, evaluate_many=llm.evaluate_many, trace=llm.trace,
-                       one_leaf_per_pair=True)
+                       one_leaf_per_pair=llm.one_leaf_per_pair)
 
     def _decide(self, state: BattleState) -> Action:
         legal = state.get_legal_actions()

@@ -443,3 +443,23 @@ def test_anthropic_errors_map_to_transient_or_final(tmp_path):
     with pytest.raises(llm.LLMError) as e:
         c.chat(messages["messages"])
     assert not isinstance(e.value, llm.TransientError) and "HTTP 400" in str(e.value)
+
+
+def test_price_from_env_needs_both_prices():
+    from arena.llm import LLMConfigError, Price, price_from_env
+    assert price_from_env({}) is None
+    assert price_from_env({"POKECHAMP_PRICE_IN": "0.1", "POKECHAMP_PRICE_OUT": "0.4"}) == Price(0.1, 0.4)
+    with pytest.raises(LLMConfigError, match="POKECHAMP_PRICE_OUT"):
+        price_from_env({"POKECHAMP_PRICE_IN": "0.1"})
+    with pytest.raises(LLMConfigError, match="POKECHAMP_PRICE_IN"):
+        price_from_env({"POKECHAMP_PRICE_OUT": "0.4"})
+
+
+def test_cached_input_is_priced_at_the_cache_multipliers():
+    from types import SimpleNamespace as NS
+
+    fake = FakeAnthropic(NS(content=[NS(type="text", text="5")],
+                            usage=NS(input_tokens=100, output_tokens=1, cache_creation_input_tokens=1000, cache_read_input_tokens=10_000)))
+    reply = llm.AnthropicTransport("k", client=fake)("", {}, {"messages": [{"role": "user", "content": "x"}]}, 5.0)
+    assert reply["usage"]["prompt_tokens"] == 100 + 1250 + 1000  # writes at 1.25x, reads at 0.1x
+    assert (reply["usage"]["cache_creation_input_tokens"], reply["usage"]["cache_read_input_tokens"]) == (1000, 10_000)

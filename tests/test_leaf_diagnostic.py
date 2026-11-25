@@ -1,5 +1,6 @@
 """The leaf diagnostic's paid scorer and analysis (results/pokechamp-leaf-diagnostic-2026-11-20), with no network."""
 
+import importlib
 import json
 import sys
 from pathlib import Path
@@ -8,10 +9,25 @@ from types import SimpleNamespace
 import pytest
 
 DIAG = Path(__file__).resolve().parent.parent / "results" / "pokechamp-leaf-diagnostic-2026-11-20"
-sys.path.insert(0, str(DIAG))
 
-import analyze  # noqa: E402
-import score_models  # noqa: E402
+
+def _load_scripts(*names):
+    """Imports the run folder's scripts, then moves them and their ``common`` to ``leaf_diag_*`` names in
+    ``sys.modules`` and takes the folder off ``sys.path``, so these generic names can't clash with other tests."""
+    clashes = {name: sys.modules.pop(name) for name in ("common", *names) if name in sys.modules}
+    sys.path.insert(0, str(DIAG))
+    try:
+        modules = [importlib.import_module(name) for name in names]
+    finally:
+        sys.path.remove(str(DIAG))
+        for name in ("common", *names):
+            if name in sys.modules:
+                sys.modules[f"leaf_diag_{name}"] = sys.modules.pop(name)
+        sys.modules.update(clashes)
+    return modules
+
+
+analyze, score_models = _load_scripts("analyze", "score_models")
 
 
 def messages(text):
