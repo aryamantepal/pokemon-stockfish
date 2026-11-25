@@ -1,0 +1,47 @@
+{"battle_id": "battle-gen9randombattlelongtimer-17733", "score": 0.0, "turns": 9, "clocks": [{"timeouts": 0, "random_moves": 0, "max_decision_ms": 13642.010916955769, "forfeited": false, "errors": 0, "decisions": 14, "latency_total_ms": 79805.76171120629}, {"timeouts": 0, "random_moves": 0, "max_decision_ms": 3.42579185962677, "forfeited": false, "errors": 0, "decisions": 10, "latency_total_ms": 9.075209964066744}]}
+{"battle_id": "battle-gen9randombattlelongtimer-17739", "score": 1.0, "turns": 25, "clocks": [{"timeouts": 0, "random_moves": 0, "max_decision_ms": 6509.519834071398, "forfeited": false, "errors": 0, "decisions": 29, "latency_total_ms": 126858.10875007883}, {"timeouts": 0, "random_moves": 0, "max_decision_ms": 1.1203750036656857, "forfeited": false, "errors": 0, "decisions": 30, "latency_total_ms": 14.661663211882114}]}
+{
+  "model": "deepseek-flash",
+  "price_basis": "peak uncached upper estimate",
+  "estimated_cost_usd": 0.3789999,
+  "failed_request_reserve_usd": 0.0,
+  "stats": {
+    "challenger_name": "PokeLLMon",
+    "benchmark_name": "HeuristicBot-v0",
+    "total_matches": 2,
+    "challenger_wins": 1,
+    "benchmark_wins": 1,
+    "draws": 0,
+    "avg_turns": 17.0,
+    "avg_challenger_latency_ms": 4806.136522355468,
+    "challenger_timeouts": 0,
+    "challenger_forfeits": 0,
+    "benchmark_timeouts": 0,
+    "benchmark_forfeits": 0,
+    "challenger_invalid_actions": 0,
+    "challenger_errors": 0,
+    "benchmark_invalid_actions": 0,
+    "benchmark_errors": 0,
+    "stalled_battles": 0,
+    "tera_turns": [
+      null,
+      null
+    ],
+    "switching": {
+      "turns": 34,
+      "voluntary_switches": 0,
+      "ko_before_moving": 8
+    },
+    "failed_moves": {
+      "moves": 24,
+      "first_turn_moves": 0,
+      "protects": 0,
+      "curses": 0
+    },
+    "llm_fallback_battles": 0,
+    "exception_battles": 0,
+    "unplayed_battles": 0,
+    "clean_matches": 2,
+    "clean_wins": 1
+  }
+}

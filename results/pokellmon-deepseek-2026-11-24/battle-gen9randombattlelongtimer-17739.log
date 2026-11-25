@@ -1,0 +1,293 @@
+|init|battle
+|title|PokeLLMon23900 vs. HeuristicBot23901
+|j|☆PokeLLMon23900
+|j|☆HeuristicBot23901
+|gametype|singles
+|player|p1|PokeLLMon23900|266|
+|player|p2|HeuristicBot23901|2|
+|gen|9
+|tier|[Gen 9] Random Battle (Long Timer)
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Skarmory|Skarmory, L80, F|235/235
+|switch|p2a: Hydrapple|Hydrapple, L83, M|100/100
+|turn|1
+|
+|move|p1a: Skarmory|Brave Bird|p2a: Hydrapple
+|-supereffective|p2a: Hydrapple
+|-damage|p2a: Hydrapple|42/100
+|-damage|p1a: Skarmory|175/235|[from] Recoil
+|move|p2a: Hydrapple|Nasty Plot|p2a: Hydrapple
+|-boost|p2a: Hydrapple|spa|2
+|
+|-heal|p1a: Skarmory|189/235|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|move|p1a: Skarmory|Brave Bird|p2a: Hydrapple
+|-supereffective|p2a: Hydrapple
+|-damage|p2a: Hydrapple|0 fnt
+|faint|p2a: Hydrapple
+|-damage|p1a: Skarmory|146/235|[from] Recoil
+|
+|-heal|p1a: Skarmory|160/235|[from] item: Leftovers
+|upkeep
+|
+|switch|p2a: Revavroom|Revavroom, L79, F|100/100
+|turn|3
+|
+|move|p2a: Revavroom|Iron Head|p1a: Skarmory
+|-resisted|p1a: Skarmory
+|-damage|p1a: Skarmory|117/235
+|-damage|p2a: Revavroom|91/100|[from] item: Life Orb
+|move|p1a: Skarmory|Roost|p1a: Skarmory
+|-heal|p1a: Skarmory|235/235
+|-singleturn|p1a: Skarmory|move: Roost
+|
+|upkeep
+|turn|4
+|
+|move|p2a: Revavroom|Iron Head|p1a: Skarmory
+|-resisted|p1a: Skarmory
+|-damage|p1a: Skarmory|193/235
+|-damage|p2a: Revavroom|81/100|[from] item: Life Orb
+|move|p1a: Skarmory|Body Press|p2a: Revavroom
+|-damage|p2a: Revavroom|54/100
+|
+|-heal|p1a: Skarmory|207/235|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|move|p2a: Revavroom|Iron Head|p1a: Skarmory
+|-resisted|p1a: Skarmory
+|-damage|p1a: Skarmory|168/235
+|-damage|p2a: Revavroom|44/100|[from] item: Life Orb
+|cant|p1a: Skarmory|flinch
+|
+|-heal|p1a: Skarmory|182/235|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|move|p2a: Revavroom|Iron Head|p1a: Skarmory
+|-resisted|p1a: Skarmory
+|-damage|p1a: Skarmory|143/235
+|-damage|p2a: Revavroom|34/100|[from] item: Life Orb
+|cant|p1a: Skarmory|flinch
+|
+|-heal|p1a: Skarmory|157/235|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|move|p2a: Revavroom|Iron Head|p1a: Skarmory
+|-resisted|p1a: Skarmory
+|-damage|p1a: Skarmory|113/235
+|-damage|p2a: Revavroom|24/100|[from] item: Life Orb
+|move|p1a: Skarmory|Body Press|p2a: Revavroom
+|-damage|p2a: Revavroom|0 fnt
+|faint|p2a: Revavroom
+|
+|-heal|p1a: Skarmory|127/235|[from] item: Leftovers
+|upkeep
+|
+|switch|p2a: Registeel|Registeel, L81|100/100
+|turn|8
+|
+|switch|p2a: Bruxish|Bruxish, L85, F|100/100
+|move|p1a: Skarmory|Body Press|p2a: Bruxish
+|-resisted|p2a: Bruxish
+|-damage|p2a: Bruxish|85/100
+|
+|-heal|p1a: Skarmory|141/235|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|move|p2a: Bruxish|Wave Crash|p1a: Skarmory
+|-damage|p1a: Skarmory|3/235
+|-damage|p2a: Bruxish|67/100|[from] Recoil
+|-damage|p2a: Bruxish|57/100|[from] item: Life Orb
+|move|p1a: Skarmory|Body Press|p2a: Bruxish
+|-resisted|p2a: Bruxish
+|-damage|p2a: Bruxish|41/100
+|
+|-heal|p1a: Skarmory|17/235|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|-terastallize|p2a: Bruxish|Psychic
+|move|p2a: Bruxish|Wave Crash|p1a: Skarmory
+|-damage|p1a: Skarmory|0 fnt
+|faint|p1a: Skarmory
+|-damage|p2a: Bruxish|39/100|[from] Recoil
+|-damage|p2a: Bruxish|29/100|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p1a: Seviper|Seviper, L93, M|287/287
+|turn|11
+|
+|move|p2a: Bruxish|Psychic Fangs|p1a: Seviper
+|-supereffective|p1a: Seviper
+|-damage|p1a: Seviper|0 fnt
+|faint|p1a: Seviper
+|-damage|p2a: Bruxish|19/100|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p1a: Morpeko|Morpeko, L88, M|245/245
+|turn|12
+|
+|switch|p2a: Leavanny|Leavanny, L86, M|100/100
+|move|p1a: Morpeko|Aura Wheel|p2a: Leavanny
+|-resisted|p2a: Leavanny
+|-damage|p2a: Leavanny|75/100
+|-boost|p1a: Morpeko|spe|1
+|
+|-formechange|p1a: Morpeko|Morpeko-Hangry||[from] ability: Hunger Switch
+|upkeep
+|turn|13
+|
+|move|p1a: Morpeko|Aura Wheel|p2a: Leavanny
+|-damage|p2a: Leavanny|23/100
+|-boost|p1a: Morpeko|spe|1
+|move|p2a: Leavanny|Lunge|p1a: Morpeko
+|-supereffective|p1a: Morpeko
+|-damage|p1a: Morpeko|0 fnt
+|faint|p1a: Morpeko
+|
+|upkeep
+|
+|switch|p1a: Wigglytuff|Wigglytuff, L96, F|424/424
+|turn|14
+|
+|move|p2a: Leavanny|Leaf Blade|p1a: Wigglytuff
+|-damage|p1a: Wigglytuff|289/424
+|move|p1a: Wigglytuff|Dazzling Gleam|p2a: Leavanny
+|-damage|p2a: Leavanny|0 fnt
+|faint|p2a: Leavanny
+|
+|-heal|p1a: Wigglytuff|315/424|[from] item: Leftovers
+|upkeep
+|
+|switch|p2a: Registeel|Registeel, L81|100/100
+|turn|15
+|
+|move|p1a: Wigglytuff|Thunder Wave|p2a: Registeel
+|-status|p2a: Registeel|par
+|cant|p2a: Registeel|par
+|
+|-heal|p1a: Wigglytuff|341/424|[from] item: Leftovers
+|upkeep
+|turn|16
+|
+|move|p1a: Wigglytuff|Dazzling Gleam|p2a: Registeel
+|-resisted|p2a: Registeel
+|-crit|p2a: Registeel
+|-damage|p2a: Registeel|81/100 par
+|move|p2a: Registeel|Iron Head|p1a: Wigglytuff
+|-supereffective|p1a: Wigglytuff
+|-damage|p1a: Wigglytuff|173/424
+|
+|-heal|p1a: Wigglytuff|199/424|[from] item: Leftovers
+|upkeep
+|turn|17
+|
+|move|p1a: Wigglytuff|Wish|p1a: Wigglytuff
+|cant|p2a: Registeel|par
+|
+|-heal|p1a: Wigglytuff|225/424|[from] item: Leftovers
+|upkeep
+|turn|18
+|
+|move|p1a: Wigglytuff|Dazzling Gleam|p2a: Registeel
+|-resisted|p2a: Registeel
+|-damage|p2a: Registeel|68/100 par
+|move|p2a: Registeel|Iron Head|p1a: Wigglytuff
+|-supereffective|p1a: Wigglytuff
+|-damage|p1a: Wigglytuff|45/424
+|
+|-heal|p1a: Wigglytuff|257/424|[from] move: Wish|[wisher] Wigglytuff
+|-heal|p1a: Wigglytuff|283/424|[from] item: Leftovers
+|upkeep
+|turn|19
+|
+|move|p1a: Wigglytuff|Dazzling Gleam|p2a: Registeel
+|-resisted|p2a: Registeel
+|-damage|p2a: Registeel|55/100 par
+|cant|p2a: Registeel|par
+|
+|-heal|p1a: Wigglytuff|309/424|[from] item: Leftovers
+|upkeep
+|turn|20
+|
+|move|p1a: Wigglytuff|Dazzling Gleam|p2a: Registeel
+|-resisted|p2a: Registeel
+|-damage|p2a: Registeel|42/100 par
+|move|p2a: Registeel|Iron Head|p1a: Wigglytuff
+|-supereffective|p1a: Wigglytuff
+|-damage|p1a: Wigglytuff|123/424
+|
+|-heal|p1a: Wigglytuff|149/424|[from] item: Leftovers
+|upkeep
+|turn|21
+|
+|move|p1a: Wigglytuff|Dazzling Gleam|p2a: Registeel
+|-resisted|p2a: Registeel
+|-damage|p2a: Registeel|30/100 par
+|move|p2a: Registeel|Iron Head|p1a: Wigglytuff
+|-supereffective|p1a: Wigglytuff
+|-damage|p1a: Wigglytuff|0 fnt
+|faint|p1a: Wigglytuff
+|
+|upkeep
+|
+|switch|p1a: Conkeldurr|Conkeldurr, L80, M|299/299
+|turn|22
+|
+|switch|p2a: Bruxish|Bruxish, L85, F, tera:Psychic|19/100
+|move|p1a: Conkeldurr|Close Combat|p2a: Bruxish
+|-resisted|p2a: Bruxish
+|-damage|p2a: Bruxish|0 fnt
+|-unboost|p1a: Conkeldurr|def|1
+|-unboost|p1a: Conkeldurr|spd|1
+|faint|p2a: Bruxish
+|
+|-status|p1a: Conkeldurr|brn|[from] item: Flame Orb
+|upkeep
+|
+|switch|p2a: Cyclizar|Cyclizar, L84, M|100/100
+|turn|23
+|
+|move|p2a: Cyclizar|Draco Meteor|p1a: Conkeldurr
+|-damage|p1a: Conkeldurr|74/299 brn
+|-unboost|p2a: Cyclizar|spa|2
+|move|p1a: Conkeldurr|Facade|p2a: Cyclizar
+|-damage|p2a: Cyclizar|13/100
+|
+|-damage|p1a: Conkeldurr|56/299 brn|[from] brn
+|upkeep
+|turn|24
+|
+|move|p1a: Conkeldurr|Mach Punch|p2a: Cyclizar
+|-supereffective|p2a: Cyclizar
+|-damage|p2a: Cyclizar|0 fnt
+|faint|p2a: Cyclizar
+|
+|-damage|p1a: Conkeldurr|38/299 brn|[from] brn
+|upkeep
+|
+|switch|p2a: Registeel|Registeel, L81|30/100 par
+|turn|25
+|
+|move|p1a: Conkeldurr|Mach Punch|p2a: Registeel
+|-supereffective|p2a: Registeel
+|-damage|p2a: Registeel|0 fnt
+|faint|p2a: Registeel
+|
+|win|PokeLLMon23900
+|deinit
