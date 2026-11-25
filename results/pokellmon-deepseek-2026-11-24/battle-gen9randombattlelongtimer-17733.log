@@ -1,0 +1,116 @@
+|init|battle
+|title|PokeLLMon23900 vs. HeuristicBot23901
+|j|☆PokeLLMon23900
+|j|☆HeuristicBot23901
+|gametype|singles
+|player|p1|PokeLLMon23900|266|
+|player|p2|HeuristicBot23901|2|
+|gen|9
+|tier|[Gen 9] Random Battle (Long Timer)
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Sawsbuck|Sawsbuck-Winter, L88, M|284/284
+|switch|p2a: Floatzel|Floatzel, L86, M|100/100
+|turn|1
+|
+|move|p2a: Floatzel|Ice Spinner|p1a: Sawsbuck
+|-supereffective|p1a: Sawsbuck
+|-damage|p1a: Sawsbuck|148/284
+|move|p1a: Sawsbuck|Horn Leech|p2a: Floatzel
+|-supereffective|p2a: Floatzel
+|-damage|p2a: Floatzel|0 fnt
+|-heal|p1a: Sawsbuck|284/284|[from] drain|[of] p2a: Floatzel
+|faint|p2a: Floatzel
+|-damage|p1a: Sawsbuck|256/284|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p2a: Spectrier|Spectrier, L75|100/100
+|turn|2
+|
+|move|p2a: Spectrier|Nasty Plot|p2a: Spectrier
+|-boost|p2a: Spectrier|spa|2
+|move|p1a: Sawsbuck|Double-Edge|p2a: Spectrier
+|-immune|p2a: Spectrier
+|
+|upkeep
+|turn|3
+|
+|move|p2a: Spectrier|Nasty Plot|p2a: Spectrier
+|-boost|p2a: Spectrier|spa|2
+|move|p1a: Sawsbuck|Double-Edge|p2a: Spectrier
+|-immune|p2a: Spectrier
+|
+|upkeep
+|turn|4
+|
+|move|p2a: Spectrier|Tera Blast|p1a: Sawsbuck
+|-damage|p1a: Sawsbuck|0 fnt
+|faint|p1a: Sawsbuck
+|-ability|p2a: Spectrier|Grim Neigh|boost
+|-boost|p2a: Spectrier|spa|1
+|-damage|p2a: Spectrier|91/100|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p1a: Feraligatr|Feraligatr, L79, F|264/264
+|turn|5
+|
+|-terastallize|p2a: Spectrier|Fighting
+|move|p2a: Spectrier|Shadow Ball|p1a: Feraligatr
+|-damage|p1a: Feraligatr|0 fnt
+|faint|p1a: Feraligatr
+|-ability|p2a: Spectrier|Grim Neigh|boost
+|-boost|p2a: Spectrier|spa|1
+|-damage|p2a: Spectrier|81/100|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p1a: Dialga|Dialga, L73|266/266
+|-ability|p1a: Dialga|Pressure
+|turn|6
+|
+|move|p2a: Spectrier|Shadow Ball|p1a: Dialga
+|-damage|p1a: Dialga|0 fnt
+|faint|p1a: Dialga
+|-damage|p2a: Spectrier|71/100|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p1a: Orthworm|Orthworm, L88, M|266/266
+|turn|7
+|
+|move|p2a: Spectrier|Shadow Ball|p1a: Orthworm
+|-damage|p1a: Orthworm|0 fnt
+|faint|p1a: Orthworm
+|-damage|p2a: Spectrier|61/100|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p1a: Minior|Minior-Violet, L79|224/224
+|-formechange|p1a: Minior|Minior-Meteor||[from] ability: Shields Down
+|turn|8
+|
+|move|p2a: Spectrier|Shadow Ball|p1a: Minior
+|-damage|p1a: Minior|0 fnt
+|faint|p1a: Minior
+|-damage|p2a: Spectrier|51/100|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p1a: Scovillain|Scovillain, L91, F|266/266
+|turn|9
+|
+|move|p2a: Spectrier|Shadow Ball|p1a: Scovillain
+|-damage|p1a: Scovillain|0 fnt
+|faint|p1a: Scovillain
+|-damage|p2a: Spectrier|41/100|[from] item: Life Orb
+|
+|win|HeuristicBot23901
+|deinit

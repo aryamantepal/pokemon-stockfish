@@ -103,6 +103,8 @@ FREE = Price(0.0, 0.0)
 # A paid model that isn't listed here and has no ``price=`` is refused, so the cap can't be
 # bypassed by a model that costs more than $0.
 PRICES: dict[tuple[str, str], Price] = {
+    # Peak, uncached rates verified 2026-11-24; cached/off-peak calls cost less.
+    ("deepseek", "deepseek-flash"): Price(0.30, 1.20),
     ("deepseek", "deepseek-chat"): Price(0.30, 1.10),
     ("deepseek", "deepseek-reasoner"): Price(0.60, 2.50),
     ("mistral", "mistral-small-latest"): Price(0.20, 0.60),
