@@ -251,11 +251,18 @@ def search_settings() -> Tuple[int, Reduce]:
 
 def depth_settings() -> Tuple[int, int, int]:
     """``(depth, top_k, samples2)`` from ``POKECHAMP_DEPTH`` (default 1), ``POKECHAMP_TOPK`` (default 3, 0 = no
-    pruning) and ``POKECHAMP_SAMPLES2`` (default 2). ``top_k`` and ``samples2`` only matter at depth 2."""
+    pruning) and ``POKECHAMP_SAMPLES2`` (default 2). ``top_k`` and ``samples2`` only matter from depth 2 on
+    (``search._pruned_values``, which handles depth 3 and deeper too; each turn costs about ``top_k * samples2`` times
+    the one before, see ``_deepen``). ``replies_setting`` reads the separate reply count."""
     def read(name: str, default: int) -> int:
         return int(os.environ.get(name, "").strip() or default)
 
     return read("POKECHAMP_DEPTH", 1), read("POKECHAMP_TOPK", 3), max(1, read("POKECHAMP_SAMPLES2", 2))
+
+
+def replies_setting(top_k: int) -> int:
+    """How many of the opponent's replies are kept per kept action: ``POKECHAMP_TOPK_REPLIES``, default ``top_k``."""
+    return max(1, int(os.environ.get("POKECHAMP_TOPK_REPLIES", "").strip() or top_k))
 
 
 def _terminal_value(winner: str, depth: int) -> float:
@@ -362,31 +369,40 @@ def search(engine: Engine, state: BattleState, opp_state: BattleState, depth: in
     return max((value for _, value in _action_values(engine, state, opp_state, depth, roles, reduce, samples, interruptible=interruptible)), default=-float("inf"))
 
 
-def _pruned_values(engine: Engine, state: BattleState, opp_state: BattleState, roles: Roles, reduce: Reduce,
-                   samples: int, top_k: int, samples2: int) -> List[Tuple[Action, float]]:
-    """Two turns deep for the ``top_k`` actions that look best after one turn, and only those.
+def _deepen(engine: Engine, state: BattleState, opp_state: BattleState, depth: int, roles: Roles, reduce: Reduce,
+            samples: int, top_k: int, top_k_replies: int, samples2: int,
+            interruptible: bool) -> List[Tuple[Action, float]]:
+    """``depth`` turns deep for the actions that look best after one turn, and only those. Recursive:
+    ``_pruned_values`` is the root call (``interruptible=False``), the deeper levels are its own calls on
+    the positions the kept pairs reach (``interruptible=True``, so a spent budget raises ``SearchTimeout``).
 
-    1. Search every (ours, theirs) pair one turn deep with ``samples`` sims each, as at depth 1.
-    2. Keep our ``top_k`` actions by that value. For each, keep the ``top_k`` replies that scored lowest
-       for us (the opponent's best answers).
+    1. Search every (ours, theirs) pair one turn deep with ``samples`` sims each, as at depth 1. At
+       ``depth == 1`` that is the whole search.
+    2. Keep our ``top_k`` actions by that value. For each, keep the ``top_k_replies`` replies that scored
+       lowest for us (the opponent's best answers).
     3. For each kept pair, take its first ``samples2`` sims from step 1 and search the position each
-       reached one more turn (every action against every reply, ``samples2`` sims per pair). A pair's
-       value is the mean over those sims of that second turn's best-action value; a sim that ended the
-       battle scores as a win or loss.
+       reached with this same function at ``depth - 1`` (``samples2`` sims per pair at that level too).
+       A pair's value is the mean over those sims of the best action's value there; a sim that ended the
+       battle scores as a win or loss (``_terminal_value`` with ``depth`` turns left).
     4. An action's value is ``reduce`` over its kept replies.
 
-    Only the kept actions come back, each scored two turns deep, so their values compare with each
-    other and not with a depth-1 value. A reply dropped in step 2 is assumed weaker for the opponent
-    than the kept ones, and an action dropped there is never chosen, so ``top_k`` at or above the
-    number of actions and replies searches all of them (at ``samples2`` sims) and prunes nothing.
+    Only the kept actions come back, each scored ``depth`` turns deep. Where the pruning drops nothing
+    (``top_k`` and ``top_k_replies`` at or above the number of actions and replies) this is the full search
+    with ``samples2`` sims below the root.
 
-    With ``roles.budget`` the second turn is anytime: kept pairs are searched best action first, worst replies
-    first, and the deadline is checked before each pair and between sample rounds inside it. If time runs out
-    before every kept action is done, the depth-1 values of all actions come back instead (a partial depth-2
-    value for some actions can't be compared with a depth-1 value for the rest)."""
+    Cost, in rounds of one step per (action, reply) pair, with ``k = top_k * top_k_replies``:
+    ``R(1, s) = s`` and ``R(d, s) = s + k * samples2 * R(d - 1, samples2)``. Depth 2 with top_k = 2,
+    samples = 8, samples2 = 2 is 8 + 4 * 2 * 2 = 24 rounds. Depth 3 is 8 + 8 * (2 + 8 * 2) = 152 rounds,
+    6.3 times as many (about 6,000 steps against 1,000 at 40 pairs a turn). Each extra turn multiplies the
+    cost by about ``k * samples2``, so depth 3 needs a long clock or a small ``top_k``.
+
+    With ``roles.budget`` the deeper turns are anytime: kept pairs are searched best action first, worst
+    replies first, and the deadline is checked before each pair and between sample rounds. At the root, if
+    time runs out before every kept action is done, the depth-1 values of all actions come back instead (a
+    partial deeper value for some actions can't be compared with a depth-1 value for the rest)."""
     keep: dict = {}
-    first = _action_values(engine, state, opp_state, 1, roles, reduce, samples, keep=keep)
-    if not keep:
+    first = _action_values(engine, state, opp_state, 1, roles, reduce, samples, keep=keep, interruptible=interruptible)
+    if depth == 1 or not keep:
         return first
     pair_values, rounds, pairs = keep["pair_values"], keep["rounds"], keep["pairs"]
     index = {pair: k for k, pair in enumerate(pairs)}
@@ -396,27 +412,45 @@ def _pruned_values(engine: Engine, state: BattleState, opp_state: BattleState, r
         for i in ranked[:top_k]:  # best first, so a budget that runs out has spent its time on the likeliest actions
             worst_first = sorted(range(len(keep["replies"])), key=lambda j: pair_values[i][j])
             per_reply = []
-            for j in worst_first[:top_k]:
+            for j in worst_first[:top_k_replies]:
                 if roles.budget is not None and roles.budget.expired():
                     raise SearchTimeout
                 outcomes = [r[index[i, j]] for r in rounds[:samples2]]
                 per_reply.append(sum(
-                    _terminal_value(o.winner, 2) if o.winner
-                    else search(engine, o.state1, o.state2, 1, roles, reduce, samples2, interruptible=True)
+                    _terminal_value(o.winner, depth) if o.winner
+                    else max((v for _, v in _deepen(engine, o.state1, o.state2, depth - 1, roles, reduce, samples2,
+                                                    top_k, top_k_replies, samples2, interruptible=True)),
+                             default=-float("inf"))
                     for o in outcomes) / len(outcomes))
             values[i] = reduce(per_reply)
     except SearchTimeout:
+        if interruptible:
+            raise
         _note_depth2(roles, False)
         return first
-    _note_depth2(roles, True)
     result = [(keep["candidates"][i], values[i]) for i in sorted(values)]
-    if roles.trace is not None:
-        roles.trace.values = result
+    if not interruptible:
+        _note_depth2(roles, True)
+        if roles.trace is not None:
+            roles.trace.values = result
     return result
 
 
+def _pruned_values(engine: Engine, state: BattleState, opp_state: BattleState, roles: Roles, reduce: Reduce,
+                   samples: int, top_k: int, samples2: int, depth: int = 2,
+                   top_k_replies: Optional[int] = None) -> List[Tuple[Action, float]]:
+    """``depth`` turns deep (default 2) for the ``top_k`` actions that look best after one turn, and
+    their ``top_k_replies`` (default ``top_k``) worst replies. See ``_deepen``, which does the work.
+
+    The deepest turn's completion is recorded for ``DecisionTrace.depth2_completed`` and
+    ``Budget.depth2_completed``: True when every kept pair got all its turns, False when the budget
+    ran out and the depth-1 values came back."""
+    return _deepen(engine, state, opp_state, depth, roles, reduce, samples, top_k,
+                   top_k if top_k_replies is None else top_k_replies, samples2, interruptible=False)
+
+
 def _note_depth2(roles: Roles, completed: bool) -> None:
-    """Record whether the second turn finished for every kept action."""
+    """Record whether the deeper turns finished for every kept action."""
     if roles.budget is not None:
         roles.budget.depth2_completed = completed
     if roles.trace is not None:
@@ -424,17 +458,18 @@ def _note_depth2(roles: Roles, completed: bool) -> None:
 
 
 def minimax(state: BattleState, depth: int, roles: Roles, engine: Engine, reduce: Reduce = min,
-            samples: int = 1, top_k: int = 0, samples2: int = 2) -> Action:
+            samples: int = 1, top_k: int = 0, samples2: int = 2, top_k_replies: Optional[int] = None) -> Action:
     """The root: build ``opponent_view(state, engine)``, then return the proposed action with the best value.
 
     The root is ``search``'s top layer, except it remembers which action produced the best value.
-    On a tie, the action proposed first wins. At ``depth == 2`` with ``top_k > 0`` the second turn is
-    searched only for the best ``top_k`` actions and replies (``_pruned_values``); ``top_k = 0`` searches
-    every pair at every level, which is ``(pairs * samples) ** 2`` steps."""
+    On a tie, the action proposed first wins. At ``depth >= 2`` with ``top_k > 0`` the deeper turns are
+    searched only for the best ``top_k`` actions and their ``top_k_replies`` (default ``top_k``) worst replies
+    (``_pruned_values``); ``top_k = 0`` searches every pair at every level, which is ``(pairs * samples) ** depth`` steps."""
     assert depth >= 1, "minimax needs at least one turn of lookahead"
     opp_state = opponent_view(state, engine)
-    if depth == 2 and top_k > 0:
-        values = _pruned_values(engine, state, opp_state, roles, reduce, samples, top_k, samples2)
+    if depth >= 2 and top_k > 0:
+        values = _pruned_values(engine, state, opp_state, roles, reduce, samples, top_k, samples2,
+                                depth=depth, top_k_replies=top_k_replies)
     else:
         values = _action_values(engine, state, opp_state, depth, roles, reduce, samples)
     return max(values, key=lambda pair: pair[1])[0]
