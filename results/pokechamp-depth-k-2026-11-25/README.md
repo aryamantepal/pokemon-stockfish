@@ -35,3 +35,22 @@ Depth 3 (`search.minimax` with pruning at each level, from this branch) keeps th
 - **Mewtwo's fast-sim fallback:** 0 decisions against the reference, 2 against depth 3 with 1 reply, 5 against depth 3 with 2 replies.
 
 What this says: drop depth 3 with 2 replies. Depth 3 with 1 reply against depth 2, k = 2 is still open. Stage 3 plays more battles of those two side by side.
+
+## Stage 3: confirmation, and λ = 0.5 (2026-11-25, $0)
+
+Depth 3 with 1 reply, the depth 2, k = 2 reference, and the reference with λ = 0.5 (half the worst reply's value, half the mean over replies) played Mewtwo side by side, 300 battles each (`stage3.sh`, 08:47 to 13:06).
+
+| config | wins vs Mewtwo | 95% Wilson | mean / max decision | vs the reference |
+|---|---|---|---|---|
+| depth 2, k = 2, λ = 1.0 (reference) | 168/300, 56% | 50–62% | 802 ms / 2,146 ms | — |
+| depth 3, 1 reply | 151/300, 50% | 45–56% | 1,415 ms / 4,367 ms | z = −1.39, p = 0.16 |
+| depth 2, k = 2, λ = 0.5 | 159/300, 53% | 47–59% | 770 ms / 1,864 ms | z = −0.74, p = 0.46 |
+
+- **Depth 3 with 1 reply, stages 2 and 3 together:** 269/500 (54%) against the reference's 274/500 (55%), z = −0.32, p = 0.75. Its stage 2 lead did not hold up.
+- **λ = 0.5:** no measured difference from pure worst case.
+- **Exclusions:** none. There were no timeouts, random moves, exceptions or unplayed battles.
+- **Mewtwo's fast-sim fallback:** 17 decisions against the reference, 8 against λ = 0.5, 0 against depth 3.
+
+## Result
+
+Nothing tried beats **depth 2, top 2 actions, 2 worst replies, 8 sims per pair (2 at the second turn), λ = 1.0**, and it is the fastest of the depth-2 and depth-3 configs, at about 0.8 s a decision. Across every run of it against Mewtwo (stages 1–3 and `../pokechamp-depth2-2026-11-21/`), it won 561/1,010 (56%, 95% Wilson 52–59%). That is the config to host.
