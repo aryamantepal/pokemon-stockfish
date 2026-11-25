@@ -152,6 +152,41 @@ def test_a_candidate_with_no_unfinished_sim_falls_back(tmp_path, monkeypatch):
     assert llm.calls == [] and a.llm_battle_summary("b1")["tb_fallback_reasons"] == {"no_position": 1}
 
 
+def test_a_tied_candidate_with_no_position_is_dropped_and_the_rest_still_break_the_tie(tmp_path, monkeypatch):
+    llm = FakeLLM(scored({"aqua": "40", "blaze": "80"}))
+    a = agent(llm, tmp_path=tmp_path, monkeypatch=monkeypatch)
+    t = trace([(A, 1.0), (B, 0.9), (C, 0.8)], leaves={(0, 0): position("aqua"), (1, 0): position("blaze")})
+    assert a._break_tie(state(), A, t) == B
+    assert {c.meta["candidate"] for c in llm.calls} == {"move:aqua", "move:blaze"}
+    assert a.llm_battle_summary("b1")["tb_scored"] == 1
+
+
+def test_no_tie_is_counted_when_the_search_had_no_pairs(tmp_path, monkeypatch):
+    llm = FakeLLM(lambda m: "50")
+    a = agent(llm, tmp_path=tmp_path, monkeypatch=monkeypatch)
+    t = trace([(A, 1.0), (B, 1.0)])
+    t.pair_values = None  # the opponent had no replies: every candidate got the same value
+    assert a._break_tie(state(), A, t) == A
+    stats = a.llm_battle_summary("b1")
+    assert llm.calls == [] and (stats["tb_ties"], stats["tb_fallbacks"]) == (0, 0)
+
+
+def test_calls_past_the_deadline_play_the_heuristics_best(tmp_path, monkeypatch):
+    import threading
+    release = threading.Event()
+
+    def slow(text):
+        release.wait(5)
+        return "90"
+    monkeypatch.setenv("POKECHAMP_TIE_DEADLINE", "0.05")
+    a = agent(FakeLLM(scored({"aqua": "30", "blaze": slow})), tmp_path=tmp_path, monkeypatch=monkeypatch)
+    try:
+        assert a._break_tie(state(), A, trace([(A, 1.0), (B, 0.9)])) == A
+    finally:
+        release.set()
+    assert a.llm_battle_summary("b1")["tb_fallback_reasons"] == {"deadline": 1}
+
+
 def test_parse_llm_score_rejects_a_reply_with_no_number():
     assert parse_llm_score("57") == 0.57
     assert parse_llm_score("Score: 71.") == 0.71
