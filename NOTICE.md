@@ -44,6 +44,24 @@ Trainer lineups (species, levels, moves, items) are factual game data, cited in
 each file's `source` field from the [pret](https://github.com/pret) decompilation
 projects. No pret code is included.
 
+### PokéChamp (design, and one team file)
+
+`agents/pokechamp*` and `agents/arceus` rebuild the search described in PokéChamp (Karten, Nguyen & Jin, ICML 2025,
+[arXiv:2503.04094](https://arxiv.org/abs/2503.04094)). No PokéChamp code is copied into them.
+`results/paper-code-2026-11-20/mewtwo-gen9ou-team.txt` is a copy of the `gen9ou1.txt` team from
+[sethkarten/pokechamp](https://github.com/sethkarten/pokechamp) at commit `0f84c46`:
+
+    Copyright (c) 2025 Seth Karten
+
+Its licence is MIT with two added terms: copies must give "attribution to the original author(s)", and it
+"explicitly prohibits the use, distribution, sublicense, and/or sale of the Software in Japan".
+
+### PokéLLMon (design only)
+
+`agents/pokellmon` is written from the paper (Hu et al., "PokéLLMon: A Human-Parity Agent for Pokémon Battles with
+Large Language Models", arXiv:2402.01118). The upstream repository, [git-disl/PokeLLMon](https://github.com/git-disl/PokeLLMon),
+has no licence, so none of its code or prompts are copied.
+
 ## Downloaded or used at runtime (not bundled)
 
 | Component | Used by | Licence |

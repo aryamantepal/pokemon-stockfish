@@ -1,7 +1,8 @@
 """Arceus: PokeChamp's minimax search with no LLM, at a fixed setting. The hosted Arena's strongest bot.
 
 This reproduces the search in PokéChamp (Karten, Nguyen & Jin, ICML 2025, arXiv:2503.04094; code at
-github.com/sethkarten/pokechamp, MIT licence, (c) 2025 Seth Karten). PokéChamp's LLM plays three roles: it proposes
+github.com/sethkarten/pokechamp, (c) 2025 Seth Karten, MIT licence plus an attribution term and a ban on
+use in Japan). No PokéChamp code is copied here; the search is rebuilt on our engine. PokéChamp's LLM plays three roles: it proposes
 our candidate actions, predicts the opponent's replies, and scores the leaf positions. Here ``SearchBot``'s code plays
 all three (``agents.pokechamp.search.heuristic_roles``), so Arceus makes no model or network calls.
 
