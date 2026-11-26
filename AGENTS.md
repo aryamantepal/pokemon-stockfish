@@ -12,7 +12,7 @@ This guide covers how agents for **Pokémon Stockfish Arena** are built, run and
 
 > **Design an agent that achieves the highest win rate against the reference agents under a fixed, reproducible time budget.**
 
-Agents compete in one of two **leagues**: a **CPU League** for classical, search, RL and small neural agents, and an **LLM League** (planned) for agents that use large language models. Results are compared within a league; cross-league exhibition matches are welcome.
+Agents compete in one of two **leagues**: a **CPU League** for classical, search, RL and small neural agents, and an **LLM League** for agents that use large language models. The LLM League has its own clock (the long-timer format below) and its own tables on every board (#143); its limits are still provisional. Results are compared within a league; cross-league exhibition matches are welcome.
 
 ---
 
@@ -20,7 +20,7 @@ Agents compete in one of two **leagues**: a **CPU League** for classical, search
 
 Only the **per-decision clock** is enforced today: 500 ms by default in `arena.run`, `arena.round_robin` and `arena.serve`, set with `--timeout` (seconds). A decision that misses the deadline plays a random legal move, and 3 misses in a row forfeit the battle. The hosted `Arceus` is the one exception: it needs about a second a decision, so it has a 10 s clock (`DECISION_TIMEOUTS` in `arena/bots.py`). It is a hosted opponent that does not meet the CPU League's 500 ms rule. The other limits below are the intended rules and are **not yet enforced** (no sandbox, Docker or resource caps).
 
-| Parameter | CPU League | LLM League *(planned, provisional)* |
+| Parameter | CPU League | LLM League *(provisional)* |
 |---|---|---|
 | **Time per decision** (enforced) | 500 ms | 300 s a turn, on the long-timer format below |
 | **CPU / memory** (not enforced) | 2 vCPU, 4 GB RAM | No limit |
@@ -102,7 +102,7 @@ You can also serve our agent with `python -m arena.serve` and challenge it from 
 
 ## Agents as Arena opponents
 
-In the web Arena, players pick a famous trainer's lineup and choose **which hosted bot pilots it** (trainer battles are live; see "Where things live"); that choice *is* the difficulty, ordered by measured strength (today: `Magikarp` < `Rampardos` < `Alakazam` < `Mewtwo` < `Arceus`, then `ChampBot`). Any agent that conforms to `BaseAgent` and meets its league's clock can be an opponent with no extra code (`Arceus` is hosted with its own, longer clock, see League rules): the Arena calls `reset()` once per battle and `choose_action()` once per decision, exactly like the harness.
+In the web Arena, players pick a famous trainer's lineup and choose **which hosted bot pilots it** (trainer battles are live; see "Where things live"); that choice *is* the difficulty, ordered by measured strength (today: `Magikarp` < `Rampardos` < `Alakazam` < `Mewtwo` < `Arceus`; LLM agents such as PokeChamp play the long-timer format, and none has beaten the no-LLM search yet, #43). Any agent that conforms to `BaseAgent` and meets its league's clock can be an opponent with no extra code (`Arceus` is hosted with its own, longer clock, see League rules): the Arena calls `reset()` once per battle and `choose_action()` once per decision, exactly like the harness.
 
 ---
 
@@ -138,7 +138,7 @@ This section is the shared source of truth for humans and coding agents. If code
 
 **Product name:** **Pokémon Stockfish Arena**. Do not use the old daily-puzzle name for anything new.
 
-**What the web app will be** ([#45](https://github.com/aryamantepal/pokemon-stockfish/issues/45)): a place to battle **famous trainers** (Red, Cynthia, Ash, …) with their **prime lineups**, choosing:
+**What the web app is** ([#45](https://github.com/aryamantepal/pokemon-stockfish/issues/45), live since #131 and #143): a place to battle **famous trainers** (Red, Cynthia, Ash, …) with their **prime lineups**, choosing:
 1. **Trainer + era lineup:** the same trainer can have several lineups from different games/eras (e.g. Red: Gen 1 / HGSS; Ash: Kanto / Alola / World Champion).
 2. **Level rule:** canon levels from the source, or a flat Lv. 50 / Lv. 100.
 3. **Difficulty:** which agent plays the trainer's team (see *Agents as Arena opponents*).
