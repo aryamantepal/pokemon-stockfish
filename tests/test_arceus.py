@@ -70,3 +70,13 @@ def test_a_lookahead_engine_that_fails_falls_back_to_the_fast_sim():
     agent = Arceus()
     agent._engine = Broken()
     assert agent.choose_action(state) in state.get_legal_actions()
+
+
+def test_arceus_cpu_is_arceus_with_a_400_ms_budget(monkeypatch):
+    from agents.arceus_cpu.agent import BUDGET_MS, ArceusCPU
+
+    for name in ("POKECHAMP_DEPTH", "POKECHAMP_TOPK", "POKECHAMP_SAMPLES", "POKECHAMP_BUDGET_MS"):
+        monkeypatch.setenv(name, "7")
+    a, b = ArceusCPU(), Arceus()
+    assert BUDGET_MS == 400.0 and a.budget_ms == 400.0 and b.budget_ms == 0.0
+    assert (a.depth, a.top_k, a.top_k_replies, a.samples, a.samples2) == (b.depth, b.top_k, b.top_k_replies, b.samples, b.samples2)
