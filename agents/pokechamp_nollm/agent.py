@@ -24,6 +24,7 @@ Set it a little below the clock (400 for 500 ms) to leave room for Showdown and 
 from __future__ import annotations
 
 import json
+import logging
 import os
 import time
 
@@ -31,7 +32,10 @@ from agents.pokechamp.search import Budget, depth_settings, heuristic_roles, min
 from agents.v1_search.agent import default_engine
 from pkmn_engine.action import Action
 from pkmn_engine.agent import BaseAgent
+from pkmn_engine.deterministic import DeterministicEngine
 from pkmn_engine.state import BattleState
+
+logger = logging.getLogger(__name__)
 
 
 class PokeChampNoLLM(BaseAgent):
@@ -39,6 +43,7 @@ class PokeChampNoLLM(BaseAgent):
         super().__init__(name=name)
         self.read_settings()
         self._engine = None
+        self.fallback = DeterministicEngine(seed=42)
 
     def read_settings(self) -> None:
         """Sets the search's settings from the ``POKECHAMP_*`` environment variables. A subclass can fix them instead."""
@@ -59,15 +64,27 @@ class PokeChampNoLLM(BaseAgent):
         legal = state.get_legal_actions()
         if len(legal) <= 1 or state.opponent_active is None:
             return legal[0] if legal else Action.create_move("struggle")
-        roles = heuristic_roles(self.engine)
-        if self.budget_ms > 0 and self.depth >= 2 and self.top_k > 0:  # only the pruned search checks the budget
-            roles.budget = Budget(deadline=started + self.budget_ms / 1000)
-        action = minimax(state, self.depth, roles, self.engine, reduce=self.reduce,
-                         samples=self.samples, top_k=self.top_k, samples2=self.samples2,
-                         top_k_replies=self.top_k_replies)
+        try:
+            roles, action = self._search(state, self.engine, started)
+        except RuntimeError as e:
+            # Showdown's simulator rejects a position it can't play, such as the fast sim's made-up species
+            # (p1-Cinderace). Decide on the fast sim instead, as SearchBot does.
+            if self.engine is self.fallback:
+                raise
+            logger.warning("%s: lookahead engine failed, using the fast sim: %s", self.name, (str(e).splitlines() or [""])[0])
+            roles, action = self._search(state, self.fallback, started)
         log = self.decision_log
         if log:
             done = roles.budget.depth2_completed if roles.budget is not None else None
             with open(log, "a") as f:
                 f.write(json.dumps({"ms": round((time.monotonic() - started) * 1000, 1), "depth2_completed": done}) + "\n")
         return action
+
+    def _search(self, state: BattleState, engine, started: float):
+        roles = heuristic_roles(engine)
+        if self.budget_ms > 0 and self.depth >= 2 and self.top_k > 0:  # only the pruned search checks the budget
+            roles.budget = Budget(deadline=started + self.budget_ms / 1000)
+        action = minimax(state, self.depth, roles, engine, reduce=self.reduce,
+                         samples=self.samples, top_k=self.top_k, samples2=self.samples2,
+                         top_k_replies=self.top_k_replies)
+        return roles, action

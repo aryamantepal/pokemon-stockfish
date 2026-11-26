@@ -15,7 +15,7 @@
 | depth 1 (control) | 75/200, 38% | 62/147, 42% | 34–50% | 53 | 311 ms / 523 ms |
 
 - **Depth 2 finished on 662 of 6,663 decisions (10%).** On the other 90% the budgeted agent played its depth-1 move. So this run mostly measures depth 1, and the two configs are within noise (z = 0.56, p = 0.58 on clean battles).
-- **Exclusions:** a battle is excluded if any decision missed the clock (the harness then plays a random move). Both configs missed it on about 1.7% of decisions: 104 misses for depth 2, 114 for depth 1. No exceptions or unplayed battles. Hypothesis: the misses come from two runs sharing the CPU, since even depth 1 has a p99 of 523 ms here.
+- **Exclusions:** a battle is excluded if any decision missed the clock (the harness then plays a random move). Both configs missed it on under 2% of decisions: 104 of 6,663 for depth 2 (1.6%), 114 of 6,595 for depth 1 (1.7%). No exceptions or unplayed battles. Hypothesis: the misses come from two runs sharing the CPU, since even depth 1 has a p99 of 523 ms here.
 - **Mewtwo's fast-sim fallback:** 0 decisions in either run.
 
 What this says: with a 500 ms clock on this machine, there isn't time for a second turn. The measured gain from depth 2 (55% against 46%, `../pokechamp-depth2-2026-11-21/`) needs about 1 s per decision. That fits the LLM League's long clock, not the CPU League's.

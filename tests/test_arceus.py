@@ -52,3 +52,21 @@ def test_the_search_gets_those_settings(monkeypatch):
 
 def test_the_constants_are_the_measured_setting():
     assert (arceus.DEPTH, arceus.TOP_K, arceus.TOP_K_REPLIES, arceus.SAMPLES, arceus.SAMPLES2, arceus.LAMBDA) == (2, 2, 2, 8, 2, 1.0)
+
+
+def test_a_lookahead_engine_that_fails_falls_back_to_the_fast_sim():
+    """Showdown's simulator rejects the fast sim's made-up species (p1-Cinderace); the agent must still move."""
+    from arena.sim import create_sample_team
+    from pkmn_engine.state import BattleField, BattleState
+
+    class Broken:
+        def step(self, *a, **k):
+            raise RuntimeError("Unidentified species: p1cinderace")
+        step_many = step
+
+    team1, team2 = create_sample_team("p1"), create_sample_team("p2")
+    me, opp = team1[0], team2[0]
+    state = BattleState("b", 1, me, list(team1), opp, [opp], BattleField())
+    agent = Arceus()
+    agent._engine = Broken()
+    assert agent.choose_action(state) in state.get_legal_actions()

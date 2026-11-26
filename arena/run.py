@@ -89,7 +89,7 @@ def main() -> None:
         "--timeout",
         type=float,
         default=0.5,
-        help="Seconds per decision: 0.5 for the CPU League (default), 60 for the LLM League.",
+        help="Seconds per decision: 0.5 for the CPU League (default); the LLM League allows up to 300.",
     )
     parser.add_argument(
         "--battle-timeout",

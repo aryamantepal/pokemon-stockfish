@@ -174,8 +174,8 @@ PokeChamp (`agents/pokechamp`) reproduces the paper's depth-1 minimax: the LLM p
 |---|---|---|---|---|
 | PokeChampMCTS (Mistral Small) | SearchBot | 13/137 | 9.5% (6–16%) | $0.019 |
 | PokeChampMCTS (DeepSeek chat) | SearchBot | 3/40 | 7.5% (3–20%) | $0.022 |
-| PokeChamp (Mistral Small) | SearchBot | 9/100 | 9% (5–16%) | $0.028 |
-| PokeChamp (Mistral Small) | HeuristicBot | 12/100 | 12% (7–20%) | $0.021 |
+| PokeChamp (Mistral Small) | SearchBot | 9/101 | 9% (5–16%) | $0.028 |
+| PokeChamp (Mistral Small) | HeuristicBot | 12/101 | 12% (7–20%) | $0.021 |
 | PokeChamp after #122 (Mistral Small) | SearchBot | 0/24 | 0% (0–14%) | $0.029 |
 | PokeChamp after #122 (Mistral Medium) | SearchBot | 3/11 | 27% (10–57%) | $0.071 |
 | PokeChamp after #122 (DeepSeek chat) | SearchBot | 3/13 | 23% (8–50%) | $0.044 |
@@ -186,9 +186,49 @@ The paper's PokeChamp on Llama 3.1 8B beat its heuristic bot (Abyssal) 56% of th
 - The leaf scores used coarse 0–1 anchors, and 62% of decisions (2,680 of 4,358) tied for the best value and fell back to the first proposal. On the paper's 1–100 scale 27% tie.
 - The prompt had no damage calculator lines. It now gives each move's expected damage and turns to KO both ways, and who moves first, as the paper does.
 
-The fixed version on Mistral Small won 0 of 24 against SearchBot. At its earlier 9% rate that happens about 10% of the time, so the fixes did not show an improvement on that model. Larger models did better: Mistral Medium won 3 of 11 and DeepSeek chat 3 of 13, about 25% together (6/24) against 9% for Mistral Small over 124 battles. The samples are small; the Mistral Medium run stopped when the account's API budget ran out (14 more battles played on the fallback are left out). So the model matters more than the three bugs, and SearchBot still wins about three battles in four against the best of these. The remaining differences from the paper are the model (it used GPT-4o and Llama 8B), the format (Random Battles with sampled sets, against Gen 9 OU with usage statistics) and the opponents.
+The fixed version on Mistral Small won 0 of 24 against SearchBot. At its earlier 9% rate that happens about 10% of the time, so the fixes did not show an improvement on that model. Larger models did better: Mistral Medium won 3 of 11 and DeepSeek chat 3 of 13, about 25% together (6/24) against 7% (9/125) for Mistral Small over 125 battles. The samples are small; the Mistral Medium run stopped when the account's API budget ran out (14 more battles played on the fallback are left out). So the model matters more than the three bugs, and SearchBot still wins about three battles in four against the best of these. The remaining differences from the paper are the model (it used GPT-4o and Llama 8B), the format (Random Battles with sampled sets, against Gen 9 OU with usage statistics) and the opponents.
 
 A wifi outage on 2026-11-18 ended 44 battles before PokeChamp made a decision, and the harness recorded them as losses. Those battles were replayed, and the table counts only battles that were played. The harness now marks a battle with no decision `unplayed` and leaves it out of the clean win rate.
+
+### PokéChamp's search without the LLM (Arceus), gen9randombattle
+
+`agents/pokechamp_nollm` runs the same search as `PokeChamp` with SearchBot's code in all three roles (propose, predict, score), so it makes no model calls. All runs below played on a local Showdown with a 60 s clock, one battle at a time per series, against Mewtwo (`v1-search`) unless stated. Showdown can't seed Random Battles, so runs that were side by side still had different teams, and the same config varies by several points between runs. Intervals are 95% Wilson. Per-run files and the settings are in the `results/` folder named in each row.
+
+| Agent and setting | Opponent | Wins | Win rate (95% CI) | Mean / max decision | Results |
+|---|---|---|---|---|---|
+| No LLM, depth 1, 8 sims per pair, λ = 1.0 (five runs pooled) | Mewtwo | 328/700 | 47% (43–51%) | 0.3 s | `pokechamp-search-2026-11-20`, `pokechamp-tiebreak-2026-11-21`, `pokechamp-samples16-2026-11-21`, `pokechamp-depth2-2026-11-21` |
+| Same | Alakazam | 64/100 | 64% (54–73%) | 0.2 s | `pokechamp-search-2026-11-20` |
+| Same | the paper's Abyssal bot | 73/100 | 73% (64–81%) | | `pokechamp-nollm-abyssal-2026-11-21` |
+| Mewtwo for comparison | the paper's Abyssal bot | 78/100 | 78% (69–85%) | | `paper-code-2026-11-20` |
+| Alakazam for comparison | the paper's Abyssal bot | 52/100 | 52% (42–62%) | | `paper-code-2026-11-20` |
+| **No LLM, depth 2, top 2 actions and replies, 8 sims then 2 (Arceus)** | Mewtwo | **712/1,310** | **54% (52–57%)** | 0.8 s / 2.9 s | `pokechamp-depth2-2026-11-21`, `pokechamp-depth-k-2026-11-25` |
+
+Arceus's 712 is six runs of the one config pooled (67/110, 102/200, 118/200, 106/200, 168/300, 151/300). They ranged from 50% to 61%. Depth 1 played Mewtwo in five runs, 328/700 pooled (47%, 43–51%), so depth 2 is about 8 points ahead (z = 3.2, my calculation; pooling runs played at different times, and only the first two depth-2 runs were concurrent with a depth-1 control). The rest of the tuning found no config that beat it: top 3 or 4 actions, depth 3 with one or two replies, λ = 0.5, 16 sims per pair at the first turn (57% against 50%, p = 0.12) and 4 sims at the second turn all landed within noise, and took up to 5.3 times as long per decision. Under the CPU League's 500 ms clock, an anytime depth 2 finished its second turn on 10% of decisions and was not better than depth 1 (`pokechamp-depth2-budget-2026-11-23`).
+
+With an LLM in one role, in the same search (Mewtwo as opponent unless stated):
+
+| LLM role | Model | Wins | Win rate (95% CI) | Cost per battle | Results |
+|---|---|---|---|---|---|
+| Propose our actions, depth 1 | DeepSeek chat | 25/55 | 45% (33–58%) | $0.005 | `pokechamp-ablation-2026-11-20` |
+| Predict the opponent's replies, depth 1 | DeepSeek chat | 18/57 | 32% (21–44%) | $0.006 | same |
+| Score leaves, depth 1 | DeepSeek chat | 0/15 | 0% (0–20%) | $0.244 | same |
+| Score leaves, depth 1 | DeepSeek v4 pro | 1/8 | 12.5% (2–47%) | $0.416 | `pokechamp-leaf-models-2026-11-20` |
+| Propose our actions, depth 2 | DeepSeek chat | 41/83 | 49% (39–60%), against 52/100 for a concurrent no-LLM control | $0.005 (tracked price) | `pokechamp-phase1-2026-11-24` |
+| Break near-ties, depth 1 | Claude Haiku 5.5 | 44/100 | 44% (35–54%), against 41/100 for a concurrent no-LLM control | $0.004 | `pokechamp-tiebreak-2026-11-21` |
+| Break near-ties, depth 1 | Claude Opus 5.5 | 9/17 | 53% (31–74%), against 5/17 over the same stretch and 14/40 overall for the control | $0.20 | `pokechamp-tiebreak-opus-2026-11-25` |
+
+Proposing with DeepSeek also won 57 of 87 against the Abyssal bot, against 73 of 100 for no LLM (`pokechamp-propose-abyssal-2026-11-21`). Where a concurrent no-LLM control exists, no LLM variant separates from it: the intervals overlap, and the Opus run stopped at 17 battles when its $3.41 watchdog ended it. The depth-1 rows with no concurrent control are below the pooled no-LLM rate of 47%: leaf scoring at 0 of 15, and reply prediction at 18 of 57 (z = −2.3, my calculation). An offline test of leaf scores on 309 recorded positions found that a model's repeated calls on one position vary with a standard deviation of 2.2 to 10.9 points, against a median 2.9-point gap between the best two pairs of a decision (`pokechamp-leaf-diagnostic-2026-11-20`). That could explain the leaf results. It is a hypothesis: no battle test isolated it.
+
+### PokéLLMon, gen9randombattlelongtimer against Alakazam
+
+`agents/pokellmon` is an independent implementation of PokéLLMon's prompt-and-vote loop (see its README for the differences from the paper). Two small paid runs, 300 s clock, local Showdown. They are smoke tests, not strength measurements.
+
+| Model | Battles | Wins | Cost | Mean / max decision | Results |
+|---|---|---|---|---|---|
+| DeepSeek flash, 3 votes | 2 | 1 | $0.38 (peak-price estimate) | 4.8 s / 13.6 s | `pokellmon-deepseek-2026-11-24` |
+| Claude Opus 5.5, 1 vote | 6 | 4 | $8.21 | 2.0–3.9 s / 9.7 s | `pokellmon-opus-2026-11-25` |
+
+Alakazam's mean win rate in the reference pool is 69%, and Mewtwo beats it about 78% of the time, so 4 of 6 is not evidence either way.
 
 ## Reading the numbers
 

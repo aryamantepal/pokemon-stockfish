@@ -29,18 +29,20 @@ python -m arena.fidelity --record --port 8000 --matches 20 # re-record from a lo
 | Move order | 93.7% (363 turns) | 94.5% |
 | Engine speed | ~6,500 turns/s | ~6,100 turns/s (one `step` call, Apple M5, Python 3.14) |
 
-HP misses come from mechanics the engine does not model yet, such as Leftovers and Life Orb, crits, abilities, status and stat-boosting moves, and Choice/Assault Vest/Eviolite multipliers. Of the 23 move-order misses, 9 are Choice Scarf, 8 are speed ties (the engine's coin flip guessed wrong), and the rest are priority (Sucker Punch, Prankster) or abilities. The bots rarely switch (13 of 376 turns), so switch-in effects such as hazards are barely covered.
+HP misses come from mechanics the engine does not model, such as Leftovers and Life Orb, abilities, stat-boosting moves and Choice/Assault Vest/Eviolite multipliers. Of the 23 move-order misses at baseline, 9 are Choice Scarf, 8 are speed ties (the engine's coin flip guessed wrong), and the rest are priority (Sucker Punch, Prankster) or abilities. The bots rarely switch (13 of 376 turns), so switch-in effects such as hazards are barely covered.
 
 ## Showdown's own simulator as the model (#69)
 
 `pkmn_engine/showdown_sim.py` (`ShowdownSimEngine`) has the same `step` contract but plays the turn on Showdown's simulator in a persistent Node process (`pkmn_engine/showdown_sim.js`, the pinned `.showdown` checkout; `SHOWDOWN_DIR` overrides the path). Each step builds a fresh `Battle` from the two views, fills what a view doesn't know (an opponent's item, ability, Tera type and unrevealed moves) from a seeded gen9 random-battle set consistent with the revealed moves, and patches HP, stats, status, boosts, PP, Tera, weather, terrain and side conditions. `step_many` plays several action pairs from one position in one round trip, sharing the sampled sets. Its result also reports which side moved first, so move order is measured from the sim.
 
-| Metric | Fast engine (#68) | Showdown sim |
-|---|---|---|
-| HP after turn | 67.4% | 94.7% |
-| Faints | 81.4% | 91.2% |
-| Move order | 94.5% | 97.8% |
-| Speed | ~6,100 turns/s | ~580 turns/s one `step` at a time; ~1,200 pairs/s with `step_many` and hidden opponent info (Apple M5, Node 26) |
+| Metric | Fast engine (#68) | Showdown sim, 2026-10-20 | Showdown sim, 2026-11-26 |
+|---|---|---|---|
+| HP after turn | 67.4% | 94.7% | 96.1% |
+| Faints | 81.4% | 91.2% | 92.8% |
+| Move order | 94.5% | 97.8% | 97.8% |
+| Speed | ~6,100 turns/s | ~580 turns/s one `step` at a time; ~1,200 pairs/s with `step_many` and hidden opponent info (Apple M5, Node 26) | ~1,030 turns/s one `step` at a time (`python -m arena.fidelity --engine showdown-sim`, Apple M5, Node 26.5); `step_many` not re-timed |
+
+The 2026-11-26 column is the current `main` on the same fixture. The fast engine reproduced its 67.4% / 81.4% / 94.5% that day (about 5,500 turns/s). Hypothesis, not bisected: the sim's gain since October comes from later changes to `pkmn_engine/showdown_sim.py` (#107, #124, #126, #128). The speed figures depend on the machine and what else it is running.
 
 SearchBot looks ahead on the Showdown sim whenever it is installed: in real battles that took it from 57% to 74% against HeuristicBot (`docs/showdown-baselines.md`). A move choice `unrevealedK` plays the Kth move of the active's sampled set that the view doesn't list, so a searcher can try replies it hasn't seen.
 

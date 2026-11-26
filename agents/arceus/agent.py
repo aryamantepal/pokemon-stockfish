@@ -1,7 +1,8 @@
 """Arceus: PokeChamp's minimax search with no LLM, at a fixed setting. The hosted Arena's strongest bot.
 
 This reproduces the search in PokéChamp (Karten, Nguyen & Jin, ICML 2025, arXiv:2503.04094; code at
-github.com/sethkarten/pokechamp, MIT licence, (c) 2025 Seth Karten). PokéChamp's LLM plays three roles: it proposes
+github.com/sethkarten/pokechamp, (c) 2025 Seth Karten, MIT licence plus an attribution term and a ban on
+use in Japan). No PokéChamp code is copied here; the search is rebuilt on our engine. PokéChamp's LLM plays three roles: it proposes
 our candidate actions, predicts the opponent's replies, and scores the leaf positions. Here ``SearchBot``'s code plays
 all three (``agents.pokechamp.search.heuristic_roles``), so Arceus makes no model or network calls.
 
@@ -17,7 +18,7 @@ variable left in a server's environment cannot change the hosted bot. It runs no
 
 Measured against Mewtwo (``v1-search``) in ``gen9randombattle`` on a local Showdown server with a 60 s clock, this
 setting won 712 of 1,310 battles (54%, 95% Wilson interval 52% to 57%). A decision took about 0.8 s on average and
-2.7 s at most on a 10-core Mac (``results/pokechamp-depth-k-2026-11-25/`` and ``results/pokechamp-depth2-2026-11-21/``).
+2.9 s at most in any of those runs on a 10-core Mac (``results/pokechamp-depth-k-2026-11-25/`` and ``results/pokechamp-depth2-2026-11-21/``).
 That is far over the CPU League's 500 ms clock, so the hosted Arceus has its own longer clock (``arena.bots.DECISION_TIMEOUTS``).
 """
 

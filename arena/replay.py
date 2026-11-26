@@ -1,7 +1,8 @@
 """Pokémon Showdown battle-protocol recording and replay export.
 
 The fast simulator records each match as Showdown protocol lines (``|switch|``,
-``|move|``, ``|-damage|``, ...). ``render_replay_html`` wraps those lines in the
+``|move|``, ``|-damage|``, ...). ``arena.serve --replays`` passes the lines poke-env received from a
+real Showdown battle to the same function. ``render_replay_html`` wraps lines in the
 same standalone replay file the official client produces from its "Download
 replay" button, so any match can be watched with Showdown's own battle renderer
 (sprites, animations, HP bars) by opening the file in a browser.

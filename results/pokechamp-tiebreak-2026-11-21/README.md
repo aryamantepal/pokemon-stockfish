@@ -1,6 +1,6 @@
 # PokeChamp tiebreak: heuristic search, LLM only for near-ties (2026-11-21)
 
-Hypothesis, not yet tested in battles: the leaf diagnostic (`../pokechamp-leaf-diagnostic-2026-11-20/README.md`) found that model scores rank positions across battles but are noise within a pair, while the heuristic is consistent within a pair. So keep the heuristic for every decision and ask the LLM only where the heuristic has no preference. `agents/pokechamp_nollm` (N=8, lambda 1.0) beats Mewtwo 57/100. Nothing here has called a paid model.
+Hypothesis (battle results are at the end of this file): the leaf diagnostic (`../pokechamp-leaf-diagnostic-2026-11-20/README.md`) found that model scores rank positions across battles but are noise within a pair, while the heuristic is consistent within a pair. So keep the heuristic for every decision and ask the LLM only where the heuristic has no preference. `agents/pokechamp_nollm` (N=8, lambda 1.0) beats Mewtwo 57/100. The calibration and stub trials call no model; the Haiku run at the end is paid.
 
 ## The agent (`agents/pokechamp_tiebreak/agent.py`)
 

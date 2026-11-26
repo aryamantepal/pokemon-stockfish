@@ -260,7 +260,7 @@ def main(argv: Optional[List[str]] = None) -> None:
     parser.add_argument("--team", default=None, help="Team file (Showdown export) for fixed-team formats.")
     parser.add_argument("--server", default="localhost:8000", help="Showdown host:port. Default: localhost:8000.")
     parser.add_argument("--timeout", type=float, default=None,
-                        help="Seconds per decision: 0.5 for the CPU League (default), 60 for the LLM League. "
+                        help="Seconds per decision: 0.5 for the CPU League (default); the LLM League allows up to 300. "
                              "A hosted name with its own clock (Arceus: 10) uses that one when this is not given.")
     parser.add_argument("--max-battles", type=int, default=None, help="Stop after this many battles. Default: never.")
     parser.add_argument("--results", default=None, help="Append each finished battle to this file as a JSON line.")

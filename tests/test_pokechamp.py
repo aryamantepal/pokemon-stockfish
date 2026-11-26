@@ -1,8 +1,7 @@
-"""PokeChamp, built in steps. Every test here runs without an API key and costs nothing.
+"""PokeChamp: prompts, search with heuristic roles, LLM roles, and the whole agent.
 
-Tests marked ``todo`` fail until you write the function they exercise, and pass once you do
-(pytest shows them as XFAIL, then XPASS). Run just these with ``pytest tests/test_pokechamp.py -v``.
-Suggested order: prompts -> search with heuristic roles -> LLM roles -> the whole agent.
+Every test here runs without an API key and costs nothing. Run just these with
+``pytest tests/test_pokechamp.py -v``.
 """
 
 import re
@@ -18,8 +17,6 @@ from pkmn_engine.deterministic import DeterministicEngine, StepResult
 from pkmn_engine.showdown_sim import ShowdownSimEngine
 from pkmn_engine.showdown_sim import available as showdown_available
 from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
-
-todo = pytest.mark.xfail(raises=NotImplementedError, reason="not written yet", strict=False)
 
 STATS = {"hp": 200, "atk": 100, "def": 100, "spa": 100, "spd": 100, "spe": 100}
 
@@ -65,19 +62,16 @@ def test_agent_plays_heuristic_bot_once_the_budget_is_gone():
 # --- Step 1: prompts.py ------------------------------------------------------
 
 
-@todo
 def test_parse_actions_keeps_legal_actions_in_order():
     state = lethal_position()
     actions = prompts.parse_actions("1. Tackle\n2. Shadow Ball\n3. Hyper Beam", state)
     assert [a.choice for a in actions] == ["tackle", "shadowball"]  # Hyper Beam isn't legal
 
 
-@todo
 def test_parse_score_reads_a_number_out_of_prose():
     assert prompts.parse_score("Score: 0.75 because Gengar is ahead") == pytest.approx(0.75)
 
 
-@todo
 def test_describe_mentions_both_actives_and_hp():
     text = prompts.describe(lethal_position())
     assert "Gengar" in text and "Alakazam" in text and "180" in text
@@ -86,14 +80,12 @@ def test_describe_mentions_both_actives_and_hp():
 # --- Step 2: search with heuristic roles (no LLM) ----------------------------
 
 
-@todo
 def test_depth_1_heuristic_search_finds_the_ko():
     engine = DeterministicEngine(seed=42)
     action = search.minimax(lethal_position(), 1, search.heuristic_roles(engine), engine)
     assert action == Action.create_move("shadowball")
 
 
-@todo
 def test_depth_0_search_is_just_the_evaluation():
     engine = DeterministicEngine(seed=42)
     roles = search.heuristic_roles(engine)
@@ -105,7 +97,6 @@ def test_depth_0_search_is_just_the_evaluation():
 # --- Step 3: the LLM roles, counted with FakeLLM ------------------------------
 
 
-@todo
 def test_count_llm_calls_for_one_decision():
     """Fixed scripts: propose 2 moves, predict 1 reply, score every leaf 0.5. How many calls is that?"""
     def reply(messages):
