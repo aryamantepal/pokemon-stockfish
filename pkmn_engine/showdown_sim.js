@@ -7,6 +7,7 @@
 //   {seed, field, sides: [side, side], pairs: [[choice1, choice2], ...]}
 //   -> {results: [result, ...]}   (one per pair, each played from a fresh Battle)
 //   {seed, sample: [mon, ...]} -> {sets: [{moves, item}, ...]}   (one sampled set per mon: the moves it doesn't list, and its item)
+//   {counters: true, reset?: bool} -> {counters: {sample: {...}, step: {...}}}   (how the sampled sets matched what was revealed)
 // A side is {team: [mon, ...], active, canTera, forceSwitch, conditions}; see showdown_sim.py.
 const path = require('path');
 const readline = require('readline');
@@ -24,27 +25,96 @@ function seedOf(n) {
 	return [n & 0xffff, (n >>> 16) & 0xffff, 0x5eed, 0x2b1d].join(',');
 }
 
-function sampleSet(species) {
-	for (const s of [species, generator.dex.species.get(species).baseSpecies]) {
-		try { return generator.randomSet(s); } catch {}
+// How many sets were drawn, per request kind ("sample" for opponent_view, "step" for a turn), and how:
+// free (nothing revealed), matched, composed, relaxed1..3 (see consistentSet) or noData. Read with {counters: true}.
+const counters = {sample: {draws: 0, unexplainedMoves: 0}, step: {draws: 0, unexplainedMoves: 0}};
+const DRAWS = 48; // the most random-battle sets drawn at one constraint level (a draw costs about 0.03 ms)
+// No cache of failed levels: a draw must depend only on the request (its seed and the views), so that worker
+// processes and replayed seeds agree (ShowdownSimEngine(workers=N), step_many(seed=)). A hopeless level costs
+// at most DRAWS draws, about 1.5 ms.
+
+// Showdown's random-battle table for a species: its roles, each with a move pool, abilities and Tera types.
+const tables = new Map();
+function rolesOf(species) {
+	for (const name of [species, generator.dex.species.get(species).baseSpecies]) {
+		const id = generator.dex.species.get(name).id;
+		const entry = generator.randomSets[id];
+		if (!entry) continue;
+		if (!tables.has(id)) {
+			const roles = entry.sets.map(set => ({
+				set, pool: new Set(set.movepool.map(m => generator.dex.moves.get(m).id)),
+				abilities: set.abilities.map(toID), teras: set.teraTypes.map(toID),
+			}));
+			tables.set(id, {entry, name, roles, sets: entry.sets});
+		}
+		return tables.get(id);
 	}
 	return null;
 }
 
-// A full set for one of our mons: what the observation knows, the rest sampled from
-// gen9 random-battle sets, preferring sets that contain the moves already revealed.
-// A move id Showdown doesn't know (such as SearchBot's `guessrock`) gets no slot: Showdown
-// would otherwise accept it as a choice and play a move that does nothing.
-function completeSet(mon) {
+// One random-battle set for the species that agrees with what the observation reveals: its `known`
+// moves, `ability`, `tera` (ids or null) and `item` (an id, or null when it is unknown or was sampled).
+// It draws Showdown's own generator, restricted to the roles whose move pool holds every known move
+// and which can have the ability and Tera type, and keeps a draw with the same ability and item and the
+// most known moves (all of them, unless four are known and there is nothing to match). When no draw
+// fits, it drops the least trusted constraint (item, then ability, then Tera type) and tries again.
+// A known move that no role of the species has (called by Metronome, taken by Mimic, or a gap in
+// Showdown's data) is left out of the matching; the caller still keeps it in the set.
+// Returns {set, how}; `set` is null for a species with no table.
+function consistentSet(species, known, ability, tera, item, path) {
+	const table = rolesOf(species);
+	if (!table) return {set: null, how: 'noData'};
+	const explained = known.filter(m => table.roles.some(r => r.pool.has(m)));
+	counters[path].unexplainedMoves += known.length - explained.length;
+	const wantMoves = known.length < 4;
+	const free = !known.length && !ability && !tera && !item;
+	const count = r => explained.filter(m => r.pool.has(m)).length;
+	for (let drop = 0; drop <= 3; drop++) {
+		const use = {ability: drop < 2 && ability, tera: drop < 3 && tera, item: drop < 1 && item};
+		const fits = r => (!use.ability || r.abilities.includes(use.ability)) && (!use.tera || r.teras.includes(use.tera));
+		let roles = table.roles.filter(r => count(r) === explained.length && fits(r));
+		if (!roles.length && drop === 3) { // no single role has all the known moves: take those with the most
+			const most = Math.max(...table.roles.map(count));
+			roles = table.roles.filter(r => count(r) === most);
+		}
+		if (!roles.length) continue;
+		let best = null;
+		// randomSet reads the roles from the table, so swap in the fitting ones (Tera types narrowed) and restore
+		table.entry.sets = roles.map(r => use.tera ? {...r.set, teraTypes: r.set.teraTypes.filter(t => toID(t) === use.tera)} : r.set);
+		try {
+			for (let k = 0; k < DRAWS; k++) {
+				let s;
+				try { s = generator.randomSet(table.name); } catch { break; }
+				if (use.item && toID(s.item) !== use.item) continue;
+				if (use.ability && toID(s.ability) !== use.ability) continue;
+				const moves = s.moves.map(toID);
+				const hits = wantMoves ? explained.filter(m => moves.includes(m)).length : explained.length;
+				if (!best || hits > best.hits) best = {s, hits};
+				if (hits === explained.length) break;
+			}
+		} finally {
+			table.entry.sets = table.sets;
+		}
+		if (!best) continue;
+		return {set: best.s, how: free ? 'free' : drop ? `relaxed${drop}` : best.hits === explained.length ? 'matched' : 'composed'};
+	}
+	return {set: null, how: 'noData'};
+}
+
+// A full set for one of our mons: what the observation knows, the rest drawn from gen9 random-battle
+// sets that agree with it (see consistentSet). A move id Showdown doesn't know (such as SearchBot's
+// `guessrock`) gets no slot: Showdown would otherwise accept it as a choice and play a move that does nothing.
+// A sampled item (mon.itemSampled) was drawn by an earlier request: it is kept, but is no evidence.
+function completeSet(mon, path = 'step') {
 	const known = mon.moves.map(m => m.id).filter(id => generator.dex.moves.get(id).exists);
-	let best = null, bestHits = -1;
-	// Up to 16 samples while moves, item or ability are unknown; one for a missing Tera type
-	const tries = known.length < 4 || !mon.ability || mon.item === null ? 16 : mon.teraType ? 0 : 1;
-	for (let k = 0; k < tries && bestHits < known.length; k++) {
-		const s = sampleSet(mon.species);
-		if (!s) break;
-		const hits = known.filter(m => s.moves.map(toID).includes(m)).length;
-		if (hits > bestHits) [best, bestHits] = [s, hits];
+	const item = typeof mon.item === 'string' && mon.item && !mon.itemSampled ? toID(mon.item) : null;
+	let best = null;
+	if (known.length < 4 || !mon.ability || mon.item === null || !mon.teraType) {
+		const {set, how} = consistentSet(mon.species, known, mon.ability ? toID(mon.ability) : null,
+			mon.teraType ? toID(mon.teraType) : null, item, path);
+		best = set;
+		counters[path].draws++;
+		counters[path][how] = (counters[path][how] || 0) + 1;
 	}
 	const species = generator.dex.species.get(mon.species);
 	const moves = [...known, ...(best ? best.moves.map(toID) : [])].filter((m, i, all) => all.indexOf(m) === i);
@@ -198,13 +268,16 @@ readline.createInterface({input: process.stdin}).on('line', line => {
 	try {
 		const req = JSON.parse(line);
 		generator.setSeed(seedOf(req.seed + 1));
-		if (req.sample) {
+		if (req.counters) {
+			reply = {counters: JSON.parse(JSON.stringify(counters))};
+			if (req.reset) for (const path of Object.keys(counters)) counters[path] = {draws: 0, unexplainedMoves: 0};
+		} else if (req.sample) {
 			reply = {sets: req.sample.map(mon => {
-				const known = mon.moves.map(m => m.id), set = completeSet(mon);
+				const known = mon.moves.map(m => m.id), set = completeSet(mon, 'sample');
 				return {moves: set.moves.filter(id => !known.includes(id)).map(moveData), item: toID(set.item)};
 			})};
 		} else {
-			const sets = req.sides.map(side => side.team.map(completeSet)); // shared by every pair
+			const sets = req.sides.map(side => side.team.map(mon => completeSet(mon))); // shared by every pair
 			reply = {results: req.pairs.map(pair => play(req, sets, pair))};
 		}
 	} catch (e) {

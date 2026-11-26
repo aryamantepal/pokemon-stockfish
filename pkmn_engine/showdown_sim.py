@@ -10,8 +10,13 @@ using the checkout from ``scripts/setup_showdown.sh``. Each step builds a fresh
   and First Impression) and its Protect streak, Tera, moves and PP, item and ability,
   weather, terrain and side conditions (all read from ``s1``).
 - What it doesn't know (an opponent's item ``"unknown_item"``, a missing ability or Tera
-  type, unrevealed moves) is filled from a seeded gen9 random-battle set for the species,
-  preferring sets that contain the moves already revealed.
+  type, unrevealed moves) is filled from a seeded gen9 random-battle set for the species that
+  agrees with what is known: it holds every known move, has the known ability and Tera type and,
+  for an item that was revealed (not one a ``sample_sets`` draw picked), the known item. Only the
+  roles of Showdown's random-battle table that fit are drawn from. When no draw fits (Showdown's
+  table lacks the move, ability or item, as after Trick or Mimic), the item is dropped as evidence
+  first, then the ability, then the Tera type, and the known values stay in the set as revealed.
+  ``sampler_stats`` counts how often each case happens.
 - Lost: volatiles (Substitute, Choice lock, Encore, confusion, Leech Seed...), turns left
   on weather, terrain and screens, unrevealed
   opponent bench Pokémon (a side's team is only what its view lists). Their number is
@@ -81,6 +86,7 @@ def _mon(mon: PokemonState) -> Dict[str, Any]:
         "moves": [{"id": m.id, "pp": m.current_pp} for m in mon.moves],
         "ability": mon.ability,
         "item": None if mon.item == "unknown_item" else mon.item or "",  # None means sample one
+        "itemSampled": mon.item_sampled,  # an item an earlier draw picked: kept, but no evidence about the set
     }
 
 
@@ -194,7 +200,7 @@ class ShowdownSimEngine:
 
     def sample_sets(self, mons: Sequence[PokemonState]) -> List[SampledSet]:
         """For each Pokémon, one gen9 random-battle set sampled the way ``step`` samples one
-        (preferring sets with the listed moves). ``moves`` are the ones it doesn't list, with
+        (one that agrees with the listed moves, ability, Tera type and revealed item). ``moves`` are the ones it doesn't list, with
         ``sampled=True`` and full PP. Write them and the item into a view and ``step`` plays this
         set: its move choices are exactly these moves, and an item such as Assault Vest, which
         forbids status moves, can't change between steps."""
@@ -206,6 +212,21 @@ class ShowdownSimEngine:
             category=m["category"], current_pp=m["pp"], max_pp=m["pp"], priority=m["priority"],
             status=m["status"], status_chance=m["statusChance"], sampled=True,
         ) for m in s["moves"]], s["item"]) for s in reply["sets"]]
+
+    def sampler_stats(self, reset: bool = False) -> Dict[str, Dict[str, int]]:
+        """How the sets drawn so far fit what was revealed, per request kind (``sample``: ``sample_sets``;
+        ``step``: the sets ``step`` fills in). ``draws`` counts Pokémon given a draw. Each is one of ``free``
+        (nothing revealed), ``matched`` (all revealed moves, the ability, Tera type and item agree), ``composed``
+        (agree, but no draw held every revealed move, so those moves were added), ``relaxed1`` (no set had the
+        revealed item: dropped), ``relaxed2`` (also the ability), ``relaxed3`` (also the Tera type) or ``noData``
+        (no random-battle table for the species). ``unexplainedMoves`` counts revealed moves no role of the species has."""
+        total: Dict[str, Dict[str, int]] = {}
+        for k in range(len(self.procs)):  # each worker process keeps its own counts
+            for kind, counts in self._send({"counters": True, "reset": reset}, k)["counters"].items():
+                into = total.setdefault(kind, {})
+                for key, n in counts.items():
+                    into[key] = into.get(key, 0) + n
+        return total
 
     def _send(self, request: Dict[str, Any], k: int = 0) -> Dict[str, Any]:
         proc = self.procs[k]
