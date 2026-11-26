@@ -108,6 +108,7 @@ Writes `analysis.md` and `analysis_scatter.png`. Today it fills the heuristic ro
 | claude-sonnet-5-5 | 0.47 | 0.42 | 0.18 | 2.8 | 4.3 | -0.04 | 0 |
 | deepseek-flash | 0.21 | 0.14 | 0.14 | 8.0 | 8.1 | -0.01 | 7 |
 | deepseek-v4-pro | 0.18 | 0.18 | 0.02 | 10.9 | 11.7 | -0.07 | 0 |
+| claude-opus-5-5 (2026-11-25) | 0.48 | 0.53 | -0.01 | 2.2 | 3.1 | -0.09 | 0 |
 
 Ground truth's own SD over a pair's 8 sims is 4.8 points.
 
@@ -134,6 +135,14 @@ Run notes:
 | deepseek-v4-pro | 495 | 636 / 1 | 1.29 s / 36.1 s | $0.209 |
 
 Total: $1.21 Anthropic, $0.38 DeepSeek, $1.59 in all. Every model stayed under its cap.
+
+## Opus 5.5 (2026-11-25, $2.56)
+
+The same 495 calls on `claude-opus-5-5`, approved with the day's Opus tests. Opus 5.5 can't turn thinking off, so it ran at low effort with a JSON schema of one integer and `max_tokens` 1024 (`run-opus.out`). It averaged 38 output tokens a call, thinking included, and $0.0052 a call.
+
+- **The lowest repeat noise yet,** 2.2 points, the first model below the 2.9-point median gap between a decision's best two pairs. It also tracked ground truth across positions best (0.48).
+- **Within a pair, still noise:** correlation with the truth over a pair's 8 sims was -0.09, as for every other model.
+- So Opus is consistent, but its small differences between sibling positions don't follow the playouts. That fits using it to break ties between root actions, which the battle test in `../pokechamp-tiebreak-opus-2026-11-25/` tried at small scale.
 
 ## Limits
 

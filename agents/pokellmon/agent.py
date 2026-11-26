@@ -73,6 +73,10 @@ def feedback(previous, current):
 
 
 class PokeLLMonAgent(LLMAgent):
+    votes = 3  # samples per decision, majority wins (the paper's self-consistency)
+    max_tokens = 80
+    extra: dict = {}  # merged into every request, e.g. output_config for a model that always thinks
+
     def __init__(self, name="PokeLLMon", llm=None, knowledge=None):
         # Load once before battle clocks start. Never run Node or retrieve facts over the network mid-turn.
         self.knowledge = load_knowledge() if knowledge is None else knowledge
@@ -126,13 +130,14 @@ class PokeLLMonAgent(LLMAgent):
         ]
         votes, errors = [], []
         deadline = time.monotonic() + 180
-        for sample in range(3):
+        for sample in range(self.votes):
             try:
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
                     raise LLMError("PokéLLMon decision budget exhausted")
                 options = {"thinking": {"type": "disabled"}} if getattr(self.llm, "provider", None) == "deepseek" else {}
-                result = self.llm.chat(messages, temperature=0.7, max_tokens=80, **options,
+                options.update(self.extra)
+                result = self.llm.chat(messages, temperature=0.7, max_tokens=self.max_tokens, **options,
                                        timeout=min(60, remaining),
                                        meta={"role": "pokellmon_vote", "turn": state.turn_number, "sample": sample})
                 reply = json.loads(result.text)

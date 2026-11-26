@@ -1,0 +1,154 @@
+|init|battle
+|title|PokeLLMond4f50 vs. HeuristicBotd4f51
+|j|☆PokeLLMond4f50
+|j|☆HeuristicBotd4f51
+|gametype|singles
+|player|p1|PokeLLMond4f50|1|
+|player|p2|HeuristicBotd4f51|101|
+|gen|9
+|tier|[Gen 9] Random Battle (Long Timer)
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Frosmoth|Frosmoth, L82, F|249/249
+|switch|p2a: Greninja|Greninja, L80, M|100/100
+|turn|1
+|
+|move|p2a: Greninja|Hydro Pump|p1a: Frosmoth|[miss]
+|-start|p2a: Greninja|typechange|Water|[from] ability: Protean
+|-miss|p2a: Greninja|p1a: Frosmoth
+|move|p1a: Frosmoth|Bug Buzz|p2a: Greninja
+|-damage|p2a: Greninja|49/100
+|
+|upkeep
+|turn|2
+|
+|move|p2a: Greninja|Hydro Pump|p1a: Frosmoth
+|-damage|p1a: Frosmoth|172/249
+|-damage|p2a: Greninja|39/100|[from] item: Life Orb
+|move|p1a: Frosmoth|Bug Buzz|p2a: Greninja
+|-damage|p2a: Greninja|0 fnt
+|faint|p2a: Greninja
+|
+|upkeep
+|
+|switch|p2a: Zebstrika|Zebstrika, L87, F|100/100
+|turn|3
+|
+|-terastallize|p2a: Zebstrika|Ground
+|move|p2a: Zebstrika|Overheat|p1a: Frosmoth
+|-supereffective|p1a: Frosmoth
+|-damage|p1a: Frosmoth|0 fnt
+|-unboost|p2a: Zebstrika|spa|2
+|faint|p1a: Frosmoth
+|-damage|p2a: Zebstrika|91/100|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p1a: Volcanion|Volcanion, L79|255/255
+|turn|4
+|
+|move|p2a: Zebstrika|High Horsepower|p1a: Volcanion
+|-supereffective|p1a: Volcanion
+|-damage|p1a: Volcanion|18/255
+|-damage|p2a: Zebstrika|81/100|[from] item: Life Orb
+|move|p1a: Volcanion|Steam Eruption|p2a: Zebstrika
+|-supereffective|p2a: Zebstrika
+|-damage|p2a: Zebstrika|0 fnt
+|faint|p2a: Zebstrika
+|
+|upkeep
+|
+|switch|p2a: Landorus|Landorus, L75, M|100/100
+|turn|5
+|
+|move|p2a: Landorus|Earth Power|p1a: Volcanion
+|-supereffective|p1a: Volcanion
+|-damage|p1a: Volcanion|0 fnt
+|faint|p1a: Volcanion
+|
+|upkeep
+|
+|switch|p1a: Deoxys|Deoxys, L74|196/196
+|-ability|p1a: Deoxys|Pressure
+|turn|6
+|
+|move|p1a: Deoxys|Ice Beam|p2a: Landorus
+|-supereffective|p2a: Landorus
+|-damage|p2a: Landorus|0 fnt
+|faint|p2a: Landorus
+|-damage|p1a: Deoxys|177/196|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p2a: Chien-Pao|Chien-Pao, L72|100/100
+|-ability|p2a: Chien-Pao|Sword of Ruin
+|turn|7
+|
+|move|p1a: Deoxys|Superpower|p2a: Chien-Pao
+|-supereffective|p2a: Chien-Pao
+|-damage|p2a: Chien-Pao|0 fnt
+|-unboost|p1a: Deoxys|atk|1
+|-unboost|p1a: Deoxys|def|1
+|faint|p2a: Chien-Pao
+|-damage|p1a: Deoxys|158/196|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p2a: Sinistcha|Sinistcha-Masterpiece, L83|100/100
+|turn|8
+|
+|-terastallize|p1a: Deoxys|Dark
+|move|p1a: Deoxys|Psycho Boost|p2a: Sinistcha
+|-damage|p2a: Sinistcha|8/100
+|-unboost|p1a: Deoxys|spa|2
+|-damage|p1a: Deoxys|139/196|[from] item: Life Orb
+|move|p2a: Sinistcha|Shadow Ball|p1a: Deoxys
+|-resisted|p1a: Deoxys
+|-damage|p1a: Deoxys|52/196
+|-unboost|p1a: Deoxys|spd|1
+|
+|-heal|p2a: Sinistcha|14/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|move|p1a: Deoxys|Knock Off|p2a: Sinistcha
+|-supereffective|p2a: Sinistcha
+|-damage|p2a: Sinistcha|0 fnt
+|-enditem|p2a: Sinistcha|Leftovers|[from] move: Knock Off|[of] p1a: Deoxys
+|faint|p2a: Sinistcha
+|-damage|p1a: Deoxys|33/196|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p2a: Leavanny|Leavanny, L86, F|100/100
+|turn|10
+|
+|move|p1a: Deoxys|Ice Beam|p2a: Leavanny
+|-supereffective|p2a: Leavanny
+|-damage|p2a: Leavanny|62/100
+|-damage|p1a: Deoxys|14/196|[from] item: Life Orb
+|move|p2a: Leavanny|Lunge|p1a: Deoxys
+|-supereffective|p1a: Deoxys
+|-damage|p1a: Deoxys|0 fnt
+|faint|p1a: Deoxys
+|
+|upkeep
+|
+|switch|p1a: Mewtwo|Mewtwo, L72|272/272
+|-ability|p1a: Mewtwo|Unnerve
+|turn|11
+|
+|move|p1a: Mewtwo|Fire Blast|p2a: Leavanny
+|-supereffective|p2a: Leavanny
+|-damage|p2a: Leavanny|0 fnt
+|faint|p2a: Leavanny
+|-damage|p1a: Mewtwo|245/272|[from] item: Life Orb
+|
+|win|PokeLLMond4f50
+|deinit
