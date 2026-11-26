@@ -278,3 +278,24 @@ def test_a_sampled_set_is_the_set_step_plays(engine):
             after = _pp(r.state2)
             assert after[m.id] == before[m.id] - 1, m.id  # the chosen move is the one that spent PP
             assert all(after[k] == before[k] for k in before if k != m.id), m.id
+
+
+@pytest.mark.skipif(not available(), reason="needs node and a built Showdown (scripts/setup_showdown.sh)")
+def test_workers_split_pairs_without_changing_results():
+    """Each pair plays its own battle from the request's seed, so two processes give the same results as one."""
+    from arena.sim import create_sample_team
+    from pkmn_engine.state import BattleField, BattleState
+
+    t1, t2 = create_sample_team("Cinderace"), create_sample_team("Gengar")
+    for team in (t1, t2):
+        for p in team:
+            p.species = p.species.split("-", 1)[1]
+    s1 = BattleState("w", 1, t1[0], t1, t2[0], [t2[0]], BattleField())
+    s2 = BattleState("w", 1, t2[0], t2, t1[0], [t1[0]], BattleField())
+    pairs = [(a, b) for a in s1.get_legal_actions() for b in s2.get_legal_actions()]
+    with ShowdownSimEngine(seed=1) as one, ShowdownSimEngine(seed=1, workers=2) as two:
+        r1 = one.step_many(s1, s2, pairs, seed=12345)
+        r2 = two.step_many(s1, s2, pairs, seed=12345)
+    assert len(pairs) >= 4 and len(r1) == len(r2) == len(pairs)
+    for a, b in zip(r1, r2):
+        assert (a.state1, a.state2, a.winner) == (b.state1, b.state2, b.winner)

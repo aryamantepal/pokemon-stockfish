@@ -24,8 +24,12 @@ That is far over the CPU League's 500 ms clock, so the hosted Arceus has its own
 
 from __future__ import annotations
 
+import os
+
 from agents.pokechamp.search import mixed_reduce
 from agents.pokechamp_nollm.agent import PokeChampNoLLM
+from pkmn_engine.deterministic import DeterministicEngine
+from pkmn_engine.showdown_sim import ShowdownSimEngine, available as showdown_available
 
 DEPTH = 2
 TOP_K = 2
@@ -33,6 +37,9 @@ TOP_K_REPLIES = 2
 SAMPLES = 8
 SAMPLES2 = 2
 LAMBDA = 1.0
+# Node processes sharing each simulation call: the CPU League's 2 vCPU (#145). The count changes only speed, never
+# a decision (tests/test_showdown_sim.py), so ARCEUS_SIM_WORKERS may set it; the hosted Arena sets 1 to save memory.
+SIM_WORKERS = 2
 
 
 class Arceus(PokeChampNoLLM):
@@ -45,3 +52,11 @@ class Arceus(PokeChampNoLLM):
         self.top_k_replies = TOP_K_REPLIES
         self.budget_ms = 0.0
         self.decision_log = ""
+
+    @property
+    def engine(self):
+        if self._engine is None:
+            workers = int(os.environ.get("ARCEUS_SIM_WORKERS", "").strip() or SIM_WORKERS)
+            self._engine = (ShowdownSimEngine(seed=42, workers=workers) if showdown_available()
+                            else DeterministicEngine(seed=42))
+        return self._engine
