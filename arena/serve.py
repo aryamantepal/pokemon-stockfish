@@ -23,7 +23,8 @@ beside the main file and the front page does not read them.
 A username like ``Mewtwo2`` is another copy of Mewtwo (see ``arena.bots``). The
 hosted Arena runs one process per copy, and the leaderboard joins every copy's file
 into one entry. ``MewtwoLong`` serves the long-timer format without a ``--format``
-flag, and its results are a separate board.
+flag, and its results are a separate board. Without ``--timeout``, a hosted name gets its own decision clock
+(``arena.bots.DECISION_TIMEOUTS``: 10 s for Arceus, 0.5 s for the rest).
 """
 
 from __future__ import annotations
@@ -39,7 +40,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, List, Optional
 
-from arena.bots import canonical_agent_spec, format_for_username, serves_trainer_formats
+from arena.bots import canonical_agent_spec, decision_timeout, format_for_username, serves_trainer_formats
 from arena.replay import render_replay_html
 from arena.runner import is_fixed_team_format, load_agent_from_path, load_team, new_battle_clock, showdown_username
 from arena.server import parse_server_address, server_configuration
@@ -258,8 +259,9 @@ def main(argv: Optional[List[str]] = None) -> None:
                         help="Also accept the trainer-lineup formats (gen9trainer...). Hosted bot names do without the flag.")
     parser.add_argument("--team", default=None, help="Team file (Showdown export) for fixed-team formats.")
     parser.add_argument("--server", default="localhost:8000", help="Showdown host:port. Default: localhost:8000.")
-    parser.add_argument("--timeout", type=float, default=0.5,
-                        help="Seconds per decision: 0.5 for the CPU League (default), 60 for the LLM League.")
+    parser.add_argument("--timeout", type=float, default=None,
+                        help="Seconds per decision: 0.5 for the CPU League (default), 60 for the LLM League. "
+                             "A hosted name with its own clock (Arceus: 10) uses that one when this is not given.")
     parser.add_argument("--max-battles", type=int, default=None, help="Stop after this many battles. Default: never.")
     parser.add_argument("--results", default=None, help="Append each finished battle to this file as a JSON line.")
     parser.add_argument("--replays", default=None, help="Save a replay page of each finished battle in this directory.")
@@ -280,11 +282,12 @@ def main(argv: Optional[List[str]] = None) -> None:
     agent = load_agent_from_path(canonical_agent_spec(args.agent))
     username = args.username or showdown_username(agent.name, "")
     battle_format = args.format or format_for_username(username)
+    timeout = args.timeout if args.timeout is not None else decision_timeout(username)
     if is_fixed_team_format(battle_format) and not args.team:
         parser.error(f"{battle_format} needs --team")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     try:
-        asyncio.run(serve(agent, username, battle_format, team, host, port, args.max_battles, args.timeout, args.results, args.replays,
+        asyncio.run(serve(agent, username, battle_format, team, host, port, args.max_battles, timeout, args.results, args.replays,
                          args.trainers or serves_trainer_formats(username)))
     except ConnectionError as e:
         sys.exit(str(e))

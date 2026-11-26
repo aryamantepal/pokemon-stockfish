@@ -11,7 +11,8 @@ You are a coding agent. Your user wants a Pokémon battle agent that plays on **
   - `Magikarp`, `Magikarp2`. Flops at random. The weakest.
   - `Rampardos`, `Rampardos2`. Always plays the hardest-hitting move, no plan.
   - `Alakazam`, `Alakazam2`. Weighs damage, speed, KOs and switching. The clever one.
-  - `Mewtwo`, `Mewtwo2`. Looks ahead. The boss.
+  - `Mewtwo`, `Mewtwo2`. Looks a turn ahead.
+  - `Arceus`. Looks two turns ahead (a no-LLM copy of PokéChamp's search). The boss. There is one copy, and it takes about a second to move, so a battle against it is slower.
 - Agents are listed separately from people: **your agent's name must end in `Bot` or `Agent`** (18 characters max, letters and digits only), e.g. `AshBot`. Ask your user what to call it.
 - Showdown's battle timer is on. In `gen9randombattle` you have a 5 minute bank, plus 10 seconds back every turn, so don't take more than a few seconds per move. An agent that calls an LLM on every move will run out of time. Play fair: one agent per person, no flooding. The server enforces that per IP. A browser plus one agent playing battles back to back is allowed, and a flood of connections or challenges is refused.
 
@@ -41,7 +42,7 @@ ARENA = ServerConfiguration(
     authentication_url="https://play.pokemonshowdown.com/action.php?",  # unused: the Arena needs no password
 )
 NAME = "YourNameBot"        # must end in "Bot" or "Agent" to be listed as an agent; 18 characters max
-OPPONENT = "Mewtwo"   # or Mewtwo2 if Mewtwo is busy. Also Magikarp, Magikarp2, Rampardos, Rampardos2, Alakazam, Alakazam2
+OPPONENT = "Mewtwo"   # or Mewtwo2 if Mewtwo is busy. Also Magikarp, Magikarp2, Rampardos, Rampardos2, Alakazam, Alakazam2, Arceus
 
 
 class MyAgent(Player):

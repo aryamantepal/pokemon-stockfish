@@ -37,11 +37,16 @@ from pkmn_engine.state import BattleState
 class PokeChampNoLLM(BaseAgent):
     def __init__(self, name: str = "PokeChampNoLLM"):
         super().__init__(name=name)
+        self.read_settings()
+        self._engine = None
+
+    def read_settings(self) -> None:
+        """Sets the search's settings from the ``POKECHAMP_*`` environment variables. A subclass can fix them instead."""
         self.samples, self.reduce = search_settings()
         self.depth, self.top_k, self.samples2 = depth_settings()
         self.top_k_replies = replies_setting(self.top_k)
         self.budget_ms = float(os.environ.get("POKECHAMP_BUDGET_MS", "").strip() or 0)
-        self._engine = None
+        self.decision_log = os.environ.get("POKECHAMP_DECISION_LOG", "").strip()
 
     @property
     def engine(self):
@@ -60,7 +65,7 @@ class PokeChampNoLLM(BaseAgent):
         action = minimax(state, self.depth, roles, self.engine, reduce=self.reduce,
                          samples=self.samples, top_k=self.top_k, samples2=self.samples2,
                          top_k_replies=self.top_k_replies)
-        log = os.environ.get("POKECHAMP_DECISION_LOG", "").strip()
+        log = self.decision_log
         if log:
             done = roles.budget.depth2_completed if roles.budget is not None else None
             with open(log, "a") as f:
