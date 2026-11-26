@@ -1,6 +1,7 @@
 import pytest
 
 from agents.arceus.agent import Arceus
+from agents.arceus_cpu.agent import ArceusCPU
 from agents.max_power.agent import MaxPowerBot
 from agents.random.agent import RandomBot
 from agents.v0_heuristic.agent import HeuristicBot
@@ -35,6 +36,8 @@ def test_battle_simulator_runs_to_completion():
         ("searchbot", SearchBot),
         ("v2-pokechamp", Arceus),
         ("arceus", Arceus),
+        ("v2-pokechamp-cpu", ArceusCPU),
+        ("arceus-cpu", ArceusCPU),
     ],
 )
 def test_load_agent_by_keyword(keyword, cls):
