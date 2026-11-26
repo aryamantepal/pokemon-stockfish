@@ -484,7 +484,7 @@ async function testShowdownWiring() {
 	config.startuphook();
 	config.startuphook(); // a second call must not wrap twice and double-count
 	assert.ok(FakeUser.prototype.rename !== originalRename);
-	assert.deepStrictEqual(Object.keys(config.commands).sort(), ['arenafallback', 'arenaping']);
+	assert.deepStrictEqual(Object.keys(config.commands).sort(), ['arenafallback', 'arenaping', 'arenaregister']);
 	assert.strictEqual(typeof config.handlers.onBattleEnd, 'function');
 
 	const ip = '203.0.113.8';

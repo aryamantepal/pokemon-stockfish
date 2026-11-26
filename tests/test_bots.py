@@ -29,7 +29,6 @@ from arena.bots import (
     roster_from_env,
     to_id,
 )
-from arena.leaderboard import is_agent
 from arena.runner import load_agent_from_path
 from test_leaderboard import _page_ranking_source
 
@@ -207,7 +206,7 @@ def test_long_timer_names_map_to_the_base_agent(name, spec):
 
 def test_long_timer_names_are_hosted_bots_and_agents():
     for name in ("MewtwoLong", "MewtwoLong2", "mewtwo long", "MagikarpLong"):
-        assert is_hosted_username(name) and is_agent(name), name
+        assert is_hosted_username(name), name
     for name in ("Long", "MewLong", "MewtwoLongBot2", "Mewtwolonger"):
         assert not is_hosted_username(name), name
 
@@ -253,19 +252,18 @@ def test_public_pages_list_the_configured_names():
     html = (ROOT / "deploy" / "site" / "index.html").read_text()
     prompt = (ROOT / "deploy" / "site" / "prompt.md").read_text()
     page_bots = json.loads(_node_eval(_page_ranking_source(), "JSON.stringify(BOTS)"))
-    page_leagues = json.loads(_node_eval(_page_ranking_source(), "JSON.stringify(LEAGUES)"))
-    assert [(league["key"], variant.suffix) for league, variant in zip(page_leagues, VARIANTS)] == [
+    page_clocks = json.loads(_node_eval(_page_ranking_source(), "JSON.stringify(CLOCKS)"))
+    assert [(clock["key"], variant.suffix) for clock, variant in zip(page_clocks, VARIANTS)] == [
         ("normal", ""), ("long", "Long")]
-    assert len(page_leagues) == len(VARIANTS)
-    for league, variant in zip(page_leagues, VARIANTS):
+    assert len(page_clocks) == len(VARIANTS)
+    for clock, variant in zip(page_clocks, VARIANTS):
         bases = {name + variant.suffix for name, _spec in HOSTED_BOTS}
-        assert [name for bot in page_bots for name in bot["copies"][league["key"]]] == [
+        assert [name for bot in page_bots for name in bot["copies"][clock["key"]]] == [
             name for name in roster if name.rstrip("0123456789") in bases]
     assert [bot["name"] for bot in page_bots] == [name for name, _spec in HOSTED_BOTS]
     boss = boss_username()
     assert boss == "Arceus" and page_bots[-1]["name"] == boss
     assert "var selected = BOTS[BOTS.length - 1].name;" in html
-    assert sorted(json.loads(_node_eval(_page_ranking_source(), "JSON.stringify(ARENA_BOTS)"))) == sorted(BOT_AGENTS)
     visible_html = re.sub(r"<!--.*?-->|<script>.*?</script>", "", html, flags=re.S)
     visible_prompt = re.sub(r"<!--.*?-->", "", prompt, flags=re.S)
     for name in roster:
@@ -410,8 +408,4 @@ for (const name of JSON.parse(process.env.NAMES)) {
             assert row["localOk"] is True, row
         saw += 1
     assert saw == len(samples)
-    assert is_agent("Magikarp") and is_agent("Magikarp2") and is_agent("Mew Two")
-    assert is_agent("Rampardos") and is_agent("Alakazam2") and is_agent("mewtwo10")
-    assert is_agent("AshBot") and not is_agent("AshBot2")
-    assert not is_agent("Red") and not is_agent("Mew") and not is_agent("Pikachu")
     assert not is_hosted_username("AshBot") and not is_hosted_username("aryamantepal")

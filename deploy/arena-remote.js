@@ -51,7 +51,9 @@ function isoSeconds(ms) {
 // is arena.serve.result_record's, so the same boards read it. There is no clock
 // record: the server can't see the agent's decision times. `fallback` is only
 // written when the agent said it played on its fallback (see "arenafallback").
-function resultRecords(battle, winnerid, remoteAgent, now) {
+// `league` is the other player's declared league, when that name has an account
+// (leagueOf(userid) returns 'human', 'cpu', 'llm' or nothing).
+function resultRecords(battle, winnerid, remoteAgent, now, leagueOf) {
 	const players = (battle.players || []).filter(player => player && player.id);
 	const records = [];
 	for (const player of players) {
@@ -69,6 +71,8 @@ function resultRecords(battle, winnerid, remoteAgent, now) {
 			recorder: 'server',
 		};
 		if (battle.arenaFallback && battle.arenaFallback.has(player.id)) record.fallback = true;
+		const league = other && leagueOf ? leagueOf(other.id) : null;
+		if (league) record.league = league;
 		records.push({agent, record});
 	}
 	return records;
@@ -79,7 +83,8 @@ function resultRecords(battle, winnerid, remoteAgent, now) {
 function recordBattle(battle, winnerid, ctx) {
 	const names = declaredNames(ctx.env);
 	const written = [];
-	for (const {agent, record} of resultRecords(battle, winnerid, id => ctx.guard.remoteAgent(id), ctx.now())) {
+	const leagueOf = id => (ctx.accounts ? ctx.accounts.leagueOf(id) : null);
+	for (const {agent, record} of resultRecords(battle, winnerid, id => ctx.guard.remoteAgent(id), ctx.now(), leagueOf)) {
 		const base = names.get(agent) || agent;
 		const copy = toId(record.bot).slice(agent.length);
 		const file = path.join(ctx.resultsDir, resultsFileName(base, battle.format, copy));
@@ -113,7 +118,7 @@ function writePresence(dir, doc, fsApi) {
 
 // The two chat commands an agent sends (arena/remote.py) and the battle-end handler.
 // Only a logged-in remote agent may use them. ctx has guard, env, resultsDir, now,
-// log, fs and Users.
+// log, fs and Users, and accounts when there are any.
 function createRemote(ctx) {
 	const lastSeen = new Map();
 
