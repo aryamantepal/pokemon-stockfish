@@ -51,6 +51,19 @@ Depth 3 with 1 reply, the depth 2, k = 2 reference, and the reference with λ = 
 - **Exclusions:** none. There were no timeouts, random moves, exceptions or unplayed battles.
 - **Mewtwo's fast-sim fallback:** 17 decisions against the reference, 8 against λ = 0.5, 0 against depth 3.
 
+## Stage 4: 16 sims per pair against 8 at depth 2 (2026-11-25, $0)
+
+The chosen config (depth 2, k = 2, λ = 1.0) with 16 sims per pair at the first turn, against the same config with 8, side by side, 300 battles each (`stage4.sh`, 13:09 to 16:25).
+
+| sims per pair | wins vs Mewtwo | 95% Wilson | mean / max decision |
+|---|---|---|---|
+| 16 | 170/300, 57% | 51–62% | 1,085 ms / 4,969 ms |
+| 8 (reference) | 151/300, 50% | 45–56% | 801 ms / 2,785 ms |
+
+- **No measured difference:** z = 1.56, p = 0.12. 16 sims were 6 points ahead at about 1.35× the time per decision. At depth 1, 16 sims against 8 was also within noise (`../pokechamp-samples16-2026-11-21/`).
+- **Exclusions:** none. There were no timeouts, random moves, exceptions or unplayed battles.
+- **Mewtwo's fast-sim fallback:** 48 decisions against the 8-sim reference and 0 against 16 sims. 48 decisions over 300 battles is about 1 in 190 of Mewtwo's moves. A fallback move is weaker, so if anything this favours the 8-sim side.
+
 ## Result
 
-Nothing tried beats **depth 2, top 2 actions, 2 worst replies, 8 sims per pair (2 at the second turn), λ = 1.0**, and it is the fastest of the depth-2 and depth-3 configs, at about 0.8 s a decision. Across every run of it against Mewtwo (stages 1–3 and `../pokechamp-depth2-2026-11-21/`), it won 561/1,010 (56%, 95% Wilson 52–59%). That is the config to host.
+Nothing tried beats **depth 2, top 2 actions, 2 worst replies, 8 sims per pair (2 at the second turn), λ = 1.0**, and it is the fastest of the depth-2 and depth-3 configs, at about 0.8 s a decision. Across every run of it against Mewtwo (stages 1–4 and `../pokechamp-depth2-2026-11-21/`), it won 712/1,310 (54%, 95% Wilson 52–57%). That is the config to host. 16 sims per pair is the one change worth another look: it was 6 points ahead in stage 4 (p = 0.12), and it fits the long-timer clock.
