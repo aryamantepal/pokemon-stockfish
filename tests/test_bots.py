@@ -14,10 +14,14 @@ import pytest
 from arena.bots import (
     BOT_AGENTS,
     HOSTED_BOTS,
+    DECISION_TIMEOUTS,
+    DEFAULT_TIMEOUT,
     LONG_TIMER_FORMAT,
+    MAX_COPIES,
     VARIANTS,
     boss_username,
     canonical_agent_spec,
+    decision_timeout,
     expand_roster,
     format_for_username,
     instance_usernames,
@@ -78,16 +82,17 @@ def test_hosted_names_are_the_pokemon_ladder():
     trailing digit, so Porygon2's copy Porygon22 looks like a copy of Porygon.
     """
     names = [name for name, _spec in HOSTED_BOTS]
-    assert names == ["Magikarp", "Rampardos", "Alakazam", "Mewtwo"]
-    assert boss_username() == "Mewtwo"
+    assert names == ["Magikarp", "Rampardos", "Alakazam", "Mewtwo", "Arceus"]
+    assert boss_username() == "Arceus"
     assert list(BOT_AGENTS) == [name.lower() for name in names] + [f"{name.lower()}long" for name in names]
-    assert [spec for _name, spec in HOSTED_BOTS] == ["random", "max-power", "v0-heuristic", "v1-search"]
+    assert [spec for _name, spec in HOSTED_BOTS] == ["random", "max-power", "v0-heuristic", "v1-search", "v2-pokechamp"]
     env = parse_arena_env((ROOT / "deploy" / "arena.env").read_text())
     assert env["ARENA_BOTS"].split() == names
     for name in names:
         assert name.isalnum() and not name[-1].isdigit()
         assert instance_usernames(name, 2) == [name, f"{name}2"]
     assert configured_roster() == expand_roster(names, 2)
+    assert "Arceus2" not in configured_roster()
 
 
 @pytest.mark.parametrize("count", [0, -1, True, 1.5, "2"])
@@ -108,6 +113,8 @@ def test_instance_username_maps_to_the_base_agent():
     assert canonical_agent_spec("Alakazam3") == "v0-heuristic"
     assert canonical_agent_spec("Rampardos2") == "max-power"
     assert canonical_agent_spec("Magikarp2") == "random"
+    assert canonical_agent_spec("Arceus") == "v2-pokechamp"
+    assert canonical_agent_spec("arceuslong") == "v2-pokechamp"
     # Keywords, file paths and retired usernames stay as they are.
     assert canonical_agent_spec("v1-search") == "v1-search"
     assert canonical_agent_spec("SearchBot") == "SearchBot"
@@ -119,6 +126,28 @@ def test_loading_a_copy_builds_the_base_agent():
     assert type(load_agent_from_path(canonical_agent_spec("Magikarp"))).__name__ == "RandomBot"
     assert type(load_agent_from_path("Rampardos")).__name__ == "MaxPowerBot"
     assert type(load_agent_from_path("Alakazam")).__name__ == "HeuristicBot"
+    assert type(load_agent_from_path(canonical_agent_spec("Arceus"))).__name__ == "Arceus"
+
+
+def test_arceus_runs_one_copy_per_variant_whatever_the_counts_are():
+    assert MAX_COPIES == {"Arceus": 1}
+    env = {"ARENA_BOTS": "Magikarp Arceus", "ARENA_INSTANCES": "3", "ARENA_LONG_TIMER_INSTANCES": "2"}
+    assert roster_from_env(env) == [
+        "Magikarp", "Magikarp2", "Magikarp3", "Arceus", "MagikarpLong", "MagikarpLong2", "ArceusLong"]
+    assert expand_roster(["Arceus"], 1) == ["Arceus"]
+    assert expand_roster(["Arceus", "ArceusLong"], 4) == ["Arceus", "ArceusLong"]
+    assert roster_from_env({**env, "ARENA_INSTANCES": "1", "ARENA_LONG_TIMER_INSTANCES": "0"}) == ["Magikarp", "Arceus"]
+
+
+def test_only_arceus_has_its_own_decision_clock():
+    assert DECISION_TIMEOUTS == {"Arceus": 10.0} and DEFAULT_TIMEOUT == 0.5
+    for name in ("Arceus", "arceus", "ArceusLong", "ArceusLong1", "Arceus2"):
+        assert decision_timeout(name) == 10.0, name
+    for name, _spec in HOSTED_BOTS:
+        if name != "Arceus":
+            assert decision_timeout(name) == decision_timeout(name + "Long2") == DEFAULT_TIMEOUT, name
+    for name in ("AshBot", "Arceu", "Arceusbot", ""):
+        assert decision_timeout(name) == DEFAULT_TIMEOUT, name
 
 
 def test_serve_maps_the_instance_username_before_loading(monkeypatch):
@@ -165,7 +194,7 @@ def test_variant_table():
             full = name + variant.suffix
             assert full.isalnum() and not full[-1].isdigit() and len(instance_usernames(full, 2)[1]) <= 18
     assert [name + "Long" for name, _spec in HOSTED_BOTS] == [
-        "MagikarpLong", "RampardosLong", "AlakazamLong", "MewtwoLong"]
+        "MagikarpLong", "RampardosLong", "AlakazamLong", "MewtwoLong", "ArceusLong"]
 
 
 @pytest.mark.parametrize("name, spec", [
@@ -234,7 +263,7 @@ def test_public_pages_list_the_configured_names():
             name for name in roster if name.rstrip("0123456789") in bases]
     assert [bot["name"] for bot in page_bots] == [name for name, _spec in HOSTED_BOTS]
     boss = boss_username()
-    assert boss == "Mewtwo" and page_bots[-1]["name"] == boss
+    assert boss == "Arceus" and page_bots[-1]["name"] == boss
     assert "var selected = BOTS[BOTS.length - 1].name;" in html
     assert sorted(json.loads(_node_eval(_page_ranking_source(), "JSON.stringify(ARENA_BOTS)"))) == sorted(BOT_AGENTS)
     visible_html = re.sub(r"<!--.*?-->|<script>.*?</script>", "", html, flags=re.S)

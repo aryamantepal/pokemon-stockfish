@@ -129,7 +129,7 @@ function testArenaEnvMatchesDefaults() {
 	const env = parseArenaEnv(fs.readFileSync(path.join(root, 'deploy/arena.env'), 'utf8'));
 	assert.deepStrictEqual(limitsFromEnv(env), DEFAULT_LIMITS);
 	assert.deepStrictEqual(parseList(env.ARENA_RESERVED_NAMES).sort(), [...DEFAULT_RESERVED].sort());
-	const bots = ['magikarp', 'rampardos', 'alakazam', 'mewtwo'];
+	const bots = ['magikarp', 'rampardos', 'alakazam', 'mewtwo', 'arceus'];
 	assert.deepStrictEqual(parseList(env.ARENA_BOTS), bots);
 	assert.deepStrictEqual(parseList(env.ARENA_VARIANT_SUFFIXES), ['long']);
 	const guard = createGuard(env);

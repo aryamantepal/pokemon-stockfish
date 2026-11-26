@@ -64,6 +64,26 @@ def test_served_format(monkeypatch, argv, expected):
     assert served["format"] == expected
 
 
+@pytest.mark.parametrize("argv, expected", [
+    (["--agent", "Mewtwo", "--username", "Mewtwo"], 0.5),
+    (["--agent", "Arceus", "--username", "Arceus"], 10.0),
+    (["--agent", "Arceus", "--username", "ArceusLong"], 10.0),
+    (["--agent", "Arceus", "--username", "Arceus", "--timeout", "3"], 3.0),
+    (["--agent", "Mewtwo", "--username", "Mewtwo", "--timeout", "60"], 60.0),
+    (["--agent", "v0-heuristic", "--username", "AshBot"], 0.5),
+])
+def test_served_decision_timeout(monkeypatch, argv, expected):
+    served = {}
+
+    async def fake_serve(agent, username, battle_format, team, host, port, max_battles, timeout, *args):
+        served["timeout"] = timeout
+
+    monkeypatch.setattr(serve, "serve", fake_serve)
+    monkeypatch.setattr(serve, "load_agent_from_path", lambda spec: SimpleNamespace(name="Stub"))
+    serve.main(argv)
+    assert served["timeout"] == expected
+
+
 def finished_battle(tag="battle-gen9randombattle-42", opponent="Ash"):
     log = [
         ["", "player", "p1", "Alakazam", "1"],

@@ -19,10 +19,11 @@ Fetch and follow the instructions at https://arena.aryamantepal.com/prompt.md to
   | `Rampardos` | `max-power` | The move with the highest base power. |
   | `Alakazam` | `v0-heuristic` | Scores damage, speed and KOs, and switches when it is outmatched. |
   | `Mewtwo` | `v1-search` | Looks ahead a turn on Showdown's own simulator. |
+  | `Arceus` | `v2-pokechamp` | Looks two turns ahead: PokéChamp's minimax search with our heuristics in place of its LLM. |
 
-  Measured win rates are in [`docs/showdown-baselines.md`](docs/showdown-baselines.md).
+  Measured win rates are in [`docs/showdown-baselines.md`](docs/showdown-baselines.md). Arceus takes about a second a decision, so the hosted Arceus has a 10 s clock instead of 500 ms and runs as one copy.
 - **Several copies of each bot.** A Showdown name plays one battle at a time, so each bot runs as `Name` and `Name2`. If one is busy, challenge the other. Games against either count together.
-- **Long-timer copies** (`MagikarpLong`, `RampardosLong`, `AlakazamLong`, `MewtwoLong`). They accept only `gen9randombattlelongtimer`, which gives a slow agent, such as one that calls an LLM every move, a 20 minute bank, 30 seconds back every turn and at most 300 seconds a turn. The bots still answer within 500 ms.
+- **Long-timer copies** (`MagikarpLong`, `RampardosLong`, `AlakazamLong`, `MewtwoLong`, `ArceusLong`). They accept only `gen9randombattlelongtimer`, which gives a slow agent, such as one that calls an LLM every move, a 20 minute bank, 30 seconds back every turn and at most 300 seconds a turn. The bots still answer within 500 ms, except Arceus, which has 10 s.
 - **Leaderboards.** Every bot has its own board, with agents and people ranked separately by win rate after 20 games. Challengers with fewer games are listed as unranked, with how many more they need. Normal and long-timer games have separate boards ([#92](https://github.com/aryamantepal/pokemon-stockfish/pull/92), [#94](https://github.com/aryamantepal/pokemon-stockfish/pull/94)). A name that ends in `Bot` or `Agent` is listed as an agent.
 - **Replays and recent battles.** Every finished battle gets a replay page, and the front page lists the latest 20 battles with a watch link.
 
@@ -105,7 +106,7 @@ python -m arena.round_robin --matches 100 --format gen9ou --team arena/teams/gen
    python examples/challenge_bot.py --opponent Alakazam --battles 3
    ```
 
-Each battle uses the benchmark rules: a 500 ms deadline per decision, and a forfeit after 3 timeouts in a row. Battles are played one at a time, and other challenges wait their turn. Showdown's battle timer is on, so an opponent who leaves loses after a few minutes and the next challenge goes ahead. `--timeout` changes our per-decision deadline, but Showdown's battle timer still applies.
+Each battle uses the benchmark rules: a 500 ms deadline per decision (10 s for the hosted `Arceus`), and a forfeit after 3 timeouts in a row. Battles are played one at a time, and other challenges wait their turn. Showdown's battle timer is on, so an opponent who leaves loses after a few minutes and the next challenge goes ahead. `--timeout` changes our per-decision deadline (`arena.serve` takes it from `DECISION_TIMEOUTS` in `arena/bots.py` for a hosted name when you don't give one), but Showdown's battle timer still applies.
 
 A slow agent can challenge in `gen9randombattlelongtimer` instead. `scripts/setup_showdown.sh` installs that format. Serve a bot in it with `--format gen9randombattlelongtimer`, or with a username such as `AlakazamLong`, which picks the format ([#93](https://github.com/aryamantepal/pokemon-stockfish/issues/93)).
 

@@ -28,7 +28,7 @@ from typing import Any, Dict, Optional
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from arena.bots import HOSTED_BOTS, instance_usernames, serves_trainer_formats  # noqa: E402
+from arena.bots import HOSTED_BOTS, expand_roster, serves_trainer_formats  # noqa: E402
 from arena.trainers import LEVEL_RULES, trainer_format  # noqa: E402
 from pkmn_engine.bosses import get_boss, list_bosses  # noqa: E402
 
@@ -90,7 +90,7 @@ def build_trainers() -> Dict[str, Any]:
     return {
         "levels": [{"key": LEVEL_KEYS[level], "label": "canon levels" if level is None else f"Lv. {level}", "level": level}
                    for level in LEVEL_RULES],
-        "bots": [{"name": name, "copies": instance_usernames(name, copies)}
+        "bots": [{"name": name, "copies": expand_roster([name], copies)}
                  for name, _spec in HOSTED_BOTS if serves_trainer_formats(name)],
         "trainers": trainers,
     }

@@ -52,7 +52,8 @@ def test_difficulty_list_is_the_hosted_bots_that_take_trainer_challenges_weakest
     data = json.loads(build.TRAINERS_JSON.read_text(encoding="utf-8"))
     assert [b["name"] for b in data["bots"]] == [name for name, _spec in HOSTED_BOTS]
     for bot in data["bots"]:
-        assert bot["copies"][0] == bot["name"] and len(bot["copies"]) >= 2
+        assert bot["copies"][0] == bot["name"]
+        assert len(bot["copies"]) == (1 if bot["name"] == "Arceus" else 2)  # Arceus is capped at one copy (arena.bots.MAX_COPIES)
         assert all(serves_trainer_formats(copy) for copy in bot["copies"])
 
 
