@@ -44,6 +44,7 @@ as_arena scripts/setup_showdown.sh
 as_arena cp deploy/showdown-config.js .showdown/config/config.js
 as_arena cp deploy/arena-guard.js .showdown/config/arena-guard.js
 as_arena cp deploy/arena-remote.js .showdown/config/arena-remote.js
+as_arena cp deploy/arena-accounts.js .showdown/config/arena-accounts.js
 as_arena scripts/setup_showdown_client.sh
 
 cp deploy/Caddyfile /etc/caddy/Caddyfile

@@ -17,6 +17,10 @@ team in each. The hosted bots do so without the flag (``arena.bots.VARIANTS``). 
 a different game from the leaderboard's, so their results go to ``<results file stem>-trainer.jsonl``
 beside the main file and the front page does not read them.
 
+``--accounts FILE`` looks the challenger up in the Arena's accounts file (``arena.accounts``) when a
+battle ends and adds ``league`` (``human``, ``cpu`` or ``llm``, as the challenger declared it when
+registering) to the record. A name with no account gets no ``league`` and is unverified on the boards.
+
 ``--replays DIR`` also saves a Showdown replay page per finished battle at
 ``DIR/<battle tag>.html`` and adds ``replay``, the page's URL path, to the record.
 
@@ -40,6 +44,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, List, Optional
 
+from arena.accounts import league_for
 from arena.bots import canonical_agent_spec, decision_timeout, format_for_username, serves_trainer_formats
 from arena.replay import render_replay_html
 from arena.runner import is_fixed_team_format, load_agent_from_path, load_team, new_battle_clock, showdown_username
@@ -63,12 +68,12 @@ REPLAY_TITLE = "Pokémon Stockfish Arena"
 
 def result_record(
     battle: Any, username: str, clock: Optional[dict] = None, replay: Optional[str] = None,
-    battle_format: Optional[str] = None,
+    battle_format: Optional[str] = None, league: Optional[str] = None,
 ) -> dict:
     """A finished battle from the served agent's point of view. ``clock`` is the agent's
     record of it (``TimedAgentWrapper.pop_battle_clock``); ``replay`` is the URL path of its
-    replay page and ``battle_format`` the format it was played in. Each is left out of the
-    record when there is none."""
+    replay page, ``battle_format`` the format it was played in and ``league`` the league the
+    challenger registered in (``arena.accounts``). Each is left out of the record when there is none."""
     clock = clock or new_battle_clock()
     record = {
         "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -86,6 +91,8 @@ def result_record(
         record["replay"] = replay
     if battle_format:
         record["format"] = battle_format
+    if league:
+        record["league"] = league
     return record
 
 
@@ -133,7 +140,7 @@ def describe_result(record: dict) -> str:
 
 async def _accept_loop(
     player: Any, username: str, max_battles: Optional[int], results: Optional[str], replays: Optional[str] = None,
-    battle_format: Optional[str] = None,
+    battle_format: Optional[str] = None, accounts: Optional[str] = None,
 ) -> None:
     """Accepts queued challenges one at a time. Runs on poke-env's event loop.
 
@@ -173,7 +180,9 @@ async def _accept_loop(
                 except Exception as e:  # also poke-env internals changing; the result below still counts
                     logger.error("Couldn't save the replay of %s in %s: %s", battle.battle_tag, replays, e)
             played_format = battle.format or battle_format
-            record = result_record(battle, username, player.outer.timed.pop_battle_clock(battle.battle_tag), replay, played_format)
+            league = league_for(accounts, battle.opponent_username or "")
+            record = result_record(
+                battle, username, player.outer.timed.pop_battle_clock(battle.battle_tag), replay, played_format, league)
             logger.info(describe_result(record))
             if results:
                 path = results_path_for(results, played_format or "")
@@ -201,6 +210,7 @@ async def serve(
     results: Optional[str] = None,
     replays: Optional[str] = None,
     trainers: bool = False,
+    accounts: Optional[str] = None,
 ) -> None:
     """Accepts challenges one battle at a time, forever (or until ``max_battles``).
 
@@ -220,12 +230,12 @@ async def serve(
         start_timer_on_battle_start=True,
         log_level=logging.WARNING,  # poke-env logs every protocol message at INFO
     )
-    await run_player(adapter.player, username, battle_format, f"{server_host}:{server_port}", max_battles, results, replays)
+    await run_player(adapter.player, username, battle_format, f"{server_host}:{server_port}", max_battles, results, replays, accounts)
 
 
 async def run_player(
     player: Any, username: str, battle_format: str, where: str, max_battles: Optional[int] = None,
-    results: Optional[str] = None, replays: Optional[str] = None,
+    results: Optional[str] = None, replays: Optional[str] = None, accounts: Optional[str] = None,
 ) -> None:
     """Accepts ``player``'s challenges until ``max_battles``, or until the connection to the server
     (``where``, for the error message) drops. Shared by ``serve`` and ``arena.remote``."""
@@ -233,7 +243,7 @@ async def run_player(
 
     logger.info("%s is waiting for %s challenges on %s", username, battle_format, where)
     accepting = asyncio.ensure_future(
-        handle_threaded_coroutines(_accept_loop(player, username, max_battles, results, replays, battle_format), player.ps_client.loop)
+        handle_threaded_coroutines(_accept_loop(player, username, max_battles, results, replays, battle_format, accounts), player.ps_client.loop)
     )
     # poke-env stops listening quietly when the server goes away; stop too, so a
     # supervisor (systemd on the hosted Arena) can restart us. The listener is
@@ -265,6 +275,8 @@ def main(argv: Optional[List[str]] = None) -> None:
     parser.add_argument("--max-battles", type=int, default=None, help="Stop after this many battles. Default: never.")
     parser.add_argument("--results", default=None, help="Append each finished battle to this file as a JSON line.")
     parser.add_argument("--replays", default=None, help="Save a replay page of each finished battle in this directory.")
+    parser.add_argument("--accounts", default=None,
+                        help="The Arena's accounts file. Each result line gets the challenger's declared league, if it registered.")
     args = parser.parse_args(argv)
 
     if args.username is not None and not (args.username.isalnum() and len(args.username) <= 18):
@@ -288,7 +300,7 @@ def main(argv: Optional[List[str]] = None) -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     try:
         asyncio.run(serve(agent, username, battle_format, team, host, port, args.max_battles, timeout, args.results, args.replays,
-                         args.trainers or serves_trainer_formats(username)))
+                         args.trainers or serves_trainer_formats(username), args.accounts))
     except ConnectionError as e:
         sys.exit(str(e))
     except KeyboardInterrupt:

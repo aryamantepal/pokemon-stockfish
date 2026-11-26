@@ -7,6 +7,8 @@
 //   its secret in /trn instead; deploy/arena-guard.js checks it,
 // - record the remote agents' battle results and keep a presence file for the front
 //   page (deploy/arena-remote.js),
+// - let a challenger register the name they are using (/arenaregister, deploy/arena-accounts.js).
+//   A registered name needs its token to log in, and its league goes on the results,
 // - let a disconnected name be taken again immediately (Showdown would keep it
 //   for about an hour, and only give it back to the same address),
 // - limit how many connections and challenges one IP can open.
@@ -16,16 +18,26 @@
 const fs = require('fs');
 const guardLib = require('./arena-guard');
 const remoteLib = require('./arena-remote');
+const accountsLib = require('./arena-accounts');
 
 exports.proxyip = ['127.0.0.1'];
 
-const guard = guardLib.createGuard(process.env);
+// ARENA_ACCOUNTS_FILE unset turns accounts off (a local test server): no name is taken
+// and /arenaregister says so.
+const accounts = accountsLib.createAccounts({
+	file: process.env.ARENA_ACCOUNTS_FILE || '',
+	maxAccounts: Number(process.env.ARENA_MAX_ACCOUNTS),
+	fs,
+	now: Date.now,
+});
+const guard = guardLib.createGuard(process.env, Date.now, accounts);
 
 // Showdown's globals, looked up when a command runs: this file loads before them.
 const remote = remoteLib.createRemote({
 	guard,
 	env: process.env,
 	resultsDir: process.env.ARENA_RESULTS_DIR || '/srv/arena/results',
+	accounts,
 	now: Date.now,
 	log: console.log,
 	fs,
@@ -33,7 +45,9 @@ const remote = remoteLib.createRemote({
 		return Users;
 	},
 });
-exports.commands = remote.commands;
+exports.commands = Object.assign(
+	{}, remote.commands, accountsLib.createCommands({accounts, guard, log: console.log})
+);
 exports.handlers = remote.handlers;
 
 const CONNECTION_POPUP = {
@@ -76,39 +90,53 @@ function releaseDisconnectedName(name, user) {
 
 exports.namefilter = (name, user) => {
 	const ip = user && typeof user.latestIp === 'string' ? user.latestIp : undefined;
+	const id = guardLib.toId(name);
 	// Set by the login wrapper below while it renames a user who proved the name's secret
-	const proven = !!user && !!user.arenaProven && user.arenaProven === guardLib.toId(name);
-	const filtered = guard.filterName(name, ip, proven);
-	if (filtered === '' && name) {
-		console.log(`[arena-guard] reserved name rejected: ${guardLib.toId(name)} from ${ip || '?'}`);
+	const proven = !!user && !!user.arenaProven && user.arenaProven === id;
+	const holdsName = !!user && user.id === id;
+	const status = guard.nameStatus(name, ip, proven, holdsName);
+	if (status && name) {
+		console.log(`[arena-guard] ${status} name rejected: ${id} from ${ip || '?'}`);
 		try {
-			user.popup(`The name "${name}" is reserved.`);
+			user.popup(status === 'registered' ?
+				`The name "${name}" is registered. To use it, send this in any chat box: ` +
+					`/trn ${name},0,${accountsLib.TOKEN_PREFIX}<your token>` :
+				`The name "${name}" is reserved.`);
 		} catch (err) {
 			// The connection can already be gone; the rename is still rejected.
 		}
-		return filtered;
+		return '';
 	}
-	if (filtered) releaseDisconnectedName(filtered, user);
-	return filtered;
+	if (name) releaseDisconnectedName(name, user);
+	return name;
 };
 
 // A remote agent logs in with /trn Name,0,arena:<proof> (arena-guard.js loginProof),
-// where Showdown expects a login-server assertion. Under --no-security an empty token
-// is accepted for any unreserved name, so a verified proof is swapped for an empty
-// token and tells the namefilter above to let the reserved name through. A bad proof
-// is refused here, a missing one reaches the namefilter and is refused as reserved.
-// A valid proof also takes the name over from an older connection of the same agent,
-// such as one on a laptop that slept and that the server has not noticed is gone.
-function installRemoteLogin() {
+// where Showdown expects a login-server assertion. A challenger with an account logs in
+// with /trn Name,0,arenatoken:<token> (arena-accounts.js). Under --no-security an empty
+// token is accepted for any unreserved name, so a verified proof or token is swapped for
+// an empty token and tells the namefilter above to let the name through. A bad one is
+// refused here. A login with neither reaches the namefilter and is refused as reserved
+// or registered. A valid one also takes the name over from an older connection of the same
+// holder, such as a laptop that slept and that the server has not noticed is gone.
+function installLogins() {
 	if (typeof Users === 'undefined' || !Users.User || Users.User.prototype.rename.__arenaGuard) return;
 	const rename = Users.User.prototype.rename;
 
 	function wrappedRename(name, token, newlyRegistered, connection) {
-		if (!guardLib.isProofToken(token)) return rename.call(this, name, token, newlyRegistered, connection);
+		const remoteLogin = guardLib.isProofToken(token);
+		if (!remoteLogin && !accountsLib.isAccountToken(token)) {
+			return rename.call(this, name, token, newlyRegistered, connection);
+		}
 		const id = guardLib.toId(name);
-		if (!guard.verifyLogin(name, token, connection && connection.challenge)) {
-			console.log(`[arena-guard] login proof refused for ${id || '?'} from ${connection && connection.ip || '?'}`);
-			this.send(`|nametaken|${name}|The secret for this name is missing or wrong.`);
+		const valid = remoteLogin ?
+			guard.verifyLogin(name, token, connection && connection.challenge) :
+			guard.verifyAccount(name, token);
+		if (!valid) {
+			console.log(`[arena-guard] ${remoteLogin ? 'login proof' : 'account token'} refused for ${id || '?'} from ${connection && connection.ip || '?'}`);
+			this.send(`|nametaken|${name}|${remoteLogin ?
+				'The secret for this name is missing or wrong.' :
+				'No account matches this name and token.'}`);
 			return false;
 		}
 		const holder = Users.users.get(id);
@@ -125,7 +153,7 @@ function installRemoteLogin() {
 		}
 		return Promise.resolve(renamed).then(result => {
 			const user = Users.users.get(id);
-			if (user) remote.touch(user);
+			if (user && remoteLogin) remote.touch(user);
 			return result;
 		});
 	}
@@ -196,10 +224,12 @@ exports.startuphook = function () {
 		'(0 means unlimited). Connections from this machine are exempt.'
 	);
 	console.log(`[arena-guard] remote agents with a secret: ${[...guard.secrets.keys()].sort().join(' ') || '(none)'}`);
+	console.log(`[arena-guard] accounts: ${accounts.enabled ? accounts.file : 'off (ARENA_ACCOUNTS_FILE is not set)'}; ` +
+		`${limits.maxRegistrations} registrations / ${limits.registrationWindowMs / 1000}s per IP`);
 	try {
-		installRemoteLogin();
+		installLogins();
 	} catch (err) {
-		console.error('[arena-guard] remote login was not installed: ' + (err && err.stack || err));
+		console.error('[arena-guard] logins were not installed: ' + (err && err.stack || err));
 	}
 	try {
 		const timer = setInterval(remote.sweep, Number(process.env.ARENA_PRESENCE_SEC) * 1000 || remote.SWEEP_MS);

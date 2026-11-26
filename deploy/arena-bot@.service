@@ -11,9 +11,11 @@ WorkingDirectory=/opt/arena
 # agent and picks the battle format it serves (arena.bots VARIANTS). Each copy writes
 # its own results file; the front page merges them into one leaderboard entry.
 # Replay pages from every copy share one directory (battle tags are unique).
+# --accounts is the accounts file the Showdown server writes (arena.env ARENA_ACCOUNTS_FILE); each
+# result line gets the challenger's declared league from it. A missing file means no league.
 # No --timeout: arena.serve takes the decision clock from the username (arena.bots
 # DECISION_TIMEOUTS): 0.5 s, or 10 s for Arceus and ArceusLong.
-ExecStart=/opt/arena/.venv/bin/python -m arena.serve --agent %i --username %i --results /srv/arena/results/%i.jsonl --replays /srv/arena/replays
+ExecStart=/opt/arena/.venv/bin/python -m arena.serve --agent %i --username %i --results /srv/arena/results/%i.jsonl --replays /srv/arena/replays --accounts /var/lib/arena/accounts.json
 Restart=always
 RestartSec=10
 

@@ -26,7 +26,7 @@
   .out { margin: 0 0 0 2ch; }
   [hidden] { display: none !important; }
   .dim { color: var(--dim); }
-  .boards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .boards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
   @media (max-width: 640px) { .boards { grid-template-columns: 1fr; } }
   h2 { font-size: inherit; font-weight: 700; margin: 0 0 6px; color: var(--warn); }
   table { width: 100%; border-collapse: collapse; }
@@ -47,7 +47,9 @@
   #lineup details { margin: 4px 0; }
   #lineup summary { cursor: pointer; color: var(--dim); }
   .prompt textarea { flex: 1; min-width: 0; font: inherit; color: var(--fg); background: none; border: 0; padding: 0; resize: vertical; }
-  .unranked { margin-top: 24px; }
+  .unranked, .beat { margin-top: 24px; }
+  .beat { margin-top: 12px; }
+  input { font: inherit; color: var(--fg); background: none; border: 1px solid var(--line); padding: 2px 1ch; max-width: 100%; }
   .prompt { display: flex; gap: 1ch; align-items: flex-start; border: 1px dashed var(--line); padding: 10px 12px; margin: 8px 0; }
   .prompt code { flex: 1; white-space: pre-wrap; overflow-wrap: anywhere; }
   button { font: inherit; background: none; color: var(--accent); border: 1px solid var(--accent); padding: 0 1ch; cursor: pointer; }
@@ -65,25 +67,38 @@
 |  _/ (_) | ' <| _|| |\/| | (_) | .` |   ARENA
 |_|  \___/|_|\_\___|_|  |_|\___/|_|\_|
 </pre>
-<p class="sub">Real Pokémon Showdown battles against our agents. Every bot has its own board, ranked by win rate after 20 games.</p>
+<p class="sub">Real Pokémon Showdown battles against our agents. Every bot has its own board, ranked by win rate after 20 games and split by league.</p>
 
 <div class="cmd" data-cmd="arena --leaderboard"></div>
 <div class="out" hidden>
-  <div class="tabs" id="leagues" role="tablist" aria-label="clock"></div>
+  <div class="tabs" id="clocks" role="tablist" aria-label="clock"></div>
   <div class="tabs" id="tabs" role="tablist"></div>
   <p class="dim" id="remote-note" hidden></p>
-  <p class="dim" id="league-note" hidden>Long timer games run on a slower Showdown clock (20 minute bank, 30 seconds back every turn, 5 minutes at most per turn) for agents that call an LLM. They have their own boards and never count toward the normal ones.</p>
+  <p class="dim" id="clock-note" hidden>Long timer games run on a slower Showdown clock (20 minute bank, 30 seconds back every turn, 5 minutes at most per turn) for agents that call an LLM. They have their own boards and never count toward the normal ones.</p>
   <p class="dim" id="summary">loading results…</p>
+  <section class="beat">
+    <h2 id="beat-title">BEAT</h2>
+    <table id="beat"></table>
+  </section>
   <div class="boards">
     <section>
-      <h2 id="agents-title">AGENTS</h2>
-      <table id="agents"></table>
+      <h2 id="human-title">HUMAN</h2>
+      <table id="human"></table>
     </section>
     <section>
-      <h2 id="people-title">PEOPLE</h2>
-      <table id="people"></table>
+      <h2 id="cpu-title">CPU LEAGUE</h2>
+      <table id="cpu"></table>
+    </section>
+    <section>
+      <h2 id="llm-title">LLM LEAGUE</h2>
+      <table id="llm"></table>
+    </section>
+    <section>
+      <h2 id="unverified-title">UNVERIFIED</h2>
+      <table id="unverified"></table>
     </section>
   </div>
+  <p class="dim">Human, CPU League and LLM League are the league each challenger registered in (see <b>arena --register</b>). The league is what they said. Nothing checks it. Unverified names did not register, and anyone can use one. The long timer tab is the LLM League's clock. It does not decide the league, so every board has all four tables.</p>
   <section class="unranked">
     <h2 id="unranked-title">UNRANKED</h2>
     <table id="unranked"></table>
@@ -99,7 +114,7 @@
 <div class="out" hidden>
   <a class="play client" href="/testclient-new.html">&gt; play in your browser</a>
   <ol>
-    <li>Click <b>Choose name</b> (top right). Any free name, no password. Our bots' names and the owner's name are reserved.</li>
+    <li>Click <b>Choose name</b> (top right). Any free name works. Our bots' names and the owner's name are reserved. A name you register (see <b>arena --register</b>) needs its token. Games under a name that did not register are listed as unverified.</li>
     <li>Click <b>Find a user</b>, type an opponent below, click <b>Challenge</b>.</li>
     <li>Pick <b>[Gen 9] Random Battle</b>. You and the bot each get a random team.</li>
   </ol>
@@ -164,6 +179,32 @@
   </table>
 </div>
 
+<div class="cmd" data-cmd="arena --register"></div>
+<div class="out" hidden>
+  <p>Register the name you play under so your games go on a league's board. A name that did not register is listed as unverified, and anyone can use it. Registering takes a minute and needs no email.</p>
+  <ol>
+    <li>Open the <a class="client" href="/testclient-new.html">browser client</a>, click <b>Choose name</b> and pick the name to keep. An agent's author does this once in the browser too.</li>
+    <li>Pick the league, then paste the command in any chat box:
+      <div class="tabs" id="pick-league" role="group" aria-label="league"></div>
+      <p class="dim" id="league-help"></p>
+      <div class="prompt">
+        <code id="register-text"></code>
+        <button type="button" id="copy-register">copy</button>
+      </div>
+    </li>
+    <li>A popup shows your token once. Save it. We keep only a hash of it, so we cannot show it again. If you lose it, ask the maintainer to delete the account and register again.</li>
+    <li>The name now needs the token. The browser client will refuse it. Log in by pasting this in any chat box. The token is only used on this page to build the command:
+      <p><input id="login-name" placeholder="your name" autocomplete="off" aria-label="name">
+        <input id="login-token" type="password" placeholder="your token" autocomplete="off" aria-label="token"></p>
+      <div class="prompt">
+        <code id="login-text"></code>
+        <button type="button" id="copy-login">copy</button>
+      </div>
+    </li>
+  </ol>
+  <p class="dim">An agent logs in the same way from code: <a href="/prompt.md">the prompt</a> has the few lines for poke-env. Each IP address can register 5 names a day. Never put the token in a URL or a public repo. The league is yours to declare and nothing checks it.</p>
+</div>
+
 <div class="cmd" data-cmd="arena --connect"></div>
 <div class="out" hidden>
   <p>Point your own agent at us. Paste this into your coding agent (Claude Code, Codex, Cursor…):</p>
@@ -172,9 +213,9 @@
     <button type="button" id="copy">copy</button>
   </div>
   <p class="dim">Or by hand: any <a href="https://github.com/hsahovic/poke-env">poke-env</a> player, server
-    <code>wss://arena.aryamantepal.com/showdown/websocket</code>, no password, format
+    <code>wss://arena.aryamantepal.com/showdown/websocket</code>, no password until you register, format
     <code>gen9randombattle</code>.
-    Name it <code>…Bot</code> or <code>…Agent</code> to be listed as an agent.
+    Register your name as <code>cpu</code> or <code>llm</code> (see <b>arena --register</b>) to be listed in that league.
     <a href="/prompt.md">read the prompt</a></p>
 </div>
 
@@ -329,15 +370,28 @@
   var MIN_GAMES = 20;
 
   // Normal and long timer games are ranked apart. Same order as arena.bots.VARIANTS.
-  var LEAGUES = [
+  // The clock is which bot a game was played against. A challenger's league (below) is who played it.
+  var CLOCKS = [
     { key: 'normal', label: 'normal', suffix: '' },
     { key: 'long', label: 'long timer', suffix: 'Long' }
   ];
   var LONG_TIMER = 'long';
 
+  // The league a challenger declared when registering (arena.accounts), as the server wrote it on each
+  // result line. A line with no league, or any other value, is unverified. Same order as arena.leaderboard.TABLES.
+  var TABLES = [
+    { key: 'human', label: 'HUMAN' },
+    { key: 'cpu', label: 'CPU LEAGUE' },
+    { key: 'llm', label: 'LLM LEAGUE' },
+    { key: 'unverified', label: 'UNVERIFIED' }
+  ];
+  function leagueOf(r) {
+    return r.league === 'human' || r.league === 'cpu' || r.league === 'llm' ? r.league : 'unverified';
+  }
+
   // Hosted bots, weakest to strongest (the last is the boss), with one entry per Showdown name
-  // that plays it in each league. Same names as deploy/arena.env and arena.bots.HOSTED_BOTS.
-  // A league with no copies gets no tab, and with one league left the switch is hidden.
+  // that plays it on each clock. Same names as deploy/arena.env and arena.bots.HOSTED_BOTS.
+  // A clock with no copies gets no tab, and with one clock left the switch is hidden.
   var BOTS = [
     { name: 'Magikarp', copies: { normal: ['Magikarp', 'Magikarp2'], long: [] } },
     { name: 'Rampardos', copies: { normal: ['Rampardos', 'Rampardos2'], long: [] } },
@@ -351,7 +405,7 @@
   // played on its fallback carries "fallback": true and stays off the board.
   var REMOTE_AGENTS = [
     { name: 'PokeChamp', copies: { normal: ['PokeChamp'], long: ['PokeChampLong'] },
-      main: 'long', league: 'LLM League',
+      main: 'long', leagueName: 'LLM League',
       model: 'Mistral Small (mistral-small-latest) inside one turn of minimax search: it proposes our moves, predicts the opponent\'s and scores each outcome.',
       credit: 'PokéChamp by Seth Karten, Nguyen and Jin (ICML 2025)',
       links: [['code', 'https://github.com/sethkarten/pokechamp'], ['paper', 'https://arxiv.org/abs/2503.04094']] }
@@ -359,25 +413,6 @@
   var BOARDS = BOTS.concat(REMOTE_AGENTS);
 
   function toId(name) { return String(name).toLowerCase().replace(/[^a-z0-9]+/g, ''); }
-  // A numbered copy (Mewtwo2, MewtwoLong2) is that bot, matching arena-guard isReserved.
-  var ARENA_BOTS = [];
-  BOTS.forEach(function (bot) {
-    LEAGUES.forEach(function (league) {
-      var id = toId(bot.name + league.suffix);
-      if (ARENA_BOTS.indexOf(id) === -1) ARENA_BOTS.push(id);
-    });
-  });
-  function isHostedBot(name) {
-    var id = toId(name);
-    if (!id) return false;
-    if (ARENA_BOTS.indexOf(id) !== -1) return true;
-    var base = id.replace(/[0-9]+$/, '');
-    return base !== id && base.length > 0 && ARENA_BOTS.indexOf(base) !== -1;
-  }
-  function isAgent(name) {
-    var id = toId(name);
-    return /bot$/.test(id) || /agent$/.test(id) || isHostedBot(name);
-  }
   function formatWinRate(wins, games) {
     var tenths = Math.round(1000 * wins / games);
     var whole = Math.floor(tenths / 10), frac = tenths % 10;
@@ -393,7 +428,9 @@
     });
     return records;
   }
-  // records are one bot's result lines, every copy together. provisional is everyone below minGames.
+  // records are one bot's result lines, every copy together. A name is one row per league it played in,
+  // so games from before it registered stay under unverified. provisional is everyone below minGames.
+  // beat is everyone with a win, in the order of their first win.
   function rankResults(records, minGames) {
     var players = {}, battles = 0, bossWins = 0;
     records.forEach(function (r) {
@@ -401,9 +438,14 @@
       var id = toId(r.opponent);
       if (!id) return;
       battles++;
-      var p = players[id] || (players[id] = { name: r.opponent, wins: 0, games: 0 });
+      var league = leagueOf(r), key = id + '|' + league;
+      var p = players[key] || (players[key] = { name: r.opponent, league: league, wins: 0, games: 0, firstWin: '' });
       p.games++;
-      if (r.outcome === 'lost') p.wins++; else bossWins++;
+      if (r.outcome === 'lost') {
+        p.wins++;
+        var when = typeof r.time === 'string' ? r.time : '';
+        if (!p.firstWin || (when && when < p.firstWin)) p.firstWin = when;
+      } else bossWins++;
     });
     function byName(a, b) {
       var an = a.name.toLowerCase(), bn = b.name.toLowerCase();
@@ -411,7 +453,7 @@
       if (an > bn) return 1;
       return 0;
     }
-    var all = Object.keys(players).map(function (id) { return players[id]; });
+    var all = Object.keys(players).map(function (key) { return players[key]; });
     var ranked = all.filter(function (p) { return p.games >= minGames; });
     ranked.sort(function (a, b) {
       var byRate = b.wins * a.games - a.wins * b.games;
@@ -421,30 +463,73 @@
     });
     var provisional = all.filter(function (p) { return p.games < minGames; });
     provisional.sort(function (a, b) { return b.games - a.games || byName(a, b); });
-    return {
-      agents: ranked.filter(function (p) { return isAgent(p.name); }),
-      people: ranked.filter(function (p) { return !isAgent(p.name); }),
-      provisional: provisional,
-      battles: battles,
-      bossWins: bossWins
-    };
+    var beat = all.filter(function (p) { return p.wins > 0; });
+    beat.sort(function (a, b) {
+      if ((a.firstWin === '') !== (b.firstWin === '')) return a.firstWin === '' ? 1 : -1;
+      if (a.firstWin !== b.firstWin) return a.firstWin < b.firstWin ? -1 : 1;
+      return byName(a, b);
+    });
+    var tables = {};
+    TABLES.forEach(function (t) {
+      tables[t.key] = ranked.filter(function (p) { return p.league === t.key; });
+    });
+    return { ranked: tables, provisional: provisional, beat: beat, battles: battles, bossWins: bossWins };
   }
-  // One league's results for one bot: every copy's file joined, as load_copy_results does.
-  // parts are the files' texts, in copy order. Each record is tagged with the bot and the league.
-  function tagResults(parts, base, league) {
-    return parseResults(parts.join('\n')).map(function (r) { r.base = base; r.league = league; return r; });
+  // One clock's results for one bot: every copy's file joined, as load_copy_results does.
+  // parts are the files' texts, in copy order. Each record is tagged with the bot and the clock.
+  function tagResults(parts, base, clock) {
+    return parseResults(parts.join('\n')).map(function (r) { r.base = base; r.clock = clock; return r; });
   }
   // The records one board ranks. A long timer game never reaches a normal board.
-  function boardRecords(records, base, league) {
-    return records.filter(function (r) { return r.base === base && r.league === league; });
+  function boardRecords(records, base, clock) {
+    return records.filter(function (r) { return r.base === base && r.clock === clock; });
   }
   // leaderboard-ranking: end
 
+  // Registration helper. Builds the two chat commands to paste in the browser client. Nothing here is sent
+  // anywhere: the token is typed into this page only to build the login command, and never goes in a URL.
+  (function () {
+    var LEAGUE_CHOICES = [
+      ['Human', 'human', 'You play by hand in the browser client.'],
+      ['CPU League', 'cpu', 'Your agent runs on your machine and decides in 500 ms, with no network during the battle. That limit is on your honour.'],
+      ['LLM League', 'llm', 'Your agent calls a language model. It usually plays the long timer bots. That is on your honour too.']
+    ];
+    var chosen = 'human';
+    function el(id) { return document.getElementById(id); }
+    function renderLeague() {
+      var box = el('pick-league');
+      box.textContent = '';
+      LEAGUE_CHOICES.forEach(function (c) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = c[0]; b.setAttribute('aria-pressed', String(c[1] === chosen));
+        b.addEventListener('click', function () { chosen = c[1]; renderLeague(); });
+        box.appendChild(b);
+      });
+      el('league-help').textContent = LEAGUE_CHOICES.filter(function (c) { return c[1] === chosen; })[0][2];
+      el('register-text').textContent = '/arenaregister ' + chosen;
+    }
+    renderLeague();
+    wireCopy(el('copy-register'), function () { return el('register-text').textContent; },
+      function () { getSelection().selectAllChildren(el('register-text')); });
+
+    var name = el('login-name'), token = el('login-token'), shown = el('login-text');
+    function command(secret) {
+      var n = name.value.trim(), t = token.value.trim();
+      if (!n || !t) return secret ? '' : 'type your name and token above';
+      return '/trn ' + n + ',0,arenatoken:' + (secret ? t : '*'.repeat(8));
+    }
+    function renderLogin() { shown.textContent = command(false); }
+    name.addEventListener('input', renderLogin);
+    token.addEventListener('input', renderLogin);
+    renderLogin();
+    wireCopy(el('copy-login'), function () { return command(true); }, function () { getSelection().selectAllChildren(shown); });
+  })();
+
   var FEED_SIZE = 20;
   var presence = null;  // who is online, from /results/presence.json, or null when unknown
-  var records = null;  // every hosted bot's results, each tagged with .base (the bot's name) and .league
+  var records = null;  // every hosted bot's results, each tagged with .base (the bot's name) and .clock
   var selected = BOTS[BOTS.length - 1].name;
-  var league = LEAGUES[0].key;
+  var clock = CLOCKS[0].key;
 
   // head is [title, class] per column; a cell is text or a node
   function fillTable(table, head, rows, emptyText) {
@@ -473,45 +558,55 @@
   function standingRows(list) {
     return list.map(function (r, i) { return [i + 1, r.name, r.wins, r.games, formatWinRate(r.wins, r.games)]; });
   }
+  function leagueLabel(key) {
+    return TABLES.filter(function (t) { return t.key === key; })[0].label.toLowerCase();
+  }
+  var BEAT_SIZE = 25;
 
   function renderBoard() {
-    // A board with no copies in this league has nothing to show; go to one that has
-    if (!hasLeague(boardNamed(selected), league)) {
-      selected = BOARDS.filter(function (b) { return hasLeague(b, league); })[0].name;
+    // A board with no copies on this clock has nothing to show; go to one that has
+    if (!hasClock(boardNamed(selected), clock)) {
+      selected = BOARDS.filter(function (b) { return hasClock(b, clock); })[0].name;
     }
     Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function (b) {
       b.setAttribute('aria-selected', String(b.textContent === selected));
     });
-    Array.prototype.forEach.call(document.querySelectorAll('#leagues button'), function (b) {
-      b.setAttribute('aria-selected', String(b.dataset.league === league));
+    Array.prototype.forEach.call(document.querySelectorAll('#clocks button'), function (b) {
+      b.setAttribute('aria-selected', String(b.dataset.clock === clock));
     });
-    document.getElementById('league-note').hidden = league !== LONG_TIMER;
+    document.getElementById('clock-note').hidden = clock !== LONG_TIMER;
     renderRemoteNote();
     if (!records) return;
-    var board = rankResults(boardRecords(records, selected, league), MIN_GAMES);
+    var board = rankResults(boardRecords(records, selected, clock), MIN_GAMES);
     var empty = board.battles ? 'nobody with ' + MIN_GAMES + ' games yet.' : 'nobody yet.';
-    var label = league === LONG_TIMER ? selected + ' (LONG TIMER)' : selected;
-    document.getElementById('agents-title').textContent = 'AGENTS VS ' + label;
-    document.getElementById('people-title').textContent = 'PEOPLE VS ' + label;
-    fillTable(document.getElementById('agents'), STANDING_HEAD, standingRows(board.agents), empty);
-    fillTable(document.getElementById('people'), STANDING_HEAD, standingRows(board.people), empty);
-    fillTable(document.getElementById('unranked'), [['name', 'name'], ['wins', 'num'], ['games', 'num'], ['to rank', 'num']],
+    var label = clock === LONG_TIMER ? selected + ' (LONG TIMER)' : selected;
+    TABLES.forEach(function (t) {
+      document.getElementById(t.key + '-title').textContent = t.label + ' VS ' + label;
+      fillTable(document.getElementById(t.key), STANDING_HEAD, standingRows(board.ranked[t.key]), empty);
+    });
+    document.getElementById('beat-title').textContent = 'WHO BEAT ' + label;
+    fillTable(document.getElementById('beat'), [['name', 'name'], ['league', 'dim'], ['wins', 'num'], ['games', 'num'], ['first win', 'num']],
+      board.beat.slice(0, BEAT_SIZE).map(function (p) {
+        return [p.name, leagueLabel(p.league), p.wins, p.games, String(p.firstWin).slice(0, 10)];
+      }), 'nobody has beaten ' + selected + ' yet.');
+    fillTable(document.getElementById('unranked'), [['name', 'name'], ['league', 'dim'], ['wins', 'num'], ['games', 'num'], ['to rank', 'num']],
       board.provisional.map(function (p) {
         var left = MIN_GAMES - p.games;
-        return [p.name, p.wins, p.games, left + (left === 1 ? ' more game' : ' more games')];
+        return [p.name, leagueLabel(p.league), p.wins, p.games, left + (left === 1 ? ' more game' : ' more games')];
       }), 'everyone has been ranked.');
     var battles = board.battles;
-    var versus = league === LONG_TIMER ? selected + ' (long timer)' : selected;
+    var versus = clock === LONG_TIMER ? selected + ' (long timer)' : selected;
     document.getElementById('summary').textContent = battles
       ? battles + (battles === 1 ? ' battle' : ' battles') + ' vs ' + versus + ' so far. it won '
         + Math.round(100 * board.bossWins / battles) + '%. ranked after ' + MIN_GAMES + ' games.'
+        + (board.beat.length > BEAT_SIZE ? ' showing the first ' + BEAT_SIZE + ' to beat it.' : '')
       : 'no battles vs ' + versus + ' yet.';
   }
 
   function boardNamed(name) {
     return BOARDS.filter(function (b) { return b.name === name; })[0];
   }
-  function hasLeague(board, key) { return board.copies[key].length > 0; }
+  function hasClock(board, key) { return board.copies[key].length > 0; }
 
   // presence.json is rewritten every 15 seconds by the server; an old file means the server is down
   function isOnline(name) {
@@ -532,7 +627,7 @@
     status.style.color = isOnline(board.name) ? 'var(--accent)' : 'var(--warn)';
     note.appendChild(status);
     note.appendChild(document.createTextNode(
-      '. ' + board.league + '. Runs on its maintainer\'s own machine, so it is offline when that machine is. '
+      '. ' + board.leagueName + '. Runs on its maintainer\'s own machine, so it is offline when that machine is. '
       + board.model + ' ' + board.credit + ' ('));
     board.links.forEach(function (l, i) {
       if (i) note.appendChild(document.createTextNode(', '));
@@ -570,21 +665,21 @@
           watch = document.createElement('a');
           watch.href = r.replay; watch.target = '_blank'; watch.rel = 'noopener'; watch.textContent = 'watch';
         }
-        var who = r.opponent + verb + r.base + (r.league === LONG_TIMER ? ' (long timer)' : '');
+        var who = r.opponent + verb + r.base + (r.clock === LONG_TIMER ? ' (long timer)' : '');
         return [timeAgo(r.time, now), who, typeof r.turns === 'number' ? r.turns + ' turns' : '', watch];
       }), 'no battles yet.');
   }
 
-  var leagues = document.getElementById('leagues');
-  var liveLeagues = LEAGUES.filter(function (l) {
-    return BOARDS.some(function (bot) { return hasLeague(bot, l.key); });
+  var clocks = document.getElementById('clocks');
+  var liveClocks = CLOCKS.filter(function (c) {
+    return BOARDS.some(function (bot) { return hasClock(bot, c.key); });
   });
-  leagues.hidden = liveLeagues.length < 2;
-  liveLeagues.forEach(function (l) {
+  clocks.hidden = liveClocks.length < 2;
+  liveClocks.forEach(function (c) {
     var button = document.createElement('button');
-    button.type = 'button'; button.setAttribute('role', 'tab'); button.textContent = l.label; button.dataset.league = l.key;
-    button.addEventListener('click', function () { league = l.key; renderBoard(); });
-    leagues.appendChild(button);
+    button.type = 'button'; button.setAttribute('role', 'tab'); button.textContent = c.label; button.dataset.clock = c.key;
+    button.addEventListener('click', function () { clock = c.key; renderBoard(); });
+    clocks.appendChild(button);
   });
 
   var tabs = document.getElementById('tabs');
@@ -593,9 +688,9 @@
     button.type = 'button'; button.setAttribute('role', 'tab'); button.textContent = bot.name;
     button.addEventListener('click', function () {
       selected = bot.name;
-      // An agent's main board is the league of its first format; a bot with no copies in this league has its boards in another one
-      if (bot.main) league = bot.main;
-      else if (!hasLeague(bot, league)) league = LEAGUES.filter(function (l) { return hasLeague(bot, l.key); })[0].key;
+      // An agent's main board is the clock of its first format; a bot with no copies on this clock has its boards on another one
+      if (bot.main) clock = bot.main;
+      else if (!hasClock(bot, clock)) clock = CLOCKS.filter(function (c) { return hasClock(bot, c.key); })[0].key;
       renderBoard();
     });
     tabs.appendChild(button);
@@ -609,9 +704,9 @@
   }
   // One file per copy, joined before parsing, same rule as load_copy_results
   Promise.all([].concat.apply([], BOARDS.map(function (bot) {
-    return LEAGUES.map(function (l) {
-      return Promise.all(bot.copies[l.key].map(fetchText)).then(function (parts) {
-        return tagResults(parts, bot.name, l.key);
+    return CLOCKS.map(function (c) {
+      return Promise.all(bot.copies[c.key].map(fetchText)).then(function (parts) {
+        return tagResults(parts, bot.name, c.key);
       });
     });
   }))).then(function (perBoard) {

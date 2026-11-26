@@ -237,7 +237,7 @@ def test_the_roster_is_what_the_server_and_the_page_list():
         assert agent.secret_variable == secret_variable(agent.name) == "ARENA_SECRET_" + agent.name.upper()
         assert find_remote_agent(agent.name.lower()) is agent
         assert agent.formats[0] == "gen9randombattlelongtimer"
-        assert "main: 'long', league:" in html
+        assert "main: 'long', leagueName:" in html
     assert find_remote_agent("Mewtwo") is None
 
 

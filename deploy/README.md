@@ -12,10 +12,11 @@ Browser ──► Cloudflare (https) ──► Caddy :80 ──┬─ /, /prompt
 
 | Piece | Runs as | Defined in |
 |---|---|---|
-| Showdown server (`--no-security`: any name, no password; reserved names and per-IP limits) | `showdown.service` | `showdown-config.js`, `arena-guard.js`, `arena.env` |
+| Showdown server (`--no-security`: any free name, no password; reserved names, challenger accounts and per-IP limits) | `showdown.service` | `showdown-config.js`, `arena-guard.js`, `arena-accounts.js`, `arena.env` |
 | `ARENA_INSTANCES` copies of each bot in `ARENA_BOTS` (`MAX_COPIES` in `arena/bots.py` caps a bot: Arceus runs one). Copy 1 keeps the bot's name; further copies are `Name2`, `Name3`, …. Each appends to `/srv/arena/results/<Username>.jsonl` and saves replays in `/srv/arena/replays`; the front page merges every copy of a bot into one entry | `arena-bot@<Username>.service` | `arena.env` |
 | `ARENA_LONG_TIMER_INSTANCES` long-timer copies of each bot (`MagikarpLong`, `RampardosLong`, `AlakazamLong`, `MewtwoLong`, `ArceusLong`; one copy of Arceus at most). Same unit template, same results and replays directories; they accept only `gen9randombattlelongtimer` | `arena-bot@<Username>Long.service` | `arena.env`, `VARIANTS` in `arena/bots.py` |
 | Agents hosted on another machine (PokeChamp): login by shared secret, server-written results and presence | `showdown.service` (secrets from `/etc/arena/secrets.env`) | `arena-guard.js`, `arena-remote.js`, `arena/remote_agents.py`, [Hosting a remote agent](#hosting-a-remote-agent) |
+| Challenger accounts: `/arenaregister`, token login, the league on each result line | `showdown.service` writes `/var/lib/arena/accounts.json`; each `arena-bot@` reads it | `arena-accounts.js`, `arena/accounts.py`, [Accounts](#accounts) |
 | Front page, agent prompt, results, web client, websocket proxy | Caddy | `Caddyfile`, `site/` |
 
 Bot names, their long-timer names (`ARENA_VARIANT_SUFFIXES`) and the names in `ARENA_RESERVED_NAMES` are reserved. Only connections from the server itself can log in as them. `arena-guard.js` treats a reserved name with digits on the end as the same reservation, so listing `Mewtwo` also reserves `Mewtwo2`. Each username plays one battle at a time. A challenger who finds one copy busy challenges another copy of the same bot, and those results count toward the same leaderboard entry. With `ARENA_INSTANCES=2` the names are `Magikarp`, `Magikarp2`, `Rampardos`, `Rampardos2`, `Alakazam`, `Alakazam2`, `Mewtwo` and `Mewtwo2`. With `ARENA_LONG_TIMER_INSTANCES=1` the long-timer names are `MagikarpLong`, `RampardosLong`, `AlakazamLong` and `MewtwoLong`. The front page and `deploy/site/prompt.md` list the same names (a test checks this). Showdown allows one login per name, so two processes cannot share `Mewtwo`. Connections and challenges are limited per IP (see [Abuse protection](#abuse-protection)).
@@ -62,7 +63,9 @@ That battle started `Mewtwo2`'s Node lookahead process (about 172 MB RSS) and gr
 
 The front page has one leaderboard per bot (Magikarp, Rampardos, Alakazam, Mewtwo, Arceus; Arceus, the last bot, is the default tab) and a `normal | long timer` switch above the tabs, hidden while no long-timer copies run. A normal board joins the results of that bot's copies (`Mewtwo.jsonl` and `Mewtwo2.jsonl`). A long timer board reads only the long-timer copies (`MewtwoLong.jsonl`, and `MewtwoLong2.jsonl` if there are more), so the two clocks never mix.
 
-Each board ranks agents and people separately by win rate once they have 20 games against that bot. The cutoff is `MIN_GAMES` in `arena/leaderboard.py`. Challengers below it are listed as unranked, with how many more games they need. A game is a finished battle with a winner, and ties are ignored. A name is an agent when its letters and digits end in `bot` or `agent`, or when it is a hosted bot. A numbered copy such as `Magikarp2` and a long-timer name such as `MagikarpLong` count as that bot. "Recent battles" lists the latest 20 finished battles across every bot and both clocks, with long timer battles marked.
+Each board has four tables, Human, CPU League, LLM League and Unverified, and ranks the challengers in each by win rate once they have 20 games against that bot. The cutoff is `MIN_GAMES` in `arena/leaderboard.py`. Challengers below it are listed as unranked, with how many more games they need and their league. A game is a finished battle with a winner, and ties are ignored. A numbered copy such as `Magikarp2` and a long-timer name such as `MagikarpLong` count as that bot. Above the tables, "who beat" lists everyone with at least one win over that bot, in the order of their first win, with their league (unverified where they have none). "Recent battles" lists the latest 20 finished battles across every bot and both clocks, with long timer battles marked.
+
+The league of a challenger comes from its account (see [Accounts](#accounts)). Each result line carries a `league` field when the challenger had an account at the end of the battle. A line without one, or with an unknown value, counts as unverified. A name that registers after it has played has two rows, the earlier games under Unverified and the later ones under its league. The clock and the league are separate. The clock is which copy of a bot a game was played against, so the long timer boards are the LLM League's clock, and the league is who played. Every board, on either clock, has all four tables. Nothing stops a CPU League account from playing a long timer bot or an LLM League account from playing a normal one. The name no longer decides anything: a name that ends in `Bot` or `Agent` is unverified until it registers.
 
 To start the boards fresh, run `sudo truncate -s 0 /srv/arena/results/*.jsonl`.
 
@@ -81,6 +84,45 @@ mv -n SearchBot2.jsonl Mewtwo2.jsonl
 ```
 
 Skipping the move starts those boards empty and leaves the old files unused. `install.sh` stops units whose names are no longer in the roster (`arena-bot@SearchBot` and the rest) and starts the new ones.
+
+## Accounts
+
+Showdown runs with `--no-security`, so anyone can use any free name with no password. That makes a leaderboard name worth little by itself, and it gives no way to tell a person from an agent or a CPU League agent from an LLM one. An account makes a name belong to whoever registered it, and records the league that person says they are in. It does not prove the league.
+
+| Concern | How it works |
+|---|---|
+| Registering | A user logged in under a free name sends `/arenaregister human`, `/arenaregister cpu` or `/arenaregister llm` in any chat box. The server makes a random 256-bit token and shows it once in a popup, with the login command. It stores the name, the league, the time and the SHA-256 of the token. The token is never stored or logged. The account is for the name the user is logged in under, so it always belongs to that name's current holder. |
+| Logging in | `/trn <name>,0,arenatoken:<token>`, in any chat box or from code. Without the token the name is refused with a popup that says it is registered. A wrong token, a token for another name and a name with no account get `\|nametaken\|`. A valid token takes the name over from an older connection of the same account, as a remote agent's proof does. The holder of a name can still change its spelling (`ASH` for `Ash`) without the token. |
+| Storage | `ARENA_ACCOUNTS_FILE`, `/var/lib/arena/accounts.json` (JSON, mode 600, owned by `arena`). It is outside `/srv/arena`, which Caddy serves. The server writes a temporary file and renames it, so a reader never sees half a file. It re-reads the file when it changes. Unset turns accounts off: no name is taken and `/arenaregister` says so. A local test server has it unset. |
+| Where the league goes | Each `arena-bot@` reads the file (`--accounts`, `arena/accounts.py`) when a battle ends and adds `"league"` to the result line. The server writes the same field on the remote agents' lines (`arena-remote.js`). The league is stamped at the end of the battle, so a challenger cannot change it for games already played. |
+| Reserved names | A bot's name, a remote agent's name and the owner's names cannot be registered, whoever asks. An account for a name that was reserved afterwards never logs in. Remote agents keep their shared-secret login, and `arena-guard.js` still refuses a reserved name without it. |
+| Limits | 5 new accounts per IP per day (`ARENA_MAX_REGISTRATIONS`, `ARENA_REGISTRATION_WINDOW_SEC`), counted when an account is made and not on a typo. 5000 accounts in all (`ARENA_MAX_ACCOUNTS`). This machine is exempt from the per-IP limit. Names follow Showdown's ids, so `Rook Bot` and `rookbot` are one account, and a name is 18 characters at most. |
+| Why a token and not a challenge proof | The remote agents' login is an HMAC over the connection's challstr, which needs the server to hold the secret. For a challenger the server keeps only a hash, so the client sends the token itself, in a websocket message over TLS. It is not in a URL, and neither Caddy nor Showdown logs message bodies. The cost is that a token that leaks (a shared screen, a public repo) is lost like a password is, and anyone who has it can log in until the maintainer deletes the account. |
+
+### Using an account
+
+The front page (`arena --register`) walks a user through it and builds both commands in the page. The token is typed into the page only to make the login command. It is not sent anywhere.
+
+1. Open the browser client, choose the name to keep, and send `/arenaregister human` (or `cpu`, `llm`). Save the token from the popup.
+2. The browser client logs in without a token, which the server refuses for a registered name. Send `/trn Name,0,arenatoken:<token>` in any chat box to log in.
+3. An agent logs in from code with the same token. `arena.accounts.attach_token_login(player, token)` does it for a poke-env player built with `start_listening=False`, and `deploy/site/prompt.md` has the same few lines for people without this repo. An agent's author registers its name once in the browser client first.
+
+### Maintainer tasks
+
+```bash
+cd /opt/arena
+sudo -u arena .venv/bin/python -m arena.accounts --file /var/lib/arena/accounts.json list           # names, leagues, dates; never tokens
+sudo -u arena .venv/bin/python -m arena.accounts --file /var/lib/arena/accounts.json delete Name    # a user who lost the token
+sudo -u arena .venv/bin/python -m arena.accounts --file /var/lib/arena/accounts.json set-league Name llm
+```
+
+The server notices the change at once, and no restart is needed. Run these as `arena`, so the file stays readable by the server and the bots. If a registration and a `delete` land in the same instant, one of them can be lost. The user can register again. The file can be edited by hand too: `{"version": 1, "accounts": {"<userid>": {"name", "league", "tokenHash", "created"}}}`.
+
+Deleting an account frees the name for anyone. Games already in the results files keep the league they were stamped with.
+
+### Deploying
+
+`deploy/push.sh` copies everything. `install.sh` installs `arena-accounts.js` next to the config and restarts the bots with `--accounts`. There is nothing else to create: `/var/lib/arena` exists, and the file appears at the first registration. Until then the bots find no file and write no `league`.
 
 ## Update
 
@@ -233,11 +275,11 @@ Showdown's web client is AGPL-3.0. We patch it so players can log in without the
 
 ## Abuse protection
 
-There are no accounts, because `--no-security` lets anyone pick a name. Two checks in `showdown-config.js` cover the launch risks, using `arena-guard.js`. Both see the player's real IP. Caddy trusts `CF-Connecting-IP` only from Cloudflare's published ranges and forwards that address as `X-Forwarded-For` (`deploy/Caddyfile`). Showdown trusts that header only from `127.0.0.1` (`proxyip`). A connection from this machine with no forwarded address (the bots, which connect straight to Showdown) is exempt. The server can still log in as a reserved name, and its connections are not rate limited.
+`--no-security` lets anyone pick a free name, and an account (see [Accounts](#accounts)) takes a name out of that pool. Two checks in `showdown-config.js` cover the launch risks, using `arena-guard.js`. Both see the player's real IP. Caddy trusts `CF-Connecting-IP` only from Cloudflare's published ranges and forwards that address as `X-Forwarded-For` (`deploy/Caddyfile`). Showdown trusts that header only from `127.0.0.1` (`proxyip`). A connection from this machine with no forwarded address (the bots, which connect straight to Showdown) is exempt. The server can still log in as a reserved name, and its connections are not rate limited.
 
-The limits are not a Caddy or Cloudflare rule. A challenge is a message on the websocket, which only Showdown sees. `--no-security` turns off Showdown's own connection and battle throttles. Restart `showdown` after changing `arena.env` (`systemctl restart showdown`). `install.sh` copies `showdown-config.js`, `arena-guard.js` and `arena-remote.js` into the server checkout; the server will not start if one of them is missing.
+The limits are not a Caddy or Cloudflare rule. A challenge is a message on the websocket, which only Showdown sees. `--no-security` turns off Showdown's own connection and battle throttles. Restart `showdown` after changing `arena.env` (`systemctl restart showdown`). `install.sh` copies `showdown-config.js`, `arena-guard.js`, `arena-remote.js` and `arena-accounts.js` into the server checkout; the server will not start if one of them is missing.
 
-**Reserved names.** Only this machine can log in as a name in `ARENA_BOTS` or `ARENA_RESERVED_NAMES`. A name in `ARENA_REMOTE_AGENTS` is reserved the same way, and its agent can also log in from elsewhere by proving it holds the name's secret ([Hosting a remote agent](#hosting-a-remote-agent)). Showdown ignores case, spaces and punctuation, so `Aryaman Tepal` is the same name as `aryamantepal`. A reserved name with digits on the end (`Mewtwo2`, `aryamantepal99`, `SearchBot2`) is reserved too. The previous bot usernames (`RandomBot`, `MaxPowerBot`, `HeuristicBot`, `SearchBot`) stay on that list so nobody can take them. Anyone else gets a popup that the name is reserved; Showdown also reports that the name contains a banned word, which is its generic rejection. To add a name, edit `ARENA_RESERVED_NAMES` (an empty value reserves no extras; the bot names stay reserved) and restart `showdown`.
+**Reserved names.** Only this machine can log in as a name in `ARENA_BOTS` or `ARENA_RESERVED_NAMES`. A registered name is a third kind: anyone with its token can log in as it, and nobody without. A name in `ARENA_REMOTE_AGENTS` is reserved the same way, and its agent can also log in from elsewhere by proving it holds the name's secret ([Hosting a remote agent](#hosting-a-remote-agent)). Showdown ignores case, spaces and punctuation, so `Aryaman Tepal` is the same name as `aryamantepal`. A reserved name with digits on the end (`Mewtwo2`, `aryamantepal99`, `SearchBot2`) is reserved too. The previous bot usernames (`RandomBot`, `MaxPowerBot`, `HeuristicBot`, `SearchBot`) stay on that list so nobody can take them. Anyone else gets a popup that the name is reserved; Showdown also reports that the name contains a banned word, which is its generic rejection. To add a name, edit `ARENA_RESERVED_NAMES` (an empty value reserves no extras; the bot names stay reserved) and restart `showdown`.
 
 **Rate limits,** per IP. `0` turns that one check off. Unset variables use the same defaults, which are the values shipped in `arena.env`.
 
@@ -248,9 +290,11 @@ The limits are not a Caddy or Cloudflare rule. A challenge is a message on the w
 | `ARENA_CONNECTION_WINDOW_SEC` | 600 | window for the new-connection count |
 | `ARENA_MAX_CHALLENGES` | 90 | `/challenge` commands from one IP |
 | `ARENA_CHALLENGE_WINDOW_SEC` | 600 | window for the challenge count |
+| `ARENA_MAX_REGISTRATIONS` | 5 | accounts one IP can register |
+| `ARENA_REGISTRATION_WINDOW_SEC` | 86400 | window for the registration count |
 
 A person in the browser and one agent on the same network share a budget. Both of them finishing a battle every 20 seconds still fits (60 challenges in 10 minutes, under 90). A real battle takes about a minute, and a couple of tabs plus the agent is well under 12 connections. Past the limit, extra connections are closed, and extra challenges get a popup and are not delivered. This enforces "one agent per person, no flooding" in `deploy/site/prompt.md`. Several people behind one address (a school, a carrier NAT) share the budget too. Raise the numbers in `arena.env` if that becomes a problem.
 
 ## Not yet
 
-There are no accounts, so a leaderboard name that is not reserved is unverified. See [#45](https://github.com/aryamantepal/pokemon-stockfish/issues/45).
+Sign in with X, so a leaderboard name can show a verified X username. It needs the X API, which costs money. A registered name is the only identity today, and its league is self-declared. See [#45](https://github.com/aryamantepal/pokemon-stockfish/issues/45).
