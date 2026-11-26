@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import copy
 import random
 from dataclasses import dataclass
 from typing import Optional
@@ -10,7 +9,7 @@ from typing import Optional
 from pkmn_engine.action import Action
 from pkmn_engine.damage_calc import CRIT_CHANCE, calculate_damage, effective_speed
 from pkmn_engine.data.type_chart import get_type_multiplier
-from pkmn_engine.state import BattleState, MoveInfo, PokemonState
+from pkmn_engine.state import BattleState, MoveInfo, PokemonState, clone_state
 
 STRUGGLE = MoveInfo(id="struggle", name="Struggle", type="normal", base_power=50, accuracy=1.0, category="physical")
 
@@ -132,8 +131,8 @@ class DeterministicEngine:
 
     def step(self, s1: BattleState, s2: BattleState, action1: Action, action2: Action) -> StepResult:
         """Executes a single simultaneous turn. Does not mutate s1 or s2; returns new copies."""
-        st1 = copy.deepcopy(s1)
-        st2 = copy.deepcopy(s2)
+        st1 = clone_state(s1)
+        st2 = clone_state(s2)
         st1.turn_number = st2.turn_number = max(st1.turn_number, st2.turn_number) + 1
 
         for st, act in ((st1, action1), (st2, action2)):

@@ -267,3 +267,44 @@ def _pokemon_from_poke_env(p: Any, own: bool) -> PokemonState:
         active_turns=getattr(p, "_active_turns", 0),  # poke-env only exposes first_turn, which can't tell turn 2 from 9; 0 if a version drops it
         protect_counter=p.protect_counter,
     )
+
+
+def clone_state(state: BattleState) -> BattleState:
+    """A copy of ``state`` equal to ``copy.deepcopy(state)``, about an order of magnitude faster.
+
+    The simulators copy the position once per simulated turn, and ``deepcopy``'s generic walk was most of a
+    search's time. This copies each mutable part (teams, moves, stats, boosts, field conditions, the
+    available-actions list) and shares the immutable ones (strings, tuples, frozen ``Action``s). Aliasing
+    inside the state is kept: ``active_pokemon`` is still one of ``team``, and ``opponent_active`` is still the
+    same object as its entry in ``opponent_revealed_team``."""
+    memo: Dict[int, PokemonState] = {}
+
+    def move(m: MoveInfo) -> MoveInfo:
+        c = object.__new__(MoveInfo)
+        c.__dict__.update(m.__dict__)
+        return c
+
+    def mon(p: Optional[PokemonState]) -> Optional[PokemonState]:
+        if p is None:
+            return None
+        c = memo.get(id(p))
+        if c is None:
+            c = object.__new__(PokemonState)
+            c.__dict__.update(p.__dict__)
+            c.stats = dict(p.stats)
+            c.boosts = dict(p.boosts)
+            c.moves = [move(m) for m in p.moves]
+            memo[id(p)] = c
+        return c
+
+    c = object.__new__(BattleState)
+    c.__dict__.update(state.__dict__)
+    c.team = [mon(p) for p in state.team]
+    c.active_pokemon = mon(state.active_pokemon)
+    c.opponent_revealed_team = [mon(p) for p in state.opponent_revealed_team]
+    c.opponent_active = mon(state.opponent_active)
+    f = state.field
+    c.field = BattleField(f.weather, f.terrain, dict(f.side_conditions), dict(f.opponent_side_conditions))
+    if state.available_actions is not None:
+        c.available_actions = list(state.available_actions)
+    return c
