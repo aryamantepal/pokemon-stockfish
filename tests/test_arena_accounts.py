@@ -145,7 +145,7 @@ def test_python_and_node_agree_on_the_leagues_and_the_prefix():
     assert json.loads(run_node(script)) == {"leagues": list(LEAGUES), "prefix": TOKEN_PREFIX, "version": STORE_VERSION}
 
 
-def test_token_login_sends_the_token_in_trn():
+def test_token_login_sends_the_token_in_trn(monkeypatch):
     sent = []
 
     class Client:
@@ -159,9 +159,12 @@ def test_token_login_sends_the_token_in_trn():
             sent.append("listening")
 
     client = Client()
+    started = []
+    monkeypatch.setattr(asyncio, "run_coroutine_threadsafe", lambda coro, loop: (started.append(loop), coro.close()))
     attach_token_login(SimpleNamespace(ps_client=client), "secret-token")
     asyncio.run(client.log_in(["", "challstr", "4", "abc"]))
-    assert sent == ["/trn RookBot,0,arenatoken:secret-token"]  # listening runs on the client's own loop
+    assert sent == ["/trn RookBot,0,arenatoken:secret-token"]
+    assert started == [client.loop]  # listening starts on the client's own loop, after the login is set
     client.loop.close()
 
 
