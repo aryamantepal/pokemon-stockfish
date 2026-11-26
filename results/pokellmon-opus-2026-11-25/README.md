@@ -12,7 +12,7 @@ Settings that differ from the DeepSeek smoke test (`../pokellmon-deepseek-2026-1
 | main (`battles.jsonl`) | 5 | 4 | | $6.69 |
 | **both** | **6** | **4 (67%)** | 30–90% | **$8.21** |
 
-- **Cost:** $1.37 a battle on average ($0.69 to $1.96), about 27 calls a battle, about 15k tokens a call. That is about 7× the DeepSeek smoke test's $0.19 a battle.
+- **Cost:** $1.37 a battle on average ($0.69 to $1.96), about 25 calls a battle, about 13k input tokens a call. That is about 7× the DeepSeek smoke test's $0.19 a battle.
 - **Speed:** 2.0–3.9 s mean decision, 9.7 s at most. No timeouts, random moves, exceptions or LLM fallbacks.
 - **Immunities:** Opus never attacked into an immunity (0 `-immune` lines on its opponent). The DeepSeek run did twice in 2 battles.
 - **Six battles can't measure a win rate.** For comparison, Alakazam's mean win rate across the reference pool is 69%, and SearchBot beats it about 78% of the time.

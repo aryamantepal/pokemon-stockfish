@@ -50,9 +50,14 @@ Start the local Showdown server first as described in the main README; the
 long-timer format must be installed on that server. For cloud models, set the
 provider's API-key environment variable and select a model supported by
 `arena.llm.PRICES`. Obtain maintainer approval before each paid testing run, per
-AGENTS.md. Initial development used offline tests; the explicitly approved
-2026-11-24 live smoke test is recorded in
-[the test report](../../results/pokellmon-deepseek-2026-11-24/README.md).
+AGENTS.md. Initial development used offline tests. Two paid runs exist: the
+explicitly approved 2026-11-24 DeepSeek smoke test, 2 battles
+([the test report](../../results/pokellmon-deepseek-2026-11-24/README.md)), and
+the 2026-11-25 Claude Opus 5.5 run, 6 battles
+([report](../../results/pokellmon-opus-2026-11-25/README.md)). Opus 5.5 always
+thinks and rejects `temperature`, so that run set the agent's
+`votes` to 1, `max_tokens` to 1024 and `extra` (low effort, a JSON schema).
+The defaults above (3 votes, 80 tokens) are unchanged.
 Budget caps are checked before each call; the final call can cross a cap.
 
 Calls are sequential, at most 60 seconds each, with retries disabled and a

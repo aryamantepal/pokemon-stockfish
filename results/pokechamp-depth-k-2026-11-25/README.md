@@ -14,7 +14,7 @@
 - **Exclusions:** none. There were no timeouts, random moves, exceptions or unplayed battles.
 - **Mewtwo's fast-sim fallback ("too slow"):** 0 decisions against k = 2, 25 against k = 3, 1 against k = 4. 25 decisions over 200 battles is about 1 in 240 of Mewtwo's moves.
 
-What this says: keep k = 2. Stage 2 (depth 3 against depth 2 with k = 2) runs from the `pokechamp-depth3` branch.
+What this says: keep k = 2. Stage 2 (depth 3 against depth 2 with k = 2) ran from the `pokechamp-depth3` branch, whose search is now in `agents/pokechamp/search.py` (#137).
 
 `run.sh <name> <depth> <topk> <matches> [env...]` plays one config. `stage1.sh` started all three runs.
 

@@ -57,12 +57,14 @@ projects. No pret code is included.
 | [poke-env](https://github.com/hsahovic/poke-env) | Python dependency (`requirements.txt`) | MIT |
 | [NumPy](https://github.com/numpy/numpy) | Python dependency | BSD-3-Clause |
 | [tabulate](https://github.com/astanin/python-tabulate) | Python dependency | MIT |
+| [anthropic](https://github.com/anthropics/anthropic-sdk-python) | Python dependency (`requirements.txt`), used by `arena/llm.py` for the `anthropic` provider | MIT |
 | [pytest](https://github.com/pytest-dev/pytest) | Test dependency | MIT |
 
 The patched Showdown client is built locally and is not redistributed by this
 repository; `setup_showdown_client.sh serve` binds it to `127.0.0.1` only. If you
 expose a modified client to other people over a network, the AGPL-3.0 requires you
-to offer them its source code.
+to offer them its source code. The hosted Arena does expose it, so the patched client's
+source is published (see "Web client licence" in [`deploy/README.md`](deploy/README.md)).
 
 ## Trademarks and copyright
 

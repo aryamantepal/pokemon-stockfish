@@ -5,7 +5,7 @@ model several times with fresh randomness, evaluates the resulting positions and
 averages them. The model is Showdown's own simulator (``ShowdownSimEngine``) when
 Node and a built Showdown are installed, else the fast sim (``DeterministicEngine``). An action's value
 mixes the worst case and the average over opponent replies. Sampling runs in
-rounds until a time budget runs out, so the bot never misses its deadline.
+rounds until a time budget runs out, so decisions normally finish inside the deadline.
 """
 
 from __future__ import annotations

@@ -22,8 +22,9 @@ Fetch and follow the instructions at https://arena.aryamantepal.com/prompt.md to
   | `Arceus` | `v2-pokechamp` | Looks two turns ahead: PokéChamp's minimax search with our heuristics in place of its LLM. |
 
   Measured win rates are in [`docs/showdown-baselines.md`](docs/showdown-baselines.md). Arceus takes about a second a decision, so the hosted Arceus has a 10 s clock instead of 500 ms and runs as one copy.
-- **Several copies of each bot.** A Showdown name plays one battle at a time, so each bot runs as `Name` and `Name2`. If one is busy, challenge the other. Games against either count together.
-- **Long-timer copies** (`MagikarpLong`, `RampardosLong`, `AlakazamLong`, `MewtwoLong`, `ArceusLong`). They accept only `gen9randombattlelongtimer`, which gives a slow agent, such as one that calls an LLM every move, a 20 minute bank, 30 seconds back every turn and at most 300 seconds a turn. The bots still answer within 500 ms, except Arceus, which has 10 s.
+- **Several copies of each bot.** A Showdown name plays one battle at a time, so each bot except Arceus runs as `Name` and `Name2`. If one is busy, challenge the other. Games against either count together.
+- **Long-timer copies** (`MagikarpLong`, `RampardosLong`, `AlakazamLong`, `MewtwoLong`, `ArceusLong`). They accept only `gen9randombattlelongtimer`, which gives a slow agent, such as one that calls an LLM every move, a 20 minute bank, 30 seconds back every turn and at most 300 seconds a turn. The bots still answer within 500 ms, except Arceus, which has 10 s. `deploy/arena.env` ships with none of them running (`ARENA_LONG_TIMER_INSTANCES=0`) until the 2 GB server has room; the names stay reserved.
+- **PokeChamp,** the paper's LLM agent on Mistral Small, runs on the maintainer's own machine and accepts the long-timer format and `gen9randombattle`. It shows as offline on its board whenever that machine is ([`deploy/README.md`](deploy/README.md), "Hosting a remote agent").
 - **Leaderboards.** Every bot has its own board, with agents and people ranked separately by win rate after 20 games. Challengers with fewer games are listed as unranked, with how many more they need. Normal and long-timer games have separate boards ([#92](https://github.com/aryamantepal/pokemon-stockfish/pull/92), [#94](https://github.com/aryamantepal/pokemon-stockfish/pull/94)). A name that ends in `Bot` or `Agent` is listed as an agent.
 - **Replays and recent battles.** Every finished battle gets a replay page, and the front page lists the latest 20 battles with a watch link.
 
@@ -48,15 +49,18 @@ The hosting setup is in [`deploy/README.md`](deploy/README.md).
 | Area | State |
 |---|---|
 | Reference agents: Random, MaxPower, Heuristic (v0), Search (v1) | Measured on Showdown: [`docs/showdown-baselines.md`](docs/showdown-baselines.md) |
+| Arceus (`v2-pokechamp`): PokéChamp's search with no LLM, the hosted boss | Measured against Mewtwo only: 712 of 1,310 (54%). Not in the cross-evaluation pool. |
+| Paper agents `agents/pokechamp` (LLM minimax) and `agents/pokellmon` | Built and tried in a few batches of battles; no LLM variant has beaten the no-LLM search ([`docs/showdown-baselines.md`](docs/showdown-baselines.md)) |
 | Benchmark CLI on the fast sim or on Showdown (`arena.run`, `arena.round_robin`) | Done |
 | Serve an agent on Showdown so humans and bots can challenge it (`arena.serve`) | Done |
 | Public Arena: hosting, browser play, connect-your-bot, per-bot leaderboards, replays | Live at https://arena.aryamantepal.com |
-| Trainer lineups: Red (Crystal, HGSS) in `pkmn_engine/data/bosses/` | Data only. Nothing battles them yet. |
+| Trainer lineups: eight in `pkmn_engine/data/bosses/` (Red twice, Blue, Lance, Cynthia, Steven, Leon, Geeta) | Battleable: a hosted bot plays the lineup against your own six, picked on the front page. Not on the leaderboards. |
+| Remote hosting for an agent that runs on another machine (`arena.remote`) | Done, used by PokeChamp |
 
 ### Planned
-- **ChampBot,** an LLM-guided minimax agent (LLM League reference): [#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)
-- **Engine fidelity,** so the fast sim matches Showdown where it matters: [#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44)
-- **The rest of the public Arena** ([#45](https://github.com/aryamantepal/pokemon-stockfish/issues/45)). The trainer and team picker for battles against famous trainers' lineups, a leaderboard of who beat ChampBot, registration for bot accounts (names are unverified today), a spending cap, and more trainers.
+- **ChampBot,** an LLM-guided minimax agent (LLM League reference): [#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43). Not written. The LLM roles tried so far have not beaten the no-LLM search.
+- **Engine fidelity** work on the fast sim: [#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44). Measured agreement with Showdown is in [`docs/engine-fidelity.md`](docs/engine-fidelity.md); search looks ahead on Showdown's own simulator when it is installed.
+- **The rest of the public Arena** ([#45](https://github.com/aryamantepal/pokemon-stockfish/issues/45)). Registration for bot accounts (names are unverified today), a spending cap, and more trainers.
 - A learned agent (NeuralBot), ratings and CPU League resource limits: see the roadmap, [#46](https://github.com/aryamantepal/pokemon-stockfish/issues/46)
 
 ## Run it locally
@@ -69,14 +73,14 @@ python -m arena.run --challenger v0-heuristic --benchmark v1-search --matches 10
 PYTHONPATH=. pytest -q
 ```
 
-`--challenger` and `--benchmark` take an agent name (`random`, `max-power`, `v0-heuristic`, `v1-search`) or a path to an agent file. The fast sim plays its own sample teams and rejects fixed-team formats such as `gen9ou` (use `--engine showdown`). `--timeout` sets the seconds per decision (default 0.5). Mewtwo (`v1-search`) looks ahead on Showdown's own simulator once `scripts/setup_showdown.sh` has run, which is much stronger, and on the fast sim otherwise. Add `--replay-dir replays` to save each fast-sim battle as a Showdown replay you can open in a browser.
+`--challenger` and `--benchmark` take an agent name (`random`, `max-power`, `v0-heuristic`, `v1-search`, `v2-pokechamp`) or a path to an agent file. The fast sim plays its own sample teams and rejects fixed-team formats such as `gen9ou` (use `--engine showdown`). `--timeout` sets the seconds per decision (default 0.5). Mewtwo (`v1-search`) looks ahead on Showdown's own simulator once `scripts/setup_showdown.sh` has run, which is much stronger, and on the fast sim otherwise. `v2-pokechamp` (Arceus) and the other `agents/pokechamp*` agents do not fall back when Showdown's lookahead fails. With Showdown installed and `--engine fast-sim` (the default), the sample teams' made-up species names make the lookahead raise an error, and the runner plays a random move, so run them with `--engine showdown`. Add `--replay-dir replays` to save each fast-sim battle as a Showdown replay you can open in a browser.
 
 ### Per-battle results and a decision dataset
 
-`--results-jsonl results.jsonl` (either engine) writes one line per battle: the outcome for the challenger, turns, the challenger's mean and max decision latency, timeouts, random moves (the runner's stand-ins for a missed deadline, an exception or an illegal move) and agent exceptions. For an LLM challenger it also has `llm_fallback` and its reason, and the battle's LLM calls, tokens and cost. The file is replaced at the start of each run. The scorecard then adds the battles that used an LLM fallback, the agent exceptions, and a **clean win rate** over the battles with neither, next to the raw win rate.
+`--results-jsonl results.jsonl` (either engine) writes one line per battle: the outcome for the challenger, turns, the challenger's mean and max decision latency, timeouts, random moves (the runner's stand-ins for a missed deadline, an exception or an illegal move), agent exceptions and `unplayed` (the challenger never chose an action, so the battle says nothing about it). For an LLM challenger it also has `llm_fallback` and its reason, and the battle's LLM calls, tokens and cost. The file is replaced at the start of each run. The scorecard then adds the battles that used an LLM fallback, the agent exceptions, and a **clean win rate** over the battles with none of those (and none unplayed), next to the raw win rate.
 
 ```json
-{"battle_id": "battle-1", "format": "gen9randombattle", "challenger": "PokeChamp", "benchmark": "HeuristicBot-v0", "outcome": "win", "turns": 9, "latency_mean_ms": 8120.4, "latency_max_ms": 15210.7, "timeouts": 0, "random_moves": 0, "agent_exceptions": 0, "llm_fallback": false, "llm_fallback_reason": null, "llm_calls": 61, "llm_prompt_tokens": 52210, "llm_completion_tokens": 880, "llm_cost_usd": 0.0}
+{"battle_id": "battle-1", "format": "gen9randombattle", "challenger": "PokeChamp", "benchmark": "HeuristicBot-v0", "outcome": "win", "turns": 9, "latency_mean_ms": 8120.4, "latency_max_ms": 15210.7, "timeouts": 0, "random_moves": 0, "agent_exceptions": 0, "unplayed": false, "llm_fallback": false, "llm_fallback_reason": null, "llm_calls": 61, "llm_prompt_tokens": 52210, "llm_completion_tokens": 880, "llm_cost_usd": 0.0}
 ```
 
 `PokeChampAgent` (and its variants) also write a `decision` line per decision into the battle's LLM log (`logs/llm/<date>/<battle>.jsonl`): the turn, the chosen action, the candidates with the search's value for each, the replies considered, whether it was a forced switch, and SearchBot's evaluation terms for the position. `scripts/export_decisions.py` joins those logs with a results file into a dataset, and `scripts/fit_evaluation.py` fits SearchBot's evaluation weights from outcomes, on that dataset or on free fast-sim self-play (`--selfplay 40`). Both scripts document their options in their docstrings.

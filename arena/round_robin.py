@@ -84,7 +84,7 @@ def main(argv: Optional[List[str]] = None) -> None:
     parser.add_argument("--team", default=None, help="Team file for both sides (fixed-team formats).")
     parser.add_argument("--server", default="localhost:8000", help="Showdown host:port. Default: localhost:8000.")
     parser.add_argument("--timeout", type=float, default=0.5,
-                        help="Seconds per decision: 0.5 for the CPU League (default), 60 for the LLM League.")
+                        help="Seconds per decision: 0.5 for the CPU League (default); the LLM League allows up to 300.")
     parser.add_argument("--out", default=None, help="Also write the Markdown results to this file.")
     args = parser.parse_args(argv)
 

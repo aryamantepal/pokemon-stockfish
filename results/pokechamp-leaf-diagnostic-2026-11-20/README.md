@@ -1,6 +1,6 @@
 # PokeChamp leaf scorer: offline diagnostic (2026-11-20)
 
-Why does PokeChamp with the LLM as leaf scorer (`agents/pokechamp_ablation`, `POKECHAMP_LLM_ROLE=leaf`, 8 sims per pair, lambda 1.0) win 0 of 15 against Mewtwo, when the same search with SearchBot's `evaluate_state` (`agents/pokechamp_nollm`) wins 57 of 100? This folder measures the scorer on recorded positions without playing battles against paid models. Nothing here has called a paid model. Explanations below are hypotheses unless a number backs them.
+Why does PokeChamp with the LLM as leaf scorer (`agents/pokechamp_ablation`, `POKECHAMP_LLM_ROLE=leaf`, 8 sims per pair, lambda 1.0) win 0 of 15 against Mewtwo, when the same search with SearchBot's `evaluate_state` (`agents/pokechamp_nollm`) wins 57 of 100? This folder measures the scorer on recorded positions without playing battles against paid models. Steps 1 to 4 and 6 call no model; step 5 and the sections after it record the paid scoring runs ($1.59 plus $2.56 for Opus). Explanations below are hypotheses unless a number backs them.
 
 Run everything from the repo root with `PYTHONPATH=$PWD LANGFUSE_HOST=`.
 
@@ -95,7 +95,7 @@ DeepSeek prices are off-peak, cache-miss. Peak hours (01:00 to 04:00 and 06:00 t
 
 ### 6. Analysis (`analyze.py`)
 
-Writes `analysis.md` and `analysis_scatter.png`. Today it fills the heuristic row only. After `score_models.py` runs, rerunning it adds a row per `scores-*.jsonl` with: Spearman vs the heuristic and vs ground truth, whether the scorer's best pair per decision matches the heuristic's and the ground truth's (with the chance rate), mean SD over the 3 repeats of a single, SD across the 8 sims of a pair next to the ground truth's, parse failures and errors, and a score histogram. It also prints the Spearman matrix between all scorers and the ground truth. The question it is built to answer is whether model scores track the ground truth and each other, not which scorer scores highest.
+Writes `analysis.md` and `analysis_scatter.png`. It first filled the heuristic row only. Rerunning it after `score_models.py` adds a row per `scores-*.jsonl` with: Spearman vs the heuristic and vs ground truth, whether the scorer's best pair per decision matches the heuristic's and the ground truth's (with the chance rate), mean SD over the 3 repeats of a single, SD across the 8 sims of a pair next to the ground truth's, parse failures and errors, and a score histogram. It also prints the Spearman matrix between all scorers and the ground truth. The question it is built to answer is whether model scores track the ground truth and each other, not which scorer scores highest.
 
 ## Results of the paid run (2026-11-21)
 
@@ -120,7 +120,7 @@ What was measured:
 - **Within one pair, no model tracks the 8 sims.** Correlation with the truth is -0.07 to -0.01, against 0.30 for the heuristic. Each model's spread over the 8 sims is about the size of its spread when the same position is asked 3 times. So the differences it reports between sims look like repeat noise.
 - **One DeepSeek call varies by 8 to 11 points on the same position.** That is larger than the median 2.9-point gap between the best and second-best pair.
 
-Hypothesis, not tested in battles: with one leaf per pair, each pair's value is one noisy draw, and minimax takes the minimum over the replies. Noise of 8 to 11 points against gaps of about 3 would then pick pairs nearly at random, which would fit 0/15 and 1/8. The heuristic is deterministic and follows within-pair differences. It ranks positions across battles worse than the models do, yet it wins 57%. That fits search needing consistent small comparisons more than a good absolute estimate. Sonnet has the lowest repeat noise (2.8). It would be the one model worth a battle test, at about $1.27 a battle.
+Hypothesis, not tested in battles: with one leaf per pair, each pair's value is one noisy draw, and minimax takes the minimum over the replies. Noise of 8 to 11 points against gaps of about 3 would then pick pairs nearly at random, which would fit 0/15 and 1/8. The heuristic is deterministic and follows within-pair differences. It ranks positions across battles worse than the models do, yet it wins 57%. That fits search needing consistent small comparisons more than a good absolute estimate. Sonnet had the lowest repeat noise (2.8) when this was written; Opus later measured 2.2 (see below). Sonnet would have been the one model worth a battle test, at about $1.27 a battle.
 
 Run notes:
 - Sonnet 5.5 ignored "Reply only with the number". Its one test reply, `sonnet-prose-reply.jsonl`, was 256 tokens of prose, and the parser read its first number as 6. It was scored with a JSON schema of one integer (`output_config`, in `run_paid.sh`), which adds about 185 input tokens a call. The other models got the plain prompt.
