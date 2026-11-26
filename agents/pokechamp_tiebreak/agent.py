@@ -23,6 +23,7 @@ Settings (environment):
   POKECHAMP_EXTRA_BODY                   JSON merged into each request; for Haiku the default turns thinking off
   POKECHAMP_TIE_MARGIN / _MAX / _CALLS   default ``DEFAULT_MARGIN`` / 3 / 2
   POKECHAMP_TIE_DEADLINE                 seconds for all of a decision's tiebreak calls (default 15)
+  POKECHAMP_TIE_MAX_TOKENS               per call (default 32); a model that always thinks needs more
   POKECHAMP_RUN_TAG                      names the budget file, so concurrent runs don't share one
 Every searched decision appends a line to ``<ARENA_LLM_LOG_DIR>/tiebreak-decisions.jsonl``, and each battle's
 result line carries the ``tb_*`` counts.
@@ -144,6 +145,7 @@ class PokeChampTiebreak(PokeChampAgent):
         self.margin = float(os.environ.get("POKECHAMP_TIE_MARGIN", "").strip() or DEFAULT_MARGIN)
         self.tie_max = int(os.environ.get("POKECHAMP_TIE_MAX", "").strip() or 3)
         self.tie_calls = max(1, int(os.environ.get("POKECHAMP_TIE_CALLS", "").strip() or 2))
+        self.max_tokens = int(os.environ.get("POKECHAMP_TIE_MAX_TOKENS", "").strip() or MAX_TOKENS)
         self.tie_deadline = float(os.environ.get("POKECHAMP_TIE_DEADLINE", "").strip() or TIE_DEADLINE)
         self._stats: Dict[str, Counter] = defaultdict(Counter)
         self._log_lock = threading.Lock()
@@ -227,7 +229,7 @@ class PokeChampTiebreak(PokeChampAgent):
 
         def ask(job):
             row, messages = job
-            reply = self.llm.chat(messages, max_tokens=MAX_TOKENS,
+            reply = self.llm.chat(messages, max_tokens=self.max_tokens,
                                   meta={"role": "tiebreak", "turn": state.turn_number, "candidate": row["action"]}, **self.extra)
             return parse_llm_score(reply.text)
 

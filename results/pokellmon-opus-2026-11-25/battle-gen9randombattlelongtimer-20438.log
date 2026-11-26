@@ -1,0 +1,225 @@
+|init|battle
+|title|PokeLLMond4f50 vs. HeuristicBotd4f51
+|j|☆PokeLLMond4f50
+|j|☆HeuristicBotd4f51
+|gametype|singles
+|player|p1|PokeLLMond4f50|1|
+|player|p2|HeuristicBotd4f51|101|
+|gen|9
+|tier|[Gen 9] Random Battle (Long Timer)
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Gumshoos|Gumshoos, L95, F|321/321
+|switch|p2a: Electivire|Electivire, L84, F|100/100
+|turn|1
+|
+|move|p2a: Electivire|Supercell Slam|p1a: Gumshoos
+|-damage|p1a: Gumshoos|110/321
+|-damage|p2a: Electivire|91/100|[from] item: Life Orb
+|move|p1a: Gumshoos|Earthquake|p2a: Electivire
+|-supereffective|p2a: Electivire
+|-damage|p2a: Electivire|0 fnt
+|faint|p2a: Electivire
+|
+|upkeep
+|
+|switch|p2a: Iron Crown|Iron Crown, L78|100/100
+|turn|2
+|
+|-terastallize|p2a: Iron Crown|Fighting
+|move|p2a: Iron Crown|Focus Blast|p1a: Gumshoos
+|-supereffective|p1a: Gumshoos
+|-damage|p1a: Gumshoos|0 fnt
+|faint|p1a: Gumshoos
+|
+|upkeep
+|
+|switch|p1a: Necrozma|Necrozma, L80|286/286
+|turn|3
+|
+|move|p2a: Iron Crown|Calm Mind|p2a: Iron Crown
+|-boost|p2a: Iron Crown|spa|1
+|-boost|p2a: Iron Crown|spd|1
+|move|p1a: Necrozma|Photon Geyser|p2a: Iron Crown
+|-supereffective|p2a: Iron Crown
+|-damage|p2a: Iron Crown|47/100
+|
+|-heal|p2a: Iron Crown|53/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|-terastallize|p1a: Necrozma|Steel
+|move|p2a: Iron Crown|Focus Blast|p1a: Necrozma
+|-supereffective|p1a: Necrozma
+|-crit|p1a: Necrozma
+|-damage|p1a: Necrozma|0 fnt
+|faint|p1a: Necrozma
+|
+|-heal|p2a: Iron Crown|59/100|[from] item: Leftovers
+|upkeep
+|
+|switch|p1a: Ludicolo|Ludicolo, L90, M|290/290
+|turn|5
+|
+|move|p2a: Iron Crown|Focus Blast|p1a: Ludicolo|[miss]
+|-miss|p2a: Iron Crown|p1a: Ludicolo
+|move|p1a: Ludicolo|Leaf Storm|p2a: Iron Crown
+|-damage|p2a: Iron Crown|5/100
+|-unboost|p1a: Ludicolo|spa|2
+|
+|-heal|p2a: Iron Crown|11/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|move|p2a: Iron Crown|Focus Blast|p1a: Ludicolo|[miss]
+|-miss|p2a: Iron Crown|p1a: Ludicolo
+|move|p1a: Ludicolo|Leaf Storm|p2a: Iron Crown
+|-damage|p2a: Iron Crown|0 fnt
+|-unboost|p1a: Ludicolo|spa|2
+|faint|p2a: Iron Crown
+|-end|p2a: Iron Crown|Quark Drive|[silent]
+|
+|upkeep
+|
+|switch|p2a: Revavroom|Revavroom, L79, F|100/100
+|turn|7
+|
+|switch|p1a: Iron Treads|Iron Treads, L77|265/265
+|move|p2a: Revavroom|Gunk Shot|p1a: Iron Treads
+|-immune|p1a: Iron Treads
+|
+|upkeep
+|turn|8
+|
+|move|p1a: Iron Treads|Earthquake|p2a: Revavroom
+|-supereffective|p2a: Revavroom
+|-damage|p2a: Revavroom|0 fnt
+|faint|p2a: Revavroom
+|
+|upkeep
+|
+|switch|p2a: Lokix|Lokix, L82, F|100/100
+|turn|9
+|
+|move|p2a: Lokix|Sucker Punch|p1a: Iron Treads
+|-damage|p1a: Iron Treads|179/265
+|-damage|p2a: Lokix|91/100|[from] item: Life Orb
+|move|p1a: Iron Treads|Iron Head|p2a: Lokix
+|-damage|p2a: Lokix|55/100
+|
+|-heal|p1a: Iron Treads|195/265|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|move|p2a: Lokix|Sucker Punch|p1a: Iron Treads
+|-damage|p1a: Iron Treads|116/265
+|-damage|p2a: Lokix|46/100|[from] item: Life Orb
+|move|p1a: Iron Treads|Iron Head|p2a: Lokix
+|-damage|p2a: Lokix|8/100
+|
+|-heal|p1a: Iron Treads|132/265|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|move|p2a: Lokix|Sucker Punch|p1a: Iron Treads
+|-damage|p1a: Iron Treads|42/265
+|-damage|p2a: Lokix|0 fnt|[from] item: Life Orb
+|faint|p2a: Lokix
+|move|p1a: Iron Treads|Iron Head|p2: Lokix|[notarget]
+|-fail|p1a: Iron Treads
+|
+|-heal|p1a: Iron Treads|58/265|[from] item: Leftovers
+|upkeep
+|
+|switch|p2a: Flutter Mane|Flutter Mane, L74|100/100
+|turn|12
+|
+|move|p2a: Flutter Mane|Mystical Fire|p1a: Iron Treads
+|-supereffective|p1a: Iron Treads
+|-damage|p1a: Iron Treads|0 fnt
+|faint|p1a: Iron Treads
+|-end|p1a: Iron Treads|Quark Drive|[silent]
+|-damage|p2a: Flutter Mane|91/100|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p1a: Ludicolo|Ludicolo, L90, M|290/290
+|turn|13
+|
+|move|p2a: Flutter Mane|Calm Mind|p2a: Flutter Mane
+|-boost|p2a: Flutter Mane|spa|1
+|-boost|p2a: Flutter Mane|spd|1
+|move|p1a: Ludicolo|Leaf Storm|p2a: Flutter Mane
+|-damage|p2a: Flutter Mane|30/100
+|-unboost|p1a: Ludicolo|spa|2
+|
+|upkeep
+|turn|14
+|
+|move|p2a: Flutter Mane|Moonblast|p1a: Ludicolo
+|-damage|p1a: Ludicolo|113/290
+|-damage|p2a: Flutter Mane|20/100|[from] item: Life Orb
+|move|p1a: Ludicolo|Leaf Storm|p2a: Flutter Mane
+|-damage|p2a: Flutter Mane|0 fnt
+|-unboost|p1a: Ludicolo|spa|2
+|faint|p2a: Flutter Mane
+|-end|p2a: Flutter Mane|Protosynthesis|[silent]
+|
+|upkeep
+|
+|switch|p2a: Iron Valiant|Iron Valiant, L78|100/100
+|turn|15
+|
+|switch|p1a: Appletun|Appletun, L92, M|352/352
+|move|p2a: Iron Valiant|Close Combat|p1a: Appletun
+|-damage|p1a: Appletun|173/352
+|-unboost|p2a: Iron Valiant|def|1
+|-unboost|p2a: Iron Valiant|spd|1
+|-damage|p2a: Iron Valiant|91/100|[from] item: Life Orb
+|
+|-heal|p1a: Appletun|195/352|[from] item: Leftovers
+|upkeep
+|turn|16
+|
+|move|p2a: Iron Valiant|Spirit Break|p1a: Appletun
+|-supereffective|p1a: Appletun
+|-damage|p1a: Appletun|0 fnt
+|faint|p1a: Appletun
+|-damage|p2a: Iron Valiant|81/100|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p1a: Ludicolo|Ludicolo, L90, M|113/290
+|turn|17
+|
+|move|p2a: Iron Valiant|Close Combat|p1a: Ludicolo
+|-damage|p1a: Ludicolo|0 fnt
+|-unboost|p2a: Iron Valiant|def|1
+|-unboost|p2a: Iron Valiant|spd|1
+|faint|p1a: Ludicolo
+|-damage|p2a: Iron Valiant|71/100|[from] item: Life Orb
+|
+|upkeep
+|
+|switch|p1a: Vigoroth|Vigoroth, L85, M|275/275
+|turn|18
+|
+|move|p2a: Iron Valiant|Close Combat|p1a: Vigoroth
+|-supereffective|p1a: Vigoroth
+|-damage|p1a: Vigoroth|38/275
+|-unboost|p2a: Iron Valiant|def|1
+|-unboost|p2a: Iron Valiant|spd|1
+|-damage|p2a: Iron Valiant|61/100|[from] item: Life Orb
+|move|p1a: Vigoroth|Body Slam|p2a: Iron Valiant
+|-damage|p2a: Iron Valiant|0 fnt
+|faint|p2a: Iron Valiant
+|-end|p2a: Iron Valiant|Quark Drive|[silent]
+|
+|win|PokeLLMond4f50
+|deinit

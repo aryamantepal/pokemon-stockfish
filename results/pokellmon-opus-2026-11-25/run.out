@@ -1,0 +1,58 @@
+{"battle_id": "battle-gen9randombattlelongtimer-20409", "score": 0.0, "turns": 23, "clocks": [{"timeouts": 0, "random_moves": 0, "max_decision_ms": 5216.050666058436, "forfeited": false, "errors": 0, "decisions": 28, "latency_total_ms": 65318.48396244459}, {"timeouts": 0, "random_moves": 0, "max_decision_ms": 1.061541959643364, "forfeited": false, "errors": 0, "decisions": 28, "latency_total_ms": 13.126373523846269}]}
+{"battle_id": "battle-gen9randombattlelongtimer-20419", "score": 1.0, "turns": 22, "clocks": [{"timeouts": 0, "random_moves": 0, "max_decision_ms": 6764.39308305271, "forfeited": false, "errors": 0, "decisions": 23, "latency_total_ms": 46423.47429227084}, {"timeouts": 0, "random_moves": 0, "max_decision_ms": 1.4216669369488955, "forfeited": false, "errors": 0, "decisions": 27, "latency_total_ms": 12.978206854313612}]}
+{"battle_id": "battle-gen9randombattlelongtimer-20426", "score": 1.0, "turns": 33, "clocks": [{"timeouts": 0, "random_moves": 0, "max_decision_ms": 9726.101832929999, "forfeited": false, "errors": 0, "decisions": 38, "latency_total_ms": 103719.43425224163}, {"timeouts": 0, "random_moves": 0, "max_decision_ms": 1.7484999261796474, "forfeited": false, "errors": 0, "decisions": 38, "latency_total_ms": 18.820084864273667}]}
+{"battle_id": "battle-gen9randombattlelongtimer-20438", "score": 1.0, "turns": 18, "clocks": [{"timeouts": 0, "random_moves": 0, "max_decision_ms": 8820.618708152324, "forfeited": false, "errors": 0, "decisions": 23, "latency_total_ms": 88880.98537363112}, {"timeouts": 0, "random_moves": 0, "max_decision_ms": 1.750582829117775, "forfeited": false, "errors": 0, "decisions": 23, "latency_total_ms": 17.056418815627694}]}
+{"battle_id": "battle-gen9randombattlelongtimer-20444", "score": 1.0, "turns": 11, "clocks": [{"timeouts": 0, "random_moves": 0, "max_decision_ms": 8594.58929207176, "forfeited": false, "errors": 0, "decisions": 14, "latency_total_ms": 35733.080874430016}, {"timeouts": 0, "random_moves": 0, "max_decision_ms": 1.3902080245316029, "forfeited": false, "errors": 0, "decisions": 16, "latency_total_ms": 8.582164766266942}]}
+{
+  "model": "claude-opus-5-5",
+  "votes": 1,
+  "effort": "low",
+  "price": {
+    "input_per_m": 4.0,
+    "output_per_m": 20.0
+  },
+  "spent_usd": 8.212104000000004,
+  "failed_request_reserve_usd": 0.0,
+  "stats": {
+    "challenger_name": "PokeLLMon",
+    "benchmark_name": "HeuristicBot-v0",
+    "total_matches": 5,
+    "challenger_wins": 4,
+    "benchmark_wins": 1,
+    "draws": 0,
+    "avg_turns": 21.4,
+    "avg_challenger_latency_ms": 2699.0115774207793,
+    "challenger_timeouts": 0,
+    "challenger_forfeits": 0,
+    "benchmark_timeouts": 0,
+    "benchmark_forfeits": 0,
+    "challenger_invalid_actions": 0,
+    "challenger_errors": 0,
+    "benchmark_invalid_actions": 0,
+    "benchmark_errors": 0,
+    "stalled_battles": 0,
+    "tera_turns": [
+      23,
+      null,
+      null,
+      4,
+      8
+    ],
+    "switching": {
+      "turns": 107,
+      "voluntary_switches": 9,
+      "ko_before_moving": 16
+    },
+    "failed_moves": {
+      "moves": 78,
+      "first_turn_moves": 0,
+      "protects": 0,
+      "curses": 0
+    },
+    "llm_fallback_battles": 0,
+    "exception_battles": 0,
+    "unplayed_battles": 0,
+    "clean_matches": 5,
+    "clean_wins": 4
+  }
+}
