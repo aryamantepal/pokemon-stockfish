@@ -7,7 +7,7 @@
 * ``leaf``: the LLM scores leaf positions, one call per (ours, theirs) pair (``Roles.one_leaf_per_pair``)
 
 The search is ``POKECHAMP_SAMPLES`` sims per pair with ``POKECHAMP_LAMBDA`` (``search.search_settings``), and
-``POKECHAMP_DEPTH``, ``POKECHAMP_TOPK`` and ``POKECHAMP_SAMPLES2`` set how deep (``search.depth_settings``; depth 1 by default).
+``POKECHAMP_DEPTH``, ``POKECHAMP_TOPK``, ``POKECHAMP_TOPK_REPLIES`` and ``POKECHAMP_SAMPLES2`` set how deep (``search.depth_settings``; depth 1 by default).
 Every decision with more than one legal action searches, forced switches included.
 
 ``POKECHAMP_TOTAL_USD`` is a spend cap for the whole run that doesn't reset at midnight: the budget's
@@ -23,8 +23,8 @@ from dataclasses import replace
 from datetime import date
 
 from agents.pokechamp.agent import PokeChampAgent
-from agents.pokechamp.search import depth_settings, heuristic_roles, llm_roles, minimax
-from arena.llm import price_from_env, DailyBudget, LLMClient, Price
+from agents.pokechamp.search import depth_settings, heuristic_roles, llm_roles, minimax, replies_setting
+from arena.llm import DailyBudget, LLMClient, price_from_env
 from pkmn_engine.action import Action
 from pkmn_engine.state import BattleState
 
@@ -87,4 +87,4 @@ class PokeChampAblation(PokeChampAgent):
             return legal[0] if legal else Action.create_move("struggle")
         depth, top_k, samples2 = depth_settings()
         return minimax(state, depth, self.roles(), self.engine, reduce=self.reduce, samples=self.samples,
-                       top_k=top_k, samples2=samples2)
+                       top_k=top_k, samples2=samples2, top_k_replies=replies_setting(top_k))
