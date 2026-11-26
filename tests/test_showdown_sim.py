@@ -278,3 +278,108 @@ def test_a_sampled_set_is_the_set_step_plays(engine):
             after = _pp(r.state2)
             assert after[m.id] == before[m.id] - 1, m.id  # the chosen move is the one that spent PP
             assert all(after[k] == before[k] for k in before if k != m.id), m.id
+
+
+# --- sampled sets agree with what is revealed (#140) ---
+
+
+def _revealed(species, moves, item="unknown_item", ability=None, tera=None):
+    return mon(species, moves, item=item, ability=ability, tera_type=tera)
+
+
+def _fills(engine, m, draws=30):
+    """The moves ``sample_sets`` fills in for ``m``, one list per draw."""
+    return [engine.sample_sets([m])[0].moves for _ in range(draws)]
+
+
+# Heracross has two random-battle roles: Setup Sweeper (Guts, Tera Normal; Facade and Trailblaze) and Fast Attacker
+# (Moxie, Tera Bug, Fighting or Rock; Earthquake, Megahorn and Stone Edge). Each exclusive move names its role.
+SETUP_ONLY, FAST_ONLY = {"facade", "trailblaze"}, {"earthquake", "megahorn", "stoneedge"}
+
+
+@pytest.mark.parametrize("fields, kept, excluded", [
+    (dict(ability="guts"), SETUP_ONLY, FAST_ONLY),
+    (dict(ability="moxie"), FAST_ONLY, SETUP_ONLY),
+    (dict(tera="normal"), SETUP_ONLY, FAST_ONLY),
+    (dict(tera="bug"), FAST_ONLY, SETUP_ONLY),
+])
+def test_a_revealed_ability_or_tera_type_picks_the_role(engine, fields, kept, excluded):
+    for fill in _fills(engine, _revealed("heracross", ["closecombat"], **fields)):
+        ids = {m.id for m in fill}
+        assert not ids & excluded, ids
+        assert ids & kept, ids  # the role's own moves fill the open slots
+
+
+def test_a_revealed_item_rules_out_sets_that_cannot_hold_it(engine):
+    # Assault Vest goes only to sets without status moves, and Tyranitar's roles include some
+    for fill in _fills(engine, _revealed("tyranitar", ["stoneedge"], item="assaultvest"), draws=60):
+        assert len(fill) == 3
+        assert all(m.category != "status" for m in fill), [m.id for m in fill]
+
+
+def test_every_revealed_move_stays_and_the_fill_never_contradicts_the_role_table(engine):
+    import json
+    import random
+    import re
+    from pkmn_engine.showdown_sim import SHOWDOWN_DIR
+
+    def toid(text):
+        return re.sub(r"[^a-z0-9]", "", text.lower())
+
+    table = json.loads((SHOWDOWN_DIR / "data/random-battles/gen9/sets.json").read_text())
+    roles = {k: [({toid(m) for m in r["movepool"]}, {toid(a) for a in r["abilities"]}, {toid(t) for t in r["teraTypes"]})
+                 for r in v["sets"]] for k, v in table.items()}
+    rng = random.Random(0)
+    species = sorted(roles)[::6]
+    engine.sampler_stats(reset=True)
+    for key in species:
+        pool, abilities, teras = rng.choice(roles[key])
+        shown = rng.sample(sorted(pool), min(2, len(pool)))
+        ability, tera = rng.choice(sorted(abilities)), rng.choice(sorted(teras))
+        [drawn] = engine.sample_sets([_revealed(key, shown, ability=ability, tera=tera)])
+        everything = set(shown) | {x.id for x in drawn.moves}
+        assert len(drawn.moves) <= 4 - len(shown)
+        assert any(everything <= p and ability in a and tera in t for p, a, t in roles[key]), (key, shown, ability, tera, everything)
+    stats = engine.sampler_stats()["sample"]
+    assert stats["draws"] == len(species)
+    assert stats.get("noData", 0) == 0
+
+
+def test_with_no_matching_set_the_closest_is_used_and_counted(engine):
+    # Tyranitar never holds a Light Ball or has Levitate. The item is the first constraint dropped, then the ability
+    engine.sampler_stats(reset=True)
+    [by_item] = engine.sample_sets([_revealed("tyranitar", ["stoneedge"], item="lightball")])
+    [by_ability] = engine.sample_sets([_revealed("tyranitar", ["stoneedge"], ability="levitate")])
+    assert len(by_item.moves) == 3 and len(by_ability.moves) == 3
+    stats = engine.sampler_stats(reset=True)["sample"]
+    assert stats["draws"] == 2 and stats["relaxed1"] == 1 and stats["relaxed2"] == 1, stats
+    assert stats.get("matched", 0) == 0
+
+
+def test_a_move_no_role_has_is_kept_and_does_not_block_the_rest(engine):
+    # Splash is in no Tyranitar role (Metronome or Mimic could have supplied it), but Stone Edge still counts
+    engine.sampler_stats(reset=True)
+    [drawn] = engine.sample_sets([_revealed("tyranitar", ["stoneedge", "splash"], ability="sandstream")])
+    assert len(drawn.moves) == 2
+    stats = engine.sampler_stats(reset=True)["sample"]
+    assert stats["unexplainedMoves"] == 1 and stats.get("matched") == 1, stats
+
+
+def test_a_species_without_a_random_battle_table_still_gets_a_set(engine):
+    engine.sampler_stats(reset=True)
+    [drawn] = engine.sample_sets([_revealed("magikarp", ["splash"])])  # not in gen9's random-battle sets
+    assert isinstance(drawn.item, str)
+    assert engine.sampler_stats(reset=True)["sample"]["noData"] == 1
+
+
+def test_a_sampled_item_is_not_evidence(engine):
+    # The step path gets the opponent view's sampled item back: it must not narrow the draw or count as a mismatch
+    m = _revealed("tyranitar", ["stoneedge", "crunch", "icebeam", "stealthrock"], item="lightball")
+    m.item_sampled = True
+    engine.sampler_stats(reset=True)
+    ours = mon("garchomp", ["swordsdance", "earthquake", "outrage", "spikes"], ability="roughskin", tera_type="ground")  # nothing to draw
+    s1, s2 = views([ours], [m])
+    r = engine.step(s1, s2, Action.create_move("swordsdance"), Action.create_move("stoneedge"))
+    assert r.defaulted == (False, False)
+    stats = engine.sampler_stats()["step"]
+    assert stats["draws"] == 1 and stats.get("relaxed1", 0) == 0, stats
