@@ -39,6 +39,10 @@ const DEFAULT_LIMITS = Object.freeze({
 	connectionWindowMs: 600 * 1000,
 	maxChallenges: 90,
 	challengeWindowMs: 600 * 1000,
+	// New accounts (/arenaregister) per IP per day. A person registers once, and an
+	// agent's author may register a few names.
+	maxRegistrations: 5,
+	registrationWindowMs: 24 * 3600 * 1000,
 });
 
 // Direct connections from this machine. Showdown's proxy handling turns a
@@ -75,6 +79,8 @@ function limitsFromEnv(env) {
 		connectionWindowMs: readWindowMs(source.ARENA_CONNECTION_WINDOW_SEC, DEFAULT_LIMITS.connectionWindowMs),
 		maxChallenges: readCount(source.ARENA_MAX_CHALLENGES, DEFAULT_LIMITS.maxChallenges),
 		challengeWindowMs: readWindowMs(source.ARENA_CHALLENGE_WINDOW_SEC, DEFAULT_LIMITS.challengeWindowMs),
+		maxRegistrations: readCount(source.ARENA_MAX_REGISTRATIONS, DEFAULT_LIMITS.maxRegistrations),
+		registrationWindowMs: readWindowMs(source.ARENA_REGISTRATION_WINDOW_SEC, DEFAULT_LIMITS.registrationWindowMs),
 	};
 }
 
@@ -165,6 +171,16 @@ function filterName(name, ip, reserved, proven) {
 	return isReserved(name, reserved) ? '' : name;
 }
 
+// Why a name is refused: 'reserved' (a bot, a remote agent, the owner), 'registered' (a
+// challenger's account, which needs its token), or '' for a name anyone may take.
+// holdsName is true when the user already has this name, so a change of case or spacing
+// is not a new login. A proof, or a connection from this machine, passes both checks.
+function nameStatus(name, ip, reserved, proven, isRegistered, holdsName) {
+	if (filterName(name, ip, reserved, proven) === '') return 'reserved';
+	if (isLocalIp(ip) || proven === true || holdsName === true) return '';
+	return isRegistered(name) ? 'registered' : '';
+}
+
 // Showdown keeps a named user after the socket closes (users.ts onDisconnect)
 // and only drops them from pruneInactive, which runs every 30 minutes against
 // inactiveuserthreshold (default 1 hour). An unregistered login (every login
@@ -229,8 +245,10 @@ class WindowLimiter {
 }
 
 class Guard {
-	constructor(env, now) {
+	// accounts is an arena-accounts.js Accounts, or nothing when accounts are off.
+	constructor(env, now, accounts) {
 		this.limits = limitsFromEnv(env);
+		this.accounts = accounts || null;
 		this.reserved = reservedSet(env);
 		this.secrets = remoteSecrets(env);
 		this.remote = remoteNames(env);
@@ -241,10 +259,28 @@ class Guard {
 		this.challenges = new WindowLimiter(
 			this.limits.maxChallenges, this.limits.challengeWindowMs, this.now
 		);
+		this.registrations = new WindowLimiter(
+			this.limits.maxRegistrations, this.limits.registrationWindowMs, this.now
+		);
 		this.ops = 0;
 	}
 	filterName(name, ip, proven) {
 		return filterName(name, ip, this.reserved, proven);
+	}
+	isReserved(name) {
+		return isReserved(name, this.reserved);
+	}
+	isRegistered(name) {
+		return !!this.accounts && this.accounts.has(name);
+	}
+	nameStatus(name, ip, proven, holdsName) {
+		return nameStatus(name, ip, this.reserved, proven, id => this.isRegistered(id), holdsName);
+	}
+	// Does this account token belong to the name? A reserved name never logs in this way,
+	// even if an account for it was made before the name was reserved.
+	verifyAccount(name, token) {
+		if (!this.accounts || isReserved(name, this.reserved)) return false;
+		return this.accounts.verify(name, token);
 	}
 	verifyLogin(name, token, challenge) {
 		return verifyLogin(name, token, challenge, this.secrets);
@@ -274,17 +310,25 @@ class Guard {
 		this.maybeSweep();
 		return this.challenges.allow(key);
 	}
+	// One slot per /arenaregister that gets as far as making an account.
+	allowRegistration(ip) {
+		if (isLocalIp(ip)) return true;
+		const key = typeof ip === 'string' && ip ? ip : 'unknown';
+		this.maybeSweep();
+		return this.registrations.allow(key);
+	}
 	maybeSweep() {
 		this.ops++;
 		if (this.ops % 1000 !== 0) return;
 		const now = this.now();
 		this.newConnections.sweep(now);
 		this.challenges.sweep(now);
+		this.registrations.sweep(now);
 	}
 }
 
-function createGuard(env, now) {
-	return new Guard(env || {}, now);
+function createGuard(env, now, accounts) {
+	return new Guard(env || {}, now, accounts);
 }
 
 module.exports = {
@@ -297,6 +341,7 @@ module.exports = {
 	isProofToken,
 	isReserved,
 	loginProof,
+	nameStatus,
 	reclaimAddress,
 	limitsFromEnv,
 	parseList,

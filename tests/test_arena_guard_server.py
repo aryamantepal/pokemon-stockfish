@@ -29,12 +29,15 @@ SHOWDOWN = ROOT / ".showdown"
 # checked in tests/arena_guard_check.js.
 SECRET = "0123456789abcdef" * 4
 RESULTS_DIR = Path(tempfile.gettempdir()) / f"arena-guard-results-{os.getpid()}"
+ACCOUNTS_FILE = Path(tempfile.gettempdir()) / f"arena-guard-accounts-{os.getpid()}.json"
 
 SERVER_ENV = {
     "ARENA_BOTS": "Mewtwo",
     "ARENA_REMOTE_AGENTS": "PokeChamp",
     "ARENA_SECRET_POKECHAMP": SECRET,
     "ARENA_RESULTS_DIR": str(RESULTS_DIR),
+    "ARENA_ACCOUNTS_FILE": str(ACCOUNTS_FILE),
+    "ARENA_MAX_REGISTRATIONS": "3",
     "ARENA_PRESENCE_SEC": "1",
     "ARENA_RESERVED_NAMES": "aryamantepal",
     "ARENA_MAX_CONNECTIONS": "2",
@@ -179,16 +182,19 @@ def showdown_server():
     config_path = config_dir / "config.js"
     guard_path = config_dir / "arena-guard.js"
     remote_path = config_dir / "arena-remote.js"
+    accounts_path = config_dir / "arena-accounts.js"
     if not config_path.exists():
         pytest.skip("Showdown config directory is missing")
 
     backup = config_dir / "config.js.arena-guard-backup"
     had_guard = guard_path.exists()
     had_remote = remote_path.exists()
+    had_accounts = accounts_path.exists()
     shutil.copy(config_path, backup)
     shutil.copy(ROOT / "deploy" / "showdown-config.js", config_path)
     shutil.copy(ROOT / "deploy" / "arena-guard.js", guard_path)
     shutil.copy(ROOT / "deploy" / "arena-remote.js", remote_path)
+    shutil.copy(ROOT / "deploy" / "arena-accounts.js", accounts_path)
 
     RESULTS_DIR.mkdir(exist_ok=True)
     port = _free_port()
@@ -222,6 +228,9 @@ def showdown_server():
                 guard_path.unlink()
             if not had_remote and remote_path.exists():
                 remote_path.unlink()
+            if not had_accounts and accounts_path.exists():
+                accounts_path.unlink()
+            ACCOUNTS_FILE.unlink(missing_ok=True)
             shutil.rmtree(RESULTS_DIR, ignore_errors=True)
 
     ready = False
@@ -611,6 +620,7 @@ def test_the_server_records_a_remote_agents_battle(showdown_server):
         assert record["battle"] == room and record["recorder"] == "server"
         assert record["fallback"] is True
         assert record["time"].endswith("+00:00")
+        assert "league" not in record  # Ash has no account
 
         # Someone who isn't a remote agent can't mark a battle
         player.send(f"{room}|/arenafallback")
@@ -619,3 +629,225 @@ def test_the_server_records_a_remote_agents_battle(showdown_server):
     finally:
         agent.close()
         player.close()
+
+
+TOKEN = re.compile(r"(?<![A-Za-z0-9_-])[A-Za-z0-9_-]{43}(?![A-Za-z0-9_-])")
+
+
+def _register(client, league, timeout=10):
+    """Sends /arenaregister and returns (the server's reply, the token it showed or None)."""
+    client.send(f"|/arenaregister {league}")
+    text, _closed = client.collect(timeout, until="|popup|")
+    extra, _closed = client.collect(0.5)
+    text += extra
+    found = TOKEN.search(text)
+    return text, found.group(0) if found else None
+
+
+def _login_with_token(client, name, token):
+    return _login(client, name, token=f"arenatoken:{token}")
+
+
+def test_a_registered_name_needs_its_token(showdown_server):
+    port = showdown_server
+    owner = ShowdownClient(port, forwarded_for="203.0.113.90")
+    try:
+        text, _closed = _login(owner, "Rook Bot")
+        assert _logged_in(text, "Rook Bot"), text
+        text, token = _register(owner, "cpu")
+        assert token and "Registered Rook Bot as CPU League" in text, text
+        assert f"arenatoken:{token}" in text
+        stored = json.loads(ACCOUNTS_FILE.read_text())["accounts"]["rookbot"]
+        assert stored["league"] == "cpu" and stored["name"] == "Rook Bot"
+        assert token not in ACCOUNTS_FILE.read_text()  # only a hash is on disk
+        assert oct(ACCOUNTS_FILE.stat().st_mode & 0o777) == "0o600"
+
+        # A second connection, from elsewhere, cannot take the name while the first holds it...
+        thief = ShowdownClient(port, forwarded_for="198.51.100.90")
+        try:
+            text, _closed = _login(thief, "Rook Bot")
+            assert "|nametaken|" in text and "is registered" in text and not _logged_in(text, "Rook Bot"), text
+            assert token not in text
+            text, _closed = _login_with_token(thief, "Rook Bot", "A" * 43)  # a wrong token
+            assert "|nametaken|" in text and "No account matches" in text, text
+            text, _closed = _login(thief, "Pikachu")  # free names still work on this connection
+            assert _logged_in(text, "Pikachu"), text
+        finally:
+            thief.close()
+    finally:
+        owner.close()
+
+    # ...nor once it has left, from a new address, and only the token gets it back
+    time.sleep(0.4)
+    returning = ShowdownClient(port, forwarded_for="192.0.2.90")
+    try:
+        text, _closed = _login(returning, "Rook Bot")
+        assert "|nametaken|" in text and not _logged_in(text, "Rook Bot"), text
+        text, _closed = _login_with_token(returning, "Rook Bot", token)
+        assert _logged_in(text, "Rook Bot"), text
+        assert "|nametaken|" not in text
+        # The same account cannot register twice
+        text, again = _register(returning, "human")
+        assert again is None and "already registered" in text, text
+    finally:
+        returning.close()
+
+    # The token also takes the name over from an older connection that is still open
+    time.sleep(0.4)
+    first = ShowdownClient(port, forwarded_for="192.0.2.91")
+    second = ShowdownClient(port, forwarded_for="192.0.2.92")
+    try:
+        text, _closed = _login_with_token(first, "Rook Bot", token)
+        assert _logged_in(text, "Rook Bot"), text
+        text, _closed = _login_with_token(second, "Rook Bot", token)
+        assert _logged_in(text, "Rook Bot"), text
+    finally:
+        first.close()
+        second.close()
+
+
+def test_registration_follows_the_rules(showdown_server):
+    port = showdown_server
+
+    # Reserved names cannot be registered, not even by this machine, which can log in as them
+    local = ShowdownClient(port)
+    try:
+        text, _closed = _login(local, "Mewtwo")
+        assert _logged_in(text, "Mewtwo"), text
+        text, token = _register(local, "cpu")
+        assert token is None and "reserved" in text, text
+    finally:
+        local.close()
+
+    ip = "203.0.113.91"
+    client = ShowdownClient(port, forwarded_for=ip)
+    try:
+        _ready(client)
+        text, token = _register(client, "cpu")  # still a guest
+        assert token is None and "Choose a name first" in text, text
+        text, _closed = _login(client, "Limit One")
+        assert _logged_in(text, "Limit One"), text
+        text, token = _register(client, "wizard")
+        assert token is None and "/arenaregister human" in text, text
+        assert "limitone" not in json.loads(ACCOUNTS_FILE.read_text())["accounts"]
+
+        # 3 accounts per address (ARENA_MAX_REGISTRATIONS above)
+        for name in ("Limit One", "Limit Two", "Limit Three"):
+            text, _closed = _login(client, name)
+            assert _logged_in(text, name), text
+            text, token = _register(client, "human")
+            assert token, f"{name}: {text}"
+        text, _closed = _login(client, "Limit Four")
+        assert _logged_in(text, "Limit Four"), text
+        text, token = _register(client, "human")
+        assert token is None and "Too many registrations" in text, text
+    finally:
+        client.close()
+
+
+def test_the_maintainer_deletes_an_account_without_a_restart(showdown_server):
+    from arena.accounts import delete_account, league_for
+
+    port = showdown_server
+    client = ShowdownClient(port, forwarded_for="203.0.113.92")
+    try:
+        text, _closed = _login(client, "Lost Token")
+        assert _logged_in(text, "Lost Token"), text
+        text, token = _register(client, "llm")
+        assert token, text
+    finally:
+        client.close()
+    assert league_for(ACCOUNTS_FILE, "Lost Token") == "llm"  # what the bots read
+
+    time.sleep(0.4)
+    other = ShowdownClient(port, forwarded_for="198.51.100.92")
+    try:
+        text, _closed = _login(other, "Lost Token")
+        assert "|nametaken|" in text, text
+        assert delete_account(ACCOUNTS_FILE, "Lost Token") is True
+        text, _closed = _login(other, "Lost Token")
+        assert _logged_in(text, "Lost Token"), text
+    finally:
+        other.close()
+
+
+def test_a_registered_challengers_league_goes_on_the_remote_agents_result(showdown_server):
+    port = showdown_server
+    agent = ShowdownClient(port, forwarded_for="203.0.113.93")
+    player = ShowdownClient(port, forwarded_for="198.51.100.93")
+    try:
+        text, _closed = _login_as_remote(agent, "PokeChamp")
+        assert _logged_in(text, "PokeChamp"), text
+        text, _closed = _login(player, "Ada Lovelace")
+        assert _logged_in(text, "Ada Lovelace"), text
+        text, token = _register(player, "human")
+        assert token, text
+
+        player.send("|/challenge PokeChamp, gen9randombattle")
+        deadline = time.time() + 30
+        seen = ""
+        while time.time() < deadline and "Ada" not in seen:
+            chunk, _closed = agent.collect(2, until="Ada")
+            seen += chunk
+        agent.send("|/accept adalovelace")
+        room = None
+        battle_text = ""
+        while time.time() < deadline and room is None:
+            battle_text += agent.collect(2, until=">battle-")[0]
+            room = _battle_room(battle_text)
+        assert room, battle_text
+        player.send(f"{room}|/forfeit")
+        results = RESULTS_DIR / "PokeChamp.jsonl"
+        assert _wait_for(lambda: results.exists() and any(
+            json.loads(line)["battle"] == room for line in results.read_text().splitlines()), 15), "no result was recorded"
+        record = next(json.loads(line) for line in results.read_text().splitlines() if json.loads(line)["battle"] == room)
+        assert record["opponent"] == "Ada Lovelace" and record["league"] == "human"
+    finally:
+        agent.close()
+        player.close()
+
+
+def test_a_poke_env_player_logs_in_with_its_token(showdown_server):
+    """The helper the docs point agents to: attach_token_login on a poke-env player."""
+    import asyncio
+
+    from poke_env import AccountConfiguration, ServerConfiguration
+    from poke_env.player import RandomPlayer
+
+    from arena.accounts import attach_token_login
+
+    port = showdown_server
+    owner = ShowdownClient(port, forwarded_for="203.0.113.94")
+    try:
+        text, _closed = _login(owner, "PyAgentBot")
+        assert _logged_in(text, "PyAgentBot"), text
+        text, token = _register(owner, "cpu")
+        assert token, text
+    finally:
+        owner.close()
+    time.sleep(0.4)
+
+    server = ServerConfiguration(
+        websocket_url=f"ws://127.0.0.1:{port}/showdown/websocket",
+        authentication_url="https://play.pokemonshowdown.com/action.php?",
+    )
+
+    async def log_in(secret, wait):
+        player = RandomPlayer(
+            account_configuration=AccountConfiguration("PyAgentBot", None),
+            server_configuration=server,
+            battle_format="gen9randombattle",
+            start_listening=False,
+        )
+        attach_token_login(player, secret)
+        try:
+            await asyncio.wait_for(player.ps_client.logged_in.wait(), timeout=wait)
+            return True
+        except asyncio.TimeoutError:
+            return False
+        finally:
+            await player.ps_client.stop_listening()
+
+    assert asyncio.run(log_in(token, 15)) is True
+    time.sleep(0.4)
+    assert asyncio.run(log_in("A" * 43, 3)) is False  # a wrong token is refused even from this machine
