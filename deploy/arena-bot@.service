@@ -6,6 +6,8 @@ PartOf=showdown.service
 [Service]
 User=arena
 WorkingDirectory=/opt/arena
+# Arceus's Node simulator processes (agents/arceus). Each one is ~170 MB (an estimate), and its 10 s clock needs only one.
+Environment=ARCEUS_SIM_WORKERS=1
 # %i is the Showdown username: Mewtwo, or Mewtwo2 for another copy, or
 # MewtwoLong for the long-timer copy. arena.serve maps the name back to the base
 # agent and picks the battle format it serves (arena.bots VARIANTS). Each copy writes
