@@ -28,7 +28,6 @@ stand-ins, or an ``unrevealedK`` past the sampled set) is replaced by Showdown's
 
 from __future__ import annotations
 
-import copy
 import json
 import os
 import random
@@ -41,7 +40,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from pkmn_engine.action import Action
 from pkmn_engine.deterministic import StepResult, battle_winner, link_views
-from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
+from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState, clone_state
 
 SHOWDOWN_DIR = Path(os.environ.get("SHOWDOWN_DIR", Path(__file__).resolve().parent.parent / ".showdown"))
 HELPER = Path(__file__).with_name("showdown_sim.js")
@@ -150,7 +149,7 @@ class ShowdownSimEngine:
         ``seed`` reuses that draw, so a search can split one sample across several calls."""
         if not all(any(not m.is_fainted for m in s.team) for s in (s1, s2)):
             # A side has no Pokémon left that we know of (its next one is unrevealed): no turn to play
-            return [ShowdownStepResult(state1=copy.deepcopy(s1), state2=copy.deepcopy(s2), winner=None) for _ in pairs]
+            return [ShowdownStepResult(state1=clone_state(s1), state2=clone_state(s2), winner=None) for _ in pairs]
         field = s1.field
         reply = self._send({
             "seed": self.rng.getrandbits(31) if seed is None else seed & 0x7fffffff,
@@ -163,7 +162,7 @@ class ShowdownSimEngine:
 
         results = []
         for r in reply["results"]:
-            st1, st2 = copy.deepcopy(s1), copy.deepcopy(s2)
+            st1, st2 = clone_state(s1), clone_state(s2)
             sides = r["sides"]
             _apply(st1, sides[0], BattleField(r["weather"], r["terrain"], sides[0]["conditions"], sides[1]["conditions"]))
             _apply(st2, sides[1], BattleField(r["weather"], r["terrain"], sides[1]["conditions"], sides[0]["conditions"]))
