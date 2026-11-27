@@ -76,3 +76,25 @@ def test_a_slow_llm_agent_gets_a_longer_battle_limit():
     assert battle_timeout(None, 0.5) == 600  # CPU League bots keep the 10-minute cap
     assert battle_timeout(None, 120) == 4800  # 40 decisions at a 2-minute clock
     assert battle_timeout(900, 120) == 900  # --battle-timeout wins
+
+
+def test_cli_workers_only_with_the_local_engine():
+    result = _run_cli("--challenger", "random", "--workers", "2")
+    assert result.returncode == 2 and "--workers is only supported with --engine local" in result.stderr
+    result = _run_cli("--challenger", "random", "--engine", "local", "--workers", "0")
+    assert result.returncode == 2 and "--workers must be at least 1" in result.stderr
+
+
+def test_cli_local_engine_reaches_the_runner():
+    from arena import run
+    with patch.object(sys, "argv", ["arena.run", "--challenger", "random", "--engine", "local", "--workers", "3",
+                                    "--seed", "7", "--timeout", "2"]), \
+            patch("arena.local.run_local_tournament") as tournament, patch("arena.run.print_scorecard"):
+        run.main()
+    kwargs = tournament.call_args.kwargs
+    assert (kwargs["workers"], kwargs["seed"], kwargs["timeout_seconds"], kwargs["challenger"]) == (3, 7, 2.0, "random")
+
+
+def test_cli_local_engine_rejects_fixed_team_formats_without_teams():
+    result = _run_cli("--challenger", "random", "--engine", "local", "--format", "gen9ou")
+    assert result.returncode == 2 and "needs a team for both sides" in result.stderr

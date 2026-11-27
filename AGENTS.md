@@ -152,6 +152,7 @@ This section is the shared source of truth for humans and coding agents. If code
 |---|---|
 | Real battles (the referee) | Self-hosted Pokémon Showdown server (`scripts/setup_showdown.sh`); agents connect via `poke-env` |
 | Benchmark harness | `arena/run.py`, `arena/round_robin.py`, `arena/runner.py` (deadline/forfeit policy in `TimedAgentWrapper`) |
+| Fast local runner (real Showdown battles with no server, in parallel; `--engine local`) and the two-tier A/B harness | `arena/local.py`, `arena/local_host.js`; `arena/ab.py`, `arena/stats.py`. Fidelity and speed: [`results/fast-runner-2026-11-26/`](results/fast-runner-2026-11-26/README.md) |
 | Serving an agent for challenges | `arena/serve.py`; example challenger: `examples/challenge_bot.py`; browser client: `scripts/setup_showdown_client.sh` |
 | Hosting (one Lightsail server: Showdown, web client, our bots) | `deploy/` (see `deploy/README.md`); hosted bot names, including the long-timer copies, come from `VARIANTS` in `arena/bots.py`, which also holds each bot's decision clock (`DECISION_TIMEOUTS`) and copy cap (`MAX_COPIES`) |
 | Fast battle model for lookahead and quick benchmarks (agreement with Showdown: [`docs/engine-fidelity.md`](docs/engine-fidelity.md), [#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44)) | `pkmn_engine/deterministic.py` (`DeterministicEngine.step`), `pkmn_engine/damage_calc.py`, `arena/sim.py`; fidelity harness `arena/fidelity.py` |
