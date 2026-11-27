@@ -33,6 +33,12 @@ GUESSED_MOVE_POWER = 85  # stand-in base power for an opponent's unrevealed STAB
 # doubling, +4 about 1.6, +6 two; -2 is minus one) for each of its attacking stat, Defense,
 # Sp. Def and Speed, scaled by its HP. The KO-race term only notices a boost once it flips the race.
 BOOST_VALUE = 0.15
+# A raised attacking stat also threatens the other side's whole team, which BOOST_VALUE does not price: each Pokémon
+# the attacker KOs in SWEEP_HITS hits or fewer with its boosts but not without them costs that side SWEEP_VALUE (a
+# healthy Pokémon is worth 2), scaled by the attacker's HP. Setup sweepers (Swords Dance, Nasty Plot, Dragon Dance)
+# win by KOing several Pokémon in a row, which a one- or two-turn lookahead only sees as one boost.
+SWEEP_VALUE = 0.4
+SWEEP_HITS = 2
 # Entry hazards cost a side what its healthy bench would lose switching in (in HP fractions, so
 # Stealth Rock is 1/8 of a neutral Pokémon), times the chance each of them comes in before the game is decided.
 HAZARD_WEIGHT = 0.5
@@ -116,8 +122,10 @@ class SearchBot(BaseAgent):
         budget_ms: float = 250.0,
         max_samples: int = 16,
         worst_case_weight: float = 0.5,
+        sweep_value: float = SWEEP_VALUE,
     ):
         super().__init__(name=name)
+        self.sweep_value = sweep_value  # 0 gives the evaluation as it was before SWEEP_VALUE, for A/B runs
         self._engine = engine
         self.budget_ms = budget_ms
         self.max_samples = max_samples
@@ -227,6 +235,22 @@ class SearchBot(BaseAgent):
         doublings = sum(math.log2(calculate_stat_with_boost(1, mon.boosts.get(stat, 0))) for stat in (attack, "def", "spd", "spe"))
         return BOOST_VALUE * doublings * mon.hp_fraction
 
+    def _sweep_value(self, attacker: Optional[PokemonState], targets: List[PokemonState]) -> float:
+        """What ``attacker``'s raised Attack or Sp. Atk threatens among ``targets``: how many of them it newly KOs in SWEEP_HITS or fewer."""
+        if not self.sweep_value or attacker is None or attacker.is_fainted or max(attacker.boosts.get("atk", 0), attacker.boosts.get("spa", 0)) <= 0:
+            return 0.0
+        plain = copy.copy(attacker)
+        plain.boosts = {**attacker.boosts, "atk": min(0, attacker.boosts.get("atk", 0)), "spa": min(0, attacker.boosts.get("spa", 0))}
+        extra = _guessed_moves(attacker)
+        threatened = 0
+        for target in targets:
+            if target.is_fainted:
+                continue
+            boosted = self._turns_to_ko(attacker, target, extra)
+            if boosted <= SWEEP_HITS and boosted < self._turns_to_ko(plain, target, extra):
+                threatened += 1
+        return self.sweep_value * threatened * attacker.hp_fraction
+
     @staticmethod
     def _hazard_cost(conditions: Dict[str, int], mon: Optional[PokemonState]) -> float:
         """What ``conditions`` costs ``mon`` switching in, in HP fractions (``None``: a Pokémon we haven't seen).
@@ -260,7 +284,7 @@ class SearchBot(BaseAgent):
 
     def evaluation_components(self, my_state: BattleState, opp_state: BattleState) -> Dict[str, float]:
         """The unweighted terms of ``evaluate_state``, from our side: ``material`` (HP and status of each
-        side's team), ``boosts`` (active stat stages), ``hazards`` (entry hazards on their side minus
+        side's team), ``boosts`` (active stat stages, and the Pokémon a raised attack newly threatens), ``hazards`` (entry hazards on their side minus
         ours) and ``matchup`` (who wins the active matchup)."""
         me, opp = my_state.active_pokemon, opp_state.active_pokemon
         field, team_size = my_state.field, len(my_state.team)
@@ -269,7 +293,8 @@ class SearchBot(BaseAgent):
             matchup = self._matchup(me, opp)
         return {
             "material": sum(map(self._mon_value, my_state.team)) - sum(map(self._mon_value, opp_state.team)),
-            "boosts": self._boost_value(me) - self._boost_value(opp),
+            "boosts": self._boost_value(me) - self._boost_value(opp)
+            + self._sweep_value(me, opp_state.team) - self._sweep_value(opp, my_state.team),
             "hazards": self._hazards_against(field.opponent_side_conditions, opp_state.team, opp, team_size)
             - self._hazards_against(field.side_conditions, my_state.team, me, team_size),
             "matchup": matchup,

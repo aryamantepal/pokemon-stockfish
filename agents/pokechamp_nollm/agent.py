@@ -44,6 +44,7 @@ class PokeChampNoLLM(BaseAgent):
         self.read_settings()
         self._engine = None
         self.fallback = DeterministicEngine(seed=42)
+        self.sweep_value = None  # None: SearchBot's default (agents.v1_search.agent.SWEEP_VALUE)
 
     def read_settings(self) -> None:
         """Sets the search's settings from the ``POKECHAMP_*`` environment variables. A subclass can fix them instead."""
@@ -81,7 +82,7 @@ class PokeChampNoLLM(BaseAgent):
         return action
 
     def _search(self, state: BattleState, engine, started: float):
-        roles = heuristic_roles(engine)
+        roles = heuristic_roles(engine, self.sweep_value)
         if self.budget_ms > 0 and self.depth >= 2 and self.top_k > 0:  # only the pruned search checks the budget
             roles.budget = Budget(deadline=started + self.budget_ms / 1000)
         action = minimax(state, self.depth, roles, engine, reduce=self.reduce,

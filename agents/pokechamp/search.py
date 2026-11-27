@@ -142,9 +142,9 @@ class Roles:
         return [self.evaluate(state, opp_state) for state, opp_state in positions]
 
 
-def heuristic_roles(engine: Engine) -> Roles:
+def heuristic_roles(engine: Engine, sweep_value: Optional[float] = None) -> Roles:
     """No LLM: every legal action, every opponent reply, SearchBot's evaluation."""
-    bot = SearchBot(engine=engine)
+    bot = SearchBot(engine=engine) if sweep_value is None else SearchBot(engine=engine, sweep_value=sweep_value)
     return Roles(
         propose=lambda state: state.get_legal_actions(),
         predict=lambda opp_state: SearchBot._replies(engine, opp_state),

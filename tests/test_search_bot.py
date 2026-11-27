@@ -573,3 +573,68 @@ def test_the_no_op_rule_only_applies_when_every_move_ties():
     assert SearchBot._pick({**tied, move_b: 2.1}, 5) == move_b
     assert SearchBot._pick({**tied, switch: 2.0 - 2 * NOOP_SWITCH_MARGIN}, 5) == move_a
     assert SearchBot._pick({move_a: 2.0, switch: 1.9}, 5) == move_a  # a single move is no tie
+
+
+_BOT = SearchBot(engine=DeterministicEngine(seed=42))
+
+
+def _sweeper_position(stage, team=5):
+    me = mon("Mon1", ("normal",), moves=[move("hit", "normal", 60, "physical")])
+    bench = [mon(f"B{k}", ("normal",), moves=[move("hit", "normal", 60, "physical")]) for k in range(team - 1)]
+    opp = mon("Sweeper", ("normal",), moves=[move("swordsdance", "normal", 0, "status"), move("hit", "normal", 70, "physical")])
+    opp.stats["atk"] = 150
+    opp.boosts["atk"] = stage
+    return me, bench, opp
+
+
+def test_sweep_threat_counts_pokemon_a_raised_attack_newly_knocks_out():
+    me, bench, opp = _sweeper_position(2)
+    team = [me, *bench]
+    plain = _BOT._sweep_value(_sweeper_position(0)[2], team)
+    assert plain == 0.0
+    threat = _BOT._sweep_value(opp, team)
+    assert threat > 0
+    opp.current_hp = 100
+    assert _BOT._sweep_value(opp, team) == threat / 2  # scaled by the sweeper's HP
+    opp.current_hp = 0
+    assert _BOT._sweep_value(opp, team) == 0.0
+
+
+def test_sweep_threat_ignores_pokemon_it_already_knocked_out_or_cannot_reach():
+    me, bench, opp = _sweeper_position(2)
+    for p in (me, *bench):
+        p.stats["def"] = 10_000  # unboosted and boosted hits both fail to KO in two
+    assert _BOT._sweep_value(opp, [me, *bench]) == 0.0
+    fainted = mon("Gone", ("normal",), hp=0)
+    me2, bench2, opp2 = _sweeper_position(2, team=1)
+    assert _BOT._sweep_value(opp2, [fainted]) == 0.0
+
+
+def test_evaluation_prices_an_opponent_sweeper_by_its_threat_to_the_team():
+    me, bench, opp = _sweeper_position(0)
+    base = _score(me, opp, bench)
+    me2, bench2, opp2 = _sweeper_position(2)
+    boosted = _score(me2, opp2, bench2)
+    assert base - boosted > 5 * SearchBot._boost_value(opp2)  # far more than the flat boost term
+    me3, bench3, opp3 = _sweeper_position(2, team=1)
+    lone = _score(me3, opp3, bench3) - _score(*[_sweeper_position(0, team=1)[i] for i in (0, 2)], _sweeper_position(0, team=1)[1])
+    assert base - boosted > abs(lone)  # more of our Pokémon in reach, more it is worth
+    # Reversed, our own boosted attacker is worth about as much to us
+    mine = _score(opp2, me2, [], bench2)
+    assert mine > _score(opp, me, [], bench)
+
+
+def test_evaluation_prefers_the_sweeper_gone_or_its_boosts_cleared():
+    me, bench, opp = _sweeper_position(2)
+    boosted = _score(me, opp, bench)
+    opp.boosts["atk"] = 0  # Haze, Clear Smog or a phazing move
+    assert _score(me, opp, bench) > boosted + 1.0
+
+
+def test_a_zero_sweep_value_gives_the_old_evaluation():
+    me, bench, opp = _sweeper_position(2)
+    old = SearchBot(engine=DeterministicEngine(seed=42), sweep_value=0.0)
+    mine = BattleState("b1", 1, me, [me, *bench], opp, [opp], BattleField())
+    theirs = BattleState("b1", 1, opp, [opp], me, [me, *bench], BattleField())
+    assert old.evaluation_components(mine, theirs)["boosts"] == -SearchBot._boost_value(opp)
+    assert _BOT.evaluate_state(mine, theirs) < old.evaluate_state(mine, theirs)
