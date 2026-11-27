@@ -55,9 +55,17 @@ def main() -> None:
     parser.add_argument(
         "--engine",
         type=str,
-        choices=["fast-sim", "showdown"],
+        choices=["fast-sim", "showdown", "local"],
         default="fast-sim",
-        help="Simulation backend ('fast-sim' for built-in fast simulator, 'showdown' for live Showdown server). Default: 'fast-sim'.",
+        help="Simulation backend: 'fast-sim' (built-in fast simulator), 'showdown' (a live Showdown server) or "
+        "'local' (Showdown's own simulator in-process, no server, parallel with --workers). Default: 'fast-sim'.",
+    )
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=None,
+        help="--engine local only: battles played at once, one Python process (and one Node process) each. "
+        "Default: half the cores. More workers share the CPU, which slows each decision against the clock.",
     )
 
     parser.add_argument(
@@ -124,21 +132,26 @@ def main() -> None:
 
     if args.replay_dir and args.engine != "fast-sim":
         parser.error("--replay-dir is only supported with --engine fast-sim")
+    if args.workers is not None and args.engine != "local":
+        parser.error("--workers is only supported with --engine local")
+    if args.workers is not None and args.workers < 1:
+        parser.error("--workers must be at least 1")
     if args.engine == "fast-sim" and is_fixed_team_format(args.format):
         parser.error(f"{args.format} needs your own teams, which the fast sim cannot play: use --engine showdown")
     team_args = (args.team, args.challenger_team, args.benchmark_team)
-    if any(team_args) and args.engine != "showdown":
-        parser.error("--team/--challenger-team/--benchmark-team are only supported with --engine showdown")
-    if args.engine == "showdown":
+    if any(team_args) and args.engine == "fast-sim":
+        parser.error("--team/--challenger-team/--benchmark-team are only supported with --engine showdown or local")
+    if args.engine in ("showdown", "local"):
         from arena.server import parse_server_address
         if is_fixed_team_format(args.format) and not (
             (args.challenger_team or args.team) and (args.benchmark_team or args.team)
         ):
             parser.error(f"{args.format} needs a team for both sides: pass --team (or --challenger-team and --benchmark-team)")
-        try:
-            parse_server_address(args.server)
-        except ValueError as e:
-            parser.error(str(e))
+        if args.engine == "showdown":
+            try:
+                parse_server_address(args.server)
+            except ValueError as e:
+                parser.error(str(e))
 
     print(f"🚀 Initializing arena: Challenger '{args.challenger}' vs Benchmark '{args.benchmark}'")
     print(f"🎮 Format: {args.format} | Engine: {args.engine} | Matches: {args.matches}")
@@ -150,7 +163,25 @@ def main() -> None:
         print(f"❌ Error loading agent: {e}", file=sys.stderr)
         sys.exit(1)
 
-    if args.engine == "showdown":
+    if args.engine == "local":
+        from arena.local import default_workers, run_local_tournament
+        from arena.runner import load_team
+        workers = args.workers or default_workers()
+        print(f"Workers: {min(workers, args.matches)}")
+        stats = run_local_tournament(
+            challenger=args.challenger,
+            benchmark=args.benchmark,
+            matches=args.matches,
+            battle_format=args.format,
+            workers=workers,
+            timeout_seconds=args.timeout,
+            battle_timeout_seconds=battle_timeout(args.battle_timeout, args.timeout),
+            seed=args.seed,
+            challenger_team=load_team(args.challenger_team or args.team),
+            benchmark_team=load_team(args.benchmark_team or args.team),
+            results_jsonl=args.results_jsonl,
+        )
+    elif args.engine == "showdown":
         from arena.runner import load_team, run_showdown_tournament
         from arena.server import parse_server_address
         host, port = parse_server_address(args.server)

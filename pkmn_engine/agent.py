@@ -118,7 +118,7 @@ class PokeEnvAgentAdapter:
         import asyncio
 
         from arena.sim import AgentForfeit
-        from poke_env.player import ForfeitBattleOrder, Player
+        from poke_env.player import ForfeitBattleOrder
 
         try:
             if battle.battle_tag not in self._started:
@@ -129,17 +129,29 @@ class PokeEnvAgentAdapter:
         except AgentForfeit:
             return ForfeitBattleOrder()
 
-        order = self.action_to_order(action, battle)
-        if order is None:
+        order, invalid = self.resolve_order(self.timed, action, state, battle)
+        if invalid:
             self.invalid_action_count += 1
-            self.timed.note_random_move(battle.battle_tag)
             logger.warning(
                 "Agent %s chose %r in %s, turn %d, which is not legal here; playing a random move.",
                 self.agent.name, action, battle.battle_tag, battle.turn,
             )
-            legal = state.get_legal_actions()
-            order = self.action_to_order(self.timed.rng.choice(legal), battle) if legal else None
-        return order if order is not None else Player.choose_default_move()
+        return order
+
+    @staticmethod
+    def resolve_order(timed: Any, action: Action, state: BattleState, battle: Any) -> tuple[Any, bool]:
+        """The poke-env order for ``action``, and whether it was illegal. An illegal action is replaced
+        by a random legal one (``timed``'s RNG) and counted as a random move; with no legal action
+        left the order is Showdown's default."""
+        from poke_env.player import Player
+
+        order = PokeEnvAgentAdapter.action_to_order(action, battle)
+        if order is not None:
+            return order, False
+        timed.note_random_move(battle.battle_tag)
+        legal = state.get_legal_actions()
+        order = PokeEnvAgentAdapter.action_to_order(timed.rng.choice(legal), battle) if legal else None
+        return (order if order is not None else Player.choose_default_move()), True
 
     @staticmethod
     def action_to_order(action: Action, battle: Any) -> Any:

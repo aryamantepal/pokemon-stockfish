@@ -1,0 +1,447 @@
+"""The local runner: real Showdown battles with no server and no websocket (``--engine local``).
+
+Each worker is a Python process with its own copy of both agents and one Node process
+(``arena/local_host.js``) that runs Showdown's own ``BattleStream``. The simulator emits, per side, the
+lines that side's websocket would have carried: its protocol log with `|split|` resolved and its
+``|request|``. Python feeds those lines to a poke-env ``Battle``, one per side, in the order and with
+the dispatch poke-env's ``Player`` uses, and builds the agent's ``BattleState`` with the same
+``BattleState.from_poke_env`` the server path uses. So an agent sees what it would see on a server:
+the opponent's unrevealed Pokémon, moves and items never reach a side's ``Battle``, because they are
+not in that side's lines.
+
+The clock and forfeit policy are ``TimedAgentWrapper``'s, shared with the server path. Both agents
+decide at the same time, each on its own thread, as the two adapters do on a server.
+Workers play one battle at a time, so each decision has a worker to itself. How much CPU the other
+workers take from it is up to the caller: the clock counts wall time (see ``results/fast-runner-2026-11-26/``).
+"""
+
+from __future__ import annotations
+
+import logging
+import multiprocessing
+import os
+import random
+import subprocess
+import time
+from concurrent.futures import Future, ProcessPoolExecutor, ThreadPoolExecutor, as_completed
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Callable, Dict, List, Optional, Tuple
+
+from arena.runner import (
+    ArenaStatistics, FailedMoveStats, ResultsWriter, SwitchingStats, TimedAgentWrapper, _summarize_records,
+    battle_record, challenger_failed_moves, challenger_switching, challenger_tera_turn,
+    is_fixed_team_format, load_agent_from_path,
+)
+from arena.sim import AgentForfeit
+from pkmn_engine.agent import PokeEnvAgentAdapter
+from pkmn_engine.showdown_sim import SHOWDOWN_DIR, available
+from pkmn_engine.state import BattleState
+
+logger = logging.getLogger(__name__)
+
+HOST = Path(__file__).with_name("local_host.js")
+NAMES = ("ChallengerBot", "BenchmarkBot")  # the two Showdown usernames; sides alternate between p1 and p2
+MESSAGES_TO_IGNORE = {"t:", "expire", "uhtmlchange", "tempnotify", "tempnotifyoff"}  # poke-env's Player ignores these
+MAX_CHOICE_RETRIES = 5  # choices Showdown may reject for one request before the side plays its default
+
+
+class HostError(RuntimeError):
+    """The Node battle host failed or died."""
+
+
+class BattleHost:
+    """One Node process hosting one battle at a time. ``close`` (or ``with``) stops Node."""
+
+    def __init__(self, showdown_dir: Path = SHOWDOWN_DIR):
+        if not available():
+            raise HostError(f"needs node and a built Showdown in {showdown_dir} (scripts/setup_showdown.sh)")
+        self.showdown_dir = Path(showdown_dir)
+        self.proc = self._spawn()
+
+    def _spawn(self) -> subprocess.Popen:
+        return subprocess.Popen(
+            ["node", str(HOST), str(self.showdown_dir)],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1,
+        )
+
+    def _send(self, request: Dict[str, Any]) -> Dict[str, Any]:
+        import json
+
+        try:
+            self.proc.stdin.write(json.dumps(request) + "\n")
+            self.proc.stdin.flush()
+            line = self.proc.stdout.readline()
+        except (OSError, ValueError) as e:
+            raise HostError(f"the battle host failed: {e!r}") from e
+        if not line:
+            raise HostError("the battle host exited")
+        reply = json.loads(line)
+        if "error" in reply:
+            raise HostError(reply["error"])
+        return reply
+
+    def start(self, battle_format: str, seed: int, players: List[Dict[str, Optional[str]]]) -> Dict[str, Any]:
+        """Starts a battle (ending any earlier one) and returns each side's first lines."""
+        if self.proc.poll() is not None:
+            self.proc = self._spawn()
+        return self._send({"op": "start", "format": battle_format, "seed": seed, "players": players})
+
+    def choose(self, choices: Dict[str, str]) -> Dict[str, Any]:
+        return self._send({"op": "choose", "choices": choices})
+
+    def forfeit(self, side: str) -> Dict[str, Any]:
+        return self._send({"op": "forfeit", "side": side})
+
+    def close(self) -> None:
+        try:
+            self.proc.stdin.close()
+        except OSError:
+            pass
+        try:
+            self.proc.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            self.proc.kill()
+
+    def __enter__(self) -> "BattleHost":
+        return self
+
+    def __exit__(self, *exc: Any) -> None:
+        self.close()
+
+
+def _new_battle(battle_tag: str, username: str) -> Any:
+    from poke_env.battle import Battle
+
+    log = logging.getLogger("arena.local.poke_env")
+    log.setLevel(logging.ERROR)
+    return Battle(battle_tag=battle_tag, username=username, logger=log, gen=9, save_replays=False)
+
+
+@dataclass
+class Seat:
+    """One side of a battle: its poke-env ``Battle`` (this side's view only) and its agent's clock."""
+
+    role: str  # "p1" or "p2"
+    battle: Any
+    timed: TimedAgentWrapper
+    needs_choice: bool = False
+    started: bool = False  # reset() has been called for this battle
+    choices_sent: int = 0  # for this request: more than one means Showdown rejected an earlier one
+    invalid_actions: int = 0
+    last_choice: Optional[str] = None
+
+    def feed(self, lines: List[str]) -> None:
+        """Hands this side's lines to its ``Battle`` the way poke-env's ``Player`` does.
+
+        A rejected choice (``|error|``) means the simulator still waits for this side: it decides again."""
+        for line in lines:
+            parts = line.split("|")
+            if len(parts) == 1:
+                continue
+            kind = parts[1]
+            if kind == "":
+                self.battle.parse_message(parts)
+            elif kind in MESSAGES_TO_IGNORE:
+                continue
+            elif kind == "request":
+                if parts[2]:
+                    import json
+
+                    self.battle.parse_request(json.loads(parts[2]), False)
+                    self.needs_choice = not self.battle.wait
+                    self.choices_sent = 0
+            elif kind == "win":
+                self.battle.won_by(parts[2])
+                self.needs_choice = False
+            elif kind == "tie":
+                self.battle.tied()
+                self.needs_choice = False
+            elif kind == "error":
+                logger.info("%s: Showdown rejected %r: %s", self.role, self.last_choice, line)
+                self.needs_choice = not self.battle.finished
+            elif kind == "bigerror":
+                logger.warning("%s: %s", self.role, line)
+            else:
+                self.battle.parse_message(parts)
+
+    def decide(self) -> Optional[str]:
+        """The choice string for the current request, or None to forfeit. Runs on a worker thread."""
+        battle = self.battle
+        try:
+            if not self.started:
+                self.started = True
+                self.timed.reset(battle.battle_tag)
+            if self.choices_sent > MAX_CHOICE_RETRIES:
+                return "default"
+            if battle.teampreview:
+                return self.team_order()
+            state = BattleState.from_poke_env(battle)
+            action = self.timed.choose_action(state)
+        except AgentForfeit:
+            return None
+        order, invalid = PokeEnvAgentAdapter.resolve_order(self.timed, action, state, battle)
+        self.invalid_actions += invalid
+        message = order.message
+        return message.removeprefix("/choose ")
+
+    def team_order(self) -> str:
+        """A random lead and order at team preview. On a server poke-env's ``Player.random_teampreview`` picks
+        it, without asking the agent or starting its clock, so this does the same."""
+        members = list(range(1, len(self.battle.team) + 1))
+        self.timed.rng.shuffle(members)
+        team = list(self.battle.team.values())
+        for i in members:
+            team[i - 1]._selected_in_teampreview = True
+        return "team " + "".join(map(str, members))
+
+
+@dataclass
+class BattleResult:
+    battle_id: str
+    record: Dict[str, Any]
+    challenger_clock: Dict[str, Any]
+    benchmark_clock: Dict[str, Any]
+    challenger_invalid: int
+    benchmark_invalid: int
+    tera_turn: Optional[int]
+    switching: SwitchingStats
+    failed_moves: FailedMoveStats
+    stalled: bool = False
+    protocol: List[str] = field(default_factory=list)  # the challenger's lines, only when asked for
+
+
+def play_battle(
+    host: BattleHost,
+    challenger: TimedAgentWrapper,
+    benchmark: TimedAgentWrapper,
+    *,
+    index: int,
+    battle_format: str = "gen9randombattle",
+    seed: Optional[int] = None,
+    challenger_team: Optional[str] = None,
+    benchmark_team: Optional[str] = None,
+    battle_timeout_seconds: float = 600.0,
+    pool: Optional[ThreadPoolExecutor] = None,
+    keep_protocol: bool = False,
+    fallback_counts: Optional[Callable[[], Tuple[int, int]]] = None,
+) -> BattleResult:
+    """Plays battle number ``index`` (0-based) and returns its result.
+
+    The challenger is p1 on even indexes and p2 on odd ones. ``seed`` fixes the simulator's randomness
+    (teams, rolls, speed ties); agents with their own unseeded randomness still vary.
+    ``fallback_counts`` returns the (challenger, benchmark) lookahead fallbacks logged so far."""
+    battle_id = f"battle-{battle_format}-{index + 1}"
+    challenger_is_p1 = index % 2 == 0
+    timed = (challenger, benchmark) if challenger_is_p1 else (benchmark, challenger)
+    teams = (challenger_team, benchmark_team) if challenger_is_p1 else (benchmark_team, challenger_team)
+    names = NAMES if challenger_is_p1 else NAMES[::-1]
+    seats = {
+        role: Seat(role, _new_battle(battle_id, names[i]), timed[i])
+        for i, role in enumerate(("p1", "p2"))
+    }
+    ours = seats["p1" if challenger_is_p1 else "p2"]
+    theirs = seats["p2" if challenger_is_p1 else "p1"]
+    sim_seed = random.getrandbits(31) if seed is None else (seed * 1_000_003 + index) & 0x7FFFFFFF
+    fallbacks_before = fallback_counts() if fallback_counts else (0, 0)
+
+    own_pool = pool is None
+    pool = pool or ThreadPoolExecutor(max_workers=2)
+    deadline = time.monotonic() + battle_timeout_seconds
+    stalled = False
+    try:
+        reply = host.start(battle_format, sim_seed, [{"name": names[i], "team": teams[i]} for i in range(2)])
+        while True:
+            for role, seat in seats.items():
+                seat.feed(reply["msgs"][role])
+            if ours.battle.finished or reply["ended"]:
+                break
+            deciding = [s for s in seats.values() if s.needs_choice]
+            if not deciding:
+                raise HostError(f"{battle_id}: no side has a request to answer")
+            if time.monotonic() > deadline:
+                stalled = True
+                break
+            futures: Dict[Future, Seat] = {pool.submit(s.decide): s for s in deciding}
+            choices: Dict[str, str] = {}
+            forfeiter: Optional[Seat] = None
+            for future in as_completed(futures):
+                seat = futures[future]
+                choice = future.result()
+                if choice is None:
+                    forfeiter = forfeiter or seat
+                else:
+                    choices[seat.role] = choice
+                    seat.last_choice = choice
+                    seat.needs_choice = False
+                    seat.choices_sent += 1
+            reply = host.forfeit(forfeiter.role) if forfeiter else host.choose(choices)
+    finally:
+        if own_pool:
+            pool.shutdown(wait=False)
+
+    battle = ours.battle
+    outcome = "win" if battle.won else "loss" if battle.lost else "draw"
+    turns = battle.turn
+    ours_clock = challenger.pop_battle_clock(battle_id)
+    theirs_clock = benchmark.pop_battle_clock(battle_id)
+    record = battle_record(battle_id, battle_format, challenger, benchmark.name, outcome, turns, ours_clock)
+    if fallback_counts:
+        now = fallback_counts()
+        record["challenger_fallbacks"] = now[0] - fallbacks_before[0]
+        record["benchmark_fallbacks"] = now[1] - fallbacks_before[1]
+    return BattleResult(
+        battle_id=battle_id, record=record, challenger_clock=ours_clock, benchmark_clock=theirs_clock,
+        challenger_invalid=ours.invalid_actions, benchmark_invalid=theirs.invalid_actions,
+        tera_turn=challenger_tera_turn(battle), switching=challenger_switching(battle),
+        failed_moves=challenger_failed_moves(battle), stalled=stalled,
+        protocol=["|".join(p) for p in battle._replay_data] if keep_protocol else [],
+    )
+
+
+class FallbackCounter(logging.Handler):
+    """Counts the search agents' "using the fast sim" warnings by agent name (Mewtwo's lookahead was too slow or
+    failed, or Showdown's sim rejected an Arceus position)."""
+
+    def __init__(self) -> None:
+        super().__init__(level=logging.WARNING)
+        self.by_agent: Dict[str, int] = {}
+
+    def emit(self, record: logging.LogRecord) -> None:
+        message = record.getMessage()
+        if "using the fast sim" in message:
+            name = message.split(":", 1)[0]
+            self.by_agent[name] = self.by_agent.get(name, 0) + 1
+
+
+# --- worker processes -------------------------------------------------------------------------------
+
+_worker: Dict[str, Any] = {}
+
+
+def _init_worker(config: Dict[str, Any]) -> None:
+    """Builds this process's agents, clock wrappers and battle host (once per worker)."""
+    os.environ.setdefault("LANGFUSE_HOST", "")  # no tracing events from benchmark runs
+    logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
+    challenger = load_agent_from_path(config["challenger"])
+    benchmark = load_agent_from_path(config["benchmark"])
+    timeout, reset_timeout = config["timeout_seconds"], config["reset_timeout_seconds"]
+    counter = FallbackCounter()
+    logging.getLogger("agents").addHandler(counter)  # agents.v1_search and agents.pokechamp_nollm (Arceus) both warn
+    _worker.update(
+        config=config,
+        challenger=TimedAgentWrapper(challenger, timeout, reset_timeout_seconds=reset_timeout, seed=config["seed"]),
+        benchmark=TimedAgentWrapper(
+            benchmark, timeout, reset_timeout_seconds=reset_timeout,
+            seed=None if config["seed"] is None else config["seed"] + 1,
+        ),
+        host=BattleHost(),
+        pool=ThreadPoolExecutor(max_workers=2),
+        counter=counter,
+    )
+
+
+def _play_index(index: int) -> BattleResult:
+    w, c = _worker, _worker["config"]
+    names = (w["challenger"].name, w["benchmark"].name)
+    counts = lambda: tuple(w["counter"].by_agent.get(n, 0) for n in names)
+    return play_battle(
+        w["host"], w["challenger"], w["benchmark"], index=index, battle_format=c["battle_format"], seed=c["seed"],
+        challenger_team=c["challenger_team"], benchmark_team=c["benchmark_team"],
+        battle_timeout_seconds=c["battle_timeout_seconds"], pool=w["pool"], fallback_counts=counts,
+    )
+
+
+def default_workers() -> int:
+    """Half the cores: each decision runs as a Python thread and Mewtwo and Arceus also start Node, so a full
+    pool crowds the 500 ms clock (see the speed table in results/fast-runner-2026-11-26/)."""
+    return max(1, (os.cpu_count() or 2) // 2)
+
+
+def run_local_tournament(
+    challenger: str,
+    benchmark: str,
+    matches: int = 10,
+    battle_format: str = "gen9randombattle",
+    workers: int = 1,
+    timeout_seconds: float = 0.500,
+    reset_timeout_seconds: float = 10.0,
+    battle_timeout_seconds: float = 600.0,
+    seed: Optional[int] = None,
+    challenger_team: Optional[str] = None,
+    benchmark_team: Optional[str] = None,
+    results_jsonl: Optional[str] = None,
+    on_result: Optional[Callable[[BattleResult], None]] = None,
+) -> ArenaStatistics:
+    """Plays ``matches`` battles between two agents (a keyword or path, as ``load_agent_from_path`` takes)
+    on ``workers`` processes and returns the same statistics ``run_showdown_tournament`` does.
+
+    ``results_jsonl`` gets one line per battle as each finishes, so the order is completion order.
+    A battle that outlives ``battle_timeout_seconds`` is counted in ``stalled_battles`` and left out;
+    the series goes on. Fixed-team formats need a team for each side (Showdown export text)."""
+    if is_fixed_team_format(battle_format) and not (challenger_team and benchmark_team):
+        raise ValueError(f"{battle_format} needs a team for both sides (Showdown export format)")
+    if not available():
+        raise HostError(f"needs node and a built Showdown in {SHOWDOWN_DIR} (scripts/setup_showdown.sh)")
+    config = dict(
+        challenger=challenger, benchmark=benchmark, battle_format=battle_format, seed=seed,
+        timeout_seconds=timeout_seconds, reset_timeout_seconds=reset_timeout_seconds,
+        battle_timeout_seconds=battle_timeout_seconds, challenger_team=challenger_team, benchmark_team=benchmark_team,
+    )
+    names = (load_agent_from_path(challenger).name, load_agent_from_path(benchmark).name)
+    writer = ResultsWriter(results_jsonl)
+    results: List[BattleResult] = []
+    stalled = 0
+    workers = max(1, min(workers, matches))
+    executor = ProcessPoolExecutor(
+        max_workers=workers, mp_context=multiprocessing.get_context("spawn"),
+        initializer=_init_worker, initargs=(config,),
+    )
+    try:
+        futures = [executor.submit(_play_index, i) for i in range(matches)]
+        for future in as_completed(futures):
+            result = future.result()
+            if result.stalled:
+                stalled += 1
+                logger.error("%s exceeded %.0fs and was dropped", result.battle_id, battle_timeout_seconds)
+                continue
+            results.append(result)
+            writer.write(result.record)
+            if on_result is not None:
+                on_result(result)
+    except BaseException:
+        executor.shutdown(wait=False, cancel_futures=True)
+        raise
+    executor.shutdown()
+    return summarize(names, results, stalled)
+
+
+def summarize(names: Tuple[str, str], results: List[BattleResult], stalled: int = 0) -> ArenaStatistics:
+    """The ``ArenaStatistics`` for a set of finished battles (as ``run_showdown_tournament`` reports them)."""
+    wins = sum(1 for r in results if r.record["outcome"] == "win")
+    losses = sum(1 for r in results if r.record["outcome"] == "loss")
+    decisions = sum(r.challenger_clock["decisions"] for r in results)
+    latency = sum(r.challenger_clock["latency_total_ms"] for r in results)
+    stats = ArenaStatistics(
+        challenger_name=names[0],
+        benchmark_name=names[1],
+        total_matches=len(results),
+        challenger_wins=wins,
+        benchmark_wins=losses,
+        draws=len(results) - wins - losses,
+        avg_turns=sum(r.record["turns"] for r in results) / max(1, len(results)),
+        avg_challenger_latency_ms=latency / decisions if decisions else 0.0,
+        challenger_timeouts=sum(r.challenger_clock["timeouts"] for r in results),
+        challenger_forfeits=sum(r.challenger_clock["forfeited"] for r in results),
+        benchmark_timeouts=sum(r.benchmark_clock["timeouts"] for r in results),
+        benchmark_forfeits=sum(r.benchmark_clock["forfeited"] for r in results),
+        challenger_invalid_actions=sum(r.challenger_invalid for r in results),
+        challenger_errors=sum(r.challenger_clock["errors"] for r in results),
+        benchmark_invalid_actions=sum(r.benchmark_invalid for r in results),
+        benchmark_errors=sum(r.benchmark_clock["errors"] for r in results),
+        stalled_battles=stalled,
+        tera_turns=[r.tera_turn for r in results],
+        switching=sum((r.switching for r in results), SwitchingStats()),
+        failed_moves=sum((r.failed_moves for r in results), FailedMoveStats()),
+    )
+    return _summarize_records(stats, [r.record for r in results])

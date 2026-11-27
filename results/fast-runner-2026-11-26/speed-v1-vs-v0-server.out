@@ -1,0 +1,78 @@
+SearchBot-v1 lookahead simulator: ShowdownSimEngine
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-21417 turn=6 species=inteleon move=scald
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-21418 turn=9 species=hooh move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-21419 turn=1 species=houndstone move=poltergeist
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-21420 turn=9 species=dragalge move=focusblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-21421 turn=3 species=mandibuzz move=uturn
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-21422 turn=4 species=shiftry move=knockoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-21424 turn=5 species=rabsca move=bugbuzz
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-21425 turn=5 species=ursaring move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-21426 turn=2 species=dedenne move=dazzlinggleam
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-21427 turn=4 species=ironbundle move=icebeam
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-21428 turn=8 species=skuntank move=knockoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-21429 turn=10 species=cryogonal move=flashcannon
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-21430 turn=6 species=yanmega move=bugbuzz
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-21431 turn=2 species=hitmontop move=rapidspin
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-21432 turn=11 species=dunsparce move=earthquake
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-21435 turn=10 species=dipplin move=gigadrain
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-21436 turn=2 species=mudsdale move=heavyslam
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-21437 turn=3 species=hypno move=focusblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-21438 turn=10 species=primarina move=drainingkiss
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-21439 turn=5 species=metagross move=psychicfangs
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-21440 turn=2 species=garganacl move=saltcure
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-21441 turn=3 species=greedent move=knockoff
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-21442 turn=3 species=fezandipiti move=playrough
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-21443 turn=2 species=shayminsky move=earthpower
+SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 13.18 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 30 pairs at 13.18 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 13.18 ms each
+SearchBot-v1: lookahead engine too slow, using the fast sim: 25 pairs at 13.18 ms each
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-21444 turn=7 species=clefable move=moonblast
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-21445 turn=8 species=regidrago move=outrage
+SearchBot-v1 terastallizes battle=battle-gen9randombattle-21446 turn=5 species=rayquaza move=scaleshot
+🚀 Initializing arena: Challenger 'v1-search' vs Benchmark 'v0-heuristic'
+🎮 Format: gen9randombattle | Engine: showdown | Matches: 30
+
+=======================================================
+🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD
+=======================================================
+╒═════════════════════════════════════╤══════════════════════════════════════════════════════════════════╕
+│ Challenger                          │ SearchBot-v1                                                     │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Benchmark                           │ HeuristicBot-v0                                                  │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Matches Played                      │ 30                                                               │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Challenger Wins                     │ 24                                                               │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Benchmark Wins                      │ 6                                                                │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Draws                               │ 0                                                                │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Challenger Win Rate                 │ 80.0%                                                            │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Avg Turns per Match                 │ 25.0                                                             │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Avg Decision Latency                │ 225.96 ms                                                        │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Timeout Violations                  │ 0                                                                │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Forfeits                            │ 0                                                                │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Illegal Actions / Agent Errors      │ 0 / 0                                                            │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ LLM fallback battles                │ n/a                                                              │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Agent exceptions (battles)          │ 0 (0)                                                            │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Unplayed battles (no decision made) │ 0                                                                │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Clean Win Rate                      │ 80.0% (24/30 battles, no fallback, exception or unplayed battle) │
+╘═════════════════════════════════════╧══════════════════════════════════════════════════════════════════╛
+=======================================================
+Tera: 27/30 battles, median turn 5, turns 1-2: 6 (20.0%)
+Tera turns: 1:1, 2:5, 3:4, 4:2, 5:4, 6:2, 7:1, 8:2, 9:2, 10:3, 11:1
+Switching: 110 voluntary switches (3.67 per battle); stayed in and KO'd before moving: 45 (1.50 per battle, 5.99 per 100 turns, 751 turns)
+Failed repeats: 0 (0.00 per battle, 578 moves): first-turn moves 0, Protect 0, Curse with nothing to raise 0
+
+Per-battle results written to /Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-a0e09cc904b5c1801/results/fast-runner-2026-11-26/speed-v1-vs-v0-server.jsonl

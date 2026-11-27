@@ -97,6 +97,25 @@ python -m arena.round_robin --matches 100
 python -m arena.round_robin --matches 100 --format gen9ou --team arena/teams/gen9ou-sample.txt
 ```
 
+### Fast local runner and A/B tests
+
+`--engine local` plays the same real Showdown battles with no server and no websocket: Showdown's own simulator runs in a Node process, and each side's agent sees only the protocol lines and request that side would receive on a server. `--workers N` plays N battles at once, one Python process and one Node process each (default: half the cores). Each decision still runs against the wall clock, so more workers share the CPU and slow a search agent down: check the `fast-sim fallbacks` and timeouts when you raise it.
+
+```bash
+python -m arena.run --challenger v1-search --benchmark v0-heuristic --engine local --workers 4 --matches 300 --results-jsonl out.jsonl
+```
+
+It writes the same per-battle JSONL (plus `challenger_fallbacks` and `benchmark_fallbacks`: Mewtwo's and Arceus's decisions that fell back to the fast sim) and takes the same `--team` files for fixed-team formats. The challenger is p1 in even-numbered battles and p2 in odd ones. `--seed` fixes the simulator's randomness (teams, rolls, speed ties), though agents with their own unseeded randomness still vary. Measured agreement with the server path and battles per hour: [`results/fast-runner-2026-11-26/`](results/fast-runner-2026-11-26/README.md).
+
+`python -m arena.ab` runs a config experiment in two tiers (a 100-battle screen, then a fresh confirmation for challengers that were not clearly worse), with optional held-out opponents. It needs `--predict "..."`, which goes into the run folder's README before the first battle, next to the command, configs, commit and machine. The stopping rule is in the module docstring. A config is `NAME[=AGENT][:KEY=VAL,...]`:
+
+```bash
+python -m arena.ab --name depth3 --predict "depth 3 loses to depth 2 by 3 points or less" \
+  --agent agents/pokechamp_nollm/agent.py --control "d2:POKECHAMP_DEPTH=2,POKECHAMP_TOPK=2" \
+  --challenger "d3:POKECHAMP_DEPTH=3,POKECHAMP_TOPK=2,POKECHAMP_TOPK_REPLIES=1" \
+  --opponent v1-search --timeout 60 --heldout v0-heuristic --heldout-battles 100
+```
+
 ### Battle our agent locally
 
 1. Start the Showdown server as above.
