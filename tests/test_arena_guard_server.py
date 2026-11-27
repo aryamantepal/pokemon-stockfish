@@ -6,6 +6,7 @@ the way Caddy passes CF-Connecting-IP.
 """
 
 import base64
+import fcntl
 import json
 import os
 import re
@@ -24,6 +25,7 @@ from arena.remote import login_proof
 
 ROOT = Path(__file__).resolve().parents[1]
 SHOWDOWN = ROOT / ".showdown"
+ARENA_CONFIG_MARK = "Showdown config for the hosted Arena"  # first line of deploy/showdown-config.js
 
 # Tight caps so the test can cross them. The defaults that fit real play are
 # checked in tests/arena_guard_check.js.
@@ -186,7 +188,14 @@ def showdown_server():
     if not config_path.exists():
         pytest.skip("Showdown config directory is missing")
 
+    # Several sessions share one .showdown. Hold a lock while the Arena config is swapped in, so a second run can't
+    # back up the first run's Arena config and then "restore" it, which leaves every later local server crashing.
+    lock = open(config_dir / ".arena-guard-test.lock", "w")
+    fcntl.flock(lock, fcntl.LOCK_EX)
     backup = config_dir / "config.js.arena-guard-backup"
+    if ARENA_CONFIG_MARK in config_path.read_text(errors="replace"):
+        # An earlier run was killed before restoring: put back the stock config instead of keeping the Arena's.
+        shutil.copy(config_dir / "config-example.js", config_path)
     had_guard = guard_path.exists()
     had_remote = remote_path.exists()
     had_accounts = accounts_path.exists()
@@ -232,6 +241,8 @@ def showdown_server():
                 accounts_path.unlink()
             ACCOUNTS_FILE.unlink(missing_ok=True)
             shutil.rmtree(RESULTS_DIR, ignore_errors=True)
+            fcntl.flock(lock, fcntl.LOCK_UN)
+            lock.close()
 
     ready = False
     deadline = time.time() + 180
