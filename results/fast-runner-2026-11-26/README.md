@@ -72,8 +72,12 @@ python results/fast-runner-2026-11-26/speed.py --server localhost:18123   # ever
 
 `trainer_smoke.py` plays 4 battles of Heuristic against Random in `gen9trainerbluerblv50` with the lineup's team on both sides: 4/4 won, 23.5 turns, no errors or illegal actions. Team preview gets a random order, as poke-env's `Player.random_teampreview` gives on a server, without asking the agent or starting its clock.
 
+## Failures and seeds
+
+- A battle that fails inside the runner (the Node host crashes or replies with an error, or poke-env can't parse a line) is logged, counted in `stalled_battles` and left out, as on the server path. The worker starts a fresh Node host and the series goes on.
+- Every battle's PRNG state (four 16-bit words) and each side's team seed are drawn from one mixed stream (`random.Random`), seeded from `--seed` and the battle's index, or at random without `--seed`. The first version put a 31-bit seed into two of the four words and fixed the other two, so all battles shared the low half of their PRNG state. The fidelity and speed runs above used that version. Their teams were all different and their results matched the server path's, so no effect was seen, but the new seeds remove the shared state.
+
 ## Known gaps
 
-- A battle that fails inside the runner (the Node host crashes or replies with an error) stops the whole run. The lines already written to `--results-jsonl` stay.
 - `--seed` fixes the simulator's randomness (teams, damage rolls, speed ties). Agents with their own unseeded randomness still vary, so two seeded runs are not identical battle for battle.
 - The fast-sim fallback counts cover the agents that log "using the fast sim" (Mewtwo, and Arceus when Showdown's sim rejects a position).

@@ -96,7 +96,7 @@ class ArmResult:
     timeouts: int = 0
     random_moves: int = 0
     exceptions: int = 0
-    unplayed: int = 0
+    unplayed: int = 0  # battles left out of wins and n: the challenger never chose an action
     fallbacks: Dict[str, int] = field(default_factory=dict)  # agent name -> lookahead fallbacks to the fast sim
     elapsed_s: float = 0.0
 
@@ -143,6 +143,9 @@ def read_arm(config: Config, opponent: str, jsonl: Path, log: Optional[Path], el
             if not line.strip():
                 continue
             r = json.loads(line)
+            if r.get("unplayed"):  # the challenger never chose an action (see arena.runner.battle_record)
+                arm.unplayed += 1
+                continue
             arm.n += 1
             arm.wins += r["outcome"] == "win"
             means.append(r["latency_mean_ms"])
@@ -150,7 +153,6 @@ def read_arm(config: Config, opponent: str, jsonl: Path, log: Optional[Path], el
             arm.timeouts += r["timeouts"]
             arm.random_moves += r["random_moves"]
             arm.exceptions += r["agent_exceptions"]
-            arm.unplayed += bool(r.get("unplayed"))
     arm.mean_ms = sum(means) / len(means) if means else 0.0
     if log is not None and log.exists():
         for line in log.read_text(encoding="utf-8", errors="replace").splitlines():
@@ -253,16 +255,18 @@ def _fmt_fallbacks(arm: ArmResult) -> str:
     return ", ".join(f"{k} {v}" for k, v in sorted(arm.fallbacks.items())) or "0"
 
 
-def _fmt_exclusions(arm: ArmResult) -> str:
+def _fmt_flags(arm: ArmResult) -> str:
     parts = [f"{v} {k}" for k, v in (("timeouts", arm.timeouts), ("random moves", arm.random_moves),
-                                     ("exceptions", arm.exceptions), ("unplayed", arm.unplayed)) if v]
+                                     ("exceptions", arm.exceptions)) if v]
+    if arm.unplayed:
+        parts.append(f"{arm.unplayed} unplayed (left out of wins and n)")
     return ", ".join(parts) or "none"
 
 
 def results_table(arms: Sequence[ArmResult], control: ArmResult) -> str:
     """A markdown table of one stage: each arm against ``control`` (the control row has no comparison)."""
     rows = [
-        "| config | wins | n | Wilson 95% | vs control | z | p | mean / max decision | exclusions | fast-sim fallbacks |",
+        "| config | wins | n | Wilson 95% | vs control | z | p | mean / max decision | flags | fast-sim fallbacks |",
         "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for arm in arms:
@@ -274,7 +278,7 @@ def results_table(arms: Sequence[ArmResult], control: ArmResult) -> str:
             vs, z, p = f"{c.diff * 100:+.1f} pts ({c.low * 100:+.1f} to {c.high * 100:+.1f})", f"{c.z:.2f}", f"{c.p:.2f}"
         rows.append(
             f"| {arm.config.name} | {arm.wins} | {arm.n} | {arm.rate * 100:.0f}% ({lo * 100:.0f}-{hi * 100:.0f}%) | {vs} | {z} | {p} | "
-            f"{arm.mean_ms:,.0f} ms / {arm.max_ms:,.0f} ms | {_fmt_exclusions(arm)} | {_fmt_fallbacks(arm)} |"
+            f"{arm.mean_ms:,.0f} ms / {arm.max_ms:,.0f} ms | {_fmt_flags(arm)} | {_fmt_fallbacks(arm)} |"
         )
     return "\n".join(rows)
 
@@ -325,7 +329,7 @@ def run_experiment(exp: Experiment, readme: Path) -> str:
     sections.append(
         f"### Tier 1: screen, {exp.screen_battles} battles each against {exp.opponent}\n\n{results_table(stage, control1)}\n\n"
         + "\n".join(
-            f"- **{name}:** {'dropped, clearly worse (the 95% interval for the difference is below ' + format(-exp.drop_margin * 100, 'g') + ' points)' if v == 'drop' else 'advances'}"
+            f"- **{name}:** {'dropped, clearly worse (the 95% interval for the difference is below ' + format(0 - exp.drop_margin * 100, 'g') + ' points)' if v == 'drop' else 'advances'}"
             for name, v in verdicts.items()
         )
     )
@@ -411,7 +415,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         "Opponent": args.opponent, "Engine": args.engine, "Format": args.format, "Clock": f"{args.timeout:g} s a decision",
         "Battles": f"{args.screen_battles} each in tier 1, {args.confirm_battles} each in tier 2"
                    + (f", {args.heldout_battles} each against {', '.join(args.heldout)}" if args.heldout else ""),
-        "Drop rule": f"tier 1 drops a challenger only if the upper 95% bound of (challenger - control) is below {-args.drop_margin:g} points",
+        "Drop rule": f"tier 1 drops a challenger only if the upper 95% bound of (challenger - control) is below {0 - args.drop_margin:g} points",
         "Parallelism": (f"{workers} workers per config" if args.engine == "local" else f"server {args.server}, one battle at a time per config"),
     }
     readme.write_text(readme_skeleton(

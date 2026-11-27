@@ -5,7 +5,7 @@
 //   node arena/local_host.js <.showdown dir>
 //
 // Reads one JSON request per line on stdin and writes one JSON reply per line.
-//   {op: "start", format, seed, players: [{name, team}, {name, team}]}
+//   {op: "start", format, seed, players: [{name, team, seed}, {name, team, seed}]}
 //   {op: "choose", choices: {p1: "move 1", p2: "switch 3"}}
 //   {op: "forfeit", side: "p1"}
 // Every reply is {msgs: {p1: [line, ...], p2: [line, ...]}, ended: bool}: what each player would have
@@ -13,7 +13,9 @@
 // protocol line ("|move|p1a: Pikachu|Thunderbolt|p2a: Gyarados") or a "|request|{...}" or "|error|..."
 // line. Each player gets its own view (the simulator's `|split|` lines resolved for that side), so a
 // side's lines never carry the other side's hidden information.
-// `team` is null (a random-battle format generates one), packed, or Showdown export text.
+// `team` is null (a random-battle format generates one), packed, or Showdown export text. A seed is four
+// 16-bit words (Showdown's Gen 5 PRNG state); a player's seed generates its random team. arena/local.py sends
+// all of them. A battle seed may also be one integer, and a missing player seed is derived from the battle's.
 const path = require('path');
 const readline = require('readline');
 
@@ -69,7 +71,7 @@ function handle(req) {
 		write(`>start ${JSON.stringify({formatid: req.format, seed})}`);
 		req.players.forEach((p, i) => {
 			// Random teams come from each player's own seed, not the battle's, so derive one from the battle's
-			const opts = {name: p.name, seed: [seed[0], seed[1], 0x7e4d + i, seed[3]]};
+			const opts = {name: p.name, seed: Array.isArray(p.seed) ? p.seed : [seed[0], seed[1], 0x7e4d + i, seed[3]]};
 			const team = packed(p.team);
 			if (team) opts.team = team;
 			write(`>player p${i + 1} ${JSON.stringify(opts)}`);

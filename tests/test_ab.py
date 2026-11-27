@@ -102,8 +102,9 @@ def test_read_arm_totals_and_counts_fallbacks_by_agent(tmp_path):
         "Mewtwo-b: lookahead engine too slow, using the fast sim: 3 ms\n"
     )
     a = read_arm(Config("c", "random"), "o", jsonl, log, elapsed_s=12.5)
-    assert (a.wins, a.n, a.timeouts, a.random_moves, a.unplayed) == (2, 3, 2, 2, 1)
-    assert a.mean_ms == pytest.approx(200.0) and a.max_ms == 900
+    # the unplayed battle is left out of wins, n and the decision times
+    assert (a.wins, a.n, a.timeouts, a.random_moves, a.unplayed) == (1, 2, 2, 2, 1)
+    assert a.mean_ms == pytest.approx(150.0) and a.max_ms == 900
     assert a.fallbacks == {"SearchBot-v1": 2, "Mewtwo-b": 1}
 
 
@@ -116,7 +117,7 @@ def test_results_table_has_the_columns_the_readmes_use():
     ctl, c = arm("ctl", 150, 300, mean_ms=800, max_ms=2100), arm("c", 170, 300, mean_ms=1100, max_ms=4400, timeouts=1, fallbacks={"SearchBot-v1": 7})
     table = ab.results_table([ctl, c], ctl)
     header, _, ctl_row, c_row = table.splitlines()
-    for col in ("wins", "n", "Wilson 95%", "z", "p", "mean / max decision", "exclusions", "fast-sim fallbacks"):
+    for col in ("wins", "n", "Wilson 95%", "z", "p", "mean / max decision", "flags", "fast-sim fallbacks"):
         assert col in header
     assert "(control)" in ctl_row and "150" in ctl_row
     assert "170" in c_row and "57% (51-62%)" in c_row and "+6.7 pts" in c_row and "1 timeouts" in c_row and "SearchBot-v1 7" in c_row
@@ -185,9 +186,12 @@ needs_showdown = pytest.mark.skipif(not available(), reason="needs node and a bu
 @needs_showdown
 def test_a_tiny_experiment_end_to_end(tmp_path):
     out = tmp_path / "run"
+    # Random against random can lose 4/4 to 0/4 by chance (about 1 run in 30 at 4 battles), which drops the
+    # challenger in tier 1; a 100-point drop margin keeps every tier running
     code = ab.main(["--name", "tiny", "--agent", "random", "--predict", "no difference", "--control", "ctl",
                     "--challenger", "chal", "--opponent", "random", "--screen-battles", "4", "--confirm-battles", "4",
-                    "--heldout", "v0-heuristic", "--heldout-battles", "2", "--workers", "1", "--out-dir", str(out)])
+                    "--drop-margin", "100", "--heldout", "v0-heuristic", "--heldout-battles", "2", "--workers", "1",
+                    "--out-dir", str(out)])
     assert code == 0
     readme = (out / "README.md").read_text()
     assert "no difference" in readme and "(running)" not in readme

@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 
 from agents.random.agent import RandomBot
-from arena.local import BattleHost, Seat, play_battle, run_local_tournament
+from arena.local import BattleHost, HostError, Seat, play_battle, run_local_tournament
 from arena.runner import TimedAgentWrapper, battle_record, new_battle_clock
 from pkmn_engine.agent import BaseAgent
 from pkmn_engine.showdown_sim import available
@@ -232,8 +232,35 @@ def test_team_preview_gets_an_order_without_asking_the_agent(host, pool, caplog)
 
     fmt = sorted(f for f in trainer_formats() if f.endswith("lv50"))[0]
     team = trainer_team(fmt)
+    a, b = Spy("A"), Spy("B")
     with caplog.at_level("INFO", logger="arena.local"):
-        _, _, result = play(host, pool, RandomBot("A"), RandomBot("B"), battle_format=fmt, seed=5,
-                            challenger_team=team, benchmark_team=team)
+        _, _, result = play(host, pool, a, b, battle_format=fmt, seed=5, challenger_team=team, benchmark_team=team)
     assert not [r.getMessage() for r in caplog.records if "rejected" in r.getMessage()]
     assert result.record["outcome"] in ("win", "loss")
+    assert a.states and b.states and min(s.turn_number for s in a.states + b.states) >= 1  # never asked at turn 0
+
+
+class BrokenHost:
+    """A battle host whose battles always fail, as when Node dies."""
+
+    restarts = 0
+
+    def start(self, *args, **kwargs):
+        raise HostError("the battle host exited")
+
+    def restart(self):
+        self.restarts += 1
+
+
+def test_a_battle_that_fails_in_the_runner_is_dropped_and_the_host_restarted(monkeypatch):
+    import arena.local as local
+
+    host = BrokenHost()
+    challenger, benchmark = TimedAgentWrapper(RandomBot("A"), 0.5), TimedAgentWrapper(RandomBot("B"), 0.5)
+    config = dict(battle_format="gen9randombattle", seed=None, challenger_team=None, benchmark_team=None,
+                  battle_timeout_seconds=60.0)
+    with ThreadPoolExecutor(max_workers=2) as threads:
+        monkeypatch.setattr(local, "_worker", dict(config=config, challenger=challenger, benchmark=benchmark, host=host,
+                                                   pool=threads, counter=local.FallbackCounter()))
+        assert local._play_index(0) is None
+    assert host.restarts == 1

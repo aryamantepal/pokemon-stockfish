@@ -23,7 +23,7 @@ import os
 import random
 import subprocess
 import time
-from concurrent.futures import Future, ProcessPoolExecutor, ThreadPoolExecutor, as_completed
+from concurrent.futures import Future, ProcessPoolExecutor, ThreadPoolExecutor, as_completed, wait
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
@@ -81,8 +81,9 @@ class BattleHost:
             raise HostError(reply["error"])
         return reply
 
-    def start(self, battle_format: str, seed: int, players: List[Dict[str, Optional[str]]]) -> Dict[str, Any]:
-        """Starts a battle (ending any earlier one) and returns each side's first lines."""
+    def start(self, battle_format: str, seed: Any, players: List[Dict[str, Any]]) -> Dict[str, Any]:
+        """Starts a battle (ending any earlier one) and returns each side's first lines. ``seed`` and each
+        player's optional ``seed`` are Showdown PRNG seeds: four 16-bit words (or one int, see local_host.js)."""
         if self.proc.poll() is not None:
             self.proc = self._spawn()
         return self._send({"op": "start", "format": battle_format, "seed": seed, "players": players})
@@ -92,6 +93,11 @@ class BattleHost:
 
     def forfeit(self, side: str) -> Dict[str, Any]:
         return self._send({"op": "forfeit", "side": side})
+
+    def restart(self) -> None:
+        """Stops Node and starts a fresh one, for after a battle failed in it."""
+        self.close()
+        self.proc = self._spawn()
 
     def close(self) -> None:
         try:
@@ -242,7 +248,11 @@ def play_battle(
     }
     ours = seats["p1" if challenger_is_p1 else "p2"]
     theirs = seats["p2" if challenger_is_p1 else "p1"]
-    sim_seed = random.getrandbits(31) if seed is None else (seed * 1_000_003 + index) & 0x7FFFFFFF
+    # Showdown's PRNG state is four 16-bit words. Draw every word, for the battle and for each side's team, from
+    # one mixed stream, so that battles with nearby seeds don't share most of their PRNG state.
+    mixer = random.Random(random.getrandbits(64) if seed is None else seed * 1_000_003 + index)
+    sim_seed = [mixer.getrandbits(16) for _ in range(4)]
+    player_seeds = [[mixer.getrandbits(16) for _ in range(4)] for _ in range(2)]
     fallbacks_before = fallback_counts() if fallback_counts else (0, 0)
 
     own_pool = pool is None
@@ -250,7 +260,9 @@ def play_battle(
     deadline = time.monotonic() + battle_timeout_seconds
     stalled = False
     try:
-        reply = host.start(battle_format, sim_seed, [{"name": names[i], "team": teams[i]} for i in range(2)])
+        reply = host.start(
+            battle_format, sim_seed, [{"name": names[i], "team": teams[i], "seed": player_seeds[i]} for i in range(2)],
+        )
         while True:
             for role, seat in seats.items():
                 seat.feed(reply["msgs"][role])
@@ -265,16 +277,20 @@ def play_battle(
             futures: Dict[Future, Seat] = {pool.submit(s.decide): s for s in deciding}
             choices: Dict[str, str] = {}
             forfeiter: Optional[Seat] = None
-            for future in as_completed(futures):
-                seat = futures[future]
-                choice = future.result()
-                if choice is None:
-                    forfeiter = forfeiter or seat
-                else:
-                    choices[seat.role] = choice
-                    seat.last_choice = choice
-                    seat.needs_choice = False
-                    seat.choices_sent += 1
+            try:
+                for future in as_completed(futures):
+                    seat = futures[future]
+                    choice = future.result()
+                    if choice is None:
+                        forfeiter = forfeiter or seat
+                    else:
+                        choices[seat.role] = choice
+                        seat.last_choice = choice
+                        seat.needs_choice = False
+                        seat.choices_sent += 1
+            except BaseException:
+                wait(futures)  # the other side's decision must not run on into the worker's next battle
+                raise
             reply = host.forfeit(forfeiter.role) if forfeiter else host.choose(choices)
     finally:
         if own_pool:
@@ -341,15 +357,25 @@ def _init_worker(config: Dict[str, Any]) -> None:
     )
 
 
-def _play_index(index: int) -> BattleResult:
+def _play_index(index: int) -> Optional[BattleResult]:
+    """Plays battle ``index`` on this worker. A battle the runner can't finish (the Node host fails, or a line
+    poke-env can't parse) is logged and returns None, and the worker starts a fresh Node for the next one."""
     w, c = _worker, _worker["config"]
     names = (w["challenger"].name, w["benchmark"].name)
     counts = lambda: tuple(w["counter"].by_agent.get(n, 0) for n in names)
-    return play_battle(
-        w["host"], w["challenger"], w["benchmark"], index=index, battle_format=c["battle_format"], seed=c["seed"],
-        challenger_team=c["challenger_team"], benchmark_team=c["benchmark_team"],
-        battle_timeout_seconds=c["battle_timeout_seconds"], pool=w["pool"], fallback_counts=counts,
-    )
+    try:
+        return play_battle(
+            w["host"], w["challenger"], w["benchmark"], index=index, battle_format=c["battle_format"], seed=c["seed"],
+            challenger_team=c["challenger_team"], benchmark_team=c["benchmark_team"],
+            battle_timeout_seconds=c["battle_timeout_seconds"], pool=w["pool"], fallback_counts=counts,
+        )
+    except Exception:
+        logger.exception("battle %d failed in the runner and was dropped", index + 1)
+        battle_id = f"battle-{c['battle_format']}-{index + 1}"
+        w["challenger"].pop_battle_clock(battle_id)
+        w["benchmark"].pop_battle_clock(battle_id)
+        w["host"].restart()
+        return None
 
 
 def default_workers() -> int:
@@ -377,8 +403,8 @@ def run_local_tournament(
     on ``workers`` processes and returns the same statistics ``run_showdown_tournament`` does.
 
     ``results_jsonl`` gets one line per battle as each finishes, so the order is completion order.
-    A battle that outlives ``battle_timeout_seconds`` is counted in ``stalled_battles`` and left out;
-    the series goes on. Fixed-team formats need a team for each side (Showdown export text)."""
+    A battle that outlives ``battle_timeout_seconds``, or fails inside the runner, is counted in
+    ``stalled_battles`` and left out, as the server path does; the series goes on. Fixed-team formats need a team for each side (Showdown export text)."""
     if is_fixed_team_format(battle_format) and not (challenger_team and benchmark_team):
         raise ValueError(f"{battle_format} needs a team for both sides (Showdown export format)")
     if not available():
@@ -401,9 +427,10 @@ def run_local_tournament(
         futures = [executor.submit(_play_index, i) for i in range(matches)]
         for future in as_completed(futures):
             result = future.result()
-            if result.stalled:
+            if result is None or result.stalled:
                 stalled += 1
-                logger.error("%s exceeded %.0fs and was dropped", result.battle_id, battle_timeout_seconds)
+                if result is not None:
+                    logger.error("%s exceeded %.0fs and was dropped", result.battle_id, battle_timeout_seconds)
                 continue
             results.append(result)
             writer.write(result.record)
