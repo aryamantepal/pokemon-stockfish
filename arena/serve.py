@@ -54,6 +54,8 @@ from pkmn_engine.agent import BaseAgent, PokeEnvAgentAdapter
 
 logger = logging.getLogger(__name__)
 
+SERVER_WAIT_SECONDS = 60.0
+
 # How long to wait for a battle to start after accepting; a challenge that was
 # cancelled (or is a duplicate) never starts one
 ACCEPT_TIMEOUT_SECONDS = 10.0
@@ -221,7 +223,9 @@ async def serve(
         agent,
         timeout_seconds=timeout_seconds,
         account_configuration=AccountConfiguration(username, None),
-        server_configuration=server_configuration(server_host, server_port),
+        # On the hosted Arena the bots and Showdown restart together, and Showdown takes a few
+        # seconds to listen, so wait for it instead of failing into a systemd restart
+        server_configuration=server_configuration(server_host, server_port, wait_seconds=SERVER_WAIT_SECONDS),
         battle_format=battle_format,
         team=team,
         extra_formats=trainer_formats() if trainers else (),

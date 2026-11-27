@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
+import logging
 import socket
+import time
 from typing import Any
+
+logger = logging.getLogger(__name__)
 
 
 def is_showdown_running(host: str = "localhost", port: int = 8000, timeout: float = 0.5) -> bool:
@@ -13,6 +17,21 @@ def is_showdown_running(host: str = "localhost", port: int = 8000, timeout: floa
             return True
     except OSError:
         return False
+
+
+def wait_for_showdown(host: str, port: int, wait_seconds: float, interval: float = 1.0) -> bool:
+    """Checks for the server every ``interval`` seconds until it answers or ``wait_seconds`` pass."""
+    deadline = time.monotonic() + wait_seconds
+    if is_showdown_running(host, port):
+        return True
+    if wait_seconds <= 0:
+        return False
+    logger.info("Waiting up to %.0f s for the Showdown server on %s:%d", wait_seconds, host, port)
+    while time.monotonic() < deadline:
+        time.sleep(max(0.0, min(interval, deadline - time.monotonic())))
+        if is_showdown_running(host, port):
+            return True
+    return False
 
 
 def parse_server_address(address: str, default_port: int = 8000) -> tuple[str, int]:
@@ -25,11 +44,12 @@ def parse_server_address(address: str, default_port: int = 8000) -> tuple[str, i
     return host or "localhost", int(port)
 
 
-def server_configuration(host: str, port: int) -> Any:
-    """poke-env ServerConfiguration for a running server; raises ConnectionError if it is offline."""
+def server_configuration(host: str, port: int, wait_seconds: float = 0.0) -> Any:
+    """poke-env ServerConfiguration for a running server. Waits up to ``wait_seconds`` for it to
+    start, then raises ConnectionError if it is still offline."""
     from poke_env import ServerConfiguration
 
-    if not is_showdown_running(host, port):
+    if not wait_for_showdown(host, port, wait_seconds):
         raise ConnectionError(
             f"Pokémon Showdown server is not running on {host}:{port}.\n\n"
             "To start a local Pokémon Showdown server:\n"
