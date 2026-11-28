@@ -68,3 +68,5 @@ Commit a2fe888. Machine shared with other sessions (load average about 6 to 9). 
 The fallbacks are now about even between arms. Old Mewtwo's 53% in the screen against 78% in the confirm tier, with about 4 times the fallbacks, says load still weakens Mewtwo on the 500 ms clock.
 
 Reading: the change helps Arceus against a setup sweeper (+8.5, p = 0.04). For Mewtwo every complete run points the same way (+6, +15, +5.5) without a significant confirm tier. Arceus's -6 against Mewtwo is not significant but needs ruling out; `arceus-vs-mewtwo-300/` runs 300 more each.
+
+**Arceus against Mewtwo, 300 more each** (`arceus-vs-mewtwo-300/`, `arena.run --engine local --workers 2 --timeout 60`, both arms at once): new 172/300 (57.3%), old 160/300 (53.3%), +4.0 points (-3.9 to +11.9). No timeouts, unplayed battles or fallbacks. The -6 in the 100-battle held-out check was noise: the change does not cost Arceus against Mewtwo.
