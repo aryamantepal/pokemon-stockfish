@@ -44,3 +44,27 @@ Fallbacks per arm (challenger decisions): screen new 406, old 899; confirm new 1
 - `mewtwo-vs-sweeper/`: the partial A/B, with per-battle JSONL and logs.
 
 Tests: `tests/test_search_bot.py` has new tests for the threat count, HP scaling, unreachable targets, both sides, and the zero setting. The full suite passed (670 tests) except one fake in `tests/test_arceus.py` that did not accept the new `heuristic_roles` argument; that is fixed and passes.
+
+## Rerun, 2026-11-28 (both arms side by side, so machine load hits them equally)
+
+Commit a2fe888. Machine shared with other sessions (load average about 6 to 9). Each arm 2 battles at a time, both arms at once.
+
+**Arceus** (`arceus-vs-sweeper/`, 60 s clock, `ARCEUS_SIM_WORKERS=1`). Prediction, written first: new 3 to 8 points better against SetupSweeper, within 3 points against Mewtwo. No fast-sim fallbacks and no timeouts in either arm.
+
+| tier | old | new | new minus old (95%) |
+|---|---|---|---|
+| screen, 100 each vs SetupSweeper | 77/100 | 81/100 | +4.0 (-7.3 to +15.2) |
+| confirm, 200 fresh each vs SetupSweeper | 145/200 | 162/200 | **+8.5 (+0.2 to +16.7), p = 0.04** |
+| held out, 100 each vs Mewtwo | 55/100 | 49/100 | -6.0 (-19.4 to +7.7) |
+
+**Mewtwo** (`mewtwo-vs-sweeper-2/`, 500 ms clock). Prediction: new 4 to 8 points better against SetupSweeper, within 3 against Alakazam.
+
+| tier | old | new | new minus old (95%) | fast-sim fallbacks old / new |
+|---|---|---|---|---|
+| screen, 100 each vs SetupSweeper | 53/100 | 68/100 | +15.0 (+1.5 to +27.8) | 2,281 / 2,055 |
+| confirm, 200 fresh each vs SetupSweeper | 156/200 | 167/200 | +5.5 (-2.3 to +13.2), no measured difference | 458 / 575 |
+| held out, 100 each vs Alakazam | 77/100 | 76/100 | -1.0 (-12.7 to +10.7) | 220 / 143 |
+
+The fallbacks are now about even between arms. Old Mewtwo's 53% in the screen against 78% in the confirm tier, with about 4 times the fallbacks, says load still weakens Mewtwo on the 500 ms clock.
+
+Reading: the change helps Arceus against a setup sweeper (+8.5, p = 0.04). For Mewtwo every complete run points the same way (+6, +15, +5.5) without a significant confirm tier. Arceus's -6 against Mewtwo is not significant but needs ruling out; `arceus-vs-mewtwo-300/` runs 300 more each.

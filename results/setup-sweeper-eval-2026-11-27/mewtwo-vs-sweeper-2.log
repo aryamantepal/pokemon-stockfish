@@ -1,0 +1,27 @@
+Run folder: results/setup-sweeper-eval-2026-11-27/mewtwo-vs-sweeper-2
+### Tier 1: screen, 100 battles each against agents/setup_sweeper/agent.py
+
+| config | wins | n | Wilson 95% | vs control | z | p | mean / max decision | flags | fast-sim fallbacks |
+|---|---|---|---|---|---|---|---|---|---|
+| old | 53 | 100 | 53% (43-62%) | (control) | (control) | (control) | 47 ms / 839 ms | 5 timeouts, 5 random moves | MewtwoOld 2281 |
+| new | 68 | 100 | 68% (58-76%) | +15.0 pts (+1.5 to +27.8) | 2.17 | 0.03 | 65 ms / 665 ms | 5 timeouts, 5 random moves | SearchBot-v1 2055 |
+
+- **new:** advances
+
+### Tier 2: confirm, 200 fresh battles each against agents/setup_sweeper/agent.py
+
+| config | wins | n | Wilson 95% | vs control | z | p | mean / max decision | flags | fast-sim fallbacks |
+|---|---|---|---|---|---|---|---|---|---|
+| old | 156 | 200 | 78% (72-83%) | (control) | (control) | (control) | 194 ms / 509 ms | 3 timeouts, 3 random moves | MewtwoOld 458 |
+| new | 167 | 200 | 84% (78-88%) | +5.5 pts (-2.3 to +13.2) | 1.40 | 0.16 | 193 ms / 542 ms | 4 timeouts, 4 random moves | SearchBot-v1 575 |
+
+- **new:** no measured difference (+5.5 points, 95% interval -2.3 to +13.2).
+
+### Held out: 100 battles each against v0-heuristic
+
+Not tuned on, and decides nothing.
+
+| config | wins | n | Wilson 95% | vs control | z | p | mean / max decision | flags | fast-sim fallbacks |
+|---|---|---|---|---|---|---|---|---|---|
+| old | 77 | 100 | 77% (68-84%) | (control) | (control) | (control) | 198 ms / 510 ms | 1 timeouts, 1 random moves | MewtwoOld 220 |
+| new | 76 | 100 | 76% (67-83%) | -1.0 pts (-12.7 to +10.7) | -0.17 | 0.87 | 205 ms / 493 ms | none | SearchBot-v1 143 |
