@@ -25,6 +25,7 @@ seed, so one position, one seed and one iteration count give one decision.
 
 from __future__ import annotations
 
+import gc
 import math
 import os
 import random
@@ -123,6 +124,7 @@ class MCTS:
             engine.rng = random.Random(seed)
         self.roles = heuristic_roles(engine, sweep_value)
         self.iterations = 0
+        self.slowest = 0.0  # the longest iteration so far, in seconds
         opp_state = opponent_view(state, engine)
         self.base = self.roles.evaluate(state, opp_state)  # what a leaf's score is measured from
         self.root = self._node(state, opp_state, settings.depth, 0)
@@ -137,12 +139,31 @@ class MCTS:
         return Node(state, opp_state, ours, theirs, turns_left, plies)
 
     def run(self, deadline: float, max_iterations: int = 10**9, clock: Callable[[], float] = time.monotonic) -> None:
+        """Iterate until ``deadline``, never starting an iteration that the slowest one so far says would end after it.
+
+        The cyclic garbage collector is off meanwhile. A tree of tens of thousands of states makes a full collection take
+        up to seconds under load, and one landed inside a single iteration and overran the 10 s clock by 2.3 s. The tree has
+        no reference cycles (nothing in a node points back to its parent), so refcounting frees it.
+        """
         root = self.root
         if not root.ours or not root.theirs:
             return
-        while self.iterations < max_iterations and (self.iterations == 0 or clock() < deadline):
-            self._simulate(root)
-            self.iterations += 1
+        collecting = gc.isenabled()
+        gc.disable()
+        try:
+            last = clock()
+            while self.iterations < max_iterations:
+                now = clock()
+                if self.iterations:
+                    self.slowest = max(self.slowest, now - last)
+                    if now + self.slowest >= deadline:
+                        break
+                last = now
+                self._simulate(root)
+                self.iterations += 1
+        finally:
+            if collecting:
+                gc.enable()
 
     def best_action(self) -> Action:
         """The most visited root action; a tie goes to the higher mean, then to a random one."""

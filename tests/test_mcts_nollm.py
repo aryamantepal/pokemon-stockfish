@@ -1,5 +1,6 @@
 """MCTSNoLLM tests. They run on the fast sim, so they need no Node and cost nothing."""
 
+import gc
 import math
 import time
 import urllib.request
@@ -53,6 +54,38 @@ def test_respects_the_budget_on_an_injected_clock():
     _, tree = search.mcts(lethal_position(), DeterministicEngine(seed=42), search.Settings(budget_ms=3000),
                           clock=lambda: float(next(ticks)))
     assert 1 <= tree.iterations < 10  # the clock moves 1 s per read, so about 3 iterations fit
+
+
+def test_does_not_start_an_iteration_the_slowest_one_says_would_overrun():
+    class Clock:
+        """Each read is 4 s after the last, so each iteration takes 4 s."""
+
+        def __init__(self):
+            self.now = -4.0
+
+        def __call__(self):
+            self.now += 4.0
+            return self.now
+
+    tree = search.MCTS(lethal_position(), DeterministicEngine(seed=42))
+    clock = Clock()
+    tree.run(deadline=14.0, clock=clock)
+    # reads at 0, 4, 8, 12: the iteration begun at 8 s ends at 12 s, but one begun at 12 s would end at 16 s, past the deadline
+    assert tree.iterations == 2 and tree.slowest == 4.0
+
+
+def test_the_garbage_collector_is_off_during_the_search_and_back_on_after():
+    seen = []
+
+    class Engine(DeterministicEngine):
+        def step(self, *args):
+            seen.append(gc.isenabled())
+            return super().step(*args)
+
+    assert gc.isenabled()
+    search.mcts(lethal_position(), Engine(seed=42), max_iterations=20)
+    assert seen and not any(seen)
+    assert gc.isenabled()
 
 
 def test_always_runs_one_iteration():

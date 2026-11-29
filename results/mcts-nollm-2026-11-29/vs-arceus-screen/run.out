@@ -1,0 +1,55 @@
+🚀 Initializing arena: Challenger 'agents/mcts_nollm/agent.py' vs Benchmark 'v2-pokechamp'
+🎮 Format: gen9randombattle | Engine: local | Matches: 100
+Workers: 4
+WARNING arena.runner: Agent MCTSNoLLM exceeded 10000ms budget in battle-gen9randombattle-7, turn 21 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent MCTSNoLLM exceeded 10000ms budget in battle-gen9randombattle-42, turn 2 (1 consecutive). Playing a random legal move.
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 6.55 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 6.73 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 6.73 ms each
+WARNING arena.runner: Agent MCTSNoLLM exceeded 10000ms budget in battle-gen9randombattle-79, turn 2 (1 consecutive). Playing a random legal move.
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 6.73 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 6.73 ms each
+
+=======================================================
+🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD
+=======================================================
+╒═════════════════════════════════════╤═══════════════════════════════════════════════════════════════════╕
+│ Challenger                          │ MCTSNoLLM                                                         │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Benchmark                           │ Arceus                                                            │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Matches Played                      │ 100                                                               │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Challenger Wins                     │ 56                                                                │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Benchmark Wins                      │ 44                                                                │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Draws                               │ 0                                                                 │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Challenger Win Rate                 │ 56.0%                                                             │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Avg Turns per Match                 │ 31.3                                                              │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Avg Decision Latency                │ 7170.58 ms                                                        │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Timeout Violations                  │ 3                                                                 │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Forfeits                            │ 0                                                                 │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Illegal Actions / Agent Errors      │ 0 / 0                                                             │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ LLM fallback battles                │ n/a                                                               │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Agent exceptions (battles)          │ 0 (0)                                                             │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Unplayed battles (no decision made) │ 0                                                                 │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Clean Win Rate                      │ 56.0% (56/100 battles, no fallback, exception or unplayed battle) │
+╘═════════════════════════════════════╧═══════════════════════════════════════════════════════════════════╛
+=======================================================
+Tera: 100/100 battles, median turn 2, turns 1-2: 69 (69.0%)
+Tera turns: 1:43, 2:26, 3:13, 4:11, 5:2, 6:3, 7:1, 8:1
+Switching: 704 voluntary switches (7.04 per battle); stayed in and KO'd before moving: 154 (1.54 per battle, 4.93 per 100 turns, 3126 turns)
+Failed repeats: 7 (0.07 per battle, 2210 moves): first-turn moves 1, Protect 6, Curse with nothing to raise 0
+
+Per-battle results written to results/mcts-nollm-2026-11-29/vs-arceus-screen/battles.jsonl
