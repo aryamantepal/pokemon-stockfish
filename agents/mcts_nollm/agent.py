@@ -12,6 +12,7 @@ is what Arceus does (the legal Tera moves are ordinary actions of the search, wi
 
 from __future__ import annotations
 
+import gc
 import json
 import logging
 import os
@@ -38,6 +39,7 @@ class MCTSNoLLM(BaseAgent):
         self.fallback = DeterministicEngine(seed=42)
         self._forced_switch = None  # SearchBot, on the same engine
         self._battles = 0
+        self._tree = None  # the last decision's search tree, freed at the start of the next one (``_release_tree``)
 
     @property
     def engine(self):
@@ -52,6 +54,7 @@ class MCTSNoLLM(BaseAgent):
         return self._forced_switch
 
     def reset(self, battle_id: str) -> None:
+        self._release_tree()
         self._battles += 1
         if self._engine is not None and self._battles % ENGINE_RECYCLE_BATTLES == 0:
             self.close()
@@ -60,6 +63,7 @@ class MCTSNoLLM(BaseAgent):
         self.forced_switch_bot.reset(battle_id)
 
     def close(self) -> None:
+        self._release_tree()
         if hasattr(self._engine, "close"):
             self._engine.close()
 
@@ -74,7 +78,14 @@ class MCTSNoLLM(BaseAgent):
         if state.force_switch or state.active_pokemon is None or state.active_pokemon.is_fainted:
             return self.forced_switch_bot.choose_action(state)
         seed = search.SEED + state.turn_number
-        with search.gc_paused():
+        # The cyclic collector stays off from here until the tree is freed. A collection over a tree of tens of thousands of
+        # states takes seconds on a loaded machine, and it landed inside the search and again right after it, so a 10 s
+        # decision took 10.3 s. Freeing the tree takes up to a second too, so it waits for the next decision (``_release_tree``),
+        # whose search deadline is counted from its own start and so absorbs the cost. The tree has no reference cycles
+        # (nothing in a node points back to its parent), so refcounting frees it.
+        self._release_tree()
+        gc.disable()
+        try:
             try:
                 action, tree = search.mcts(state, engine, self.settings, seed=seed, started=started)
             except RuntimeError as e:
@@ -83,9 +94,19 @@ class MCTSNoLLM(BaseAgent):
                     raise
                 logger.warning("%s: lookahead engine failed, using the fast sim: %s", self.name, (str(e).splitlines() or [""])[0])
                 action, tree = search.mcts(state, self.fallback, self.settings, seed=seed, started=started)
-            stats = {"iterations": tree.iterations, "slowest_iteration_ms": round(tree.slowest * 1000, 1)}
-            del tree  # freed here, while the collector is still off
+        except BaseException:
+            gc.enable()
+            raise
+        self._tree = tree
         if self.decision_log:
             with open(self.decision_log, "a") as f:
-                f.write(json.dumps({"ms": round((time.monotonic() - started) * 1000, 1), **stats}) + "\n")
+                f.write(json.dumps({"ms": round((time.monotonic() - started) * 1000, 1), "iterations": tree.iterations,
+                                    "slowest_iteration_ms": round(tree.slowest * 1000, 1)}) + "\n")
         return action
+
+    def _release_tree(self) -> None:
+        """Frees the last tree, collects what is left over a small heap, and turns the cyclic collector back on."""
+        if self._tree is not None:
+            self._tree = None
+            gc.collect()
+        gc.enable()

@@ -25,14 +25,12 @@ seed, so one position, one seed and one iteration count give one decision.
 
 from __future__ import annotations
 
-import contextlib
-import gc
 import math
 import os
 import random
 import time
 from dataclasses import dataclass, field
-from typing import Callable, Dict, Iterator, List, Optional, Tuple
+from typing import Callable, Dict, List, Optional, Tuple
 
 from agents.pokechamp.search import Engine, heuristic_roles, opponent_view
 from pkmn_engine.action import Action
@@ -65,24 +63,6 @@ class Settings:
 
         return cls(read("MCTS_BUDGET_MS", BUDGET_MS, float), read("MCTS_DEPTH", DEPTH, int), read("MCTS_K", DPW_K, float),
                    read("MCTS_ALPHA", DPW_ALPHA, float), read("MCTS_C", UCB_C, float), read("MCTS_SCALE", SCORE_SCALE, float))
-
-
-@contextlib.contextmanager
-def gc_paused() -> Iterator[None]:
-    """The cyclic garbage collector is off inside the block. Drop the tree before leaving it.
-
-    A tree of tens of thousands of states makes a full collection take seconds on a loaded machine. Left on, one landed
-    inside an iteration. Switched off for the loop only, the first allocation after switching it back on ran one over the
-    tree, which was still alive. Either way a 10 s decision took 10.3 s. The tree has no reference cycles (nothing in a
-    node points back to its parent), so refcounting frees it, and the collection after the block runs over a small heap.
-    """
-    collecting = gc.isenabled()
-    gc.disable()
-    try:
-        yield
-    finally:
-        if collecting:
-            gc.enable()
 
 
 def squash(score: float, scale: float = SCORE_SCALE) -> float:

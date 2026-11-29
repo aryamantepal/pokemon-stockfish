@@ -17,6 +17,14 @@ from pkmn_engine.state import BattleField, BattleState
 from tests.test_pokechamp import lethal_position, mon, move
 
 
+@pytest.fixture(autouse=True)
+def collector_on():
+    """A decision leaves the cyclic collector off until the next one frees its tree; don't let that leak into other tests."""
+    gc.enable()
+    yield
+    gc.enable()
+
+
 def agent(**env):
     bot = MCTSNoLLM()
     bot._engine = DeterministicEngine(seed=42)
@@ -86,9 +94,30 @@ def test_the_garbage_collector_is_off_for_the_decision_and_back_on_after():
     bot._engine = Engine(seed=42)
     bot.settings = search.Settings(budget_ms=50)
     assert gc.isenabled()
-    bot.choose_action(lethal_position())
-    assert seen and not any(seen)
-    assert gc.isenabled()
+    try:
+        bot.choose_action(lethal_position())
+        assert seen and not any(seen)
+        assert not gc.isenabled()  # still off: the tree is alive until the next decision (or reset, or close) frees it
+        assert bot._tree is not None
+        bot.reset("b2")
+        assert gc.isenabled() and bot._tree is None
+    finally:
+        gc.enable()
+
+
+def test_the_next_decision_frees_the_last_tree_and_turns_the_collector_back_on_when_it_ends():
+    bot = MCTSNoLLM()
+    bot._engine = DeterministicEngine(seed=42)
+    bot.settings = search.Settings(budget_ms=20)
+    try:
+        bot.choose_action(lethal_position())
+        first = bot._tree
+        bot.choose_action(lethal_position())
+        assert bot._tree is not first
+        bot.close()
+        assert gc.isenabled() and bot._tree is None
+    finally:
+        gc.enable()
 
 
 def test_the_garbage_collector_comes_back_on_when_the_search_raises():
