@@ -74,7 +74,7 @@ def test_does_not_start_an_iteration_the_slowest_one_says_would_overrun():
     assert tree.iterations == 2 and tree.slowest == 4.0
 
 
-def test_the_garbage_collector_is_off_during_the_search_and_back_on_after():
+def test_the_garbage_collector_is_off_for_the_decision_and_back_on_after():
     seen = []
 
     class Engine(DeterministicEngine):
@@ -82,9 +82,24 @@ def test_the_garbage_collector_is_off_during_the_search_and_back_on_after():
             seen.append(gc.isenabled())
             return super().step(*args)
 
+    bot = MCTSNoLLM()
+    bot._engine = Engine(seed=42)
+    bot.settings = search.Settings(budget_ms=50)
     assert gc.isenabled()
-    search.mcts(lethal_position(), Engine(seed=42), max_iterations=20)
+    bot.choose_action(lethal_position())
     assert seen and not any(seen)
+    assert gc.isenabled()
+
+
+def test_the_garbage_collector_comes_back_on_when_the_search_raises():
+    class Broken(DeterministicEngine):
+        def step(self, *args):
+            raise RuntimeError("boom")
+
+    bot = MCTSNoLLM()
+    bot._engine = bot.fallback = Broken(seed=1)
+    with pytest.raises(RuntimeError):
+        bot.choose_action(lethal_position())
     assert gc.isenabled()
 
 

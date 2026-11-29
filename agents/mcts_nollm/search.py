@@ -25,13 +25,14 @@ seed, so one position, one seed and one iteration count give one decision.
 
 from __future__ import annotations
 
+import contextlib
 import gc
 import math
 import os
 import random
 import time
 from dataclasses import dataclass, field
-from typing import Callable, Dict, List, Optional, Tuple
+from typing import Callable, Dict, Iterator, List, Optional, Tuple
 
 from agents.pokechamp.search import Engine, heuristic_roles, opponent_view
 from pkmn_engine.action import Action
@@ -64,6 +65,24 @@ class Settings:
 
         return cls(read("MCTS_BUDGET_MS", BUDGET_MS, float), read("MCTS_DEPTH", DEPTH, int), read("MCTS_K", DPW_K, float),
                    read("MCTS_ALPHA", DPW_ALPHA, float), read("MCTS_C", UCB_C, float), read("MCTS_SCALE", SCORE_SCALE, float))
+
+
+@contextlib.contextmanager
+def gc_paused() -> Iterator[None]:
+    """The cyclic garbage collector is off inside the block. Drop the tree before leaving it.
+
+    A tree of tens of thousands of states makes a full collection take seconds on a loaded machine. Left on, one landed
+    inside an iteration. Switched off for the loop only, the first allocation after switching it back on ran one over the
+    tree, which was still alive. Either way a 10 s decision took 10.3 s. The tree has no reference cycles (nothing in a
+    node points back to its parent), so refcounting frees it, and the collection after the block runs over a small heap.
+    """
+    collecting = gc.isenabled()
+    gc.disable()
+    try:
+        yield
+    finally:
+        if collecting:
+            gc.enable()
 
 
 def squash(score: float, scale: float = SCORE_SCALE) -> float:
@@ -139,31 +158,20 @@ class MCTS:
         return Node(state, opp_state, ours, theirs, turns_left, plies)
 
     def run(self, deadline: float, max_iterations: int = 10**9, clock: Callable[[], float] = time.monotonic) -> None:
-        """Iterate until ``deadline``, never starting an iteration that the slowest one so far says would end after it.
-
-        The cyclic garbage collector is off meanwhile. A tree of tens of thousands of states makes a full collection take
-        up to seconds under load, and one landed inside a single iteration and overran the 10 s clock by 2.3 s. The tree has
-        no reference cycles (nothing in a node points back to its parent), so refcounting frees it.
-        """
+        """Iterate until ``deadline``, never starting an iteration that the slowest one so far says would end after it."""
         root = self.root
         if not root.ours or not root.theirs:
             return
-        collecting = gc.isenabled()
-        gc.disable()
-        try:
-            last = clock()
-            while self.iterations < max_iterations:
-                now = clock()
-                if self.iterations:
-                    self.slowest = max(self.slowest, now - last)
-                    if now + self.slowest >= deadline:
-                        break
-                last = now
-                self._simulate(root)
-                self.iterations += 1
-        finally:
-            if collecting:
-                gc.enable()
+        last = clock()
+        while self.iterations < max_iterations:
+            now = clock()
+            if self.iterations:
+                self.slowest = max(self.slowest, now - last)
+                if now + self.slowest >= deadline:
+                    break
+            last = now
+            self._simulate(root)
+            self.iterations += 1
 
     def best_action(self) -> Action:
         """The most visited root action; a tie goes to the higher mean, then to a random one."""

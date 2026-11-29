@@ -74,16 +74,18 @@ class MCTSNoLLM(BaseAgent):
         if state.force_switch or state.active_pokemon is None or state.active_pokemon.is_fainted:
             return self.forced_switch_bot.choose_action(state)
         seed = search.SEED + state.turn_number
-        try:
-            action, tree = search.mcts(state, engine, self.settings, seed=seed, started=started)
-        except RuntimeError as e:
-            # Showdown's simulator rejects a position it can't play, such as the fast sim's made-up species. Decide on the fast sim.
-            if engine is self.fallback:
-                raise
-            logger.warning("%s: lookahead engine failed, using the fast sim: %s", self.name, (str(e).splitlines() or [""])[0])
-            action, tree = search.mcts(state, self.fallback, self.settings, seed=seed, started=started)
+        with search.gc_paused():
+            try:
+                action, tree = search.mcts(state, engine, self.settings, seed=seed, started=started)
+            except RuntimeError as e:
+                # Showdown's simulator rejects a position it can't play, such as the fast sim's made-up species. Decide on the fast sim.
+                if engine is self.fallback:
+                    raise
+                logger.warning("%s: lookahead engine failed, using the fast sim: %s", self.name, (str(e).splitlines() or [""])[0])
+                action, tree = search.mcts(state, self.fallback, self.settings, seed=seed, started=started)
+            stats = {"iterations": tree.iterations, "slowest_iteration_ms": round(tree.slowest * 1000, 1)}
+            del tree  # freed here, while the collector is still off
         if self.decision_log:
             with open(self.decision_log, "a") as f:
-                f.write(json.dumps({"ms": round((time.monotonic() - started) * 1000, 1), "iterations": tree.iterations,
-                                    "slowest_iteration_ms": round(tree.slowest * 1000, 1)}) + "\n")
+                f.write(json.dumps({"ms": round((time.monotonic() - started) * 1000, 1), **stats}) + "\n")
         return action
