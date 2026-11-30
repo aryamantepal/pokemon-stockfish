@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import re
 import os
 import sys
 from pathlib import Path
@@ -56,7 +57,7 @@ def load_accounts(path: str | Path) -> dict[str, dict[str, Any]]:
         if not isinstance(row, dict) or to_id(ident) != ident or row.get("league") not in LEAGUES:
             continue
         token_hash = row.get("tokenHash")
-        if not isinstance(token_hash, str) or len(token_hash) != 64:
+        if not isinstance(token_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", token_hash):  # parseStore's rule
             continue
         accounts[ident] = row
     return accounts

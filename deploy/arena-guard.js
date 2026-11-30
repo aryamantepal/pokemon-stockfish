@@ -67,7 +67,7 @@ function readCount(value, fallback) {
 function readWindowMs(value, fallbackMs) {
 	if (value === undefined || value === null || value === '') return fallbackMs;
 	const n = Number(value);
-	if (!Number.isFinite(n) || n <= 0) return fallbackMs;
+	if (!Number.isFinite(n) || n < 1) return fallbackMs; // under a second would floor to a 0 ms window, which limits nothing
 	return Math.floor(n) * 1000;
 }
 

@@ -167,11 +167,11 @@ def standings(records: Iterable[Mapping[str, Any]], min_games: int = MIN_GAMES) 
     ranked = [standing for standing in everyone if standing.games >= min_games]
     provisional = [standing for standing in everyone if standing.games < min_games]
 
-    def order(standing: Standing) -> tuple:
+    def order(standing: Standing) -> tuple[Any, ...]:
         rate = Fraction(standing.wins, standing.games)
         return (-rate, -standing.games, standing.name.casefold())
 
-    def first_win_order(standing: Standing) -> tuple:
+    def first_win_order(standing: Standing) -> tuple[Any, ...]:
         # A win with no readable time goes last
         return (standing.first_win == "", standing.first_win, standing.name.casefold())
 

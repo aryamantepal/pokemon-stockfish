@@ -49,11 +49,11 @@ def fit_ratings(names, games):
             information[i, j] -= v
             information[j, i] -= v
         step = np.linalg.solve(information, gradient)
-        if np.max(np.abs(step)) < 1e-8:
+        if np.max(np.abs(step)) < 1e-6:
             break
         scale = 1.0
         current = objective(x)
-        while objective(x + scale * step) > current:
+        while objective(x + scale * step) > current + 1e-12 * (1 + abs(current)):  # an increase below float noise is no increase
             scale /= 2
             if scale < 1e-10:
                 raise RuntimeError('Bradley–Terry line search failed')

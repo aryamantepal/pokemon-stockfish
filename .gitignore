@@ -60,3 +60,5 @@ logs/
 
 # Claude Code agent worktrees
 .claude/worktrees/
+.hypothesis/
+.mypy_cache/

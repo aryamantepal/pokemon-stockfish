@@ -166,7 +166,7 @@ class ProtocolLog:
 
     def win(self, winner_name: Optional[str]) -> None:
         self.lines.append("|")
-        if winner_name in self.names.values():
+        if winner_name is not None and winner_name in self.names.values():
             self.lines.append(f"|win|{_clean(winner_name)}")
         else:
             self.lines.append("|tie")
