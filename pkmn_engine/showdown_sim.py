@@ -186,11 +186,11 @@ class ShowdownSimEngine:
 
         results = []
         for r in raw:
-            st1, st2 = clone_state(s1), clone_state(s2)
+            st1, st2 = clone_state(s1, opponent=False), clone_state(s2, opponent=False)  # link_views replaces the opponent fields
             sides = r["sides"]
             _apply(st1, sides[0], BattleField(r["weather"], r["terrain"], sides[0]["conditions"], sides[1]["conditions"]))
             _apply(st2, sides[1], BattleField(r["weather"], r["terrain"], sides[1]["conditions"], sides[0]["conditions"]))
-            link_views(st1, st2)
+            link_views(st1, st2, copy_unseen=True)
             st1.turn_number = st2.turn_number = max(s1.turn_number, s2.turn_number) + 1
             # Showdown ends the battle once a side's listed team is gone, but that side may have Pokémon we haven't seen
             winner = battle_winner(st1, st2) if r["winner"] else None

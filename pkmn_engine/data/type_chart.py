@@ -61,12 +61,23 @@ TYPE_CHART: Dict[str, Dict[str, float]] = {
 }
 
 
+_MULTIPLIERS: Dict[Tuple[str, Tuple[str, ...]], float] = {}
+
+
 def get_type_multiplier(attack_type: str, defending_types: Tuple[str, ...] | list[str]) -> float:
     """Calculate the type effectiveness multiplier of an attack against defending types.
 
     Multipliers can be 0.0 (immune), 0.25 (double resisted), 0.5 (resisted), 1.0 (neutral),
-    2.0 (super effective), or 4.0 (double super effective).
+    2.0 (super effective), or 4.0 (double super effective). Answers are remembered per (attack, defending types).
     """
+    key = (attack_type, tuple(defending_types))
+    found = _MULTIPLIERS.get(key)
+    if found is None:
+        found = _MULTIPLIERS[key] = _type_multiplier(attack_type, key[1])
+    return found
+
+
+def _type_multiplier(attack_type: str, defending_types: Tuple[str, ...]) -> float:
     atk = attack_type.strip().lower()
     if atk not in TYPE_CHART:
         return 1.0

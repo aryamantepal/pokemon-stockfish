@@ -1,0 +1,155 @@
+{
+ "label": "new",
+ "started": "2026-11-30 04:14:09",
+ "python": "3.14.7",
+ "cpus": 10,
+ "load_at_start": [
+  45.3701171875,
+  48.4130859375,
+  39.826171875
+ ],
+ "benches": {
+  "det_step": {
+   "samples": [
+    {
+     "wall_s": 0.061453958973288536,
+     "cpu_s": 0.03238200000000001,
+     "node_cpu_s": 0.0,
+     "work": 2890,
+     "unit": "steps",
+     "load1": 45.3701171875,
+     "extra": null
+    }
+   ]
+  },
+  "clone_state": {
+   "samples": [
+    {
+     "wall_s": 0.01934029092080891,
+     "cpu_s": 0.004246,
+     "node_cpu_s": 0.0,
+     "work": 320,
+     "unit": "clones",
+     "load1": 45.3701171875,
+     "extra": null
+    }
+   ]
+  },
+  "evaluate_state": {
+   "samples": [
+    {
+     "wall_s": 0.04366266680881381,
+     "cpu_s": 0.019904999999999992,
+     "node_cpu_s": 0.0,
+     "work": 970,
+     "unit": "evals",
+     "load1": 45.3701171875,
+     "extra": null
+    }
+   ]
+  },
+  "showdown_step_many": {
+   "samples": [
+    {
+     "wall_s": 1.2240074169822037,
+     "cpu_s": 0.042328000000000005,
+     "node_cpu_s": 0.8799999999999999,
+     "work": 628,
+     "unit": "steps",
+     "load1": 45.3701171875,
+     "extra": null
+    }
+   ]
+  },
+  "searchbot_det": {
+   "samples": [
+    {
+     "wall_s": 0.05983329191803932,
+     "cpu_s": 0.041837999999999986,
+     "node_cpu_s": 0.0,
+     "work": 16,
+     "unit": "decisions",
+     "load1": 45.3701171875,
+     "extra": {
+      "steps": 1540,
+      "engine_calls": 1540
+     }
+    }
+   ]
+  },
+  "searchbot_showdown": {
+   "samples": [
+    {
+     "wall_s": 5.474582832772285,
+     "cpu_s": 0.303474,
+     "node_cpu_s": 3.5100000000000002,
+     "work": 16,
+     "unit": "decisions",
+     "load1": 45.3701171875,
+     "extra": {
+      "steps": 3232,
+      "engine_calls": 108
+     }
+    }
+   ]
+  },
+  "arceus_det": {
+   "samples": [
+    {
+     "wall_s": 0.08780570817179978,
+     "cpu_s": 0.069469,
+     "node_cpu_s": 0.0,
+     "work": 8,
+     "unit": "decisions",
+     "load1": 44.13916015625,
+     "extra": {
+      "steps": 3042,
+      "engine_calls": 3042
+     }
+    }
+   ]
+  },
+  "arceus_showdown": {
+   "samples": [
+    {
+     "wall_s": 11.21431183302775,
+     "cpu_s": 0.693043,
+     "node_cpu_s": 6.33,
+     "work": 8,
+     "unit": "decisions",
+     "load1": 44.13916015625,
+     "extra": {
+      "steps": 7160,
+      "engine_calls": 192
+     }
+    }
+   ]
+  },
+  "sim_battles": {
+   "samples": [
+    {
+     "wall_s": 0.1610779999755323,
+     "cpu_s": 0.14256599999999997,
+     "node_cpu_s": 0.0,
+     "work": 6,
+     "unit": "battles",
+     "load1": 44.95703125,
+     "extra": null
+    }
+   ]
+  },
+  "local_battles": {
+   "samples": [
+    {
+     "wall_s": 27.496924167033285,
+     "cpu_s": 2.4707920000000003,
+     "node_cpu_s": 16.68,
+     "work": 4,
+     "unit": "battles",
+     "load1": 44.95703125,
+     "extra": null
+    }
+   ]
+  }
+ }
+}

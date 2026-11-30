@@ -1,0 +1,30 @@
+........................................................................ [ 10%]
+........................................................................ [ 20%]
+........................................................................ [ 30%]
+........................................................................ [ 41%]
+........................................................................ [ 51%]
+........................................................................ [ 61%]
+........................................................................ [ 72%]
+........................................................................ [ 82%]
+........................................................................ [ 92%]
+....................................................                     [100%]
+============================= slowest 15 durations =============================
+35.33s call     tests/test_perf_equivalence.py::test_seeded_local_showdown_battles_replay_identically
+19.94s call     tests/test_arena_guard_server.py::test_a_poke_env_player_logs_in_with_its_token
+13.99s setup    tests/test_perf_equivalence.py::test_fast_sim_paths_match_the_golden_outputs[det_step]
+7.14s call     tests/test_arena_guard_server.py::test_registration_follows_the_rules
+6.65s call     tests/test_arena_guard_server.py::test_a_registered_name_needs_its_token
+5.69s call     tests/test_ab.py::test_a_tiny_experiment_end_to_end
+5.34s setup    tests/test_arena_guard_server.py::test_reserved_names_follow_the_forwarded_ip
+4.63s call     tests/test_arena_guard_server.py::test_remote_agent_logs_in_with_its_secret
+4.04s call     tests/test_arena_guard_server.py::test_presence_follows_the_agent_pinging
+3.68s call     tests/test_arena_guard_server.py::test_challenge_limit_stops_a_flood_and_not_the_server
+3.44s call     tests/test_arena_guard_server.py::test_the_server_records_a_remote_agents_battle
+3.22s call     tests/test_arena_guard_server.py::test_disconnected_name_is_free_for_a_different_address
+3.10s call     tests/test_arena_guard_server.py::test_reserved_names_follow_the_forwarded_ip
+2.74s call     tests/test_arena_guard_server.py::test_remote_login_replaces_a_connection_the_server_has_not_noticed_is_gone
+2.72s call     tests/test_arena_guard_server.py::test_the_maintainer_deletes_an_account_without_a_restart
+700 passed in 154.90s (0:02:34)
+real 156.29
+user 65.64
+sys 6.88

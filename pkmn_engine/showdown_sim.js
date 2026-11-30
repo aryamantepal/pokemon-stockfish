@@ -218,13 +218,23 @@ function choiceText(c, order, side, active) {
 	return move === 'default' ? move : `move ${move}${c.tera ? ' terastallize' : ''}`;
 }
 
-function play(req, sets, pair) {
+function play(req, sets, pair, played) {
 	// A forced switch (after a faint or U-turn) is a switch-in only: the target leads and no turn is played
 	const forced = req.sides.map((side, i) => side.forceSwitch && 'switch' in pair[i]);
 	const leads = req.sides.map((side, i) => {
 		if (forced[i]) return pair[i].switch;
 		return side.team[side.active].hp ? side.active : side.team.findIndex(m => m.hp);
 	});
+	// With a switch-in and no turn, the result depends only on who leads: the other side's choice is never read.
+	// Pairs that differ only there share one result (the same object, written out once per pair).
+	const key = forced.some(Boolean) ? leads.join(',') : null;
+	if (key !== null && played.has(key)) return played.get(key);
+	const result = playOne(req, sets, pair, forced, leads);
+	if (key !== null) played.set(key, result);
+	return result;
+}
+
+function playOne(req, sets, pair, forced, leads) {
 	const {battle, orders} = build(req, sets, leads);
 	const mark = battle.log.length;
 	const defaulted = [false, false];
@@ -278,7 +288,8 @@ readline.createInterface({input: process.stdin}).on('line', line => {
 			})};
 		} else {
 			const sets = req.sides.map(side => side.team.map(mon => completeSet(mon))); // shared by every pair
-			reply = {results: req.pairs.map(pair => play(req, sets, pair))};
+			const played = new Map(); // forced-switch results already played for this request
+			reply = {results: req.pairs.map(pair => play(req, sets, pair, played))};
 		}
 	} catch (e) {
 		reply = {error: String(e?.stack || e)};

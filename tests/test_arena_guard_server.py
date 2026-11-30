@@ -145,12 +145,15 @@ class ShowdownClient:
             if opcode in (0, 1):
                 return data.decode(errors="replace")
 
-    def collect(self, timeout, until=None):
-        """Read until `until` is found, the socket closes, or the timeout passes."""
+    def collect(self, timeout, until=None, first=False):
+        """Read until `until` (a marker, or a tuple of markers, any of which ends it) is found, the socket closes, or
+        the timeout passes. ``first`` returns after the first message that arrives, for callers that test what came
+        and ask again, so they don't sit out the whole timeout."""
+        markers = (until,) if isinstance(until, str) else until
         deadline = time.time() + timeout
         text = ""
         closed = False
-        while until is None or until not in text:
+        while markers is None or not any(m in text for m in markers):
             if time.time() >= deadline:
                 break
             try:
@@ -159,6 +162,8 @@ class ShowdownClient:
                 break
             except (ConnectionError, OSError):
                 closed = True
+                break
+            if first:
                 break
         return text, closed
 
@@ -294,7 +299,7 @@ def _login(client, name, timeout=10, token=""):
     text = ""
     closed = False
     while time.time() < deadline:
-        chunk, closed = client.collect(min(1.5, deadline - time.time()))
+        chunk, closed = client.collect(min(1.5, deadline - time.time()), first=True)
         text += chunk
         if "|nametaken|" in text or _logged_in(text, name):
             extra, extra_closed = client.collect(0.6)
@@ -375,7 +380,7 @@ def test_challenge_limit_stops_a_flood_and_not_the_server(showdown_server):
             deadline = time.time() + 25
             text = ""
             while time.time() < deadline:
-                chunk, closed = client.collect(min(2, deadline - time.time()))
+                chunk, closed = client.collect(min(2, deadline - time.time()), first=True)
                 text += chunk
                 if any(marker in text for marker in ("|popup|", "/challenge ", "wants to battle", "|error|")):
                     extra, _extra_closed = client.collect(0.4)
@@ -648,7 +653,7 @@ TOKEN = re.compile(r"(?<![A-Za-z0-9_-])[A-Za-z0-9_-]{43}(?![A-Za-z0-9_-])")
 def _register(client, league, timeout=10):
     """Sends /arenaregister and returns (the server's reply, the token it showed or None)."""
     client.send(f"|/arenaregister {league}")
-    text, _closed = client.collect(timeout, until="|popup|")
+    text, _closed = client.collect(timeout, until=("|popup|", "|error|", "/error "))  # a refusal is an error reply, not a popup
     extra, _closed = client.collect(0.5)
     text += extra
     found = TOKEN.search(text)

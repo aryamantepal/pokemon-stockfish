@@ -22,6 +22,9 @@ class MoveInfo:
     sampled: bool = False  # not revealed: drawn from the species' random-battle sets (ShowdownSimEngine.sample_sets)
 
 
+_LOWERED: Dict[Tuple[str, ...], Tuple[str, ...]] = {}  # PokemonState.effective_types, per types tuple
+
+
 @dataclass
 class PokemonState:
     species: str
@@ -58,7 +61,14 @@ class PokemonState:
     def effective_types(self) -> Tuple[str, ...]:
         if self.terastallized and self.tera_type:
             return (self.tera_type.lower(),)
-        return tuple(t.lower() for t in self.types)
+        types = self.types
+        try:
+            lowered = _LOWERED.get(types)
+            if lowered is None:
+                lowered = _LOWERED[types] = tuple(t.lower() for t in types)
+        except TypeError:  # an unhashable ``types`` (a list)
+            lowered = tuple(t.lower() for t in types)
+        return lowered
 
 
 @dataclass
@@ -269,40 +279,57 @@ def _pokemon_from_poke_env(p: Any, own: bool) -> PokemonState:
     )
 
 
-def clone_state(state: BattleState) -> BattleState:
-    """A copy of ``state`` equal to ``copy.deepcopy(state)``, about an order of magnitude faster.
+_new = object.__new__
+
+
+def _clone_move(m: MoveInfo) -> MoveInfo:
+    c = _new(MoveInfo)
+    c.__dict__ = m.__dict__.copy()
+    return c
+
+
+def _clone_mon(p: PokemonState, share_moves: bool = False) -> PokemonState:
+    c = _new(PokemonState)
+    d = p.__dict__.copy()
+    d["stats"] = p.stats.copy()
+    d["boosts"] = p.boosts.copy()
+    d["moves"] = p.moves[:] if share_moves else [_clone_move(m) for m in p.moves]
+    c.__dict__ = d
+    return c
+
+
+def clone_state(state: BattleState, opponent: bool = True, share_moves: bool = False) -> BattleState:
+    """A copy of ``state`` equal to ``copy.deepcopy(state)``, several times faster.
 
     The simulators copy the position once per simulated turn, and ``deepcopy``'s generic walk was most of a
     search's time. This copies each mutable part (teams, moves, stats, boosts, field conditions, the
     available-actions list) and shares the immutable ones (strings, tuples, frozen ``Action``s). Aliasing
     inside the state is kept: ``active_pokemon`` is still one of ``team``, and ``opponent_active`` is still the
-    same object as its entry in ``opponent_revealed_team``."""
-    memo: Dict[int, PokemonState] = {}
+    same object as its entry in ``opponent_revealed_team``.
 
-    def move(m: MoveInfo) -> MoveInfo:
-        c = object.__new__(MoveInfo)
-        c.__dict__.update(m.__dict__)
-        return c
+    ``opponent=False`` leaves ``opponent_active`` and ``opponent_revealed_team`` as the very objects ``state`` holds
+    (the list itself is still a new one), for ``DeterministicEngine.step``, which replaces them straight away.
+    ``share_moves=True`` gives each copied Pokémon a new list holding the same ``MoveInfo`` objects, for engines that
+    never change a move (the fast sim has no PP); the caller then must not edit a move of the copy."""
+    memo: Dict[int, PokemonState] = {}
 
     def mon(p: Optional[PokemonState]) -> Optional[PokemonState]:
         if p is None:
             return None
         c = memo.get(id(p))
         if c is None:
-            c = object.__new__(PokemonState)
-            c.__dict__.update(p.__dict__)
-            c.stats = dict(p.stats)
-            c.boosts = dict(p.boosts)
-            c.moves = [move(m) for m in p.moves]
-            memo[id(p)] = c
+            c = memo[id(p)] = _clone_mon(p, share_moves)
         return c
 
-    c = object.__new__(BattleState)
-    c.__dict__.update(state.__dict__)
+    c = _new(BattleState)
+    c.__dict__ = state.__dict__.copy()
     c.team = [mon(p) for p in state.team]
     c.active_pokemon = mon(state.active_pokemon)
-    c.opponent_revealed_team = [mon(p) for p in state.opponent_revealed_team]
-    c.opponent_active = mon(state.opponent_active)
+    if opponent:
+        c.opponent_revealed_team = [mon(p) for p in state.opponent_revealed_team]
+        c.opponent_active = mon(state.opponent_active)
+    else:
+        c.opponent_revealed_team = list(state.opponent_revealed_team)
     f = state.field
     c.field = BattleField(f.weather, f.terrain, dict(f.side_conditions), dict(f.opponent_side_conditions))
     if state.available_actions is not None:

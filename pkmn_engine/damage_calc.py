@@ -12,6 +12,8 @@ MIN_ROLL = 0.85
 AVG_ROLL = 0.925  # mean of the uniform 0.85-1.00 damage roll
 CRIT_CHANCE = 1 / 24  # Gen 7+ base crit rate
 CRIT_MULT = 1.5
+_SUN_MULT = {"fire": 1.5, "water": 0.5}
+_RAIN_MULT = {"water": 1.5, "fire": 0.5}
 
 
 def calculate_stat_with_boost(base_stat: int, boost: int) -> float:
@@ -71,11 +73,12 @@ def calculate_damage(
     burn_mult = 0.5 if (attacker.status == "brn" and move.category == "physical") else 1.0
 
     weather_mult = 1.0
-    w = (weather or "").lower()
-    if "sun" in w:
-        weather_mult = {"fire": 1.5, "water": 0.5}.get(move_type, 1.0)
-    elif "rain" in w:
-        weather_mult = {"water": 1.5, "fire": 0.5}.get(move_type, 1.0)
+    if weather:
+        w = weather.lower()
+        if "sun" in w:
+            weather_mult = _SUN_MULT.get(move_type, 1.0)
+        elif "rain" in w:
+            weather_mult = _RAIN_MULT.get(move_type, 1.0)
 
     roll = rng.uniform(MIN_ROLL, 1.00) if rng is not None else AVG_ROLL
     crit_mult = CRIT_MULT if crit else 1.0
