@@ -15,7 +15,7 @@ import json
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, cast
 
 from pkmn_engine.state import MoveInfo, PokemonState
 
@@ -45,7 +45,7 @@ class Boss:
 
 @lru_cache(maxsize=None)
 def _dex() -> Dict[str, Any]:
-    return json.loads((DATA_DIR / "dex_gen9.json").read_text(encoding="utf-8"))
+    return cast(Dict[str, Any], json.loads((DATA_DIR / "dex_gen9.json").read_text(encoding="utf-8")))
 
 
 def _per_stat(value: Any, default: int) -> Dict[str, int]:

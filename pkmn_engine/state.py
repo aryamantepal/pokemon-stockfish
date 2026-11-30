@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple, cast
 
 from pkmn_engine.action import Action
 
@@ -167,8 +167,8 @@ class BattleState:
         field_state = BattleField(
             weather=_enum_id(weather),
             terrain=_enum_id(terrain),
-            side_conditions={_enum_id(k): v for k, v in battle.side_conditions.items()},
-            opponent_side_conditions={_enum_id(k): v for k, v in battle.opponent_side_conditions.items()},
+            side_conditions={str(_enum_id(k)): v for k, v in battle.side_conditions.items()},
+            opponent_side_conditions={str(_enum_id(k)): v for k, v in battle.opponent_side_conditions.items()},
         )
 
         team_size = getattr(battle, "_team_size", {}).get(getattr(battle, "opponent_role", None))
@@ -214,7 +214,7 @@ def _enum_id(value: Any) -> Optional[str]:
     """poke-env enums (Weather.SUNNYDAY, SideCondition.STEALTH_ROCK) -> 'sunnyday', 'stealthrock'."""
     if value is None:
         return None
-    return value.name.lower().replace("_", "")
+    return str(value.name).lower().replace("_", "")
 
 
 def _move_from_poke_env(m: Any) -> MoveInfo:
@@ -323,10 +323,10 @@ def clone_state(state: BattleState, opponent: bool = True, share_moves: bool = F
 
     c = _new(BattleState)
     c.__dict__ = state.__dict__.copy()
-    c.team = [mon(p) for p in state.team]
+    c.team = cast(List[PokemonState], [mon(p) for p in state.team])
     c.active_pokemon = mon(state.active_pokemon)
     if opponent:
-        c.opponent_revealed_team = [mon(p) for p in state.opponent_revealed_team]
+        c.opponent_revealed_team = cast(List[PokemonState], [mon(p) for p in state.opponent_revealed_team])
         c.opponent_active = mon(state.opponent_active)
     else:
         c.opponent_revealed_team = list(state.opponent_revealed_team)

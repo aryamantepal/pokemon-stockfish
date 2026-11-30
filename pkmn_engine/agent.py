@@ -76,7 +76,7 @@ class PokeEnvAgentAdapter:
                     self.update_team(team)
 
             async def _queue_challenge(self, challenger: str, battle_format: str) -> None:
-                from poke_env.player.player import to_id_str
+                from poke_env.player.player import to_id_str  # type: ignore[attr-defined]
 
                 if battle_format in self.accepted_formats:
                     self.challenge_formats[to_id_str(challenger)] = battle_format

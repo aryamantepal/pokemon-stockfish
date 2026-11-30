@@ -3,10 +3,11 @@
 import argparse
 import logging
 import sys
+from typing import Optional
 from arena.runner import is_fixed_team_format, load_agent_from_path, print_scorecard, run_tournament
 
 
-def battle_timeout(explicit, decision_timeout: float) -> float:
+def battle_timeout(explicit: Optional[float], decision_timeout: float) -> float:
     """``--battle-timeout`` if given, else 600 s or 40 decisions at the decision clock, whichever is longer."""
     return explicit if explicit is not None else max(600.0, 40 * decision_timeout)
 

@@ -191,7 +191,8 @@ class DeterministicEngine:
                     break
 
             for st in (st1, st2):
-                if apply_residual(st.active_pokemon) and st.active_pokemon.is_fainted:
+                active = st.active_pokemon
+                if active is not None and apply_residual(active) and active.is_fainted:
                     st.force_switch = True
 
         return StepResult(state1=st1, state2=st2, winner=battle_winner(st1, st2))
