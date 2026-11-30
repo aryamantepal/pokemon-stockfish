@@ -61,7 +61,7 @@ any of them. Each is imported only by its own tests. Results stay in `results/`.
 | `pokechamp_ablation` | 90 + part of two test files | `docs/showdown-baselines.md`, `AGENTS.md` (prose), `results/pokechamp-ablation-*`, `-leaf-models-*`, `-leaf-diagnostic-*`, `-phase1-*`, `-propose-abyssal-*` | delete |
 | `pokechamp_tiebreak` | 267 + 234 | `docs/showdown-baselines.md`, `results/pokechamp-tiebreak-*` (2 runs) | delete, with the root-trace fields only it read (`DecisionTrace.pair_values`, `root_replies`, `leaves`) |
 | `pokellmon` | 210 + README + 123 | `README.md`, `AGENTS.md`, `NOTICE.md`, `docs/showdown-baselines.md`, `results/pokellmon-*` (2 runs, their `run.py` import it) | delete |
-| `setup_sweeper` | 68 | `docs/invariants.md`, `results/setup-sweeper-eval-2026-11-27/` (used as an opponent through `arena.ab`) | delete |
+| `setup_sweeper` | 68 | `docs/invariants.md`, `results/setup-sweeper-eval-2026-11-27/` (used as an opponent through `arena.ab`) | **kept**: the eval-monotone A/B (2026-11-30) plays against it |
 | `pokechamp_hybrid` | not on main | branch `pokechamp-hybrid`, commit `e91de87` | nothing to delete |
 | `mcts_nollm` | 112 + 230 + 246 tests | `docs/invariants.md`, `results/mcts-nollm-2026-11-29/` | **kept**: other work is changing it |
 
