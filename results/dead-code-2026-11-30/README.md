@@ -97,8 +97,35 @@ and the docs, not from Python modules.
 
 ## Deletions
 
-Filled in by the last commit.
+Lines are from `git diff --shortstat` of each commit, outside `results/`.
+
+| Commit | What | Lines |
+|---|---|---|
+| `25b3bb7` | `pokechamp_deep`, `pokechamp_expectimax`, `pokechamp_mcts` and their tests | +4 / -765 |
+| `0e5bef4` | `pokechamp_ablation`, `pokechamp_tiebreak`, their tests, and the search hooks only they and the deep agent used (`DecisionTrace.pair_values`, `root_replies`, `leaves`; `Roles.parallel_safe`) | +1 / -616 |
+| `e11e726` | `pokellmon` (agent, knowledge, smoke script, README) and its tests; the mentions in `README.md`, `AGENTS.md`, `NOTICE.md` | +2 / -431 |
+| `e397b4d` | `scripts/check_set_sampler.py`, `scripts/prefix_check_real.py` | +3 / -143 |
+| `89f769b` | `ShowdownSimEngine.accepts_chunk_seed` | -1 |
+| `147cbdd` | docs point at this README; mypy ratchet lowered | +5 / -3 |
+
+`setup_sweeper` was deleted and then restored (`41edf38`): the monotone-evaluation A/B on branch `eval-monotone` plays
+against it, so it stays until nothing measures against it.
 
 ## After
 
-Filled in by the last commit.
+At `41edf38`, with `.showdown` installed, load average 10 to 31 during the run:
+
+| Check | Before (`2816bac`) | After |
+|---|---|---|
+| Full suite, `python -m pytest -q` | 855 passed, 1 skipped, 1 failed (the load flake above) | **801 passed, 1 skipped**, 3 min 30 s |
+| `battle_hashes.py` (16 seeded battles: 6 agents on Showdown's simulator, 4 on the fast sim) | `battle-hashes-before.json`, digest `37f65a89e72dba2f` | `battle-hashes-after.json`, **byte-identical** |
+| `verify_cli.py` | 20 hosted usernames, 7 `--help`, 1 import: all ok | the same 28 ok, plus the 8 `arena.run` smoke battles: **0 failed** (`verify-cli-after.txt`) |
+| Tracked code lines (`count_lines.py`) | 13,283 non-test + 13,409 tests = 26,692 | 12,084 + 12,764 = **24,848** (-1,844; -1,199 non-test, -645 tests) |
+
+The tests that went are the deleted agents' own tests. No kept test changed except `tests/test_pokechamp.py` and
+`tests/test_pokechamp_depth2.py`, which lost the cases that imported a deleted agent.
+
+What is left that nothing live imports is listed under "Kept on purpose" and in the scripts table, each with its reason.
+The function-level inventory finds nothing else to remove in live modules: the remaining test-only symbols
+(`arena.bots.is_hosted_username`, `boss_username`, `arena.leaderboard`) are Python specifications of rules the
+JavaScript in `deploy/` implements, pinned by tests.
