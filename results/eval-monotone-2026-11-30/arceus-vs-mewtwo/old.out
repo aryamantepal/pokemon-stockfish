@@ -1,447 +1,183 @@
 🚀 Initializing arena: Challenger '/Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-adcac82573883eda7/results/eval-monotone-2026-11-30/arceus_old.py' vs Benchmark '/Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-adcac82573883eda7/results/eval-monotone-2026-11-30/mewtwo_bench.py'
 🎮 Format: gen9randombattle | Engine: local | Matches: 300
 Workers: 2
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 6.51 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 6.51 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 78 pairs at 6.51 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 45 pairs at 6.85 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 45 pairs at 6.85 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 45 pairs at 6.85 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 45 pairs at 6.85 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 54 pairs at 6.85 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 54 pairs at 6.85 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 54 pairs at 6.85 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 54 pairs at 6.85 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 63 pairs at 6.85 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 28 pairs at 6.85 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 56 pairs at 6.85 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 56 pairs at 6.85 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 56 pairs at 6.85 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 56 pairs at 6.85 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 30 pairs at 10.03 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 30 pairs at 10.03 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 56 pairs at 6.85 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 20 pairs at 10.03 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 35 pairs at 10.03 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 56 pairs at 6.85 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 56 pairs at 6.85 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 56 pairs at 6.85 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 56 pairs at 6.85 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 56 pairs at 6.85 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 28 pairs at 6.85 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 49 pairs at 6.85 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 49 pairs at 6.85 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 49 pairs at 6.85 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 20 pairs at 8.09 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 60 pairs at 8.09 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 60 pairs at 8.09 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 60 pairs at 8.09 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 45 pairs at 7.65 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 54 pairs at 7.65 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 24 pairs at 7.65 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 48 pairs at 7.65 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 28 pairs at 4.03 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 35 pairs at 9.66 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 56 pairs at 5.77 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 56 pairs at 9.66 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 56 pairs at 5.77 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 56 pairs at 9.66 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 56 pairs at 9.66 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 56 pairs at 5.77 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 56 pairs at 9.66 ms each
 WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 20 pairs at 6.75 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 48 pairs at 6.40 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 78 pairs at 6.51 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 48 pairs at 6.40 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 78 pairs at 6.51 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 48 pairs at 6.40 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 78 pairs at 6.51 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 48 pairs at 6.40 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 78 pairs at 6.51 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 48 pairs at 6.40 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 24 pairs at 14.02 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 72 pairs at 14.02 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 48 pairs at 6.40 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 72 pairs at 14.02 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 48 pairs at 6.40 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 72 pairs at 14.02 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 24 pairs at 6.83 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 72 pairs at 14.02 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 72 pairs at 14.02 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 72 pairs at 14.02 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 72 pairs at 14.02 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 84 pairs at 14.02 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 84 pairs at 14.02 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 48 pairs at 14.02 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 28 pairs at 8.53 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 42 pairs at 8.53 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 96 pairs at 14.02 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 96 pairs at 14.02 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 96 pairs at 14.02 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 84 pairs at 14.02 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 28 pairs at 14.02 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 77 pairs at 14.02 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 30 pairs at 14.02 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 66 pairs at 14.02 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 66 pairs at 14.02 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 55 pairs at 14.02 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 55 pairs at 14.02 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 35 pairs at 8.59 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 8.59 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 8.59 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 8.59 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 78 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 78 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 91 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 91 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 91 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 28 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 91 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 28 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 84 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 28 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 28 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 77 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 28 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 77 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 88 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 88 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 32 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 80 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 70 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 70 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 70 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 5.16 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 70 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 5.16 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 70 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 70 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 70 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 70 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 28 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 70 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 70 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 70 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 70 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 70 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 70 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 28 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 63 pairs at 9.28 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 63 pairs at 7.20 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 64 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 64 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 64 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 48 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 48 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 32 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 56 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 32 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 48 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 32 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 40 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 32 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 32 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 20 pairs at 8.04 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 40 pairs at 8.04 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 48 pairs at 8.04 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 48 pairs at 8.04 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 48 pairs at 8.04 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 16 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 48 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 48 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 56 pairs at 8.04 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 48 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 56 pairs at 8.04 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 48 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 48 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 28 pairs at 8.04 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 49 pairs at 8.04 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 60 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 56 pairs at 8.04 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 60 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 49 pairs at 8.04 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 72 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 49 pairs at 8.04 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 72 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 24 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 66 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 42 pairs at 8.04 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 24 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 60 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 36 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 36 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 24 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 30 pairs at 11.76 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 9.68 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 9.68 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 48 pairs at 8.72 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 60 pairs at 8.72 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 60 pairs at 8.72 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 20 pairs at 7.06 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 36 pairs at 15.34 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 45 pairs at 15.34 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 45 pairs at 15.34 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 54 pairs at 15.34 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 54 pairs at 15.34 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 54 pairs at 15.34 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 24 pairs at 15.34 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 48 pairs at 15.34 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 24 pairs at 15.34 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 42 pairs at 15.34 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 42 pairs at 15.34 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 42 pairs at 15.34 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 24 pairs at 15.34 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 36 pairs at 15.34 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 24 pairs at 15.34 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 30 pairs at 15.34 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 25 pairs at 15.34 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 20 pairs at 15.34 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 7.59 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 7.59 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 7.59 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 7.59 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 7.59 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 7.59 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 78 pairs at 7.59 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 20 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 60 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 24 pairs at 7.59 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 72 pairs at 7.59 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 72 pairs at 7.59 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 60 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 20 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 55 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 60 pairs at 7.59 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 66 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 55 pairs at 8.65 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 66 pairs at 8.65 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 66 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 66 pairs at 8.65 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 66 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 66 pairs at 8.65 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 55 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 20 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 50 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 66 pairs at 8.65 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 60 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 70 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 60 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 70 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 60 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 28 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 63 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 60 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 63 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 63 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 70 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 28 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 56 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 70 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 70 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 70 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 35 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 60 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 36 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 36 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 30 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 45 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 24 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 45 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 35 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 20 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 40 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 20 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 35 pairs at 23.90 ms each
-WARNING arena.runner: Agent ArceusOld exceeded 10000ms budget in battle-gen9randombattle-13, turn 3 (1 consecutive). Playing a random legal move.
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 20 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 30 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 15 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 20 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 25 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 25 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 25 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 20 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 42 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 24 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 72 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 36 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 36 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 72 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 45 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 24 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 66 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 54 pairs at 23.90 ms each
-WARNING arena.runner: Agent ArceusOld exceeded 10000ms budget in battle-gen9randombattle-13, turn 12 (1 consecutive). Playing a random legal move.
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 77 pairs at 16.57 ms each
-WARNING arena.runner: Agent ArceusOld exceeded 10000ms budget in battle-gen9randombattle-14, turn 6 (1 consecutive). Playing a random legal move.
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 54 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 77 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 77 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 48 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 30 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 66 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 45 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 30 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 54 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 66 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 54 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 24 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 60 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 54 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 24 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 54 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 54 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 24 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 48 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 54 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 24 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 48 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 24 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 42 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 49 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 49 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 45 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 28 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 45 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 42 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 45 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 36 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 36 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 24 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 30 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 45 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 24 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 24 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 24 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 45 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 45 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 45 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 78 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 24 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 72 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 45 pairs at 16.57 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 24 pairs at 23.90 ms each
-WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 66 pairs at 23.90 ms each
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process exited
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process exited
-ERROR arena.local: battle 16 failed in the runner and was dropped
-Traceback (most recent call last):
-  File "/Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-adcac82573883eda7/arena/local.py", line 72, in _send
-    self.proc.stdin.write(json.dumps(request) + "\n")
-    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-BrokenPipeError: [Errno 32] Broken pipe
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 7.17 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 7.17 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 7.17 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 7.17 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 78 pairs at 7.17 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 78 pairs at 7.17 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 24 pairs at 7.23 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 20 pairs at 7.48 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 28 pairs at 8.11 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 49 pairs at 8.11 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 49 pairs at 8.11 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 49 pairs at 8.11 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 49 pairs at 8.11 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 49 pairs at 8.11 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 49 pairs at 8.11 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 49 pairs at 8.11 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 49 pairs at 8.11 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 49 pairs at 8.11 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 56 pairs at 8.11 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 56 pairs at 8.11 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 32 pairs at 8.11 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 48 pairs at 8.11 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 48 pairs at 8.11 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 48 pairs at 8.11 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 32 pairs at 8.11 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 40 pairs at 8.11 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 40 pairs at 8.11 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 40 pairs at 8.11 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 6.65 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 7.81 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 7.81 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 7.81 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 7.81 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 7.81 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 7.81 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 78 pairs at 7.81 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 78 pairs at 7.81 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 24 pairs at 7.81 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 72 pairs at 7.81 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 42 pairs at 7.81 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 81 pairs at 4.36 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 81 pairs at 4.36 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 81 pairs at 4.36 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 32 pairs at 3.96 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 32 pairs at 5.59 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 96 pairs at 5.59 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 96 pairs at 3.23 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 96 pairs at 3.23 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 8.69 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 8.69 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 8.69 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 8.69 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 8.69 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 8.69 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 8.69 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 8.69 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 8.69 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 91 pairs at 3.87 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 91 pairs at 3.87 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 91 pairs at 3.87 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 91 pairs at 3.87 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 91 pairs at 3.87 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 91 pairs at 3.87 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 91 pairs at 3.87 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 91 pairs at 3.87 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 91 pairs at 3.87 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 91 pairs at 3.87 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 5.47 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 5.47 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 5.47 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 5.47 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 5.47 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 5.47 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 5.47 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 5.47 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 5.47 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 24 pairs at 6.21 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 7.73 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 52 pairs at 7.73 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 7.73 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 7.73 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 65 pairs at 7.73 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 42 pairs at 8.48 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 36 pairs at 8.48 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 63 pairs at 7.37 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 63 pairs at 7.37 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 63 pairs at 7.37 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 63 pairs at 7.37 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 63 pairs at 7.37 ms each
+WARNING agents.v1_search.agent: MewtwoOldEval: lookahead engine too slow, using the fast sim: 54 pairs at 7.37 ms each
 
-The above exception was the direct cause of the following exception:
+=======================================================
+🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD
+=======================================================
+╒═════════════════════════════════════╤════════════════════════════════════════════════════════════════════╕
+│ Challenger                          │ ArceusOld                                                          │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Benchmark                           │ MewtwoOldEval                                                      │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Matches Played                      │ 300                                                                │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Challenger Wins                     │ 164                                                                │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Benchmark Wins                      │ 136                                                                │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Draws                               │ 0                                                                  │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Challenger Win Rate                 │ 54.7%                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Avg Turns per Match                 │ 29.4                                                               │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Avg Decision Latency                │ 885.63 ms                                                          │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Timeout Violations                  │ 0                                                                  │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Forfeits                            │ 0                                                                  │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Illegal Actions / Agent Errors      │ 0 / 0                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ LLM fallback battles                │ n/a                                                                │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Agent exceptions (battles)          │ 0 (0)                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Unplayed battles (no decision made) │ 0                                                                  │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Clean Win Rate                      │ 54.7% (164/300 battles, no fallback, exception or unplayed battle) │
+╘═════════════════════════════════════╧════════════════════════════════════════════════════════════════════╛
+=======================================================
+Tera: 299/300 battles, median turn 2, turns 1-2: 172 (57.3%)
+Tera turns: 1:108, 2:64, 3:42, 4:28, 5:17, 6:10, 7:6, 8:5, 9:5, 10:6, 11:2, 12:3, 17:1, 19:1, 20:1
+Switching: 1550 voluntary switches (5.17 per battle); stayed in and KO'd before moving: 513 (1.71 per battle, 5.83 per 100 turns, 8805 turns)
+Failed repeats: 45 (0.15 per battle, 6539 moves): first-turn moves 0, Protect 35, Curse with nothing to raise 10
 
-Traceback (most recent call last):
-  File "/Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-adcac82573883eda7/arena/local.py", line 367, in _play_index
-    return play_battle(
-        w["host"], w["challenger"], w["benchmark"], index=index, battle_format=c["battle_format"], seed=c["seed"],
-        challenger_team=c["challenger_team"], benchmark_team=c["benchmark_team"],
-        battle_timeout_seconds=c["battle_timeout_seconds"], pool=w["pool"], fallback_counts=counts,
-    )
-  File "/Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-adcac82573883eda7/arena/local.py", line 294, in play_battle
-    reply = host.forfeit(forfeiter.role) if forfeiter else host.choose(choices)
-                                                           ~~~~~~~~~~~^^^^^^^^^
-  File "/Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-adcac82573883eda7/arena/local.py", line 92, in choose
-    return self._send({"op": "choose", "choices": choices})
-           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-adcac82573883eda7/arena/local.py", line 76, in _send
-    raise HostError(f"the battle host failed: {e!r}") from e
-arena.local.HostError: the battle host failed: BrokenPipeError(32, 'Broken pipe')
-ERROR arena.local: battle 15 failed in the runner and was dropped
-Traceback (most recent call last):
-  File "/Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-adcac82573883eda7/arena/local.py", line 72, in _send
-    self.proc.stdin.write(json.dumps(request) + "\n")
-    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-BrokenPipeError: [Errno 32] Broken pipe
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "/Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-adcac82573883eda7/arena/local.py", line 367, in _play_index
-    return play_battle(
-        w["host"], w["challenger"], w["benchmark"], index=index, battle_format=c["battle_format"], seed=c["seed"],
-        challenger_team=c["challenger_team"], benchmark_team=c["benchmark_team"],
-        battle_timeout_seconds=c["battle_timeout_seconds"], pool=w["pool"], fallback_counts=counts,
-    )
-  File "/Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-adcac82573883eda7/arena/local.py", line 294, in play_battle
-    reply = host.forfeit(forfeiter.role) if forfeiter else host.choose(choices)
-                                                           ~~~~~~~~~~~^^^^^^^^^
-  File "/Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-adcac82573883eda7/arena/local.py", line 92, in choose
-    return self._send({"op": "choose", "choices": choices})
-           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-adcac82573883eda7/arena/local.py", line 76, in _send
-    raise HostError(f"the battle host failed: {e!r}") from e
-arena.local.HostError: the battle host failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-WARNING agents.pokechamp_nollm.agent: ArceusOld: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
-/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown: {'/mp-f3qebtep', '/mp-34_d42ci', '/mp-sz9fa0z_', '/mp-vj15wicm', '/mp-qvefbkui'}
-  warnings.warn(
+Per-battle results written to /Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-adcac82573883eda7/results/eval-monotone-2026-11-30/arceus-vs-mewtwo/old.jsonl
