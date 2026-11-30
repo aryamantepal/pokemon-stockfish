@@ -1,0 +1,65 @@
+🚀 Initializing arena: Challenger 'agents/mcts_nollm/agent.py' vs Benchmark 'v2-pokechamp'
+🎮 Format: gen9randombattle | Engine: local | Matches: 110
+Workers: 4
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 9.37 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 9.37 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 12.79 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 12.79 ms each
+WARNING arena.runner: Agent MCTSNoLLM exceeded 10000ms budget in battle-gen9randombattle-5, turn 5 (1 consecutive). Playing a random legal move.
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 12.79 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 12.15 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 12.79 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 4.48 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 8.77 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 2.94 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 12.79 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 7.13 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 5.14 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 12.79 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 12.79 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 12.79 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 12.79 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 12.79 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 13.33 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 13.33 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 12.79 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 13.33 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 13.33 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 4.09 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 13.33 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 7.95 ms each
+WARNING arena.runner: Agent Arceus exceeded 10000ms budget in battle-gen9randombattle-24, turn 8 (1 consecutive). Playing a random legal move.
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 13.33 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 13.33 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 13.33 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 13.33 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 10.07 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 10.07 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 13.33 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 10.07 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 13.33 ms each
+WARNING arena.runner: Agent Arceus exceeded 10000ms budget in battle-gen9randombattle-30, turn 17 (1 consecutive). Playing a random legal move.
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 10.07 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 10.07 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 13.33 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 13.33 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 3.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 13.33 ms each
+WARNING arena.runner: Agent Arceus exceeded 10000ms budget in battle-gen9randombattle-36, turn 3 (1 consecutive). Playing a random legal move.
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 7.27 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 7.27 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 13.33 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 5.61 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 7.32 ms each
+WARNING arena.runner: Agent Arceus exceeded 10000ms budget in battle-gen9randombattle-41, turn 6 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent Arceus exceeded 10000ms budget in battle-gen9randombattle-39, turn 9 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent Arceus exceeded 10000ms budget in battle-gen9randombattle-40, turn 8 (1 consecutive). Playing a random legal move.
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 5.61 ms each
+WARNING arena.runner: Agent Arceus exceeded 10000ms budget in battle-gen9randombattle-41, turn 9 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent Arceus exceeded 10000ms budget in battle-gen9randombattle-39, turn 16 (1 consecutive). Playing a random legal move.
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 13.33 ms each
+ERROR arena.local: battle-gen9randombattle-34 exceeded 600s and was dropped
+WARNING arena.runner: Agent Arceus exceeded 10000ms budget in battle-gen9randombattle-41, turn 14 (1 consecutive). Playing a random legal move.
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 10.07 ms each
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown: {'/mp-l1c0qcee', '/mp-z2zao3ee', '/mp-oaxyudkp', '/mp-dm7smj5u', '/mp-vjsreu3j'}
+  warnings.warn(
