@@ -68,7 +68,8 @@ which do not stretch with queueing. Full table with IQRs: `final-table.md`; raw 
 **The 100x target was not met.** The best factor is 2.8x, on the fast sim's step. The two agents that matter for
 strength, Mewtwo and Arceus, play on `ShowdownSimEngine`, and their cost is 90% Showdown's own simulation inside
 Node (above). No change that leaves results bit-identical touched that, so those paths did not move: the Python share
-fell from about 10% to 6%, which is inside the noise of one decision. Engine steps per decision are the same before
+of the CPU fell from 11.6% to 10.1% (Arceus) and from 9.7% to 8.0% (SearchBot): Python CPU 0.82 s to 0.68 s, Node 6.22 s
+to 6.05 s per 8 Arceus decisions. Engine steps per decision are the same before
 and after because the results are the same.
 
 ## Equivalence
@@ -122,9 +123,9 @@ AB_LOG=ab_new.jsonl python -m arena.run --challenger scripts/ab_counting_mewtwo.
 * Skipping duplicate pairs: only forced switches are exact duplicates; 8.6% of captured results were identical and the
   committed dedupe covers the forced-switch part (about 2% in the captured stream).
 
-Not done: overlapping Python evaluation of round k with Node simulating round k+1 (at most 6% to 10% wall, and an
+Not done: overlapping Python evaluation of round k with Node simulating round k+1 (at most 8% to 10% wall, and an
 extra round would consume an engine seed the time-budgeted SearchBot would not have used, so it is not bit-identical
-there); sharing `MoveInfo` between `ShowdownSimEngine` results (Python is 6% of that path); a compiled
+there); sharing `MoveInfo` between `ShowdownSimEngine` results (Python is 8% to 10% of that path); a compiled
 (Cython/mypyc/numba) fast sim (the fast sim is not on the Showdown path that Mewtwo and Arceus use, and 2x to 3x here
 came from copying less, not from interpreter speed). Getting Showdown paths past 1.1x would need a different
 simulator, which cannot be bit-identical.
