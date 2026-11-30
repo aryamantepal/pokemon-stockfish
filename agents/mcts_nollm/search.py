@@ -67,7 +67,7 @@ class Settings:
     scale: float = SCORE_SCALE
     resample: str = "decision"  # "decision": one hidden-set draw per decision; "iteration": a fresh draw each iteration
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         if self.resample not in RESAMPLE_MODES:
             raise ValueError(f"resample must be one of {RESAMPLE_MODES}, not {self.resample!r}")
 
