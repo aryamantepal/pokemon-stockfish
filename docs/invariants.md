@@ -178,7 +178,7 @@ Examples: Hypothesis default 60 / thorough 500 per test. "All" means every eleme
 | `random`, `max_power`, `v0_heuristic` | TESTED, TYPED (clean) | Rule-based; the properties are the rules |
 | `v1_search` | TESTED (+ PROVED `tera_cost`), 14 mypy errors | Sampled search: its strength is empirical |
 | `arceus`, `arceus_cpu`, `pokechamp_nollm` | TESTED (legal action on the fast sim), existing; Arceus 2 mypy errors | Search over Showdown's simulator; strength is empirical |
-| `pokechamp/` (`agent`, `prompts`, `search`, `fake_llm`), `pokechamp_ablation`, `pokechamp_deep`, `pokechamp_expectimax`, `pokechamp_mcts`, `pokechamp_tiebreak`, `pokellmon`, `setup_sweeper` | TESTED (prompt parsers), existing | LLM-driven or search-driven; behaviour depends on a model's replies |
+| `pokechamp/` (`agent`, `prompts`, `search`, `fake_llm`) | TESTED (prompt parsers), existing | LLM-driven or search-driven; behaviour depends on a model's replies |
 | `mcts_nollm/` | existing only | Not touched here: another change is editing it |
 
 ### `arena/`
@@ -212,8 +212,8 @@ Examples: Hypothesis default 60 / thorough 500 per test. "All" means every eleme
 | Module | Method | Why not stronger |
 |---|---|---|
 | `build_site_trainers.py`, `fit_evaluation.py`, `export_decisions.py` | existing (`test_site_trainers`, `test_bench_data`), 2 / 8 / 10 mypy errors | Data tooling |
-| `check_set_sampler.py`, `build_dex_subset.mjs`, `random_sets.js` | none | One-off generators and checks |
-| `prefix_check.py`, `prefix_check_real.py` | n/a | They run the bug tests on old commits |
+| `build_dex_subset.mjs`, `random_sets.js` | none | One-off generators |
+| `prefix_check.py` | n/a | Runs the bug tests on old commits |
 | `setup_*.sh` | none | Installers |
 
 ### Typing
