@@ -1,0 +1,374 @@
+🚀 Initializing arena: Challenger 'agents/mcts_nollm/agent.py' vs Benchmark 'v2-pokechamp'
+🎮 Format: gen9randombattle | Engine: local | Matches: 200
+Workers: 4
+WARNING arena.runner: Agent Arceus exceeded 10000ms budget in battle-gen9randombattle-2, turn 1 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent Arceus exceeded 10000ms budget in battle-gen9randombattle-1, turn 1 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent Arceus exceeded 10000ms budget in battle-gen9randombattle-3, turn 1 (1 consecutive). Playing a random legal move.
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 8.36 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 16.34 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 9.33 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 7.55 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 8 pairs at 13.27 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 13.27 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 13.27 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 9.33 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 9.33 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 9.33 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 13.27 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 6.29 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 21 pairs at 6.49 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 7.59 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 7.47 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 7.59 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 7.59 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 13.27 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 8.73 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 8.87 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 7.28 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 13.27 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 7.28 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 6.97 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 7.46 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 5.71 ms each
+WARNING arena.runner: Agent Arceus exceeded 10000ms budget in battle-gen9randombattle-13, turn 10 (1 consecutive). Playing a random legal move.
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 7.12 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 5.35 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 7.12 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 3.48 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 5.50 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 11.20 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 6.50 ms each
+ERROR arena.local: battle-gen9randombattle-9 exceeded 600s and was dropped
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 11.20 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 5.10 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 11.20 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 11.20 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 8.31 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 11.20 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 11.20 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 8.31 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 11.20 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 11.20 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 8.31 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 8.31 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 11.20 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 7.70 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 8.31 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 5.72 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 7.70 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 8.31 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 11.20 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 11.20 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 8.31 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 11.20 ms each
+WARNING arena.runner: Agent Arceus exceeded 10000ms budget in battle-gen9randombattle-25, turn 14 (1 consecutive). Playing a random legal move.
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 8.39 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 7.70 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 7.70 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 7.27 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 8.39 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 10.54 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 10.54 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 5.42 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 8.04 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 10.54 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 8.41 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 10.91 ms each
+WARNING arena.runner: Agent Arceus exceeded 10000ms budget in battle-gen9randombattle-30, turn 13 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent Arceus exceeded 10000ms budget in battle-gen9randombattle-30, turn 14 (2 consecutive). Playing a random legal move.
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 6.60 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 10.54 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 10.54 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 10.54 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 10.91 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 10.91 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 10.54 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 10.54 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 4.22 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 7.24 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 6.33 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 7.24 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 6.44 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 5.37 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 10.54 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 10.54 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 10.54 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 10.54 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 10.91 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 8.98 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 10.91 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 10.91 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 10.91 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 14.76 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 9.50 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 10.91 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 5.96 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 14.76 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 4.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 4.41 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 10.91 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 9.27 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 6.53 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 14.76 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 4.15 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 9.27 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 8.66 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 13.34 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 9.27 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 9.27 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 9.27 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 8.66 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 9.27 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 4.63 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 13.34 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 13.34 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 6.02 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 12.28 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 7.81 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 13.34 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 9.27 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 12.28 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 13.34 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 12.28 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 9.27 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 3.91 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 3.60 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 13.34 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 10.33 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 12.28 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 9.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 12.28 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 12.28 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 12.28 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 21 pairs at 13.34 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 21 pairs at 13.34 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 12.28 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 5.35 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 13.34 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 12.28 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 13.34 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 4.93 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 13.34 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 12.28 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 7.24 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 13.34 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 12.28 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 5.47 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 12.28 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 9.21 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 12.28 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 9.21 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 12.28 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 5.51 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 5.48 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 9.21 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 13.02 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 13.02 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 7.33 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 8.36 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 6.92 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 6.92 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 5.37 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 6.62 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 6.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 6.68 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 8.32 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 6.74 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 6.92 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 8.44 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 8.32 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 6.92 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 6.75 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 8.44 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 8.44 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 6.75 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 8.44 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 5.32 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 6.75 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 6.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 6.49 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 4.96 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 6.75 ms each
+WARNING arena.runner: Agent Arceus exceeded 10000ms budget in battle-gen9randombattle-89, turn 8 (1 consecutive). Playing a random legal move.
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 8.80 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 13.62 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 13.62 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 8.80 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 13.62 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 15.03 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 13.62 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 13.62 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 6.67 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 4.51 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 8.81 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 6.63 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 5.33 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 6.65 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 6.22 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 7.02 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 7.26 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 7.12 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 8.33 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 8.33 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 5.83 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 6.31 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 5.65 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 3.85 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 5.70 ms each
+WARNING arena.runner: Agent Arceus exceeded 10000ms budget in battle-gen9randombattle-103, turn 9 (1 consecutive). Playing a random legal move.
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 5.36 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 4.80 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 9.63 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 8.39 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 5.51 ms each
+WARNING arena.runner: Agent Arceus exceeded 10000ms budget in battle-gen9randombattle-107, turn 16 (1 consecutive). Playing a random legal move.
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 8.13 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 4.56 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 5.54 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 8.13 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 5.40 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 7.07 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 9.47 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 4.43 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 5.77 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 11.14 ms each
+WARNING arena.runner: Agent Arceus exceeded 10000ms budget in battle-gen9randombattle-115, turn 34 (1 consecutive). Playing a random legal move.
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 5.40 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 11.14 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 6.68 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 11.14 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 8.48 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 4.81 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 11.14 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 5.46 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 11.14 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 6.34 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 4.46 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 5.37 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 6.34 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 11.14 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 5.65 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 11.14 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 11.14 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 5.42 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 4.15 ms each
+WARNING arena.runner: Agent Arceus exceeded 10000ms budget in battle-gen9randombattle-132, turn 5 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent Arceus exceeded 10000ms budget in battle-gen9randombattle-131, turn 7 (1 consecutive). Playing a random legal move.
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 11.14 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 11.14 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 11.14 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 11.14 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 11.14 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 10.71 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 8.25 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 8.25 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 8.25 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 8.25 ms each
+ERROR arena.local: battle-gen9randombattle-178 exceeded 600s and was dropped
+
+=======================================================
+🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD
+=======================================================
+╒═════════════════════════════════════╤═══════════════════════════════════════════════════════════════════╕
+│ Challenger                          │ MCTSNoLLM                                                         │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Benchmark                           │ Arceus                                                            │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Matches Played                      │ 198                                                               │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Challenger Wins                     │ 95                                                                │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Benchmark Wins                      │ 103                                                               │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Draws                               │ 0                                                                 │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Challenger Win Rate                 │ 48.0%                                                             │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Avg Turns per Match                 │ 29.4                                                              │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Avg Decision Latency                │ 6967.43 ms                                                        │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Timeout Violations                  │ 0                                                                 │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Forfeits                            │ 0                                                                 │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Illegal Actions / Agent Errors      │ 0 / 0                                                             │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ LLM fallback battles                │ n/a                                                               │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Agent exceptions (battles)          │ 0 (0)                                                             │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Unplayed battles (no decision made) │ 0                                                                 │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Clean Win Rate                      │ 48.0% (95/198 battles, no fallback, exception or unplayed battle) │
+├─────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+│ Stalled Battles (series stopped)    │ 2                                                                 │
+╘═════════════════════════════════════╧═══════════════════════════════════════════════════════════════════╛
+=======================================================
+Tera: 198/198 battles, median turn 2, turns 1-2: 127 (64.1%)
+Tera turns: 1:76, 2:51, 3:31, 4:16, 5:7, 6:5, 7:4, 8:1, 9:3, 10:1, 13:2, 15:1
+Switching: 1381 voluntary switches (6.97 per battle); stayed in and KO'd before moving: 336 (1.70 per battle, 5.77 per 100 turns, 5825 turns)
+Failed repeats: 19 (0.10 per battle, 3982 moves): first-turn moves 1, Protect 18, Curse with nothing to raise 0
+
+Per-battle results written to results/mcts-nollm-2026-11-29/vs-arceus-confirm/battles.jsonl
