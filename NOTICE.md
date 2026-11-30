@@ -56,12 +56,6 @@ projects. No pret code is included.
 Its licence is MIT with two added terms: copies must give "attribution to the original author(s)", and it
 "explicitly prohibits the use, distribution, sublicense, and/or sale of the Software in Japan".
 
-### PokéLLMon (design only)
-
-`agents/pokellmon` is written from the paper (Hu et al., "PokéLLMon: A Human-Parity Agent for Pokémon Battles with
-Large Language Models", arXiv:2402.01118). The upstream repository, [git-disl/PokeLLMon](https://github.com/git-disl/PokeLLMon),
-has no licence, so none of its code or prompts are copied.
-
 ## Downloaded or used at runtime (not bundled)
 
 | Component | Used by | Licence |
