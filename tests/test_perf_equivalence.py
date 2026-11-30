@@ -9,6 +9,7 @@ Mewtwo and Arceus). To re-record after a change meant to alter results: ``python
 
 import importlib.util
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -27,6 +28,19 @@ GOLDEN = json.loads((ROOT / "tests" / "golden" / "perf_golden.json").read_text()
 needs_showdown = pytest.mark.skipif(not available(), reason="needs node and a built Showdown (scripts/setup_showdown.sh)")
 
 
+def same(got, want):
+    """Equal, except that floats may differ in the last bits. Python 3.12 made ``sum()`` of floats more accurate,
+    so the goldens (recorded on 3.14) differ from 3.11's results by 1 to 2 ulp (relative 4e-16 at most) in the
+    evaluation, with or without this change. Actions, hashes, integers and strings must match exactly."""
+    if isinstance(want, float) and isinstance(got, float):
+        return math.isclose(got, want, rel_tol=1e-9, abs_tol=1e-12)
+    if isinstance(want, list) and isinstance(got, list):
+        return len(got) == len(want) and all(same(g, w) for g, w in zip(got, want))
+    if isinstance(want, dict) and isinstance(got, dict):
+        return got.keys() == want.keys() and all(same(got[k], want[k]) for k in want)
+    return type(got) is type(want) and got == want
+
+
 @pytest.fixture(scope="module")
 def results():
     return perf_golden.compute(perf_golden.load_positions(), battles=False, heavy=HEAVY)
@@ -34,7 +48,7 @@ def results():
 
 @pytest.mark.parametrize("key", ["det_step", "evaluate_state", "evaluate_positions", "det_rng_after", "searchbot_det"])
 def test_fast_sim_paths_match_the_golden_outputs(results, key):
-    assert json.loads(json.dumps(results[key])) == GOLDEN[key]
+    assert same(json.loads(json.dumps(results[key])), GOLDEN[key])
 
 
 @needs_showdown
@@ -42,7 +56,7 @@ def test_fast_sim_paths_match_the_golden_outputs(results, key):
 def test_showdown_paths_match_the_golden_outputs(results, key):
     got = json.loads(json.dumps(results[key]))
     want = GOLDEN[key][:HEAVY] if key in ("searchbot_showdown", "arceus") else GOLDEN[key]
-    assert got == want
+    assert same(got, want)
 
 
 def test_seeded_fast_sim_battles_replay_identically():
