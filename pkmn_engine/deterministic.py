@@ -9,7 +9,7 @@ from typing import Optional
 from pkmn_engine.action import Action
 from pkmn_engine.damage_calc import CRIT_CHANCE, calculate_damage, effective_speed
 from pkmn_engine.data.type_chart import get_type_multiplier
-from pkmn_engine.state import BattleState, MoveInfo, PokemonState, _clone_mon, clone_state
+from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState, _clone_mon
 
 STRUGGLE = MoveInfo(id="struggle", name="Struggle", type="normal", base_power=50, accuracy=1.0, category="physical")
 
@@ -64,6 +64,33 @@ def link_views(st1: BattleState, st2: BattleState, copy_unseen: bool = False, sh
         if other.active_pokemon is not None and all(p is not other.active_pokemon for p in roster):
             roster.append(other.active_pokemon)
         view.opponent_active, view.opponent_revealed_team = other.active_pokemon, roster
+
+
+def _clone_for_step(state: BattleState, action: Action) -> BattleState:
+    """A copy of ``state`` for ``step`` to play a turn on: new objects for the only Pokémon the turn can change (the
+    active one, and the one switching in), the rest shared with ``state``, and no copy of the opponent fields, which
+    ``link_views`` replaces. The fast sim never changes a move, so moves are shared too. A stepped state therefore
+    shares its bench Pokémon and its moves with its input: treat both as read-only."""
+    mutable = {}
+    active = state.active_pokemon
+    if active is not None:
+        mutable[id(active)] = active
+    if action.is_switch:
+        target = next((p for p in state.team if p.species.lower() == action.choice and not p.is_fainted), None)
+        if target is not None:
+            mutable[id(target)] = target
+    copies = {key: _clone_mon(p, True) for key, p in mutable.items()}
+    c = object.__new__(BattleState)
+    c.__dict__ = state.__dict__.copy()
+    c.team = [copies.get(id(p), p) for p in state.team]
+    if active is not None:
+        c.active_pokemon = copies[id(active)]
+    c.opponent_revealed_team = list(state.opponent_revealed_team)
+    f = state.field
+    c.field = BattleField(f.weather, f.terrain, dict(f.side_conditions), dict(f.opponent_side_conditions))
+    if state.available_actions is not None:
+        c.available_actions = list(state.available_actions)
+    return c
 
 
 @dataclass
@@ -133,9 +160,7 @@ class DeterministicEngine:
 
     def step(self, s1: BattleState, s2: BattleState, action1: Action, action2: Action) -> StepResult:
         """Executes a single simultaneous turn. Does not mutate s1 or s2; returns new copies."""
-        # link_views below replaces the opponent fields; the fast sim never changes a move, so moves are shared
-        st1 = clone_state(s1, opponent=False, share_moves=True)
-        st2 = clone_state(s2, opponent=False, share_moves=True)
+        st1, st2 = _clone_for_step(s1, action1), _clone_for_step(s2, action2)
         st1.turn_number = st2.turn_number = max(st1.turn_number, st2.turn_number) + 1
 
         for st, act in ((st1, action1), (st2, action2)):
@@ -145,7 +170,7 @@ class DeterministicEngine:
                     switch_out(st.active_pokemon)
                     st.active_pokemon = target
                     st.force_switch = False
-        link_views(st1, st2, copy_unseen=True, share_moves=True)  # the turn below changes both views' Pokémon in place
+        link_views(st1, st2)  # the turn below changes both views' Pokémon in place
 
         p1_mon, p2_mon = st1.active_pokemon, st2.active_pokemon
         if p1_mon and p2_mon and not p1_mon.is_fainted and not p2_mon.is_fainted:
