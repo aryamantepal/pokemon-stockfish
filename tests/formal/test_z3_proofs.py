@@ -16,8 +16,10 @@ z3 = pytest.importorskip("z3")
 
 from conftest import THOROUGH  # noqa: E402
 
+from agents.v1_search.agent import BOOST_FLOOR, BOOST_VALUE, SWEEP_HITS, SearchBot  # noqa: E402
 from pkmn_engine.damage_calc import calculate_stat_with_boost  # noqa: E402
 from pkmn_engine.data.type_chart import TYPE_CHART  # noqa: E402
+from pkmn_engine.state import MoveInfo, PokemonState  # noqa: E402
 
 
 def prove(*assumptions, goal, timeout_ms=20000):
@@ -201,3 +203,69 @@ def test_sleep_lasts_one_two_or_three_turns_with_equal_probability():
         stay = stay_after
     assert stay == 0
     assert dist[1] == dist[2] == dist[3] == Fraction(1, 3) and dist[0] == 0
+
+
+# --- SearchBot's evaluation is monotone in HP (#162 counterexamples, fixed) -------------------------------
+
+def test_a_pokemons_evaluation_value_never_falls_as_its_hp_rises_once_drops_are_floored():
+    """PROVED (Z3, all real HP fractions 0 < h1 <= h2 <= 1, all stat-stage doublings -8..8, every status penalty 0..0.45):
+    a Pokémon's value in the evaluation, 1 + h - penalty + max(BOOST_VALUE x doublings, BOOST_FLOOR) x h, does not fall as its HP
+    rises, and a living one is worth more than a fainted one (0). Without the floor Z3 finds the counterexample (counterexample 1).
+    The opponent's side enters with the opposite sign, so the same fact gives "never rises as the opponent's HP rises"."""
+    h1, h2, d, pen = z3.Reals("h1 h2 d pen")
+    boost_value, floor = z3.RealVal(str(BOOST_VALUE)), z3.RealVal(str(BOOST_FLOOR))
+
+    def value(h, floored):
+        boost = boost_value * d
+        return 1 + h - pen + (z3.If(boost < floor, floor, boost) if floored else boost) * h
+
+    bounds = [0 < h1, h1 <= h2, h2 <= 1, d >= -8, d <= 8, pen >= 0, pen <= z3.RealVal("0.45")]
+    prove(*bounds, goal=value(h1, True) <= value(h2, True))
+    prove(*bounds, goal=value(h1, True) > 0)
+    s = z3.Solver()
+    s.add(*bounds, value(h1, False) > value(h2, False))
+    assert s.check() == z3.sat  # the unfloored formula is not monotone: the bug was real
+
+
+def test_boost_value_in_the_code_equals_the_proved_formula_on_every_stage_combination():
+    """Exhaustive over the 13^4 stages of attack, defence, Sp. Def and speed: ``SearchBot._boost_value`` is
+    max(BOOST_VALUE x doublings, BOOST_FLOOR) x HP fraction, with the doublings from the proved stage multiplier."""
+    import itertools
+
+    for atk, dfn, spd, spe in itertools.product(range(-6, 7), repeat=4):
+        mon = PokemonState("a", ("normal",), 37, 100, stats={"atk": 100, "spa": 50}, moves=[MoveInfo("h", "h", "normal", 80, 1.0, "physical")],
+                           boosts={"atk": atk, "def": dfn, "spd": spd, "spe": spe})
+        doublings = sum(math.log2(float(Fraction(2 + s, 2) if s >= 0 else Fraction(2, 2 - s))) for s in (atk, dfn, spd, spe))
+        assert math.isclose(SearchBot._boost_value(mon), max(BOOST_VALUE * doublings, BOOST_FLOOR) * 0.37, abs_tol=1e-12)
+        assert math.isclose(SearchBot._boost_value(mon, monotone=False), BOOST_VALUE * doublings * 0.37, abs_tol=1e-12)
+
+
+def test_the_sweep_threat_is_a_single_step_that_only_falls_as_the_targets_hp_rises():
+    """PROVED (Z3, all integer HP and caps, all real damages boosted > 0 and plain >= 0): ``_newly_ko_ceiling`` returns the largest HP
+    in 1..cap that the boosted attack KOs in SWEEP_HITS hits or fewer while the plain one does not (every such HP is at or below
+    it, and it is one itself), so "threatened iff HP <= ceiling" is a step that falls as HP rises and never switches on
+    (counterexample 2). ``tests/property/test_prop_agents.py`` checks the code against the brute-force definition."""
+    boosted, plain = z3.Reals("boosted plain")
+    cap, hp = z3.Ints("cap hp")
+
+    def newly(h):
+        """hits to KO with boosted damage is k <= SWEEP_HITS and plain damage needs more than k."""
+        return z3.Or(*[z3.And((k - 1) * boosted < h, h <= k * boosted, h > k * plain) for k in range(1, SWEEP_HITS + 1)])
+
+    # c_k: the highest HP k boosted hits reach (floor(k x boosted), up to cap). u_k: c_k if it is newly KO'd, else 0. best = max u_k.
+    floors = z3.Ints(" ".join(f"floor{k}" for k in range(1, SWEEP_HITS + 1)))
+    reach = [z3.If(f < cap, f, cap) for f in floors]
+    tops = [z3.If(z3.And(c >= 1, newly(c)), c, z3.IntVal(0)) for c in reach]
+    best = z3.Int("best")
+    definitions = [f <= k * boosted for k, f in enumerate(floors, 1)] + [k * boosted < f + 1 for k, f in enumerate(floors, 1)]
+    definitions += [z3.Or(*[best == u for u in tops]), *[best >= u for u in tops]]
+
+    bounds = [boosted > 0, plain >= 0, cap >= 1, *definitions]
+    for k, (f, c) in enumerate(zip(floors, reach), 1):
+        newly_k = lambda h: z3.And((k - 1) * boosted < h, h <= k * boosted, h > k * plain)  # noqa: E731
+        # (1) a newly-KO'd HP in the k-hit band is at or below c_k, and c_k is newly KO'd too
+        prove(*bounds, 1 <= hp, hp <= cap, newly_k(hp), goal=z3.And(hp <= c, c >= 1, newly_k(c)))
+        # (2) so best is at least c_k, hence at least that HP: every newly-KO'd HP is covered
+        prove(*bounds, c >= 1, newly_k(c), goal=best >= c)
+    prove(*bounds, goal=z3.And(best >= 0, best <= cap))
+    prove(*bounds, best >= 1, goal=newly(best))  # the top of the step is itself newly KO'd: nothing extra is charged above it

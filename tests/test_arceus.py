@@ -41,7 +41,7 @@ def test_the_search_gets_those_settings(monkeypatch):
             return ["a", "b"]
 
     monkeypatch.setattr(nollm, "minimax", fake_minimax)
-    monkeypatch.setattr(nollm, "heuristic_roles", lambda engine, sweep_value=None: type("Roles", (), {"budget": None})())
+    monkeypatch.setattr(nollm, "heuristic_roles", lambda engine, sweep_value=None, monotone_eval=True: type("Roles", (), {"budget": None})())
     bot = Arceus()
     bot._engine = object()
     assert bot.choose_action(State()) == "chosen"

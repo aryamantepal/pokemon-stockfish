@@ -64,5 +64,6 @@ def test_seeded_fast_sim_battles_replay_identically():
 
 
 @needs_showdown
-def test_seeded_local_showdown_battles_replay_identically():
+def test_seeded_local_showdown_battles_replay_identically(monkeypatch):
+    monkeypatch.setattr("agents.v1_search.agent.ROUND_CAP_S", float("inf"))  # as compute() does; a loaded machine would otherwise fall back to the fast sim
     assert json.loads(json.dumps(perf_golden._local_battles())) == GOLDEN["battles_showdown"]

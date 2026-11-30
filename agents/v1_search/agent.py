@@ -14,7 +14,7 @@ import copy
 import logging
 import math
 import time
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
 
 from pkmn_engine.action import Action
 from pkmn_engine.agent import BaseAgent
@@ -33,6 +33,9 @@ GUESSED_MOVE_POWER = 85  # stand-in base power for an opponent's unrevealed STAB
 # doubling, +4 about 1.6, +6 two; -2 is minus one) for each of its attacking stat, Defense,
 # Sp. Def and Speed, scaled by its HP. The KO-race term only notices a boost once it flips the race.
 BOOST_VALUE = 0.15
+# Stat drops cost at most this much (a Pokémon is worth 1 for being alive plus its HP fraction). The drop is scaled by HP, so a
+# floor of -1 keeps the Pokémon's own value, 1 + HP fraction + drop x HP fraction, from falling as its HP rises.
+BOOST_FLOOR = -1.0
 # A raised attacking stat also threatens the other side's whole team, which BOOST_VALUE does not price: each Pokémon
 # the attacker KOs in SWEEP_HITS hits or fewer with its boosts but not without them costs that side SWEEP_VALUE (a
 # healthy Pokémon is worth 2), scaled by the attacker's HP. Setup sweepers (Swords Dance, Nasty Plot, Dragon Dance)
@@ -123,9 +126,12 @@ class SearchBot(BaseAgent):
         max_samples: int = 16,
         worst_case_weight: float = 0.5,
         sweep_value: float = SWEEP_VALUE,
+        monotone_eval: bool = True,
     ):
         super().__init__(name=name)
         self.sweep_value = sweep_value  # 0 gives the evaluation as it was before SWEEP_VALUE, for A/B runs
+        # False gives the evaluation from before the monotone fix (the two #162 counterexamples), for A/B runs
+        self.monotone_eval = monotone_eval
         self._engine = engine
         self.budget_ms = budget_ms
         self.max_samples = max_samples
@@ -203,10 +209,15 @@ class SearchBot(BaseAgent):
         return 1.0 + mon.hp_fraction - penalty
 
     @staticmethod
+    def _best_damage(attacker: PokemonState, defender: PokemonState, extra: Sequence[MoveInfo] = ()) -> float:
+        """The most expected damage (accuracy included) one of ``attacker``'s moves, or of ``extra``, does to ``defender``."""
+        moves = [*attacker.moves, *extra]
+        return max((calculate_damage(attacker, defender, m) * m.accuracy for m in moves), default=0.0)
+
+    @staticmethod
     def _turns_to_ko(attacker: PokemonState, defender: PokemonState, extra: List[MoveInfo] = ()) -> float:
         """Hits of ``attacker``'s best move (or one of ``extra``; expected damage, accuracy included) to KO ``defender``."""
-        moves = [*attacker.moves, *extra]
-        best = max((calculate_damage(attacker, defender, m) * m.accuracy for m in moves), default=0.0)
+        best = SearchBot._best_damage(attacker, defender, extra)
         return math.ceil(defender.current_hp / best) if best > 0 else math.inf
 
     def _matchup(self, me: PokemonState, opp: PokemonState) -> float:
@@ -223,8 +234,9 @@ class SearchBot(BaseAgent):
         return 1.0 if mine < theirs else -1.0
 
     @staticmethod
-    def _boost_value(mon: Optional[PokemonState]) -> float:
-        """What ``mon``'s stat stages are worth while it stays in: its attacking stat, Defense, Sp. Def and Speed."""
+    def _boost_value(mon: Optional[PokemonState], monotone: bool = True) -> float:
+        """What ``mon``'s stat stages are worth while it stays in: its attacking stat, Defense, Sp. Def and Speed.
+        Drops cost at most ``BOOST_FLOOR`` unless ``monotone`` is False."""
         if mon is None or mon.is_fainted:
             return 0.0
         used = {m.category for m in mon.moves if m.base_power > 0} & {"physical", "special"}
@@ -233,10 +245,27 @@ class SearchBot(BaseAgent):
         else:
             attack = "atk" if mon.stats.get("atk", 0) >= mon.stats.get("spa", 0) else "spa"
         doublings = sum(math.log2(calculate_stat_with_boost(1, mon.boosts.get(stat, 0))) for stat in (attack, "def", "spd", "spe"))
-        return BOOST_VALUE * doublings * mon.hp_fraction
+        value = BOOST_VALUE * doublings
+        return (max(value, BOOST_FLOOR) if monotone else value) * mon.hp_fraction
+
+    @staticmethod
+    def _newly_ko_ceiling(boosted: float, plain: float, cap: int) -> int:
+        """The highest HP, up to ``cap``, that ``boosted`` damage per hit KOs in SWEEP_HITS hits or fewer while ``plain`` damage
+        does not KO as fast (0 if there is none). A target at or below it counts as threatened.
+
+        Counting only the HPs in between would switch the penalty on and off as a target's HP rises, so more HP could score
+        lower. Counting every HP up to the highest one makes it a single step that only falls as HP rises."""
+        if boosted <= 0:
+            return 0
+        best = 0
+        for hits in range(1, SWEEP_HITS + 1):
+            hp = min(cap, math.floor(hits * boosted))
+            if hp >= 1 and math.ceil(hp / boosted) < (math.ceil(hp / plain) if plain > 0 else math.inf):
+                best = max(best, hp)
+        return best
 
     def _sweep_value(self, attacker: Optional[PokemonState], targets: List[PokemonState]) -> float:
-        """What ``attacker``'s raised Attack or Sp. Atk threatens among ``targets``: how many of them it newly KOs in SWEEP_HITS or fewer."""
+        """What ``attacker``'s raised Attack or Sp. Atk threatens among ``targets``: how many of them it newly KOs in SWEEP_HITS hits or fewer."""
         if not self.sweep_value or attacker is None or attacker.is_fainted or max(attacker.boosts.get("atk", 0), attacker.boosts.get("spa", 0)) <= 0:
             return 0.0
         plain = copy.copy(attacker)
@@ -246,9 +275,13 @@ class SearchBot(BaseAgent):
         for target in targets:
             if target.is_fainted:
                 continue
-            boosted = self._turns_to_ko(attacker, target, extra)
-            if boosted <= SWEEP_HITS and boosted < self._turns_to_ko(plain, target, extra):
-                threatened += 1
+            if self.monotone_eval:
+                ceiling = self._newly_ko_ceiling(
+                    self._best_damage(attacker, target, extra), self._best_damage(plain, target, extra), max(target.max_hp, target.current_hp))
+                threatened += target.current_hp <= ceiling
+            else:
+                boosted = self._turns_to_ko(attacker, target, extra)
+                threatened += boosted <= SWEEP_HITS and boosted < self._turns_to_ko(plain, target, extra)
         return self.sweep_value * threatened * attacker.hp_fraction
 
     @staticmethod
@@ -293,7 +326,7 @@ class SearchBot(BaseAgent):
             matchup = self._matchup(me, opp)
         return {
             "material": sum(map(self._mon_value, my_state.team)) - sum(map(self._mon_value, opp_state.team)),
-            "boosts": self._boost_value(me) - self._boost_value(opp)
+            "boosts": self._boost_value(me, self.monotone_eval) - self._boost_value(opp, self.monotone_eval)
             + self._sweep_value(me, opp_state.team) - self._sweep_value(opp, my_state.team),
             "hazards": self._hazards_against(field.opponent_side_conditions, opp_state.team, opp, team_size)
             - self._hazards_against(field.side_conditions, my_state.team, me, team_size),
