@@ -1,0 +1,50 @@
+🚀 Initializing arena: Challenger 'agents/mcts_nollm/agent.py' vs Benchmark 'v1-search'
+🎮 Format: gen9randombattle | Engine: local | Matches: 200
+Workers: 3
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 5.24 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 4.48 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 4.45 ms each
+
+=======================================================
+🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD
+=======================================================
+╒═════════════════════════════════════╤════════════════════════════════════════════════════════════════════╕
+│ Challenger                          │ MCTSNoLLM                                                          │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Benchmark                           │ SearchBot-v1                                                       │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Matches Played                      │ 200                                                                │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Challenger Wins                     │ 116                                                                │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Benchmark Wins                      │ 84                                                                 │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Draws                               │ 0                                                                  │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Challenger Win Rate                 │ 58.0%                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Avg Turns per Match                 │ 29.3                                                               │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Avg Decision Latency                │ 371.51 ms                                                          │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Timeout Violations                  │ 0                                                                  │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Forfeits                            │ 0                                                                  │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Illegal Actions / Agent Errors      │ 0 / 0                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ LLM fallback battles                │ n/a                                                                │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Agent exceptions (battles)          │ 0 (0)                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Unplayed battles (no decision made) │ 0                                                                  │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Clean Win Rate                      │ 58.0% (116/200 battles, no fallback, exception or unplayed battle) │
+╘═════════════════════════════════════╧════════════════════════════════════════════════════════════════════╛
+=======================================================
+Tera: 200/200 battles, median turn 2, turns 1-2: 133 (66.5%)
+Tera turns: 1:91, 2:42, 3:19, 4:13, 5:8, 6:12, 7:8, 8:1, 9:2, 10:2, 15:1, 16:1
+Switching: 1127 voluntary switches (5.63 per battle); stayed in and KO'd before moving: 306 (1.53 per battle, 5.22 per 100 turns, 5867 turns)
+Failed repeats: 17 (0.09 per battle, 4348 moves): first-turn moves 0, Protect 17, Curse with nothing to raise 0
+
+Per-battle results written to /Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-a0ab634c70c845444/results/mcts-resample-2026-11-29/cpu-iteration-vs-mewtwo/battles.jsonl

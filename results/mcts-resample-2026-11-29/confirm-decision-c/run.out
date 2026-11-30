@@ -1,0 +1,73 @@
+🚀 Initializing arena: Challenger 'agents/mcts_nollm/agent.py' vs Benchmark 'v2-pokechamp'
+🎮 Format: gen9randombattle | Engine: local | Matches: 73
+Workers: 4
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 11.58 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 8.99 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 8.99 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 12.78 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 12.78 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 8.99 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 12.78 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 11.58 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 11.58 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 11.58 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 11.58 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 11.58 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 11.58 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 11.58 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 11.58 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 7.58 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 10.91 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 11.58 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 7.00 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 7.00 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 5.44 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 5.32 ms each
+ERROR arena.local: battle-gen9randombattle-63 exceeded 600s and was dropped
+ERROR arena.local: battle-gen9randombattle-68 exceeded 600s and was dropped
+
+=======================================================
+🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD
+=======================================================
+╒═════════════════════════════════════╤══════════════════════════════════════════════════════════════════╕
+│ Challenger                          │ MCTSNoLLM                                                        │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Benchmark                           │ Arceus                                                           │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Matches Played                      │ 71                                                               │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Challenger Wins                     │ 42                                                               │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Benchmark Wins                      │ 29                                                               │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Draws                               │ 0                                                                │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Challenger Win Rate                 │ 59.2%                                                            │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Avg Turns per Match                 │ 32.1                                                             │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Avg Decision Latency                │ 7127.91 ms                                                       │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Timeout Violations                  │ 0                                                                │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Forfeits                            │ 0                                                                │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Illegal Actions / Agent Errors      │ 0 / 0                                                            │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ LLM fallback battles                │ n/a                                                              │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Agent exceptions (battles)          │ 0 (0)                                                            │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Unplayed battles (no decision made) │ 0                                                                │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Clean Win Rate                      │ 59.2% (42/71 battles, no fallback, exception or unplayed battle) │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Stalled Battles (series stopped)    │ 2                                                                │
+╘═════════════════════════════════════╧══════════════════════════════════════════════════════════════════╛
+=======================================================
+Tera: 71/71 battles, median turn 2, turns 1-2: 46 (64.8%)
+Tera turns: 1:27, 2:19, 3:8, 4:6, 5:2, 6:2, 7:4, 8:1, 9:2
+Switching: 547 voluntary switches (7.70 per battle); stayed in and KO'd before moving: 93 (1.31 per battle, 4.08 per 100 turns, 2277 turns)
+Failed repeats: 8 (0.11 per battle, 1601 moves): first-turn moves 0, Protect 8, Curse with nothing to raise 0
+
+Per-battle results written to /Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-a0ab634c70c845444/results/mcts-resample-2026-11-29/confirm-decision-c/battles.jsonl
