@@ -23,6 +23,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Install fast-check for the JavaScript property tests
+        run: npm install --no-save fast-check
+
       - name: Run test suite
         run: |
           PYTHONPATH=. pytest -v

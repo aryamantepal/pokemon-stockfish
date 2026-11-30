@@ -71,7 +71,10 @@ For contributors. Node.js is needed for real battles.
 pip install -r requirements.txt
 python -m arena.run --challenger v0-heuristic --benchmark v1-search --matches 100 --seed 1
 PYTHONPATH=. pytest -q
+npm install --no-save fast-check   # once, for the JavaScript property tests
 ```
+
+`tests/property` and `tests/formal` hold property tests, Z3 and CrossHair proofs, and model checks. `HYPOTHESIS_PROFILE=thorough` runs them deeper. [docs/invariants.md](docs/invariants.md) lists every bug and invariant and how each is checked.
 
 `--challenger` and `--benchmark` take an agent name (`random`, `max-power`, `v0-heuristic`, `v1-search`, `v2-pokechamp`) or a path to an agent file. The fast sim plays its own sample teams and rejects fixed-team formats such as `gen9ou` (use `--engine showdown`). `--timeout` sets the seconds per decision (default 0.5). Mewtwo (`v1-search`) looks ahead on Showdown's own simulator once `scripts/setup_showdown.sh` has run, which is much stronger, and on the fast sim otherwise. When Showdown's lookahead fails, `v2-pokechamp` (Arceus) and `agents/pokechamp_nollm` decide on the fast sim instead. The other `agents/pokechamp*` agents do not fall back. With Showdown installed and `--engine fast-sim` (the default), the sample teams' made-up species names make their lookahead raise an error, and the runner plays a random move, so run them with `--engine showdown`. Add `--replay-dir replays` to save each fast-sim battle as a Showdown replay you can open in a browser.
 
