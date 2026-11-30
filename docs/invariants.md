@@ -8,7 +8,7 @@ Run the checks:
 
 ```bash
 python -m pytest tests/property tests/formal -q          # default profile
-HYPOTHESIS_PROFILE=thorough python -m pytest tests/property tests/formal -q   # deeper bounds and 25x the examples
+HYPOTHESIS_PROFILE=thorough python -m pytest tests/property tests/formal -q   # deeper bounds and about 8x the examples
 python scripts/prefix_check.py                            # bug tests against the code before each fix
 ```
 
@@ -24,7 +24,7 @@ tests need `npm install --no-save fast-check` in the repo root and skip without 
 | **PROVED (CrossHair)** | CrossHair symbolically executed the real function and reported "Confirmed over all paths" for every input meeting the precondition. The test fails on a timeout, so a target cannot drop to "unchecked" unnoticed. |
 | **PROVED (exhaustive)** | A finite domain checked in full (every boss lineup, all 18 x 18 types, every bounded event sequence). |
 | **MODEL-CHECKED** | An explicit-state machine written in Python, every reachable state checked, and the real code driven with **every** trace up to the stated length and compared with the model after each step. Bounded by the trace length. No TLA+ (TLC is not installed and not needed for machines this small). |
-| **TESTED (Hypothesis)** | A property over generated inputs, 60 examples per test in the default profile and 1,500 in `thorough` (unless the row says otherwise). Not a proof. |
+| **TESTED (Hypothesis)** | A property over generated inputs, 60 examples per test in the default profile and 500 in `thorough` (unless the row says otherwise). Not a proof. |
 | **TESTED (fast-check)** | The same, for the JavaScript in `deploy/`: 300 runs (3,000 in `thorough`) per property. |
 | **TESTED (differential)** | Compared with an independent implementation: Showdown's own data and simulator, or the other language's copy. |
 | **TYPED** | `mypy --strict` passes on the module. `tests/formal/test_mypy_baseline.py` keeps it that way. |
@@ -34,6 +34,13 @@ tests need `npm install --no-save fast-check` in the repo root and skip without 
 What this does not cover: Showdown's simulator itself (large, external, not ours), and the strength of the search
 agents. Nothing here proves SearchBot, Arceus or any LLM agent plays well. At most the tests show that they choose a legal
 action, and that their evaluation behaves as documented. Win rates stay empirical (`docs/showdown-baselines.md`).
+
+## The deep run
+
+`HYPOTHESIS_PROFILE=thorough python -m pytest tests/property tests/formal` was run once (157 tests, all passed, 15 minutes on a machine at load 30):
+101 Hypothesis tests ran 40,368 passing examples with no failure, fast-check ran 3,000 cases per property, the
+TimedAgentWrapper model was checked against every trace of up to 8 events (about 1.6 million traces for each of K = 1, 2, 3), the guard
+limiter and presence models against every trace of up to 6 operations, and CrossHair had 60 seconds per target.
 
 ## Found by this work
 
@@ -97,28 +104,28 @@ bug is covered by an example test that was already in `tests/`.
 
 ## Invariants by module
 
-Examples: Hypothesis default 60 / thorough 1,500 per test. "All" means every element of a finite domain.
+Examples: Hypothesis default 60 / thorough 500 per test. "All" means every element of a finite domain.
 
 | Module | Invariant | Method | Bounds / examples | Result |
 |---|---|---|---|---|
 | `pkmn_engine/damage_calc` | Stat-stage multiplier is in [1/4, 4], monotone, strictly increasing on -6..6, clamped | PROVED (Z3) | all integers | holds |
 | | Damage of a landing hit is >= 1 and monotone in power, attack, level, modifier; antitone in defence | PROVED (Z3) over the reals; code agrees with the formula on 2,000 draws | level, power, attack > 0; defence >= 1 | holds |
-| | 0 for status moves and immunities, otherwise >= 1; a crit never does less; roll stays in the 0.85-1.00 band | TESTED (Hypothesis) | 60 / 1,500 | holds |
+| | 0 for status moves and immunities, otherwise >= 1; a crit never does less; roll stays in the 0.85-1.00 band | TESTED (Hypothesis) | 60 / 500 | holds |
 | | Paralysis halves speed, no other status changes it | TESTED | | holds |
 | `pkmn_engine/data/type_chart` | 18 rows, entries in {0, 0.5, 2}, 8 immunities | PROVED (exhaustive) | 18 x 18 | holds |
 | | Equals Showdown's type chart | TESTED (differential) | all 324 pairs | holds |
 | `pkmn_engine/deterministic` | Residual damage keeps HP in [0, hp], hurts a live Pokémon by >= 1 | PROVED (Z3) and PROVED (CrossHair) | max HP 1..1000; Toxic stage 1..15 | holds |
 | | Sleep lasts 1, 2 or 3 turns with probability 1/3 each | PROVED (exact rational enumeration) | | holds |
 | | `battle_winner` rule (live or unseen Pokémon) | PROVED (CrossHair) | 0..6 alive, 0..6 team size | holds |
-| | `step` is pure and deterministic per seed; conserves team size and species; HP in [0, max], no healing, no revival; PP untouched; status never overwritten; Toxic stage <= 15; no switch to a fainted target; views agree after the turn | TESTED (Hypothesis, wild states: 0 HP, no moves, unknown PP) | 60 / 1,500 | holds |
+| | `step` is pure and deterministic per seed; conserves team size and species; HP in [0, max], no healing, no revival; PP untouched; status never overwritten; Toxic stage <= 15; no switch to a fainted target; views agree after the turn | TESTED (Hypothesis, wild states: 0 HP, no moves, unknown PP) | 60 / 500 | holds |
 | | Full battle on `DeterministicEngine`: HP bounded, nobody revives, active is on the team, a decided battle has a side with none left | TESTED (stateful, `RuleBasedStateMachine`) | 40 battles x up to 25 turns | holds |
-| `pkmn_engine/state` | `get_legal_actions`: no fainted or active switch target, no duplicate, no impossible Tera, a live active always has an action, Struggle only when nothing else is possible, forced switch offers only switches | TESTED | 60 / 1,500 | holds |
+| `pkmn_engine/state` | `get_legal_actions`: no fainted or active switch target, no duplicate, no impossible Tera, a live active always has an action, Struggle only when nothing else is possible, forced switch offers only switches | TESTED | 60 / 500 | holds |
 | | `clone_state` equals `deepcopy`, keeps aliasing, shares nothing mutable | TESTED | | holds |
 | | `estimate_stat` equals the Random Battle stat formula, is monotone and >= 1 | PROVED (Z3, CrossHair), exhaustive over base 1..255 x level 1..100 | | holds |
 | | `from_poke_env` total on fake poke-env objects | TESTED | | holds |
 | `pkmn_engine/bosses` | Every lineup is valid against the dex and Showdown computes the same stats, types and moves | PROVED (exhaustive) and TESTED (differential) | 8 lineups x 3 level rules | holds |
 | `pkmn_engine/showdown_sim` | `step` is pure, conserves teams, bounds HP, agrees on the winner and on the views | TESTED (Showdown) | 12 examples (each spawns a Node call) | holds |
-| `agents/*` (reference bots) | The choice is legal on any state | TESTED | 60 / 1,500 | holds |
+| `agents/*` (reference bots) | The choice is legal on any state | TESTED | 60 / 500 | holds |
 | `agents/v0_heuristic` | Move score counts accuracy once | TESTED | | holds |
 | `agents/max_power` | Highest base power, then accuracy | TESTED | | holds |
 | `agents/v1_search` | `_pick` returns the best Tera-adjusted action; Tera cost is a step function | TESTED and PROVED (CrossHair, `tera_cost`) | | holds |
