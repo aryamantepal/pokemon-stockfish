@@ -1,0 +1,11416 @@
+[
+{
+"battle_id": "battle-gen9randombattle-1",
+"turn_number": 3,
+"team": [
+{
+"species": "carbink",
+"current_hp": 0,
+"max_hp": 236,
+"status": "fnt",
+"status_turns": 0,
+"ability": "clearbody",
+"item": "chestoberry",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 90,
+"active_turns": 3,
+"protect_counter": 0,
+"types": [
+"rock",
+"fairy"
+],
+"stats": {
+"hp": 236,
+"atk": 95,
+"def": 321,
+"spa": 141,
+"spd": 321,
+"spe": 141
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "moonblast",
+"name": "moonblast",
+"type": "fairy",
+"base_power": 95,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 21,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bodypress",
+"name": "bodypress",
+"type": "fighting",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "rest",
+"name": "rest",
+"type": "psychic",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "irondefense",
+"name": "irondefense",
+"type": "steel",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "stantler",
+"current_hp": 278,
+"max_hp": 278,
+"status": null,
+"status_turns": 0,
+"ability": "intimidate",
+"item": "eviolite",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 90,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"normal"
+],
+"stats": {
+"hp": 278,
+"atk": 222,
+"def": 163,
+"spa": 204,
+"spd": 168,
+"spe": 204
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "throatchop",
+"name": "throatchop",
+"type": "dark",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bodyslam",
+"name": "bodyslam",
+"type": "normal",
+"base_power": 85,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": "par",
+"status_chance": 0.3,
+"sampled": false
+},
+{
+"id": "earthquake",
+"name": "earthquake",
+"type": "ground",
+"base_power": 100,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "thunderwave",
+"name": "thunderwave",
+"type": "electric",
+"base_power": 0,
+"accuracy": 0.9,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": "par",
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "koraidon",
+"current_hp": 235,
+"max_hp": 235,
+"status": null,
+"status_turns": 0,
+"ability": "orichalcumpulse",
+"item": "choiceband",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 64,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"fighting",
+"dragon"
+],
+"stats": {
+"hp": 235,
+"atk": 211,
+"def": 185,
+"spa": 147,
+"spd": 166,
+"spe": 211
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "outrage",
+"name": "outrage",
+"type": "dragon",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "flareblitz",
+"name": "flareblitz",
+"type": "fire",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": "brn",
+"status_chance": 0.1,
+"sampled": false
+},
+{
+"id": "uturn",
+"name": "uturn",
+"type": "bug",
+"base_power": 70,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "closecombat",
+"name": "closecombat",
+"type": "fighting",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "archaludon",
+"current_hp": 265,
+"max_hp": 265,
+"status": null,
+"status_turns": 0,
+"ability": "stamina",
+"item": "lumberry",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 77,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"steel",
+"dragon"
+],
+"stats": {
+"hp": 265,
+"atk": 206,
+"def": 245,
+"spa": 237,
+"spd": 145,
+"spe": 175
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "ironhead",
+"name": "ironhead",
+"type": "steel",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "swordsdance",
+"name": "swordsdance",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "outrage",
+"name": "outrage",
+"type": "dragon",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "earthquake",
+"name": "earthquake",
+"type": "ground",
+"base_power": 100,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "delibird",
+"current_hp": 252,
+"max_hp": 252,
+"status": null,
+"status_turns": 0,
+"ability": "hustle",
+"item": "heavydutyboots",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 100,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"ice",
+"flying"
+],
+"stats": {
+"hp": 252,
+"atk": 167,
+"def": 147,
+"spa": 187,
+"spd": 147,
+"spe": 207
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "spikes",
+"name": "spikes",
+"type": "ground",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "drillrun",
+"name": "drillrun",
+"type": "ground",
+"base_power": 80,
+"accuracy": 0.95,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "icespinner",
+"name": "icespinner",
+"type": "ice",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bravebird",
+"name": "bravebird",
+"type": "flying",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "skarmory",
+"current_hp": 235,
+"max_hp": 235,
+"status": null,
+"status_turns": 0,
+"ability": "sturdy",
+"item": "rockyhelmet",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 80,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"steel",
+"flying"
+],
+"stats": {
+"hp": 235,
+"atk": 174,
+"def": 270,
+"spa": 110,
+"spd": 158,
+"spe": 158
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "roost",
+"name": "roost",
+"type": "flying",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bravebird",
+"name": "bravebird",
+"type": "flying",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "stealthrock",
+"name": "stealthrock",
+"type": "rock",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bodypress",
+"name": "bodypress",
+"type": "fighting",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+}
+],
+"active": 0,
+"opponent_revealed_team": [
+{
+"species": "muk",
+"current_hp": 186,
+"max_hp": 321,
+"status": null,
+"status_turns": 0,
+"ability": null,
+"item": "unknown_item",
+"item_sampled": false,
+"terastallized": true,
+"tera_type": "dark",
+"level": 86,
+"active_turns": 3,
+"protect_counter": 0,
+"types": [
+"dark"
+],
+"stats": {
+"hp": 321,
+"atk": 230,
+"def": 178,
+"spa": 161,
+"spd": 221,
+"spe": 135
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": -1,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "gunkshot",
+"name": "gunkshot",
+"type": "poison",
+"base_power": 120,
+"accuracy": 0.8,
+"category": "physical",
+"current_pp": 5,
+"max_pp": 8,
+"priority": 0,
+"status": "psn",
+"status_chance": 0.3,
+"sampled": false
+}
+]
+}
+],
+"opponent_active": 0,
+"field": {
+"weather": null,
+"terrain": null,
+"side_conditions": {},
+"opponent_side_conditions": {}
+},
+"can_terastallize": false,
+"force_switch": true,
+"opponent_team_size": 6,
+"available_actions": [
+[
+"switch",
+"stantler",
+false
+],
+[
+"switch",
+"koraidon",
+false
+],
+[
+"switch",
+"archaludon",
+false
+],
+[
+"switch",
+"delibird",
+false
+],
+[
+"switch",
+"skarmory",
+false
+]
+],
+"available_actions_key": [
+3,
+true,
+"carbink",
+0
+]
+},
+{
+"battle_id": "battle-gen9randombattle-1",
+"turn_number": 6,
+"team": [
+{
+"species": "carbink",
+"current_hp": 0,
+"max_hp": 236,
+"status": "fnt",
+"status_turns": 0,
+"ability": "clearbody",
+"item": "chestoberry",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 90,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"rock",
+"fairy"
+],
+"stats": {
+"hp": 236,
+"atk": 95,
+"def": 321,
+"spa": 141,
+"spd": 321,
+"spe": 141
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "moonblast",
+"name": "moonblast",
+"type": "fairy",
+"base_power": 95,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 21,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bodypress",
+"name": "bodypress",
+"type": "fighting",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "rest",
+"name": "rest",
+"type": "psychic",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "irondefense",
+"name": "irondefense",
+"type": "steel",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "stantler",
+"current_hp": 278,
+"max_hp": 278,
+"status": null,
+"status_turns": 0,
+"ability": "intimidate",
+"item": "eviolite",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 90,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"normal"
+],
+"stats": {
+"hp": 278,
+"atk": 222,
+"def": 163,
+"spa": 204,
+"spd": 168,
+"spe": 204
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "throatchop",
+"name": "throatchop",
+"type": "dark",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bodyslam",
+"name": "bodyslam",
+"type": "normal",
+"base_power": 85,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": "par",
+"status_chance": 0.3,
+"sampled": false
+},
+{
+"id": "earthquake",
+"name": "earthquake",
+"type": "ground",
+"base_power": 100,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "thunderwave",
+"name": "thunderwave",
+"type": "electric",
+"base_power": 0,
+"accuracy": 0.9,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": "par",
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "koraidon",
+"current_hp": 0,
+"max_hp": 235,
+"status": "fnt",
+"status_turns": 0,
+"ability": "orichalcumpulse",
+"item": "choiceband",
+"item_sampled": false,
+"terastallized": true,
+"tera_type": "fire",
+"level": 64,
+"active_turns": 3,
+"protect_counter": 0,
+"types": [
+"fire"
+],
+"stats": {
+"hp": 235,
+"atk": 211,
+"def": 185,
+"spa": 147,
+"spd": 166,
+"spe": 211
+},
+"boosts": {
+"atk": 0,
+"def": -3,
+"spa": 0,
+"spd": -3,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "outrage",
+"name": "outrage",
+"type": "dragon",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "flareblitz",
+"name": "flareblitz",
+"type": "fire",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": "brn",
+"status_chance": 0.1,
+"sampled": false
+},
+{
+"id": "uturn",
+"name": "uturn",
+"type": "bug",
+"base_power": 70,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "closecombat",
+"name": "closecombat",
+"type": "fighting",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 5,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "archaludon",
+"current_hp": 265,
+"max_hp": 265,
+"status": null,
+"status_turns": 0,
+"ability": "stamina",
+"item": "lumberry",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 77,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"steel",
+"dragon"
+],
+"stats": {
+"hp": 265,
+"atk": 206,
+"def": 245,
+"spa": 237,
+"spd": 145,
+"spe": 175
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "ironhead",
+"name": "ironhead",
+"type": "steel",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "swordsdance",
+"name": "swordsdance",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "outrage",
+"name": "outrage",
+"type": "dragon",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "earthquake",
+"name": "earthquake",
+"type": "ground",
+"base_power": 100,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "delibird",
+"current_hp": 252,
+"max_hp": 252,
+"status": null,
+"status_turns": 0,
+"ability": "hustle",
+"item": "heavydutyboots",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 100,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"ice",
+"flying"
+],
+"stats": {
+"hp": 252,
+"atk": 167,
+"def": 147,
+"spa": 187,
+"spd": 147,
+"spe": 207
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "spikes",
+"name": "spikes",
+"type": "ground",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "drillrun",
+"name": "drillrun",
+"type": "ground",
+"base_power": 80,
+"accuracy": 0.95,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "icespinner",
+"name": "icespinner",
+"type": "ice",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bravebird",
+"name": "bravebird",
+"type": "flying",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "skarmory",
+"current_hp": 235,
+"max_hp": 235,
+"status": null,
+"status_turns": 0,
+"ability": "sturdy",
+"item": "rockyhelmet",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 80,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"steel",
+"flying"
+],
+"stats": {
+"hp": 235,
+"atk": 174,
+"def": 270,
+"spa": 110,
+"spd": 158,
+"spe": 158
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "roost",
+"name": "roost",
+"type": "flying",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bravebird",
+"name": "bravebird",
+"type": "flying",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "stealthrock",
+"name": "stealthrock",
+"type": "rock",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bodypress",
+"name": "bodypress",
+"type": "fighting",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+}
+],
+"active": 2,
+"opponent_revealed_team": [
+{
+"species": "muk",
+"current_hp": 186,
+"max_hp": 321,
+"status": null,
+"status_turns": 0,
+"ability": null,
+"item": "unknown_item",
+"item_sampled": false,
+"terastallized": true,
+"tera_type": "dark",
+"level": 86,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"dark"
+],
+"stats": {
+"hp": 321,
+"atk": 230,
+"def": 178,
+"spa": 161,
+"spd": 221,
+"spe": 135
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "gunkshot",
+"name": "gunkshot",
+"type": "poison",
+"base_power": 120,
+"accuracy": 0.8,
+"category": "physical",
+"current_pp": 5,
+"max_pp": 8,
+"priority": 0,
+"status": "psn",
+"status_chance": 0.3,
+"sampled": false
+}
+]
+},
+{
+"species": "articunogalar",
+"current_hp": 144,
+"max_hp": 288,
+"status": null,
+"status_turns": 0,
+"ability": "competitive",
+"item": "unknown_item",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 84,
+"active_turns": 2,
+"protect_counter": 0,
+"types": [
+"psychic",
+"flying"
+],
+"stats": {
+"hp": 288,
+"atk": 191,
+"def": 191,
+"spa": 258,
+"spd": 216,
+"spe": 208
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "psyshock",
+"name": "psyshock",
+"type": "psychic",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 14,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+}
+],
+"opponent_active": 1,
+"field": {
+"weather": "sunnyday",
+"terrain": null,
+"side_conditions": {},
+"opponent_side_conditions": {}
+},
+"can_terastallize": false,
+"force_switch": true,
+"opponent_team_size": 6,
+"available_actions": [
+[
+"switch",
+"stantler",
+false
+],
+[
+"switch",
+"archaludon",
+false
+],
+[
+"switch",
+"delibird",
+false
+],
+[
+"switch",
+"skarmory",
+false
+]
+],
+"available_actions_key": [
+6,
+true,
+"koraidon",
+0
+]
+},
+{
+"battle_id": "battle-gen9randombattle-1",
+"turn_number": 3,
+"team": [
+{
+"species": "carbink",
+"current_hp": 0,
+"max_hp": 236,
+"status": "fnt",
+"status_turns": 0,
+"ability": "clearbody",
+"item": "chestoberry",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 90,
+"active_turns": 3,
+"protect_counter": 0,
+"types": [
+"rock",
+"fairy"
+],
+"stats": {
+"hp": 236,
+"atk": 95,
+"def": 321,
+"spa": 141,
+"spd": 321,
+"spe": 141
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "moonblast",
+"name": "moonblast",
+"type": "fairy",
+"base_power": 95,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 21,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bodypress",
+"name": "bodypress",
+"type": "fighting",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "rest",
+"name": "rest",
+"type": "psychic",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "irondefense",
+"name": "irondefense",
+"type": "steel",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "stantler",
+"current_hp": 278,
+"max_hp": 278,
+"status": null,
+"status_turns": 0,
+"ability": "intimidate",
+"item": "eviolite",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 90,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"normal"
+],
+"stats": {
+"hp": 278,
+"atk": 222,
+"def": 163,
+"spa": 204,
+"spd": 168,
+"spe": 204
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "throatchop",
+"name": "throatchop",
+"type": "dark",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bodyslam",
+"name": "bodyslam",
+"type": "normal",
+"base_power": 85,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": "par",
+"status_chance": 0.3,
+"sampled": false
+},
+{
+"id": "earthquake",
+"name": "earthquake",
+"type": "ground",
+"base_power": 100,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "thunderwave",
+"name": "thunderwave",
+"type": "electric",
+"base_power": 0,
+"accuracy": 0.9,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": "par",
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "koraidon",
+"current_hp": 235,
+"max_hp": 235,
+"status": null,
+"status_turns": 0,
+"ability": "orichalcumpulse",
+"item": "choiceband",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 64,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"fighting",
+"dragon"
+],
+"stats": {
+"hp": 235,
+"atk": 211,
+"def": 185,
+"spa": 147,
+"spd": 166,
+"spe": 211
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "outrage",
+"name": "outrage",
+"type": "dragon",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "flareblitz",
+"name": "flareblitz",
+"type": "fire",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": "brn",
+"status_chance": 0.1,
+"sampled": false
+},
+{
+"id": "uturn",
+"name": "uturn",
+"type": "bug",
+"base_power": 70,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "closecombat",
+"name": "closecombat",
+"type": "fighting",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "archaludon",
+"current_hp": 265,
+"max_hp": 265,
+"status": null,
+"status_turns": 0,
+"ability": "stamina",
+"item": "lumberry",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 77,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"steel",
+"dragon"
+],
+"stats": {
+"hp": 265,
+"atk": 206,
+"def": 245,
+"spa": 237,
+"spd": 145,
+"spe": 175
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "ironhead",
+"name": "ironhead",
+"type": "steel",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "swordsdance",
+"name": "swordsdance",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "outrage",
+"name": "outrage",
+"type": "dragon",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "earthquake",
+"name": "earthquake",
+"type": "ground",
+"base_power": 100,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "delibird",
+"current_hp": 252,
+"max_hp": 252,
+"status": null,
+"status_turns": 0,
+"ability": "hustle",
+"item": "heavydutyboots",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 100,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"ice",
+"flying"
+],
+"stats": {
+"hp": 252,
+"atk": 167,
+"def": 147,
+"spa": 187,
+"spd": 147,
+"spe": 207
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "spikes",
+"name": "spikes",
+"type": "ground",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "drillrun",
+"name": "drillrun",
+"type": "ground",
+"base_power": 80,
+"accuracy": 0.95,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "icespinner",
+"name": "icespinner",
+"type": "ice",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bravebird",
+"name": "bravebird",
+"type": "flying",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "skarmory",
+"current_hp": 235,
+"max_hp": 235,
+"status": null,
+"status_turns": 0,
+"ability": "sturdy",
+"item": "rockyhelmet",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 80,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"steel",
+"flying"
+],
+"stats": {
+"hp": 235,
+"atk": 174,
+"def": 270,
+"spa": 110,
+"spd": 158,
+"spe": 158
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "roost",
+"name": "roost",
+"type": "flying",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bravebird",
+"name": "bravebird",
+"type": "flying",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "stealthrock",
+"name": "stealthrock",
+"type": "rock",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bodypress",
+"name": "bodypress",
+"type": "fighting",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+}
+],
+"active": 0,
+"opponent_revealed_team": [
+{
+"species": "muk",
+"current_hp": 186,
+"max_hp": 321,
+"status": null,
+"status_turns": 0,
+"ability": null,
+"item": "unknown_item",
+"item_sampled": false,
+"terastallized": true,
+"tera_type": "dark",
+"level": 86,
+"active_turns": 3,
+"protect_counter": 0,
+"types": [
+"dark"
+],
+"stats": {
+"hp": 321,
+"atk": 230,
+"def": 178,
+"spa": 161,
+"spd": 221,
+"spe": 135
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": -1,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "gunkshot",
+"name": "gunkshot",
+"type": "poison",
+"base_power": 120,
+"accuracy": 0.8,
+"category": "physical",
+"current_pp": 5,
+"max_pp": 8,
+"priority": 0,
+"status": "psn",
+"status_chance": 0.3,
+"sampled": false
+}
+]
+}
+],
+"opponent_active": 0,
+"field": {
+"weather": null,
+"terrain": null,
+"side_conditions": {},
+"opponent_side_conditions": {}
+},
+"can_terastallize": false,
+"force_switch": true,
+"opponent_team_size": 6,
+"available_actions": [
+[
+"switch",
+"stantler",
+false
+],
+[
+"switch",
+"koraidon",
+false
+],
+[
+"switch",
+"archaludon",
+false
+],
+[
+"switch",
+"delibird",
+false
+],
+[
+"switch",
+"skarmory",
+false
+]
+],
+"available_actions_key": [
+3,
+true,
+"carbink",
+0
+]
+},
+{
+"battle_id": "battle-gen9randombattle-1",
+"turn_number": 1,
+"team": [
+{
+"species": "carbink",
+"current_hp": 236,
+"max_hp": 236,
+"status": null,
+"status_turns": 0,
+"ability": "clearbody",
+"item": "chestoberry",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 90,
+"active_turns": 1,
+"protect_counter": 0,
+"types": [
+"rock",
+"fairy"
+],
+"stats": {
+"hp": 236,
+"atk": 95,
+"def": 321,
+"spa": 141,
+"spd": 321,
+"spe": 141
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "moonblast",
+"name": "moonblast",
+"type": "fairy",
+"base_power": 95,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bodypress",
+"name": "bodypress",
+"type": "fighting",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "rest",
+"name": "rest",
+"type": "psychic",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "irondefense",
+"name": "irondefense",
+"type": "steel",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "stantler",
+"current_hp": 278,
+"max_hp": 278,
+"status": null,
+"status_turns": 0,
+"ability": "intimidate",
+"item": "eviolite",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 90,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"normal"
+],
+"stats": {
+"hp": 278,
+"atk": 222,
+"def": 163,
+"spa": 204,
+"spd": 168,
+"spe": 204
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "throatchop",
+"name": "throatchop",
+"type": "dark",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bodyslam",
+"name": "bodyslam",
+"type": "normal",
+"base_power": 85,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": "par",
+"status_chance": 0.3,
+"sampled": false
+},
+{
+"id": "earthquake",
+"name": "earthquake",
+"type": "ground",
+"base_power": 100,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "thunderwave",
+"name": "thunderwave",
+"type": "electric",
+"base_power": 0,
+"accuracy": 0.9,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": "par",
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "koraidon",
+"current_hp": 235,
+"max_hp": 235,
+"status": null,
+"status_turns": 0,
+"ability": "orichalcumpulse",
+"item": "choiceband",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 64,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"fighting",
+"dragon"
+],
+"stats": {
+"hp": 235,
+"atk": 211,
+"def": 185,
+"spa": 147,
+"spd": 166,
+"spe": 211
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "outrage",
+"name": "outrage",
+"type": "dragon",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "flareblitz",
+"name": "flareblitz",
+"type": "fire",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": "brn",
+"status_chance": 0.1,
+"sampled": false
+},
+{
+"id": "uturn",
+"name": "uturn",
+"type": "bug",
+"base_power": 70,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "closecombat",
+"name": "closecombat",
+"type": "fighting",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "archaludon",
+"current_hp": 265,
+"max_hp": 265,
+"status": null,
+"status_turns": 0,
+"ability": "stamina",
+"item": "lumberry",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 77,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"steel",
+"dragon"
+],
+"stats": {
+"hp": 265,
+"atk": 206,
+"def": 245,
+"spa": 237,
+"spd": 145,
+"spe": 175
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "ironhead",
+"name": "ironhead",
+"type": "steel",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "swordsdance",
+"name": "swordsdance",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "outrage",
+"name": "outrage",
+"type": "dragon",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "earthquake",
+"name": "earthquake",
+"type": "ground",
+"base_power": 100,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "delibird",
+"current_hp": 252,
+"max_hp": 252,
+"status": null,
+"status_turns": 0,
+"ability": "hustle",
+"item": "heavydutyboots",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 100,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"ice",
+"flying"
+],
+"stats": {
+"hp": 252,
+"atk": 167,
+"def": 147,
+"spa": 187,
+"spd": 147,
+"spe": 207
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "spikes",
+"name": "spikes",
+"type": "ground",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "drillrun",
+"name": "drillrun",
+"type": "ground",
+"base_power": 80,
+"accuracy": 0.95,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "icespinner",
+"name": "icespinner",
+"type": "ice",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bravebird",
+"name": "bravebird",
+"type": "flying",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "skarmory",
+"current_hp": 235,
+"max_hp": 235,
+"status": null,
+"status_turns": 0,
+"ability": "sturdy",
+"item": "rockyhelmet",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 80,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"steel",
+"flying"
+],
+"stats": {
+"hp": 235,
+"atk": 174,
+"def": 270,
+"spa": 110,
+"spd": 158,
+"spe": 158
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "roost",
+"name": "roost",
+"type": "flying",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bravebird",
+"name": "bravebird",
+"type": "flying",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "stealthrock",
+"name": "stealthrock",
+"type": "rock",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bodypress",
+"name": "bodypress",
+"type": "fighting",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+}
+],
+"active": 0,
+"opponent_revealed_team": [
+{
+"species": "muk",
+"current_hp": 321,
+"max_hp": 321,
+"status": null,
+"status_turns": 0,
+"ability": null,
+"item": "unknown_item",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 86,
+"active_turns": 1,
+"protect_counter": 0,
+"types": [
+"poison"
+],
+"stats": {
+"hp": 321,
+"atk": 230,
+"def": 178,
+"spa": 161,
+"spd": 221,
+"spe": 135
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": []
+}
+],
+"opponent_active": 0,
+"field": {
+"weather": null,
+"terrain": null,
+"side_conditions": {},
+"opponent_side_conditions": {}
+},
+"can_terastallize": true,
+"force_switch": false,
+"opponent_team_size": 6,
+"available_actions": [
+[
+"move",
+"moonblast",
+false
+],
+[
+"move",
+"moonblast",
+true
+],
+[
+"move",
+"bodypress",
+false
+],
+[
+"move",
+"bodypress",
+true
+],
+[
+"move",
+"rest",
+false
+],
+[
+"move",
+"rest",
+true
+],
+[
+"move",
+"irondefense",
+false
+],
+[
+"move",
+"irondefense",
+true
+],
+[
+"switch",
+"stantler",
+false
+],
+[
+"switch",
+"koraidon",
+false
+],
+[
+"switch",
+"archaludon",
+false
+],
+[
+"switch",
+"delibird",
+false
+],
+[
+"switch",
+"skarmory",
+false
+]
+],
+"available_actions_key": [
+1,
+false,
+"carbink",
+236
+]
+},
+{
+"battle_id": "battle-gen9randombattle-1",
+"turn_number": 7,
+"team": [
+{
+"species": "carbink",
+"current_hp": 0,
+"max_hp": 236,
+"status": "fnt",
+"status_turns": 0,
+"ability": "clearbody",
+"item": "chestoberry",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 90,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"rock",
+"fairy"
+],
+"stats": {
+"hp": 236,
+"atk": 95,
+"def": 321,
+"spa": 141,
+"spd": 321,
+"spe": 141
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "moonblast",
+"name": "moonblast",
+"type": "fairy",
+"base_power": 95,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 21,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bodypress",
+"name": "bodypress",
+"type": "fighting",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "rest",
+"name": "rest",
+"type": "psychic",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "irondefense",
+"name": "irondefense",
+"type": "steel",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "stantler",
+"current_hp": 278,
+"max_hp": 278,
+"status": null,
+"status_turns": 0,
+"ability": "intimidate",
+"item": "eviolite",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 90,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"normal"
+],
+"stats": {
+"hp": 278,
+"atk": 222,
+"def": 163,
+"spa": 204,
+"spd": 168,
+"spe": 204
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "throatchop",
+"name": "throatchop",
+"type": "dark",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bodyslam",
+"name": "bodyslam",
+"type": "normal",
+"base_power": 85,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": "par",
+"status_chance": 0.3,
+"sampled": false
+},
+{
+"id": "earthquake",
+"name": "earthquake",
+"type": "ground",
+"base_power": 100,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "thunderwave",
+"name": "thunderwave",
+"type": "electric",
+"base_power": 0,
+"accuracy": 0.9,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": "par",
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "koraidon",
+"current_hp": 0,
+"max_hp": 235,
+"status": "fnt",
+"status_turns": 0,
+"ability": "orichalcumpulse",
+"item": "choiceband",
+"item_sampled": false,
+"terastallized": true,
+"tera_type": "fire",
+"level": 64,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"fire"
+],
+"stats": {
+"hp": 235,
+"atk": 211,
+"def": 185,
+"spa": 147,
+"spd": 166,
+"spe": 211
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "outrage",
+"name": "outrage",
+"type": "dragon",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "flareblitz",
+"name": "flareblitz",
+"type": "fire",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": "brn",
+"status_chance": 0.1,
+"sampled": false
+},
+{
+"id": "uturn",
+"name": "uturn",
+"type": "bug",
+"base_power": 70,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "closecombat",
+"name": "closecombat",
+"type": "fighting",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 5,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "archaludon",
+"current_hp": 265,
+"max_hp": 265,
+"status": null,
+"status_turns": 0,
+"ability": "stamina",
+"item": "lumberry",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 77,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"steel",
+"dragon"
+],
+"stats": {
+"hp": 265,
+"atk": 206,
+"def": 245,
+"spa": 237,
+"spd": 145,
+"spe": 175
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "ironhead",
+"name": "ironhead",
+"type": "steel",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "swordsdance",
+"name": "swordsdance",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "outrage",
+"name": "outrage",
+"type": "dragon",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "earthquake",
+"name": "earthquake",
+"type": "ground",
+"base_power": 100,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "delibird",
+"current_hp": 252,
+"max_hp": 252,
+"status": null,
+"status_turns": 0,
+"ability": "hustle",
+"item": "heavydutyboots",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 100,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"ice",
+"flying"
+],
+"stats": {
+"hp": 252,
+"atk": 167,
+"def": 147,
+"spa": 187,
+"spd": 147,
+"spe": 207
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "spikes",
+"name": "spikes",
+"type": "ground",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "drillrun",
+"name": "drillrun",
+"type": "ground",
+"base_power": 80,
+"accuracy": 0.95,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "icespinner",
+"name": "icespinner",
+"type": "ice",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bravebird",
+"name": "bravebird",
+"type": "flying",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "skarmory",
+"current_hp": 235,
+"max_hp": 235,
+"status": null,
+"status_turns": 0,
+"ability": "sturdy",
+"item": "rockyhelmet",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 80,
+"active_turns": 1,
+"protect_counter": 0,
+"types": [
+"steel",
+"flying"
+],
+"stats": {
+"hp": 235,
+"atk": 174,
+"def": 270,
+"spa": 110,
+"spd": 158,
+"spe": 158
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "roost",
+"name": "roost",
+"type": "flying",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bravebird",
+"name": "bravebird",
+"type": "flying",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "stealthrock",
+"name": "stealthrock",
+"type": "rock",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bodypress",
+"name": "bodypress",
+"type": "fighting",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+}
+],
+"active": 5,
+"opponent_revealed_team": [
+{
+"species": "muk",
+"current_hp": 186,
+"max_hp": 321,
+"status": null,
+"status_turns": 0,
+"ability": null,
+"item": "unknown_item",
+"item_sampled": false,
+"terastallized": true,
+"tera_type": "dark",
+"level": 86,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"dark"
+],
+"stats": {
+"hp": 321,
+"atk": 230,
+"def": 178,
+"spa": 161,
+"spd": 221,
+"spe": 135
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "gunkshot",
+"name": "gunkshot",
+"type": "poison",
+"base_power": 120,
+"accuracy": 0.8,
+"category": "physical",
+"current_pp": 5,
+"max_pp": 8,
+"priority": 0,
+"status": "psn",
+"status_chance": 0.3,
+"sampled": false
+}
+]
+},
+{
+"species": "articunogalar",
+"current_hp": 144,
+"max_hp": 288,
+"status": null,
+"status_turns": 0,
+"ability": "competitive",
+"item": "unknown_item",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 84,
+"active_turns": 3,
+"protect_counter": 0,
+"types": [
+"psychic",
+"flying"
+],
+"stats": {
+"hp": 288,
+"atk": 191,
+"def": 191,
+"spa": 258,
+"spd": 216,
+"spe": 208
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "psyshock",
+"name": "psyshock",
+"type": "psychic",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 14,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+}
+],
+"opponent_active": 1,
+"field": {
+"weather": "sunnyday",
+"terrain": null,
+"side_conditions": {},
+"opponent_side_conditions": {}
+},
+"can_terastallize": false,
+"force_switch": false,
+"opponent_team_size": 6,
+"available_actions": [
+[
+"move",
+"roost",
+false
+],
+[
+"move",
+"bravebird",
+false
+],
+[
+"move",
+"stealthrock",
+false
+],
+[
+"move",
+"bodypress",
+false
+],
+[
+"switch",
+"stantler",
+false
+],
+[
+"switch",
+"archaludon",
+false
+],
+[
+"switch",
+"delibird",
+false
+]
+],
+"available_actions_key": [
+7,
+false,
+"skarmory",
+235
+]
+},
+{
+"battle_id": "battle-gen9randombattle-2",
+"turn_number": 1,
+"team": [
+{
+"species": "scyther",
+"current_hp": 249,
+"max_hp": 249,
+"status": null,
+"status_turns": 0,
+"ability": "technician",
+"item": "eviolite",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 82,
+"active_turns": 1,
+"protect_counter": 0,
+"types": [
+"bug",
+"flying"
+],
+"stats": {
+"hp": 249,
+"atk": 228,
+"def": 178,
+"spa": 137,
+"spd": 178,
+"spe": 219
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "bugbite",
+"name": "bugbite",
+"type": "bug",
+"base_power": 60,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "dualwingbeat",
+"name": "dualwingbeat",
+"type": "flying",
+"base_power": 40,
+"accuracy": 0.9,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "closecombat",
+"name": "closecombat",
+"type": "fighting",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "swordsdance",
+"name": "swordsdance",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "luxray",
+"current_hp": 283,
+"max_hp": 283,
+"status": null,
+"status_turns": 0,
+"ability": "guts",
+"item": "flameorb",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 88,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"electric"
+],
+"stats": {
+"hp": 283,
+"atk": 261,
+"def": 189,
+"spa": 217,
+"spd": 189,
+"spe": 173
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "throatchop",
+"name": "throatchop",
+"type": "dark",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "trailblaze",
+"name": "trailblaze",
+"type": "grass",
+"base_power": 50,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "supercellslam",
+"name": "supercellslam",
+"type": "electric",
+"base_power": 100,
+"accuracy": 0.95,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "facade",
+"name": "facade",
+"type": "normal",
+"base_power": 70,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "hippowdon",
+"current_hp": 311,
+"max_hp": 311,
+"status": null,
+"status_turns": 0,
+"ability": "sandstream",
+"item": "leftovers",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 82,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"ground"
+],
+"stats": {
+"hp": 311,
+"atk": 231,
+"def": 241,
+"spa": 159,
+"spd": 165,
+"spe": 124
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "whirlwind",
+"name": "whirlwind",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": -6,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "earthquake",
+"name": "earthquake",
+"type": "ground",
+"base_power": 100,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "slackoff",
+"name": "slackoff",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "stealthrock",
+"name": "stealthrock",
+"type": "rock",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "venusaur",
+"current_hp": 272,
+"max_hp": 272,
+"status": null,
+"status_turns": 0,
+"ability": "overgrow",
+"item": "leftovers",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 84,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"grass",
+"poison"
+],
+"stats": {
+"hp": 272,
+"atk": 142,
+"def": 188,
+"spa": 216,
+"spd": 216,
+"spe": 183
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "synthesis",
+"name": "synthesis",
+"type": "grass",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "sludgebomb",
+"name": "sludgebomb",
+"type": "poison",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": "psn",
+"status_chance": 0.3,
+"sampled": false
+},
+{
+"id": "earthpower",
+"name": "earthpower",
+"type": "ground",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "energyball",
+"name": "energyball",
+"type": "grass",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "volbeat",
+"current_hp": 263,
+"max_hp": 263,
+"status": null,
+"status_turns": 0,
+"ability": "prankster",
+"item": "heavydutyboots",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 90,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"bug"
+],
+"stats": {
+"hp": 263,
+"atk": 183,
+"def": 186,
+"spa": 136,
+"spd": 204,
+"spe": 204
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "roost",
+"name": "roost",
+"type": "flying",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "thunderwave",
+"name": "thunderwave",
+"type": "electric",
+"base_power": 0,
+"accuracy": 0.9,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": "par",
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "uturn",
+"name": "uturn",
+"type": "bug",
+"base_power": 70,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "encore",
+"name": "encore",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "manaphy",
+"current_hp": 284,
+"max_hp": 284,
+"status": null,
+"status_turns": 0,
+"ability": "hydration",
+"item": "leftovers",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 78,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"water"
+],
+"stats": {
+"hp": 284,
+"atk": 161,
+"def": 201,
+"spa": 201,
+"spd": 201,
+"spe": 201
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "icebeam",
+"name": "icebeam",
+"type": "ice",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": "frz",
+"status_chance": 0.1,
+"sampled": false
+},
+{
+"id": "energyball",
+"name": "energyball",
+"type": "grass",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "hydropump",
+"name": "hydropump",
+"type": "water",
+"base_power": 110,
+"accuracy": 0.8,
+"category": "special",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "tailglow",
+"name": "tailglow",
+"type": "bug",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+}
+],
+"active": 0,
+"opponent_revealed_team": [
+{
+"species": "barraskewda",
+"current_hp": 231,
+"max_hp": 231,
+"status": null,
+"status_turns": 0,
+"ability": null,
+"item": "unknown_item",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 81,
+"active_turns": 1,
+"protect_counter": 0,
+"types": [
+"water"
+],
+"stats": {
+"hp": 231,
+"atk": 246,
+"def": 144,
+"spa": 144,
+"spd": 128,
+"spe": 267
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": []
+}
+],
+"opponent_active": 0,
+"field": {
+"weather": null,
+"terrain": null,
+"side_conditions": {},
+"opponent_side_conditions": {}
+},
+"can_terastallize": true,
+"force_switch": false,
+"opponent_team_size": 6,
+"available_actions": [
+[
+"move",
+"bugbite",
+false
+],
+[
+"move",
+"bugbite",
+true
+],
+[
+"move",
+"dualwingbeat",
+false
+],
+[
+"move",
+"dualwingbeat",
+true
+],
+[
+"move",
+"closecombat",
+false
+],
+[
+"move",
+"closecombat",
+true
+],
+[
+"move",
+"swordsdance",
+false
+],
+[
+"move",
+"swordsdance",
+true
+],
+[
+"switch",
+"luxray",
+false
+],
+[
+"switch",
+"hippowdon",
+false
+],
+[
+"switch",
+"venusaur",
+false
+],
+[
+"switch",
+"volbeat",
+false
+],
+[
+"switch",
+"manaphy",
+false
+]
+],
+"available_actions_key": [
+1,
+false,
+"scyther",
+249
+]
+},
+{
+"battle_id": "battle-gen9randombattle-2",
+"turn_number": 7,
+"team": [
+{
+"species": "scyther",
+"current_hp": 0,
+"max_hp": 249,
+"status": "fnt",
+"status_turns": 0,
+"ability": "technician",
+"item": "eviolite",
+"item_sampled": false,
+"terastallized": true,
+"tera_type": "fighting",
+"level": 82,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"fighting"
+],
+"stats": {
+"hp": 249,
+"atk": 228,
+"def": 178,
+"spa": 137,
+"spd": 178,
+"spe": 219
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "bugbite",
+"name": "bugbite",
+"type": "bug",
+"base_power": 60,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "dualwingbeat",
+"name": "dualwingbeat",
+"type": "flying",
+"base_power": 40,
+"accuracy": 0.9,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "closecombat",
+"name": "closecombat",
+"type": "fighting",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 6,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "swordsdance",
+"name": "swordsdance",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 31,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "luxray",
+"current_hp": 283,
+"max_hp": 283,
+"status": null,
+"status_turns": 0,
+"ability": "guts",
+"item": "flameorb",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 88,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"electric"
+],
+"stats": {
+"hp": 283,
+"atk": 261,
+"def": 189,
+"spa": 217,
+"spd": 189,
+"spe": 173
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "throatchop",
+"name": "throatchop",
+"type": "dark",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "trailblaze",
+"name": "trailblaze",
+"type": "grass",
+"base_power": 50,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "supercellslam",
+"name": "supercellslam",
+"type": "electric",
+"base_power": 100,
+"accuracy": 0.95,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "facade",
+"name": "facade",
+"type": "normal",
+"base_power": 70,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "hippowdon",
+"current_hp": 311,
+"max_hp": 311,
+"status": null,
+"status_turns": 0,
+"ability": "sandstream",
+"item": "leftovers",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 82,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"ground"
+],
+"stats": {
+"hp": 311,
+"atk": 231,
+"def": 241,
+"spa": 159,
+"spd": 165,
+"spe": 124
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "whirlwind",
+"name": "whirlwind",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": -6,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "earthquake",
+"name": "earthquake",
+"type": "ground",
+"base_power": 100,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "slackoff",
+"name": "slackoff",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "stealthrock",
+"name": "stealthrock",
+"type": "rock",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "venusaur",
+"current_hp": 272,
+"max_hp": 272,
+"status": null,
+"status_turns": 0,
+"ability": "overgrow",
+"item": "leftovers",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 84,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"grass",
+"poison"
+],
+"stats": {
+"hp": 272,
+"atk": 142,
+"def": 188,
+"spa": 216,
+"spd": 216,
+"spe": 183
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "synthesis",
+"name": "synthesis",
+"type": "grass",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "sludgebomb",
+"name": "sludgebomb",
+"type": "poison",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": "psn",
+"status_chance": 0.3,
+"sampled": false
+},
+{
+"id": "earthpower",
+"name": "earthpower",
+"type": "ground",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "energyball",
+"name": "energyball",
+"type": "grass",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "volbeat",
+"current_hp": 184,
+"max_hp": 263,
+"status": null,
+"status_turns": 0,
+"ability": "prankster",
+"item": "heavydutyboots",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 90,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"bug"
+],
+"stats": {
+"hp": 263,
+"atk": 183,
+"def": 186,
+"spa": 136,
+"spd": 204,
+"spe": 204
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "roost",
+"name": "roost",
+"type": "flying",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 7,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "thunderwave",
+"name": "thunderwave",
+"type": "electric",
+"base_power": 0,
+"accuracy": 0.9,
+"category": "status",
+"current_pp": 31,
+"max_pp": 32,
+"priority": 0,
+"status": "par",
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "uturn",
+"name": "uturn",
+"type": "bug",
+"base_power": 70,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 31,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "encore",
+"name": "encore",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "manaphy",
+"current_hp": 284,
+"max_hp": 284,
+"status": null,
+"status_turns": 0,
+"ability": "hydration",
+"item": "leftovers",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 78,
+"active_turns": 1,
+"protect_counter": 0,
+"types": [
+"water"
+],
+"stats": {
+"hp": 284,
+"atk": 161,
+"def": 201,
+"spa": 201,
+"spd": 201,
+"spe": 201
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "icebeam",
+"name": "icebeam",
+"type": "ice",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": "frz",
+"status_chance": 0.1,
+"sampled": false
+},
+{
+"id": "energyball",
+"name": "energyball",
+"type": "grass",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "hydropump",
+"name": "hydropump",
+"type": "water",
+"base_power": 110,
+"accuracy": 0.8,
+"category": "special",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "tailglow",
+"name": "tailglow",
+"type": "bug",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+}
+],
+"active": 5,
+"opponent_revealed_team": [
+{
+"species": "barraskewda",
+"current_hp": 0,
+"max_hp": 231,
+"status": "fnt",
+"status_turns": 0,
+"ability": null,
+"item": "unknown_item",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 81,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"water"
+],
+"stats": {
+"hp": 231,
+"atk": 246,
+"def": 144,
+"spa": 144,
+"spd": 128,
+"spe": 267
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "waterfall",
+"name": "waterfall",
+"type": "water",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 22,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "archaludon",
+"current_hp": 72,
+"max_hp": 265,
+"status": "par",
+"status_turns": 0,
+"ability": "stamina",
+"item": "unknown_item",
+"item_sampled": false,
+"terastallized": true,
+"tera_type": "fighting",
+"level": 77,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"fighting"
+],
+"stats": {
+"hp": 265,
+"atk": 206,
+"def": 245,
+"spa": 237,
+"spd": 145,
+"spe": 175
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "thunderbolt",
+"name": "thunderbolt",
+"type": "electric",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 23,
+"max_pp": 24,
+"priority": 0,
+"status": "par",
+"status_chance": 0.1,
+"sampled": false
+},
+{
+"id": "dracometeor",
+"name": "dracometeor",
+"type": "dragon",
+"base_power": 130,
+"accuracy": 0.9,
+"category": "special",
+"current_pp": 6,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "houndoom",
+"current_hp": 177,
+"max_hp": 272,
+"status": null,
+"status_turns": 0,
+"ability": null,
+"item": "unknown_item",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 87,
+"active_turns": 1,
+"protect_counter": 0,
+"types": [
+"dark",
+"fire"
+],
+"stats": {
+"hp": 272,
+"atk": 206,
+"def": 137,
+"spa": 241,
+"spd": 189,
+"spe": 215
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": []
+}
+],
+"opponent_active": 2,
+"field": {
+"weather": null,
+"terrain": null,
+"side_conditions": {},
+"opponent_side_conditions": {}
+},
+"can_terastallize": false,
+"force_switch": false,
+"opponent_team_size": 6,
+"available_actions": [
+[
+"move",
+"icebeam",
+false
+],
+[
+"move",
+"energyball",
+false
+],
+[
+"move",
+"hydropump",
+false
+],
+[
+"move",
+"tailglow",
+false
+],
+[
+"switch",
+"luxray",
+false
+],
+[
+"switch",
+"hippowdon",
+false
+],
+[
+"switch",
+"venusaur",
+false
+],
+[
+"switch",
+"volbeat",
+false
+]
+],
+"available_actions_key": [
+7,
+false,
+"manaphy",
+284
+]
+},
+{
+"battle_id": "battle-gen9randombattle-3",
+"turn_number": 1,
+"team": [
+{
+"species": "conkeldurr",
+"current_hp": 299,
+"max_hp": 299,
+"status": null,
+"status_turns": 0,
+"ability": "guts",
+"item": "flameorb",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 80,
+"active_turns": 1,
+"protect_counter": 0,
+"types": [
+"fighting"
+],
+"stats": {
+"hp": 299,
+"atk": 270,
+"def": 198,
+"spa": 134,
+"spd": 150,
+"spe": 118
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "machpunch",
+"name": "machpunch",
+"type": "fighting",
+"base_power": 40,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 48,
+"max_pp": 48,
+"priority": 1,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "facade",
+"name": "facade",
+"type": "normal",
+"base_power": 70,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "closecombat",
+"name": "closecombat",
+"type": "fighting",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "knockoff",
+"name": "knockoff",
+"type": "dark",
+"base_power": 65,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "slitherwing",
+"current_hp": 270,
+"max_hp": 270,
+"status": null,
+"status_turns": 0,
+"ability": "protosynthesis",
+"item": "heavydutyboots",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 81,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"bug",
+"fighting"
+],
+"stats": {
+"hp": 270,
+"atk": 265,
+"def": 175,
+"spa": 184,
+"spd": 217,
+"spe": 178
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "willowisp",
+"name": "willowisp",
+"type": "fire",
+"base_power": 0,
+"accuracy": 0.85,
+"category": "status",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": "brn",
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "morningsun",
+"name": "morningsun",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "uturn",
+"name": "uturn",
+"type": "bug",
+"base_power": 70,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "closecombat",
+"name": "closecombat",
+"type": "fighting",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "tropius",
+"current_hp": 328,
+"max_hp": 328,
+"status": null,
+"status_turns": 0,
+"ability": "harvest",
+"item": "sitrusberry",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 91,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"grass",
+"flying"
+],
+"stats": {
+"hp": 328,
+"atk": 128,
+"def": 203,
+"spa": 183,
+"spd": 210,
+"spe": 145
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "protect",
+"name": "protect",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 4,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "airslash",
+"name": "airslash",
+"type": "flying",
+"base_power": 75,
+"accuracy": 0.95,
+"category": "special",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "substitute",
+"name": "substitute",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "leechseed",
+"name": "leechseed",
+"type": "grass",
+"base_power": 0,
+"accuracy": 0.9,
+"category": "status",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "lunala",
+"current_hp": 308,
+"max_hp": 308,
+"status": null,
+"status_turns": 0,
+"ability": "shadowshield",
+"item": "leftovers",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 70,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"psychic",
+"ghost"
+],
+"stats": {
+"hp": 308,
+"atk": 163,
+"def": 166,
+"spa": 233,
+"spd": 191,
+"spe": 177
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "calmmind",
+"name": "calmmind",
+"type": "psychic",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "moongeistbeam",
+"name": "moongeistbeam",
+"type": "ghost",
+"base_power": 100,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "moonlight",
+"name": "moonlight",
+"type": "fairy",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "focusblast",
+"name": "focusblast",
+"type": "fighting",
+"base_power": 120,
+"accuracy": 0.7,
+"category": "special",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "pachirisu",
+"current_hp": 271,
+"max_hp": 271,
+"status": null,
+"status_turns": 0,
+"ability": "voltabsorb",
+"item": "heavydutyboots",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 96,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"electric"
+],
+"stats": {
+"hp": 271,
+"atk": 141,
+"def": 189,
+"spa": 141,
+"spd": 227,
+"spe": 237
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "uturn",
+"name": "uturn",
+"type": "bug",
+"base_power": 70,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "superfang",
+"name": "superfang",
+"type": "normal",
+"base_power": 0,
+"accuracy": 0.9,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "discharge",
+"name": "discharge",
+"type": "electric",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": "par",
+"status_chance": 0.3,
+"sampled": false
+},
+{
+"id": "encore",
+"name": "encore",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "reshiram",
+"current_hp": 277,
+"max_hp": 277,
+"status": null,
+"status_turns": 0,
+"ability": "turboblaze",
+"item": "heavydutyboots",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 76,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"dragon",
+"fire"
+],
+"stats": {
+"hp": 277,
+"atk": 226,
+"def": 196,
+"spa": 272,
+"spd": 226,
+"spe": 181
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "dragontail",
+"name": "dragontail",
+"type": "dragon",
+"base_power": 60,
+"accuracy": 0.9,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": -6,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "blueflare",
+"name": "blueflare",
+"type": "fire",
+"base_power": 130,
+"accuracy": 0.85,
+"category": "special",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": "brn",
+"status_chance": 0.2,
+"sampled": false
+},
+{
+"id": "dracometeor",
+"name": "dracometeor",
+"type": "dragon",
+"base_power": 130,
+"accuracy": 0.9,
+"category": "special",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "earthpower",
+"name": "earthpower",
+"type": "ground",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+}
+],
+"active": 0,
+"opponent_revealed_team": [
+{
+"species": "lokix",
+"current_hp": 251,
+"max_hp": 251,
+"status": null,
+"status_turns": 0,
+"ability": null,
+"item": "unknown_item",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 82,
+"active_turns": 1,
+"protect_counter": 0,
+"types": [
+"bug",
+"dark"
+],
+"stats": {
+"hp": 251,
+"atk": 214,
+"def": 175,
+"spa": 132,
+"spd": 137,
+"spe": 198
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": []
+}
+],
+"opponent_active": 0,
+"field": {
+"weather": null,
+"terrain": null,
+"side_conditions": {},
+"opponent_side_conditions": {}
+},
+"can_terastallize": true,
+"force_switch": false,
+"opponent_team_size": 6,
+"available_actions": [
+[
+"move",
+"machpunch",
+false
+],
+[
+"move",
+"machpunch",
+true
+],
+[
+"move",
+"facade",
+false
+],
+[
+"move",
+"facade",
+true
+],
+[
+"move",
+"closecombat",
+false
+],
+[
+"move",
+"closecombat",
+true
+],
+[
+"move",
+"knockoff",
+false
+],
+[
+"move",
+"knockoff",
+true
+],
+[
+"switch",
+"slitherwing",
+false
+],
+[
+"switch",
+"tropius",
+false
+],
+[
+"switch",
+"lunala",
+false
+],
+[
+"switch",
+"pachirisu",
+false
+],
+[
+"switch",
+"reshiram",
+false
+]
+],
+"available_actions_key": [
+1,
+false,
+"conkeldurr",
+299
+]
+},
+{
+"battle_id": "battle-gen9randombattle-3",
+"turn_number": 4,
+"team": [
+{
+"species": "conkeldurr",
+"current_hp": 173,
+"max_hp": 299,
+"status": "brn",
+"status_turns": 0,
+"ability": "guts",
+"item": "flameorb",
+"item_sampled": false,
+"terastallized": true,
+"tera_type": "normal",
+"level": 80,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"normal"
+],
+"stats": {
+"hp": 299,
+"atk": 270,
+"def": 198,
+"spa": 134,
+"spd": 150,
+"spe": 118
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "machpunch",
+"name": "machpunch",
+"type": "fighting",
+"base_power": 40,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 48,
+"max_pp": 48,
+"priority": 1,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "facade",
+"name": "facade",
+"type": "normal",
+"base_power": 70,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "closecombat",
+"name": "closecombat",
+"type": "fighting",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 6,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "knockoff",
+"name": "knockoff",
+"type": "dark",
+"base_power": 65,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "slitherwing",
+"current_hp": 270,
+"max_hp": 270,
+"status": null,
+"status_turns": 0,
+"ability": "protosynthesis",
+"item": "heavydutyboots",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 81,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"bug",
+"fighting"
+],
+"stats": {
+"hp": 270,
+"atk": 265,
+"def": 175,
+"spa": 184,
+"spd": 217,
+"spe": 178
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "willowisp",
+"name": "willowisp",
+"type": "fire",
+"base_power": 0,
+"accuracy": 0.85,
+"category": "status",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": "brn",
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "morningsun",
+"name": "morningsun",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "uturn",
+"name": "uturn",
+"type": "bug",
+"base_power": 70,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "closecombat",
+"name": "closecombat",
+"type": "fighting",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "tropius",
+"current_hp": 328,
+"max_hp": 328,
+"status": null,
+"status_turns": 0,
+"ability": "harvest",
+"item": "sitrusberry",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 91,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"grass",
+"flying"
+],
+"stats": {
+"hp": 328,
+"atk": 128,
+"def": 203,
+"spa": 183,
+"spd": 210,
+"spe": 145
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "protect",
+"name": "protect",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 4,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "airslash",
+"name": "airslash",
+"type": "flying",
+"base_power": 75,
+"accuracy": 0.95,
+"category": "special",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "substitute",
+"name": "substitute",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "leechseed",
+"name": "leechseed",
+"type": "grass",
+"base_power": 0,
+"accuracy": 0.9,
+"category": "status",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "lunala",
+"current_hp": 308,
+"max_hp": 308,
+"status": null,
+"status_turns": 0,
+"ability": "shadowshield",
+"item": "leftovers",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 70,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"psychic",
+"ghost"
+],
+"stats": {
+"hp": 308,
+"atk": 163,
+"def": 166,
+"spa": 233,
+"spd": 191,
+"spe": 177
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "calmmind",
+"name": "calmmind",
+"type": "psychic",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "moongeistbeam",
+"name": "moongeistbeam",
+"type": "ghost",
+"base_power": 100,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "moonlight",
+"name": "moonlight",
+"type": "fairy",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "focusblast",
+"name": "focusblast",
+"type": "fighting",
+"base_power": 120,
+"accuracy": 0.7,
+"category": "special",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "pachirisu",
+"current_hp": 170,
+"max_hp": 271,
+"status": null,
+"status_turns": 0,
+"ability": "voltabsorb",
+"item": "heavydutyboots",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 96,
+"active_turns": 1,
+"protect_counter": 0,
+"types": [
+"electric"
+],
+"stats": {
+"hp": 271,
+"atk": 141,
+"def": 189,
+"spa": 141,
+"spd": 227,
+"spe": 237
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "uturn",
+"name": "uturn",
+"type": "bug",
+"base_power": 70,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "superfang",
+"name": "superfang",
+"type": "normal",
+"base_power": 0,
+"accuracy": 0.9,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "discharge",
+"name": "discharge",
+"type": "electric",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": "par",
+"status_chance": 0.3,
+"sampled": false
+},
+{
+"id": "encore",
+"name": "encore",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "reshiram",
+"current_hp": 277,
+"max_hp": 277,
+"status": null,
+"status_turns": 0,
+"ability": "turboblaze",
+"item": "heavydutyboots",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 76,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"dragon",
+"fire"
+],
+"stats": {
+"hp": 277,
+"atk": 226,
+"def": 196,
+"spa": 272,
+"spd": 226,
+"spe": 181
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "dragontail",
+"name": "dragontail",
+"type": "dragon",
+"base_power": 60,
+"accuracy": 0.9,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": -6,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "blueflare",
+"name": "blueflare",
+"type": "fire",
+"base_power": 130,
+"accuracy": 0.85,
+"category": "special",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": "brn",
+"status_chance": 0.2,
+"sampled": false
+},
+{
+"id": "dracometeor",
+"name": "dracometeor",
+"type": "dragon",
+"base_power": 130,
+"accuracy": 0.9,
+"category": "special",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "earthpower",
+"name": "earthpower",
+"type": "ground",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+}
+],
+"active": 4,
+"opponent_revealed_team": [
+{
+"species": "lokix",
+"current_hp": 0,
+"max_hp": 251,
+"status": "fnt",
+"status_turns": 0,
+"ability": null,
+"item": "unknown_item",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 82,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"bug",
+"dark"
+],
+"stats": {
+"hp": 251,
+"atk": 214,
+"def": 175,
+"spa": 132,
+"spd": 137,
+"spe": 198
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "firstimpression",
+"name": "firstimpression",
+"type": "bug",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 14,
+"max_pp": 16,
+"priority": 2,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "rayquaza",
+"current_hp": 270,
+"max_hp": 270,
+"status": null,
+"status_turns": 0,
+"ability": "airlock",
+"item": "unknown_item",
+"item_sampled": false,
+"terastallized": true,
+"tera_type": "normal",
+"level": 72,
+"active_turns": 2,
+"protect_counter": 0,
+"types": [
+"normal"
+],
+"stats": {
+"hp": 270,
+"atk": 258,
+"def": 172,
+"spa": 258,
+"spd": 172,
+"spe": 179
+},
+"boosts": {
+"atk": 0,
+"def": -1,
+"spa": 0,
+"spd": -1,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "dragonascent",
+"name": "dragonascent",
+"type": "flying",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 7,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+}
+],
+"opponent_active": 1,
+"field": {
+"weather": null,
+"terrain": null,
+"side_conditions": {},
+"opponent_side_conditions": {}
+},
+"can_terastallize": false,
+"force_switch": false,
+"opponent_team_size": 6,
+"available_actions": [
+[
+"move",
+"uturn",
+false
+],
+[
+"move",
+"superfang",
+false
+],
+[
+"move",
+"discharge",
+false
+],
+[
+"move",
+"encore",
+false
+],
+[
+"switch",
+"slitherwing",
+false
+],
+[
+"switch",
+"tropius",
+false
+],
+[
+"switch",
+"lunala",
+false
+],
+[
+"switch",
+"conkeldurr",
+false
+],
+[
+"switch",
+"reshiram",
+false
+]
+],
+"available_actions_key": [
+4,
+false,
+"pachirisu",
+170
+]
+},
+{
+"battle_id": "battle-gen9randombattle-4",
+"turn_number": 1,
+"team": [
+{
+"species": "ambipom",
+"current_hp": 263,
+"max_hp": 263,
+"status": null,
+"status_turns": 0,
+"ability": "technician",
+"item": "silkscarf",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 84,
+"active_turns": 1,
+"protect_counter": 0,
+"types": [
+"normal"
+],
+"stats": {
+"hp": 263,
+"atk": 216,
+"def": 159,
+"spa": 149,
+"spd": 159,
+"spe": 241
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "knockoff",
+"name": "knockoff",
+"type": "dark",
+"base_power": 65,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "uturn",
+"name": "uturn",
+"type": "bug",
+"base_power": 70,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "doubleedge",
+"name": "doubleedge",
+"type": "normal",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "fakeout",
+"name": "fakeout",
+"type": "normal",
+"base_power": 40,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 3,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "honchkrow",
+"current_hp": 312,
+"max_hp": 312,
+"status": null,
+"status_turns": 0,
+"ability": "moxie",
+"item": "heavydutyboots",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 86,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"dark",
+"flying"
+],
+"stats": {
+"hp": 312,
+"atk": 264,
+"def": 139,
+"spa": 230,
+"spd": 139,
+"spe": 171
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "bravebird",
+"name": "bravebird",
+"type": "flying",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "lashout",
+"name": "lashout",
+"type": "dark",
+"base_power": 75,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "thunderwave",
+"name": "thunderwave",
+"type": "electric",
+"base_power": 0,
+"accuracy": 0.9,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": "par",
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "suckerpunch",
+"name": "suckerpunch",
+"type": "dark",
+"base_power": 70,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 1,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "goodra",
+"current_hp": 292,
+"max_hp": 292,
+"status": null,
+"status_turns": 0,
+"ability": "sapsipper",
+"item": "assaultvest",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 85,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"dragon"
+],
+"stats": {
+"hp": 292,
+"atk": 219,
+"def": 168,
+"spa": 236,
+"spd": 304,
+"spe": 185
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "dragontail",
+"name": "dragontail",
+"type": "dragon",
+"base_power": 60,
+"accuracy": 0.9,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": -6,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "scald",
+"name": "scald",
+"type": "water",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": "brn",
+"status_chance": 0.3,
+"sampled": false
+},
+{
+"id": "dracometeor",
+"name": "dracometeor",
+"type": "dragon",
+"base_power": 130,
+"accuracy": 0.9,
+"category": "special",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "earthquake",
+"name": "earthquake",
+"type": "ground",
+"base_power": 100,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "deoxysdefense",
+"current_hp": 221,
+"max_hp": 221,
+"status": null,
+"status_turns": 0,
+"ability": "pressure",
+"item": "rockyhelmet",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 84,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"psychic"
+],
+"stats": {
+"hp": 221,
+"atk": 122,
+"def": 317,
+"spa": 166,
+"spd": 317,
+"spe": 199
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "psychicnoise",
+"name": "psychicnoise",
+"type": "psychic",
+"base_power": 75,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "recover",
+"name": "recover",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "stealthrock",
+"name": "stealthrock",
+"type": "rock",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "teleport",
+"name": "teleport",
+"type": "psychic",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": -6,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "greedent",
+"current_hp": 347,
+"max_hp": 347,
+"status": null,
+"status_turns": 0,
+"ability": "cheekpouch",
+"item": "sitrusberry",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 86,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"normal"
+],
+"stats": {
+"hp": 347,
+"atk": 213,
+"def": 213,
+"spa": 144,
+"spd": 178,
+"spe": 84
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "doubleedge",
+"name": "doubleedge",
+"type": "normal",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "knockoff",
+"name": "knockoff",
+"type": "dark",
+"base_power": 65,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "swordsdance",
+"name": "swordsdance",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "earthquake",
+"name": "earthquake",
+"type": "ground",
+"base_power": 100,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "bellossom",
+"current_hp": 263,
+"max_hp": 263,
+"status": null,
+"status_turns": 0,
+"ability": "chlorophyll",
+"item": "leftovers",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 84,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"grass"
+],
+"stats": {
+"hp": 263,
+"atk": 139,
+"def": 208,
+"spa": 199,
+"spd": 216,
+"spe": 132
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "terablast",
+"name": "terablast",
+"type": "normal",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "strengthsap",
+"name": "strengthsap",
+"type": "grass",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "quiverdance",
+"name": "quiverdance",
+"type": "bug",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "gigadrain",
+"name": "gigadrain",
+"type": "grass",
+"base_power": 75,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+}
+],
+"active": 0,
+"opponent_revealed_team": [
+{
+"species": "giratinaorigin",
+"current_hp": 335,
+"max_hp": 335,
+"status": null,
+"status_turns": 0,
+"ability": "levitate",
+"item": "unknown_item",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 72,
+"active_turns": 1,
+"protect_counter": 0,
+"types": [
+"ghost",
+"dragon"
+],
+"stats": {
+"hp": 335,
+"atk": 215,
+"def": 186,
+"spa": 215,
+"spd": 186,
+"spe": 172
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": []
+}
+],
+"opponent_active": 0,
+"field": {
+"weather": null,
+"terrain": null,
+"side_conditions": {},
+"opponent_side_conditions": {}
+},
+"can_terastallize": true,
+"force_switch": false,
+"opponent_team_size": 6,
+"available_actions": [
+[
+"move",
+"knockoff",
+false
+],
+[
+"move",
+"knockoff",
+true
+],
+[
+"move",
+"uturn",
+false
+],
+[
+"move",
+"uturn",
+true
+],
+[
+"move",
+"doubleedge",
+false
+],
+[
+"move",
+"doubleedge",
+true
+],
+[
+"move",
+"fakeout",
+false
+],
+[
+"move",
+"fakeout",
+true
+],
+[
+"switch",
+"honchkrow",
+false
+],
+[
+"switch",
+"goodra",
+false
+],
+[
+"switch",
+"deoxysdefense",
+false
+],
+[
+"switch",
+"greedent",
+false
+],
+[
+"switch",
+"bellossom",
+false
+]
+],
+"available_actions_key": [
+1,
+false,
+"ambipom",
+263
+]
+},
+{
+"battle_id": "battle-gen9randombattle-4",
+"turn_number": 8,
+"team": [
+{
+"species": "ambipom",
+"current_hp": 0,
+"max_hp": 263,
+"status": "fnt",
+"status_turns": 0,
+"ability": "technician",
+"item": "silkscarf",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 84,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"normal"
+],
+"stats": {
+"hp": 263,
+"atk": 216,
+"def": 159,
+"spa": 149,
+"spd": 159,
+"spe": 241
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "knockoff",
+"name": "knockoff",
+"type": "dark",
+"base_power": 65,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 29,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "uturn",
+"name": "uturn",
+"type": "bug",
+"base_power": 70,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "doubleedge",
+"name": "doubleedge",
+"type": "normal",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "fakeout",
+"name": "fakeout",
+"type": "normal",
+"base_power": 40,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 3,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "honchkrow",
+"current_hp": 312,
+"max_hp": 312,
+"status": null,
+"status_turns": 0,
+"ability": "moxie",
+"item": "heavydutyboots",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 86,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"dark",
+"flying"
+],
+"stats": {
+"hp": 312,
+"atk": 264,
+"def": 139,
+"spa": 230,
+"spd": 139,
+"spe": 171
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "bravebird",
+"name": "bravebird",
+"type": "flying",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "lashout",
+"name": "lashout",
+"type": "dark",
+"base_power": 75,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "thunderwave",
+"name": "thunderwave",
+"type": "electric",
+"base_power": 0,
+"accuracy": 0.9,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": "par",
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "suckerpunch",
+"name": "suckerpunch",
+"type": "dark",
+"base_power": 70,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 1,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "goodra",
+"current_hp": 292,
+"max_hp": 292,
+"status": null,
+"status_turns": 0,
+"ability": "sapsipper",
+"item": "assaultvest",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 85,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"dragon"
+],
+"stats": {
+"hp": 292,
+"atk": 219,
+"def": 168,
+"spa": 236,
+"spd": 304,
+"spe": 185
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "dragontail",
+"name": "dragontail",
+"type": "dragon",
+"base_power": 60,
+"accuracy": 0.9,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": -6,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "scald",
+"name": "scald",
+"type": "water",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": "brn",
+"status_chance": 0.3,
+"sampled": false
+},
+{
+"id": "dracometeor",
+"name": "dracometeor",
+"type": "dragon",
+"base_power": 130,
+"accuracy": 0.9,
+"category": "special",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "earthquake",
+"name": "earthquake",
+"type": "ground",
+"base_power": 100,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "deoxysdefense",
+"current_hp": 221,
+"max_hp": 221,
+"status": null,
+"status_turns": 0,
+"ability": "pressure",
+"item": "rockyhelmet",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 84,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"psychic"
+],
+"stats": {
+"hp": 221,
+"atk": 122,
+"def": 317,
+"spa": 166,
+"spd": 317,
+"spe": 199
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "psychicnoise",
+"name": "psychicnoise",
+"type": "psychic",
+"base_power": 75,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "recover",
+"name": "recover",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "stealthrock",
+"name": "stealthrock",
+"type": "rock",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "teleport",
+"name": "teleport",
+"type": "psychic",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": -6,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "greedent",
+"current_hp": 73,
+"max_hp": 347,
+"status": "brn",
+"status_turns": 0,
+"ability": "cheekpouch",
+"item": null,
+"item_sampled": false,
+"terastallized": true,
+"tera_type": "ghost",
+"level": 86,
+"active_turns": 5,
+"protect_counter": 0,
+"types": [
+"ghost"
+],
+"stats": {
+"hp": 347,
+"atk": 213,
+"def": 213,
+"spa": 144,
+"spd": 178,
+"spe": 84
+},
+"boosts": {
+"atk": 2,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "doubleedge",
+"name": "doubleedge",
+"type": "normal",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 23,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "knockoff",
+"name": "knockoff",
+"type": "dark",
+"base_power": 65,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 30,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "swordsdance",
+"name": "swordsdance",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 31,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "earthquake",
+"name": "earthquake",
+"type": "ground",
+"base_power": 100,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "bellossom",
+"current_hp": 263,
+"max_hp": 263,
+"status": null,
+"status_turns": 0,
+"ability": "chlorophyll",
+"item": "leftovers",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 84,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"grass"
+],
+"stats": {
+"hp": 263,
+"atk": 139,
+"def": 208,
+"spa": 199,
+"spd": 216,
+"spe": 132
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "terablast",
+"name": "terablast",
+"type": "normal",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "strengthsap",
+"name": "strengthsap",
+"type": "grass",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "quiverdance",
+"name": "quiverdance",
+"type": "bug",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "gigadrain",
+"name": "gigadrain",
+"type": "grass",
+"base_power": 75,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+}
+],
+"active": 4,
+"opponent_revealed_team": [
+{
+"species": "giratinaorigin",
+"current_hp": 0,
+"max_hp": 335,
+"status": "fnt",
+"status_turns": 0,
+"ability": "levitate",
+"item": "unknown_item",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 72,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"ghost",
+"dragon"
+],
+"stats": {
+"hp": 335,
+"atk": 215,
+"def": 186,
+"spa": 215,
+"spd": 186,
+"spe": 172
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "willowisp",
+"name": "willowisp",
+"type": "fire",
+"base_power": 0,
+"accuracy": 0.85,
+"category": "status",
+"current_pp": 22,
+"max_pp": 24,
+"priority": 0,
+"status": "brn",
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "dracometeor",
+"name": "dracometeor",
+"type": "dragon",
+"base_power": 130,
+"accuracy": 0.9,
+"category": "special",
+"current_pp": 4,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "dunsparce",
+"current_hp": 212,
+"max_hp": 312,
+"status": null,
+"status_turns": 0,
+"ability": null,
+"item": "unknown_item",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 86,
+"active_turns": 2,
+"protect_counter": 0,
+"types": [
+"normal"
+],
+"stats": {
+"hp": 312,
+"atk": 170,
+"def": 170,
+"spa": 161,
+"spd": 161,
+"spe": 127
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "earthquake",
+"name": "earthquake",
+"type": "ground",
+"base_power": 100,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 15,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+}
+],
+"opponent_active": 1,
+"field": {
+"weather": null,
+"terrain": null,
+"side_conditions": {},
+"opponent_side_conditions": {}
+},
+"can_terastallize": false,
+"force_switch": false,
+"opponent_team_size": 6,
+"available_actions": [
+[
+"move",
+"doubleedge",
+false
+],
+[
+"move",
+"knockoff",
+false
+],
+[
+"move",
+"swordsdance",
+false
+],
+[
+"move",
+"earthquake",
+false
+],
+[
+"switch",
+"honchkrow",
+false
+],
+[
+"switch",
+"goodra",
+false
+],
+[
+"switch",
+"deoxysdefense",
+false
+],
+[
+"switch",
+"bellossom",
+false
+]
+],
+"available_actions_key": [
+8,
+false,
+"greedent",
+73
+]
+},
+{
+"battle_id": "battle-gen9randombattle-5",
+"turn_number": 1,
+"team": [
+{
+"species": "exeggutor",
+"current_hp": 312,
+"max_hp": 312,
+"status": null,
+"status_turns": 0,
+"ability": "harvest",
+"item": "sitrusberry",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 89,
+"active_turns": 1,
+"protect_counter": 0,
+"types": [
+"grass",
+"psychic"
+],
+"stats": {
+"hp": 312,
+"atk": 174,
+"def": 202,
+"spa": 273,
+"spd": 184,
+"spe": 149
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "gigadrain",
+"name": "gigadrain",
+"type": "grass",
+"base_power": 75,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "psychic",
+"name": "psychic",
+"type": "psychic",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "substitute",
+"name": "substitute",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "calmmind",
+"name": "calmmind",
+"type": "psychic",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "dragapult",
+"current_hp": 262,
+"max_hp": 262,
+"status": null,
+"status_turns": 0,
+"ability": "infiltrator",
+"item": "choicespecs",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 77,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"dragon",
+"ghost"
+],
+"stats": {
+"hp": 262,
+"atk": 229,
+"def": 160,
+"spa": 199,
+"spd": 160,
+"spe": 263
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "dracometeor",
+"name": "dracometeor",
+"type": "dragon",
+"base_power": 130,
+"accuracy": 0.9,
+"category": "special",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "shadowball",
+"name": "shadowball",
+"type": "ghost",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "uturn",
+"name": "uturn",
+"type": "bug",
+"base_power": 70,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "fireblast",
+"name": "fireblast",
+"type": "fire",
+"base_power": 110,
+"accuracy": 0.85,
+"category": "special",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": "brn",
+"status_chance": 0.1,
+"sampled": false
+}
+]
+},
+{
+"species": "drifblim",
+"current_hp": 398,
+"max_hp": 398,
+"status": null,
+"status_turns": 0,
+"ability": "aftermath",
+"item": "heavydutyboots",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 86,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"ghost",
+"flying"
+],
+"stats": {
+"hp": 398,
+"atk": 142,
+"def": 125,
+"spa": 204,
+"spd": 142,
+"spe": 187
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "shadowball",
+"name": "shadowball",
+"type": "ghost",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "airslash",
+"name": "airslash",
+"type": "flying",
+"base_power": 75,
+"accuracy": 0.95,
+"category": "special",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "defog",
+"name": "defog",
+"type": "flying",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "strengthsap",
+"name": "strengthsap",
+"type": "grass",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "rotomwash",
+"current_hp": 216,
+"max_hp": 216,
+"status": null,
+"status_turns": 0,
+"ability": "levitate",
+"item": "leftovers",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 82,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"electric",
+"water"
+],
+"stats": {
+"hp": 216,
+"atk": 111,
+"def": 223,
+"spa": 219,
+"spd": 223,
+"spe": 188
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "painsplit",
+"name": "painsplit",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "hydropump",
+"name": "hydropump",
+"type": "water",
+"base_power": 110,
+"accuracy": 0.8,
+"category": "special",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "voltswitch",
+"name": "voltswitch",
+"type": "electric",
+"base_power": 70,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "discharge",
+"name": "discharge",
+"type": "electric",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": "par",
+"status_chance": 0.3,
+"sampled": false
+}
+]
+},
+{
+"species": "ironvaliant",
+"current_hp": 244,
+"max_hp": 244,
+"status": null,
+"status_turns": 0,
+"ability": "quarkdrive",
+"item": "lifeorb",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 78,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"fairy",
+"fighting"
+],
+"stats": {
+"hp": 244,
+"atk": 248,
+"def": 185,
+"spa": 232,
+"spd": 139,
+"spe": 226
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "psychic",
+"name": "psychic",
+"type": "psychic",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "calmmind",
+"name": "calmmind",
+"type": "psychic",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "closecombat",
+"name": "closecombat",
+"type": "fighting",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "moonblast",
+"name": "moonblast",
+"type": "fairy",
+"base_power": 95,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "ursaring",
+"current_hp": 288,
+"max_hp": 288,
+"status": null,
+"status_turns": 0,
+"ability": "quickfeet",
+"item": "toxicorb",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 84,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"normal"
+],
+"stats": {
+"hp": 288,
+"atk": 267,
+"def": 174,
+"spa": 174,
+"spd": 174,
+"spe": 141
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "facade",
+"name": "facade",
+"type": "normal",
+"base_power": 70,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "throatchop",
+"name": "throatchop",
+"type": "dark",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "closecombat",
+"name": "closecombat",
+"type": "fighting",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "swordsdance",
+"name": "swordsdance",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+}
+],
+"active": 0,
+"opponent_revealed_team": [
+{
+"species": "golurk",
+"current_hp": 297,
+"max_hp": 297,
+"status": null,
+"status_turns": 0,
+"ability": null,
+"item": "unknown_item",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 87,
+"active_turns": 1,
+"protect_counter": 0,
+"types": [
+"ground",
+"ghost"
+],
+"stats": {
+"hp": 297,
+"atk": 266,
+"def": 189,
+"spa": 145,
+"spd": 189,
+"spe": 145
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": []
+}
+],
+"opponent_active": 0,
+"field": {
+"weather": null,
+"terrain": null,
+"side_conditions": {},
+"opponent_side_conditions": {}
+},
+"can_terastallize": true,
+"force_switch": false,
+"opponent_team_size": 6,
+"available_actions": [
+[
+"move",
+"gigadrain",
+false
+],
+[
+"move",
+"gigadrain",
+true
+],
+[
+"move",
+"psychic",
+false
+],
+[
+"move",
+"psychic",
+true
+],
+[
+"move",
+"substitute",
+false
+],
+[
+"move",
+"substitute",
+true
+],
+[
+"move",
+"calmmind",
+false
+],
+[
+"move",
+"calmmind",
+true
+],
+[
+"switch",
+"dragapult",
+false
+],
+[
+"switch",
+"drifblim",
+false
+],
+[
+"switch",
+"rotomwash",
+false
+],
+[
+"switch",
+"ironvaliant",
+false
+],
+[
+"switch",
+"ursaring",
+false
+]
+],
+"available_actions_key": [
+1,
+false,
+"exeggutor",
+312
+]
+},
+{
+"battle_id": "battle-gen9randombattle-5",
+"turn_number": 4,
+"team": [
+{
+"species": "exeggutor",
+"current_hp": 312,
+"max_hp": 312,
+"status": null,
+"status_turns": 0,
+"ability": "harvest",
+"item": "sitrusberry",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 89,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"grass",
+"psychic"
+],
+"stats": {
+"hp": 312,
+"atk": 174,
+"def": 202,
+"spa": 273,
+"spd": 184,
+"spe": 149
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "gigadrain",
+"name": "gigadrain",
+"type": "grass",
+"base_power": 75,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 15,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "psychic",
+"name": "psychic",
+"type": "psychic",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "substitute",
+"name": "substitute",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "calmmind",
+"name": "calmmind",
+"type": "psychic",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "dragapult",
+"current_hp": 262,
+"max_hp": 262,
+"status": null,
+"status_turns": 0,
+"ability": "infiltrator",
+"item": "choicespecs",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 77,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"dragon",
+"ghost"
+],
+"stats": {
+"hp": 262,
+"atk": 229,
+"def": 160,
+"spa": 199,
+"spd": 160,
+"spe": 263
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "dracometeor",
+"name": "dracometeor",
+"type": "dragon",
+"base_power": 130,
+"accuracy": 0.9,
+"category": "special",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "shadowball",
+"name": "shadowball",
+"type": "ghost",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "uturn",
+"name": "uturn",
+"type": "bug",
+"base_power": 70,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "fireblast",
+"name": "fireblast",
+"type": "fire",
+"base_power": 110,
+"accuracy": 0.85,
+"category": "special",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": "brn",
+"status_chance": 0.1,
+"sampled": false
+}
+]
+},
+{
+"species": "drifblim",
+"current_hp": 398,
+"max_hp": 398,
+"status": null,
+"status_turns": 0,
+"ability": "aftermath",
+"item": "heavydutyboots",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 86,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"ghost",
+"flying"
+],
+"stats": {
+"hp": 398,
+"atk": 142,
+"def": 125,
+"spa": 204,
+"spd": 142,
+"spe": 187
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "shadowball",
+"name": "shadowball",
+"type": "ghost",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "airslash",
+"name": "airslash",
+"type": "flying",
+"base_power": 75,
+"accuracy": 0.95,
+"category": "special",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "defog",
+"name": "defog",
+"type": "flying",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "strengthsap",
+"name": "strengthsap",
+"type": "grass",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "rotomwash",
+"current_hp": 216,
+"max_hp": 216,
+"status": null,
+"status_turns": 0,
+"ability": "levitate",
+"item": "leftovers",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 82,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"electric",
+"water"
+],
+"stats": {
+"hp": 216,
+"atk": 111,
+"def": 223,
+"spa": 219,
+"spd": 223,
+"spe": 188
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "painsplit",
+"name": "painsplit",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "hydropump",
+"name": "hydropump",
+"type": "water",
+"base_power": 110,
+"accuracy": 0.8,
+"category": "special",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "voltswitch",
+"name": "voltswitch",
+"type": "electric",
+"base_power": 70,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "discharge",
+"name": "discharge",
+"type": "electric",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": "par",
+"status_chance": 0.3,
+"sampled": false
+}
+]
+},
+{
+"species": "ironvaliant",
+"current_hp": 220,
+"max_hp": 244,
+"status": null,
+"status_turns": 0,
+"ability": "quarkdrive",
+"item": "lifeorb",
+"item_sampled": false,
+"terastallized": true,
+"tera_type": "fairy",
+"level": 78,
+"active_turns": 2,
+"protect_counter": 0,
+"types": [
+"fairy"
+],
+"stats": {
+"hp": 244,
+"atk": 248,
+"def": 185,
+"spa": 232,
+"spd": 139,
+"spe": 226
+},
+"boosts": {
+"atk": 0,
+"def": -1,
+"spa": 0,
+"spd": -1,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "psychic",
+"name": "psychic",
+"type": "psychic",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "calmmind",
+"name": "calmmind",
+"type": "psychic",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "closecombat",
+"name": "closecombat",
+"type": "fighting",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 7,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "moonblast",
+"name": "moonblast",
+"type": "fairy",
+"base_power": 95,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "ursaring",
+"current_hp": 288,
+"max_hp": 288,
+"status": null,
+"status_turns": 0,
+"ability": "quickfeet",
+"item": "toxicorb",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 84,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"normal"
+],
+"stats": {
+"hp": 288,
+"atk": 267,
+"def": 174,
+"spa": 174,
+"spd": 174,
+"spe": 141
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "facade",
+"name": "facade",
+"type": "normal",
+"base_power": 70,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "throatchop",
+"name": "throatchop",
+"type": "dark",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "closecombat",
+"name": "closecombat",
+"type": "fighting",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "swordsdance",
+"name": "swordsdance",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+}
+],
+"active": 4,
+"opponent_revealed_team": [
+{
+"species": "golurk",
+"current_hp": 297,
+"max_hp": 297,
+"status": null,
+"status_turns": 0,
+"ability": null,
+"item": "unknown_item",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 87,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"ground",
+"ghost"
+],
+"stats": {
+"hp": 297,
+"atk": 266,
+"def": 189,
+"spa": 145,
+"spd": 189,
+"spe": 145
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": []
+},
+{
+"species": "houndoom",
+"current_hp": 0,
+"max_hp": 272,
+"status": "fnt",
+"status_turns": 0,
+"ability": null,
+"item": "unknown_item",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 87,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"dark",
+"fire"
+],
+"stats": {
+"hp": 272,
+"atk": 206,
+"def": 137,
+"spa": 241,
+"spd": 189,
+"spe": 215
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "fireblast",
+"name": "fireblast",
+"type": "fire",
+"base_power": 110,
+"accuracy": 0.85,
+"category": "special",
+"current_pp": 7,
+"max_pp": 8,
+"priority": 0,
+"status": "brn",
+"status_chance": 0.1,
+"sampled": false
+}
+]
+},
+{
+"species": "grafaiai",
+"current_hp": 249,
+"max_hp": 249,
+"status": null,
+"status_turns": 0,
+"ability": null,
+"item": "unknown_item",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 86,
+"active_turns": 1,
+"protect_counter": 0,
+"types": [
+"poison",
+"normal"
+],
+"stats": {
+"hp": 249,
+"atk": 213,
+"def": 161,
+"spa": 187,
+"spd": 173,
+"spe": 238
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": []
+}
+],
+"opponent_active": 2,
+"field": {
+"weather": null,
+"terrain": null,
+"side_conditions": {},
+"opponent_side_conditions": {}
+},
+"can_terastallize": false,
+"force_switch": false,
+"opponent_team_size": 6,
+"available_actions": [
+[
+"move",
+"psychic",
+false
+],
+[
+"move",
+"calmmind",
+false
+],
+[
+"move",
+"closecombat",
+false
+],
+[
+"move",
+"moonblast",
+false
+],
+[
+"switch",
+"dragapult",
+false
+],
+[
+"switch",
+"drifblim",
+false
+],
+[
+"switch",
+"rotomwash",
+false
+],
+[
+"switch",
+"exeggutor",
+false
+],
+[
+"switch",
+"ursaring",
+false
+]
+],
+"available_actions_key": [
+4,
+false,
+"ironvaliant",
+220
+]
+},
+{
+"battle_id": "battle-gen9randombattle-5",
+"turn_number": 8,
+"team": [
+{
+"species": "exeggutor",
+"current_hp": 312,
+"max_hp": 312,
+"status": null,
+"status_turns": 0,
+"ability": "harvest",
+"item": "sitrusberry",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 89,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"grass",
+"psychic"
+],
+"stats": {
+"hp": 312,
+"atk": 174,
+"def": 202,
+"spa": 273,
+"spd": 184,
+"spe": 149
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "gigadrain",
+"name": "gigadrain",
+"type": "grass",
+"base_power": 75,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 15,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "psychic",
+"name": "psychic",
+"type": "psychic",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "substitute",
+"name": "substitute",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "calmmind",
+"name": "calmmind",
+"type": "psychic",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "dragapult",
+"current_hp": 20,
+"max_hp": 262,
+"status": null,
+"status_turns": 0,
+"ability": "infiltrator",
+"item": null,
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 77,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"dragon",
+"ghost"
+],
+"stats": {
+"hp": 262,
+"atk": 229,
+"def": 160,
+"spa": 199,
+"spd": 160,
+"spe": 263
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "dracometeor",
+"name": "dracometeor",
+"type": "dragon",
+"base_power": 130,
+"accuracy": 0.9,
+"category": "special",
+"current_pp": 7,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "shadowball",
+"name": "shadowball",
+"type": "ghost",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "uturn",
+"name": "uturn",
+"type": "bug",
+"base_power": 70,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 31,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "fireblast",
+"name": "fireblast",
+"type": "fire",
+"base_power": 110,
+"accuracy": 0.85,
+"category": "special",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": "brn",
+"status_chance": 0.1,
+"sampled": false
+}
+]
+},
+{
+"species": "drifblim",
+"current_hp": 398,
+"max_hp": 398,
+"status": null,
+"status_turns": 0,
+"ability": "aftermath",
+"item": "heavydutyboots",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 86,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"ghost",
+"flying"
+],
+"stats": {
+"hp": 398,
+"atk": 142,
+"def": 125,
+"spa": 204,
+"spd": 142,
+"spe": 187
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "shadowball",
+"name": "shadowball",
+"type": "ghost",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "airslash",
+"name": "airslash",
+"type": "flying",
+"base_power": 75,
+"accuracy": 0.95,
+"category": "special",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "defog",
+"name": "defog",
+"type": "flying",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "strengthsap",
+"name": "strengthsap",
+"type": "grass",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "rotomwash",
+"current_hp": 216,
+"max_hp": 216,
+"status": null,
+"status_turns": 0,
+"ability": "levitate",
+"item": "leftovers",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 82,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"electric",
+"water"
+],
+"stats": {
+"hp": 216,
+"atk": 111,
+"def": 223,
+"spa": 219,
+"spd": 223,
+"spe": 188
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "painsplit",
+"name": "painsplit",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "hydropump",
+"name": "hydropump",
+"type": "water",
+"base_power": 110,
+"accuracy": 0.8,
+"category": "special",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "voltswitch",
+"name": "voltswitch",
+"type": "electric",
+"base_power": 70,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "discharge",
+"name": "discharge",
+"type": "electric",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": "par",
+"status_chance": 0.3,
+"sampled": false
+}
+]
+},
+{
+"species": "ironvaliant",
+"current_hp": 24,
+"max_hp": 244,
+"status": null,
+"status_turns": 0,
+"ability": "quarkdrive",
+"item": "lifeorb",
+"item_sampled": false,
+"terastallized": true,
+"tera_type": "fairy",
+"level": 78,
+"active_turns": 2,
+"protect_counter": 0,
+"types": [
+"fairy"
+],
+"stats": {
+"hp": 244,
+"atk": 248,
+"def": 185,
+"spa": 232,
+"spd": 139,
+"spe": 226
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 1,
+"spd": 1,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "psychic",
+"name": "psychic",
+"type": "psychic",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "calmmind",
+"name": "calmmind",
+"type": "psychic",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 31,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "closecombat",
+"name": "closecombat",
+"type": "fighting",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 7,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "moonblast",
+"name": "moonblast",
+"type": "fairy",
+"base_power": 95,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "ursaring",
+"current_hp": 288,
+"max_hp": 288,
+"status": null,
+"status_turns": 0,
+"ability": "quickfeet",
+"item": "toxicorb",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 84,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"normal"
+],
+"stats": {
+"hp": 288,
+"atk": 267,
+"def": 174,
+"spa": 174,
+"spd": 174,
+"spe": 141
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "facade",
+"name": "facade",
+"type": "normal",
+"base_power": 70,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "throatchop",
+"name": "throatchop",
+"type": "dark",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "closecombat",
+"name": "closecombat",
+"type": "fighting",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "swordsdance",
+"name": "swordsdance",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+}
+],
+"active": 4,
+"opponent_revealed_team": [
+{
+"species": "golurk",
+"current_hp": 270,
+"max_hp": 297,
+"status": null,
+"status_turns": 0,
+"ability": null,
+"item": "lifeorb",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 87,
+"active_turns": 2,
+"protect_counter": 0,
+"types": [
+"ground",
+"ghost"
+],
+"stats": {
+"hp": 297,
+"atk": 266,
+"def": 189,
+"spa": 145,
+"spd": 189,
+"spe": 145
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "earthquake",
+"name": "earthquake",
+"type": "ground",
+"base_power": 100,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 15,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "houndoom",
+"current_hp": 0,
+"max_hp": 272,
+"status": "fnt",
+"status_turns": 0,
+"ability": null,
+"item": "unknown_item",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 87,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"dark",
+"fire"
+],
+"stats": {
+"hp": 272,
+"atk": 206,
+"def": 137,
+"spa": 241,
+"spd": 189,
+"spe": 215
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "fireblast",
+"name": "fireblast",
+"type": "fire",
+"base_power": 110,
+"accuracy": 0.85,
+"category": "special",
+"current_pp": 7,
+"max_pp": 8,
+"priority": 0,
+"status": "brn",
+"status_chance": 0.1,
+"sampled": false
+}
+]
+},
+{
+"species": "grafaiai",
+"current_hp": 0,
+"max_hp": 249,
+"status": "fnt",
+"status_turns": 0,
+"ability": null,
+"item": "unknown_item",
+"item_sampled": false,
+"terastallized": true,
+"tera_type": "dark",
+"level": 86,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"dark"
+],
+"stats": {
+"hp": 249,
+"atk": 213,
+"def": 161,
+"spa": 187,
+"spd": 173,
+"spe": 238
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "gunkshot",
+"name": "gunkshot",
+"type": "poison",
+"base_power": 120,
+"accuracy": 0.8,
+"category": "physical",
+"current_pp": 7,
+"max_pp": 8,
+"priority": 0,
+"status": "psn",
+"status_chance": 0.3,
+"sampled": false
+},
+{
+"id": "knockoff",
+"name": "knockoff",
+"type": "dark",
+"base_power": 65,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 31,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+}
+],
+"opponent_active": 0,
+"field": {
+"weather": null,
+"terrain": null,
+"side_conditions": {},
+"opponent_side_conditions": {}
+},
+"can_terastallize": false,
+"force_switch": false,
+"opponent_team_size": 6,
+"available_actions": [
+[
+"move",
+"psychic",
+false
+],
+[
+"move",
+"calmmind",
+false
+],
+[
+"move",
+"closecombat",
+false
+],
+[
+"move",
+"moonblast",
+false
+],
+[
+"switch",
+"dragapult",
+false
+],
+[
+"switch",
+"drifblim",
+false
+],
+[
+"switch",
+"rotomwash",
+false
+],
+[
+"switch",
+"exeggutor",
+false
+],
+[
+"switch",
+"ursaring",
+false
+]
+],
+"available_actions_key": [
+8,
+false,
+"ironvaliant",
+24
+]
+},
+{
+"battle_id": "battle-gen9randombattle-6",
+"turn_number": 1,
+"team": [
+{
+"species": "galvantula",
+"current_hp": 249,
+"max_hp": 249,
+"status": null,
+"status_turns": 0,
+"ability": "compoundeyes",
+"item": "focussash",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 82,
+"active_turns": 1,
+"protect_counter": 0,
+"types": [
+"bug",
+"electric"
+],
+"stats": {
+"hp": 249,
+"atk": 131,
+"def": 146,
+"spa": 206,
+"spd": 146,
+"spe": 224
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "stickyweb",
+"name": "stickyweb",
+"type": "bug",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "energyball",
+"name": "energyball",
+"type": "grass",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bugbuzz",
+"name": "bugbuzz",
+"type": "bug",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "thunder",
+"name": "thunder",
+"type": "electric",
+"base_power": 110,
+"accuracy": 0.7,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": "par",
+"status_chance": 0.3,
+"sampled": false
+}
+]
+},
+{
+"species": "vigoroth",
+"current_hp": 275,
+"max_hp": 275,
+"status": null,
+"status_turns": 0,
+"ability": "vitalspirit",
+"item": "eviolite",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 85,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"normal"
+],
+"stats": {
+"hp": 275,
+"atk": 185,
+"def": 185,
+"spa": 142,
+"spd": 142,
+"spe": 202
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "bodyslam",
+"name": "bodyslam",
+"type": "normal",
+"base_power": 85,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": "par",
+"status_chance": 0.3,
+"sampled": false
+},
+{
+"id": "slackoff",
+"name": "slackoff",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bulkup",
+"name": "bulkup",
+"type": "fighting",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "earthquake",
+"name": "earthquake",
+"type": "ground",
+"base_power": 100,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "swampert",
+"current_hp": 302,
+"max_hp": 302,
+"status": null,
+"status_turns": 0,
+"ability": "damp",
+"item": "leftovers",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 83,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"water",
+"ground"
+],
+"stats": {
+"hp": 302,
+"atk": 230,
+"def": 197,
+"spa": 189,
+"spd": 197,
+"spe": 147
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "earthquake",
+"name": "earthquake",
+"type": "ground",
+"base_power": 100,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "stealthrock",
+"name": "stealthrock",
+"type": "rock",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "yawn",
+"name": "yawn",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "icebeam",
+"name": "icebeam",
+"type": "ice",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": "frz",
+"status_chance": 0.1,
+"sampled": false
+}
+]
+},
+{
+"species": "oranguru",
+"current_hp": 315,
+"max_hp": 315,
+"status": null,
+"status_turns": 0,
+"ability": "innerfocus",
+"item": "leftovers",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 92,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"normal",
+"psychic"
+],
+"stats": {
+"hp": 315,
+"atk": 115,
+"def": 200,
+"spa": 218,
+"spd": 255,
+"spe": 163
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "focusblast",
+"name": "focusblast",
+"type": "fighting",
+"base_power": 120,
+"accuracy": 0.7,
+"category": "special",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "psychic",
+"name": "psychic",
+"type": "psychic",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "nastyplot",
+"name": "nastyplot",
+"type": "dark",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "thunderbolt",
+"name": "thunderbolt",
+"type": "electric",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": "par",
+"status_chance": 0.1,
+"sampled": false
+}
+]
+},
+{
+"species": "kingdra",
+"current_hp": 263,
+"max_hp": 263,
+"status": null,
+"status_turns": 0,
+"ability": "swiftswim",
+"item": "lifeorb",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 84,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"water",
+"dragon"
+],
+"stats": {
+"hp": 263,
+"atk": 208,
+"def": 208,
+"spa": 208,
+"spd": 208,
+"spe": 191
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "hurricane",
+"name": "hurricane",
+"type": "flying",
+"base_power": 110,
+"accuracy": 0.7,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "dracometeor",
+"name": "dracometeor",
+"type": "dragon",
+"base_power": 130,
+"accuracy": 0.9,
+"category": "special",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "raindance",
+"name": "raindance",
+"type": "water",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "wavecrash",
+"name": "wavecrash",
+"type": "water",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "krookodile",
+"current_hp": 280,
+"max_hp": 280,
+"status": null,
+"status_turns": 0,
+"ability": "intimidate",
+"item": "choicescarf",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 79,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"ground",
+"dark"
+],
+"stats": {
+"hp": 280,
+"atk": 230,
+"def": 172,
+"spa": 148,
+"spd": 156,
+"spe": 191
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "stoneedge",
+"name": "stoneedge",
+"type": "rock",
+"base_power": 100,
+"accuracy": 0.8,
+"category": "physical",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "earthquake",
+"name": "earthquake",
+"type": "ground",
+"base_power": 100,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "gunkshot",
+"name": "gunkshot",
+"type": "poison",
+"base_power": 120,
+"accuracy": 0.8,
+"category": "physical",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": "psn",
+"status_chance": 0.3,
+"sampled": false
+},
+{
+"id": "knockoff",
+"name": "knockoff",
+"type": "dark",
+"base_power": 65,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+}
+],
+"active": 0,
+"opponent_revealed_team": [
+{
+"species": "espeon",
+"current_hp": 246,
+"max_hp": 246,
+"status": null,
+"status_turns": 0,
+"ability": null,
+"item": "unknown_item",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 84,
+"active_turns": 1,
+"protect_counter": 0,
+"types": [
+"psychic"
+],
+"stats": {
+"hp": 246,
+"atk": 157,
+"def": 149,
+"spa": 267,
+"spd": 208,
+"spe": 233
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": []
+}
+],
+"opponent_active": 0,
+"field": {
+"weather": null,
+"terrain": null,
+"side_conditions": {},
+"opponent_side_conditions": {}
+},
+"can_terastallize": true,
+"force_switch": false,
+"opponent_team_size": 6,
+"available_actions": [
+[
+"move",
+"stickyweb",
+false
+],
+[
+"move",
+"stickyweb",
+true
+],
+[
+"move",
+"energyball",
+false
+],
+[
+"move",
+"energyball",
+true
+],
+[
+"move",
+"bugbuzz",
+false
+],
+[
+"move",
+"bugbuzz",
+true
+],
+[
+"move",
+"thunder",
+false
+],
+[
+"move",
+"thunder",
+true
+],
+[
+"switch",
+"vigoroth",
+false
+],
+[
+"switch",
+"swampert",
+false
+],
+[
+"switch",
+"oranguru",
+false
+],
+[
+"switch",
+"kingdra",
+false
+],
+[
+"switch",
+"krookodile",
+false
+]
+],
+"available_actions_key": [
+1,
+false,
+"galvantula",
+249
+]
+},
+{
+"battle_id": "battle-gen9randombattle-6",
+"turn_number": 3,
+"team": [
+{
+"species": "galvantula",
+"current_hp": 0,
+"max_hp": 249,
+"status": "fnt",
+"status_turns": 0,
+"ability": "compoundeyes",
+"item": "focussash",
+"item_sampled": false,
+"terastallized": true,
+"tera_type": "electric",
+"level": 82,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"electric"
+],
+"stats": {
+"hp": 249,
+"atk": 131,
+"def": 146,
+"spa": 206,
+"spd": 146,
+"spe": 224
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "stickyweb",
+"name": "stickyweb",
+"type": "bug",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "energyball",
+"name": "energyball",
+"type": "grass",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bugbuzz",
+"name": "bugbuzz",
+"type": "bug",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 15,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "thunder",
+"name": "thunder",
+"type": "electric",
+"base_power": 110,
+"accuracy": 0.7,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": "par",
+"status_chance": 0.3,
+"sampled": false
+}
+]
+},
+{
+"species": "vigoroth",
+"current_hp": 275,
+"max_hp": 275,
+"status": null,
+"status_turns": 0,
+"ability": "vitalspirit",
+"item": "eviolite",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 85,
+"active_turns": 1,
+"protect_counter": 0,
+"types": [
+"normal"
+],
+"stats": {
+"hp": 275,
+"atk": 185,
+"def": 185,
+"spa": 142,
+"spd": 142,
+"spe": 202
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "bodyslam",
+"name": "bodyslam",
+"type": "normal",
+"base_power": 85,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": "par",
+"status_chance": 0.3,
+"sampled": false
+},
+{
+"id": "slackoff",
+"name": "slackoff",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "bulkup",
+"name": "bulkup",
+"type": "fighting",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "earthquake",
+"name": "earthquake",
+"type": "ground",
+"base_power": 100,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "swampert",
+"current_hp": 302,
+"max_hp": 302,
+"status": null,
+"status_turns": 0,
+"ability": "damp",
+"item": "leftovers",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 83,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"water",
+"ground"
+],
+"stats": {
+"hp": 302,
+"atk": 230,
+"def": 197,
+"spa": 189,
+"spd": 197,
+"spe": 147
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "earthquake",
+"name": "earthquake",
+"type": "ground",
+"base_power": 100,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "stealthrock",
+"name": "stealthrock",
+"type": "rock",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "yawn",
+"name": "yawn",
+"type": "normal",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "icebeam",
+"name": "icebeam",
+"type": "ice",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": "frz",
+"status_chance": 0.1,
+"sampled": false
+}
+]
+},
+{
+"species": "oranguru",
+"current_hp": 315,
+"max_hp": 315,
+"status": null,
+"status_turns": 0,
+"ability": "innerfocus",
+"item": "leftovers",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 92,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"normal",
+"psychic"
+],
+"stats": {
+"hp": 315,
+"atk": 115,
+"def": 200,
+"spa": 218,
+"spd": 255,
+"spe": 163
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "focusblast",
+"name": "focusblast",
+"type": "fighting",
+"base_power": 120,
+"accuracy": 0.7,
+"category": "special",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "psychic",
+"name": "psychic",
+"type": "psychic",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "nastyplot",
+"name": "nastyplot",
+"type": "dark",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "thunderbolt",
+"name": "thunderbolt",
+"type": "electric",
+"base_power": 90,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 24,
+"max_pp": 24,
+"priority": 0,
+"status": "par",
+"status_chance": 0.1,
+"sampled": false
+}
+]
+},
+{
+"species": "kingdra",
+"current_hp": 263,
+"max_hp": 263,
+"status": null,
+"status_turns": 0,
+"ability": "swiftswim",
+"item": "lifeorb",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 84,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"water",
+"dragon"
+],
+"stats": {
+"hp": 263,
+"atk": 208,
+"def": 208,
+"spa": 208,
+"spd": 208,
+"spe": 191
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "hurricane",
+"name": "hurricane",
+"type": "flying",
+"base_power": 110,
+"accuracy": 0.7,
+"category": "special",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "dracometeor",
+"name": "dracometeor",
+"type": "dragon",
+"base_power": 130,
+"accuracy": 0.9,
+"category": "special",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "raindance",
+"name": "raindance",
+"type": "water",
+"base_power": 0,
+"accuracy": 1.0,
+"category": "status",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "wavecrash",
+"name": "wavecrash",
+"type": "water",
+"base_power": 120,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+},
+{
+"species": "krookodile",
+"current_hp": 280,
+"max_hp": 280,
+"status": null,
+"status_turns": 0,
+"ability": "intimidate",
+"item": "choicescarf",
+"item_sampled": false,
+"terastallized": false,
+"tera_type": null,
+"level": 79,
+"active_turns": 0,
+"protect_counter": 0,
+"types": [
+"ground",
+"dark"
+],
+"stats": {
+"hp": 280,
+"atk": 230,
+"def": 172,
+"spa": 148,
+"spd": 156,
+"spe": 191
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "stoneedge",
+"name": "stoneedge",
+"type": "rock",
+"base_power": 100,
+"accuracy": 0.8,
+"category": "physical",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "earthquake",
+"name": "earthquake",
+"type": "ground",
+"base_power": 100,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 16,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+},
+{
+"id": "gunkshot",
+"name": "gunkshot",
+"type": "poison",
+"base_power": 120,
+"accuracy": 0.8,
+"category": "physical",
+"current_pp": 8,
+"max_pp": 8,
+"priority": 0,
+"status": "psn",
+"status_chance": 0.3,
+"sampled": false
+},
+{
+"id": "knockoff",
+"name": "knockoff",
+"type": "dark",
+"base_power": 65,
+"accuracy": 1.0,
+"category": "physical",
+"current_pp": 32,
+"max_pp": 32,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+}
+],
+"active": 1,
+"opponent_revealed_team": [
+{
+"species": "espeon",
+"current_hp": 44,
+"max_hp": 246,
+"status": null,
+"status_turns": 0,
+"ability": null,
+"item": "lifeorb",
+"item_sampled": false,
+"terastallized": true,
+"tera_type": "fairy",
+"level": 84,
+"active_turns": 3,
+"protect_counter": 0,
+"types": [
+"fairy"
+],
+"stats": {
+"hp": 246,
+"atk": 157,
+"def": 149,
+"spa": 267,
+"spd": 208,
+"spe": 233
+},
+"boosts": {
+"atk": 0,
+"def": 0,
+"spa": 0,
+"spd": 0,
+"spe": 0,
+"accuracy": 0,
+"evasion": 0
+},
+"moves": [
+{
+"id": "psyshock",
+"name": "psyshock",
+"type": "psychic",
+"base_power": 80,
+"accuracy": 1.0,
+"category": "special",
+"current_pp": 14,
+"max_pp": 16,
+"priority": 0,
+"status": null,
+"status_chance": 1.0,
+"sampled": false
+}
+]
+}
+],
+"opponent_active": 0,
+"field": {
+"weather": null,
+"terrain": null,
+"side_conditions": {},
+"opponent_side_conditions": {}
+},
+"can_terastallize": false,
+"force_switch": false,
+"opponent_team_size": 6,
+"available_actions": [
+[
+"move",
+"bodyslam",
+false
+],
+[
+"move",
+"slackoff",
+false
+],
+[
+"move",
+"bulkup",
+false
+],
+[
+"move",
+"earthquake",
+false
+],
+[
+"switch",
+"swampert",
+false
+],
+[
+"switch",
+"oranguru",
+false
+],
+[
+"switch",
+"kingdra",
+false
+],
+[
+"switch",
+"krookodile",
+false
+]
+],
+"available_actions_key": [
+3,
+false,
+"vigoroth",
+275
+]
+}
+]
