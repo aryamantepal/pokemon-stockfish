@@ -171,6 +171,17 @@ class Workloads:
                 engine.step_many(state, opp, pairs, seed=seed)
         return fn, total, "steps"
 
+    def _warm(self, engine) -> None:
+        """One round on a Node engine, so Node's start-up and first-use compilation are not in the timed region."""
+        from agents.pokechamp import search
+        from agents.v1_search.agent import SearchBot
+
+        state = self.positions[3]
+        opp = search.opponent_view(state, engine)
+        pairs = [(a, b) for a in state.get_legal_actions()[:4] for b in SearchBot._replies(engine, opp)[:4]]
+        for k in range(3):
+            engine.step_many(state, opp, pairs, seed=k + 1)
+
     def searchbot(self, engine_kind: str) -> Tuple[Callable, float, str]:
         """One decision per position, fixed samples (no time budget): ms per decision and steps per decision."""
         import agents.v1_search.agent as v1
@@ -180,6 +191,7 @@ class Workloads:
         engine = ShowdownSimEngine(seed=42) if engine_kind == "showdown" else DeterministicEngine(seed=42)
         if engine_kind == "showdown":
             self._engines.append(engine)
+            self._warm(engine)
         v1.ROUND_CAP_S = float("inf")
         counted = Counting(engine)
         bot = SearchBot(engine=counted, budget_ms=1e7, max_samples=MAX_SAMPLES)
@@ -199,6 +211,7 @@ class Workloads:
         engine = ShowdownSimEngine(seed=42, workers=1) if engine_kind == "showdown" else DeterministicEngine(seed=42)
         if engine_kind == "showdown":
             self._engines.append(engine)
+            self._warm(engine)
         counted = Counting(engine)
         agent = Arceus()
         agent._engine = counted
@@ -364,6 +377,21 @@ def report(args: argparse.Namespace) -> None:
                 print(f"|  ↳ {name} (vs) work counts | {extras[0]} | | | |" + (" | |" if b else ""))
 
 
+def ab(args: argparse.Namespace) -> None:
+    """Runs this checkout and ``--base`` (another checkout holding bench.py) alternately, one repeat each per round,
+    so both sides see the same load. Writes ``<outdir>/base-N.json`` and ``new-N.json``; ``report`` pools them."""
+    out = Path(args.outdir).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    sides = [("base", Path(args.base)), ("new", ROOT)]
+    for n in range(args.rounds):
+        for label, root in (sides if n % 2 == 0 else sides[::-1]):  # alternate who goes first
+            cmd = [sys.executable, str(root / "scripts" / "bench.py"), "run", "--runs", "1", "--label", label, "--out", str(out / f"{label}-{n}.json")]
+            if args.only:
+                cmd += ["--only", args.only]
+            subprocess.run(cmd, cwd=root, check=True, stderr=subprocess.DEVNULL)
+        print(f"round {n + 1}/{args.rounds} done, load {os.getloadavg()[0]:.1f}", file=sys.stderr)
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -373,6 +401,12 @@ def main() -> None:
     r.add_argument("--out", default="")
     r.add_argument("--label", default="")
     r.set_defaults(fn=run)
+    a = sub.add_parser("ab")
+    a.add_argument("--base", required=True, help="a checkout of the code to compare against, with scripts/bench.py in it")
+    a.add_argument("--rounds", type=int, default=5)
+    a.add_argument("--only", default="")
+    a.add_argument("--outdir", required=True)
+    a.set_defaults(fn=ab)
     rep = sub.add_parser("report")
     rep.add_argument("files", nargs="+")
     rep.add_argument("--vs", nargs="+", help="a second set of result files to compare against the first")

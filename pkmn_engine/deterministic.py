@@ -9,7 +9,7 @@ from typing import Optional
 from pkmn_engine.action import Action
 from pkmn_engine.damage_calc import CRIT_CHANCE, calculate_damage, effective_speed
 from pkmn_engine.data.type_chart import get_type_multiplier
-from pkmn_engine.state import BattleState, MoveInfo, PokemonState, clone_state
+from pkmn_engine.state import BattleState, MoveInfo, PokemonState, _clone_mon, clone_state
 
 STRUGGLE = MoveInfo(id="struggle", name="Struggle", type="normal", base_power=50, accuracy=1.0, category="physical")
 
@@ -51,14 +51,15 @@ def switch_out(mon: Optional[PokemonState]) -> None:
         mon.status_turns = 0
 
 
-def link_views(st1: BattleState, st2: BattleState) -> None:
+def link_views(st1: BattleState, st2: BattleState, copy_unseen: bool = False) -> None:
     """Points each stepped view's opponent active and revealed roster at the other view's post-turn
     Pokémon, so the two agree on HP, status and boosts. A roster keeps to the species it held before
-    the turn, plus the opponent's active (a switch-in shows itself)."""
+    the turn, plus the opponent's active (a switch-in shows itself). A rostered Pokémon the other side's team doesn't
+    hold stays as it is, or is copied first when ``copy_unseen`` (the view was cloned without its opponent fields)."""
     for view, other in ((st1, st2), (st2, st1)):
         after = {p.species: p for p in other.team}
         known = view.opponent_revealed_team or [p for p in (view.opponent_active,) if p is not None]
-        roster = [after.get(p.species, p) for p in known]
+        roster = [after.get(p.species) or (_clone_mon(p) if copy_unseen else p) for p in known]
         if other.active_pokemon is not None and all(p is not other.active_pokemon for p in roster):
             roster.append(other.active_pokemon)
         view.opponent_active, view.opponent_revealed_team = other.active_pokemon, roster
@@ -131,8 +132,8 @@ class DeterministicEngine:
 
     def step(self, s1: BattleState, s2: BattleState, action1: Action, action2: Action) -> StepResult:
         """Executes a single simultaneous turn. Does not mutate s1 or s2; returns new copies."""
-        st1 = clone_state(s1)
-        st2 = clone_state(s2)
+        st1 = clone_state(s1, opponent=False)  # link_views below replaces the opponent fields
+        st2 = clone_state(s2, opponent=False)
         st1.turn_number = st2.turn_number = max(st1.turn_number, st2.turn_number) + 1
 
         for st, act in ((st1, action1), (st2, action2)):
@@ -142,7 +143,7 @@ class DeterministicEngine:
                     switch_out(st.active_pokemon)
                     st.active_pokemon = target
                     st.force_switch = False
-        link_views(st1, st2)  # the turn below changes both views' Pokémon in place
+        link_views(st1, st2, copy_unseen=True)  # the turn below changes both views' Pokémon in place
 
         p1_mon, p2_mon = st1.active_pokemon, st2.active_pokemon
         if p1_mon and p2_mon and not p1_mon.is_fainted and not p2_mon.is_fainted:
