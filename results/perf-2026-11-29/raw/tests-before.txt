@@ -1,0 +1,55 @@
+........................................................................ [ 10%]
+........................................................................ [ 20%]
+........................................................................ [ 31%]
+........................................................................ [ 41%]
+........................................................................ [ 52%]
+........................................................................ [ 62%]
+........................................................................ [ 73%]
+........................................................................ [ 83%]
+........................................................................ [ 93%]
+..........................................                               [100%]
+============================= slowest 40 durations =============================
+56.24s call     tests/test_arena_guard_server.py::test_registration_follows_the_rules
+28.80s call     tests/test_arena_guard_server.py::test_a_registered_name_needs_its_token
+21.47s call     tests/test_arena_guard_server.py::test_a_poke_env_player_logs_in_with_its_token
+18.64s call     tests/test_arena_guard_server.py::test_challenge_limit_stops_a_flood_and_not_the_server
+15.28s call     tests/test_arena_guard_server.py::test_remote_agent_logs_in_with_its_secret
+10.54s call     tests/test_arena_guard_server.py::test_reserved_names_follow_the_forwarded_ip
+9.31s call     tests/test_arena_guard_server.py::test_disconnected_name_is_free_for_a_different_address
+8.99s call     tests/test_ab.py::test_a_tiny_experiment_end_to_end
+7.24s call     tests/test_arena_guard_server.py::test_remote_login_replaces_a_connection_the_server_has_not_noticed_is_gone
+7.23s call     tests/test_arena_guard_server.py::test_the_maintainer_deletes_an_account_without_a_restart
+6.95s setup    tests/test_arena_guard_server.py::test_reserved_names_follow_the_forwarded_ip
+6.73s call     tests/test_arena_guard_server.py::test_reserved_name_stays_reserved_after_the_bot_disconnects
+6.58s call     tests/test_arena_guard_server.py::test_presence_follows_the_agent_pinging
+6.46s call     tests/test_arena_guard_server.py::test_the_server_records_a_remote_agents_battle
+4.95s call     tests/test_arena_guard_server.py::test_a_registered_challengers_league_goes_on_the_remote_agents_result
+3.06s call     tests/test_search_bot.py::test_search_bot_vs_random_bot
+1.94s call     tests/test_local.py::test_jsonl_from_a_tournament
+1.81s call     tests/test_llm.py::test_the_anthropic_provider_sends_through_the_sdk_and_prices_the_call
+1.78s call     tests/test_bench_data.py::test_pipeline_from_battles_to_fit
+1.77s call     tests/test_showdown_sim.py::test_fake_out_and_first_impression_only_work_on_the_first_turn_out
+1.23s call     tests/test_cross_eval.py::test_lopsided_history_stays_finite
+1.22s call     tests/test_bench_data.py::test_llm_battles_report_calls_tokens_and_cost
+0.97s call     tests/test_local.py::test_sides_alternate_between_battles
+0.93s call     tests/test_showdown_sim.py::test_protect_gets_less_likely_with_each_use_in_a_row
+0.78s call     tests/test_showdown_sim.py::test_workers_split_pairs_without_changing_results
+0.76s call     tests/test_showdown_sim.py::test_fidelity_runs_with_showdown_sim
+0.73s call     tests/test_fidelity.py::test_fidelity_cli
+0.71s call     tests/test_showdown_sim.py::test_search_bot_looks_ahead_on_showdown_sim_by_default
+0.62s call     tests/test_showdown_sim.py::test_hidden_opponent_set_is_sampled_and_ko_wins
+0.62s call     tests/test_pokechamp.py::test_every_pokechamp_search_plays_the_replies_it_predicts[deep]
+0.60s call     tests/test_sim_views.py::test_a_second_turn_steps_from_consistent_views[showdown]
+0.59s call     tests/test_pokechamp.py::test_every_pokechamp_search_plays_the_replies_it_predicts[minimax]
+0.57s call     tests/test_site_trainers.py::test_checked_in_random_sets_are_what_the_generator_writes
+0.56s call     tests/test_pokechamp.py::test_every_pokechamp_search_plays_the_replies_it_predicts[expectimax]
+0.56s call     tests/test_pokechamp.py::test_every_pokechamp_search_plays_the_replies_it_predicts[mcts]
+0.55s call     tests/test_bench_data.py::test_fit_selfplay_runs_on_the_fast_sim
+0.53s call     tests/test_max_power_bot.py::test_max_power_bot_vs_random_bot
+0.51s call     tests/test_sim_rng.py::test_missed_deadlines_are_kept_per_battle
+0.51s call     tests/test_showdown_sim.py::test_a_hopeless_constraint_draws_the_same_set_every_time_for_one_seed
+0.49s call     tests/test_pokechamp.py::test_on_showdown_the_opponent_view_offers_sampled_moves_it_can_play
+690 passed in 257.42s (0:04:17)
+real 258.49
+user 45.13
+sys 8.00
