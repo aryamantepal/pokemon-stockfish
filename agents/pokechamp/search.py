@@ -60,18 +60,11 @@ def describe_action(action: Action) -> str:
 class DecisionTrace:
     """What one decision's search saw at the root, for ``PokeChampAgent`` to log. Set on the LLM client
     (``llm.decision_trace``) before the search. Each field keeps the first thing offered, which is the
-    root's: the proposed actions, the predicted replies, and, when the search is ``_action_values``
-    (minimax, expectimax), each candidate's value. MCTS and the deep search expose no values."""
+    root's: the proposed actions, the predicted replies, and each candidate's value."""
 
     proposed: Optional[List[Action]] = None
     replies: Optional[List[Action]] = None
     values: Optional[List[Tuple[Action, float]]] = None
-    # From the root ``_action_values``, for callers that look inside the search (``pokechamp_tiebreak``):
-    # ``pair_values[i][j]`` is candidate i against reply j (mean over the sims), ``root_replies`` the replies in
-    # that order, ``leaves[i, j]`` the first unfinished sim's resulting position (absent when every sim ended the battle).
-    pair_values: Optional[List[List[float]]] = None
-    root_replies: Optional[List[Action]] = None
-    leaves: Optional[dict] = None
     # At depth 2 (``_pruned_values``): True when every kept action got its second turn (the values are depth-2 values),
     # False when the time budget ran out first (the values are the depth-1 ones), None when depth 2 wasn't tried.
     depth2_completed: Optional[bool] = None
@@ -129,7 +122,6 @@ class Roles:
     predict: Callable[[BattleState], List[Action]]
     evaluate: Callable[[BattleState, BattleState], float]
     evaluate_many: Optional[Callable[[List[Position]], List[float]]] = None  # scores a batch at once
-    parallel_safe: bool = False  # True when propose/predict only make LLM calls, so threads may run them
     trace: Optional[DecisionTrace] = None  # filled with the root's candidates and values when set
     # With several samples, score only the first unfinished sim of each pair and give that score to all of
     # its unfinished sims; finished ones still count as wins or losses. One LLM leaf call per pair, not N.
@@ -161,7 +153,6 @@ def llm_roles(llm: LLMClient, leaf_workers: int = LEAF_WORKERS) -> Roles:
         predict=lambda opp_state: opponent_actions(llm, opp_state),
         evaluate=lambda state, opp_state: evaluate_leaf(llm, state),
         evaluate_many=lambda positions: evaluate_leaves(llm, [state for state, _ in positions], leaf_workers),
-        parallel_safe=True,
         one_leaf_per_pair=True,
         trace=getattr(llm, "decision_trace", None),
     )
@@ -352,11 +343,6 @@ def _action_values(engine: Engine, state: BattleState, opp_state: BattleState, d
                     pair_values=[[v / n for v in vs] for vs in totals])
     if root:
         roles.trace.values = result
-        roles.trace.pair_values = [[v / n for v in vs] for vs in totals]
-        roles.trace.root_replies = list(replies)
-        roles.trace.leaves = {}
-        for i, j, position in leaves:
-            roles.trace.leaves.setdefault((i, j), position)
     return result
 
 
