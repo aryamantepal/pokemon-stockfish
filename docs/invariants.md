@@ -218,7 +218,7 @@ Examples: Hypothesis default 60 / thorough 500 per test. "All" means every eleme
 
 ### Typing
 
-`mypy --strict` over `pkmn_engine`, `arena`, `agents`, `scripts`: **45 of 76 files pass**, including all of
+`mypy --strict` over `pkmn_engine`, `arena`, `agents`, `scripts`: **36 of 60 files pass**, including all of
 `pkmn_engine` except `showdown_sim.py`. The rest are listed with their error counts in
-`tests/formal/mypy_baseline.json` (31 files, 237 errors), and the ratchet test fails if any file gets worse. Most are missing
+`tests/formal/mypy_baseline.json` (24 files, 206 errors), and the ratchet test fails if any file gets worse. Most are missing
 annotations in the LLM and benchmark code.
