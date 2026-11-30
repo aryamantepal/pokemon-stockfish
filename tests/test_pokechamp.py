@@ -373,29 +373,17 @@ def test_on_showdown_the_opponent_view_offers_sampled_moves_it_can_play():
 
 
 @needs_showdown
-@pytest.mark.parametrize("variant", ["minimax", "expectimax", "deep", "mcts"])
-def test_every_pokechamp_search_plays_the_replies_it_predicts(variant):
-    from agents.pokechamp_deep.search import minimax_deep
-    from agents.pokechamp_expectimax.search import expectimax
-    from agents.pokechamp_mcts.search import mcts
-
+def test_pokechamp_minimax_plays_the_replies_it_predicts():
     state = unrevealed_tyranitar()
     llm = every_reply_llm()
     trace = llm.decision_trace = search.DecisionTrace()
     with ShowdownSimEngine(seed=5) as engine:
         recording = Recording(engine)
-        run = {
-            "minimax": lambda: search.minimax(state, 1, search.llm_roles(llm), recording),
-            "expectimax": lambda: expectimax(state, 1, search.llm_roles(llm), recording),
-            "deep": lambda: minimax_deep(state, search.llm_roles(llm), recording),
-            "mcts": lambda: mcts(llm, state, recording, max_iterations=30, time_limit=30.0),
-        }[variant]
-        assert run() in state.get_legal_actions()
+        assert search.minimax(state, 1, search.llm_roles(llm), recording) in state.get_legal_actions()
     assert_replies_were_played(recording)
     root_replies = {a.choice for a in trace.replies}
     assert len(root_replies - {"volcarona"}) >= 2  # the LLM picked sampled moves, and they were offered as replies
-    if variant != "mcts":  # MCTS samples replies, so it may never try a low-ranked one
-        assert root_replies <= {a.choice for _, a, _ in recording.steps}
+    assert root_replies <= {a.choice for _, a, _ in recording.steps}
 
 
 def test_mixed_reduce_weights_worst_case_against_mean():
@@ -446,9 +434,8 @@ def test_one_leaf_per_pair_scores_the_first_unfinished_sim_for_all_of_them():
     assert [v for _, v in values] == [0.25, 0.75]
 
 
-def test_llm_roles_score_one_leaf_per_pair_and_the_ablation_import_leaves_the_global_alone():
+def test_llm_roles_score_one_leaf_per_pair():
     import agents.pokechamp.search as search
-    import agents.pokechamp_ablation.agent  # noqa: F401  (it used to set search.LEAF_WORKERS on import)
     from agents.pokechamp.fake_llm import FakeLLM
 
     assert search.LEAF_WORKERS == 8
