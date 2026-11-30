@@ -158,8 +158,10 @@ def _round_values(values: Dict[Action, float]) -> List[Any]:
     return [[repr(a), v] for a, v in values.items()]
 
 
-def compute(positions: List[BattleState], *, battles: bool = True, quiet: bool = True) -> Dict[str, Any]:
-    """Runs the hot paths on ``positions`` with fixed seeds; returns JSON-ready results."""
+def compute(positions: List[BattleState], *, battles: bool = True, quiet: bool = True, heavy: Optional[int] = None) -> Dict[str, Any]:
+    """Runs the hot paths on ``positions`` with fixed seeds; returns JSON-ready results. ``heavy`` limits the
+    slow Showdown-backed agent runs (SearchBot and Arceus) to the first positions: each engine's seed stream is
+    sequential, so the results are a prefix of the full run's."""
     import agents.pokechamp.search as search
     import agents.v1_search.agent as v1
     from agents.arceus.agent import Arceus
@@ -194,9 +196,9 @@ def compute(positions: List[BattleState], *, battles: bool = True, quiet: bool =
 
     # 2. SearchBot on the fast sim: the values and the chosen action. A huge budget and no round cap, so the
     # time budget cannot change how many samples are taken.
-    def run_searchbot(shared_engine, max_samples=4):
+    def run_searchbot(shared_engine, max_samples=4, only=None):
         records = []
-        for state in states:  # one engine across positions, so its seed stream is checked too
+        for state in states[:only]:  # one engine across positions, so its seed stream is checked too
             sb = SearchBot(engine=shared_engine, budget_ms=1e7, max_samples=max_samples)
             captured = []
             real = sb._search
@@ -225,7 +227,7 @@ def compute(positions: List[BattleState], *, battles: bool = True, quiet: bool =
                     sm.append(digest([snap(opp)]))  # the sampled opponent sets
                 out["showdown_step_many"] = sm
             with ShowdownSimEngine(seed=42) as sd2:
-                out["searchbot_showdown"] = run_searchbot(sd2)
+                out["searchbot_showdown"] = run_searchbot(sd2, only=heavy)
 
             arceus = []
             agent = Arceus()
@@ -240,7 +242,7 @@ def compute(positions: List[BattleState], *, battles: bool = True, quiet: bool =
 
             search._pruned_values = spy
             try:
-                for state in states:
+                for state in states[:heavy]:
                     captured.clear()
                     arceus.append({"action": repr(agent.choose_action(state)), "values": list(captured)})
             finally:
