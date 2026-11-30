@@ -42,6 +42,9 @@ action, and that their evaluation behaves as documented. Win rates stay empirica
 TimedAgentWrapper model was checked against every trace of up to 8 events (about 1.6 million traces for each of K = 1, 2, 3), the guard
 limiter and presence models against every trace of up to 6 operations, and CrossHair had 60 seconds per target.
 
+CI time added by the default profile, measured on the same loaded machine: about 42 s for `tests/property` and 28 s for
+`tests/formal` (the whole suite went from 674 tests in 51 s to 831 tests in 103 s).
+
 ## Found by this work
 
 | | Where | What | Status |
