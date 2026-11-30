@@ -97,6 +97,11 @@ function testEnvParsing() {
 	assert.strictEqual(broken.maxChallenges, DEFAULT_LIMITS.maxChallenges);
 	assert.strictEqual(broken.connectionWindowMs, DEFAULT_LIMITS.connectionWindowMs);
 	assert.strictEqual(broken.maxConnections, DEFAULT_LIMITS.maxConnections);
+	// A window under one second used to floor to 0 ms, which counts no hits and so turns the limit off
+	for (const tiny of ['0.5', '5e-324', '0.999']) {
+		assert.strictEqual(limitsFromEnv({ARENA_CHALLENGE_WINDOW_SEC: tiny}).challengeWindowMs, DEFAULT_LIMITS.challengeWindowMs, tiny);
+	}
+	assert.strictEqual(limitsFromEnv({ARENA_CHALLENGE_WINDOW_SEC: '1'}).challengeWindowMs, 1000);
 
 	const off = createGuard({
 		ARENA_MAX_CONNECTIONS: '0',
