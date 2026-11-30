@@ -288,17 +288,17 @@ def _clone_move(m: MoveInfo) -> MoveInfo:
     return c
 
 
-def _clone_mon(p: PokemonState) -> PokemonState:
+def _clone_mon(p: PokemonState, share_moves: bool = False) -> PokemonState:
     c = _new(PokemonState)
     d = p.__dict__.copy()
     d["stats"] = p.stats.copy()
     d["boosts"] = p.boosts.copy()
-    d["moves"] = [_clone_move(m) for m in p.moves]
+    d["moves"] = p.moves[:] if share_moves else [_clone_move(m) for m in p.moves]
     c.__dict__ = d
     return c
 
 
-def clone_state(state: BattleState, opponent: bool = True) -> BattleState:
+def clone_state(state: BattleState, opponent: bool = True, share_moves: bool = False) -> BattleState:
     """A copy of ``state`` equal to ``copy.deepcopy(state)``, several times faster.
 
     The simulators copy the position once per simulated turn, and ``deepcopy``'s generic walk was most of a
@@ -308,7 +308,9 @@ def clone_state(state: BattleState, opponent: bool = True) -> BattleState:
     same object as its entry in ``opponent_revealed_team``.
 
     ``opponent=False`` leaves ``opponent_active`` and ``opponent_revealed_team`` as the very objects ``state`` holds
-    (the list itself is still a new one), for ``DeterministicEngine.step``, which replaces them straight away."""
+    (the list itself is still a new one), for ``DeterministicEngine.step``, which replaces them straight away.
+    ``share_moves=True`` gives each copied Pokémon a new list holding the same ``MoveInfo`` objects, for engines that
+    never change a move (the fast sim has no PP); the caller then must not edit a move of the copy."""
     memo: Dict[int, PokemonState] = {}
 
     def mon(p: Optional[PokemonState]) -> Optional[PokemonState]:
@@ -316,7 +318,7 @@ def clone_state(state: BattleState, opponent: bool = True) -> BattleState:
             return None
         c = memo.get(id(p))
         if c is None:
-            c = memo[id(p)] = _clone_mon(p)
+            c = memo[id(p)] = _clone_mon(p, share_moves)
         return c
 
     c = _new(BattleState)
