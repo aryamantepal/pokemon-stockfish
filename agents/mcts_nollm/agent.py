@@ -7,7 +7,8 @@ makes no model or network call. See ``search.py`` for the search. Settings come 
 
 A forced switch is SearchBot's: it values each switch-in by its best move next turn, with the hazard cost. Terastallization
 is what Arceus does (the legal Tera moves are ordinary actions of the search, with no extra cost).
-``MCTS_DECISION_LOG``, when set to a path, gets one JSON line per decision: its time and how many iterations the search ran and how long the slowest one took.
+``MCTS_RESAMPLE`` is ``decision`` (default: the opponent's hidden set is drawn once per decision) or ``iteration`` (a fresh draw each iteration; see ``search.py``).
+``MCTS_DECISION_LOG``, when set to a path, gets one JSON line per decision: its time and how many iterations the search ran and how long the slowest one took, and how many distinct replies the root held.
 """
 
 from __future__ import annotations
@@ -101,7 +102,8 @@ class MCTSNoLLM(BaseAgent):
         if self.decision_log:
             with open(self.decision_log, "a") as f:
                 f.write(json.dumps({"ms": round((time.monotonic() - started) * 1000, 1), "iterations": tree.iterations,
-                                    "slowest_iteration_ms": round(tree.slowest * 1000, 1)}) + "\n")
+                                    "slowest_iteration_ms": round(tree.slowest * 1000, 1),
+                                    "root_replies": len(tree.root.theirs)}) + "\n")
         return action
 
     def _release_tree(self) -> None:
