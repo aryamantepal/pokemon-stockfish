@@ -11,7 +11,7 @@ from agents.max_power.agent import MaxPowerBot
 from agents.pokechamp_nollm.agent import PokeChampNoLLM
 from agents.random.agent import RandomBot
 from agents.v0_heuristic.agent import HeuristicBot
-from agents.v1_search.agent import (EVAL_WEIGHTS, NOOP_SWITCH_MARGIN, SearchBot, TERA_COST_EARLY, TERA_COST_LATER,
+from agents.v1_search.agent import (EVAL_WEIGHTS, NOOP_SWITCH_MARGIN, SWEEP_HITS, SearchBot, TERA_COST_EARLY, TERA_COST_LATER,
                                     tera_cost)
 from pkmn_engine.action import Action
 from pkmn_engine.damage_calc import calculate_damage
@@ -153,62 +153,86 @@ def test_sweep_value_zero_gives_the_old_evaluation_and_a_raised_attack_is_priced
     assert old._sweep_value(state.active_pokemon, opp_view.team) == 0.0
 
 
-@settings(max_examples=40)
-@given(battle_states(hp_state="alive"), st.integers(1, 100))
-def test_evaluation_is_monotone_in_our_hp_when_boosts_are_not_extreme(state, drop):
-    """TESTED for every stat stage >= -3 and no raised opposing attack. (Below -3 the boost term scales with HP, and a raised
-    opposing attack adds a threshold term: see the two counterexamples below.)"""
-    mon = state.active_pokemon
-    mon.boosts.update({k: max(v, -3) for k, v in mon.boosts.items()})
+STRESS = ("none", "dropped_stats", "raised_attacks")
+
+
+@settings(max_examples=120)
+@given(battle_states(hp_state="alive", opp_hp_state="alive"), st.sampled_from([0, 1]), st.integers(0, 5), st.integers(1, 700), st.sampled_from(STRESS))
+def test_evaluation_is_monotone_in_every_pokemons_hp(state, side, index, drop, stress):
+    """TESTED (was two COUNTEREXAMPLES, fixed): more HP never scores lower for us, and more HP on the opponent's side never
+    scores higher, for any Pokémon on either side (active or bench), at any stat stage, with raised attacks on either side.
+    ``stress`` pushes every Pokémon to -6 in attack, defence, Sp. Atk, Sp. Def and speed, or to +2 in both attacks, which is where
+    the two counterexamples were."""
     bot = SearchBot(engine=DeterministicEngine(1))
     opp_view = bot._opponent_view(state)
-    for p in opp_view.team:
-        p.boosts.update({"atk": 0, "spa": 0})  # a raised opposing attack makes this non-monotone: see the second counterexample
-    hurt = copy.deepcopy(state)
-    hurt.active_pokemon.current_hp = max(1, mon.current_hp - drop)
-    hurt.team = [hurt.active_pokemon if p.species == mon.species else p for p in hurt.team]
-    assert bot.evaluate_state(state, opp_view) >= bot.evaluate_state(hurt, opp_view) - 1e-9
+    for p in state.team + opp_view.team:
+        if stress == "dropped_stats":
+            p.boosts.update({"atk": -6, "def": -6, "spa": -6, "spd": -6, "spe": -6})
+        elif stress == "raised_attacks":
+            p.boosts.update({"atk": 2, "spa": 2})
+    full, hurt = copy.deepcopy((state, opp_view)), copy.deepcopy((state, opp_view))
+    victim = hurt[side].team[index % len(hurt[side].team)]  # a state's active Pokémon is one of its team, so this lowers it too
+    victim.current_hp = max(1, victim.current_hp - drop)
+    before, after = bot.evaluate_state(*full), bot.evaluate_state(*hurt)
+    if side == 0:
+        assert before >= after - 1e-9  # we lost HP
+    else:
+        assert after >= before - 1e-9  # the opponent lost HP
 
 
-def test_counterexample_evaluation_prefers_less_hp_when_every_stat_is_at_minus_6():
-    """COUNTEREXAMPLE (found by the property above, pinned): BOOST_VALUE x doublings x hp_fraction is -1.2 x hp at -6
-    attack, defence, Sp. Def and speed, more than the +1 x hp_fraction the Pokémon is worth, so a Pokémon at full HP scores
-    below the same Pokémon at half HP. A drawback of the evaluation, not fixed here: changing it would change SearchBot's and
-    Arceus's play and needs an A/B run first."""
-    def mon(hp):
-        return PokemonState("a", ("normal",), hp, 100, stats={"atk": 100, "def": 100, "spa": 100, "spd": 100, "spe": 100},
-                            boosts={"atk": -6, "def": -6, "spa": -6, "spd": -6, "spe": -6, "accuracy": 0, "evasion": 0},
-                            moves=[MoveInfo("t", "t", "normal", 0, 1.0, "status")])
-    bot = SearchBot(engine=DeterministicEngine(1))
+def _minus_six_score(bot: SearchBot, hp: int) -> float:
+    me = PokemonState("a", ("normal",), hp, 100, stats={"atk": 100, "def": 100, "spa": 100, "spd": 100, "spe": 100},
+                      boosts={"atk": -6, "def": -6, "spa": -6, "spd": -6, "spe": -6, "accuracy": 0, "evasion": 0},
+                      moves=[MoveInfo("t", "t", "normal", 0, 1.0, "status")])
     foe = PokemonState("f", ("normal",), 100, 100)
-
-    def score(hp):
-        me = mon(hp)
-        return bot.evaluate_state(BattleState("b", 1, me, [me], foe, [foe], BattleField()),
-                                  BattleState("b", 1, foe, [foe], me, [me], BattleField()))
-
-    assert score(100) < score(50)
+    return bot.evaluate_state(BattleState("b", 1, me, [me], foe, [foe], BattleField()),
+                              BattleState("b", 1, foe, [foe], me, [me], BattleField()))
 
 
-# --- loader (#66) ------------------------------------------------------------------------------------
-
-
-
-def test_counterexample_evaluation_drops_when_our_hp_rises_across_a_sweep_threshold():
-    """COUNTEREXAMPLE (found by the property above, pinned): #158's sweep term charges a side for each of its Pokémon the
-    opponent's raised attack *newly* KOs in two hits or fewer. Where one extra HP moves a Pokémon from "dies in one hit
-    anyway" to "dies in two hits only because of the boost", the penalty (0.4) outweighs the HP gained, so more HP scores
-    lower. Not fixed here: it changes SearchBot's and Arceus's play and needs an A/B run first."""
-    bot = SearchBot(engine=DeterministicEngine(1))
+def _sweep_threshold_score(bot: SearchBot, hp: int) -> float:
     opp = PokemonState("opp", ("normal",), 300, 300, stats={"atk": 100, "def": 100, "spa": 100, "spd": 100, "spe": 100},
                        boosts={"atk": 2, "def": 0, "spa": 0, "spd": 0, "spe": 0, "accuracy": 0, "evasion": 0},
                        moves=[MoveInfo("hit", "hit", "normal", 80, 1.0, "physical")])
+    me = PokemonState("me", ("fighting",), hp, 300, stats={"atk": 100, "def": 100, "spa": 100, "spd": 100, "spe": 50},
+                      moves=[MoveInfo("poke", "poke", "fighting", 10, 1.0, "physical")])
+    return bot.evaluate_state(BattleState("b", 1, me, [me], opp, [opp], BattleField()),
+                              BattleState("b", 1, opp, [opp], me, [me], BattleField()))
 
-    def score(hp):
-        me = PokemonState("me", ("fighting",), hp, 300, stats={"atk": 100, "def": 100, "spa": 100, "spd": 100, "spe": 50},
-                          moves=[MoveInfo("poke", "poke", "fighting", 10, 1.0, "physical")])
-        return bot.evaluate_state(BattleState("b", 1, me, [me], opp, [opp], BattleField()),
-                                  BattleState("b", 1, opp, [opp], me, [me], BattleField()))
 
-    scores = [score(hp) for hp in range(1, 301)]
+def test_evaluation_does_not_fall_as_hp_rises_when_every_stat_is_at_minus_6():
+    """Was COUNTEREXAMPLE 1: BOOST_VALUE x doublings x HP fraction came to -1.2 x HP at -6 in four stats, more than the 1 x HP
+    fraction the Pokémon is worth, so full HP scored below half HP. The drop is now floored at BOOST_FLOOR (-1), so HP counts for
+    nothing at that point but never against."""
+    bot = SearchBot(engine=DeterministicEngine(1))
+    scores = [_minus_six_score(bot, hp) for hp in range(1, 101)]
+    assert all(b >= a - 1e-12 for a, b in zip(scores, scores[1:]))
+
+
+def test_evaluation_does_not_fall_as_hp_rises_across_a_sweep_threshold():
+    """Was COUNTEREXAMPLE 2: #158's sweep term counted a Pokémon only where the raised attack *newly* KOs it in two hits, so the
+    penalty (0.4) switched on as our HP rose past the point where it died in one hit anyway. It now counts every HP up to the
+    highest one the boost newly KOs."""
+    bot = SearchBot(engine=DeterministicEngine(1))
+    scores = [_sweep_threshold_score(bot, hp) for hp in range(1, 301)]
+    assert all(b >= a - 1e-12 for a, b in zip(scores, scores[1:]))
+    assert scores[0] < scores[-1]  # the sweeper is still priced: a threatened Pokémon scores below an untouched one (no extra credit for HP alone)
+
+
+def test_the_old_evaluation_flag_keeps_both_counterexamples():
+    """``monotone_eval=False`` is the evaluation as it was before the fix, for A/B runs. Remove it, and this test, with the flag."""
+    old = SearchBot(engine=DeterministicEngine(1), monotone_eval=False)
+    assert _minus_six_score(old, 100) < _minus_six_score(old, 50)
+    scores = [_sweep_threshold_score(old, hp) for hp in range(1, 301)]
     assert any(scores[i] < scores[i - 1] - 0.2 for i in range(1, 300))
+
+
+@settings(max_examples=150)
+@given(st.floats(0.05, 400), st.one_of(st.just(0.0), st.floats(0.01, 600)), st.integers(1, 700))
+def test_newly_ko_ceiling_is_the_highest_hp_the_raised_attack_newly_knocks_out(boosted, plain, cap):
+    """Differential: ``_newly_ko_ceiling`` equals the brute-force definition (the largest HP in 1..cap that ``boosted`` damage
+    KOs in SWEEP_HITS hits or fewer while ``plain`` damage needs more). ``tests/formal/test_z3_proofs.py`` proves the arithmetic."""
+    def hits(hp, damage):
+        return math.ceil(hp / damage) if damage > 0 else math.inf
+
+    newly = [hp for hp in range(1, cap + 1) if hits(hp, boosted) <= SWEEP_HITS and hits(hp, boosted) < hits(hp, plain)]
+    assert SearchBot._newly_ko_ceiling(boosted, plain, cap) == (newly[-1] if newly else 0)

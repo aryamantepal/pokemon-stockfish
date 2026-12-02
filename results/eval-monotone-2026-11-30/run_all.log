@@ -1,0 +1,6 @@
+/Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-adcac82573883eda7/results/eval-monotone-2026-11-30/run_pair.sh: line 25: 34953 Terminated: 15          ( while true; do
+    echo "$(date +%H:%M:%S) $(uptime | sed 's/.*load averages*: //')" >> "$out/load.log"; sleep 60;
+done )
+/Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-adcac82573883eda7/results/eval-monotone-2026-11-30/run_pair.sh: line 25: 80161 Terminated: 15          ( while true; do
+    echo "$(date +%H:%M:%S) $(uptime | sed 's/.*load averages*: //')" >> "$out/load.log"; sleep 60;
+done )

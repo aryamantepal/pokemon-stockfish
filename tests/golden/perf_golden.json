@@ -2581,7 +2581,7 @@
 ],
 [
 "Action(MOVE: swordsdance)",
-8.802928201302331
+8.810616880547613
 ],
 [
 "Action(MOVE: outrage)",
@@ -2753,7 +2753,7 @@
 ],
 [
 "Action(MOVE: swordsdance)",
-8.778206647889156
+8.806744383738213
 ],
 [
 "Action(MOVE: outrage)",
@@ -2883,7 +2883,7 @@
 ],
 [
 "Action(SWITCH: stantler)",
-3.175705239790844
+3.1507052397908435
 ],
 [
 "Action(SWITCH: archaludon)",
@@ -2961,35 +2961,35 @@
 [
 [
 "Action(MOVE: icebeam)",
-6.821599482152902
+6.778143599799961
 ],
 [
 "Action(MOVE: energyball)",
-6.821599482152902
+6.778143599799961
 ],
 [
 "Action(MOVE: hydropump)",
-7.698921578296893
+7.692414225355716
 ],
 [
 "Action(MOVE: tailglow)",
-7.121656197974593
+7.330970613881801
 ],
 [
 "Action(SWITCH: luxray)",
-5.934677839153389
+5.850082250918094
 ],
 [
 "Action(SWITCH: hippowdon)",
-6.813902415121234
+6.737431826885938
 ],
 [
 "Action(SWITCH: venusaur)",
-6.061657871890864
+5.97706228365557
 ],
 [
 "Action(SWITCH: volbeat)",
-5.844656711635888
+5.760061123400593
 ]
 ]
 ]
@@ -3161,19 +3161,19 @@
 [
 [
 "Action(MOVE: doubleedge)",
-6.728221106434894
+6.704823670537459
 ],
 [
 "Action(MOVE: knockoff)",
-6.750309147605
+6.685559627852026
 ],
 [
 "Action(MOVE: swordsdance)",
-6.58583047079734
+6.501758626704628
 ],
 [
 "Action(MOVE: earthquake)",
-6.756521930182275
+6.694006963214189
 ],
 [
 "Action(SWITCH: honchkrow)",
@@ -3412,7 +3412,7 @@
 ],
 [
 "Action(MOVE: bulkup)",
-8.592745858128772
+8.951473130856044
 ],
 [
 "Action(MOVE: earthquake)",
@@ -3684,8 +3684,8 @@
 {
 "agent": "mewtwo",
 "outcome": "win",
-"turns": 62,
-"protocol": "1ac6f6234e2723e3"
+"turns": 32,
+"protocol": "378278fa9e210a8f"
 },
 {
 "agent": "arceus",

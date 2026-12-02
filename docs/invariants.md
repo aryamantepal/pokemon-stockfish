@@ -52,14 +52,16 @@ CI time added by the default profile, measured on the same loaded machine: about
 | FIXED | `arena/cross_eval.py` `fit_ratings` | The Bradley-Terry fit raised "did not converge" on a plain two-agent record (21 wins, 27 losses). The Newton step tolerance (1e-8) was below what the objective can resolve in floating point, so the line search rejected every step. Tolerance is now 1e-6 and the line search ignores increases below float noise. | `tests/test_cross_eval_convergence.py`; fails on `4c27a4f` |
 | FIXED | `deploy/arena-guard.js` `readWindowMs` | `ARENA_CHALLENGE_WINDOW_SEC=0.5` (any value under a second) floored to a 0 ms window, which counts no hits, so the limit silently turned off. It now falls back to the default, as `0` already did. | `tests/arena_guard_check.js`; fails on `4c27a4f` |
 | FIXED | `arena/accounts.py` `load_accounts` | Python accepted any 64-character `tokenHash`; the JavaScript store (`parseStore`) requires 64 lowercase hex digits. A hand-edited row could stamp a league on results for a name the server did not treat as registered. Python now uses the same rule. | `tests/test_accounts_store_reader.py`; fails on `4c27a4f` |
-| COUNTEREXAMPLE (not fixed) | `SearchBot.evaluate_state` | At -6 in attack, defence, Sp. Def and speed, the boost term (-1.2 x HP fraction) outweighs the Pokémon's own HP value, so more HP scores lower. Rare in play. | `test_counterexample_evaluation_prefers_less_hp_when_every_stat_is_at_minus_6` |
-| COUNTEREXAMPLE (not fixed) | `SearchBot._sweep_value` (#158) | The "newly KO'd by the opponent's raised attack" threshold makes the score drop (by up to 0.4) when our HP rises across the point where the Pokémon would otherwise die in one hit anyway. More HP can score lower. | `test_counterexample_evaluation_drops_when_our_hp_rises_across_a_sweep_threshold` |
+| FIXED (A/B in `results/eval-monotone-2026-11-30/`) | `SearchBot.evaluate_state` | At -6 in attack, defence, Sp. Def and speed, the boost term (-1.2 x HP fraction) outweighed the Pokémon's own HP value, so more HP scored lower. The drop is now floored at `BOOST_FLOOR` = -1. | PROVED (Z3) `test_a_pokemons_evaluation_value_never_falls_as_its_hp_rises_once_drops_are_floored`; `test_evaluation_does_not_fall_as_hp_rises_when_every_stat_is_at_minus_6` |
+| FIXED (A/B in `results/eval-monotone-2026-11-30/`) | `SearchBot._sweep_value` (#158) | The "newly KO'd by the opponent's raised attack" threshold made the score drop (by up to 0.4) when our HP rose across the point where the Pokémon would otherwise die in one hit anyway. A target now counts at every HP up to the highest one the boost newly KOs. | PROVED (Z3) `test_the_sweep_threat_is_a_single_step_that_only_falls_as_the_targets_hp_rises`; TESTED `test_evaluation_does_not_fall_as_hp_rises_across_a_sweep_threshold`, `test_newly_ko_ceiling_is_the_highest_hp_the_raised_attack_newly_knocks_out` |
 | Not fixed, by design | `deploy/arena-guard.js` `limitsFromEnv` | A window of about 1e305 seconds overflows to infinity. Nobody sets that; the property is restricted to sane values. | |
 | Not fixed, by design | `agents/pokechamp/prompts.py` `parse_score` | A score written as `6.1e-05` is read as 6.1 and so as 6.1%. The prompt asks for 1-100. | |
 | Not fixed, by design | evaluation antisymmetry | `evaluate_state(a, b) == -evaluate_state(b, a)` is false: the opponent gets stand-in moves we do not, speed ties go against both, and the unseen-bench count uses our team size. Documented in the code. | |
 
-The two SearchBot counterexamples are **not** fixed here because a fix changes how SearchBot and Arceus play and would move
-their win rates; that needs an A/B run (`arena.ab`), which is paid or slow, and the maintainer's decision.
+The two SearchBot counterexamples were left pinned in the first pass because a fix changes how SearchBot and Arceus play. They are
+fixed behind `SearchBot(monotone_eval=True)`, with the old evaluation kept as `monotone_eval=False` for the A/B run
+(`results/eval-monotone-2026-11-30/README.md`). The old-behaviour tests (`test_the_old_evaluation_flag_keeps_both_counterexamples`)
+go when the flag goes.
 
 ## Bug inventory
 
@@ -132,7 +134,7 @@ Examples: Hypothesis default 60 / thorough 500 per test. "All" means every eleme
 | `agents/v0_heuristic` | Move score counts accuracy once | TESTED | | holds |
 | `agents/max_power` | Highest base power, then accuracy | TESTED | | holds |
 | `agents/v1_search` | `_pick` returns the best Tera-adjusted action; Tera cost is a step function | TESTED and PROVED (CrossHair, `tera_cost`) | | holds |
-| | Evaluation monotone in our HP for stages >= -3 and no raised opposing attack; a raised attack never lowers its own side | TESTED | 40 | holds; two COUNTEREXAMPLES outside the bounds (above) |
+| | Evaluation never falls as any Pokémon's HP on our side rises, and never rises as the opponent's does, at every stat stage and with raised attacks; a raised attack never lowers its own side | TESTED (every Pokémon, both sides, stressed at -6 and +2) and PROVED (Z3: the per-Pokémon value, and the sweep ceiling) | 120 / 500 | holds (the two earlier COUNTEREXAMPLES are fixed). Scope: a Pokémon that stays alive, HP >= 1 |
 | `agents/pokechamp_nollm` | Choice is legal on the fast sim | TESTED | 4 (slow) | holds |
 | `agents/pokechamp/prompts` | `parse_actions` returns distinct legal actions only; `parse_score` in [0, 1] | TESTED | | holds |
 | `arena/runner` TimedAgentWrapper | Forfeit exactly on K consecutive misses, a hit clears the run, counters match | MODEL-CHECKED | K in {1, 2, 3}; all traces of 5 events over 5 (8 in `thorough`) | holds |
