@@ -191,11 +191,3 @@ def test_minimax_depth_2_with_a_budget_still_finds_the_ko(monkeypatch):
     action = search.minimax(lethal_position(), 2, roles, engine, top_k=2, samples2=1)
     assert action == Action.create_move("shadowball")
     assert roles.budget.depth2_completed is True
-
-
-def test_ablation_proposer_is_asked_only_at_the_root():
-    from agents.pokechamp_ablation.agent import _root_only
-    calls = []
-    propose = _root_only(lambda s: calls.append(("llm", s)) or ["a"], lambda s: calls.append(("heuristic", s)) or ["b"])
-    assert propose(1) == ["a"] and propose(2) == ["b"] and propose(3) == ["b"]
-    assert [c[0] for c in calls] == ["llm", "heuristic", "heuristic"]

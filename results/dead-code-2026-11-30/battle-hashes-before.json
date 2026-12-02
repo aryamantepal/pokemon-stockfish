@@ -1,0 +1,127 @@
+{
+ "all": "37f65a89e72dba2f",
+ "fast": {
+  "max-power": [
+   {
+    "protocol": "0f124fa125446efb",
+    "turns": 7,
+    "winner": "HeuristicBot-v0"
+   },
+   {
+    "protocol": "14b3907da204f095",
+    "turns": 10,
+    "winner": "HeuristicBot-v0"
+   }
+  ],
+  "random": [
+   {
+    "protocol": "149c84c15e8c83a3",
+    "turns": 8,
+    "winner": "HeuristicBot-v0"
+   },
+   {
+    "protocol": "d859b0c1973b4b09",
+    "turns": 8,
+    "winner": "HeuristicBot-v0"
+   }
+  ],
+  "v0-heuristic": [
+   {
+    "protocol": "d11b259b722b4c1a",
+    "turns": 7,
+    "winner": "HeuristicBot-v0"
+   },
+   {
+    "protocol": "32d7de285f8b3945",
+    "turns": 8,
+    "winner": "HeuristicBot-v0"
+   }
+  ],
+  "v1-search": [
+   {
+    "protocol": "6abf655c39af00c1",
+    "turns": 8,
+    "winner": "SearchBot-v1"
+   },
+   {
+    "protocol": "d0355f36daf1de32",
+    "turns": 9,
+    "winner": "SearchBot-v1"
+   }
+  ]
+ },
+ "local": {
+  "max-power": [
+   {
+    "outcome": "loss",
+    "protocol": "b6980f559f2b82ff",
+    "turns": 14
+   },
+   {
+    "outcome": "loss",
+    "protocol": "a856787221b7b73e",
+    "turns": 14
+   }
+  ],
+  "pokechamp_nollm": [
+   {
+    "outcome": "win",
+    "protocol": "4f1c4df92a83451d",
+    "turns": 15
+   },
+   {
+    "outcome": "loss",
+    "protocol": "a16f43efa866433d",
+    "turns": 19
+   }
+  ],
+  "random": [
+   {
+    "outcome": "loss",
+    "protocol": "90dcd11605274af6",
+    "turns": 9
+   },
+   {
+    "outcome": "loss",
+    "protocol": "54f9624a66ea7ae8",
+    "turns": 28
+   }
+  ],
+  "v0-heuristic": [
+   {
+    "outcome": "win",
+    "protocol": "f15918bbc7f90238",
+    "turns": 14
+   },
+   {
+    "outcome": "win",
+    "protocol": "7150e11d947e2103",
+    "turns": 14
+   }
+  ],
+  "v1-search": [
+   {
+    "outcome": "win",
+    "protocol": "abe70a2346b9e49f",
+    "turns": 18
+   },
+   {
+    "outcome": "win",
+    "protocol": "a137365736078c79",
+    "turns": 22
+   }
+  ],
+  "v2-pokechamp": [
+   {
+    "outcome": "loss",
+    "protocol": "64feaeff691b89b8",
+    "turns": 22
+   },
+   {
+    "outcome": "loss",
+    "protocol": "e9074c6ae19dc7ae",
+    "turns": 27
+   }
+  ]
+ }
+}

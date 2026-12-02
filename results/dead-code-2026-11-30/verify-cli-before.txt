@@ -1,0 +1,38 @@
+ok   serve Magikarp       -> RandomBot, gen9randombattle, 0.5 s, trainers=True
+ok   serve Magikarp2      -> RandomBot, gen9randombattle, 0.5 s, trainers=True
+ok   serve Rampardos      -> MaxPowerBot, gen9randombattle, 0.5 s, trainers=True
+ok   serve Rampardos2     -> MaxPowerBot, gen9randombattle, 0.5 s, trainers=True
+ok   serve Alakazam       -> HeuristicBot, gen9randombattle, 0.5 s, trainers=True
+ok   serve Alakazam2      -> HeuristicBot, gen9randombattle, 0.5 s, trainers=True
+ok   serve Mewtwo         -> SearchBot, gen9randombattle, 0.5 s, trainers=True
+ok   serve Mewtwo2        -> SearchBot, gen9randombattle, 0.5 s, trainers=True
+ok   serve Arceus         -> Arceus, gen9randombattle, 10.0 s, trainers=True
+ok   serve Arceus2        -> Arceus, gen9randombattle, 10.0 s, trainers=True
+ok   serve MagikarpLong   -> RandomBot, gen9randombattlelongtimer, 0.5 s, trainers=False
+ok   serve MagikarpLong2  -> RandomBot, gen9randombattlelongtimer, 0.5 s, trainers=False
+ok   serve RampardosLong  -> MaxPowerBot, gen9randombattlelongtimer, 0.5 s, trainers=False
+ok   serve RampardosLong2 -> MaxPowerBot, gen9randombattlelongtimer, 0.5 s, trainers=False
+ok   serve AlakazamLong   -> HeuristicBot, gen9randombattlelongtimer, 0.5 s, trainers=False
+ok   serve AlakazamLong2  -> HeuristicBot, gen9randombattlelongtimer, 0.5 s, trainers=False
+ok   serve MewtwoLong     -> SearchBot, gen9randombattlelongtimer, 0.5 s, trainers=False
+ok   serve MewtwoLong2    -> SearchBot, gen9randombattlelongtimer, 0.5 s, trainers=False
+ok   serve ArceusLong     -> Arceus, gen9randombattlelongtimer, 10.0 s, trainers=False
+ok   serve ArceusLong2    -> Arceus, gen9randombattlelongtimer, 10.0 s, trainers=False
+ok   arena.run --challenger random (exit 0)
+ok   arena.run --challenger max-power (exit 0)
+ok   arena.run --challenger v0-heuristic (exit 0)
+ok   arena.run --challenger v1-search (exit 0)
+ok   arena.run --challenger v2-pokechamp (exit 0)
+ok   arena.run --challenger v2-pokechamp-cpu (exit 0)
+ok   arena.run --challenger agents/pokechamp_nollm/agent.py (exit 0)
+ok   arena.run --challenger agents/mcts_nollm/agent.py (exit 0)
+ok   python -m arena.run --help
+ok   python -m arena.round_robin --help
+ok   python -m arena.serve --help
+ok   python -m arena.cross_eval --help
+ok   python -m arena.ab --help
+ok   python -m arena.remote --help
+ok   python -m arena.fidelity --help
+ok   examples/challenge_bot.py imports
+0 failed
+

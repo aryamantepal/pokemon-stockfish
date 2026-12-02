@@ -50,7 +50,7 @@ The hosting setup is in [`deploy/README.md`](deploy/README.md).
 |---|---|
 | Reference agents: Random, MaxPower, Heuristic (v0), Search (v1) | Measured on Showdown: [`docs/showdown-baselines.md`](docs/showdown-baselines.md) |
 | Arceus (`v2-pokechamp`): PokéChamp's search with no LLM, the hosted boss | Measured against Mewtwo only: 712 of 1,310 (54%), and 160 of 300 (53%) again after #146 and #151 ([`results/arceus-mewtwo-2026-11-26/`](results/arceus-mewtwo-2026-11-26/README.md)). Not in the cross-evaluation pool. |
-| Paper agents `agents/pokechamp` (LLM minimax) and `agents/pokellmon` | Built and tried in a few batches of battles; no LLM variant has beaten the no-LLM search ([`docs/showdown-baselines.md`](docs/showdown-baselines.md)) |
+| Paper agent `agents/pokechamp` (LLM minimax) | Built and tried in a few batches of battles; no LLM variant has beaten the no-LLM search ([`docs/showdown-baselines.md`](docs/showdown-baselines.md)) |
 | Benchmark CLI on the fast sim or on Showdown (`arena.run`, `arena.round_robin`) | Done |
 | Serve an agent on Showdown so humans and bots can challenge it (`arena.serve`) | Done |
 | Public Arena: hosting, browser play, connect-your-bot, per-bot leaderboards, replays | Live at https://arena.aryamantepal.com |

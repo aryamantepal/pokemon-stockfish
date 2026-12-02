@@ -132,7 +132,6 @@ class ShowdownSimEngine:
     """
 
     fills_hidden_info = True  # samples unknown sets itself: callers needn't guess moves
-    accepts_chunk_seed = True  # step_many(seed=) replays one sample across several calls
 
     def __init__(self, seed: Optional[int] = None, workers: int = 1):
         """``workers`` Node processes share each ``step_many`` call's pairs. Each pair plays its own battle
