@@ -13,6 +13,7 @@ from agents.mcts_nollm.agent import MCTSNoLLM
 from arena.runner import load_agent_from_path
 from pkmn_engine.action import Action
 from pkmn_engine.deterministic import DeterministicEngine
+from pkmn_engine.showdown_sim import SampledSet
 from pkmn_engine.state import BattleField, BattleState
 from tests.test_pokechamp import lethal_position, mon, move
 
@@ -244,3 +245,139 @@ def test_loads_from_path():
     bot = load_agent_from_path("agents/mcts_nollm/agent.py")
     assert type(bot).__name__ == "MCTSNoLLM"
     assert bot._engine is None  # loading must not start Node
+
+
+# --- MCTS_RESAMPLE=iteration ---
+
+HIDDEN_POOL = ("flamethrower", "icebeam", "thunderbolt", "earthquake", "surf", "focusblast")
+
+
+class SamplingEngine(DeterministicEngine):
+    """The fast sim, plus ``sample_sets``: each Pokémon gets two moves it doesn't list, drawn from a pool the way Showdown's sets are."""
+
+    def __init__(self, seed=42):
+        super().__init__(seed=seed)
+        self.draws = 0
+
+    def sample_sets(self, mons):
+        self.draws += 1
+        return [SampledSet([move(m, "normal", 60) for m in self.rng.sample(HIDDEN_POOL, 2)], "") for _ in mons]
+
+
+def resample_search(seed=0, iterations=300, mode="iteration", state=None, engine=None):
+    engine = engine or SamplingEngine()
+    return search.mcts(state or lethal_position(), engine, search.Settings(resample=mode), seed=seed, max_iterations=iterations)
+
+
+def test_resample_returns_a_legal_action():
+    state = lethal_position()
+    action, tree = resample_search(state=state)
+    assert action in state.get_legal_actions()
+    assert tree.resample
+
+
+def test_resample_still_finds_the_ko():
+    action, _ = resample_search()
+    assert action == Action.create_move("shadowball")
+
+
+def test_resample_draws_a_set_every_iteration_and_decision_mode_draws_one():
+    engine = SamplingEngine()
+    resample_search(iterations=50, engine=engine)
+    assert engine.draws == 51  # the root's own draw, then one per iteration
+    engine = SamplingEngine()
+    _, tree = resample_search(iterations=50, mode="decision", engine=engine)
+    assert engine.draws == 1 and not tree.resample
+
+
+def test_different_seeds_give_different_draws_and_each_iteration_a_new_one():
+    class Recording(SamplingEngine):
+        def sample_sets(self, mons):
+            drawn = super().sample_sets(mons)
+            self.log.append(tuple(sorted(m.id for m in drawn[0].moves)))
+            return drawn
+
+    def draws(seed):
+        engine = Recording()
+        engine.log = []
+        resample_search(seed=seed, iterations=40, engine=engine)
+        return engine.log
+
+    one, two = draws(1), draws(2)
+    assert one != two
+    assert len(set(one)) > 3  # 15 pairs are possible; the draws are not one repeated set
+
+
+def test_replies_seen_in_later_draws_join_the_root():
+    _, tree = resample_search(iterations=200)
+    seen = {a.choice for a in tree.root.theirs}
+    assert "psychic" in seen  # revealed
+    assert len(seen & set(HIDDEN_POOL)) > 2  # one draw holds only two of them
+    assert len(tree.root.their_n) == len(tree.root.their_sum) == len(tree.root.their_avail) == len(tree.root.theirs)
+
+
+def test_availability_counts():
+    _, tree = resample_search(iterations=300)
+    root = tree.root
+    revealed = root.their_index[Action.create_move("psychic")]
+    assert root.their_avail[revealed] == tree.iterations  # legal in every draw
+    for k, action in enumerate(root.theirs):
+        assert root.their_n[k] <= root.their_avail[k] <= tree.iterations  # a reply is picked only where it was legal
+        if action.choice in HIDDEN_POOL:
+            assert root.their_avail[k] < tree.iterations  # held by some draws only
+    # every iteration finds exactly 3 legal replies: psychic and two drawn moves
+    assert sum(root.their_avail) == 3 * tree.iterations
+    assert root.visits == sum(root.our_n) == sum(root.their_n) == tree.iterations
+
+
+def test_a_reply_is_never_picked_when_the_draw_lacks_it():
+    class Strict(SamplingEngine):
+        def step(self, state1, state2, a1, a2):
+            assert any(m.id == a2.choice for m in state2.active_pokemon.moves), f"{a2} is not legal in this draw"
+            return super().step(state1, state2, a1, a2)
+
+    resample_search(iterations=200, engine=Strict())
+
+
+def test_resample_without_sample_sets_keeps_one_draw():
+    _, tree = resample_search(engine=DeterministicEngine(seed=42))
+    assert not tree.resample
+    assert all(n == 0 for n in tree.root.their_avail)
+
+
+def test_resample_is_off_for_a_forced_switch_at_the_root():
+    fainted = mon("Pikachu", ("electric",), hp=0)
+    bench = mon("Bulbasaur", ("grass",), moves=[move("gigadrain", "grass", 75)])
+    opp = mon("Squirtle", ("water",), moves=[move("surf", "water", 90)])
+    state = BattleState("b1", 3, fainted, [fainted, bench], opp, [opp], BattleField(), force_switch=True)
+    assert not search.MCTS(state, SamplingEngine(), search.Settings(resample="iteration")).resample
+
+
+def test_resample_respects_the_budget_and_never_calls_an_llm(monkeypatch):
+    def boom(*args, **kwargs):
+        raise AssertionError("an LLM or network call was made")
+
+    monkeypatch.setattr(arena.llm.LLMClient, "__init__", boom)
+    monkeypatch.setattr(arena.llm.LLMClient, "chat", boom)
+    monkeypatch.setattr(urllib.request, "urlopen", boom)
+    bot = agent(budget_ms=150, resample="iteration")
+    bot._engine = SamplingEngine()
+    started = time.monotonic()
+    state = lethal_position()
+    assert bot.choose_action(state) in state.get_legal_actions()
+    assert 0.1 < time.monotonic() - started < 0.6
+
+
+def test_resample_is_deterministic_for_a_fixed_seed():
+    a, b = resample_search(seed=5)[1], resample_search(seed=5)[1]
+    assert a.root.our_n == b.root.our_n and a.root.their_avail == b.root.their_avail
+
+
+def test_resample_setting_comes_from_the_environment(monkeypatch):
+    monkeypatch.delenv("MCTS_RESAMPLE", raising=False)
+    assert search.Settings.from_env().resample == "decision"
+    monkeypatch.setenv("MCTS_RESAMPLE", "Iteration")
+    assert search.Settings.from_env().resample == "iteration"
+    monkeypatch.setenv("MCTS_RESAMPLE", "sometimes")
+    with pytest.raises(ValueError):
+        search.Settings.from_env()
