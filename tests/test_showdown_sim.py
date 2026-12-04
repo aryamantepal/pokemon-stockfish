@@ -406,6 +406,71 @@ def test_a_sampled_item_is_not_evidence(engine):
     assert stats["draws"] == 1 and stats.get("relaxed1", 0) == 0, stats
 
 
+@pytest.mark.parametrize("species, tera, ability, share", [
+    # Hitmonlee: Fast Attacker (Reckless) has 1 Tera type, Setup Sweeper (Unburden) 3, both with Fighting: 1 / (1 + 1/3)
+    ("hitmonlee", "fighting", "reckless", 0.75),
+    # Trevenant: Wallbreaker (Natural Cure) has 1, Bulky Support (Harvest) 4, both with Fighting: 1 / (1 + 1/4)
+    ("trevenant", "fighting", "naturalcure", 0.8),
+])
+def test_a_revealed_tera_type_weights_each_role_by_one_over_its_tera_types(species, tera, ability, share):
+    # Showdown picks a role uniformly, then a Tera type uniformly within it. Each role's ability names it
+    n = 2000
+    with ShowdownSimEngine(seed=11) as engine:
+        drawn = engine.sample_sets([_revealed(species, [], tera=tera) for _ in range(n)])
+    got = sum(d.ability == ability for d in drawn) / n
+    assert abs(got - share) < 0.04, got  # about 4 standard errors; uniform over the roles would give 0.5
+
+
+def test_a_sampled_set_has_an_ability_and_tera_type_its_role_allows(engine):
+    # Heracross's two roles share no ability, Tera type or exclusive move, so a mixed set would show
+    setup, fast = ("guts", {"normal"}, SETUP_ONLY), ("moxie", {"bug", "fighting", "rock"}, FAST_ONLY)
+    for _ in range(30):
+        [drawn] = engine.sample_sets([_revealed("heracross", ["closecombat"])])
+        ability, teras, moves = setup if drawn.ability == "guts" else fast
+        assert drawn.ability == ability and drawn.tera_type in teras, drawn
+        assert not {m.id for m in drawn.moves} & (setup[2] | fast[2]) - moves, drawn
+
+
+def test_with_the_sampled_set_written_in_every_step_plays_the_same_tera_type_and_draws_nothing():
+    # Persian's only role with Switcheroo is Tera Ghost or Normal. After it terastallizes, a Normal move hits it
+    # or not, which shows the Tera type each step played
+    snorlax = mon("snorlax", ["doubleedge", "curse", "rest", "sleeptalk"], ability="thickfat", tera_type="normal")
+    pair = [(Action.create_move("doubleedge"), Action.create_move("switcheroo", terastallize=True))]
+    with ShowdownSimEngine(seed=5) as engine:
+        def hits(persian):
+            s1, s2 = views([snorlax], [persian])
+            s2.can_terastallize = True
+            engine.sampler_stats(reset=True)
+            hit = [engine.step_many(s1, s2, pair, seed=k)[0].state2.active_pokemon.current_hp < 240 for k in range(12)]
+            return hit, engine.sampler_stats()["step"].get("draws", 0)
+
+        persian = _revealed("persian", ["switcheroo"])
+        [drawn] = engine.sample_sets([persian])
+        persian.moves += drawn.moves
+        persian.item, persian.item_sampled = drawn.item, True
+        hit, draws = hits(persian)
+        assert set(hit) == {True, False} and draws == 12  # as before: each step drew its own ability and Tera type
+        persian.ability, persian.ability_sampled = drawn.ability, True
+        persian.tera_type, persian.tera_sampled = drawn.tera_type, True
+        hit, draws = hits(persian)
+        assert drawn.ability == "limber" and drawn.tera_type in ("ghost", "normal")
+        assert set(hit) == {drawn.tera_type != "ghost"} and draws == 0
+
+
+def test_a_sampled_ability_or_tera_type_is_not_evidence(engine):
+    # No Tyranitar role has Levitate or Tera Fairy. As guesses they must not narrow the draw or count as a mismatch
+    m = _revealed("tyranitar", ["stoneedge", "earthquake", "knockoff"])
+    m.ability, m.ability_sampled = "levitate", True
+    m.tera_type, m.tera_sampled = "fairy", True
+    ours = mon("garchomp", ["swordsdance", "earthquake", "outrage", "spikes"], ability="roughskin", tera_type="ground")
+    s1, s2 = views([ours], [m])
+    engine.sampler_stats(reset=True)
+    r = engine.step(s1, s2, Action.create_move("swordsdance"), Action.create_move("stoneedge"))
+    assert r.defaulted == (False, False)
+    stats = engine.sampler_stats(reset=True)["step"]
+    assert stats["draws"] == 1 and stats.get("matched") == 1, stats
+
+
 def test_a_hopeless_constraint_draws_the_same_set_every_time_for_one_seed():
     """No per-process memory of failed draws: one request always gives the same sets, in any process."""
     from pkmn_engine.state import BattleField, BattleState

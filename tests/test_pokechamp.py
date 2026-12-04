@@ -365,11 +365,46 @@ def test_on_showdown_the_opponent_view_offers_sampled_moves_it_can_play():
     assert len(tyranitar.moves) == 4 and all(m.sampled for m in tyranitar.moves)
     assert len(volcarona.moves) == 4 and all(m.sampled for m in volcarona.moves)
     assert tyranitar.item_sampled and tyranitar.item not in ("", "unknown_item")
+    # the rest of the set too, so every step of the decision plays this one set (Tyranitar's roles: Sand Stream, Tera Ghost or Rock)
+    assert (tyranitar.ability, tyranitar.ability_sampled) == ("sandstream", True)
+    assert tyranitar.tera_type in ("ghost", "rock") and tyranitar.tera_sampled
+    assert volcarona.ability_sampled and volcarona.tera_sampled and volcarona.ability and volcarona.tera_type
+    assert not state.opponent_revealed_team[0].ability_sampled and state.opponent_revealed_team[0].ability is None  # the view is a copy
     choices = {a.choice for a in opp.get_legal_actions()}
     assert choices == {m.id for m in tyranitar.moves} | {"volcarona"}
     text = prompts.predict_prompt(opp)[1]["content"]
     assert set(sampled_names(text)) == {m.id for m in tyranitar.moves}
-    assert "(a guess)" in text
+    assert f"item {tyranitar.item} (a guess)" in text and "ability sandstream (a guess)" in text
+
+
+@needs_showdown
+def test_protect_streaks_survive_the_sampled_opponent_view():
+    """Both actives used Protect last turn. With a whole sampled set written into the opponent view, step draws nothing,
+    and each side's second Protect in a row still works about 1 time in 3, not every time."""
+    def status(id):
+        return MoveInfo(id, id, "normal", 0, 1.0, "status", priority=4 if id == "protect" else 0)
+    tail = PokemonState("screamtail", ("fairy", "psychic"), 200, 200, stats=dict(STATS), level=80, ability="protosynthesis",
+                        item="leftovers", tera_type="fairy", protect_counter=1, active_turns=3,
+                        moves=[status("protect"), MoveInfo("playrough", "Play Rough", "fairy", 90, 0.9, "physical"),
+                               status("wish"), status("encore")])
+    vaporeon = PokemonState("vaporeon", ("water",), 200, 200, stats=dict(STATS), level=80, item="unknown_item",
+                            protect_counter=1, active_turns=3, moves=[status("protect")])
+    state = BattleState("b107", 5, tail, [tail], vaporeon, [vaporeon], BattleField())
+    with ShowdownSimEngine(seed=7) as engine:
+        opp = search.opponent_view(state, engine)
+        theirs = opp.active_pokemon
+        assert theirs.ability_sampled and theirs.tera_sampled and len(theirs.moves) == 4
+        assert (theirs.protect_counter, theirs.active_turns) == (1, 3) and opp.opponent_active is tail
+        attack = next(m.id for m in theirs.moves if m.base_power > 0)
+        engine.sampler_stats(reset=True)
+        ours = [engine.step(state, opp, Action.create_move("protect"), Action.create_move(attack)).state1.active_pokemon
+                for _ in range(90)]
+        their = [engine.step(state, opp, Action.create_move("playrough"), Action.create_move("protect")).state2.active_pokemon
+                 for _ in range(90)]
+        assert engine.sampler_stats()["step"].get("draws", 0) == 0  # both sets were played as written
+    for after in (ours, their):
+        assert {p.protect_counter for p in after} == {0, 2}  # 2 when the Protect worked, 0 when it failed
+        assert 15 <= sum(p.protect_counter == 2 for p in after) <= 45  # about 1 in 3; a lost streak would make it 90
 
 
 @needs_showdown
