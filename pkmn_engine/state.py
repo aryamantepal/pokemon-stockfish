@@ -46,6 +46,8 @@ class PokemonState:
     # turn after it came in). Fake Out and First Impression only work while this is 1. 0 means unknown.
     active_turns: int = 0
     protect_counter: int = 0  # Protect-like moves it has used in a row that worked
+    ability_sampled: bool = False  # ``ability`` is a guess from a sampled random-battle set, not revealed
+    tera_sampled: bool = False  # ``tera_type`` is a guess from a sampled random-battle set, not revealed
 
     @property
     def is_fainted(self) -> bool:

@@ -6,7 +6,7 @@
 // Reads one JSON request per line on stdin and writes one JSON reply per line:
 //   {seed, field, sides: [side, side], pairs: [[choice1, choice2], ...]}
 //   -> {results: [result, ...]}   (one per pair, each played from a fresh Battle)
-//   {seed, sample: [mon, ...]} -> {sets: [{moves, item}, ...]}   (one sampled set per mon: the moves it doesn't list, and its item)
+//   {seed, sample: [mon, ...]} -> {sets: [{moves, item, ability, teraType}, ...]}   (one sampled set per mon: the moves it doesn't list, and the rest of the set)
 //   {counters: true, reset?: bool} -> {counters: {sample: {...}, step: {...}}}   (how the sampled sets matched what was revealed)
 // A side is {team: [mon, ...], active, canTera, forceSwitch, conditions}; see showdown_sim.py.
 const path = require('path');
@@ -104,14 +104,16 @@ function consistentSet(species, known, ability, tera, item, path) {
 // A full set for one of our mons: what the observation knows, the rest drawn from gen9 random-battle
 // sets that agree with it (see consistentSet). A move id Showdown doesn't know (such as SearchBot's
 // `guessrock`) gets no slot: Showdown would otherwise accept it as a choice and play a move that does nothing.
-// A sampled item (mon.itemSampled) was drawn by an earlier request: it is kept, but is no evidence.
+// A sampled item, ability or Tera type (mon.itemSampled, abilitySampled, teraSampled) was drawn by an
+// earlier request: it is kept, but is no evidence.
 function completeSet(mon, path = 'step') {
 	const known = mon.moves.map(m => m.id).filter(id => generator.dex.moves.get(id).exists);
 	const item = typeof mon.item === 'string' && mon.item && !mon.itemSampled ? toID(mon.item) : null;
+	const ability = mon.ability && !mon.abilitySampled ? toID(mon.ability) : null;
+	const tera = mon.teraType && !mon.teraSampled ? toID(mon.teraType) : null;
 	let best = null;
 	if (known.length < 4 || !mon.ability || mon.item === null || !mon.teraType) {
-		const {set, how} = consistentSet(mon.species, known, mon.ability ? toID(mon.ability) : null,
-			mon.teraType ? toID(mon.teraType) : null, item, path);
+		const {set, how} = consistentSet(mon.species, known, ability, tera, item, path);
 		best = set;
 		counters[path].draws++;
 		counters[path][how] = (counters[path][how] || 0) + 1;
@@ -284,7 +286,8 @@ readline.createInterface({input: process.stdin}).on('line', line => {
 		} else if (req.sample) {
 			reply = {sets: req.sample.map(mon => {
 				const known = mon.moves.map(m => m.id), set = completeSet(mon, 'sample');
-				return {moves: set.moves.filter(id => !known.includes(id)).map(moveData), item: toID(set.item)};
+				return {moves: set.moves.filter(id => !known.includes(id)).map(moveData), item: toID(set.item),
+					ability: toID(set.ability), teraType: toID(set.teraType)};
 			})};
 		} else {
 			const sets = req.sides.map(side => side.team.map(mon => completeSet(mon))); // shared by every pair

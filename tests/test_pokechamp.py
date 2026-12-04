@@ -365,11 +365,16 @@ def test_on_showdown_the_opponent_view_offers_sampled_moves_it_can_play():
     assert len(tyranitar.moves) == 4 and all(m.sampled for m in tyranitar.moves)
     assert len(volcarona.moves) == 4 and all(m.sampled for m in volcarona.moves)
     assert tyranitar.item_sampled and tyranitar.item not in ("", "unknown_item")
+    # the rest of the set too, so every step of the decision plays this one set (Tyranitar's roles: Sand Stream, Tera Ghost or Rock)
+    assert (tyranitar.ability, tyranitar.ability_sampled) == ("sandstream", True)
+    assert tyranitar.tera_type in ("ghost", "rock") and tyranitar.tera_sampled
+    assert volcarona.ability_sampled and volcarona.tera_sampled and volcarona.ability and volcarona.tera_type
+    assert not state.opponent_revealed_team[0].ability_sampled and state.opponent_revealed_team[0].ability is None  # the view is a copy
     choices = {a.choice for a in opp.get_legal_actions()}
     assert choices == {m.id for m in tyranitar.moves} | {"volcarona"}
     text = prompts.predict_prompt(opp)[1]["content"]
     assert set(sampled_names(text)) == {m.id for m in tyranitar.moves}
-    assert "(a guess)" in text
+    assert f"item {tyranitar.item} (a guess)" in text and "ability sandstream (a guess)" in text
 
 
 @needs_showdown

@@ -39,7 +39,7 @@ def _describe_move(m: MoveInfo) -> str:
 def _describe_mon(p: PokemonState) -> str:
     text = f"{p.species} ({'/'.join(p.types)}) {p.current_hp}/{p.max_hp} HP, Spe {p.stats['spe']}"
     if p.terastallized and p.tera_type:
-        text += f", Tera {p.tera_type}"
+        text += f", Tera {p.tera_type}" + (" (a guess)" if p.tera_sampled else "")
     if p.status:
         text += f", {p.status}"
     boosts = [f"{stat} {n:+d}" for stat, n in p.boosts.items() if n]
@@ -48,7 +48,7 @@ def _describe_mon(p: PokemonState) -> str:
     if p.item:
         text += f", item {p.item}" + (" (a guess)" if p.item_sampled else "")
     if p.ability:
-        text += f", ability {p.ability}"
+        text += f", ability {p.ability}" + (" (a guess)" if p.ability_sampled else "")
     return text
 
 

@@ -163,9 +163,9 @@ def opponent_view(state: BattleState, engine: Optional[Engine] = None) -> Battle
 
     The filler has to be something ``engine`` can play. Showdown's simulator rejects SearchBot's
     ``guessTYPE`` stand-ins, so on an engine with ``sample_sets`` each revealed opponent gets the
-    rest of one sampled random-battle set: real moves marked ``sampled``, and the set's item if
-    its own is unknown, so every step plays the same set. Otherwise, as on the fast sim, it gets
-    the guessed STAB attacks."""
+    rest of one sampled random-battle set: real moves marked ``sampled``, and the set's item,
+    ability and Tera type where its own are unknown (marked ``*_sampled``), so every step plays
+    the same set. Otherwise, as on the fast sim, it gets the guessed STAB attacks."""
     sample = getattr(engine, "sample_sets", None)
     if sample is None:
         return SearchBot()._opponent_view(state)
@@ -174,6 +174,10 @@ def opponent_view(state: BattleState, engine: Optional[Engine] = None) -> Battle
         mon.moves.extend(drawn.moves)
         if mon.item == "unknown_item":
             mon.item, mon.item_sampled = drawn.item, True
+        if not mon.ability and drawn.ability:
+            mon.ability, mon.ability_sampled = drawn.ability, True
+        if not mon.tera_type and drawn.tera_type:
+            mon.tera_type, mon.tera_sampled = drawn.tera_type, True
     return opp
 
 

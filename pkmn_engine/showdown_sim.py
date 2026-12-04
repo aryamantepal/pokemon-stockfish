@@ -11,8 +11,8 @@ using the checkout from ``scripts/setup_showdown.sh``. Each step builds a fresh
   weather, terrain and side conditions (all read from ``s1``).
 - What it doesn't know (an opponent's item ``"unknown_item"``, a missing ability or Tera
   type, unrevealed moves) is filled from a seeded gen9 random-battle set for the species that
-  agrees with what is known: it holds every known move, has the known ability and Tera type and,
-  for an item that was revealed (not one a ``sample_sets`` draw picked), the known item. Only the
+  agrees with what is known: it holds every known move and the known item, ability and Tera type.
+  An item, ability or Tera type that a ``sample_sets`` draw picked is kept but is no evidence. Only the
   roles of Showdown's random-battle table that fit are drawn from. When no draw fits (Showdown's
   table lacks the move, ability or item, as after Trick or Mimic), the item is dropped as evidence
   first, then the ability, then the Tera type, and the known values stay in the set as revealed.
@@ -67,6 +67,8 @@ class ShowdownStepResult(StepResult):
 class SampledSet:
     moves: List[MoveInfo]  # the moves the Pokémon's view doesn't list
     item: str  # "" for none
+    ability: Optional[str] = None  # an id, as views hold it
+    tera_type: Optional[str] = None  # lowercase, as views hold it
 
 
 def _mon(mon: PokemonState) -> Dict[str, Any]:
@@ -87,6 +89,8 @@ def _mon(mon: PokemonState) -> Dict[str, Any]:
         "ability": mon.ability,
         "item": None if mon.item == "unknown_item" else mon.item or "",  # None means sample one
         "itemSampled": mon.item_sampled,  # an item an earlier draw picked: kept, but no evidence about the set
+        "abilitySampled": mon.ability_sampled,  # the same for the ability and Tera type
+        "teraSampled": mon.tera_sampled,
     }
 
 
@@ -200,9 +204,9 @@ class ShowdownSimEngine:
     def sample_sets(self, mons: Sequence[PokemonState]) -> List[SampledSet]:
         """For each Pokémon, one gen9 random-battle set sampled the way ``step`` samples one
         (one that agrees with the listed moves, ability, Tera type and revealed item). ``moves`` are the ones it doesn't list, with
-        ``sampled=True`` and full PP. Write them and the item into a view and ``step`` plays this
-        set: its move choices are exactly these moves, and an item such as Assault Vest, which
-        forbids status moves, can't change between steps."""
+        ``sampled=True`` and full PP. Write them, the item, ability and Tera type into a view (with
+        ``item_sampled``, ``ability_sampled``, ``tera_sampled``) and ``step`` plays this set: its move
+        choices are exactly these moves, and the item, ability and Tera type can't change between steps."""
         reply = self._send({"seed": self.rng.getrandbits(31), "sample": [_mon(m) for m in mons]})
         if len(reply.get("sets", ())) != len(mons):
             raise RuntimeError("the Showdown sim returned the wrong number of sampled sets")
@@ -210,7 +214,7 @@ class ShowdownSimEngine:
             id=m["id"], name=m["name"], type=m["type"], base_power=m["basePower"], accuracy=m["accuracy"],
             category=m["category"], current_pp=m["pp"], max_pp=m["pp"], priority=m["priority"],
             status=m["status"], status_chance=m["statusChance"], sampled=True,
-        ) for m in s["moves"]], s["item"]) for s in reply["sets"]]
+        ) for m in s["moves"]], s["item"], s["ability"] or None, s["teraType"] or None) for s in reply["sets"]]
 
     def sampler_stats(self, reset: bool = False) -> Dict[str, Dict[str, int]]:
         """How the sets drawn so far fit what was revealed, per request kind (``sample``: ``sample_sets``;
