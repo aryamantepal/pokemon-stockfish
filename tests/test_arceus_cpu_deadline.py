@@ -203,6 +203,8 @@ def test_a_simulator_process_that_stops_answering_reads_as_stalled_and_kill_ends
         engine.kill()
     asker.join(WAIT_S)
     assert not asker.is_alive() and errors == ["the Showdown sim process exited"]
+    with pytest.raises(RuntimeError, match="^the Showdown sim process exited$"):
+        engine.sample_sets([])  # a call that reaches the pipes after kill closed them: the same error
     assert not engine.stalled(0)
     engine.close()  # returns at once: the processes are gone
 

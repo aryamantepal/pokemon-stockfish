@@ -45,7 +45,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, Generator, List, Optional, Sequence, Tuple
+from typing import IO, Any, Dict, Generator, List, Optional, Sequence, Tuple
 
 from pkmn_engine.action import Action
 from pkmn_engine.deterministic import StepResult, battle_winner, link_views
@@ -143,6 +143,14 @@ def _apply(state: BattleState, side: Dict[str, Any], field: BattleField) -> None
     state.active_pokemon = state.team[side["active"]]
     state.force_switch = side["forceSwitch"]
     state.field = field
+
+
+def _failure(pipe: Optional[IO[str]], e: Exception) -> str:
+    """The error for a read or write that failed. A pipe ``kill`` closed means the process exited, even when the call
+    reached the pipe only after ``kill`` closed it."""
+    if pipe is not None and pipe.closed:
+        return "the Showdown sim process exited"
+    return f"the Showdown sim process failed: {e!r}"
 
 
 class ShowdownSimEngine:
@@ -341,7 +349,7 @@ class ShowdownSimEngine:
             stdin.write(json.dumps(request) + "\n")
             stdin.flush()
         except (OSError, ValueError) as e:  # a dead process (broken pipe)
-            raise RuntimeError(f"the Showdown sim process failed: {e!r}") from e
+            raise RuntimeError(_failure(stdin, e)) from e
 
     def _read(self, k: int) -> Dict[str, Any]:
         """The next reply from process ``k``, for a caller holding its lock."""
@@ -350,7 +358,7 @@ class ShowdownSimEngine:
             line = stdout.readline() if stdout is not None else ""
             reply: Dict[str, Any] = json.loads(line or '{"error": "the Showdown sim process exited"}')
         except (OSError, ValueError) as e:  # a dead process (closed pipe) or a garbled reply
-            raise RuntimeError(f"the Showdown sim process failed: {e!r}") from e
+            raise RuntimeError(_failure(stdout, e)) from e
         if not line:
             raise RuntimeError(reply["error"])
         self._answered[k] = True
