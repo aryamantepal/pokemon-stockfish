@@ -1,0 +1,9 @@
+ 3:15  up 2 days, 22:44, 11 users, load averages: 4.77 4.22 3.46
+ %CPU COMM
+ 46.0 vibe-app-server
+  8.4 /Users/aryamantepal/Library/Application Support/Steam/steamapps/common/Sid Meier's Civilization VI/Civ6.app/Contents/MacOS/Civ6_Exe_Child
+  8.1 /Users/aryamantepal/.local/bin/claude
+  7.1 /usr/libexec/xprotectd
+  4.6 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/158.0.8127.37/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+  4.4 /Applications/cmux.app/Contents/MacOS/cmux
+  3.4 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer

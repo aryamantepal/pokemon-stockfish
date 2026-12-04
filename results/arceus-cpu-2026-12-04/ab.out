@@ -1,0 +1,110 @@
+🚀 Initializing arena: Challenger 'v2-pokechamp-cpu' vs Benchmark 'v1-search'
+🎮 Format: gen9randombattle | Engine: local | Matches: 300
+Workers: 1
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-6, turn 25 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-6, turn 26 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-6, turn 27 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU forfeits battle-gen9randombattle-6: 3 consecutive timeouts
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-19, turn 40 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-34, turn 22 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-34, turn 23 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-34, turn 23 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU forfeits battle-gen9randombattle-34: 3 consecutive timeouts
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 8.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 56 pairs at 8.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 56 pairs at 8.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 56 pairs at 8.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 56 pairs at 8.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 8.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 49 pairs at 8.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 49 pairs at 8.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 49 pairs at 8.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 49 pairs at 8.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 49 pairs at 8.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 49 pairs at 8.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 49 pairs at 8.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 49 pairs at 8.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 49 pairs at 8.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 49 pairs at 8.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 8.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 8.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 8.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 56 pairs at 8.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 56 pairs at 8.38 ms each
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-39, turn 33 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-50, turn 25 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-50, turn 26 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-50, turn 27 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU forfeits battle-gen9randombattle-50: 3 consecutive timeouts
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 5.34 ms each
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-109, turn 19 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-128, turn 23 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-261, turn 22 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-264, turn 14 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-264, turn 15 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-264, turn 15 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU forfeits battle-gen9randombattle-264: 3 consecutive timeouts
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-271, turn 11 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-271, turn 12 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-273, turn 11 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-274, turn 6 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-274, turn 31 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-275, turn 15 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-276, turn 7 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-278, turn 24 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-284, turn 11 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-285, turn 36 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-287, turn 4 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-287, turn 17 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-290, turn 15 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-290, turn 22 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-290, turn 38 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-290, turn 44 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-291, turn 12 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent SearchBot-v1 exceeded 500ms budget in battle-gen9randombattle-291, turn 26 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-291, turn 26 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusCPU exceeded 500ms budget in battle-gen9randombattle-295, turn 13 (1 consecutive). Playing a random legal move.
+
+=======================================================
+🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD
+=======================================================
+╒═════════════════════════════════════╤════════════════════════════════════════════════════════════════════╕
+│ Challenger                          │ ArceusCPU                                                          │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Benchmark                           │ SearchBot-v1                                                       │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Matches Played                      │ 300                                                                │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Challenger Wins                     │ 140                                                                │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Benchmark Wins                      │ 160                                                                │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Draws                               │ 0                                                                  │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Challenger Win Rate                 │ 46.7%                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Avg Turns per Match                 │ 28.0                                                               │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Avg Decision Latency                │ 316.07 ms                                                          │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Timeout Violations                  │ 36                                                                 │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Forfeits                            │ 4                                                                  │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Illegal Actions / Agent Errors      │ 0 / 0                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ LLM fallback battles                │ n/a                                                                │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Agent exceptions (battles)          │ 0 (0)                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Unplayed battles (no decision made) │ 0                                                                  │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Clean Win Rate                      │ 46.7% (140/300 battles, no fallback, exception or unplayed battle) │
+╘═════════════════════════════════════╧════════════════════════════════════════════════════════════════════╛
+=======================================================
+Tera: 299/300 battles, median turn 2, turns 1-2: 177 (59.0%)
+Tera turns: 1:120, 2:57, 3:32, 4:22, 5:14, 6:12, 7:15, 8:5, 9:6, 10:1, 11:4, 12:4, 13:2, 16:1, 17:1, 19:2, 20:1
+Switching: 1435 voluntary switches (4.78 per battle); stayed in and KO'd before moving: 587 (1.96 per battle, 6.99 per 100 turns, 8397 turns)
+Failed repeats: 29 (0.10 per battle, 6181 moves): first-turn moves 0, Protect 29, Curse with nothing to raise 0
+
+Per-battle results written to results/arceus-cpu-2026-12-04/ab.jsonl

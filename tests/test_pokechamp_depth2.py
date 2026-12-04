@@ -1,5 +1,7 @@
 """Depth-2 search pruned to the best few actions and replies (``search._pruned_values``). Free, no engine needed."""
 
+import pytest
+
 from agents.pokechamp import search
 from pkmn_engine.action import Action
 from pkmn_engine.deterministic import DeterministicEngine, StepResult
@@ -191,3 +193,55 @@ def test_minimax_depth_2_with_a_budget_still_finds_the_ko(monkeypatch):
     action = search.minimax(lethal_position(), 2, roles, engine, top_k=2, samples2=1)
     assert action == Action.create_move("shadowball")
     assert roles.budget.depth2_completed is True
+
+
+class RoundEngine:
+    """``step_many`` whose outcomes change with the round, so each round moves the values. ``seen`` keeps the budget's
+    ``first_turn`` as each round starts: the report on the rounds before it."""
+
+    def __init__(self, budget=None, wins=()):
+        self.round, self.budget, self.wins, self.seen = 0, budget, set(wins), []
+
+    def step_many(self, s1, s2, pairs):
+        self.round += 1
+        if self.budget is not None:
+            self.seen.append(self.budget.first_turn)
+        outcomes = [(a1.choice, a2.choice, self.round) for a1, a2 in pairs]
+        return [StepResult(state1=o, state2=None, winner="p1" if o in self.wins else None) for o in outcomes]
+
+
+def round_score(outcome):
+    ours, theirs, played = outcome
+    return float((ord(ours) * 7 + ord(theirs) * 3 + played * 5) % 11)
+
+
+def round_roles(budget=None):
+    return search.Roles(
+        propose=lambda state: [Action.create_move(c) for c in "abc"],
+        predict=lambda opp: [Action.create_move(c) for c in "xy"],
+        evaluate=lambda state, opp: round_score(state),
+        budget=budget,
+    )
+
+
+def test_the_first_turn_is_reported_after_each_round_with_the_values_so_far():
+    wins = {("a", "x", 2)}  # a battle won in round 2: the report mixes a terminal value with scored leaves
+    budget = search.Budget(deadline=float("inf"))
+    engine = RoundEngine(budget, wins)
+    values = search._action_values(engine, None, None, 1, round_roles(budget), min, samples=4, report=budget)
+    assert values == search._action_values(RoundEngine(wins=wins), None, None, 1, round_roles(), min, samples=4)
+    assert budget.first_turn == (4, values)
+    assert engine.seen[0] is None
+    assert engine.seen[1] == (1, [(Action.create_move(a), min(round_score((a, r, 1)) for r in "xy")) for a in "abc"])
+    for played in (2, 3):  # exactly what the search with that many samples gives
+        fewer = search._action_values(RoundEngine(wins=wins), None, None, 1, round_roles(), min, samples=played)
+        assert engine.seen[played] == (played, fewer)
+
+
+def test_a_cancelled_budget_stops_even_the_first_turn():
+    """Once the agent has answered without it, the search stops before its next round, wherever it is."""
+    engine = RoundEngine()
+    budget = search.Budget(deadline=float("inf"), cancelled=True)
+    with pytest.raises(search.SearchTimeout):
+        search._pruned_values(engine, None, None, round_roles(budget), min, 2, top_k=1, samples2=1)
+    assert engine.round == 0
