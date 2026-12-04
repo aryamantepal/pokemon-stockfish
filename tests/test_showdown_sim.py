@@ -406,6 +406,21 @@ def test_a_sampled_item_is_not_evidence(engine):
     assert stats["draws"] == 1 and stats.get("relaxed1", 0) == 0, stats
 
 
+@pytest.mark.parametrize("species, tera, ability, share", [
+    # Hitmonlee: Fast Attacker (Reckless) has 1 Tera type, Setup Sweeper (Unburden) 3, both with Fighting: 1 / (1 + 1/3)
+    ("hitmonlee", "fighting", "reckless", 0.75),
+    # Trevenant: Wallbreaker (Natural Cure) has 1, Bulky Support (Harvest) 4, both with Fighting: 1 / (1 + 1/4)
+    ("trevenant", "fighting", "naturalcure", 0.8),
+])
+def test_a_revealed_tera_type_weights_each_role_by_one_over_its_tera_types(species, tera, ability, share):
+    # Showdown picks a role uniformly, then a Tera type uniformly within it. Each role's ability names it
+    n = 2000
+    with ShowdownSimEngine(seed=11) as engine:
+        drawn = engine.sample_sets([_revealed(species, [], tera=tera) for _ in range(n)])
+    got = sum(d.ability == ability for d in drawn) / n
+    assert abs(got - share) < 0.04, got  # about 4 standard errors; uniform over the roles would give 0.5
+
+
 def test_a_sampled_set_has_an_ability_and_tera_type_its_role_allows(engine):
     # Heracross's two roles share no ability, Tera type or exclusive move, so a mixed set would show
     setup, fast = ("guts", {"normal"}, SETUP_ONLY), ("moxie", {"bug", "fighting", "rock"}, FAST_ONLY)

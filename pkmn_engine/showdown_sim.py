@@ -13,7 +13,8 @@ using the checkout from ``scripts/setup_showdown.sh``. Each step builds a fresh
   type, unrevealed moves) is filled from a seeded gen9 random-battle set for the species that
   agrees with what is known: it holds every known move and the known item, ability and Tera type.
   An item, ability or Tera type that a ``sample_sets`` draw picked is kept but is no evidence. Only the
-  roles of Showdown's random-battle table that fit are drawn from. When no draw fits (Showdown's
+  roles of Showdown's random-battle table that fit are drawn from; with a known Tera type each is
+  weighted by 1/(its number of Tera types), as Showdown draws them. When no draw fits (Showdown's
   table lacks the move, ability or item, as after Trick or Mimic), the item is dropped as evidence
   first, then the ability, then the Tera type, and the known values stay in the set as revealed.
   ``sampler_stats`` counts how often each case happens.
