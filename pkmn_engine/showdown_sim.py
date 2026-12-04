@@ -156,6 +156,7 @@ class ShowdownSimEngine:
         self._locks = [threading.Lock() for _ in self.procs]  # one request at a time per pipe (agents can run in threads)
         self._lock = self._locks[0]
         self._sent_at: List[Optional[float]] = [None] * workers  # per process: when its unanswered request was sent
+        self._answered = [False] * workers  # per process: it has answered once (its first request also waits for Node to load Showdown)
         self._pool = ThreadPoolExecutor(max_workers=workers - 1) if workers > 1 else None
 
     def step(self, s1: BattleState, s2: BattleState, action1: Action, action2: Action) -> ShowdownStepResult:
@@ -242,6 +243,7 @@ class ShowdownSimEngine:
                 proc.stdin.write(json.dumps(request) + "\n")
                 proc.stdin.flush()
                 reply = json.loads(proc.stdout.readline() or '{"error": "the Showdown sim process exited"}')
+                self._answered[k] = True
             except (OSError, ValueError) as e:  # a dead process (broken pipe) or a garbled reply
                 raise RuntimeError(f"the Showdown sim process failed: {e!r}") from e
             finally:
@@ -254,10 +256,12 @@ class ShowdownSimEngine:
     def alive(self) -> bool:
         return all(proc.poll() is None for proc in self.procs)
 
-    def stalled(self, seconds: float) -> bool:
-        """A process has had a request for more than ``seconds`` without answering it."""
+    def stalled(self, seconds: float, first_request_seconds: float = 30.0) -> bool:
+        """A process has had a request for more than ``seconds`` without answering it. A process that has not answered
+        yet gets ``first_request_seconds``, since its first request also waits for Node to load Showdown."""
         now = time.monotonic()
-        return any(sent is not None and now - sent > seconds for sent in self._sent_at)
+        return any(sent is not None and now - sent > (seconds if answered else max(seconds, first_request_seconds))
+                   for sent, answered in zip(self._sent_at, self._answered))
 
     def kill(self) -> None:
         """Stops Node now, for a process that has stopped answering (``close`` would wait for it). A call waiting
@@ -266,6 +270,17 @@ class ShowdownSimEngine:
             proc.kill()
         if self._pool is not None:
             self._pool.shutdown(wait=False)
+        for proc in self.procs:  # close the pipes and reap the process, so repeated kills leak neither
+            for pipe in (proc.stdin, proc.stdout):
+                try:
+                    if pipe is not None:
+                        pipe.close()
+                except OSError:
+                    pass
+            try:
+                proc.wait(timeout=1)
+            except subprocess.TimeoutExpired:
+                pass
 
     def close(self) -> None:
         if self._pool is not None:

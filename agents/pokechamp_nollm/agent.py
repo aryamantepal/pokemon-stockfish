@@ -57,6 +57,7 @@ class PokeChampNoLLM(BaseAgent):
         super().__init__(name=name)
         self.read_settings()
         self._engine = None
+        self._search_thread: Optional[threading.Thread] = None  # the last decision's search, which may outlive it
         self.fallback = DeterministicEngine(seed=42)
         self.sweep_value = None  # None: SearchBot's default (agents.v1_search.agent.SWEEP_VALUE)
         self.monotone_eval = True  # False: SearchBot's evaluation from before the monotone fix, for A/B runs
@@ -87,7 +88,10 @@ class PokeChampNoLLM(BaseAgent):
             action, answer = self._search_or_fall_back(state, self.engine, None), f"depth{self.depth}"
         log = self.decision_log
         if log:
-            done = budget.depth2_completed if budget is not None else None
+            if budget is None or self.depth < 2:
+                done = budget.depth2_completed if budget is not None else None
+            else:  # from the answer: an abandoned search may still set budget.depth2_completed after this
+                done = answer == f"depth{self.depth}"
             with open(log, "a") as f:
                 f.write(json.dumps({"ms": round((time.monotonic() - started) * 1000, 1), "depth2_completed": done,
                                     "answer": answer}) + "\n")
@@ -100,8 +104,17 @@ class PokeChampNoLLM(BaseAgent):
             logger.warning("%s: the simulator has not answered for %.0f s, starting a new one", self.name, STALLED_AFTER_S)
             stuck.kill()  # the search waiting on it raises and ends
             self._engine = None
+        previous = self._search_thread
+        if previous is not None and previous.is_alive():
+            # The last decision's search stops at its next check. Let it finish its simulator call rather than
+            # race this one for the engine's locks and random state, but don't spend much of this budget on it.
+            previous.join(min(0.1, max(0.0, budget.deadline - time.monotonic()) / 4))
         engine = self.engine
-        heuristic = HeuristicBot().choose_action(state)
+        try:
+            heuristic = HeuristicBot().choose_action(state)
+        except Exception as e:  # the last resort must not fail the decision
+            logger.warning("%s: HeuristicBot failed, the last resort is the first legal action: %r", self.name, e)
+            heuristic = state.get_legal_actions()[0]
         done = threading.Event()
         box: Dict[str, Any] = {}
 
@@ -115,7 +128,8 @@ class PokeChampNoLLM(BaseAgent):
             finally:
                 done.set()
 
-        threading.Thread(target=run, name=f"{self.name}-search", daemon=True).start()
+        self._search_thread = threading.Thread(target=run, name=f"{self.name}-search", daemon=True)
+        self._search_thread.start()
         self._wait(done, budget.deadline)
         budget.cancelled = True
         action = box.get("action")

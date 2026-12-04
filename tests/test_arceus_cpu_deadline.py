@@ -196,11 +196,22 @@ def test_a_simulator_process_that_stops_answering_reads_as_stalled_and_kill_ends
     try:
         assert not engine.stalled(0)
         asker.start()
-        until(lambda: engine.stalled(0))
-        assert engine.stalled(0) and not engine.stalled(WAIT_S * 100)
+        until(lambda: engine.stalled(0, first_request_seconds=0))
+        assert engine.stalled(0, first_request_seconds=0) and not engine.stalled(WAIT_S * 100)
+        assert not engine.stalled(0)  # a process that has never answered gets the longer first-request limit
     finally:
         engine.kill()
     asker.join(WAIT_S)
     assert not asker.is_alive() and errors == ["the Showdown sim process exited"]
     assert not engine.stalled(0)
     engine.close()  # returns at once: the processes are gone
+
+
+def test_a_heuristic_that_fails_does_not_fail_the_decision(slow, tmp_path, monkeypatch):
+    """HeuristicBot is only the last resort: if it raises, the search still answers."""
+    def broken(self, state):
+        raise KeyError("p1-Cinderace")
+    monkeypatch.setattr(HeuristicBot, "choose_action", broken)
+    agent = cpu(slow(), tmp_path / "log")
+    assert agent.choose_action(position()) in position().get_legal_actions()
+    assert logged(tmp_path / "log")[-1]["answer"] == "depth2"
