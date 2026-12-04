@@ -2,8 +2,9 @@
 
 ``ShowdownSimEngine.step`` has the same contract as ``DeterministicEngine.step`` but
 plays the turn on Showdown's sim in a persistent Node subprocess (``showdown_sim.js``),
-using the checkout from ``scripts/setup_showdown.sh``. Each step builds a fresh
-``Battle`` from the two views:
+using the checkout from ``scripts/setup_showdown.sh``. Each step plays on a fresh
+``Battle`` built from the two views (the pairs of one ``step_many`` call play on copies of
+one built battle, which give the same results as a build each):
 
 - Whatever a ``BattleState`` knows is used as is: species, level, stats, HP, status
   (sleep turns, Toxic stage), the active's boosts, how many turns it has been out (Fake Out
@@ -44,7 +45,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, Generator, List, Optional, Sequence, Tuple
 
 from pkmn_engine.action import Action
 from pkmn_engine.deterministic import StepResult, battle_winner, link_views
@@ -93,6 +94,21 @@ def _mon(mon: PokemonState) -> Dict[str, Any]:
         "itemSampled": mon.item_sampled,  # an item an earlier draw picked: kept, but no evidence about the set
         "abilitySampled": mon.ability_sampled,  # the same for the ability and Tera type
         "teraSampled": mon.tera_sampled,
+    }
+
+
+def _playable(s1: BattleState, s2: BattleState) -> bool:
+    """Both sides have a Pokémon left that we know of. When one has none (its next one is unrevealed), there is no
+    turn to play."""
+    return all(any(not m.is_fainted for m in s.team) for s in (s1, s2))
+
+
+def _position(s1: BattleState, s2: BattleState) -> Dict[str, Any]:
+    """The field and both sides of a step request (read from ``s1``'s field)."""
+    field = s1.field
+    return {
+        "field": {"weather": field.weather, "terrain": field.terrain},
+        "sides": [_side(s1, field.side_conditions), _side(s2, field.opponent_side_conditions)],
     }
 
 
@@ -169,28 +185,97 @@ class ShowdownSimEngine:
         """``step`` for several action pairs from the same position in one round trip. The pairs
         share one seed (same sampled sets and rolls), so they differ only by the actions.
         ``seed`` reuses that draw, so a search can split one sample across several calls."""
-        if not all(any(not m.is_fainted for m in s.team) for s in (s1, s2)):
-            # A side has no Pokémon left that we know of (its next one is unrevealed): no turn to play
+        if not _playable(s1, s2):
             return [ShowdownStepResult(state1=clone_state(s1), state2=clone_state(s2), winner=None) for _ in pairs]
-        field = s1.field
-        base = {
-            "seed": self.rng.getrandbits(31) if seed is None else seed & 0x7fffffff,
-            "field": {"weather": field.weather, "terrain": field.terrain},
-            "sides": [_side(s1, field.side_conditions), _side(s2, field.opponent_side_conditions)],
-        }
-        choices = [[_choice(s1, a1), _choice(s2, a2)] for a1, a2 in pairs]
-        n = min(len(self.procs), len(choices))
-        if n > 1:  # contiguous chunks, one per process, all with the same seed
-            size = -(-len(choices) // n)
-            chunks = [choices[k:k + size] for k in range(0, len(choices), size)]
+        base = {"seed": self.rng.getrandbits(31) if seed is None else seed & 0x7fffffff, **_position(s1, s2)}
+        chunks = self._chunks([[_choice(s1, a1), _choice(s2, a2)] for a1, a2 in pairs])
+        if len(chunks) > 1:  # contiguous chunks, one per process, all with the same seed
             futures = [self._pool.submit(self._send, {**base, "pairs": chunk}, k) for k, chunk in enumerate(chunks[1:], 1)]
             replies = [self._send({**base, "pairs": chunks[0]}, 0)] + [f.result() for f in futures]
             raw = [r for reply in replies for r in reply.get("results", ())]
         else:
-            raw = self._send({**base, "pairs": choices}).get("results", ())
-        if len(raw) != len(pairs):
-            raise RuntimeError("the Showdown sim returned the wrong number of results")
+            raw = self._send({**base, "pairs": chunks[0]}).get("results", ())
+        return self._results(s1, s2, raw, len(pairs))
 
+    def step_rounds(
+        self, jobs: Sequence[Tuple[BattleState, BattleState, Sequence[Tuple[Action, Action]], int]],
+        time_limit: Optional[float] = None,
+    ) -> Generator[List[ShowdownStepResult], None, None]:
+        """``step_many`` for several positions, several rounds each, in one request: a generator of one result list per
+        round, job by job. A job is ``(s1, s2, pairs, rounds)``. The results are those of one ``step_many(s1, s2,
+        pairs)`` call per round in this order: the seeds come from the engine's stream in the same order.
+
+        Every process gets the whole request and plays its share of each job's pairs (as ``step_many`` splits them),
+        writing each round out as soon as it is played. So the caller works on one round while the processes play the
+        next, and there is one round trip instead of one per round. No other call can use the engine until the
+        generator is finished or closed.
+
+        After ``time_limit`` seconds the processes skip the rounds not yet started, and reading a skipped round raises
+        ``TimeoutError``. Closing the generator early reads the replies still owed (the rounds already started are
+        played out), so the engine is ready for the next call. A process that fails a round skips the rest of the
+        request, and reading that round raises ``RuntimeError``."""
+        plan = []  # (s1, s2, pairs, rounds, playable) per job
+        sent = []  # the playable jobs' positions, seeds and choices
+        for s1, s2, pairs, rounds in jobs:
+            playable = _playable(s1, s2)
+            plan.append((s1, s2, len(pairs), rounds, playable))
+            if playable:
+                seeds = [self.rng.getrandbits(31) for _ in range(rounds)]
+                choices = [[_choice(s1, a1), _choice(s2, a2)] for a1, a2 in pairs]
+                sent.append((_position(s1, s2), seeds, self._chunks(choices)))
+        procs = range(len(self.procs)) if sent else range(0)
+        lines = sum(len(seeds) for _, seeds, _ in sent)  # the replies each process owes
+        ms = None if time_limit is None else max(0.0, time_limit) * 1000
+        owed = [0] * len(self.procs)
+        locked = []
+        try:
+            for k in procs:
+                self._locks[k].acquire()
+                locked.append(k)
+            for k in procs:
+                share = [{**position, "seeds": seeds, "pairs": chunks[k] if k < len(chunks) else []}
+                         for position, seeds, chunks in sent]
+                self._write(k, {"ms": ms, "rounds": share})
+                owed[k] = lines
+            for s1, s2, n, rounds, playable in plan:
+                for _ in range(rounds):
+                    if not playable:  # as in step_many: no turn to play, and no seed drawn
+                        yield [ShowdownStepResult(state1=clone_state(s1), state2=clone_state(s2), winner=None)
+                               for _ in range(n)]
+                        continue
+                    raw = []
+                    for k in procs:
+                        reply = self._read(k)
+                        owed[k] -= 1
+                        if "error" in reply:
+                            raise RuntimeError(reply["error"])
+                        if reply.get("skipped"):
+                            raise TimeoutError("the Showdown sim skipped a round: its time limit had passed")
+                        raw += reply.get("results", ())
+                    yield self._results(s1, s2, raw, n)
+        finally:
+            for k in locked:
+                try:
+                    while owed[k] > 0:  # so the next request reads its own replies
+                        owed[k] -= 1
+                        self._read(k)
+                except RuntimeError:
+                    pass  # the process died: nothing more to read
+                self._sent_at[k] = None
+                self._locks[k].release()
+
+    def _chunks(self, choices: List[Any]) -> List[List[Any]]:
+        """The pairs' choices in contiguous chunks, one per process that gets any (one empty chunk for no pairs)."""
+        n = max(1, min(len(self.procs), len(choices)))
+        size = max(1, -(-len(choices) // n))
+        return [choices[k:k + size] for k in range(0, len(choices), size)] or [[]]
+
+    def _results(
+        self, s1: BattleState, s2: BattleState, raw: Sequence[Dict[str, Any]], n: int,
+    ) -> List[ShowdownStepResult]:
+        """Node's ``n`` results for a request from ``s1`` and ``s2``, written onto copies of them."""
+        if len(raw) != n:
+            raise RuntimeError("the Showdown sim returned the wrong number of results")
         results = []
         for r in raw:
             st1, st2 = clone_state(s1, opponent=False), clone_state(s2, opponent=False)  # link_views replaces the opponent fields
@@ -236,20 +321,40 @@ class ShowdownSimEngine:
         return total
 
     def _send(self, request: Dict[str, Any], k: int = 0) -> Dict[str, Any]:
-        proc = self.procs[k]
         with self._locks[k]:
-            self._sent_at[k] = time.monotonic()
             try:
-                proc.stdin.write(json.dumps(request) + "\n")
-                proc.stdin.flush()
-                reply = json.loads(proc.stdout.readline() or '{"error": "the Showdown sim process exited"}')
-                self._answered[k] = True
-            except (OSError, ValueError) as e:  # a dead process (broken pipe) or a garbled reply
-                raise RuntimeError(f"the Showdown sim process failed: {e!r}") from e
+                self._write(k, request)
+                reply = self._read(k)
             finally:
                 self._sent_at[k] = None
         if "error" in reply:
             raise RuntimeError(reply["error"])
+        return reply
+
+    def _write(self, k: int, request: Dict[str, Any]) -> None:
+        """Sends ``request`` to process ``k``, for a caller holding its lock."""
+        self._sent_at[k] = time.monotonic()
+        stdin = self.procs[k].stdin
+        try:
+            if stdin is None:
+                raise OSError("no pipe to the process")
+            stdin.write(json.dumps(request) + "\n")
+            stdin.flush()
+        except (OSError, ValueError) as e:  # a dead process (broken pipe)
+            raise RuntimeError(f"the Showdown sim process failed: {e!r}") from e
+
+    def _read(self, k: int) -> Dict[str, Any]:
+        """The next reply from process ``k``, for a caller holding its lock."""
+        stdout = self.procs[k].stdout
+        try:
+            line = stdout.readline() if stdout is not None else ""
+            reply: Dict[str, Any] = json.loads(line or '{"error": "the Showdown sim process exited"}')
+        except (OSError, ValueError) as e:  # a dead process (closed pipe) or a garbled reply
+            raise RuntimeError(f"the Showdown sim process failed: {e!r}") from e
+        if not line:
+            raise RuntimeError(reply["error"])
+        self._answered[k] = True
+        self._sent_at[k] = time.monotonic()  # still working on a request of several rounds: a stall counts from here
         return reply
 
     @property

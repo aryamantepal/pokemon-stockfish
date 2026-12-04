@@ -1,5 +1,7 @@
 """Arceus: the no-LLM PokeChamp search at a fixed setting that the environment cannot change."""
 
+import pytest
+
 import agents.pokechamp_nollm.agent as nollm
 from agents.arceus import agent as arceus
 from agents.arceus.agent import Arceus
@@ -80,3 +82,53 @@ def test_arceus_cpu_is_arceus_with_a_400_ms_budget(monkeypatch):
     a, b = ArceusCPU(), Arceus()
     assert BUDGET_MS == 400.0 and a.budget_ms == 400.0 and b.budget_ms == 0.0
     assert (a.depth, a.top_k, a.top_k_replies, a.samples, a.samples2) == (b.depth, b.top_k, b.top_k_replies, b.samples, b.samples2)
+
+
+@pytest.mark.skipif(not __import__("pkmn_engine.showdown_sim", fromlist=["available"]).available(),
+                    reason="needs node and a built Showdown (scripts/setup_showdown.sh)")
+def test_sending_each_turns_rounds_at_once_changes_no_value(monkeypatch):
+    """Arceus reads each turn's rounds from one ``ShowdownSimEngine.step_rounds`` request. On the same engine without
+    it (one ``step_many`` call per round) the search finds the same values and the same action."""
+    import importlib.util
+    from pathlib import Path
+
+    from agents.pokechamp import search
+    from pkmn_engine.showdown_sim import ShowdownSimEngine
+
+    root = Path(__file__).resolve().parent.parent
+    spec = importlib.util.spec_from_file_location("perf_golden", root / "scripts" / "perf_golden.py")
+    perf_golden = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(perf_golden)
+
+    class OneCallPerRound:
+        fills_hidden_info = True
+
+        def __init__(self, engine):
+            self.engine = engine
+
+        def step(self, *a):
+            return self.engine.step(*a)
+
+        def step_many(self, *a, **k):
+            return self.engine.step_many(*a, **k)
+
+        def sample_sets(self, mons):
+            return self.engine.sample_sets(mons)
+
+    seen = []
+    real = search._pruned_values
+
+    def spy(*a, **k):
+        seen.append(real(*a, **k))
+        return seen[-1]
+
+    monkeypatch.setattr(search, "_pruned_values", spy)
+    positions = [s for s in perf_golden.load_positions() if not s.force_switch][2:5]  # real positions, 8 to 13 actions
+    runs = []
+    with ShowdownSimEngine(seed=42, workers=2) as at_once, ShowdownSimEngine(seed=42, workers=2) as one_by_one:
+        for engine in (at_once, OneCallPerRound(one_by_one)):
+            agent = Arceus()
+            agent._engine = engine
+            seen.clear()
+            runs.append(([agent.choose_action(state) for state in positions], list(seen)))
+    assert runs[0] == runs[1] and len(runs[0][1]) == len(positions)

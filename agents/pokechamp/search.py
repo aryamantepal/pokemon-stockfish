@@ -28,7 +28,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
-from typing import Callable, List, Optional, Protocol, Tuple
+from typing import Any, Callable, Dict, Generator, List, Optional, Protocol, Tuple
 
 from agents.pokechamp import prompts
 from agents.v0_heuristic.agent import HeuristicBot
@@ -48,6 +48,8 @@ class Engine(Protocol):
 LEAF_WORKERS = 8  # LLM leaf scores sent at once; each is an independent HTTP call
 
 Position = Tuple[BattleState, BattleState]  # (our view, the opponent's view)
+Job = Tuple[BattleState, BattleState, List[Tuple[Action, Action]], int]  # a position, its (ours, theirs) pairs, its rounds
+Rounds = Generator[List[StepResult], None, None]  # one list of step results per round
 Reduce = Callable[[List[float]], float]  # folds one action's values over the opponent's replies, in reply order
 
 
@@ -310,33 +312,95 @@ def _action_values(engine: Engine, state: BattleState, opp_state: BattleState, d
 
     ``report``, at depth 1, gets ``Budget.first_turn`` after every sample round: the values over the rounds played so
     far. The leaves are then scored round by round instead of all at the end; the values come out the same.
-    (Not with ``one_leaf_per_pair``, which scores each pair once, at the end.)"""
+    (Not with ``one_leaf_per_pair``, which scores each pair once, at the end.)
+
+    At depth 1 every round goes to the engine at once (``_rounds``). Deeper, each round's positions are searched before
+    the next round is played."""
     root = roles.trace is not None and roles.trace.claim_values()
-    candidates = roles.propose(state)
-    replies = roles.predict(opp_state)
-    if not replies:
-        # Nothing to search the opponent's side with: score the position as it stands rather than
-        # call every action a sure win, which an empty min or mean would.
-        here = roles.evaluate(state, opp_state)
-        flat = [(ours, here) for ours in candidates]
+    node = _Node.of(roles, state, opp_state)
+    if not node.replies:
+        flat = _unsearched(roles, state, opp_state, node)
         if root:
             roles.trace.values = flat
         return flat
-    pairs = [(i, j) for i in range(len(candidates)) for j in range(len(replies))]
+    jobs = [(state, opp_state, node.steps, max(1, samples))]
+    source = _rounds(engine, jobs, roles.budget) if depth == 1 else _rounds_one_by_one(engine, jobs)
+    try:
+        result = _node_values(engine, node, depth, roles, reduce, samples, source, keep, interruptible, report)
+    finally:
+        source.close()
+    if root:
+        roles.trace.values = result
+    return result
+
+
+@dataclass
+class _Node:
+    """A search node's candidates, the opponent's replies, and every (candidate, reply) pair: as indexes (``pairs``)
+    and as actions (``steps``)."""
+
+    candidates: List[Action]
+    replies: List[Action]
+    pairs: List[Tuple[int, int]]
+    steps: List[Tuple[Action, Action]]
+
+    @classmethod
+    def of(cls, roles: Roles, state: BattleState, opp_state: BattleState) -> "_Node":
+        candidates, replies = roles.propose(state), roles.predict(opp_state)
+        pairs = [(i, j) for i in range(len(candidates)) for j in range(len(replies))]
+        return cls(candidates, replies, pairs, [(candidates[i], replies[j]) for i, j in pairs])
+
+
+def _unsearched(roles: Roles, state: BattleState, opp_state: BattleState, node: _Node) -> List[Tuple[Action, float]]:
+    """Every candidate valued at the position as it stands, for a node with no replies to search the opponent's side
+    with: an empty min or mean would call every action a sure win."""
+    here = roles.evaluate(state, opp_state)
+    return [(ours, here) for ours in node.candidates]
+
+
+def _rounds(engine: Engine, jobs: List[Job], budget: Optional[Budget]) -> Rounds:
+    """Each job's sample rounds, job by job: one list of step results per round, in the job's pair order. A job is
+    ``(state, opp_state, steps, rounds)``. An engine with ``step_rounds`` (``ShowdownSimEngine``) gets every round in
+    one request and plays them while the caller reads the ones already done, with the results one ``step_many`` call
+    per round would give; it skips what is left once ``budget`` runs out. Otherwise each round is played when it is
+    read (``_rounds_one_by_one``). The caller must ``close()`` it."""
+    step_rounds = getattr(engine, "step_rounds", None)
+    if step_rounds is None or any(n < 2 for *_, n in jobs):  # one sample steps each pair on its own seed
+        return _rounds_one_by_one(engine, jobs)
+    rounds: Rounds = step_rounds(jobs, time_limit=None if budget is None else budget.deadline - budget.clock())
+    return rounds
+
+
+def _rounds_one_by_one(engine: Engine, jobs: List[Job]) -> Rounds:
+    """``_rounds`` with one engine call per round, made when the round is read: ``step_many`` with several samples (a
+    seed per round), else ``step`` for each pair."""
+    for state, opp_state, steps, n in jobs:
+        step_many = getattr(engine, "step_many", None) if n > 1 else None
+        for _ in range(n):
+            if step_many is not None:
+                yield step_many(state, opp_state, steps)
+            else:
+                yield [engine.step(state, opp_state, ours, theirs) for ours, theirs in steps]
+
+
+def _node_values(engine: Engine, node: _Node, depth: int, roles: Roles, reduce: Reduce, samples: int,
+                 source: Rounds, keep: Optional[Dict[str, Any]] = None, interruptible: bool = False,
+                 report: Optional[Budget] = None) -> List[Tuple[Action, float]]:
+    """``_action_values`` for a node with replies, reading its ``samples`` rounds from ``source``."""
+    candidates, replies, pairs = node.candidates, node.replies, node.pairs
     totals: List[List[float]] = [[0.0] * len(replies) for _ in candidates]
     leaves: List[Tuple[int, int, Position]] = []
-    rounds: List[list] = []
-    step_many = getattr(engine, "step_many", None) if samples > 1 else None
+    rounds: List[List[StepResult]] = []
     budget = roles.budget
     report = report if depth == 1 and not roles.one_leaf_per_pair else None
     leaf_values: List[float] = []  # with ``report``: each leaf's value, scored the round it was reached
     for _ in range(max(1, samples)):
         if budget is not None and (budget.cancelled or (interruptible and budget.expired())):
             raise SearchTimeout
-        if step_many is not None:
-            results = step_many(state, opp_state, [(candidates[i], replies[j]) for i, j in pairs])
-        else:
-            results = [engine.step(state, opp_state, candidates[i], replies[j]) for i, j in pairs]
+        try:
+            results = next(source)
+        except TimeoutError:  # the engine skipped the round: the budget had run out
+            raise SearchTimeout from None
         rounds.append(results)
         for (i, j), result in zip(pairs, results):
             if result.winner:
@@ -354,10 +418,10 @@ def _action_values(engine: Engine, state: BattleState, opp_state: BattleState, d
             report.first_turn = (played, [(ours, reduce([v / played for v in vs]))
                                           for ours, vs in zip(candidates, so_far)])
     if roles.one_leaf_per_pair:
-        unfinished: dict = {}
+        unfinished: Dict[Tuple[int, int], int] = {}
         for i, j, _ in leaves:
             unfinished[i, j] = unfinished.get((i, j), 0) + 1
-        firsts = {}
+        firsts: Dict[Tuple[int, int], Position] = {}
         for i, j, position in leaves:
             firsts.setdefault((i, j), position)
         for (i, j), value in zip(firsts, roles.evaluate_all(list(firsts.values()))):
@@ -367,13 +431,11 @@ def _action_values(engine: Engine, state: BattleState, opp_state: BattleState, d
         for (i, j, _), value in zip(leaves, scored):
             totals[i][j] += value
     n = max(1, samples)
-    result = [(ours, reduce([v / n for v in vs])) for ours, vs in zip(candidates, totals)]
+    values = [(ours, reduce([v / n for v in vs])) for ours, vs in zip(candidates, totals)]
     if keep is not None:
         keep.update(candidates=candidates, replies=replies, pairs=pairs, rounds=rounds,
                     pair_values=[[v / n for v in vs] for vs in totals])
-    if root:
-        roles.trace.values = result
-    return result
+    return values
 
 
 def search(engine: Engine, state: BattleState, opp_state: BattleState, depth: int, roles: Roles,
@@ -419,7 +481,10 @@ def _deepen(engine: Engine, state: BattleState, opp_state: BattleState, depth: i
     With ``roles.budget`` the deeper turns are anytime: kept pairs are searched best action first, worst
     replies first, and the deadline is checked before each pair and between sample rounds. At the root, if
     time runs out before every kept action is done, the depth-1 values of all actions come back instead (a
-    partial deeper value for some actions can't be compared with a depth-1 value for the rest)."""
+    partial deeper value for some actions can't be compared with a depth-1 value for the rest).
+
+    At depth 2 the positions below are searched one turn deep, and every round of all of them goes to the engine in
+    one request (``_best_one_turn``), in the order above, so the engine draws the same seeds as one call per round."""
     keep: dict = {}
     first = _action_values(engine, state, opp_state, 1, roles, reduce, samples, keep=keep, interruptible=interruptible,
                            report=None if interruptible else roles.budget)
@@ -428,33 +493,60 @@ def _deepen(engine: Engine, state: BattleState, opp_state: BattleState, depth: i
     pair_values, rounds, pairs = keep["pair_values"], keep["rounds"], keep["pairs"]
     index = {pair: k for k, pair in enumerate(pairs)}
     ranked = sorted(range(len(first)), key=lambda i: -first[i][1])  # stable: a tie keeps the proposed order
+    # (action, [(reply, its first samples2 sims)]), best action first: a budget that runs out has spent its time on the
+    # likeliest actions
+    kept = []
+    for i in ranked[:top_k]:
+        worst_first = sorted(range(len(keep["replies"])), key=lambda j: pair_values[i][j])
+        kept.append((i, [(j, [r[index[i, j]] for r in rounds[:samples2]]) for j in worst_first[:top_k_replies]]))
+    below = [o for _, kept_replies in kept for _, outcomes in kept_replies for o in outcomes if not o.winner]
+    best: Generator[float, None, None]
+    if depth == 2:
+        best = _best_one_turn(engine, [(o.state1, o.state2) for o in below], roles, reduce, samples2)
+    else:
+        best = (max((v for _, v in _deepen(engine, o.state1, o.state2, depth - 1, roles, reduce, samples2, top_k,
+                                           top_k_replies, samples2, interruptible=True)), default=-float("inf"))
+                for o in below)
     values = {}
     try:
-        for i in ranked[:top_k]:  # best first, so a budget that runs out has spent its time on the likeliest actions
-            worst_first = sorted(range(len(keep["replies"])), key=lambda j: pair_values[i][j])
+        for i, kept_replies in kept:
             per_reply = []
-            for j in worst_first[:top_k_replies]:
+            for j, outcomes in kept_replies:
                 if roles.budget is not None and roles.budget.expired():
                     raise SearchTimeout
-                outcomes = [r[index[i, j]] for r in rounds[:samples2]]
-                per_reply.append(sum(
-                    _terminal_value(o.winner, depth) if o.winner
-                    else max((v for _, v in _deepen(engine, o.state1, o.state2, depth - 1, roles, reduce, samples2,
-                                                    top_k, top_k_replies, samples2, interruptible=True)),
-                             default=-float("inf"))
-                    for o in outcomes) / len(outcomes))
+                per_reply.append(sum(_terminal_value(o.winner, depth) if o.winner else next(best)
+                                     for o in outcomes) / len(outcomes))
             values[i] = reduce(per_reply)
     except SearchTimeout:
         if interruptible:
             raise
         _note_depth2(roles, False)
         return first
+    finally:
+        best.close()
     result = [(keep["candidates"][i], values[i]) for i in sorted(values)]
     if not interruptible:
         _note_depth2(roles, True)
         if roles.trace is not None:
             roles.trace.values = result
     return result
+
+
+def _best_one_turn(engine: Engine, positions: List[Position], roles: Roles, reduce: Reduce,
+                   samples: int) -> Generator[float, None, None]:
+    """For each position in turn, the value of its best action one turn deep with ``samples`` sims per pair: ``max``
+    over ``_action_values`` at depth 1, interrupted by a spent budget. Every round of every position goes to the engine
+    in one request (``_rounds``)."""
+    nodes = [_Node.of(roles, state, opp_state) for state, opp_state in positions]
+    source = _rounds(engine, [(state, opp_state, node.steps, max(1, samples))
+                              for (state, opp_state), node in zip(positions, nodes) if node.replies], roles.budget)
+    try:
+        for (state, opp_state), node in zip(positions, nodes):
+            values = (_node_values(engine, node, 1, roles, reduce, samples, source, interruptible=True) if node.replies
+                      else _unsearched(roles, state, opp_state, node))
+            yield max((v for _, v in values), default=-float("inf"))
+    finally:
+        source.close()
 
 
 def _pruned_values(engine: Engine, state: BattleState, opp_state: BattleState, roles: Roles, reduce: Reduce,

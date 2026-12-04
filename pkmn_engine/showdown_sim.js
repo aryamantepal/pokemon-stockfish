@@ -7,7 +7,12 @@
 //   {seed, field, sides: [side, side], pairs: [[choice1, choice2], ...]}
 //   -> {results: [result, ...]}   (one per pair, each played from a fresh Battle)
 //   {seed, sample: [mon, ...]} -> {sets: [{moves, item, ability, teraType}, ...]}   (one sampled set per mon: the moves it doesn't list, and the rest of the set)
-//   {counters: true, reset?: bool} -> {counters: {sample: {...}, step: {...}}}   (how the sampled sets matched what was revealed)
+//   {counters: true, reset?: bool} -> {counters: {sample: {...}, step: {...}}, copying}   (how the sampled sets matched what
+//     was revealed; whether pairs play on copies of a built battle, null before the first step: see playOne)
+//   {rounds: [{seeds: [seed, ...], field, sides, pairs}, ...], ms?} -> one line per job and seed, in that order:
+//     {results: [...]} as the step request with that seed gives, or {skipped: true} from `ms` milliseconds
+//     after the request came in (whoever asked has stopped waiting). Each line goes out as soon as it is played. After a
+//     round fails ({error}), the rest of the request is skipped.
 // A side is {team: [mon, ...], active, canTera, forceSwitch, conditions}; see showdown_sim.py.
 const path = require('path');
 const readline = require('readline');
@@ -233,7 +238,70 @@ function choiceText(c, order, side, active) {
 	return move === 'default' ? move : `move ${move}${c.tera ? ' terastallize' : ''}`;
 }
 
-function play(req, sets, pair, played) {
+// Every pair of a step request starts from the same battle (the same position, seed and sets, and the same leads
+// unless a forced switch sends another one in), and a copy of a built battle costs about half what `build` does. So
+// a request builds its battle once per set of leads and plays each pair on a copy. A copy shares what all battles
+// share (the dex's data, the format and its rule table) and copies the rest: the battle, its sides, Pokémon, field,
+// queue and random generator, and the plain objects, arrays, maps and sets they hold, keeping the references between
+// them. A function an object holds that closes over the object (a Pokémon's getHealth) is remade for the copy from
+// its source. Which prototypes to copy and which functions to remake are read off the first two battles built, and
+// the first pair is played on a copy and on a fresh build: if the two differ, or with SHOWDOWN_SIM_COPY=0, every
+// pair gets a fresh build.
+let copying = process.env.SHOWDOWN_SIM_COPY === '0' ? false : null; // null: not checked yet
+const COPIED = new Set([Object.prototype, Array.prototype]);
+const REMADE = new Map(); // prototype -> [[key, make]]: own functions of its objects that close over the object
+
+function learnCopying(a, b) {
+	for (const x of [a, a.field, a.queue, a.actions, a.prng, a.prng.rng, ...a.sides, ...a.sides.flatMap(s => s.pokemon)]) {
+		COPIED.add(Object.getPrototypeOf(x));
+	}
+	// An own function that differs between two battles' objects was made for each object, so it may close over it
+	const twins = [[a, b], [a.field, b.field], [a.queue, b.queue], [a.actions, b.actions], [a.prng, b.prng],
+		[a.prng.rng, b.prng.rng], [a.sides[0], b.sides[0]], [a.sides[0].pokemon[0], b.sides[0].pokemon[0]]];
+	for (const [x, y] of twins) {
+		const keys = Object.keys(x).filter(k => typeof x[k] === 'function' && x[k] !== y[k]);
+		if (keys.length) REMADE.set(Object.getPrototypeOf(x), keys.map(k => [k, new Function(`return (${x[k]})`)]));
+	}
+}
+
+function copyBattle(src) {
+	const memo = new Map();
+	const remake = [];
+	function copy(v) {
+		if (v === null || typeof v !== 'object') return v;
+		let out = memo.get(v);
+		if (out !== undefined) return out;
+		if (Array.isArray(v)) {
+			out = new Array(v.length);
+			memo.set(v, out);
+			for (let i = 0; i < v.length; i++) out[i] = copy(v[i]);
+			return out;
+		}
+		const proto = Object.getPrototypeOf(v);
+		if (proto === Map.prototype) {
+			memo.set(v, out = new Map());
+			for (const [k, x] of v) out.set(copy(k), copy(x));
+			return out;
+		}
+		if (proto === Set.prototype) {
+			memo.set(v, out = new Set());
+			for (const x of v) out.add(copy(x));
+			return out;
+		}
+		if (proto !== null && !COPIED.has(proto)) return v; // shared by every battle, and never written by one
+		memo.set(v, out = Object.create(proto));
+		for (const k of Object.keys(v)) out[k] = copy(v[k]);
+		if (REMADE.has(proto)) remake.push(out);
+		return out;
+	}
+	const battle = copy(src);
+	for (const out of remake) {
+		for (const [k, make] of REMADE.get(Object.getPrototypeOf(out))) out[k] = make.call(out);
+	}
+	return battle;
+}
+
+function play(req, sets, pair, played, bases) {
 	// A forced switch (after a faint or U-turn) is a switch-in only: the target leads and no turn is played
 	const forced = req.sides.map((side, i) => side.forceSwitch && 'switch' in pair[i]);
 	const leads = req.sides.map((side, i) => {
@@ -244,13 +312,37 @@ function play(req, sets, pair, played) {
 	// Pairs that differ only there share one result (the same object, written out once per pair).
 	const key = forced.some(Boolean) ? leads.join(',') : null;
 	if (key !== null && played.has(key)) return played.get(key);
-	const result = playOne(req, sets, pair, forced, leads);
+	const result = playOne(req, sets, pair, forced, leads, bases);
 	if (key !== null) played.set(key, result);
 	return result;
 }
 
-function playOne(req, sets, pair, forced, leads) {
-	const {battle, orders} = build(req, sets, leads);
+// One pair's turn, on a copy of the request's battle for these leads (built the first time: `bases` holds them)
+function playOne(req, sets, pair, forced, leads, bases) {
+	const key = leads.join(',');
+	if (copying === null) {
+		const base = build(req, sets, leads), built = build(req, sets, leads);
+		let copied = null;
+		try {
+			learnCopying(base.battle, build(req, sets, leads).battle);
+			copied = turn(req, copyBattle(base.battle), base.orders, pair, forced);
+		} catch {}
+		const result = turn(req, built.battle, built.orders, pair, forced);
+		copying = copied !== null && JSON.stringify(copied) === JSON.stringify(result);
+		if (copying) bases.set(key, base);
+		else process.stderr.write('showdown_sim.js: a copied battle played differently from a built one: building every battle\n');
+		return result;
+	}
+	if (!copying) {
+		const {battle, orders} = build(req, sets, leads);
+		return turn(req, battle, orders, pair, forced);
+	}
+	let base = bases.get(key);
+	if (!base) bases.set(key, base = build(req, sets, leads));
+	return turn(req, copyBattle(base.battle), base.orders, pair, forced);
+}
+
+function turn(req, battle, orders, pair, forced) {
 	const mark = battle.log.length;
 	const defaulted = [false, false];
 	if (!forced.some(Boolean)) {
@@ -288,27 +380,85 @@ function playOne(req, sets, pair, forced, leads) {
 	};
 }
 
-readline.createInterface({input: process.stdin}).on('line', line => {
-	let reply;
+// A step request's results: every pair from its seed, the sets sampled once and shared by every pair.
+function stepResults(req) {
+	generator.setSeed(seedOf(req.seed + 1));
+	const sets = req.sides.map(side => side.team.map(mon => completeSet(mon)));
+	const played = new Map(); // forced-switch results already played for this request
+	const bases = new Map(); // this request's built battles, by leads, which each pair plays a copy of
+	return req.pairs.map(pair => play(req, sets, pair, played, bases));
+}
+
+function answer(line) {
 	try {
 		const req = JSON.parse(line);
 		generator.setSeed(seedOf(req.seed + 1));
 		if (req.counters) {
-			reply = {counters: JSON.parse(JSON.stringify(counters))};
+			const reply = {counters: JSON.parse(JSON.stringify(counters)), copying};
 			if (req.reset) for (const path of Object.keys(counters)) counters[path] = {draws: 0, unexplainedMoves: 0};
-		} else if (req.sample) {
-			reply = {sets: req.sample.map(mon => {
+			return reply;
+		}
+		if (req.sample) {
+			return {sets: req.sample.map(mon => {
 				const known = mon.moves.map(m => m.id), set = completeSet(mon, 'sample');
 				return {moves: set.moves.filter(id => !known.includes(id)).map(moveData), item: toID(set.item),
 					ability: toID(set.ability), teraType: toID(set.teraType)};
 			})};
-		} else {
-			const sets = req.sides.map(side => side.team.map(mon => completeSet(mon))); // shared by every pair
-			const played = new Map(); // forced-switch results already played for this request
-			reply = {results: req.pairs.map(pair => play(req, sets, pair, played))};
 		}
+		return {results: stepResults(req)};
 	} catch (e) {
-		reply = {error: String(e?.stack || e)};
+		return {error: String(e?.stack || e)};
 	}
+}
+
+function write(reply) {
 	process.stdout.write(JSON.stringify(reply) + '\n');
+}
+
+// One request at a time, in order. A rounds request plays one round per turn of the event loop, so each line is
+// written out (and stdin read) between rounds.
+const pending = [];
+let busy = false;
+
+function next() {
+	if (busy || !pending.length) return;
+	const line = pending.shift();
+	let req = null;
+	try {
+		req = JSON.parse(line);
+	} catch {}
+	if (!req || !Array.isArray(req.rounds)) {
+		write(answer(line));
+		next();
+		return;
+	}
+	busy = true;
+	let until = typeof req.ms === 'number' ? performance.now() + req.ms : Infinity;
+	const todo = req.rounds.flatMap(job => job.seeds.map(seed => ({...job, seed})));
+	(function round() {
+		const job = todo.shift();
+		if (!job) {
+			busy = false;
+			next();
+			return;
+		}
+		if (performance.now() >= until) {
+			write({skipped: true});
+		} else if (!job.pairs.length) {
+			write({results: []}); // this process has none of the job's pairs
+		} else {
+			try {
+				write({results: stepResults(job)});
+			} catch (e) {
+				write({error: String(e?.stack || e)});
+				until = -Infinity; // the caller gives up on the whole request: skip the rest
+			}
+		}
+		setImmediate(round);
+	})();
+}
+
+readline.createInterface({input: process.stdin}).on('line', line => {
+	pending.push(line);
+	next();
 });
