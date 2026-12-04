@@ -6,7 +6,14 @@ second turn, best action first, until the budget runs out. A decision whose seco
 depth-1 best action (``search._pruned_values``). Two Node simulator processes share each simulation call, for the
 CPU League's 2 vCPU.
 
-``ARCEUS_DECISION_LOG`` (a file path) logs each decision's time and whether depth 2 finished. It only logs.
+``BUDGET_MS`` is a hard deadline: the search runs on its own thread, and ``choose_action`` answers by then even when a
+simulator call is slow or never returns, with the best it has (depth 2, depth 1, the first turn's sample rounds so far,
+or ``HeuristicBot``'s pick; ``PokeChampNoLLM._answer_by_deadline``). When the budget was checked only between
+simulator calls, one slow call overran it: decisions took up to 734 ms under the 500 ms clock, and three late ones in
+a row forfeit a battle.
+
+``ARCEUS_DECISION_LOG`` (a file path) logs each decision's time, whether depth 2 finished, and which of those answers
+it played. It only logs.
 """
 
 from __future__ import annotations
