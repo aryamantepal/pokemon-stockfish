@@ -48,6 +48,7 @@ class PokemonState:
     protect_counter: int = 0  # Protect-like moves it has used in a row that worked
     ability_sampled: bool = False  # ``ability`` is a guess from a sampled random-battle set, not revealed
     tera_sampled: bool = False  # ``tera_type`` is a guess from a sampled random-battle set, not revealed
+    speed_obs: Tuple[Any, ...] = ()  # an opponent's ``speed_evidence.SpeedObs``: move orders its set has to explain
 
     @property
     def is_fainted(self) -> bool:
@@ -103,6 +104,10 @@ class BattleState:
     # hypothetical state falls back to deriving its own.
     available_actions: Optional[List[Action]] = None
     available_actions_key: Optional[Tuple[Any, ...]] = None
+    # The previous turn's move events in order, as (side, species, move id) with side "us" or "opp". A move
+    # another move caused (a Dancer copy, a locked move) is left out. ``trick_room``: Trick Room is up.
+    last_turn_moves: Tuple[Tuple[str, str, str], ...] = ()
+    trick_room: bool = False
 
     def _request_key(self) -> Tuple[Any, ...]:
         active = self.active_pokemon
@@ -196,9 +201,33 @@ class BattleState:
             force_switch=bool(battle.force_switch),
             opponent_team_size=team_size if isinstance(team_size, int) else None,
             available_actions=available or None,
+            last_turn_moves=_last_turn_moves(battle),
+            trick_room=any(f.name == "TRICK_ROOM" for f in battle.fields),
         )
         state.available_actions_key = state._request_key()
         return state
+
+
+def _last_turn_moves(battle: Any) -> Tuple[Tuple[str, str, str], ...]:
+    """The move events of the turn before the current one, as (side, species, move id), in order."""
+    from poke_env.data import to_id_str
+
+    data = getattr(battle, "_replay_data", None)
+    if not data:
+        return ()
+    marks = [i for i in range(len(data) - 1, -1, -1) if len(data[i]) > 2 and data[i][1] == "turn"]
+    if len(marks) < 2:
+        return ()
+    moves = []
+    for event in data[marks[1] + 1:marks[0]]:
+        if len(event) < 5 or event[1] != "move" or any(part.startswith("[from]") for part in event[5:]):
+            continue
+        try:
+            species = battle.get_pokemon(event[2]).species
+        except Exception:
+            return ()
+        moves.append(("us" if event[2][:2] == battle.player_role else "opp", species, to_id_str(event[3])))
+    return tuple(moves)
 
 
 # Random Battles give every Pokémon 84 EVs and 31 IVs in each stat with a neutral nature

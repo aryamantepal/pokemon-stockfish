@@ -45,6 +45,7 @@ from agents.v1_search.agent import default_engine
 from pkmn_engine.action import Action
 from pkmn_engine.agent import BaseAgent
 from pkmn_engine.deterministic import DeterministicEngine
+from pkmn_engine.speed_evidence import SpeedTracker
 from pkmn_engine.state import BattleState
 
 logger = logging.getLogger(__name__)
@@ -53,6 +54,8 @@ STALLED_AFTER_S = 2.0  # a simulator request unanswered this long is stuck: one 
 
 
 class PokeChampNoLLM(BaseAgent):
+    speed_beliefs = False  # True: weight the opponent's sampled sets by who moved first (pkmn_engine/speed_evidence.py)
+
     def __init__(self, name: str = "PokeChampNoLLM"):
         super().__init__(name=name)
         self.read_settings()
@@ -60,6 +63,7 @@ class PokeChampNoLLM(BaseAgent):
         self._search_thread: Optional[threading.Thread] = None  # the last decision's search, which may outlive it
         self.fallback = DeterministicEngine(seed=42)
         self.sweep_value = None  # None: SearchBot's default (agents.v1_search.agent.SWEEP_VALUE)
+        self.speed_tracker = SpeedTracker()
         self.monotone_eval = True  # False: SearchBot's evaluation from before the monotone fix, for A/B runs
 
     def read_settings(self) -> None:
@@ -76,8 +80,13 @@ class PokeChampNoLLM(BaseAgent):
             self._engine = default_engine()
         return self._engine
 
+    def reset(self, battle_id: str) -> None:
+        self.speed_tracker.reset()
+
     def choose_action(self, state: BattleState) -> Action:
         started = time.monotonic()
+        if self.speed_beliefs:
+            self.speed_tracker.update(state)  # attaches the move orders seen so far to the opponent's Pokémon
         legal = state.get_legal_actions()
         if len(legal) <= 1 or state.opponent_active is None:
             return legal[0] if legal else Action.create_move("struggle")
