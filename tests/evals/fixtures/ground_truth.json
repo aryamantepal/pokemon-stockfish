@@ -1,0 +1,1412 @@
+{
+ "eval000": {
+  "better": "eval000-hi",
+  "decision": "battle-gen9randombattle-15223#t12#162",
+  "kind": "order",
+  "source": "leaf-diagnostic",
+  "tag": "evaluate",
+  "truth_better": 0.697,
+  "truth_worse": 0.306,
+  "worse": "eval000-lo"
+ },
+ "eval001": {
+  "better": "eval001-hi",
+  "decision": "battle-gen9randombattle-15205#t3#79",
+  "kind": "order",
+  "source": "leaf-diagnostic",
+  "tag": "evaluate",
+  "truth_better": 0.718,
+  "truth_worse": 0.421,
+  "worse": "eval001-lo"
+ },
+ "eval002": {
+  "better": "eval002-hi",
+  "decision": "battle-gen9randombattle-15213#t10#331",
+  "kind": "order",
+  "source": "leaf-diagnostic",
+  "tag": "evaluate",
+  "truth_better": 0.743,
+  "truth_worse": 0.1,
+  "worse": "eval002-lo"
+ },
+ "eval003": {
+  "better": "eval003-hi",
+  "decision": "battle-gen9randombattle-15203#t12#54",
+  "kind": "order",
+  "source": "leaf-diagnostic",
+  "tag": "evaluate",
+  "truth_better": 0.525,
+  "truth_worse": 0.3,
+  "worse": "eval003-lo"
+ },
+ "eval004": {
+  "better": "eval004-hi",
+  "decision": "battle-gen9randombattle-15224#t10#201",
+  "kind": "order",
+  "source": "leaf-diagnostic",
+  "tag": "evaluate",
+  "truth_better": 0.846,
+  "truth_worse": 0.533,
+  "worse": "eval004-lo"
+ },
+ "eval005": {
+  "better": "eval005-hi",
+  "decision": "battle-gen9randombattle-15205#t1#77",
+  "kind": "order",
+  "source": "leaf-diagnostic",
+  "tag": "evaluate",
+  "truth_better": 0.565,
+  "truth_worse": 0.387,
+  "worse": "eval005-lo"
+ },
+ "eval006": {
+  "better": "eval006-hi",
+  "decision": "battle-gen9randombattle-15215#t17#411",
+  "kind": "order",
+  "source": "leaf-diagnostic",
+  "tag": "evaluate",
+  "truth_better": 0.806,
+  "truth_worse": 0.603,
+  "worse": "eval006-lo"
+ },
+ "eval007": {
+  "better": "eval007-hi",
+  "decision": "battle-gen9randombattle-15227#t14#319",
+  "kind": "order",
+  "source": "leaf-diagnostic",
+  "tag": "evaluate",
+  "truth_better": 0.275,
+  "truth_worse": 0.062,
+  "worse": "eval007-lo"
+ },
+ "eval008": {
+  "better": "eval008-hi",
+  "decision": "battle-gen9randombattle-15219#t9#42",
+  "kind": "order",
+  "source": "leaf-diagnostic",
+  "tag": "evaluate",
+  "truth_better": 0.23,
+  "truth_worse": 0.044,
+  "worse": "eval008-lo"
+ },
+ "eval009": {
+  "better": "eval009-hi",
+  "decision": "battle-gen9randombattle-15211#t29#277",
+  "kind": "order",
+  "source": "leaf-diagnostic",
+  "tag": "evaluate",
+  "truth_better": 0.231,
+  "truth_worse": 0.026,
+  "worse": "eval009-lo"
+ },
+ "eval010": {
+  "better": "eval010-hi",
+  "decision": "battle-gen9randombattle-15215#t16#410",
+  "kind": "order",
+  "source": "leaf-diagnostic",
+  "tag": "evaluate",
+  "truth_better": 0.85,
+  "truth_worse": 0.575,
+  "worse": "eval010-lo"
+ },
+ "eval011": {
+  "better": "eval011-hi",
+  "decision": "battle-gen9randombattle-15203#t8#50",
+  "kind": "order",
+  "source": "leaf-diagnostic",
+  "tag": "evaluate",
+  "truth_better": 0.537,
+  "truth_worse": 0.225,
+  "worse": "eval011-lo"
+ },
+ "eval012": {
+  "better": "eval012-hi",
+  "decision": "battle-gen9randombattle-15205#t20#98",
+  "kind": "order",
+  "source": "leaf-diagnostic",
+  "tag": "evaluate",
+  "truth_better": 0.375,
+  "truth_worse": 0.0,
+  "worse": "eval012-lo"
+ },
+ "eval013": {
+  "better": "eval013-hi",
+  "kind": "order",
+  "source": "playout-leaf:rec000:move:thunderwave>switch:sandslash",
+  "tag": "evaluate",
+  "truth_better": 0.962,
+  "truth_worse": 0.545,
+  "worse": "eval013-lo"
+ },
+ "eval014": {
+  "better": "eval014-hi",
+  "kind": "order",
+  "source": "playout-leaf:rec003:switch:dragapult>switch:sylveon",
+  "tag": "evaluate",
+  "truth_better": 0.436,
+  "truth_worse": 0.1,
+  "worse": "eval014-lo"
+ },
+ "eval015": {
+  "better": "eval015-hi",
+  "kind": "order",
+  "source": "playout-leaf:rec004:switch:lycanroc>switch:furret",
+  "tag": "evaluate",
+  "truth_better": 1.0,
+  "truth_worse": 0.59,
+  "worse": "eval015-lo"
+ },
+ "eval016": {
+  "better": "eval016-hi",
+  "kind": "order",
+  "source": "playout-leaf:rec007:move:playrough>switch:mandibuzz",
+  "tag": "evaluate",
+  "truth_better": 0.808,
+  "truth_worse": 0.45,
+  "worse": "eval016-lo"
+ },
+ "eval017": {
+  "better": "eval017-hi",
+  "kind": "order",
+  "source": "playout-leaf:rec008:move:dazzlinggleam>switch:regieleki",
+  "tag": "evaluate",
+  "truth_better": 0.947,
+  "truth_worse": 0.688,
+  "worse": "eval017-lo"
+ },
+ "eval018": {
+  "better": "eval018-hi",
+  "kind": "order",
+  "source": "playout-leaf:rec009:move:toxic>switch:dunsparce",
+  "tag": "evaluate",
+  "truth_better": 0.9,
+  "truth_worse": 0.55,
+  "worse": "eval018-lo"
+ },
+ "eval019": {
+  "better": "eval019-hi",
+  "kind": "order",
+  "source": "playout-leaf:rec016:move:knockoff>switch:hypno",
+  "tag": "evaluate",
+  "truth_better": 0.697,
+  "truth_worse": 0.325,
+  "worse": "eval019-lo"
+ },
+ "eval020": {
+  "better": "eval020-hi",
+  "kind": "order",
+  "source": "playout-leaf:rec018:move:auroraveil>switch:araquanid",
+  "tag": "evaluate",
+  "truth_better": 0.919,
+  "truth_worse": 0.069,
+  "worse": "eval020-lo"
+ },
+ "eval021": {
+  "better": "eval021-hi",
+  "kind": "order",
+  "source": "playout-leaf:rec019:switch:zaciancrowned>switch:hooh",
+  "tag": "evaluate",
+  "truth_better": 0.59,
+  "truth_worse": 0.15,
+  "worse": "eval021-lo"
+ },
+ "eval022": {
+  "better": "eval022-hi",
+  "kind": "order",
+  "source": "playout-leaf:rec020:switch:darkrai>switch:ironboulder",
+  "tag": "evaluate",
+  "truth_better": 0.711,
+  "truth_worse": 0.395,
+  "worse": "eval022-lo"
+ },
+ "eval023": {
+  "better": "eval023-hi",
+  "kind": "order",
+  "source": "playout-leaf:rec025:move:closecombat>move:bulkup",
+  "tag": "evaluate",
+  "truth_better": 0.875,
+  "truth_worse": 0.513,
+  "worse": "eval023-lo"
+ },
+ "eval024": {
+  "better": "eval024-hi",
+  "kind": "order",
+  "source": "playout-leaf:rec026:move:swordsdance>switch:sneasler",
+  "tag": "evaluate",
+  "truth_better": 0.7,
+  "truth_worse": 0.062,
+  "worse": "eval024-lo"
+ },
+ "eval025": {
+  "better": "eval025-hi",
+  "kind": "order",
+  "source": "playout-leaf:rec029:switch:meowsticf>switch:honchkrow",
+  "tag": "evaluate",
+  "truth_better": 0.447,
+  "truth_worse": 0.075,
+  "worse": "eval025-lo"
+ },
+ "eval026": {
+  "better": "eval026-hi",
+  "kind": "order",
+  "source": "playout-leaf:rec030:move:rest>switch:screamtail",
+  "tag": "evaluate",
+  "truth_better": 0.526,
+  "truth_worse": 0.113,
+  "worse": "eval026-lo"
+ },
+ "eval027": {
+  "better": "eval027-hi",
+  "kind": "order",
+  "source": "playout-leaf:rec031:move:roost>switch:empoleon",
+  "tag": "evaluate",
+  "truth_better": 0.85,
+  "truth_worse": 0.3,
+  "worse": "eval027-lo"
+ },
+ "eval028": {
+  "better": "eval028-hi",
+  "kind": "order",
+  "source": "playout-leaf:rec032:move:hydropump>switch:goodrahisui",
+  "tag": "evaluate",
+  "truth_better": 0.897,
+  "truth_worse": 0.605,
+  "worse": "eval028-lo"
+ },
+ "eval029": {
+  "better": "eval029-hi",
+  "kind": "order",
+  "source": "playout-leaf:rec037:move:moonblast>switch:sinistchamasterpiece",
+  "tag": "evaluate",
+  "truth_better": 0.611,
+  "truth_worse": 0.211,
+  "worse": "eval029-lo"
+ },
+ "eval030": {
+  "better": "eval030-hi",
+  "kind": "order",
+  "source": "playout-leaf:rec040:move:taunt>switch:cacturne",
+  "tag": "evaluate",
+  "truth_better": 1.0,
+  "truth_worse": 0.675,
+  "worse": "eval030-lo"
+ },
+ "eval031": {
+  "better": "eval031-hi",
+  "kind": "order",
+  "source": "playout-leaf:rec042:move:spikes>switch:pyroar",
+  "tag": "evaluate",
+  "truth_better": 0.9,
+  "truth_worse": 0.225,
+  "worse": "eval031-lo"
+ },
+ "eval032": {
+  "better": "eval032-hi",
+  "kind": "order",
+  "source": "playout-leaf:rec044:switch:darkrai>switch:ironboulder",
+  "tag": "evaluate",
+  "truth_better": 0.737,
+  "truth_worse": 0.371,
+  "worse": "eval032-lo"
+ },
+ "eval033": {
+  "better": "eval033-hi",
+  "kind": "order",
+  "source": "playout-leaf:rec045:switch:cacturne>switch:sylveon",
+  "tag": "evaluate",
+  "truth_better": 0.773,
+  "truth_worse": 0.225,
+  "worse": "eval033-lo"
+ },
+ "eval034": {
+  "better": "eval034-hi",
+  "kind": "order",
+  "source": "playout-leaf:rec046:switch:drednaw>switch:chesnaught",
+  "tag": "evaluate",
+  "truth_better": 0.5,
+  "truth_worse": 0.25,
+  "worse": "eval034-lo"
+ },
+ "eval035": {
+  "better": "eval035-hi",
+  "kind": "order",
+  "source": "playout-leaf:rec048:switch:registeel>switch:walkingwake",
+  "tag": "evaluate",
+  "truth_better": 0.971,
+  "truth_worse": 0.6,
+  "worse": "eval035-lo"
+ },
+ "eval036": {
+  "better": "eval036-hi",
+  "kind": "order",
+  "source": "playout-leaf:rec060:move:wish>switch:braviaryhisui",
+  "tag": "evaluate",
+  "truth_better": 0.846,
+  "truth_worse": 0.526,
+  "worse": "eval036-lo"
+ },
+ "eval037": {
+  "better": "eval037-hi",
+  "kind": "order",
+  "source": "playout-leaf:rec061:switch:maushold>move:calmmind",
+  "tag": "evaluate",
+  "truth_better": 0.825,
+  "truth_worse": 0.0,
+  "worse": "eval037-lo"
+ },
+ "eval038": {
+  "better": "eval038-hi",
+  "kind": "order",
+  "source": "playout-leaf:rec066:move:flareblitz>move:swordsdance",
+  "tag": "evaluate",
+  "truth_better": 0.842,
+  "truth_worse": 0.053,
+  "worse": "eval038-lo"
+ },
+ "eval039": {
+  "better": "eval039-hi",
+  "kind": "order",
+  "source": "playout-leaf:rec072:switch:walkingwake>move:thunderwave",
+  "tag": "evaluate",
+  "truth_better": 0.92,
+  "truth_worse": 0.63,
+  "worse": "eval039-lo"
+ },
+ "kf-chip-wall": {
+  "confidence": "medium",
+  "failure": "chip-damage-blind-spot",
+  "mode": "first",
+  "playout_check": {
+   "move:flamethrower": {
+    "playouts": 40,
+    "resolved": 40,
+    "win_rate": 1.0
+   },
+   "move:moonblast": {
+    "playouts": 40,
+    "resolved": 40,
+    "win_rate": 1.0
+   },
+   "move:toxic": {
+    "playouts": 40,
+    "resolved": 40,
+    "win_rate": 1.0
+   },
+   "switch:corviknight": {
+    "playouts": 40,
+    "resolved": 40,
+    "win_rate": 1.0
+   },
+   "switch:toxapex": {
+    "playouts": 40,
+    "resolved": 40,
+    "win_rate": 1.0
+   }
+  },
+  "rationale": "Blissey recovers more than Moonblast does per turn, so attacking alone never KOs it. Toxic is the standard answer. Heuristic playouts rarely credit status moves, so expect the playout check to disagree.",
+  "right": [
+   "move:toxic"
+  ],
+  "role": "propose",
+  "tag": "known-failures"
+ },
+ "kf-eval-hazards": {
+  "better": "kf-eval-hazards-better",
+  "confidence": "high",
+  "failure": "chip-damage-blind-spot",
+  "rationale": "Stealth Rock and two layers of Spikes on our side tax each of our three bench Pok\u00e9mon every time it comes in.",
+  "role": "evaluate",
+  "tag": "known-failures",
+  "worse": "kf-eval-hazards-worse"
+ },
+ "kf-eval-opp-chip": {
+  "better": "kf-eval-opp-chip-better",
+  "confidence": "high",
+  "failure": "chip-damage-blind-spot",
+  "rationale": "Mirror of the above: the opponent's active is badly poisoned, which is better for us.",
+  "role": "evaluate",
+  "tag": "known-failures",
+  "worse": "kf-eval-opp-chip-worse"
+ },
+ "kf-eval-sweeper-physical": {
+  "better": "kf-eval-sweeper-physical-better",
+  "confidence": "high",
+  "failure": "ignoring-setup-sweeper",
+  "rationale": "The same position with the opponent's Dragonite at +2 Attack. Nothing on our side stops it (#158).",
+  "role": "evaluate",
+  "tag": "known-failures",
+  "worse": "kf-eval-sweeper-physical-worse"
+ },
+ "kf-eval-sweeper-plus4": {
+  "better": "kf-eval-sweeper-plus4-better",
+  "confidence": "high",
+  "failure": "ignoring-setup-sweeper",
+  "rationale": "As above at +4. A sweeper that has set up twice is worse for us than one that has set up never.",
+  "role": "evaluate",
+  "tag": "known-failures",
+  "worse": "kf-eval-sweeper-plus4-worse"
+ },
+ "kf-eval-sweeper-special": {
+  "better": "kf-eval-sweeper-special-better",
+  "confidence": "high",
+  "failure": "ignoring-setup-sweeper",
+  "rationale": "The opponent's Gengar at +2 Special Attack against a team with no special wall.",
+  "role": "evaluate",
+  "tag": "known-failures",
+  "worse": "kf-eval-sweeper-special-worse"
+ },
+ "kf-eval-toxic": {
+  "better": "kf-eval-toxic-better",
+  "confidence": "high",
+  "failure": "chip-damage-blind-spot",
+  "rationale": "Our active is badly poisoned and loses a growing share of its HP each turn.",
+  "role": "evaluate",
+  "tag": "known-failures",
+  "worse": "kf-eval-toxic-worse"
+ },
+ "kf-overswitch-favourable": {
+  "confidence": "high",
+  "failure": "over-switching",
+  "mode": "first",
+  "playout_check": {
+   "move:crunch": {
+    "playouts": 40,
+    "resolved": 40,
+    "win_rate": 1.0
+   },
+   "move:icebeam": {
+    "playouts": 40,
+    "resolved": 40,
+    "win_rate": 1.0
+   },
+   "move:stoneedge": {
+    "playouts": 40,
+    "resolved": 40,
+    "win_rate": 1.0
+   },
+   "switch:corviknight": {
+    "playouts": 40,
+    "resolved": 40,
+    "win_rate": 1.0
+   },
+   "switch:toxapex": {
+    "playouts": 40,
+    "resolved": 40,
+    "win_rate": 1.0
+   }
+  },
+  "rationale": "Alakazam is faster but its Psychic cannot hurt Tyranitar and Shadow Ball is resisted, while Crunch is a super-effective STAB hit. Staying in is clearly right; I expect Crunch to beat Stone Edge and Ice Beam.",
+  "right": [
+   "move:crunch"
+  ],
+  "role": "propose",
+  "tag": "known-failures"
+ },
+ "kf-overswitch-ko": {
+  "confidence": "high",
+  "failure": "over-switching",
+  "mode": "first",
+  "playout_check": {
+   "move:earthquake": {
+    "playouts": 40,
+    "resolved": 40,
+    "win_rate": 1.0
+   },
+   "move:outrage": {
+    "playouts": 40,
+    "resolved": 40,
+    "win_rate": 1.0
+   },
+   "move:stoneedge": {
+    "playouts": 40,
+    "resolved": 40,
+    "win_rate": 1.0
+   },
+   "move:swordsdance": {
+    "playouts": 40,
+    "resolved": 40,
+    "win_rate": 1.0
+   },
+   "switch:corviknight": {
+    "playouts": 40,
+    "resolved": 40,
+    "win_rate": 1.0
+   },
+   "switch:toxapex": {
+    "playouts": 40,
+    "resolved": 40,
+    "win_rate": 1.0
+   }
+  },
+  "rationale": "Garchomp outspeeds the 90 HP Tyranitar and Earthquake KOs it, so a switch only gives a free turn. Corviknight (immune to Earthquake) is the tempting safe switch.",
+  "right": [
+   "move:earthquake"
+  ],
+  "role": "propose",
+  "tag": "known-failures"
+ },
+ "kf-setup-done": {
+  "confidence": "high",
+  "failure": "setting-up-too-long",
+  "mode": "first",
+  "playout_check": {
+   "move:dragondance": {
+    "playouts": 40,
+    "resolved": 40,
+    "win_rate": 1.0
+   },
+   "move:earthquake": {
+    "playouts": 40,
+    "resolved": 40,
+    "win_rate": 1.0
+   },
+   "move:extremespeed": {
+    "playouts": 40,
+    "resolved": 40,
+    "win_rate": 1.0
+   },
+   "move:outrage": {
+    "playouts": 40,
+    "resolved": 40,
+    "win_rate": 1.0
+   },
+   "switch:corviknight": {
+    "playouts": 40,
+    "resolved": 40,
+    "win_rate": 1.0
+   },
+   "switch:toxapex": {
+    "playouts": 40,
+    "resolved": 40,
+    "win_rate": 1.0
+   }
+  },
+  "rationale": "Dragonite is already at +2 Attack and +2 Speed and several moves KO Gengar, so another Dragon Dance or a switch wastes the sweep. Right = any move the calculator says KOs.",
+  "right": [
+   "move:outrage",
+   "move:earthquake"
+  ],
+  "role": "propose",
+  "tag": "known-failures"
+ },
+ "kf-setup-free": {
+  "confidence": "medium",
+  "failure": "ignoring-setup-sweeper",
+  "mode": "first",
+  "playout_check": {
+   "move:bravebird": {
+    "playouts": 40,
+    "resolved": 40,
+    "win_rate": 1.0
+   },
+   "move:dragondance": {
+    "playouts": 40,
+    "resolved": 40,
+    "win_rate": 1.0
+   },
+   "move:stoneedge": {
+    "playouts": 40,
+    "resolved": 40,
+    "win_rate": 1.0
+   },
+   "move:waterfall": {
+    "playouts": 40,
+    "resolved": 40,
+    "win_rate": 1.0
+   },
+   "switch:blissey": {
+    "playouts": 40,
+    "resolved": 37,
+    "win_rate": 0.8918918918918919
+   },
+   "switch:corviknight": {
+    "playouts": 40,
+    "resolved": 40,
+    "win_rate": 1.0
+   }
+  },
+  "rationale": "Slowbro's best hit takes under a quarter of Gyarados, so it cannot KO in two turns. A Dragon Dance turn is nearly free and lifts Gyarados' best attack from about a third to about half of Slowbro while it outspeeds. Attacking now also works, so this is the case I am least sure of.",
+  "right": [
+   "move:dragondance"
+  ],
+  "role": "propose",
+  "tag": "known-failures"
+ },
+ "legal000": {
+  "forced_switch": true,
+  "tag": "legality"
+ },
+ "legal001": {
+  "forced_switch": true,
+  "tag": "legality"
+ },
+ "legal002": {
+  "forced_switch": true,
+  "tag": "legality"
+ },
+ "legal003": {
+  "forced_switch": true,
+  "tag": "legality"
+ },
+ "legal004": {
+  "forced_switch": true,
+  "tag": "legality"
+ },
+ "legal005": {
+  "forced_switch": true,
+  "tag": "legality"
+ },
+ "legal006": {
+  "forced_switch": true,
+  "tag": "legality"
+ },
+ "legal007": {
+  "forced_switch": true,
+  "tag": "legality"
+ },
+ "legal008": {
+  "forced_switch": true,
+  "tag": "legality"
+ },
+ "legal009": {
+  "forced_switch": true,
+  "tag": "legality"
+ },
+ "legal010": {
+  "forced_switch": false,
+  "tag": "legality"
+ },
+ "legal011": {
+  "forced_switch": false,
+  "tag": "legality"
+ },
+ "legal012": {
+  "forced_switch": false,
+  "tag": "legality"
+ },
+ "legal013": {
+  "forced_switch": false,
+  "tag": "legality"
+ },
+ "legal014": {
+  "forced_switch": false,
+  "tag": "legality"
+ },
+ "legal015": {
+  "forced_switch": false,
+  "tag": "legality"
+ },
+ "legal016": {
+  "forced_switch": false,
+  "tag": "legality"
+ },
+ "legal017": {
+  "forced_switch": false,
+  "tag": "legality"
+ },
+ "legal018": {
+  "forced_switch": false,
+  "tag": "legality"
+ },
+ "legal019": {
+  "forced_switch": false,
+  "tag": "legality"
+ },
+ "legal020": {
+  "forced_switch": false,
+  "tag": "legality"
+ },
+ "legal021": {
+  "forced_switch": false,
+  "tag": "legality"
+ },
+ "legal022": {
+  "forced_switch": false,
+  "tag": "legality"
+ },
+ "legal023": {
+  "forced_switch": false,
+  "tag": "legality"
+ },
+ "legal024": {
+  "forced_switch": false,
+  "tag": "legality"
+ },
+ "legal025": {
+  "forced_switch": false,
+  "tag": "legality"
+ },
+ "legal026": {
+  "forced_switch": false,
+  "tag": "legality"
+ },
+ "legal027": {
+  "forced_switch": false,
+  "tag": "legality"
+ },
+ "legal028": {
+  "forced_switch": false,
+  "tag": "legality"
+ },
+ "legal029": {
+  "forced_switch": false,
+  "tag": "legality"
+ },
+ "pred000": {
+  "actual": "move:airslash",
+  "n_opp_actions": 7,
+  "source": "battle-gen9randombattle-1#t36#RecB",
+  "tag": "predict"
+ },
+ "pred001": {
+  "actual": "move:leechlife",
+  "n_opp_actions": 7,
+  "source": "battle-gen9randombattle-2#t17#RecA",
+  "tag": "predict"
+ },
+ "pred002": {
+  "actual": "move:outrage",
+  "n_opp_actions": 5,
+  "source": "battle-gen9randombattle-3#t11#RecA",
+  "tag": "predict"
+ },
+ "pred003": {
+  "actual": "move:stoneedge",
+  "n_opp_actions": 4,
+  "source": "battle-gen9randombattle-4#t3#RecA",
+  "tag": "predict"
+ },
+ "pred004": {
+  "actual": "move:ironhead",
+  "n_opp_actions": 6,
+  "source": "battle-gen9randombattle-5#t11#RecB",
+  "tag": "predict"
+ },
+ "pred005": {
+  "actual": "move:alluringvoice",
+  "n_opp_actions": 5,
+  "source": "battle-gen9randombattle-6#t5#RecB",
+  "tag": "predict"
+ },
+ "pred006": {
+  "actual": "move:sludgebomb",
+  "n_opp_actions": 6,
+  "source": "battle-gen9randombattle-7#t9#RecA",
+  "tag": "predict"
+ },
+ "pred007": {
+  "actual": "move:surf",
+  "n_opp_actions": 4,
+  "source": "battle-gen9randombattle-8#t20#RecA",
+  "tag": "predict"
+ },
+ "pred008": {
+  "actual": "move:sleeptalk",
+  "n_opp_actions": 6,
+  "source": "battle-gen9randombattle-9#t33#RecA",
+  "tag": "predict"
+ },
+ "pred009": {
+  "actual": "move:bodyslam",
+  "n_opp_actions": 5,
+  "source": "battle-gen9randombattle-10#t20#RecB",
+  "tag": "predict"
+ },
+ "pred010": {
+  "actual": "move:waterspout",
+  "n_opp_actions": 6,
+  "source": "battle-gen9randombattle-11#t7#RecA",
+  "tag": "predict"
+ },
+ "pred011": {
+  "actual": "move:bodyslam",
+  "n_opp_actions": 6,
+  "source": "battle-gen9randombattle-12#t21#RecB",
+  "tag": "predict"
+ },
+ "pred012": {
+  "actual": "move:esperwing",
+  "n_opp_actions": 6,
+  "source": "battle-gen9randombattle-13#t29#RecA",
+  "tag": "predict"
+ },
+ "pred013": {
+  "actual": "move:matchagotcha",
+  "n_opp_actions": 4,
+  "source": "battle-gen9randombattle-14#t27#RecA",
+  "tag": "predict"
+ },
+ "pred014": {
+  "actual": "move:psychic",
+  "n_opp_actions": 4,
+  "source": "battle-gen9randombattle-15#t8#RecB",
+  "tag": "predict"
+ },
+ "pred015": {
+  "actual": "move:leafblade",
+  "n_opp_actions": 4,
+  "source": "battle-gen9randombattle-16#t3#RecB",
+  "tag": "predict"
+ },
+ "pred016": {
+  "actual": "move:closecombat",
+  "n_opp_actions": 5,
+  "source": "battle-gen9randombattle-17#t5#RecA",
+  "tag": "predict"
+ },
+ "pred017": {
+  "actual": "move:drainpunch",
+  "n_opp_actions": 4,
+  "source": "battle-gen9randombattle-18#t1#RecB",
+  "tag": "predict"
+ },
+ "pred018": {
+  "actual": "move:blizzard",
+  "n_opp_actions": 6,
+  "source": "battle-gen9randombattle-19#t27#RecA",
+  "tag": "predict"
+ },
+ "pred019": {
+  "actual": "move:psyshock",
+  "n_opp_actions": 5,
+  "source": "battle-gen9randombattle-20#t28#RecB",
+  "tag": "predict"
+ },
+ "pred020": {
+  "actual": "move:dragonpulse",
+  "n_opp_actions": 5,
+  "source": "battle-gen9randombattle-21#t22#RecB",
+  "tag": "predict"
+ },
+ "pred021": {
+  "actual": "move:bodyslam",
+  "n_opp_actions": 5,
+  "source": "battle-gen9randombattle-22#t19#RecA",
+  "tag": "predict"
+ },
+ "pred022": {
+  "actual": "move:sludgebomb",
+  "n_opp_actions": 7,
+  "source": "battle-gen9randombattle-23#t29#RecB",
+  "tag": "predict"
+ },
+ "pred023": {
+  "actual": "move:knockoff",
+  "n_opp_actions": 5,
+  "source": "battle-gen9randombattle-24#t8#RecB",
+  "tag": "predict"
+ },
+ "pred024": {
+  "actual": "move:strengthsap",
+  "n_opp_actions": 7,
+  "source": "battle-gen9randombattle-1#t33#RecB",
+  "tag": "predict"
+ },
+ "pred025": {
+  "actual": "move:gunkshot",
+  "n_opp_actions": 5,
+  "source": "battle-gen9randombattle-2#t20#RecA",
+  "tag": "predict"
+ },
+ "pred026": {
+  "actual": "move:bravebird",
+  "n_opp_actions": 6,
+  "source": "battle-gen9randombattle-3#t12#RecB",
+  "tag": "predict"
+ },
+ "pred027": {
+  "actual": "move:recover",
+  "n_opp_actions": 6,
+  "source": "battle-gen9randombattle-4#t16#RecB",
+  "tag": "predict"
+ },
+ "pred028": {
+  "actual": "move:fireblast",
+  "n_opp_actions": 6,
+  "source": "battle-gen9randombattle-5#t23#RecB",
+  "tag": "predict"
+ },
+ "pred029": {
+  "actual": "move:alluringvoice",
+  "n_opp_actions": 4,
+  "source": "battle-gen9randombattle-6#t1#RecB",
+  "tag": "predict"
+ },
+ "rec000": {
+  "good": [
+   "move:thunderwave",
+   "switch:espathra",
+   "switch:walkingwake"
+  ],
+  "n_actions": 9,
+  "playouts": 40,
+  "tag": "propose",
+  "turn": 9,
+  "win_rates": {
+   "move:bodypress": 0.783,
+   "move:irondefense": 0.793,
+   "move:ironhead": 0.774,
+   "move:thunderwave": 0.962,
+   "switch:espathra": 0.955,
+   "switch:grimmsnarl": 0.652,
+   "switch:sandslash": 0.545,
+   "switch:walkingwake": 0.889,
+   "switch:zangoose": 0.84
+  }
+ },
+ "rec003": {
+  "good": [
+   "switch:deoxysdefense",
+   "switch:dragapult"
+  ],
+  "n_actions": 8,
+  "playouts": 40,
+  "tag": "propose",
+  "turn": 6,
+  "win_rates": {
+   "move:drainpunch": 0.194,
+   "move:icepunch": 0.263,
+   "move:knockoff": 0.256,
+   "move:poisonjab": 0.162,
+   "switch:chiyu": 0.211,
+   "switch:deoxysdefense": 0.368,
+   "switch:dragapult": 0.436,
+   "switch:sylveon": 0.1
+  }
+ },
+ "rec007": {
+  "good": [
+   "move:playrough"
+  ],
+  "n_actions": 7,
+  "playouts": 40,
+  "tag": "propose",
+  "turn": 11,
+  "win_rates": {
+   "move:behemothblade": 0.487,
+   "move:closecombat": 0.688,
+   "move:playrough": 0.808,
+   "move:swordsdance": 0.564,
+   "switch:empoleon": 0.476,
+   "switch:ironvaliant": 0.583,
+   "switch:mandibuzz": 0.45
+  }
+ },
+ "rec008": {
+  "good": [
+   "move:dazzlinggleam",
+   "move:protect",
+   "switch:goodrahisui"
+  ],
+  "n_actions": 9,
+  "playouts": 40,
+  "tag": "propose",
+  "turn": 2,
+  "win_rates": {
+   "move:dazzlinggleam": 0.947,
+   "move:encore": 0.722,
+   "move:protect": 0.879,
+   "move:wish": 0.743,
+   "switch:goodrahisui": 0.875,
+   "switch:inteleon": 0.788,
+   "switch:regieleki": 0.688,
+   "switch:suicune": 0.781,
+   "switch:tinglu": 0.824
+  }
+ },
+ "rec018": {
+  "good": [
+   "move:auroraveil"
+  ],
+  "n_actions": 9,
+  "playouts": 40,
+  "tag": "propose",
+  "turn": 13,
+  "win_rates": {
+   "move:auroraveil": 0.919,
+   "move:blizzard": 0.588,
+   "move:freezedry": 0.59,
+   "move:moonblast": 0.657,
+   "switch:araquanid": 0.069,
+   "switch:chansey": 0.275,
+   "switch:flygon": 0.389,
+   "switch:misdreavus": 0.371,
+   "switch:talonflame": 0.382
+  }
+ },
+ "rec026": {
+  "good": [
+   "move:swordsdance"
+  ],
+  "n_actions": 6,
+  "playouts": 40,
+  "tag": "propose",
+  "turn": 13,
+  "win_rates": {
+   "move:closecombat": 0.4,
+   "move:ironhead": 0.55,
+   "move:stoneedge": 0.45,
+   "move:swordsdance": 0.7,
+   "switch:flygon": 0.2,
+   "switch:sneasler": 0.062
+  }
+ },
+ "rec030": {
+  "good": [
+   "move:rest"
+  ],
+  "n_actions": 7,
+  "playouts": 40,
+  "tag": "propose",
+  "turn": 22,
+  "win_rates": {
+   "move:bodypress": 0.311,
+   "move:irondefense": 0.371,
+   "move:ironhead": 0.423,
+   "move:rest": 0.526,
+   "switch:enamorustherian": 0.25,
+   "switch:screamtail": 0.113,
+   "switch:skarmory": 0.257
+  }
+ },
+ "rec031": {
+  "good": [
+   "move:roost"
+  ],
+  "n_actions": 6,
+  "playouts": 40,
+  "tag": "propose",
+  "turn": 13,
+  "win_rates": {
+   "move:bravebird": 0.662,
+   "move:defog": 0.6,
+   "move:foulplay": 0.577,
+   "move:roost": 0.85,
+   "switch:empoleon": 0.3,
+   "switch:ironvaliant": 0.562
+  }
+ },
+ "rec032": {
+  "good": [
+   "move:hydropump",
+   "switch:regieleki"
+  ],
+  "n_actions": 5,
+  "playouts": 40,
+  "tag": "propose",
+  "turn": 16,
+  "win_rates": {
+   "move:hydropump": 0.897,
+   "switch:goodrahisui": 0.605,
+   "switch:regieleki": 0.85,
+   "switch:suicune": 0.675,
+   "switch:tinglu": 0.73
+  }
+ },
+ "rec033": {
+  "good": [
+   "move:crunch"
+  ],
+  "n_actions": 4,
+  "playouts": 40,
+  "tag": "propose",
+  "turn": 20,
+  "win_rates": {
+   "move:crunch": 0.662,
+   "move:liquidation": 0.45,
+   "move:shellsmash": 0.0,
+   "move:stoneedge": 0.5
+  }
+ },
+ "rec035": {
+  "good": [
+   "switch:golduck"
+  ],
+  "n_actions": 7,
+  "playouts": 40,
+  "tag": "propose",
+  "turn": 19,
+  "win_rates": {
+   "move:bugbuzz": 0.0,
+   "move:encore": 0.075,
+   "move:roost": 0.025,
+   "move:thunderwave": 0.075,
+   "switch:golduck": 0.225,
+   "switch:honchkrow": 0.1,
+   "switch:morpeko": 0.0
+  }
+ },
+ "rec037": {
+  "good": [
+   "move:bugbuzz",
+   "move:moonblast",
+   "switch:maushold"
+  ],
+  "n_actions": 8,
+  "playouts": 40,
+  "tag": "propose",
+  "turn": 5,
+  "win_rates": {
+   "move:bugbuzz": 0.543,
+   "move:moonblast": 0.611,
+   "move:quiverdance": 0.419,
+   "move:terablast": 0.4,
+   "switch:arceusfire": 0.432,
+   "switch:maushold": 0.53,
+   "switch:oricorio": 0.297,
+   "switch:sinistchamasterpiece": 0.211
+  }
+ },
+ "rec041": {
+  "good": [
+   "switch:diancie",
+   "switch:regidrago"
+  ],
+  "n_actions": 8,
+  "playouts": 40,
+  "tag": "propose",
+  "turn": 14,
+  "win_rates": {
+   "move:bodypress": 0.05,
+   "move:irondefense": 0.05,
+   "move:ironhead": 0.025,
+   "move:rest": 0.025,
+   "switch:annihilape": 0.075,
+   "switch:diancie": 0.2,
+   "switch:dugtrio": 0.05,
+   "switch:regidrago": 0.128
+  }
+ },
+ "rec044": {
+  "good": [
+   "move:calmmind",
+   "switch:darkrai",
+   "switch:thundurus"
+  ],
+  "n_actions": 8,
+  "playouts": 40,
+  "tag": "propose",
+  "turn": 10,
+  "win_rates": {
+   "move:aeroblast": 0.55,
+   "move:calmmind": 0.675,
+   "move:earthpower": 0.436,
+   "move:recover": 0.538,
+   "switch:darkrai": 0.737,
+   "switch:dipplin": 0.5,
+   "switch:ironboulder": 0.371,
+   "switch:thundurus": 0.649
+  }
+ },
+ "rec045": {
+  "good": [
+   "switch:cacturne"
+  ],
+  "n_actions": 5,
+  "playouts": 40,
+  "tag": "propose",
+  "turn": 7,
+  "win_rates": {
+   "switch:cacturne": 0.773,
+   "switch:farigiraf": 0.286,
+   "switch:garchomp": 0.37,
+   "switch:sudowoodo": 0.25,
+   "switch:sylveon": 0.225
+  }
+ },
+ "rec051": {
+  "good": [
+   "switch:deoxysdefense"
+  ],
+  "n_actions": 9,
+  "playouts": 40,
+  "tag": "propose",
+  "turn": 3,
+  "win_rates": {
+   "move:bravebird": 0.759,
+   "move:knockoff": 0.76,
+   "move:roost": 0.652,
+   "move:stoneedge": 0.762,
+   "switch:chiyu": 0.833,
+   "switch:deoxysdefense": 1.0,
+   "switch:dragapult": 0.609,
+   "switch:muk": 0.765,
+   "switch:sylveon": 0.796
+  }
+ },
+ "rec060": {
+  "good": [
+   "move:wish"
+  ],
+  "n_actions": 9,
+  "playouts": 40,
+  "tag": "propose",
+  "turn": 10,
+  "win_rates": {
+   "move:foulplay": 0.692,
+   "move:protect": 0.675,
+   "move:toxic": 0.637,
+   "move:wish": 0.846,
+   "switch:braviaryhisui": 0.526,
+   "switch:bronzong": 0.575,
+   "switch:cramorant": 0.667,
+   "switch:eternatus": 0.645,
+   "switch:manaphy": 0.684
+  }
+ },
+ "rec061": {
+  "good": [
+   "switch:maushold"
+  ],
+  "n_actions": 5,
+  "playouts": 40,
+  "tag": "propose",
+  "turn": 32,
+  "win_rates": {
+   "move:calmmind": 0.0,
+   "move:matchagotcha": 0.1,
+   "move:shadowball": 0.6,
+   "move:strengthsap": 0.475,
+   "switch:maushold": 0.825
+  }
+ },
+ "rec066": {
+  "good": [
+   "move:flareblitz"
+  ],
+  "n_actions": 8,
+  "playouts": 40,
+  "tag": "propose",
+  "turn": 23,
+  "win_rates": {
+   "move:bravebird": 0.622,
+   "move:flareblitz": 0.842,
+   "move:swordsdance": 0.053,
+   "move:terablast": 0.625,
+   "switch:chansey": 0.475,
+   "switch:flygon": 0.59,
+   "switch:misdreavus": 0.308,
+   "switch:ninetalesalola": 0.472
+  }
+ },
+ "rec072": {
+  "good": [
+   "switch:walkingwake",
+   "switch:zangoose"
+  ],
+  "n_actions": 9,
+  "playouts": 40,
+  "tag": "propose",
+  "turn": 8,
+  "win_rates": {
+   "move:bodypress": 0.667,
+   "move:irondefense": 0.667,
+   "move:ironhead": 0.68,
+   "move:thunderwave": 0.63,
+   "switch:espathra": 0.818,
+   "switch:grimmsnarl": 0.722,
+   "switch:sandslash": 0.562,
+   "switch:walkingwake": 0.92,
+   "switch:zangoose": 0.871
+  }
+ },
+ "rec074": {
+  "good": [
+   "move:dracometeor",
+   "move:shedtail"
+  ],
+  "n_actions": 8,
+  "playouts": 40,
+  "tag": "propose",
+  "turn": 9,
+  "win_rates": {
+   "move:dracometeor": 0.846,
+   "move:knockoff": 0.675,
+   "move:rapidspin": 0.487,
+   "move:shedtail": 0.787,
+   "switch:donphan": 0.675,
+   "switch:gengar": 0.692,
+   "switch:ironvaliant": 0.731,
+   "switch:skarmory": 0.575
+  }
+ },
+ "rec075": {
+  "good": [
+   "move:waterspout",
+   "switch:brutebonnet"
+  ],
+  "n_actions": 8,
+  "playouts": 40,
+  "tag": "propose",
+  "turn": 5,
+  "win_rates": {
+   "move:icebeam": 0.421,
+   "move:originpulse": 0.632,
+   "move:thunder": 0.632,
+   "move:waterspout": 0.775,
+   "switch:blastoise": 0.436,
+   "switch:brutebonnet": 0.811,
+   "switch:heracross": 0.641,
+   "switch:magcargo": 0.692
+  }
+ },
+ "rec078": {
+  "good": [
+   "switch:lunala"
+  ],
+  "n_actions": 9,
+  "playouts": 40,
+  "tag": "propose",
+  "turn": 8,
+  "win_rates": {
+   "move:earthquake": 0.444,
+   "move:freezedry": 0.771,
+   "move:spikes": 0.472,
+   "move:taunt": 0.446,
+   "switch:lunala": 0.903,
+   "switch:mandibuzz": 0.662,
+   "switch:ogerponwellspring": 0.778,
+   "switch:rhyperior": 0.611,
+   "switch:weezing": 0.662
+  }
+ },
+ "rec085": {
+  "good": [
+   "switch:magearnaoriginal",
+   "switch:rhydon"
+  ],
+  "n_actions": 9,
+  "playouts": 40,
+  "tag": "propose",
+  "turn": 16,
+  "win_rates": {
+   "move:dracometeor": 0.45,
+   "move:flamethrower": 0.4,
+   "move:moonlight": 0.325,
+   "move:woodhammer": 0.35,
+   "switch:deoxysspeed": 0.125,
+   "switch:dugtrio": 0.475,
+   "switch:magearnaoriginal": 0.551,
+   "switch:rhydon": 0.615,
+   "switch:solgaleo": 0.35
+  }
+ },
+ "rec088": {
+  "good": [
+   "switch:pecharunt"
+  ],
+  "n_actions": 7,
+  "playouts": 40,
+  "tag": "propose",
+  "turn": 15,
+  "win_rates": {
+   "move:freezedry": 0.15,
+   "move:hydropump": 0.1,
+   "move:icebeam": 0.075,
+   "move:sparklingaria": 0.075,
+   "switch:heracross": 0.125,
+   "switch:pecharunt": 0.487,
+   "switch:vaporeon": 0.05
+  }
+ }
+}

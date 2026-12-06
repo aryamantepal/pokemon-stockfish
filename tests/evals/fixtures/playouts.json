@@ -1,0 +1,4114 @@
+{
+ "meta": {
+  "playouts": 40,
+  "candidates": {
+   "rec000": {
+    "battle": "battle-gen9randombattle-1",
+    "turn": 9,
+    "who": "RecB"
+   },
+   "rec001": {
+    "battle": "battle-gen9randombattle-2",
+    "turn": 19,
+    "who": "RecB"
+   },
+   "rec002": {
+    "battle": "battle-gen9randombattle-3",
+    "turn": 1,
+    "who": "RecB"
+   },
+   "rec003": {
+    "battle": "battle-gen9randombattle-4",
+    "turn": 6,
+    "who": "RecB"
+   },
+   "rec004": {
+    "battle": "battle-gen9randombattle-5",
+    "turn": 13,
+    "who": "RecB"
+   },
+   "rec005": {
+    "battle": "battle-gen9randombattle-6",
+    "turn": 14,
+    "who": "RecB"
+   },
+   "rec006": {
+    "battle": "battle-gen9randombattle-7",
+    "turn": 24,
+    "who": "RecB"
+   },
+   "rec007": {
+    "battle": "battle-gen9randombattle-8",
+    "turn": 11,
+    "who": "RecB"
+   },
+   "rec008": {
+    "battle": "battle-gen9randombattle-9",
+    "turn": 2,
+    "who": "RecB"
+   },
+   "rec009": {
+    "battle": "battle-gen9randombattle-10",
+    "turn": 12,
+    "who": "RecA"
+   },
+   "rec010": {
+    "battle": "battle-gen9randombattle-11",
+    "turn": 19,
+    "who": "RecB"
+   },
+   "rec011": {
+    "battle": "battle-gen9randombattle-12",
+    "turn": 25,
+    "who": "RecB"
+   },
+   "rec012": {
+    "battle": "battle-gen9randombattle-13",
+    "turn": 19,
+    "who": "RecB"
+   },
+   "rec013": {
+    "battle": "battle-gen9randombattle-14",
+    "turn": 37,
+    "who": "RecA"
+   },
+   "rec014": {
+    "battle": "battle-gen9randombattle-15",
+    "turn": 13,
+    "who": "RecA"
+   },
+   "rec015": {
+    "battle": "battle-gen9randombattle-16",
+    "turn": 15,
+    "who": "RecA"
+   },
+   "rec016": {
+    "battle": "battle-gen9randombattle-17",
+    "turn": 7,
+    "who": "RecA"
+   },
+   "rec017": {
+    "battle": "battle-gen9randombattle-18",
+    "turn": 12,
+    "who": "RecA"
+   },
+   "rec018": {
+    "battle": "battle-gen9randombattle-19",
+    "turn": 13,
+    "who": "RecB"
+   },
+   "rec019": {
+    "battle": "battle-gen9randombattle-20",
+    "turn": 21,
+    "who": "RecB"
+   },
+   "rec020": {
+    "battle": "battle-gen9randombattle-21",
+    "turn": 13,
+    "who": "RecA"
+   },
+   "rec021": {
+    "battle": "battle-gen9randombattle-22",
+    "turn": 19,
+    "who": "RecA"
+   },
+   "rec022": {
+    "battle": "battle-gen9randombattle-23",
+    "turn": 29,
+    "who": "RecB"
+   },
+   "rec023": {
+    "battle": "battle-gen9randombattle-24",
+    "turn": 20,
+    "who": "RecA"
+   },
+   "rec024": {
+    "battle": "battle-gen9randombattle-1",
+    "turn": 5,
+    "who": "RecB"
+   },
+   "rec025": {
+    "battle": "battle-gen9randombattle-2",
+    "turn": 2,
+    "who": "RecB"
+   },
+   "rec026": {
+    "battle": "battle-gen9randombattle-3",
+    "turn": 13,
+    "who": "RecB"
+   },
+   "rec027": {
+    "battle": "battle-gen9randombattle-4",
+    "turn": 17,
+    "who": "RecA"
+   },
+   "rec028": {
+    "battle": "battle-gen9randombattle-5",
+    "turn": 22,
+    "who": "RecA"
+   },
+   "rec029": {
+    "battle": "battle-gen9randombattle-6",
+    "turn": 6,
+    "who": "RecA"
+   },
+   "rec030": {
+    "battle": "battle-gen9randombattle-7",
+    "turn": 22,
+    "who": "RecA"
+   },
+   "rec031": {
+    "battle": "battle-gen9randombattle-8",
+    "turn": 13,
+    "who": "RecB"
+   },
+   "rec032": {
+    "battle": "battle-gen9randombattle-9",
+    "turn": 16,
+    "who": "RecB"
+   },
+   "rec033": {
+    "battle": "battle-gen9randombattle-10",
+    "turn": 20,
+    "who": "RecB"
+   },
+   "rec034": {
+    "battle": "battle-gen9randombattle-11",
+    "turn": 2,
+    "who": "RecB"
+   },
+   "rec035": {
+    "battle": "battle-gen9randombattle-12",
+    "turn": 19,
+    "who": "RecB"
+   },
+   "rec036": {
+    "battle": "battle-gen9randombattle-13",
+    "turn": 27,
+    "who": "RecA"
+   },
+   "rec037": {
+    "battle": "battle-gen9randombattle-14",
+    "turn": 5,
+    "who": "RecB"
+   },
+   "rec038": {
+    "battle": "battle-gen9randombattle-15",
+    "turn": 18,
+    "who": "RecB"
+   },
+   "rec039": {
+    "battle": "battle-gen9randombattle-16",
+    "turn": 12,
+    "who": "RecA"
+   },
+   "rec040": {
+    "battle": "battle-gen9randombattle-17",
+    "turn": 15,
+    "who": "RecA"
+   },
+   "rec041": {
+    "battle": "battle-gen9randombattle-18",
+    "turn": 14,
+    "who": "RecB"
+   },
+   "rec042": {
+    "battle": "battle-gen9randombattle-19",
+    "turn": 25,
+    "who": "RecA"
+   },
+   "rec043": {
+    "battle": "battle-gen9randombattle-20",
+    "turn": 3,
+    "who": "RecA"
+   },
+   "rec044": {
+    "battle": "battle-gen9randombattle-21",
+    "turn": 10,
+    "who": "RecA"
+   },
+   "rec045": {
+    "battle": "battle-gen9randombattle-22",
+    "turn": 7,
+    "who": "RecB"
+   },
+   "rec046": {
+    "battle": "battle-gen9randombattle-23",
+    "turn": 20,
+    "who": "RecA"
+   },
+   "rec047": {
+    "battle": "battle-gen9randombattle-24",
+    "turn": 2,
+    "who": "RecA"
+   },
+   "rec048": {
+    "battle": "battle-gen9randombattle-1",
+    "turn": 17,
+    "who": "RecB"
+   },
+   "rec049": {
+    "battle": "battle-gen9randombattle-2",
+    "turn": 16,
+    "who": "RecB"
+   },
+   "rec050": {
+    "battle": "battle-gen9randombattle-3",
+    "turn": 5,
+    "who": "RecB"
+   },
+   "rec051": {
+    "battle": "battle-gen9randombattle-4",
+    "turn": 3,
+    "who": "RecB"
+   },
+   "rec052": {
+    "battle": "battle-gen9randombattle-5",
+    "turn": 19,
+    "who": "RecB"
+   },
+   "rec053": {
+    "battle": "battle-gen9randombattle-6",
+    "turn": 13,
+    "who": "RecB"
+   },
+   "rec054": {
+    "battle": "battle-gen9randombattle-7",
+    "turn": 42,
+    "who": "RecA"
+   },
+   "rec055": {
+    "battle": "battle-gen9randombattle-8",
+    "turn": 3,
+    "who": "RecB"
+   },
+   "rec056": {
+    "battle": "battle-gen9randombattle-9",
+    "turn": 26,
+    "who": "RecB"
+   },
+   "rec057": {
+    "battle": "battle-gen9randombattle-10",
+    "turn": 9,
+    "who": "RecB"
+   },
+   "rec058": {
+    "battle": "battle-gen9randombattle-11",
+    "turn": 19,
+    "who": "RecA"
+   },
+   "rec059": {
+    "battle": "battle-gen9randombattle-12",
+    "turn": 1,
+    "who": "RecA"
+   },
+   "rec060": {
+    "battle": "battle-gen9randombattle-13",
+    "turn": 10,
+    "who": "RecB"
+   },
+   "rec061": {
+    "battle": "battle-gen9randombattle-14",
+    "turn": 32,
+    "who": "RecB"
+   },
+   "rec062": {
+    "battle": "battle-gen9randombattle-15",
+    "turn": 6,
+    "who": "RecB"
+   },
+   "rec063": {
+    "battle": "battle-gen9randombattle-16",
+    "turn": 10,
+    "who": "RecB"
+   },
+   "rec064": {
+    "battle": "battle-gen9randombattle-17",
+    "turn": 26,
+    "who": "RecA"
+   },
+   "rec065": {
+    "battle": "battle-gen9randombattle-18",
+    "turn": 20,
+    "who": "RecB"
+   },
+   "rec066": {
+    "battle": "battle-gen9randombattle-19",
+    "turn": 23,
+    "who": "RecB"
+   },
+   "rec067": {
+    "battle": "battle-gen9randombattle-20",
+    "turn": 2,
+    "who": "RecA"
+   },
+   "rec068": {
+    "battle": "battle-gen9randombattle-21",
+    "turn": 15,
+    "who": "RecA"
+   },
+   "rec069": {
+    "battle": "battle-gen9randombattle-22",
+    "turn": 17,
+    "who": "RecB"
+   },
+   "rec070": {
+    "battle": "battle-gen9randombattle-23",
+    "turn": 9,
+    "who": "RecB"
+   },
+   "rec071": {
+    "battle": "battle-gen9randombattle-24",
+    "turn": 18,
+    "who": "RecB"
+   },
+   "rec072": {
+    "battle": "battle-gen9randombattle-1",
+    "turn": 8,
+    "who": "RecB"
+   },
+   "rec073": {
+    "battle": "battle-gen9randombattle-2",
+    "turn": 8,
+    "who": "RecB"
+   },
+   "rec074": {
+    "battle": "battle-gen9randombattle-3",
+    "turn": 9,
+    "who": "RecA"
+   },
+   "rec075": {
+    "battle": "battle-gen9randombattle-4",
+    "turn": 5,
+    "who": "RecA"
+   },
+   "rec076": {
+    "battle": "battle-gen9randombattle-5",
+    "turn": 26,
+    "who": "RecB"
+   },
+   "rec077": {
+    "battle": "battle-gen9randombattle-6",
+    "turn": 10,
+    "who": "RecA"
+   },
+   "rec078": {
+    "battle": "battle-gen9randombattle-7",
+    "turn": 8,
+    "who": "RecB"
+   },
+   "rec079": {
+    "battle": "battle-gen9randombattle-8",
+    "turn": 20,
+    "who": "RecB"
+   },
+   "rec080": {
+    "battle": "battle-gen9randombattle-9",
+    "turn": 5,
+    "who": "RecA"
+   },
+   "rec081": {
+    "battle": "battle-gen9randombattle-10",
+    "turn": 8,
+    "who": "RecA"
+   },
+   "rec082": {
+    "battle": "battle-gen9randombattle-11",
+    "turn": 3,
+    "who": "RecB"
+   },
+   "rec083": {
+    "battle": "battle-gen9randombattle-12",
+    "turn": 7,
+    "who": "RecB"
+   },
+   "rec084": {
+    "battle": "battle-gen9randombattle-13",
+    "turn": 14,
+    "who": "RecA"
+   },
+   "rec085": {
+    "battle": "battle-gen9randombattle-14",
+    "turn": 16,
+    "who": "RecA"
+   },
+   "rec086": {
+    "battle": "battle-gen9randombattle-15",
+    "turn": 16,
+    "who": "RecA"
+   },
+   "rec087": {
+    "battle": "battle-gen9randombattle-16",
+    "turn": 13,
+    "who": "RecA"
+   },
+   "rec088": {
+    "battle": "battle-gen9randombattle-17",
+    "turn": 15,
+    "who": "RecB"
+   },
+   "rec089": {
+    "battle": "battle-gen9randombattle-18",
+    "turn": 18,
+    "who": "RecB"
+   }
+  }
+ },
+ "rows": {
+  "rec001": {
+   "move:zenheadbutt": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:earthquake": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:firepunch": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:rockslide": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:banette": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:houndstone": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec005": {
+   "move:poltergeist": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:drainpunch": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:woodhammer": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:rest": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:brambleghast": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:dudunsparcethreesegment": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec004": {
+   "move:bravebird": {
+    "win_rate": 0.9,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:dragondance": {
+    "win_rate": 0.975,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:earthquake": {
+    "win_rate": 0.95,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:roost": {
+    "win_rate": 0.925,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:froslass": {
+    "win_rate": 0.95,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:gothitelle": {
+    "win_rate": 0.825,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:furret": {
+    "win_rate": 0.5897435897435898,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:phione": {
+    "win_rate": 0.975,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:lycanroc": {
+    "win_rate": 1.0,
+    "resolved": 39,
+    "playouts": 40
+   }
+  },
+  "rec006": {
+   "move:moongeistbeam": {
+    "win_rate": 0.875,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:psyshock": {
+    "win_rate": 0.975,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:moonlight": {
+    "win_rate": 0.975,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:calmmind": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:weezing": {
+    "win_rate": 0.875,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:mandibuzz": {
+    "win_rate": 0.85,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:glalie": {
+    "win_rate": 0.925,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:rhyperior": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec003": {
+   "move:poisonjab": {
+    "win_rate": 0.16216216216216217,
+    "resolved": 37,
+    "playouts": 40
+   },
+   "move:icepunch": {
+    "win_rate": 0.2631578947368421,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "move:knockoff": {
+    "win_rate": 0.2564102564102564,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:drainpunch": {
+    "win_rate": 0.19444444444444445,
+    "resolved": 36,
+    "playouts": 40
+   },
+   "switch:dragapult": {
+    "win_rate": 0.4358974358974359,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:deoxysdefense": {
+    "win_rate": 0.3684210526315789,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "switch:sylveon": {
+    "win_rate": 0.1,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:chiyu": {
+    "win_rate": 0.21052631578947367,
+    "resolved": 38,
+    "playouts": 40
+   }
+  },
+  "rec002": {
+   "move:uturn": {
+    "win_rate": 0.9736842105263158,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "move:closecombat": {
+    "win_rate": 0.8717948717948718,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:direclaw": {
+    "win_rate": 1.0,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:throatchop": {
+    "win_rate": 0.8974358974358975,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:azelf": {
+    "win_rate": 0.918918918918919,
+    "resolved": 37,
+    "playouts": 40
+   },
+   "switch:golduck": {
+    "win_rate": 0.925,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:cobalion": {
+    "win_rate": 0.8974358974358975,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:flygon": {
+    "win_rate": 0.925,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:dachsbun": {
+    "win_rate": 0.9459459459459459,
+    "resolved": 37,
+    "playouts": 40
+   }
+  },
+  "rec007": {
+   "move:playrough": {
+    "win_rate": 0.8076923076923077,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:behemothblade": {
+    "win_rate": 0.48717948717948717,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:closecombat": {
+    "win_rate": 0.6875,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:swordsdance": {
+    "win_rate": 0.5641025641025641,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:mandibuzz": {
+    "win_rate": 0.45,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:ironvaliant": {
+    "win_rate": 0.5833333333333334,
+    "resolved": 24,
+    "playouts": 40
+   },
+   "switch:empoleon": {
+    "win_rate": 0.47619047619047616,
+    "resolved": 21,
+    "playouts": 40
+   }
+  },
+  "rec011": {
+   "move:lashout": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:thunderwave": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:suckerpunch": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:bravebird": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec010": {
+   "move:protect": {
+    "win_rate": 0.9,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:hypervoice": {
+    "win_rate": 0.8717948717948718,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:wish": {
+    "win_rate": 0.9,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:calmmind": {
+    "win_rate": 0.85,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:forretress": {
+    "win_rate": 0.95,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:ditto": {
+    "win_rate": 0.8974358974358975,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:ribombee": {
+    "win_rate": 0.975,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec013": {
+   "move:earthquake": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:swordsdance": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:stoneedge": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:suckerpunch": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec000": {
+   "move:irondefense": {
+    "win_rate": 0.7931034482758621,
+    "resolved": 29,
+    "playouts": 40
+   },
+   "move:thunderwave": {
+    "win_rate": 0.9615384615384616,
+    "resolved": 26,
+    "playouts": 40
+   },
+   "move:ironhead": {
+    "win_rate": 0.7741935483870968,
+    "resolved": 31,
+    "playouts": 40
+   },
+   "move:bodypress": {
+    "win_rate": 0.782608695652174,
+    "resolved": 23,
+    "playouts": 40
+   },
+   "switch:zangoose": {
+    "win_rate": 0.84,
+    "resolved": 25,
+    "playouts": 40
+   },
+   "switch:grimmsnarl": {
+    "win_rate": 0.6521739130434783,
+    "resolved": 23,
+    "playouts": 40
+   },
+   "switch:sandslash": {
+    "win_rate": 0.5454545454545454,
+    "resolved": 22,
+    "playouts": 40
+   },
+   "switch:walkingwake": {
+    "win_rate": 0.8888888888888888,
+    "resolved": 27,
+    "playouts": 40
+   },
+   "switch:espathra": {
+    "win_rate": 0.9545454545454546,
+    "resolved": 22,
+    "playouts": 40
+   }
+  },
+  "rec009": {
+   "move:icebeam": {
+    "win_rate": 0.625,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:earthquake": {
+    "win_rate": 0.7435897435897436,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:toxic": {
+    "win_rate": 0.9,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:recover": {
+    "win_rate": 0.7948717948717948,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:dunsparce": {
+    "win_rate": 0.55,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:medicham": {
+    "win_rate": 0.8205128205128205,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:heatran": {
+    "win_rate": 0.8974358974358975,
+    "resolved": 39,
+    "playouts": 40
+   }
+  },
+  "rec015": {
+   "move:vacuumwave": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:aurasphere": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:nastyplot": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:flashcannon": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:rabsca": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:ditto": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec012": {
+   "move:hypnosis": {
+    "win_rate": 0.65,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:earthquake": {
+    "win_rate": 0.45,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:ironhead": {
+    "win_rate": 0.65,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:psychic": {
+    "win_rate": 0.6875,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:cramorant": {
+    "win_rate": 0.525,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:braviaryhisui": {
+    "win_rate": 0.47435897435897434,
+    "resolved": 39,
+    "playouts": 40
+   }
+  },
+  "rec014": {
+   "move:slackoff": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:psychic": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:earthquake": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:shellsidearm": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:torterra": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:scyther": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:entei": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec008": {
+   "move:wish": {
+    "win_rate": 0.7428571428571429,
+    "resolved": 35,
+    "playouts": 40
+   },
+   "move:protect": {
+    "win_rate": 0.8787878787878788,
+    "resolved": 33,
+    "playouts": 40
+   },
+   "move:encore": {
+    "win_rate": 0.7222222222222222,
+    "resolved": 36,
+    "playouts": 40
+   },
+   "move:dazzlinggleam": {
+    "win_rate": 0.9473684210526315,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "switch:tinglu": {
+    "win_rate": 0.8235294117647058,
+    "resolved": 34,
+    "playouts": 40
+   },
+   "switch:inteleon": {
+    "win_rate": 0.7878787878787878,
+    "resolved": 33,
+    "playouts": 40
+   },
+   "switch:regieleki": {
+    "win_rate": 0.6875,
+    "resolved": 32,
+    "playouts": 40
+   },
+   "switch:suicune": {
+    "win_rate": 0.78125,
+    "resolved": 32,
+    "playouts": 40
+   },
+   "switch:goodrahisui": {
+    "win_rate": 0.875,
+    "resolved": 32,
+    "playouts": 40
+   }
+  },
+  "rec019": {
+   "move:protect": {
+    "win_rate": 0.46153846153846156,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:haze": {
+    "win_rate": 0.375,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:scald": {
+    "win_rate": 0.475,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:wish": {
+    "win_rate": 0.475,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:luvdisc": {
+    "win_rate": 0.1625,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:zaciancrowned": {
+    "win_rate": 0.5897435897435898,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:hooh": {
+    "win_rate": 0.15,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:vileplume": {
+    "win_rate": 0.3625,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec017": {
+   "move:protect": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:bodypress": {
+    "win_rate": 0.95,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:recover": {
+    "win_rate": 0.8947368421052632,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "move:saltcure": {
+    "win_rate": 1.0,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:crabominable": {
+    "win_rate": 1.0,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:vikavolt": {
+    "win_rate": 0.975,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:staraptor": {
+    "win_rate": 0.9473684210526315,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "switch:kyogre": {
+    "win_rate": 1.0,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:trevenant": {
+    "win_rate": 0.975,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec021": {
+   "move:suckerpunch": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:ironhead": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:kowtowcleave": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:swordsdance": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:zangoose": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:oranguru": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:swampert": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:urshifurapidstrike": {
+    "win_rate": 0.975,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec023": {
+   "move:scald": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:magmortar": {
+    "win_rate": 0.975,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:hatterene": {
+    "win_rate": 0.975,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:azelf": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:froslass": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec016": {
+   "move:leafstorm": {
+    "win_rate": 0.5675675675675675,
+    "resolved": 37,
+    "playouts": 40
+   },
+   "move:suckerpunch": {
+    "win_rate": 0.5675675675675675,
+    "resolved": 37,
+    "playouts": 40
+   },
+   "move:focusblast": {
+    "win_rate": 0.3717948717948718,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:knockoff": {
+    "win_rate": 0.6973684210526315,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "switch:enamorus": {
+    "win_rate": 0.6081081081081081,
+    "resolved": 37,
+    "playouts": 40
+   },
+   "switch:kricketune": {
+    "win_rate": 0.5151515151515151,
+    "resolved": 33,
+    "playouts": 40
+   },
+   "switch:hypno": {
+    "win_rate": 0.325,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:heatran": {
+    "win_rate": 0.575,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:corviknight": {
+    "win_rate": 0.48717948717948717,
+    "resolved": 39,
+    "playouts": 40
+   }
+  },
+  "rec018": {
+   "move:moonblast": {
+    "win_rate": 0.6571428571428571,
+    "resolved": 35,
+    "playouts": 40
+   },
+   "move:auroraveil": {
+    "win_rate": 0.918918918918919,
+    "resolved": 37,
+    "playouts": 40
+   },
+   "move:blizzard": {
+    "win_rate": 0.5882352941176471,
+    "resolved": 34,
+    "playouts": 40
+   },
+   "move:freezedry": {
+    "win_rate": 0.5897435897435898,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:flygon": {
+    "win_rate": 0.3888888888888889,
+    "resolved": 36,
+    "playouts": 40
+   },
+   "switch:misdreavus": {
+    "win_rate": 0.37142857142857144,
+    "resolved": 35,
+    "playouts": 40
+   },
+   "switch:chansey": {
+    "win_rate": 0.275,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:araquanid": {
+    "win_rate": 0.06944444444444445,
+    "resolved": 36,
+    "playouts": 40
+   },
+   "switch:talonflame": {
+    "win_rate": 0.38235294117647056,
+    "resolved": 34,
+    "playouts": 40
+   }
+  },
+  "rec020": {
+   "move:calmmind": {
+    "win_rate": 0.6,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:earthpower": {
+    "win_rate": 0.5384615384615384,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:recover": {
+    "win_rate": 0.45,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:aeroblast": {
+    "win_rate": 0.7,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:darkrai": {
+    "win_rate": 0.7105263157894737,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "switch:ironboulder": {
+    "win_rate": 0.39473684210526316,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "switch:dipplin": {
+    "win_rate": 0.5641025641025641,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:thundurus": {
+    "win_rate": 0.6527777777777778,
+    "resolved": 36,
+    "playouts": 40
+   }
+  },
+  "rec026": {
+   "move:closecombat": {
+    "win_rate": 0.4,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:swordsdance": {
+    "win_rate": 0.7,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:ironhead": {
+    "win_rate": 0.55,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:stoneedge": {
+    "win_rate": 0.45,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:flygon": {
+    "win_rate": 0.2,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:sneasler": {
+    "win_rate": 0.0625,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec022": {
+   "move:recover": {
+    "win_rate": 0.15384615384615385,
+    "resolved": 26,
+    "playouts": 40
+   },
+   "move:icebeam": {
+    "win_rate": 0.125,
+    "resolved": 32,
+    "playouts": 40
+   },
+   "move:dragontail": {
+    "win_rate": 0.0,
+    "resolved": 30,
+    "playouts": 40
+   },
+   "move:scald": {
+    "win_rate": 0.21153846153846154,
+    "resolved": 26,
+    "playouts": 40
+   },
+   "switch:luxray": {
+    "win_rate": 0.0,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "switch:chansey": {
+    "win_rate": 0.225,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:clodsire": {
+    "win_rate": 0.16666666666666666,
+    "resolved": 27,
+    "playouts": 40
+   },
+   "switch:rillaboom": {
+    "win_rate": 0.14814814814814814,
+    "resolved": 27,
+    "playouts": 40
+   },
+   "switch:coalossal": {
+    "win_rate": 0.07407407407407407,
+    "resolved": 27,
+    "playouts": 40
+   }
+  },
+  "rec027": {
+   "move:recover": {
+    "win_rate": 1.0,
+    "resolved": 11,
+    "playouts": 40
+   },
+   "move:stealthrock": {
+    "win_rate": 1.0,
+    "resolved": 15,
+    "playouts": 40
+   },
+   "move:yawn": {
+    "win_rate": 1.0,
+    "resolved": 14,
+    "playouts": 40
+   },
+   "move:lavaplume": {
+    "win_rate": 1.0,
+    "resolved": 13,
+    "playouts": 40
+   },
+   "switch:heracross": {
+    "win_rate": 1.0,
+    "resolved": 12,
+    "playouts": 40
+   },
+   "switch:kyogre": {
+    "win_rate": 1.0,
+    "resolved": 20,
+    "playouts": 40
+   },
+   "switch:brutebonnet": {
+    "win_rate": 1.0,
+    "resolved": 20,
+    "playouts": 40
+   }
+  },
+  "rec028": {
+   "move:willowisp": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:fireblast": {
+    "win_rate": 0.025,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:knockoff": {
+    "win_rate": 0.025,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:focusblast": {
+    "win_rate": 0.05,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:hitmonlee": {
+    "win_rate": 0.025,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:dedenne": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:tsareena": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec025": {
+   "move:bulkup": {
+    "win_rate": 0.5128205128205128,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:earthquake": {
+    "win_rate": 0.8157894736842105,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "move:stoneedge": {
+    "win_rate": 0.675,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:closecombat": {
+    "win_rate": 0.875,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:quaquaval": {
+    "win_rate": 0.7027027027027027,
+    "resolved": 37,
+    "playouts": 40
+   },
+   "switch:rampardos": {
+    "win_rate": 0.8205128205128205,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:houndstone": {
+    "win_rate": 0.7435897435897436,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:banette": {
+    "win_rate": 0.7692307692307693,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:lokix": {
+    "win_rate": 0.7948717948717948,
+    "resolved": 39,
+    "playouts": 40
+   }
+  },
+  "rec031": {
+   "move:defog": {
+    "win_rate": 0.6,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:bravebird": {
+    "win_rate": 0.6625,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:roost": {
+    "win_rate": 0.85,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:foulplay": {
+    "win_rate": 0.5769230769230769,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:ironvaliant": {
+    "win_rate": 0.5625,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:empoleon": {
+    "win_rate": 0.3,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec033": {
+   "move:stoneedge": {
+    "win_rate": 0.5,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:shellsmash": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:liquidation": {
+    "win_rate": 0.45,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:crunch": {
+    "win_rate": 0.6625,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec029": {
+   "move:alluringvoice": {
+    "win_rate": 0.15,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:shadowball": {
+    "win_rate": 0.39473684210526316,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "move:thunderbolt": {
+    "win_rate": 0.3076923076923077,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:calmmind": {
+    "win_rate": 0.2875,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:raichualola": {
+    "win_rate": 0.3076923076923077,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:honchkrow": {
+    "win_rate": 0.075,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:meowsticf": {
+    "win_rate": 0.4473684210526316,
+    "resolved": 38,
+    "playouts": 40
+   }
+  },
+  "rec024": {
+   "move:irondefense": {
+    "win_rate": 0.8857142857142857,
+    "resolved": 35,
+    "playouts": 40
+   },
+   "move:thunderwave": {
+    "win_rate": 0.7941176470588235,
+    "resolved": 34,
+    "playouts": 40
+   },
+   "move:ironhead": {
+    "win_rate": 0.7647058823529411,
+    "resolved": 34,
+    "playouts": 40
+   },
+   "move:bodypress": {
+    "win_rate": 0.8620689655172413,
+    "resolved": 29,
+    "playouts": 40
+   },
+   "switch:zangoose": {
+    "win_rate": 0.9259259259259259,
+    "resolved": 27,
+    "playouts": 40
+   },
+   "switch:grimmsnarl": {
+    "win_rate": 0.828125,
+    "resolved": 32,
+    "playouts": 40
+   },
+   "switch:sandslash": {
+    "win_rate": 0.896551724137931,
+    "resolved": 29,
+    "playouts": 40
+   },
+   "switch:walkingwake": {
+    "win_rate": 0.8888888888888888,
+    "resolved": 36,
+    "playouts": 40
+   },
+   "switch:espathra": {
+    "win_rate": 0.7272727272727273,
+    "resolved": 33,
+    "playouts": 40
+   }
+  },
+  "rec036": {
+   "move:endeavor": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:substitute": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:flipturn": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:surf": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:gallade": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:enamorustherian": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec030": {
+   "move:irondefense": {
+    "win_rate": 0.37142857142857144,
+    "resolved": 35,
+    "playouts": 40
+   },
+   "move:bodypress": {
+    "win_rate": 0.3108108108108108,
+    "resolved": 37,
+    "playouts": 40
+   },
+   "move:rest": {
+    "win_rate": 0.5256410256410257,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:ironhead": {
+    "win_rate": 0.4230769230769231,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:skarmory": {
+    "win_rate": 0.2571428571428571,
+    "resolved": 35,
+    "playouts": 40
+   },
+   "switch:enamorustherian": {
+    "win_rate": 0.25,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "switch:screamtail": {
+    "win_rate": 0.1125,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec038": {
+   "move:psychicnoise": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:substitute": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:leechseed": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:protect": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec035": {
+   "move:thunderwave": {
+    "win_rate": 0.075,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:encore": {
+    "win_rate": 0.075,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:roost": {
+    "win_rate": 0.025,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:bugbuzz": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:golduck": {
+    "win_rate": 0.225,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:honchkrow": {
+    "win_rate": 0.1,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:morpeko": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec032": {
+   "move:hydropump": {
+    "win_rate": 0.8974358974358975,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:tinglu": {
+    "win_rate": 0.7297297297297297,
+    "resolved": 37,
+    "playouts": 40
+   },
+   "switch:regieleki": {
+    "win_rate": 0.85,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:suicune": {
+    "win_rate": 0.675,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:goodrahisui": {
+    "win_rate": 0.6052631578947368,
+    "resolved": 38,
+    "playouts": 40
+   }
+  },
+  "rec039": {
+   "move:recover": {
+    "win_rate": 0.07692307692307693,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:bugbuzz": {
+    "win_rate": 0.029411764705882353,
+    "resolved": 34,
+    "playouts": 40
+   },
+   "move:psychic": {
+    "win_rate": 0.025,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:lucario": {
+    "win_rate": 0.05128205128205128,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:kyogre": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:ditto": {
+    "win_rate": 0.025,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:decidueyehisui": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec040": {
+   "move:playrough": {
+    "win_rate": 0.9625,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:superpower": {
+    "win_rate": 0.975,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:taunt": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:substitute": {
+    "win_rate": 0.975,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:kricketune": {
+    "win_rate": 0.825,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:heatran": {
+    "win_rate": 0.7125,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:cacturne": {
+    "win_rate": 0.675,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:corviknight": {
+    "win_rate": 0.775,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec041": {
+   "move:bodypress": {
+    "win_rate": 0.05,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:irondefense": {
+    "win_rate": 0.05,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:ironhead": {
+    "win_rate": 0.025,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:rest": {
+    "win_rate": 0.025,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:annihilape": {
+    "win_rate": 0.075,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:dugtrio": {
+    "win_rate": 0.05,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:diancie": {
+    "win_rate": 0.2,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:regidrago": {
+    "win_rate": 0.1282051282051282,
+    "resolved": 39,
+    "playouts": 40
+   }
+  },
+  "rec042": {
+   "move:stealthrock": {
+    "win_rate": 0.775,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:roost": {
+    "win_rate": 0.775,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:spikes": {
+    "win_rate": 0.9,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:bravebird": {
+    "win_rate": 0.825,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:cinccino": {
+    "win_rate": 0.75,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:weavile": {
+    "win_rate": 0.75,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:pyroar": {
+    "win_rate": 0.225,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec037": {
+   "move:terablast": {
+    "win_rate": 0.4,
+    "resolved": 35,
+    "playouts": 40
+   },
+   "move:quiverdance": {
+    "win_rate": 0.4189189189189189,
+    "resolved": 37,
+    "playouts": 40
+   },
+   "move:moonblast": {
+    "win_rate": 0.6111111111111112,
+    "resolved": 36,
+    "playouts": 40
+   },
+   "move:bugbuzz": {
+    "win_rate": 0.5428571428571428,
+    "resolved": 35,
+    "playouts": 40
+   },
+   "switch:sinistchamasterpiece": {
+    "win_rate": 0.21052631578947367,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "switch:arceusfire": {
+    "win_rate": 0.43243243243243246,
+    "resolved": 37,
+    "playouts": 40
+   },
+   "switch:oricorio": {
+    "win_rate": 0.2972972972972973,
+    "resolved": 37,
+    "playouts": 40
+   },
+   "switch:maushold": {
+    "win_rate": 0.5303030303030303,
+    "resolved": 33,
+    "playouts": 40
+   }
+  },
+  "rec034": {
+   "move:protect": {
+    "win_rate": 0.6111111111111112,
+    "resolved": 36,
+    "playouts": 40
+   },
+   "move:hypervoice": {
+    "win_rate": 0.5277777777777778,
+    "resolved": 36,
+    "playouts": 40
+   },
+   "move:wish": {
+    "win_rate": 0.5,
+    "resolved": 36,
+    "playouts": 40
+   },
+   "move:calmmind": {
+    "win_rate": 0.6285714285714286,
+    "resolved": 35,
+    "playouts": 40
+   },
+   "switch:kyogre": {
+    "win_rate": 0.42424242424242425,
+    "resolved": 33,
+    "playouts": 40
+   },
+   "switch:ditto": {
+    "win_rate": 0.5714285714285714,
+    "resolved": 35,
+    "playouts": 40
+   },
+   "switch:ribombee": {
+    "win_rate": 0.5,
+    "resolved": 34,
+    "playouts": 40
+   },
+   "switch:zoroarkhisui": {
+    "win_rate": 0.4864864864864865,
+    "resolved": 37,
+    "playouts": 40
+   },
+   "switch:forretress": {
+    "win_rate": 0.47058823529411764,
+    "resolved": 34,
+    "playouts": 40
+   }
+  },
+  "rec044": {
+   "move:calmmind": {
+    "win_rate": 0.675,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:earthpower": {
+    "win_rate": 0.4358974358974359,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:recover": {
+    "win_rate": 0.5384615384615384,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:aeroblast": {
+    "win_rate": 0.55,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:darkrai": {
+    "win_rate": 0.7368421052631579,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "switch:ironboulder": {
+    "win_rate": 0.37142857142857144,
+    "resolved": 35,
+    "playouts": 40
+   },
+   "switch:dipplin": {
+    "win_rate": 0.5,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "switch:thundurus": {
+    "win_rate": 0.6486486486486487,
+    "resolved": 37,
+    "playouts": 40
+   }
+  },
+  "rec043": {
+   "move:psyshock": {
+    "win_rate": 0.925,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:encore": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:bodypress": {
+    "win_rate": 0.9487179487179487,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:gigadrain": {
+    "win_rate": 0.9230769230769231,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:persianalola": {
+    "win_rate": 0.95,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:armarouge": {
+    "win_rate": 0.9743589743589743,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:minun": {
+    "win_rate": 0.9,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:scovillain": {
+    "win_rate": 0.95,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:mabosstiff": {
+    "win_rate": 0.95,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec049": {
+   "move:knockoff": {
+    "win_rate": 0.025,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:firstimpression": {
+    "win_rate": 0.05,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:suckerpunch": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:leechlife": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:rampardos": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:banette": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:houndstone": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec046": {
+   "move:sludgebomb": {
+    "win_rate": 0.358974358974359,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:protect": {
+    "win_rate": 0.358974358974359,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:earthquake": {
+    "win_rate": 0.2631578947368421,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "move:toxic": {
+    "win_rate": 0.2702702702702703,
+    "resolved": 37,
+    "playouts": 40
+   },
+   "switch:chesnaught": {
+    "win_rate": 0.25,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "switch:suicune": {
+    "win_rate": 0.3888888888888889,
+    "resolved": 36,
+    "playouts": 40
+   },
+   "switch:ambipom": {
+    "win_rate": 0.3235294117647059,
+    "resolved": 34,
+    "playouts": 40
+   },
+   "switch:drednaw": {
+    "win_rate": 0.5,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:groudon": {
+    "win_rate": 0.5,
+    "resolved": 34,
+    "playouts": 40
+   }
+  },
+  "rec047": {
+   "move:drainingkiss": {
+    "win_rate": 0.975,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:calmmind": {
+    "win_rate": 1.0,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:mysticalfire": {
+    "win_rate": 0.9459459459459459,
+    "resolved": 37,
+    "playouts": 40
+   },
+   "move:psychic": {
+    "win_rate": 1.0,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:inteleon": {
+    "win_rate": 0.8888888888888888,
+    "resolved": 36,
+    "playouts": 40
+   },
+   "switch:greedent": {
+    "win_rate": 0.9487179487179487,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:magmortar": {
+    "win_rate": 0.9444444444444444,
+    "resolved": 36,
+    "playouts": 40
+   },
+   "switch:azelf": {
+    "win_rate": 0.9459459459459459,
+    "resolved": 37,
+    "playouts": 40
+   },
+   "switch:froslass": {
+    "win_rate": 0.9473684210526315,
+    "resolved": 38,
+    "playouts": 40
+   }
+  },
+  "rec045": {
+   "move:moongeistbeam": {
+    "win_rate": null,
+    "resolved": 0,
+    "playouts": 40
+   },
+   "move:psyshock": {
+    "win_rate": null,
+    "resolved": 0,
+    "playouts": 40
+   },
+   "move:calmmind": {
+    "win_rate": null,
+    "resolved": 0,
+    "playouts": 40
+   },
+   "move:moonlight": {
+    "win_rate": null,
+    "resolved": 0,
+    "playouts": 40
+   },
+   "switch:sylveon": {
+    "win_rate": 0.225,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:garchomp": {
+    "win_rate": 0.37037037037037035,
+    "resolved": 27,
+    "playouts": 40
+   },
+   "switch:cacturne": {
+    "win_rate": 0.7727272727272727,
+    "resolved": 22,
+    "playouts": 40
+   },
+   "switch:farigiraf": {
+    "win_rate": 0.2857142857142857,
+    "resolved": 21,
+    "playouts": 40
+   },
+   "switch:sudowoodo": {
+    "win_rate": 0.25,
+    "resolved": 24,
+    "playouts": 40
+   }
+  },
+  "rec053": {
+   "move:calmmind": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:shadowball": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:boomburst": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:roost": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:brambleghast": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:lycanroc": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:trevenant": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec054": {
+   "move:irondefense": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:bodypress": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:rest": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:ironhead": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec048": {
+   "move:spikes": {
+    "win_rate": 0.8333333333333334,
+    "resolved": 36,
+    "playouts": 40
+   },
+   "move:rapidspin": {
+    "win_rate": 0.7837837837837838,
+    "resolved": 37,
+    "playouts": 40
+   },
+   "move:knockoff": {
+    "win_rate": 0.9166666666666666,
+    "resolved": 36,
+    "playouts": 40
+   },
+   "move:earthquake": {
+    "win_rate": 0.7941176470588235,
+    "resolved": 34,
+    "playouts": 40
+   },
+   "switch:zangoose": {
+    "win_rate": 0.8947368421052632,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "switch:grimmsnarl": {
+    "win_rate": 0.7222222222222222,
+    "resolved": 36,
+    "playouts": 40
+   },
+   "switch:registeel": {
+    "win_rate": 0.9714285714285714,
+    "resolved": 35,
+    "playouts": 40
+   },
+   "switch:walkingwake": {
+    "win_rate": 0.6,
+    "resolved": 30,
+    "playouts": 40
+   },
+   "switch:espathra": {
+    "win_rate": null,
+    "resolved": 0,
+    "playouts": 40
+   }
+  },
+  "rec052": {
+   "move:bravebird": {
+    "win_rate": 0.8205128205128205,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:dragondance": {
+    "win_rate": 0.8717948717948718,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:earthquake": {
+    "win_rate": 0.9,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:roost": {
+    "win_rate": 0.8974358974358975,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:froslass": {
+    "win_rate": 0.8974358974358975,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:gothitelle": {
+    "win_rate": 0.7875,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:furret": {
+    "win_rate": 0.8974358974358975,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:phione": {
+    "win_rate": 0.875,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:lycanroc": {
+    "win_rate": 0.8875,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec050": {
+   "move:protect": {
+    "win_rate": 0.9210526315789473,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "move:wish": {
+    "win_rate": 0.8974358974358975,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:playrough": {
+    "win_rate": 0.95,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:yawn": {
+    "win_rate": 0.9,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:azelf": {
+    "win_rate": 0.7894736842105263,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "switch:golduck": {
+    "win_rate": 0.8205128205128205,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:cobalion": {
+    "win_rate": 0.8875,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:flygon": {
+    "win_rate": 0.825,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:sneasler": {
+    "win_rate": 0.875,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec057": {
+   "move:highjumpkick": {
+    "win_rate": 0.425,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:stoneedge": {
+    "win_rate": 0.3375,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:poisonjab": {
+    "win_rate": 0.4125,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:knockoff": {
+    "win_rate": 0.35,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:drednaw": {
+    "win_rate": 0.25,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:talonflame": {
+    "win_rate": 0.275,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec056": {
+   "move:calmmind": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:sleeptalk": {
+    "win_rate": 0.8974358974358975,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:scald": {
+    "win_rate": 0.975,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:rest": {
+    "win_rate": 0.9487179487179487,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:tinglu": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:regieleki": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:goodrahisui": {
+    "win_rate": 0.975,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:inteleon": {
+    "win_rate": 0.95,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec055": {
+   "move:roost": {
+    "win_rate": 0.75,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "move:surf": {
+    "win_rate": 0.8461538461538461,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:knockoff": {
+    "win_rate": 0.8421052631578947,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "move:flipturn": {
+    "win_rate": 0.7142857142857143,
+    "resolved": 35,
+    "playouts": 40
+   },
+   "switch:zaciancrowned": {
+    "win_rate": 0.6666666666666666,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:ironvaliant": {
+    "win_rate": 0.7714285714285715,
+    "resolved": 35,
+    "playouts": 40
+   },
+   "switch:mandibuzz": {
+    "win_rate": 0.8918918918918919,
+    "resolved": 37,
+    "playouts": 40
+   },
+   "switch:hitmonchan": {
+    "win_rate": 0.6666666666666666,
+    "resolved": 39,
+    "playouts": 40
+   }
+  },
+  "rec058": {
+   "move:terablast": {
+    "win_rate": 0.21212121212121213,
+    "resolved": 33,
+    "playouts": 40
+   },
+   "move:dragonclaw": {
+    "win_rate": 0.1724137931034483,
+    "resolved": 29,
+    "playouts": 40
+   },
+   "move:dragondance": {
+    "win_rate": 0.25925925925925924,
+    "resolved": 27,
+    "playouts": 40
+   },
+   "move:earthquake": {
+    "win_rate": 0.2625,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:palossand": {
+    "win_rate": 0.22727272727272727,
+    "resolved": 33,
+    "playouts": 40
+   }
+  },
+  "rec051": {
+   "move:bravebird": {
+    "win_rate": 0.7586206896551724,
+    "resolved": 29,
+    "playouts": 40
+   },
+   "move:knockoff": {
+    "win_rate": 0.76,
+    "resolved": 25,
+    "playouts": 40
+   },
+   "move:stoneedge": {
+    "win_rate": 0.7619047619047619,
+    "resolved": 21,
+    "playouts": 40
+   },
+   "move:roost": {
+    "win_rate": 0.6521739130434783,
+    "resolved": 23,
+    "playouts": 40
+   },
+   "switch:dragapult": {
+    "win_rate": 0.609375,
+    "resolved": 32,
+    "playouts": 40
+   },
+   "switch:deoxysdefense": {
+    "win_rate": 1.0,
+    "resolved": 3,
+    "playouts": 40
+   },
+   "switch:sylveon": {
+    "win_rate": 0.7962962962962963,
+    "resolved": 27,
+    "playouts": 40
+   },
+   "switch:muk": {
+    "win_rate": 0.7647058823529411,
+    "resolved": 34,
+    "playouts": 40
+   },
+   "switch:chiyu": {
+    "win_rate": 0.8333333333333334,
+    "resolved": 30,
+    "playouts": 40
+   }
+  },
+  "rec061": {
+   "move:shadowball": {
+    "win_rate": 0.6,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:calmmind": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:strengthsap": {
+    "win_rate": 0.475,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:matchagotcha": {
+    "win_rate": 0.1,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:maushold": {
+    "win_rate": 0.825,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec064": {
+   "move:defog": {
+    "win_rate": 0.05,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:roost": {
+    "win_rate": 0.175,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:bodypress": {
+    "win_rate": 0.075,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:bravebird": {
+    "win_rate": 0.1,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:cacturne": {
+    "win_rate": 0.025,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec065": {
+   "move:diamondstorm": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:stealthrock": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:bodypress": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:moonblast": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:regidrago": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec063": {
+   "move:earthquake": {
+    "win_rate": 0.975,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:dragondance": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:roost": {
+    "win_rate": 1.0,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:bravebird": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:minun": {
+    "win_rate": 0.85,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:klawf": {
+    "win_rate": 1.0,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "switch:reshiram": {
+    "win_rate": 0.975,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:basculinbluestriped": {
+    "win_rate": 0.825,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:palafin": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec060": {
+   "move:protect": {
+    "win_rate": 0.675,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:wish": {
+    "win_rate": 0.8461538461538461,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:foulplay": {
+    "win_rate": 0.6923076923076923,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:toxic": {
+    "win_rate": 0.6375,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:bronzong": {
+    "win_rate": 0.575,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:manaphy": {
+    "win_rate": 0.6842105263157895,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "switch:eternatus": {
+    "win_rate": 0.6447368421052632,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "switch:braviaryhisui": {
+    "win_rate": 0.5256410256410257,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:cramorant": {
+    "win_rate": 0.6666666666666666,
+    "resolved": 39,
+    "playouts": 40
+   }
+  },
+  "rec059": {
+   "move:terablast": {
+    "win_rate": 1.0,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "move:substitute": {
+    "win_rate": 0.9142857142857143,
+    "resolved": 35,
+    "playouts": 40
+   },
+   "move:nastyplot": {
+    "win_rate": 0.8918918918918919,
+    "resolved": 37,
+    "playouts": 40
+   },
+   "move:shadowball": {
+    "win_rate": 0.9743589743589743,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:flapple": {
+    "win_rate": 0.9722222222222222,
+    "resolved": 36,
+    "playouts": 40
+   },
+   "switch:greedent": {
+    "win_rate": 0.9714285714285714,
+    "resolved": 35,
+    "playouts": 40
+   },
+   "switch:perrserker": {
+    "win_rate": 0.972972972972973,
+    "resolved": 37,
+    "playouts": 40
+   },
+   "switch:furret": {
+    "win_rate": 0.8918918918918919,
+    "resolved": 37,
+    "playouts": 40
+   },
+   "switch:bombirdier": {
+    "win_rate": 0.9230769230769231,
+    "resolved": 39,
+    "playouts": 40
+   }
+  },
+  "rec066": {
+   "move:terablast": {
+    "win_rate": 0.625,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:swordsdance": {
+    "win_rate": 0.05263157894736842,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "move:bravebird": {
+    "win_rate": 0.6216216216216216,
+    "resolved": 37,
+    "playouts": 40
+   },
+   "move:flareblitz": {
+    "win_rate": 0.8421052631578947,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "switch:ninetalesalola": {
+    "win_rate": 0.4722222222222222,
+    "resolved": 36,
+    "playouts": 40
+   },
+   "switch:misdreavus": {
+    "win_rate": 0.3076923076923077,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:chansey": {
+    "win_rate": 0.475,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:flygon": {
+    "win_rate": 0.5897435897435898,
+    "resolved": 39,
+    "playouts": 40
+   }
+  },
+  "rec062": {
+   "move:knockoff": {
+    "win_rate": 0.8461538461538461,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:swordsdance": {
+    "win_rate": 0.7714285714285715,
+    "resolved": 35,
+    "playouts": 40
+   },
+   "move:bodyslam": {
+    "win_rate": 0.7567567567567568,
+    "resolved": 37,
+    "playouts": 40
+   },
+   "move:earthquake": {
+    "win_rate": 0.7142857142857143,
+    "resolved": 35,
+    "playouts": 40
+   },
+   "switch:scovillain": {
+    "win_rate": 0.8888888888888888,
+    "resolved": 36,
+    "playouts": 40
+   },
+   "switch:cinccino": {
+    "win_rate": 0.6785714285714286,
+    "resolved": 28,
+    "playouts": 40
+   },
+   "switch:exeggutor": {
+    "win_rate": 0.6875,
+    "resolved": 32,
+    "playouts": 40
+   },
+   "switch:kyuremblack": {
+    "win_rate": 0.8181818181818182,
+    "resolved": 33,
+    "playouts": 40
+   }
+  },
+  "rec071": {
+   "move:earthquake": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:roost": {
+    "win_rate": 0.075,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:headbutt": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:glare": {
+    "win_rate": 0.025,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:dachsbun": {
+    "win_rate": 0.05,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec069": {
+   "move:protect": {
+    "win_rate": 0.1,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:calmmind": {
+    "win_rate": 0.1125,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:wish": {
+    "win_rate": 0.0625,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:hypervoice": {
+    "win_rate": 0.2,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:cacturne": {
+    "win_rate": 0.025,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:farigiraf": {
+    "win_rate": 0.20270270270270271,
+    "resolved": 37,
+    "playouts": 40
+   }
+  },
+  "rec068": {
+   "move:calmmind": {
+    "win_rate": 0.6153846153846154,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:earthpower": {
+    "win_rate": 0.6153846153846154,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:recover": {
+    "win_rate": 0.48717948717948717,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:aeroblast": {
+    "win_rate": 0.717948717948718,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:darkrai": {
+    "win_rate": 0.5,
+    "resolved": 36,
+    "playouts": 40
+   },
+   "switch:ironboulder": {
+    "win_rate": 0.47368421052631576,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "switch:dipplin": {
+    "win_rate": 0.475,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:thundurus": {
+    "win_rate": 0.6111111111111112,
+    "resolved": 36,
+    "playouts": 40
+   }
+  },
+  "rec067": {
+   "move:psyshock": {
+    "win_rate": 0.9230769230769231,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:encore": {
+    "win_rate": 0.9375,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:bodypress": {
+    "win_rate": 0.868421052631579,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "move:gigadrain": {
+    "win_rate": 0.925,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:persianalola": {
+    "win_rate": 0.875,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:armarouge": {
+    "win_rate": 0.8974358974358975,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:minun": {
+    "win_rate": 0.875,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:scovillain": {
+    "win_rate": 0.8375,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:mabosstiff": {
+    "win_rate": 0.9230769230769231,
+    "resolved": 39,
+    "playouts": 40
+   }
+  },
+  "rec073": {
+   "move:zenheadbutt": {
+    "win_rate": 0.6666666666666666,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:earthquake": {
+    "win_rate": 0.717948717948718,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:firepunch": {
+    "win_rate": 0.6,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:rockslide": {
+    "win_rate": 0.725,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:quaquaval": {
+    "win_rate": 0.45,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:houndstone": {
+    "win_rate": 0.4875,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:banette": {
+    "win_rate": 0.3375,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:lokix": {
+    "win_rate": 0.75,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec074": {
+   "move:dracometeor": {
+    "win_rate": 0.8461538461538461,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:rapidspin": {
+    "win_rate": 0.48717948717948717,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:knockoff": {
+    "win_rate": 0.675,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:shedtail": {
+    "win_rate": 0.7875,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:gengar": {
+    "win_rate": 0.6923076923076923,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:donphan": {
+    "win_rate": 0.675,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:ironvaliant": {
+    "win_rate": 0.7307692307692307,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:skarmory": {
+    "win_rate": 0.575,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec077": {
+   "move:nastyplot": {
+    "win_rate": 0.05,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:alluringvoice": {
+    "win_rate": 0.0625,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:psyshock": {
+    "win_rate": 0.05128205128205128,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:thunderbolt": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:honchkrow": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec076": {
+   "move:bravebird": {
+    "win_rate": 0.975,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:dragondance": {
+    "win_rate": 0.9,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:earthquake": {
+    "win_rate": 0.975,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:froslass": {
+    "win_rate": 0.975,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:gothitelle": {
+    "win_rate": 0.975,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:furret": {
+    "win_rate": 1.0,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:phione": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:lycanroc": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec079": {
+   "move:roost": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:surf": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:knockoff": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:flipturn": {
+    "win_rate": 0.2,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec072": {
+   "move:irondefense": {
+    "win_rate": 0.6666666666666666,
+    "resolved": 24,
+    "playouts": 40
+   },
+   "move:thunderwave": {
+    "win_rate": 0.6296296296296297,
+    "resolved": 27,
+    "playouts": 40
+   },
+   "move:ironhead": {
+    "win_rate": 0.68,
+    "resolved": 25,
+    "playouts": 40
+   },
+   "move:bodypress": {
+    "win_rate": 0.6666666666666666,
+    "resolved": 24,
+    "playouts": 40
+   },
+   "switch:zangoose": {
+    "win_rate": 0.8709677419354839,
+    "resolved": 31,
+    "playouts": 40
+   },
+   "switch:grimmsnarl": {
+    "win_rate": 0.7222222222222222,
+    "resolved": 18,
+    "playouts": 40
+   },
+   "switch:sandslash": {
+    "win_rate": 0.5625,
+    "resolved": 16,
+    "playouts": 40
+   },
+   "switch:walkingwake": {
+    "win_rate": 0.92,
+    "resolved": 25,
+    "playouts": 40
+   },
+   "switch:espathra": {
+    "win_rate": 0.8181818181818182,
+    "resolved": 22,
+    "playouts": 40
+   }
+  },
+  "rec075": {
+   "move:thunder": {
+    "win_rate": 0.631578947368421,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "move:originpulse": {
+    "win_rate": 0.631578947368421,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "move:icebeam": {
+    "win_rate": 0.42105263157894735,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "move:waterspout": {
+    "win_rate": 0.775,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:magcargo": {
+    "win_rate": 0.6923076923076923,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:heracross": {
+    "win_rate": 0.6410256410256411,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:blastoise": {
+    "win_rate": 0.4358974358974359,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:brutebonnet": {
+    "win_rate": 0.8108108108108109,
+    "resolved": 37,
+    "playouts": 40
+   }
+  },
+  "rec070": {
+   "move:swordsdance": {
+    "win_rate": 0.6842105263157895,
+    "resolved": 19,
+    "playouts": 40
+   },
+   "move:grassyglide": {
+    "win_rate": null,
+    "resolved": 0,
+    "playouts": 40
+   },
+   "move:woodhammer": {
+    "win_rate": 0.6153846153846154,
+    "resolved": 13,
+    "playouts": 40
+   },
+   "move:highhorsepower": {
+    "win_rate": 0.875,
+    "resolved": 16,
+    "playouts": 40
+   },
+   "switch:luxray": {
+    "win_rate": null,
+    "resolved": 0,
+    "playouts": 40
+   },
+   "switch:chansey": {
+    "win_rate": null,
+    "resolved": 0,
+    "playouts": 40
+   },
+   "switch:clodsire": {
+    "win_rate": null,
+    "resolved": 0,
+    "playouts": 40
+   },
+   "switch:milotic": {
+    "win_rate": null,
+    "resolved": 0,
+    "playouts": 40
+   },
+   "switch:coalossal": {
+    "win_rate": null,
+    "resolved": 0,
+    "playouts": 40
+   }
+  },
+  "rec081": {
+   "move:voltswitch": {
+    "win_rate": 0.725,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:overheat": {
+    "win_rate": 0.6410256410256411,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:supercellslam": {
+    "win_rate": 0.8289473684210527,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "move:highhorsepower": {
+    "win_rate": 0.7435897435897436,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:dunsparce": {
+    "win_rate": 0.2692307692307692,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:medicham": {
+    "win_rate": 0.868421052631579,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "switch:quagsire": {
+    "win_rate": 0.7222222222222222,
+    "resolved": 36,
+    "playouts": 40
+   },
+   "switch:heatran": {
+    "win_rate": 0.5641025641025641,
+    "resolved": 39,
+    "playouts": 40
+   }
+  },
+  "rec083": {
+   "move:protect": {
+    "win_rate": 0.7692307692307693,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:aurawheel": {
+    "win_rate": 0.7,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:partingshot": {
+    "win_rate": 0.9473684210526315,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "move:rapidspin": {
+    "win_rate": 0.6923076923076923,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:illumise": {
+    "win_rate": 0.8888888888888888,
+    "resolved": 36,
+    "playouts": 40
+   },
+   "switch:honchkrow": {
+    "win_rate": 0.925,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:golduck": {
+    "win_rate": 0.575,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:decidueyehisui": {
+    "win_rate": 0.8,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec078": {
+   "move:spikes": {
+    "win_rate": 0.4722222222222222,
+    "resolved": 36,
+    "playouts": 40
+   },
+   "move:freezedry": {
+    "win_rate": 0.7714285714285715,
+    "resolved": 35,
+    "playouts": 40
+   },
+   "move:taunt": {
+    "win_rate": 0.44594594594594594,
+    "resolved": 37,
+    "playouts": 40
+   },
+   "move:earthquake": {
+    "win_rate": 0.4444444444444444,
+    "resolved": 36,
+    "playouts": 40
+   },
+   "switch:lunala": {
+    "win_rate": 0.9027777777777778,
+    "resolved": 36,
+    "playouts": 40
+   },
+   "switch:mandibuzz": {
+    "win_rate": 0.6625,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:ogerponwellspring": {
+    "win_rate": 0.7777777777777778,
+    "resolved": 36,
+    "playouts": 40
+   },
+   "switch:weezing": {
+    "win_rate": 0.6621621621621622,
+    "resolved": 37,
+    "playouts": 40
+   },
+   "switch:rhyperior": {
+    "win_rate": 0.6111111111111112,
+    "resolved": 36,
+    "playouts": 40
+   }
+  },
+  "rec086": {
+   "move:bugbite": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:dualwingbeat": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:closecombat": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:swordsdance": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:torterra": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:entei": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec080": {
+   "move:closecombat": {
+    "win_rate": 0.5135135135135135,
+    "resolved": 37,
+    "playouts": 40
+   },
+   "move:bulkup": {
+    "win_rate": 0.5512820512820513,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:roost": {
+    "win_rate": 0.6538461538461539,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:bravebird": {
+    "win_rate": 0.6794871794871795,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:ironjugulis": {
+    "win_rate": 0.5921052631578947,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "switch:reshiram": {
+    "win_rate": 0.6410256410256411,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:golem": {
+    "win_rate": 0.6923076923076923,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:phione": {
+    "win_rate": 0.5921052631578947,
+    "resolved": 38,
+    "playouts": 40
+   },
+   "switch:passimian": {
+    "win_rate": 0.3918918918918919,
+    "resolved": 37,
+    "playouts": 40
+   }
+  },
+  "rec087": {
+   "move:originpulse": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:icebeam": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:thunder": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:calmmind": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:lucario": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:rabsca": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:ditto": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:decidueyehisui": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec082": {
+   "move:ironhead": {
+    "win_rate": 0.5555555555555556,
+    "resolved": 36,
+    "playouts": 40
+   },
+   "move:stealthrock": {
+    "win_rate": 0.48484848484848486,
+    "resolved": 33,
+    "playouts": 40
+   },
+   "move:rapidspin": {
+    "win_rate": 0.4411764705882353,
+    "resolved": 34,
+    "playouts": 40
+   },
+   "move:voltswitch": {
+    "win_rate": 0.4594594594594595,
+    "resolved": 37,
+    "playouts": 40
+   },
+   "switch:kyogre": {
+    "win_rate": 0.475,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:ditto": {
+    "win_rate": 0.5483870967741935,
+    "resolved": 31,
+    "playouts": 40
+   },
+   "switch:ribombee": {
+    "win_rate": 0.45714285714285713,
+    "resolved": 35,
+    "playouts": 40
+   },
+   "switch:zoroarkhisui": {
+    "win_rate": 0.3472222222222222,
+    "resolved": 36,
+    "playouts": 40
+   },
+   "switch:sylveon": {
+    "win_rate": 0.5921052631578947,
+    "resolved": 38,
+    "playouts": 40
+   }
+  },
+  "rec089": {
+   "move:drainpunch": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:bulkup": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:rest": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:ragefist": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:diancie": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:regidrago": {
+    "win_rate": 0.0,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "kf-overswitch-ko": {
+   "move:earthquake": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:outrage": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:stoneedge": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:swordsdance": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:corviknight": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:toxapex": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "kf-overswitch-favourable": {
+   "move:stoneedge": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:crunch": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:icebeam": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:corviknight": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:toxapex": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec084": {
+   "move:sacredsword": {
+    "win_rate": 0.725,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:nightslash": {
+    "win_rate": 0.575,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:psychocut": {
+    "win_rate": 0.7948717948717948,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "move:agility": {
+    "win_rate": 0.7692307692307693,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:enamorustherian": {
+    "win_rate": 0.6875,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:hydreigon": {
+    "win_rate": 0.6625,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:yanmega": {
+    "win_rate": 0.8589743589743589,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:luvdisc": {
+    "win_rate": 0.775,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "kf-setup-done": {
+   "move:outrage": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:dragondance": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:extremespeed": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:earthquake": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:corviknight": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:toxapex": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   }
+  },
+  "rec088": {
+   "move:icebeam": {
+    "win_rate": 0.075,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:hydropump": {
+    "win_rate": 0.1,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:freezedry": {
+    "win_rate": 0.15,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:sparklingaria": {
+    "win_rate": 0.075,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:heracross": {
+    "win_rate": 0.125,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:vaporeon": {
+    "win_rate": 0.05,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:pecharunt": {
+    "win_rate": 0.48717948717948717,
+    "resolved": 39,
+    "playouts": 40
+   }
+  },
+  "rec085": {
+   "move:dracometeor": {
+    "win_rate": 0.45,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:flamethrower": {
+    "win_rate": 0.4,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:moonlight": {
+    "win_rate": 0.325,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:woodhammer": {
+    "win_rate": 0.35,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:rhydon": {
+    "win_rate": 0.6153846153846154,
+    "resolved": 39,
+    "playouts": 40
+   },
+   "switch:dugtrio": {
+    "win_rate": 0.475,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:deoxysspeed": {
+    "win_rate": 0.125,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:solgaleo": {
+    "win_rate": 0.35,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:magearnaoriginal": {
+    "win_rate": 0.5512820512820513,
+    "resolved": 39,
+    "playouts": 40
+   }
+  },
+  "kf-setup-free": {
+   "move:waterfall": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:dragondance": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:stoneedge": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:bravebird": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:corviknight": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:blissey": {
+    "win_rate": 0.8918918918918919,
+    "resolved": 37,
+    "playouts": 40
+   }
+  },
+  "kf-chip-wall": {
+   "move:moonblast": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:toxic": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "move:flamethrower": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:corviknight": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   },
+   "switch:toxapex": {
+    "win_rate": 1.0,
+    "resolved": 40,
+    "playouts": 40
+   }
+  }
+ }
+}

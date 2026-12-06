@@ -86,6 +86,8 @@ PROVIDERS: dict[str, Provider] = {
     "ollama": Provider("ollama", None, "OLLAMA_BASE_URL", "http://localhost:11434/v1", True),
     # Not OpenAI-compatible: ``LLMClient`` sends it through the official SDK (``AnthropicTransport``)
     "anthropic": Provider("anthropic", "ANTHROPIC_API_KEY", "ANTHROPIC_BASE_URL", "https://api.anthropic.com", False),
+    # The local Codex CLI on the maintainer's ChatGPT plan: no key and no per-call bill (``CodexTransport``)
+    "codex": Provider("codex", None, "CODEX_BIN", "codex", True),
 }
 
 
@@ -493,6 +495,53 @@ def _iso_now() -> str:
 _UNSAFE = re.compile(r"[^A-Za-z0-9_.-]+")
 
 
+class CodexTransport:
+    """The ``Transport`` for the ``codex`` provider: one ``codex exec`` run per call, read-only, in an empty
+    folder, with no user config, rules or saved session. The messages go in as one prompt and the agent's
+    last message comes back in the OpenAI chat shape.
+
+    Codex wraps every prompt in its own agent instructions (about 18k input tokens a call), so its token
+    counts are much larger than the prompt alone. ``base_url`` is the ``codex`` binary to run."""
+
+    def __init__(self, binary: str = "codex", run: Any = None):
+        import subprocess
+
+        self._binary, self._run = binary, run or subprocess.run
+
+    def __call__(self, url: str, headers: Mapping[str, str], payload: dict[str, Any], timeout: float) -> dict[str, Any]:
+        import subprocess
+        import tempfile
+
+        prompt = "\n\n".join(f"[{m['role']}]\n{m['content']}" for m in payload["messages"])
+        prompt += "\n\nAnswer directly in your reply. Don't run commands or read files."
+        cmd = [self._binary, "exec", "--ephemeral", "--skip-git-repo-check", "--ignore-user-config", "--ignore-rules",
+               "-s", "read-only", "-m", payload["model"], "-c", 'model_reasoning_effort="low"', "--json", "-"]
+        with tempfile.TemporaryDirectory(prefix="codex-call-") as folder:
+            try:
+                done = self._run(cmd, input=prompt, capture_output=True, text=True, timeout=timeout, cwd=folder)
+            except subprocess.TimeoutExpired:
+                raise TransientError(f"codex: no reply in {timeout:.0f} s") from None
+            except OSError as e:
+                raise LLMError(f"codex: couldn't run {self._binary!r}: {e}") from None
+        text: Optional[str] = None
+        usage: dict[str, Any] = {}
+        for line in done.stdout.splitlines():
+            try:
+                event = json.loads(line)
+            except ValueError:
+                continue
+            item = event.get("item") or {}
+            if event.get("type") == "item.completed" and item.get("type") == "agent_message":
+                text = item.get("text", "")
+            elif event.get("type") == "turn.completed":
+                usage = event.get("usage") or {}
+        if text is None:
+            raise TransientError(f"codex: exit {done.returncode}, no reply: {(done.stderr or done.stdout)[-300:]}")
+        return {"choices": [{"message": {"content": text}}],
+                "usage": {"prompt_tokens": int(usage.get("input_tokens", 0)),
+                          "completion_tokens": int(usage.get("output_tokens", 0)) + int(usage.get("reasoning_output_tokens", 0))}}
+
+
 class LLMClient:
     """One model on one provider, with a budget, a log and optional tracing.
 
@@ -535,7 +584,14 @@ class LLMClient:
                 import anthropic  # noqa: F401
             except ImportError:
                 raise LLMConfigError("the anthropic provider needs the SDK: pip install anthropic") from None
-        self.transport = transport or (AnthropicTransport(self._key, self.base_url) if provider == "anthropic" else urllib_transport)
+        if transport is None:
+            if provider == "anthropic":
+                transport = AnthropicTransport(self._key, self.base_url)
+            elif provider == "codex":
+                transport = CodexTransport(self.base_url)
+            else:
+                transport = urllib_transport
+        self.transport = transport
         self.timeout = timeout
         self.retries = retries
         self._sleep = sleep
