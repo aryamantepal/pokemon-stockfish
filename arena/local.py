@@ -26,7 +26,7 @@ import time
 from concurrent.futures import Future, ProcessPoolExecutor, ThreadPoolExecutor, as_completed, wait
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional, Tuple
+from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from arena.runner import (
     ArenaStatistics, FailedMoveStats, ResultsWriter, SwitchingStats, TimedAgentWrapper, _summarize_records,
@@ -37,6 +37,9 @@ from arena.sim import AgentForfeit
 from pkmn_engine.agent import PokeEnvAgentAdapter
 from pkmn_engine.showdown_sim import SHOWDOWN_DIR, available
 from pkmn_engine.state import BattleState
+
+if TYPE_CHECKING:
+    from arena.decision_log import DecisionLog
 
 logger = logging.getLogger(__name__)
 
@@ -136,6 +139,7 @@ class Seat:
     choices_sent: int = 0  # for this request: more than one means Showdown rejected an earlier one
     invalid_actions: int = 0
     last_choice: Optional[str] = None
+    log: Optional[List[Dict[str, Any]]] = None  # this battle's decision rows, when the decision log records this side
 
     def feed(self, lines: List[str]) -> None:
         """Hands this side's lines to its ``Battle`` the way poke-env's ``Player`` does.
@@ -183,13 +187,22 @@ class Seat:
             if battle.teampreview:
                 return self.team_order()
             state = BattleState.from_poke_env(battle)
+            random_before = self._random_moves() if self.log is not None else 0
             action = self.timed.choose_action(state)
         except AgentForfeit:
             return None
         order, invalid = PokeEnvAgentAdapter.resolve_order(self.timed, action, state, battle)
         self.invalid_actions += invalid
+        if self.log is not None:
+            from arena.decision_log import decision_row
+
+            self.log.append(decision_row(state, action, own=self._random_moves() == random_before))
         message = order.message
         return message.removeprefix("/choose ")
+
+    def _random_moves(self) -> int:
+        """Moves played in place of the agent's choice so far this battle (the clock's count)."""
+        return int(self.timed.battle_clocks.get(self.battle.battle_tag, {}).get("random_moves", 0))
 
     def team_order(self) -> str:
         """A random lead and order at team preview. On a server poke-env's ``Player.random_teampreview`` picks
@@ -231,12 +244,14 @@ def play_battle(
     pool: Optional[ThreadPoolExecutor] = None,
     keep_protocol: bool = False,
     fallback_counts: Optional[Callable[[], Tuple[int, int]]] = None,
+    decision_log: Optional["DecisionLog"] = None,
 ) -> BattleResult:
     """Plays battle number ``index`` (0-based) and returns its result.
 
     The challenger is p1 on even indexes and p2 on odd ones. ``seed`` fixes the simulator's randomness
     (teams, rolls, speed ties); agents with their own unseeded randomness still vary.
-    ``fallback_counts`` returns the (challenger, benchmark) lookahead fallbacks logged so far."""
+    ``fallback_counts`` returns the (challenger, benchmark) lookahead fallbacks logged so far.
+    ``decision_log`` records each decision of the sides it logs, written when the battle ends (not if it stalls)."""
     battle_id = f"battle-{battle_format}-{index + 1}"
     challenger_is_p1 = index % 2 == 0
     timed = (challenger, benchmark) if challenger_is_p1 else (benchmark, challenger)
@@ -248,6 +263,9 @@ def play_battle(
     }
     ours = seats["p1" if challenger_is_p1 else "p2"]
     theirs = seats["p2" if challenger_is_p1 else "p1"]
+    if decision_log is not None:
+        ours.log = [] if decision_log.logs("challenger") else None
+        theirs.log = [] if decision_log.logs("benchmark") else None
     # Showdown's PRNG state is four 16-bit words. Draw every word, for the battle and for each side's team, from
     # one mixed stream, so that battles with nearby seeds don't share most of their PRNG state.
     mixer = random.Random(random.getrandbits(64) if seed is None else seed * 1_000_003 + index)
@@ -297,8 +315,17 @@ def play_battle(
             pool.shutdown(wait=False)
 
     battle = ours.battle
-    outcome = "win" if battle.won else "loss" if battle.lost else "draw"
+    outcome = _outcome(battle)
     turns = battle.turn
+    if decision_log is not None and not stalled:
+        for side, seat, other in (("challenger", ours, theirs), ("benchmark", theirs, ours)):
+            if seat.log:
+                decision_log.write_battle(seat.log, {
+                    "battle_id": battle_id, "index": index, "seed": seed, "sim_seed": sim_seed,
+                    "player_seeds": player_seeds, "format": battle_format, "side": side, "role": seat.role,
+                    "agent": seat.timed.name, "opponent": other.timed.name,
+                    "outcome": _outcome(seat.battle), "turns": seat.battle.turn,
+                })
     ours_clock = challenger.pop_battle_clock(battle_id)
     theirs_clock = benchmark.pop_battle_clock(battle_id)
     record = battle_record(battle_id, battle_format, challenger, benchmark.name, outcome, turns, ours_clock)
@@ -313,6 +340,11 @@ def play_battle(
         failed_moves=challenger_failed_moves(battle), stalled=stalled,
         protocol=["|".join(p) for p in battle._replay_data] if keep_protocol else [],
     )
+
+
+def _outcome(battle: Any) -> str:
+    """The finished battle's result for the side whose ``Battle`` this is."""
+    return "win" if battle.won else "loss" if battle.lost else "draw"
 
 
 class FallbackCounter(logging.Handler):
@@ -354,7 +386,12 @@ def _init_worker(config: Dict[str, Any]) -> None:
         host=BattleHost(),
         pool=ThreadPoolExecutor(max_workers=2),
         counter=counter,
+        log=None,
     )
+    if config.get("decision_log"):
+        from arena.decision_log import DecisionLog
+
+        _worker["log"] = DecisionLog(config["decision_log"], config["run"], config["log_sides"])
 
 
 def _play_index(index: int) -> Optional[BattleResult]:
@@ -368,6 +405,7 @@ def _play_index(index: int) -> Optional[BattleResult]:
             w["host"], w["challenger"], w["benchmark"], index=index, battle_format=c["battle_format"], seed=c["seed"],
             challenger_team=c["challenger_team"], benchmark_team=c["benchmark_team"],
             battle_timeout_seconds=c["battle_timeout_seconds"], pool=w["pool"], fallback_counts=counts,
+            decision_log=w["log"],
         )
     except Exception:
         logger.exception("battle %d failed in the runner and was dropped", index + 1)
@@ -398,13 +436,17 @@ def run_local_tournament(
     benchmark_team: Optional[str] = None,
     results_jsonl: Optional[str] = None,
     on_result: Optional[Callable[[BattleResult], None]] = None,
+    decision_log: Optional[str] = None,
+    log_sides: Sequence[str] = ("challenger",),
 ) -> ArenaStatistics:
     """Plays ``matches`` battles between two agents (a keyword or path, as ``load_agent_from_path`` takes)
     on ``workers`` processes and returns the same statistics ``run_showdown_tournament`` does.
 
     ``results_jsonl`` gets one line per battle as each finishes, so the order is completion order.
     A battle that outlives ``battle_timeout_seconds``, or fails inside the runner, is counted in
-    ``stalled_battles`` and left out, as the server path does; the series goes on. Fixed-team formats need a team for each side (Showdown export text)."""
+    ``stalled_battles`` and left out, as the server path does; the series goes on. Fixed-team formats need a team for each side (Showdown export text).
+    ``decision_log`` is a directory for the decision log of ``log_sides`` (``arena/decision_log.py``); None, the
+    default, logs nothing."""
     if is_fixed_team_format(battle_format) and not (challenger_team and benchmark_team):
         raise ValueError(f"{battle_format} needs a team for both sides (Showdown export format)")
     if not available():
@@ -413,7 +455,12 @@ def run_local_tournament(
         challenger=challenger, benchmark=benchmark, battle_format=battle_format, seed=seed,
         timeout_seconds=timeout_seconds, reset_timeout_seconds=reset_timeout_seconds,
         battle_timeout_seconds=battle_timeout_seconds, challenger_team=challenger_team, benchmark_team=benchmark_team,
+        decision_log=decision_log, log_sides=tuple(log_sides), run=None,
     )
+    if decision_log:
+        from arena.decision_log import new_run_id
+
+        config["run"] = new_run_id()
     names = (load_agent_from_path(challenger).name, load_agent_from_path(benchmark).name)
     writer = ResultsWriter(results_jsonl)
     results: List[BattleResult] = []

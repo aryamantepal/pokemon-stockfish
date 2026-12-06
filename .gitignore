@@ -62,3 +62,7 @@ logs/
 .claude/worktrees/
 .hypothesis/
 .mypy_cache/
+
+# Tiny policy (#171): decision logs and checkpoints stay local. Never commit data or weights.
+/data/
+/checkpoints/
