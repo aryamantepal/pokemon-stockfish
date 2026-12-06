@@ -508,7 +508,7 @@ class CodexTransport:
 
         self._binary, self._run = binary, run or subprocess.run
 
-    def __call__(self, url: str, headers: Mapping[str, str], payload: dict, timeout: float) -> dict:
+    def __call__(self, url: str, headers: Mapping[str, str], payload: dict[str, Any], timeout: float) -> dict[str, Any]:
         import subprocess
         import tempfile
 
@@ -523,7 +523,8 @@ class CodexTransport:
                 raise TransientError(f"codex: no reply in {timeout:.0f} s") from None
             except OSError as e:
                 raise LLMError(f"codex: couldn't run {self._binary!r}: {e}") from None
-        text, usage = None, {}
+        text: Optional[str] = None
+        usage: dict[str, Any] = {}
         for line in done.stdout.splitlines():
             try:
                 event = json.loads(line)
