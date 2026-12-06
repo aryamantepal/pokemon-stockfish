@@ -96,7 +96,8 @@ def test_last_turn_moves_reads_poke_env_events():
 
 def test_arceus_feeds_the_tracker_and_ends_a_battle_with_a_clean_slate():
     agent = Arceus()
-    assert agent.speed_beliefs
+    assert not agent.speed_beliefs  # off by default (#140: no measured change)
+    agent.speed_beliefs = True
     agent.speed_tracker.obs["flygon"] = [SpeedObs(1, 1, None, None, True)]
     agent.reset("t")
     assert agent.speed_tracker.obs == {}
