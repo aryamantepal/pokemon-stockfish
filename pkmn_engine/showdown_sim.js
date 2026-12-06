@@ -32,7 +32,7 @@ function seedOf(n) {
 
 // How many sets were drawn, per request kind ("sample" for opponent_view, "step" for a turn), and how:
 // free (nothing revealed), matched, composed, relaxed1..3 (see consistentSet) or noData. Read with {counters: true}.
-const counters = {sample: {draws: 0, unexplainedMoves: 0}, step: {draws: 0, unexplainedMoves: 0}};
+const counters = {sample: {draws: 0, unexplainedMoves: 0, speedSeen: 0, speedFiltered: 0}, step: {draws: 0, unexplainedMoves: 0, speedSeen: 0, speedFiltered: 0}};
 const DRAWS = 48; // the most random-battle sets drawn at one constraint level (a draw costs about 0.03 ms)
 // No cache of failed levels: a draw must depend only on the request (its seed and the views), so that worker
 // processes and replayed seeds agree (ShowdownSimEngine(workers=N), step_many(seed=)). A hopeless level costs
@@ -75,7 +75,7 @@ function weighted(weights) {
 // A known move that no role of the species has (called by Metronome, taken by Mimic, or a gap in
 // Showdown's data) is left out of the matching; the caller still keeps it in the set.
 // Returns {set, how}; `set` is null for a species with no table.
-function consistentSet(species, known, ability, tera, item, path) {
+function consistentSet(species, known, ability, tera, item, path, speed) {
 	const table = rolesOf(species);
 	if (!table) return {set: null, how: 'noData'};
 	const explained = known.filter(m => table.roles.some(r => r.pool.has(m)));
@@ -83,7 +83,9 @@ function consistentSet(species, known, ability, tera, item, path) {
 	const wantMoves = known.length < 4;
 	const free = !known.length && !ability && !tera && !item;
 	const count = r => explained.filter(m => r.pool.has(m)).length;
-	for (let drop = 0; drop <= 3; drop++) {
+	// With speed evidence, level -1 is the first try: drop 0, and only sets that explain every observed move order
+	for (let level = speed ? -1 : 0; level <= 3; level++) {
+		const drop = Math.max(level, 0);
 		const use = {ability: drop < 2 && ability, tera: drop < 3 && tera, item: drop < 1 && item};
 		const fits = r => (!use.ability || r.abilities.includes(use.ability)) && (!use.tera || r.teras.includes(use.tera));
 		let roles = table.roles.filter(r => count(r) === explained.length && fits(r));
@@ -105,6 +107,7 @@ function consistentSet(species, known, ability, tera, item, path) {
 				try { s = generator.randomSet(table.name); } catch { break; }
 				if (use.item && toID(s.item) !== use.item) continue;
 				if (use.ability && toID(s.ability) !== use.ability) continue;
+				if (level < 0 && !speedFits(s, speed)) continue;
 				const moves = s.moves.map(toID);
 				const hits = wantMoves ? explained.filter(m => moves.includes(m)).length : explained.length;
 				if (!best || hits > best.hits) best = {s, hits};
@@ -113,10 +116,26 @@ function consistentSet(species, known, ability, tera, item, path) {
 		} finally {
 			table.entry.sets = table.sets;
 		}
-		if (!best) continue;
+		if (!best || (level < 0 && best.hits < explained.length)) continue;
+		if (level < 0) counters[path].speedFiltered++;
 		return {set: best.s, how: free ? 'free' : drop ? `relaxed${drop}` : best.hits === explained.length ? 'matched' : 'composed'};
 	}
 	return {set: null, how: 'noData'};
+}
+
+// The speed of a set's Pokémon (its stat, from the observation) with its item and ability, against the move orders seen.
+// An order seen with the opponent first means its speed was at least ours; second, at most. Equal speeds can go either way.
+const ITEM_SPEED = {choicescarf: 1.5, ironball: 0.5};
+const SPEED_ABILITIES = {
+	swiftswim: ['raindance', 'primordialsea'], chlorophyll: ['sunnyday', 'desolateland'], sandrush: ['sandstorm'],
+	slushrush: ['snow', 'hail'], surgesurfer: ['electricterrain'],
+};
+function speedFits(set, speed) {
+	const item = ITEM_SPEED[toID(set.item)] ?? 1, on = SPEED_ABILITIES[toID(set.ability)] ?? [];
+	return speed.obs.every(o => {
+		const theirs = Math.floor(speed.stat * o.theirs * item * (on.includes(o.weather) || on.includes(o.terrain) ? 2 : 1));
+		return o.oppFirst ? theirs >= Math.floor(o.ours) : theirs <= Math.floor(o.ours);
+	});
 }
 
 // A full set for one of our mons: what the observation knows, the rest drawn from gen9 random-battle
@@ -131,7 +150,9 @@ function completeSet(mon, path = 'step') {
 	const tera = mon.teraType && !mon.teraSampled ? toID(mon.teraType) : null;
 	let best = null;
 	if (known.length < 4 || !mon.ability || mon.item === null || !mon.teraType) {
-		const {set, how} = consistentSet(mon.species, known, ability, tera, item, path);
+		const speed = mon.speedObs?.length ? {stat: mon.stats.spe, obs: mon.speedObs} : null;
+		const {set, how} = consistentSet(mon.species, known, ability, tera, item, path, speed);
+		if (speed && !(how === 'noData')) counters[path].speedSeen++;
 		best = set;
 		counters[path].draws++;
 		counters[path][how] = (counters[path][how] || 0) + 1;
@@ -395,7 +416,7 @@ function answer(line) {
 		generator.setSeed(seedOf(req.seed + 1));
 		if (req.counters) {
 			const reply = {counters: JSON.parse(JSON.stringify(counters)), copying};
-			if (req.reset) for (const path of Object.keys(counters)) counters[path] = {draws: 0, unexplainedMoves: 0};
+			if (req.reset) for (const path of Object.keys(counters)) counters[path] = {draws: 0, unexplainedMoves: 0, speedSeen: 0, speedFiltered: 0};
 			return reply;
 		}
 		if (req.sample) {

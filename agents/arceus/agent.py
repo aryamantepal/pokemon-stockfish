@@ -40,6 +40,9 @@ LAMBDA = 1.0
 # Node processes sharing each simulation call: the CPU League's 2 vCPU (#145). The count changes only speed, never
 # a decision (tests/test_showdown_sim.py), so ARCEUS_SIM_WORKERS may set it; the hosted Arena sets 1 to save memory.
 SIM_WORKERS = 2
+# Weight the opponent's sampled sets by who moved first in earlier turns (#140, pkmn_engine/speed_evidence.py).
+# Off: 154/300 against 156/300 without it (results/speed-beliefs-ab-2026-12-05/), so the hosted bots stay as they were.
+SPEED_BELIEFS = False
 
 
 class Arceus(PokeChampNoLLM):
@@ -51,6 +54,7 @@ class Arceus(PokeChampNoLLM):
         self.depth, self.top_k, self.samples2 = DEPTH, TOP_K, SAMPLES2
         self.top_k_replies = TOP_K_REPLIES
         self.budget_ms = 0.0
+        self.speed_beliefs = SPEED_BELIEFS
         self.decision_log = ""
 
     @property
