@@ -203,6 +203,8 @@ def test_a_simulator_process_that_stops_answering_reads_as_stalled_and_kill_ends
         engine.kill()
     asker.join(WAIT_S)
     assert not asker.is_alive() and errors == ["the Showdown sim process exited"]
+    with pytest.raises(RuntimeError, match="^the Showdown sim process exited$"):
+        engine.sample_sets([])  # a call that reaches the pipes after kill closed them: the same error
     assert not engine.stalled(0)
     engine.close()  # returns at once: the processes are gone
 
@@ -215,3 +217,32 @@ def test_a_heuristic_that_fails_does_not_fail_the_decision(slow, tmp_path, monke
     agent = cpu(slow(), tmp_path / "log")
     assert agent.choose_action(position()) in position().get_legal_actions()
     assert logged(tmp_path / "log")[-1]["answer"] == "depth2"
+
+
+class SkippingEngine(SlowEngine):
+    """A ``SlowEngine`` with ``step_rounds``, as ``ShowdownSimEngine`` has: all of a request's rounds at once. Its time
+    limit passes at round ``skip_at`` (from 1, over all requests), which raises ``TimeoutError`` as a skipped round does."""
+
+    def __init__(self, skip_at):
+        super().__init__()
+        self.skip_at, self.rounds = skip_at, 0
+
+    def step_rounds(self, jobs, time_limit=None):
+        for s1, s2, pairs, n in jobs:
+            for _ in range(n):
+                self.rounds += 1
+                if self.rounds == self.skip_at:
+                    raise TimeoutError("the Showdown sim skipped a round: its time limit had passed")
+                yield [self.inner.step(s1, s2, a1, a2) for a1, a2 in pairs]
+
+
+@pytest.mark.parametrize("skip_at, answer, best", [
+    (SAMPLES + 1, "depth1", (1, SAMPLES)),  # the first second-turn round
+    (4, "depth1-partial", (1, 3)),  # the fourth of the first turn's rounds
+])
+def test_a_round_the_simulator_skipped_ends_the_search_as_a_spent_budget_does(tmp_path, caplog, skip_at, answer, best):
+    """Not as a failed simulator: the agent must not search again on the fast sim, which logs a fallback."""
+    agent = cpu(SkippingEngine(skip_at), tmp_path / "log")
+    assert agent.choose_action(position()) == plain_best(*best)
+    assert logged(tmp_path / "log")[0]["answer"] == answer
+    assert "using the fast sim" not in caplog.text

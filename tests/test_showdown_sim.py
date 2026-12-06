@@ -301,6 +301,76 @@ def test_workers_split_pairs_without_changing_results():
         assert (a.state1, a.state2, a.winner) == (b.state1, b.state2, b.winner)
 
 
+# --- several rounds in one request (step_rounds), and pairs played on copies of one built battle (#145) ---
+
+
+def outcome(r):
+    return r.state1, r.state2, r.winner, r.first, r.defaulted
+
+
+def fixture_jobs(count, rounds):
+    """Real positions with a few pairs each, as ``step_rounds`` jobs."""
+    jobs = []
+    for t in load_fixture()[:count]:
+        s1, s2 = state_from_dict(t["s1"]), state_from_dict(t["s2"])
+        jobs.append((s1, s2, [(a, b) for a in s1.get_legal_actions()[:4] for b in s2.get_legal_actions()[:3]], rounds))
+    return jobs
+
+
+def forced_switch_job(rounds):
+    """Our active has fainted: our side picks a switch-in, against each of the opponent's actions."""
+    t = load_fixture()[3]
+    s1, s2 = state_from_dict(t["s1"]), state_from_dict(t["s2"])
+    s1.active_pokemon.current_hp, s1.force_switch = 0, True
+    return s1, s2, [(a, b) for a in s1.get_legal_actions() for b in s2.get_legal_actions()[:3]], rounds
+
+
+def test_step_rounds_gives_one_step_many_call_per_round():
+    """The same results, from the same seeds, as one step_many call per round in job order. A job with no turn to
+    play (a side with nothing left that we know of) draws no seed, as in step_many."""
+    s1, s2, pairs, _ = fixture_jobs(1, 1)[0]
+    gone = copy.deepcopy(s2)
+    for m in gone.team:
+        m.current_hp = 0
+    jobs = fixture_jobs(3, 2)[:2] + [(s1, gone, pairs, 2), forced_switch_job(3)] + fixture_jobs(3, 2)[2:]
+    with ShowdownSimEngine(seed=5) as one, ShowdownSimEngine(seed=5, workers=2) as two:
+        want = [one.step_many(a, b, p) for a, b, p, n in jobs for _ in range(n)]
+        got = list(two.step_rounds(jobs))
+        assert one.rng.getstate() == two.rng.getstate()  # the same seeds were drawn
+    assert [len(r) for r in got] == [len(r) for r in want] == [len(p) for _, _, p, n in jobs for _ in range(n)]
+    for rounds_got, rounds_want in zip(got, want):
+        assert [outcome(r) for r in rounds_got] == [outcome(r) for r in rounds_want]
+
+
+def test_step_rounds_closed_early_or_out_of_time_leaves_the_engine_ready():
+    jobs = fixture_jobs(2, 3)
+    s1, s2, pairs, _ = jobs[0]
+    with ShowdownSimEngine(seed=5, workers=2) as engine, ShowdownSimEngine(seed=5) as fresh:
+        rounds = engine.step_rounds(jobs)
+        next(rounds)
+        rounds.close()  # the replies still owed are read, so they can't answer the next call
+        late = engine.step_rounds(jobs, time_limit=0.0)
+        with pytest.raises(TimeoutError):
+            next(late)
+        late.close()
+        assert [outcome(r) for r in engine.step_many(s1, s2, pairs, seed=77)] == \
+            [outcome(r) for r in fresh.step_many(s1, s2, pairs, seed=77)]
+
+
+def test_pairs_played_on_copies_of_one_built_battle_match_a_build_each(monkeypatch):
+    """Each pair of a request plays on a copy of the battle built for it; SHOWDOWN_SIM_COPY=0 builds one per pair."""
+    jobs = fixture_jobs(12, 1) + [forced_switch_job(1)]
+    with ShowdownSimEngine(seed=3) as copying:
+        monkeypatch.setenv("SHOWDOWN_SIM_COPY", "0")
+        with ShowdownSimEngine(seed=3) as building:
+            for k, (s1, s2, pairs, _) in enumerate(jobs):
+                for seed in (k, 1000 + k):
+                    assert [outcome(r) for r in copying.step_many(s1, s2, pairs, seed=seed)] == \
+                        [outcome(r) for r in building.step_many(s1, s2, pairs, seed=seed)], (k, seed)
+            assert copying._send({"counters": True})["copying"] is True
+            assert building._send({"counters": True})["copying"] is False
+
+
 # --- sampled sets agree with what is revealed (#140) ---
 
 
