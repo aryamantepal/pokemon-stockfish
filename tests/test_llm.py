@@ -463,3 +463,37 @@ def test_cached_input_is_priced_at_the_cache_multipliers():
     reply = llm.AnthropicTransport("k", client=fake)("", {}, {"messages": [{"role": "user", "content": "x"}]}, 5.0)
     assert reply["usage"]["prompt_tokens"] == 100 + 1250 + 1000  # writes at 1.25x, reads at 0.1x
     assert (reply["usage"]["cache_creation_input_tokens"], reply["usage"]["cache_read_input_tokens"]) == (1000, 10_000)
+
+
+def test_codex_transport_reads_the_last_agent_message_and_usage(tmp_path):
+    from types import SimpleNamespace
+
+    from arena.llm import CodexTransport
+
+    seen = {}
+
+    def run(cmd, input, **kwargs):
+        seen.update(cmd=cmd, input=input)
+        out = "\n".join([
+            '{"type":"turn.started"}',
+            '{"type":"item.completed","item":{"type":"agent_message","text":"earthquake"}}',
+            '{"type":"turn.completed","usage":{"input_tokens":100,"output_tokens":3,"reasoning_output_tokens":2}}',
+        ])
+        return SimpleNamespace(stdout=out, stderr="", returncode=0)
+
+    reply = CodexTransport(run=run)("", {}, {"model": "m", "messages": [{"role": "user", "content": "pick"}]}, 5)
+    assert reply["choices"][0]["message"]["content"] == "earthquake"
+    assert reply["usage"] == {"prompt_tokens": 100, "completion_tokens": 5}
+    assert "-s" in seen["cmd"] and "read-only" in seen["cmd"] and "pick" in seen["input"]
+
+
+def test_codex_transport_with_no_reply_is_a_transient_error():
+    from types import SimpleNamespace
+
+    import pytest
+
+    from arena.llm import CodexTransport, TransientError
+
+    run = lambda cmd, input, **kwargs: SimpleNamespace(stdout="", stderr="boom", returncode=1)
+    with pytest.raises(TransientError):
+        CodexTransport(run=run)("", {}, {"model": "m", "messages": []}, 5)
