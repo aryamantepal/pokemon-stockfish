@@ -113,3 +113,9 @@ switching is right), and anything about Terastallization. Add Arena losses here 
 | `test_eval_<tag>.py` | one file per tag; `test_eval_harness.py` always runs |
 
 If a change to `BattleState` makes `fixtures.pkl` stale, `test_eval_harness.py` fails; rebuild with `build_fixtures.py`.
+
+## Codex as the model
+
+`--eval-backend llm:codex/<model>` runs each call through the local Codex CLI (`codex exec`, read-only, in an empty folder). It needs no key and has no per-call bill. Set `ARENA_LLM_DAILY_TOKENS=0`, since Codex adds about 18,000 tokens of its own instructions to each call. The first run is in `results/pokechamp-evals-2026-12-06-codex/`.
+
+`eval_report.py` needs the repo on the import path: `PYTHONPATH=$PWD python tests/evals/eval_report.py compare A/summary.json B/summary.json`.
