@@ -44,6 +44,7 @@ def test_the_search_gets_those_settings(monkeypatch):
     monkeypatch.setattr(nollm, "heuristic_roles", lambda engine, sweep_value=None, monotone_eval=True: type("Roles", (), {"budget": None})())
     bot = Arceus()
     bot._engine = object()
+    bot.speed_beliefs = False  # State here is a stub with no move history
     assert bot.choose_action(State()) == "chosen"
     assert seen["depth"] == 2 and seen["budget"] is None
     assert (seen["top_k"], seen["top_k_replies"], seen["samples"], seen["samples2"]) == (2, 2, 8, 2)

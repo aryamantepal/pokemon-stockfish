@@ -17,6 +17,8 @@ using the checkout from ``scripts/setup_showdown.sh``. Each step builds a fresh
   weighted by 1/(its number of Tera types), as Showdown draws them. When no draw fits (Showdown's
   table lacks the move, ability or item, as after Trick or Mimic), the item is dropped as evidence
   first, then the ability, then the Tera type, and the known values stay in the set as revealed.
+  A Pokémon with ``speed_obs`` (who moved first in earlier turns, ``speed_evidence.py``) is drawn from the sets
+  whose speed, with their item and ability, explains every order; when none does, the orders are dropped first.
   ``sampler_stats`` counts how often each case happens.
 - Lost: volatiles (Substitute, Choice lock, Encore, confusion, Leech Seed...), turns left
   on weather, terrain and screens, unrevealed
@@ -93,6 +95,8 @@ def _mon(mon: PokemonState) -> Dict[str, Any]:
         "itemSampled": mon.item_sampled,  # an item an earlier draw picked: kept, but no evidence about the set
         "abilitySampled": mon.ability_sampled,  # the same for the ability and Tera type
         "teraSampled": mon.tera_sampled,
+        "speedObs": [{"ours": o.ours, "theirs": o.theirs, "weather": o.weather, "terrain": o.terrain, "oppFirst": o.opp_first}
+                     for o in mon.speed_obs],  # move orders the set has to explain (speed_evidence.py)
     }
 
 
@@ -226,7 +230,8 @@ class ShowdownSimEngine:
         (nothing revealed), ``matched`` (all revealed moves, the ability, Tera type and item agree), ``composed``
         (agree, but no draw held every revealed move, so those moves were added), ``relaxed1`` (no set had the
         revealed item: dropped), ``relaxed2`` (also the ability), ``relaxed3`` (also the Tera type) or ``noData``
-        (no random-battle table for the species). ``unexplainedMoves`` counts revealed moves no role of the species has."""
+        (no random-battle table for the species). ``unexplainedMoves`` counts revealed moves no role of the species has.
+        ``speedSeen`` counts draws for a Pokémon with speed evidence, ``speedFiltered`` those where a set explaining it was found."""
         total: Dict[str, Dict[str, int]] = {}
         for k in range(len(self.procs)):  # each worker process keeps its own counts
             for kind, counts in self._send({"counters": True, "reset": reset}, k)["counters"].items():
