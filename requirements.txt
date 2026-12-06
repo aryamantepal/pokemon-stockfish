@@ -8,3 +8,7 @@ z3-solver>=4.12.0
 crosshair-tool>=0.0.80
 mypy>=1.10.0
 types-tabulate
+# torch runs the tiny policy (agents/tinypolicy, #171). The CPU index keeps Linux installs (CI) from pulling the
+# CUDA build, several GB; macOS gets the same wheels as from PyPI.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.4.0

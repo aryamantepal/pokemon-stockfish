@@ -128,6 +128,21 @@ def main() -> None:
         "and for an LLM challenger its fallback, calls, tokens and cost) to this file. Replaced at the start of a run.",
     )
 
+    parser.add_argument(
+        "--log-decisions",
+        type=str,
+        default=None,
+        metavar="DIR",
+        help="--engine local only: write every decision of --log-sides (state, legal actions, choice, then the "
+        "battle's outcome) to gzip'd JSON-lines shards in DIR, for training a policy (arena/decision_log.py). Off by default.",
+    )
+    parser.add_argument(
+        "--log-sides",
+        choices=["challenger", "benchmark", "both"],
+        default="challenger",
+        help="Whose decisions --log-decisions records. Default: challenger.",
+    )
+
     args = parser.parse_args()
     _configure_logging()
 
@@ -137,6 +152,8 @@ def main() -> None:
         parser.error("--workers is only supported with --engine local")
     if args.workers is not None and args.workers < 1:
         parser.error("--workers must be at least 1")
+    if args.log_decisions and args.engine != "local":
+        parser.error("--log-decisions is only supported with --engine local")
     if args.engine == "fast-sim" and is_fixed_team_format(args.format):
         parser.error(f"{args.format} needs your own teams, which the fast sim cannot play: use --engine showdown")
     team_args = (args.team, args.challenger_team, args.benchmark_team)
@@ -181,6 +198,8 @@ def main() -> None:
             challenger_team=load_team(args.challenger_team or args.team),
             benchmark_team=load_team(args.benchmark_team or args.team),
             results_jsonl=args.results_jsonl,
+            decision_log=args.log_decisions,
+            log_sides=("challenger", "benchmark") if args.log_sides == "both" else (args.log_sides,),
         )
     elif args.engine == "showdown":
         from arena.runner import load_team, run_showdown_tournament
@@ -214,6 +233,8 @@ def main() -> None:
     print_scorecard(stats)
     if args.results_jsonl:
         print(f"Per-battle results written to {args.results_jsonl}")
+    if args.log_decisions:
+        print(f"Decisions of the {args.log_sides} side(s) written to {args.log_decisions}/")
     if args.replay_dir:
         print(f"🎬 Showdown replays saved to {args.replay_dir}/ (open any .html file in a browser)")
 
