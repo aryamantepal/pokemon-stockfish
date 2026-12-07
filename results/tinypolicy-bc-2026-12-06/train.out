@@ -1,0 +1,25 @@
+Encoded 150141 examples in 30s: {'lines': 178003, 'examples': 150141, 'other agent': 27862}
+Wrote data/decisions/mewtwo.npz
+3000 battles: 135129 training and 15012 held-out decisions
+Model: 2,107,140 parameters, 8.4 MB; input 1282 floats; device mps
+epoch   1  loss 1.687  train top-1 52.7%  held-out top-1 51.8% (choices 50.5%, random 17.9%)  value acc 64.0%  20s
+epoch   2  loss 1.373  train top-1 55.7%  held-out top-1 53.4% (choices 52.1%, random 17.9%)  value acc 59.5%  19s
+epoch   3  loss 1.235  train top-1 57.7%  held-out top-1 53.6% (choices 52.3%, random 17.9%)  value acc 59.0%  19s
+epoch   4  loss 1.136  train top-1 61.3%  held-out top-1 54.3% (choices 53.0%, random 17.9%)  value acc 58.3%  19s
+epoch   5  loss 1.039  train top-1 65.5%  held-out top-1 55.1% (choices 53.9%, random 17.9%)  value acc 58.7%  19s
+epoch   6  loss 0.949  train top-1 68.8%  held-out top-1 55.6% (choices 54.4%, random 17.9%)  value acc 58.9%  19s
+epoch   7  loss 0.854  train top-1 73.0%  held-out top-1 53.6% (choices 52.3%, random 17.9%)  value acc 59.5%  19s
+epoch   8  loss 0.753  train top-1 77.6%  held-out top-1 53.4% (choices 52.1%, random 17.9%)  value acc 59.4%  19s
+epoch   9  loss 0.649  train top-1 81.9%  held-out top-1 53.6% (choices 52.3%, random 17.9%)  value acc 58.6%  19s
+epoch  10  loss 0.544  train top-1 85.7%  held-out top-1 52.9% (choices 51.7%, random 17.9%)  value acc 58.0%  19s
+epoch  11  loss 0.446  train top-1 88.8%  held-out top-1 52.8% (choices 51.6%, random 17.9%)  value acc 58.6%  19s
+epoch  12  loss 0.360  train top-1 91.4%  held-out top-1 52.0% (choices 50.7%, random 17.9%)  value acc 58.9%  19s
+epoch  13  loss 0.286  train top-1 93.2%  held-out top-1 51.3% (choices 50.0%, random 17.9%)  value acc 58.2%  19s
+epoch  14  loss 0.230  train top-1 94.6%  held-out top-1 51.6% (choices 50.3%, random 17.9%)  value acc 58.3%  19s
+epoch  15  loss 0.185  train top-1 95.7%  held-out top-1 51.1% (choices 49.8%, random 17.9%)  value acc 57.5%  19s
+epoch  16  loss 0.151  train top-1 96.5%  held-out top-1 51.1% (choices 49.8%, random 17.9%)  value acc 57.6%  19s
+epoch  17  loss 0.126  train top-1 97.0%  held-out top-1 51.5% (choices 50.2%, random 17.9%)  value acc 57.9%  19s
+epoch  18  loss 0.106  train top-1 97.5%  held-out top-1 51.0% (choices 49.7%, random 17.9%)  value acc 57.8%  19s
+epoch  19  loss 0.092  train top-1 97.7%  held-out top-1 50.7% (choices 49.3%, random 17.9%)  value acc 57.7%  19s
+epoch  20  loss 0.082  train top-1 97.9%  held-out top-1 50.5% (choices 49.2%, random 17.9%)  value acc 57.7%  18s
+Best held-out top-1 55.6%; checkpoints in checkpoints/tinypolicy/ (best.pt, last.pt)
