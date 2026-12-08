@@ -430,7 +430,11 @@ def test_make_weights_modes(rows, encoder):
 
 def test_weighted_fit_follows_the_weights(rows, encoder, vocabs):
     """The same positions twice, the second copy with a wrong label and no weight: the model learns the first."""
-    ex, _ = examples_from_rows(rows, encoder, limit=40)
+    ex, _ = examples_from_rows(rows, encoder, limit=60)
+    first_of = {}
+    for i in range(len(ex)):  # one copy per position, so no two labels contradict each other
+        first_of.setdefault(ex.x[i].tobytes(), i)
+    ex = ex.subset(sorted(first_of.values()))
     n = len(ex)
     both = Examples(np.concatenate([ex.x, ex.x]), np.concatenate([ex.slot, (ex.slot + 1) % N_SLOTS]),
                     np.concatenate([ex.value, ex.value]), np.concatenate([ex.n_legal, ex.n_legal]),

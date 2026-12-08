@@ -1,0 +1,15 @@
+Read 898264 encoded examples from /Users/aryamantepal/Documents/pokemon-stockfish/data/decisions/mewtwo-v3.npz
+15000 battles: 806178 training and 92086 held-out decisions
+Model: 2,107,140 parameters, 8.4 MB; input 1282 floats; device mps
+filter weights: {"effective_share": 0.4897007856825664, "mean_weight_won": 2.0420632362365723, "mean_weight_lost": 0.0, "max_weight": 2.0420632362365723}
+epoch   1  loss 1.631  train top-1 54.4%  held-out top-1 54.6% (choices 53.5%, random 18.0%)  value acc 69.9%  268s
+epoch   2  loss 1.428  train top-1 59.0%  held-out top-1 58.9% (choices 57.9%, random 18.0%)  value acc 69.1%  265s
+epoch   3  loss 1.348  train top-1 60.0%  held-out top-1 59.9% (choices 58.8%, random 18.0%)  value acc 70.1%  264s
+epoch   4  loss 1.310  train top-1 61.0%  held-out top-1 60.4% (choices 59.4%, random 18.0%)  value acc 70.8%  264s
+epoch   5  loss 1.284  train top-1 62.0%  held-out top-1 61.1% (choices 60.1%, random 18.0%)  value acc 70.8%  258s
+epoch   6  loss 1.259  train top-1 62.7%  held-out top-1 61.7% (choices 60.7%, random 18.0%)  value acc 70.7%  252s
+epoch   7  loss 1.240  train top-1 63.5%  held-out top-1 62.8% (choices 61.8%, random 18.0%)  value acc 71.1%  250s
+epoch   8  loss 1.223  train top-1 63.8%  held-out top-1 63.1% (choices 62.2%, random 18.0%)  value acc 71.1%  238s
+epoch   9  loss 1.208  train top-1 64.4%  held-out top-1 63.3% (choices 62.3%, random 18.0%)  value acc 71.2%  261s
+epoch  10  loss 1.199  train top-1 63.8%  held-out top-1 63.2% (choices 62.2%, random 18.0%)  value acc 71.1%  259s
+Best held-out weighted loss (negated) -0.9475; checkpoints in /Users/aryamantepal/Documents/pokemon-stockfish/checkpoints/tinypolicy-full-filter/ (best.pt, last.pt)
