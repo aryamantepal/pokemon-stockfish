@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Tuple, cast
 
@@ -147,7 +148,7 @@ class BattleState:
         return actions
 
     @classmethod
-    def from_poke_env(cls, battle: Any) -> BattleState:
+    def from_poke_env(cls, battle: Any, read_own_tera: Optional[bool] = None) -> BattleState:
         """Adapts a poke-env Battle (our side's view of a live Showdown battle) into a BattleState.
 
         Legal actions come from the server's request (``available_moves`` /
@@ -155,9 +156,15 @@ class BattleState:
         recharge turns are respected. Opponent stats and HP are hidden on Showdown
         (HP arrives as a percentage), so they are estimated from base stats and level
         with Random Battle spreads; see ``_pokemon_from_poke_env``.
+
+        ``read_own_tera`` False leaves our Tera types unknown, as before #173; None follows ``POKEMON_IGNORE_OWN_TERA``.
         """
         active = battle.active_pokemon
         team = [_pokemon_from_poke_env(p, own=True) for p in battle.team.values()]
+        if read_own_tera is None:
+            read_own_tera = os.environ.get(IGNORE_OWN_TERA_ENV) != "1"
+        if read_own_tera:
+            _read_own_tera_types(battle, team)
         # Reuse the same object for the active mon so `mon != active_pokemon` checks work
         active_mon = next((m for p, m in zip(battle.team.values(), team) if p is active), None)
         if active is not None and active_mon is None:
@@ -206,6 +213,25 @@ class BattleState:
         )
         state.available_actions_key = state._request_key()
         return state
+
+
+IGNORE_OWN_TERA_ENV = "POKEMON_IGNORE_OWN_TERA"  # 1: every side keeps the old behaviour (own Tera type unknown until used); "benchmark": only the local runner's benchmark side, so an A/B holds the opponent at the old behaviour
+
+
+def _read_own_tera_types(battle: Any, team: List[PokemonState]) -> None:
+    """Fill in each of our Pokémon's Tera type from the request's ``side.pokemon[].teraType``, which poke-env ignores.
+
+    A Pokémon that has already Terastallized keeps what poke-env reports. Does nothing when the battle has no request."""
+    request = getattr(battle, "last_request", None)
+    side = request.get("side") if isinstance(request, dict) else None
+    entries = side.get("pokemon") if isinstance(side, dict) else None
+    if not entries:
+        return
+    by_ident = {str(e.get("ident", "")).split(": ", 1)[-1]: e.get("teraType") for e in entries if isinstance(e, dict)}
+    for key, mon in zip(battle.team.keys(), team):
+        tera = by_ident.get(str(key).split(": ", 1)[-1])
+        if tera and not mon.tera_type and isinstance(tera, str):
+            mon.tera_type = tera.lower()
 
 
 def _last_turn_moves(battle: Any) -> Tuple[Tuple[str, str, str], ...]:
