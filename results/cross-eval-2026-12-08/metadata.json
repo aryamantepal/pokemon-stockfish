@@ -1,0 +1,59 @@
+{
+  "agents": [
+    "random",
+    "max-power",
+    "v0-heuristic",
+    "v1-search",
+    "agents/arceus_cpu/agent.py",
+    "agents/tinypolicy/agent.py"
+  ],
+  "git_sha": "341d54e4241d1ee6e434b03b6d580797fa8fe901",
+  "dirty": false,
+  "showdown_sha": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+  "showdown_dirty": false,
+  "format": "gen9randombattle",
+  "decision_seconds": 0.5,
+  "agent_deadlines": {
+    "random": 0.5,
+    "max-power": 0.5,
+    "v0-heuristic": 0.5,
+    "v1-search": 0.5,
+    "agents/arceus_cpu/agent.py": 0.5,
+    "agents/tinypolicy/agent.py": 0.5
+  },
+  "watchdog_seconds": 600,
+  "model": null,
+  "temperature": null,
+  "token_cap": 0,
+  "spend_cap_usd": 0,
+  "search_engine": "automatic Showdown lookahead with fast-sim fallback",
+  "seed": 100,
+  "seed_scope": "pair ordering only; Showdown teams/rolls and agent RNG are not seeded",
+  "fit_per_directed_pair": 15,
+  "held_out_per_directed_pair": 5,
+  "stalled_battles": 0,
+  "agent_decisions": {
+    "random": 5961,
+    "max-power": 5203,
+    "v0-heuristic": 5183,
+    "v1-search": 4761,
+    "agents/arceus_cpu/agent.py": 5059,
+    "agents/tinypolicy/agent.py": 5198
+  },
+  "agent_timeouts": {
+    "random": 0,
+    "max-power": 0,
+    "v0-heuristic": 0,
+    "v1-search": 5,
+    "agents/arceus_cpu/agent.py": 94,
+    "agents/tinypolicy/agent.py": 0
+  },
+  "agent_fallbacks": {
+    "random": 0,
+    "max-power": 0,
+    "v0-heuristic": 0,
+    "v1-search": 910,
+    "agents/arceus_cpu/agent.py": 0,
+    "agents/tinypolicy/agent.py": 0
+  }
+}
