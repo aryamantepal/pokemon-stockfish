@@ -169,6 +169,36 @@ def test_a_failed_model_call_is_an_error_not_a_miss(fixtures):
     assert recorder.records[0].error and not recorder.records[0].passed
 
 
+def porimon_backend(replies, tmp_path):
+    from eval_backends import PorimonBackend
+
+    return PorimonBackend(FakeLLM(replies), "porimon:fake", tools=False, memory_dir=str(tmp_path))
+
+
+def test_porimon_backend_plays_the_numbered_action_and_keeps_the_reply(fixtures, tmp_path):
+    pos = a_position(fixtures)
+    backend = porimon_backend(['{"action": 1}'], tmp_path)
+    out = backend.propose(pos.state, pos.opp_state)
+    assert out.value == [pos.state.get_legal_actions()[0]] and out.usage.calls == 1 and not out.fallback
+    assert backend.reply_check(out.raw[-1], pos.state)[0]
+    assert not hasattr(backend, "predict") and not hasattr(backend, "evaluate")
+
+
+def test_porimon_backend_shows_a_bad_answer_even_though_the_fallback_plays_legally(fixtures, tmp_path):
+    pos = a_position(fixtures)
+    backend = porimon_backend(["no idea", '{"action": 999}'], tmp_path)
+    out = backend.propose(pos.state, pos.opp_state)
+    assert out.fallback and out.value[0] in pos.state.get_legal_actions()
+    assert not backend.reply_check(out.raw[-1], pos.state)[0]
+
+
+def test_porimon_spec_is_parsed_and_guarded():
+    assert parse_spec("porimon:deepseek/deepseek-chat") == ("porimon", "deepseek", "deepseek-chat")
+    assert parse_spec("porimon-tools:codex/gpt-6-luna") == ("porimon-tools", "codex", "gpt-6-luna")
+    with pytest.raises(EvalConfigError, match="paid"):
+        make_backend("porimon:deepseek/deepseek-chat", engine=None)
+
+
 # --- spend guard ---
 
 

@@ -119,3 +119,7 @@ If a change to `BattleState` makes `fixtures.pkl` stale, `test_eval_harness.py` 
 `--eval-backend llm:codex/<model>` runs each call through the local Codex CLI (`codex exec`, read-only, in an empty folder). It needs no key and has no per-call bill. Set `ARENA_LLM_DAILY_TOKENS=0`, since Codex adds about 18,000 tokens of its own instructions to each call. The first run is in `results/pokechamp-evals-2026-12-06-codex/`.
 
 `eval_report.py` needs the repo on the import path: `PYTHONPATH=$PWD python tests/evals/eval_report.py compare A/summary.json B/summary.json`.
+
+## Porimon backends
+
+`--eval-backend porimon:<provider>/<model>` (calculator report in the prompt) and `porimon-tools:<provider>/<model>` (the model calls the calculator) run `agents/porimon` as one action pick per position. Only `propose`, `legality` and the propose known failures apply; predict and evaluate are skipped. `propose/recall (first candidate only)` scores a single pick and is the row to compare across agents. Memory is empty in these runs. See `results/porimon-2026-12-07/`.

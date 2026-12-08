@@ -346,6 +346,9 @@ def battle_record(
         # crashed handler), so the result says nothing about its strength.
         "unplayed": decisions == 0,
     }
+    finished = getattr(challenger.agent, "battle_finished", None)
+    if finished is not None:  # an agent that keeps notes across battles learns the result here
+        finished(battle_id, outcome)
     summary = getattr(challenger.agent, "llm_battle_summary", None)
     if summary is not None:
         record.update(summary(battle_id))

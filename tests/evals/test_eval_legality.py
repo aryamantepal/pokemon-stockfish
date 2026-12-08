@@ -23,7 +23,7 @@ def action_role(recorder, kind, case_id, state, role):
     def assertion():
         assert_legal(out.value, state.get_legal_actions(), "candidates" if "propose" in kind else "replies")
         if out.raw:
-            ok, why = reply_is_clean_actions(out.raw[-1], state)
+            ok, why = getattr(recorder.backend, "reply_check", reply_is_clean_actions)(out.raw[-1], state)
             assert ok, why
 
     recorder.check("legality", kind, case_id, assertion, outs=[out], size=len(out.value))
@@ -34,6 +34,8 @@ def test_outputs_are_legal(case_id, fx, recorder):
     pos = fx.position(case_id)
     b = recorder.backend
     action_role(recorder, "propose legal", case_id, pos.state, lambda: b.propose(pos.state, pos.opp_state))
+    if not hasattr(b, "predict"):
+        return  # Porimon has no predict or evaluate role
     if TRUTH[case_id]["forced_switch"] or not pos.opp_state.get_legal_actions():
         return  # nothing to predict: the opponent's only revealed Pokemon fainted, and the search scores such a node directly
     action_role(recorder, "predict legal", case_id, pos.opp_state, lambda: b.predict(pos.state, pos.opp_state))

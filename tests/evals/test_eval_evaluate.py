@@ -13,6 +13,8 @@ REPEAT_TOLERANCE = 0.05  # of the score's range: 5 points on a 0-1 score
 
 @pytest.mark.parametrize("case_id", case_ids("evaluate"))
 def test_orders_siblings_and_repeats(case_id, fx, recorder):
+    if not hasattr(recorder.backend, "evaluate"):
+        pytest.skip("this backend has no evaluate role")
     truth = TRUTH[case_id]
     scores, outs = {}, []
     for side in ("better", "worse"):

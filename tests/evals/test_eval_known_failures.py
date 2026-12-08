@@ -24,6 +24,8 @@ def test_propose_known_failure(case_id, fx, recorder):
 
 @pytest.mark.parametrize("case_id", case_ids("known-failures", role="evaluate"))
 def test_evaluate_known_failure(case_id, fx, recorder):
+    if not hasattr(recorder.backend, "evaluate"):
+        pytest.skip("this backend has no evaluate role")
     truth = TRUTH[case_id]
     kind = f"evaluate: {truth['failure']}"
     scores, outs = {}, []
