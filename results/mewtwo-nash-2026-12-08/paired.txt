@@ -1,0 +1,4 @@
+1000 paired battles
+A results/mewtwo-nash-2026-12-08/nash.jsonl: 505/1000 (50.5%, 95% 47.4% to 53.6%)
+B results/mewtwo-nash-2026-12-08/control.jsonl: 541/1000 (54.1%, 95% 51.0% to 57.2%)
+A minus B: -3.6 points, 95% -7.7 to +0.5; A won and B lost 204, the reverse 240, McNemar p = 0.0966
