@@ -42,26 +42,37 @@ The hosting setup is in [`deploy/README.md`](deploy/README.md).
 
 - **Referee:** a self-hosted [Pokémon Showdown](https://github.com/smogon/pokemon-showdown) server plays every real battle with the full game rules.
 - **Agents:** the reference bots in `agents/`. They connect to Showdown through [`poke-env`](https://github.com/hsahovic/poke-env).
-- **Fast sim:** `pkmn_engine/deterministic.py` and `arena/sim.py` are a small, seeded battle model that agents use to look ahead and that runs quick local benchmarks. It is not the referee. It models move priority, crits and major status (burn, paralysis, sleep, poison), but not abilities, most items, other status moves or hazards ([#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44)).
+- **Fast sim:** `pkmn_engine/deterministic.py` and `arena/sim.py` are a small, seeded battle model that agents use to look ahead and that runs quick local benchmarks. It is not the referee. It models move priority, crits and major status (burn, paralysis, sleep, poison), but not abilities, most items, other status moves or hazards; measured agreement with Showdown and the move to `ShowdownSimEngine` are in [`docs/engine-fidelity.md`](docs/engine-fidelity.md) (closed [#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44)).
 
 ## Status
 
 | Area | State |
 |---|---|
 | Reference agents: Random, MaxPower, Heuristic (v0), Search (v1) | Measured on Showdown: [`docs/showdown-baselines.md`](docs/showdown-baselines.md) |
-| Arceus (`v2-pokechamp`): PokéChamp's search with no LLM, the hosted boss | Measured against Mewtwo only: 712 of 1,310 (54%), and 160 of 300 (53%) again after #146 and #151 ([`results/arceus-mewtwo-2026-11-26/`](results/arceus-mewtwo-2026-11-26/README.md)). Not in the cross-evaluation pool. |
-| Paper agent `agents/pokechamp` (LLM minimax) | Built and tried in a few batches of battles; no LLM variant has beaten the no-LLM search ([`docs/showdown-baselines.md`](docs/showdown-baselines.md)) |
-| Benchmark CLI on the fast sim or on Showdown (`arena.run`, `arena.round_robin`) | Done |
+| Arceus (`v2-pokechamp`): PokéChamp's search with no LLM, the hosted boss | Measured against Mewtwo only: `712/1,310 (54%, 95% Wilson 52–57%)` ([`results/pokechamp-depth-k-2026-11-25/README.md`](results/pokechamp-depth-k-2026-11-25/README.md)), and `160` of `300`, `53.3% (47.7–58.9%)`, again after [#146](https://github.com/aryamantepal/pokemon-stockfish/pull/146) and [#151](https://github.com/aryamantepal/pokemon-stockfish/pull/151) ([`results/arceus-mewtwo-2026-11-26/README.md`](results/arceus-mewtwo-2026-11-26/README.md)). Not in the cross-evaluation pool ([#181](https://github.com/aryamantepal/pokemon-stockfish/issues/181)). |
+| ArceusCPU (`agents/arceus_cpu/`, `v2-pokechamp-cpu`): anytime depth 2 inside a 400 ms budget under the 500 ms clock | Built in [#148](https://github.com/aryamantepal/pokemon-stockfish/pull/148), [#166](https://github.com/aryamantepal/pokemon-stockfish/pull/166) and [#168](https://github.com/aryamantepal/pokemon-stockfish/pull/168). Against Mewtwo: `160 (53.3%), Wilson 95% 47.7% to 58.9%` with depth 2 finishing on `90.9%` and 0 timeouts ([`results/arceus-cpu-depth2-2026-12-04/README.md`](results/arceus-cpu-depth2-2026-12-04/README.md)); `53.3%` against `52.3%` for 10 s Arceus side by side (p = 0.81, [`results/arceus-cpu-vs-arceus-2026-12-05/README.md`](results/arceus-cpu-vs-arceus-2026-12-05/README.md)); `145 of 300 (48.3%), Wilson 95% 42.7% to 54.0%` with `92.1%` depth 2 on a quieter Mac ([`results/arceus-cpu-quiet-2026-12-06/README.md`](results/arceus-cpu-quiet-2026-12-06/README.md)). 2 vCPU host untested ([#145](https://github.com/aryamantepal/pokemon-stockfish/issues/145)); not in the cross-evaluation pool ([#181](https://github.com/aryamantepal/pokemon-stockfish/issues/181)). |
+| Tiny searchless policy (`agents/tinypolicy/`, [`docs/tinypolicy.md`](docs/tinypolicy.md)): 2.1M-parameter BC policy (8.5 MB, no search, no LLM) | First BC run vs Mewtwo over 500 paired battles: `93 (18.6%)` (95% Wilson `15.4% to 22.2%`, 1.9 ms mean), matching Alakazam's `91 (18.2%)` (`15.1% to 21.8%`, McNemar p = 0.93; [`results/tinypolicy-bc-2026-12-06/README.md`](results/tinypolicy-bc-2026-12-06/README.md)). Open track in [#171](https://github.com/aryamantepal/pokemon-stockfish/issues/171); not in the cross-evaluation pool ([#181](https://github.com/aryamantepal/pokemon-stockfish/issues/181)). |
+| Paper agent `agents/pokechamp` (LLM minimax) | Built and measured (closed [#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43)); no LLM variant has beaten the no-LLM search (`0/15, 0%` with DeepSeek chat scoring leaves vs `57/100, 57%` with the heuristic; [`results/pokechamp-ablation-2026-11-20/README.md`](results/pokechamp-ablation-2026-11-20/README.md), [`docs/llm-leaf-failure.md`](docs/llm-leaf-failure.md), [`docs/showdown-baselines.md`](docs/showdown-baselines.md)). |
+| Benchmark CLI on the fast sim, Showdown or local runner (`arena.run`, `arena.round_robin`, `arena.cross_eval`) | Done |
 | Serve an agent on Showdown so humans and bots can challenge it (`arena.serve`) | Done |
-| Public Arena: hosting, browser play, connect-your-bot, per-bot leaderboards, replays | Live at https://arena.aryamantepal.com |
+| Public Arena: hosting, browser play, connect-your-bot, challenger accounts, per-bot leaderboards, replays | Live at https://arena.aryamantepal.com (closed [#45](https://github.com/aryamantepal/pokemon-stockfish/issues/45)) |
 | Trainer lineups: eight in `pkmn_engine/data/bosses/` (Red twice, Blue, Lance, Cynthia, Steven, Leon, Geeta) | Battleable: a hosted bot plays the lineup against your own six, picked on the front page. Not on the leaderboards. |
 | Remote hosting for an agent that runs on another machine (`arena.remote`) | Done, used by PokeChamp |
 
-### Planned
-- **ChampBot,** an LLM-guided minimax agent (LLM League reference): [#43](https://github.com/aryamantepal/pokemon-stockfish/issues/43). Not written. The LLM roles tried so far have not beaten the no-LLM search.
-- **Engine fidelity** work on the fast sim: [#44](https://github.com/aryamantepal/pokemon-stockfish/issues/44). Measured agreement with Showdown is in [`docs/engine-fidelity.md`](docs/engine-fidelity.md); search looks ahead on Showdown's own simulator when it is installed.
-- **The rest of the public Arena** ([#45](https://github.com/aryamantepal/pokemon-stockfish/issues/45)). More trainers. Sign in with X is left out, because it needs the paid X API.
-- A learned agent (NeuralBot), ratings and CPU League resource limits: see the roadmap, [#46](https://github.com/aryamantepal/pokemon-stockfish/issues/46)
+### Open issues
+- [#46](https://github.com/aryamantepal/pokemon-stockfish/issues/46): Arena roadmap across agents, ratings and leagues.
+- [#106](https://github.com/aryamantepal/pokemon-stockfish/issues/106): Post-training track using the Arena as an RL environment (synthetic data, SFT, GRPO, eval).
+- [#140](https://github.com/aryamantepal/pokemon-stockfish/issues/140): Arceus v2: learned leaf value function and beliefs over hidden opponent sets.
+- [#145](https://github.com/aryamantepal/pokemon-stockfish/issues/145): Arceus under the CPU League's 500 ms clock (2 vCPU host measurement and hosting decision).
+- [#159](https://github.com/aryamantepal/pokemon-stockfish/issues/159): Decision-level eval suite for PokeChamp and other LLM agents.
+- [#171](https://github.com/aryamantepal/pokemon-stockfish/issues/171): Tiny searchless neural policy track (<5M params, no search, no LLM).
+- [#173](https://github.com/aryamantepal/pokemon-stockfish/issues/173): Our own Tera type is unknown to every agent until it Terastallizes.
+- [#175](https://github.com/aryamantepal/pokemon-stockfish/issues/175): Arceus: solve each turn as a simultaneous-move game (Nash at the root) instead of worst case.
+- [#176](https://github.com/aryamantepal/pokemon-stockfish/issues/176): Tiny policy: offline RL on decision logs (Metamon's recipe) against plain BC.
+- [#177](https://github.com/aryamantepal/pokemon-stockfish/issues/177): Metamon as an opponent: licence, formats, size and first win rate.
+- [#178](https://github.com/aryamantepal/pokemon-stockfish/issues/178): Tiny policy: PPO self-play against a population of checkpoints and bots.
+- [#179](https://github.com/aryamantepal/pokemon-stockfish/issues/179): Porimon-style LLM agent: battle memory and damage-calc tool use (LLM League).
+- [#181](https://github.com/aryamantepal/pokemon-stockfish/issues/181): Cross-eval: rate Arceus (CPU clock) and the tiny policy in the internal pool.
 
 ## Run it locally
 
@@ -76,7 +87,7 @@ npm install --no-save fast-check   # once, for the JavaScript property tests
 
 `tests/property` and `tests/formal` hold property tests, Z3 and CrossHair proofs, and model checks. `HYPOTHESIS_PROFILE=thorough` runs them deeper. [docs/invariants.md](docs/invariants.md) lists every bug and invariant and how each is checked.
 
-`--challenger` and `--benchmark` take an agent name (`random`, `max-power`, `v0-heuristic`, `v1-search`, `v2-pokechamp`) or a path to an agent file. The fast sim plays its own sample teams and rejects fixed-team formats such as `gen9ou` (use `--engine showdown`). `--timeout` sets the seconds per decision (default 0.5). Mewtwo (`v1-search`) looks ahead on Showdown's own simulator once `scripts/setup_showdown.sh` has run, which is much stronger, and on the fast sim otherwise. When Showdown's lookahead fails, `v2-pokechamp` (Arceus) and `agents/pokechamp_nollm` decide on the fast sim instead. The other `agents/pokechamp*` agents do not fall back. With Showdown installed and `--engine fast-sim` (the default), the sample teams' made-up species names make their lookahead raise an error, and the runner plays a random move, so run them with `--engine showdown`. Add `--replay-dir replays` to save each fast-sim battle as a Showdown replay you can open in a browser.
+`--challenger` and `--benchmark` take an agent name (`random`, `max-power`, `v0-heuristic`, `v1-search`, `v2-pokechamp`, `v2-pokechamp-cpu`) or a path to an agent file. The fast sim plays its own sample teams and rejects fixed-team formats such as `gen9ou` (use `--engine showdown`). `--timeout` sets the seconds per decision (default 0.5). Mewtwo (`v1-search`) looks ahead on Showdown's own simulator once `scripts/setup_showdown.sh` has run, which is much stronger, and on the fast sim otherwise. When Showdown's lookahead fails, `v2-pokechamp` (Arceus) and `agents/pokechamp_nollm` decide on the fast sim instead. The other `agents/pokechamp*` agents do not fall back. With Showdown installed and `--engine fast-sim` (the default), the sample teams' made-up species names make their lookahead raise an error, and the runner plays a random move, so run them with `--engine showdown`. Add `--replay-dir replays` to save each fast-sim battle as a Showdown replay you can open in a browser.
 
 ### Per-battle results and a decision dataset
 
