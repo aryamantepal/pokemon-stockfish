@@ -205,9 +205,13 @@ def main(argv=None):
         pass
     with ExitStack() as cleanup:
         counter = FallbackCounter()
-        agents_logger = logging.getLogger('agents')
-        agents_logger.addHandler(counter)
-        cleanup.callback(agents_logger.removeHandler, counter)
+        fallback_loggers = [logging.getLogger('agents')]
+        search_logger = logging.getLogger('agents.v1_search.agent')
+        if not search_logger.propagate:
+            fallback_loggers.append(search_logger)
+        for log in fallback_loggers:
+            log.addHandler(counter)
+            cleanup.callback(log.removeHandler, counter)
         agents = {}
         for name in names:
             agent = agents[name] = load_agent_from_path(name)
