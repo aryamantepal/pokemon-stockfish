@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>gen9randombattle replay: v0-heuristic vs. agents/arceus_cpu/agent.py</title>
+<style>html,body{font-family:Verdana,sans-serif;font-size:10pt;margin:0;padding:0;}body{padding:12px 0;}</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+<input type="hidden" name="replayid" value="battle-gen9randombattle-809" />
+<div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>
+<h1 style="font-weight:normal;text-align:center"><strong>gen9randombattle</strong><br />v0-heuristic vs. agents/arceus_cpu/agent.py</h1>
+<script type="text/plain" class="battle-log-data">|init|battle
+|title|HeuristicBot0c730 vs. ArceusCPU0c731
+|j|☆HeuristicBot0c730
+|j|☆ArceusCPU0c731
+|t:|1796721029
+|gametype|singles
+|player|p1|HeuristicBot0c730|1|
+|player|p2|ArceusCPU0c731|2|
+|gen|9
+|tier|[Gen 9] Random Battle
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|t:|1796721029
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Gallade|Gallade, L80, M|240\/240
+|switch|p2a: Bellossom|Bellossom, L84, F|100\/100
+|turn|1
+|
+|t:|1796721030
+|switch|p2a: Trevenant|Trevenant, L89, F|100\/100
+|move|p1a: Gallade|Sacred Sword|p2a: Trevenant
+|-immune|p2a: Trevenant
+|
+|upkeep
+|turn|2
+|
+|t:|1796721030
+|move|p1a: Gallade|Sacred Sword|p2a: Trevenant
+|-immune|p2a: Trevenant
+|move|p2a: Trevenant|Poltergeist|p1a: Gallade|[miss]
+|-miss|p2a: Trevenant|p1a: Gallade
+|
+|upkeep
+|turn|3
+|
+|t:|1796721030
+|move|p1a: Gallade|Sacred Sword|p2a: Trevenant
+|-immune|p2a: Trevenant
+|move|p2a: Trevenant|Poltergeist|p1a: Gallade
+|-activate|p1a: Gallade|move: Poltergeist|Choice Band
+|-supereffective|p1a: Gallade
+|-damage|p1a: Gallade|0 fnt
+|faint|p1a: Gallade
+|
+|upkeep
+|
+|t:|1796721030
+|switch|p1a: Lokix|Lokix, L82, M|251\/251
+|turn|4
+|
+|t:|1796721031
+|switch|p2a: Empoleon|Empoleon, L84, M|100\/100
+|move|p1a: Lokix|Sucker Punch||[still]
+|-fail|p1a: Lokix
+|
+|upkeep
+|turn|5
+|
+|t:|1796721031
+|move|p1a: Lokix|Sucker Punch|p2a: Empoleon
+|-damage|p2a: Empoleon|76\/100
+|move|p2a: Empoleon|Surf|p1a: Lokix
+|-damage|p1a: Lokix|97\/251
+|
+|-heal|p2a: Empoleon|82\/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1796721032
+|move|p1a: Lokix|Sucker Punch|p2a: Empoleon
+|-damage|p2a: Empoleon|54\/100
+|move|p2a: Empoleon|Surf|p1a: Lokix
+|-damage|p1a: Lokix|0 fnt
+|faint|p1a: Lokix
+|
+|-heal|p2a: Empoleon|60\/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1796721032
+|switch|p1a: Clawitzer|Clawitzer, L87, F|265\/265
+|turn|7
+|
+|t:|1796721032
+|-terastallize|p2a: Empoleon|Flying
+|move|p1a: Clawitzer|Dark Pulse|p2a: Empoleon
+|-damage|p2a: Empoleon|24\/100
+|cant|p2a: Empoleon|flinch
+|
+|-heal|p2a: Empoleon|30\/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1796721033
+|switch|p2a: Blissey|Blissey, L85, F|100\/100
+|move|p1a: Clawitzer|Water Pulse|p2a: Blissey
+|-damage|p2a: Blissey|85\/100
+|
+|-heal|p2a: Blissey|91\/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1796721033
+|move|p1a: Clawitzer|U-turn|p2a: Blissey
+|-damage|p2a: Blissey|70\/100
+|
+|t:|1796721033
+|switch|p1a: Gengar|Gengar, L81, F|230\/230|[from] U-turn
+|move|p2a: Blissey|Soft-Boiled|p2a: Blissey
+|-heal|p2a: Blissey|100\/100
+|
+|upkeep
+|turn|10
+|
+|t:|1796721033
+|switch|p2a: Sandy Shocks|Sandy Shocks, L80|100\/100
+|move|p1a: Gengar|Nasty Plot|p1a: Gengar
+|-boost|p1a: Gengar|spa|2
+|
+|upkeep
+|turn|11
+|
+|t:|1796721034
+|-end|p2a: Sandy Shocks|Protosynthesis|[silent]
+|switch|p2a: Empoleon|Empoleon, L84, M, tera:Flying|30\/100
+|move|p1a: Gengar|Shadow Ball|p2a: Empoleon
+|-damage|p2a: Empoleon|0 fnt
+|faint|p2a: Empoleon
+|-damage|p1a: Gengar|207\/230|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1796721034
+|switch|p2a: Sandy Shocks|Sandy Shocks, L80|100\/100
+|turn|12
+|
+|t:|1796721035
+|move|p1a: Gengar|Shadow Ball|p2a: Sandy Shocks
+|-damage|p2a: Sandy Shocks|3\/100
+|-damage|p1a: Gengar|184\/230|[from] item: Life Orb
+|move|p2a: Sandy Shocks|Earth Power|p1a: Gengar
+|-supereffective|p1a: Gengar
+|-damage|p1a: Gengar|0 fnt
+|-start|p2a: Sandy Shocks|Disable|Earth Power|[from] ability: Cursed Body|[of] p1a: Gengar
+|faint|p1a: Gengar
+|
+|-heal|p2a: Sandy Shocks|9\/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1796721035
+|switch|p1a: Flapple|Flapple, L88, M|266\/266
+|turn|13
+|
+|t:|1796721035
+|-terastallize|p1a: Flapple|Fire
+|move|p2a: Sandy Shocks|Thunder Wave|p1a: Flapple
+|-status|p1a: Flapple|par
+|-enditem|p1a: Flapple|Lum Berry|[eat]
+|-curestatus|p1a: Flapple|par|[msg]
+|move|p1a: Flapple|Grav Apple|p2a: Sandy Shocks
+|-supereffective|p2a: Sandy Shocks
+|-damage|p2a: Sandy Shocks|0 fnt
+|faint|p2a: Sandy Shocks
+|-end|p2a: Sandy Shocks|Protosynthesis|[silent]
+|
+|upkeep
+|
+|t:|1796721036
+|switch|p2a: Trevenant|Trevenant, L89, F|100\/100
+|turn|14
+|
+|t:|1796721036
+|switch|p2a: Solgaleo|Solgaleo, L74|100\/100
+|move|p1a: Flapple|Dragon Dance|p1a: Flapple
+|-boost|p1a: Flapple|atk|1
+|-boost|p1a: Flapple|spe|1
+|
+|upkeep
+|turn|15
+|
+|t:|1796721036
+|move|p1a: Flapple|Dragon Dance|p1a: Flapple
+|-boost|p1a: Flapple|atk|1
+|-boost|p1a: Flapple|spe|1
+|move|p2a: Solgaleo|Earthquake|p1a: Flapple
+|-supereffective|p1a: Flapple
+|-damage|p1a: Flapple|108\/266
+|
+|upkeep
+|turn|16
+|
+|t:|1796721037
+|move|p1a: Flapple|Outrage|p2a: Solgaleo
+|-resisted|p2a: Solgaleo
+|-damage|p2a: Solgaleo|32\/100
+|move|p2a: Solgaleo|Earthquake|p1a: Flapple
+|-supereffective|p1a: Flapple
+|-damage|p1a: Flapple|0 fnt
+|faint|p1a: Flapple
+|
+|upkeep
+|
+|t:|1796721037
+|switch|p1a: Clawitzer|Clawitzer, L87, F|265\/265
+|turn|17
+|
+|t:|1796721037
+|switch|p2a: Bellossom|Bellossom, L84, F|100\/100
+|move|p1a: Clawitzer|Dark Pulse|p2a: Bellossom
+|-damage|p2a: Bellossom|62\/100
+|
+|-heal|p2a: Bellossom|68\/100|[from] item: Leftovers
+|upkeep
+|turn|18
+|
+|t:|1796721038
+|move|p1a: Clawitzer|U-turn|p2a: Bellossom
+|-supereffective|p2a: Bellossom
+|-damage|p2a: Bellossom|35\/100
+|
+|t:|1796721038
+|switch|p1a: Feraligatr|Feraligatr, L79, M|264\/264|[from] U-turn
+|move|p2a: Bellossom|Giga Drain|p1a: Feraligatr
+|-supereffective|p1a: Feraligatr
+|-damage|p1a: Feraligatr|106\/264
+|-heal|p2a: Bellossom|65\/100|[from] drain|[of] p1a: Feraligatr
+|
+|-heal|p2a: Bellossom|71\/100|[from] item: Leftovers
+|upkeep
+|turn|19
+|
+|t:|1796721038
+|move|p1a: Feraligatr|Ice Punch|p2a: Bellossom
+|-supereffective|p2a: Bellossom
+|-damage|p2a: Bellossom|6\/100
+|move|p2a: Bellossom|Giga Drain|p1a: Feraligatr
+|-supereffective|p1a: Feraligatr
+|-crit|p1a: Feraligatr
+|-damage|p1a: Feraligatr|0 fnt
+|-heal|p2a: Bellossom|26\/100|[from] drain|[of] p1a: Feraligatr
+|faint|p1a: Feraligatr
+|
+|-heal|p2a: Bellossom|32\/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1796721038
+|switch|p1a: Clawitzer|Clawitzer, L87, F|265\/265
+|turn|20
+|
+|t:|1796721039
+|switch|p2a: Blissey|Blissey, L85, F|100\/100
+|move|p1a: Clawitzer|U-turn|p2a: Blissey
+|-damage|p2a: Blissey|78\/100
+|
+|-heal|p2a: Blissey|84\/100|[from] item: Leftovers
+|upkeep
+|turn|21
+|
+|t:|1796721039
+|move|p1a: Clawitzer|U-turn|p2a: Blissey
+|-damage|p2a: Blissey|63\/100
+|move|p2a: Blissey|Seismic Toss|p1a: Clawitzer
+|-damage|p1a: Clawitzer|180\/265
+|
+|-heal|p2a: Blissey|69\/100|[from] item: Leftovers
+|upkeep
+|turn|22
+|
+|t:|1796721040
+|move|p1a: Clawitzer|U-turn|p2a: Blissey
+|-damage|p2a: Blissey|46\/100
+|move|p2a: Blissey|Soft-Boiled|p2a: Blissey
+|-heal|p2a: Blissey|96\/100
+|
+|-heal|p2a: Blissey|100\/100|[from] item: Leftovers
+|upkeep
+|turn|23
+|
+|t:|1796721040
+|move|p1a: Clawitzer|U-turn|p2a: Blissey
+|-damage|p2a: Blissey|78\/100
+|move|p2a: Blissey|Seismic Toss|p1a: Clawitzer
+|-damage|p1a: Clawitzer|95\/265
+|
+|-heal|p2a: Blissey|85\/100|[from] item: Leftovers
+|upkeep
+|turn|24
+|
+|t:|1796721040
+|switch|p2a: Solgaleo|Solgaleo, L74|32\/100
+|move|p1a: Clawitzer|U-turn|p2a: Solgaleo
+|-damage|p2a: Solgaleo|18\/100
+|
+|upkeep
+|turn|25
+|
+|t:|1796721041
+|move|p2a: Solgaleo|Close Combat|p1a: Clawitzer
+|-crit|p1a: Clawitzer
+|-damage|p1a: Clawitzer|0 fnt
+|-unboost|p2a: Solgaleo|def|1
+|-unboost|p2a: Solgaleo|spd|1
+|faint|p1a: Clawitzer
+|
+|win|ArceusCPU0c731
+|deinit</script>
+</div>
+<script>
+let daily = Math.floor(Date.now()/1000/60/60/24);document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version'+daily+'"></'+'script>');
+</script>

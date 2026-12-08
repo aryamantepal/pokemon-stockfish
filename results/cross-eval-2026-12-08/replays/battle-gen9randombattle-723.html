@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>gen9randombattle replay: agents/tinypolicy/agent.py vs. v0-heuristic</title>
+<style>html,body{font-family:Verdana,sans-serif;font-size:10pt;margin:0;padding:0;}body{padding:12px 0;}</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+<input type="hidden" name="replayid" value="battle-gen9randombattle-723" />
+<div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>
+<h1 style="font-weight:normal;text-align:center"><strong>gen9randombattle</strong><br />agents/tinypolicy/agent.py vs. v0-heuristic</h1>
+<script type="text/plain" class="battle-log-data">|init|battle
+|title|TinyPolicy70fb0 vs. HeuristicBot70fb1
+|j|☆TinyPolicy70fb0
+|j|☆HeuristicBot70fb1
+|t:|1796720630
+|gametype|singles
+|player|p1|TinyPolicy70fb0|2|
+|player|p2|HeuristicBot70fb1|265|
+|gen|9
+|tier|[Gen 9] Random Battle
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|t:|1796720630
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Virizion|Virizion, L82|283\/283
+|switch|p2a: Zangoose|Zangoose, L85, M|100\/100
+|turn|1
+|
+|t:|1796720630
+|switch|p2a: Lunala|Lunala, L70|100\/100
+|move|p1a: Virizion|Close Combat|p2a: Lunala
+|-immune|p2a: Lunala
+|
+|upkeep
+|turn|2
+|
+|t:|1796720630
+|move|p1a: Virizion|Leaf Blade|p2a: Lunala
+|-damage|p2a: Lunala|78\/100
+|-damage|p1a: Virizion|255\/283|[from] item: Life Orb
+|move|p2a: Lunala|Calm Mind|p2a: Lunala
+|-boost|p2a: Lunala|spa|1
+|-boost|p2a: Lunala|spd|1
+|
+|-heal|p2a: Lunala|85\/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1796720630
+|move|p1a: Virizion|Leaf Blade|p2a: Lunala
+|-damage|p2a: Lunala|42\/100
+|-damage|p1a: Virizion|227\/283|[from] item: Life Orb
+|move|p2a: Lunala|Calm Mind|p2a: Lunala
+|-boost|p2a: Lunala|spa|1
+|-boost|p2a: Lunala|spd|1
+|
+|-heal|p2a: Lunala|49\/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1796720630
+|move|p1a: Virizion|Leaf Blade|p2a: Lunala
+|-damage|p2a: Lunala|8\/100
+|-damage|p1a: Virizion|199\/283|[from] item: Life Orb
+|move|p2a: Lunala|Moongeist Beam|p1a: Virizion
+|-damage|p1a: Virizion|49\/283
+|
+|-heal|p2a: Lunala|14\/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1796720630
+|-terastallize|p2a: Lunala|Fighting
+|move|p1a: Virizion|Leaf Blade|p2a: Lunala
+|-damage|p2a: Lunala|0 fnt
+|faint|p2a: Lunala
+|-damage|p1a: Virizion|21\/283|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1796720630
+|switch|p2a: Emboar|Emboar, L84, F|100\/100
+|turn|6
+|
+|t:|1796720630
+|move|p1a: Virizion|Close Combat|p2a: Emboar
+|-damage|p2a: Emboar|41\/100
+|-unboost|p1a: Virizion|def|1
+|-unboost|p1a: Virizion|spd|1
+|-damage|p1a: Virizion|0 fnt|[from] item: Life Orb
+|faint|p1a: Virizion
+|move|p2a: Emboar|Flare Blitz|p1: Virizion|[notarget]
+|-fail|p2a: Emboar
+|
+|-heal|p2a: Emboar|47\/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1796720630
+|switch|p1a: Palkia|Palkia, L75|259\/259
+|-ability|p1a: Palkia|Pressure
+|turn|7
+|
+|t:|1796720630
+|switch|p2a: Sceptile|Sceptile, L87, F|100\/100
+|move|p1a: Palkia|Hydro Pump|p2a: Sceptile
+|-resisted|p2a: Sceptile
+|-damage|p2a: Sceptile|76\/100
+|
+|upkeep
+|turn|8
+|
+|t:|1796720630
+|switch|p1a: Heatran|Heatran, L79, M|273\/273
+|-item|p1a: Heatran|Air Balloon
+|move|p2a: Sceptile|Giga Drain|p1a: Heatran
+|-resisted|p1a: Heatran
+|-damage|p1a: Heatran|248\/273
+|-heal|p2a: Sceptile|81\/100|[from] drain|[of] p1a: Heatran
+|-enditem|p1a: Heatran|Air Balloon
+|-damage|p2a: Sceptile|71\/100|[from] item: Life Orb
+|
+|upkeep
+|turn|9
+|
+|t:|1796720630
+|move|p2a: Sceptile|Earthquake|p1a: Heatran
+|-supereffective|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|-damage|p2a: Sceptile|61\/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1796720630
+|switch|p1a: Palkia|Palkia, L75|259\/259
+|-ability|p1a: Palkia|Pressure
+|turn|10
+|
+|t:|1796720630
+|move|p1a: Palkia|Fire Blast|p2a: Sceptile
+|-supereffective|p2a: Sceptile
+|-damage|p2a: Sceptile|0 fnt
+|faint|p2a: Sceptile
+|
+|upkeep
+|
+|t:|1796720630
+|switch|p2a: Zangoose|Zangoose, L85, M|100\/100
+|turn|11
+|
+|t:|1796720630
+|move|p1a: Palkia|Fire Blast|p2a: Zangoose
+|-damage|p2a: Zangoose|52\/100
+|move|p2a: Zangoose|Close Combat|p1a: Palkia
+|-damage|p1a: Palkia|151\/259
+|-unboost|p2a: Zangoose|def|1
+|-unboost|p2a: Zangoose|spd|1
+|
+|-status|p2a: Zangoose|tox|[from] item: Toxic Orb
+|upkeep
+|turn|12
+|
+|t:|1796720630
+|move|p1a: Palkia|Fire Blast|p2a: Zangoose
+|-damage|p2a: Zangoose|0 fnt
+|faint|p2a: Zangoose
+|
+|upkeep
+|
+|t:|1796720630
+|switch|p2a: Pyroar|Pyroar, L88, F|100\/100
+|-ability|p2a: Pyroar|Unnerve
+|turn|13
+|
+|t:|1796720630
+|-terastallize|p1a: Palkia|Water
+|move|p1a: Palkia|Fire Blast|p2a: Pyroar
+|-resisted|p2a: Pyroar
+|-damage|p2a: Pyroar|84\/100
+|move|p2a: Pyroar|Hyper Voice|p1a: Palkia
+|-damage|p1a: Palkia|55\/259
+|
+|upkeep
+|turn|14
+|
+|t:|1796720630
+|move|p1a: Palkia|Fire Blast|p2a: Pyroar
+|-resisted|p2a: Pyroar
+|-damage|p2a: Pyroar|65\/100
+|move|p2a: Pyroar|Hyper Voice|p1a: Palkia
+|-damage|p1a: Palkia|0 fnt
+|faint|p1a: Palkia
+|
+|upkeep
+|
+|t:|1796720630
+|switch|p1a: Flygon|Flygon, L82, F|265\/265
+|turn|15
+|
+|t:|1796720630
+|move|p2a: Pyroar|Hyper Voice|p1a: Flygon
+|-damage|p1a: Flygon|136\/265
+|move|p1a: Flygon|Outrage|p2a: Pyroar
+|-damage|p2a: Pyroar|16\/100
+|
+|upkeep
+|turn|16
+|
+|t:|1796720630
+|move|p2a: Pyroar|Hyper Voice|p1a: Flygon
+|-damage|p1a: Flygon|16\/265
+|move|p1a: Flygon|Outrage|p2a: Pyroar|[from] lockedmove
+|-damage|p2a: Pyroar|0 fnt
+|faint|p2a: Pyroar
+|
+|upkeep
+|
+|t:|1796720630
+|switch|p2a: Palossand|Palossand, L89, M, shiny|100\/100
+|turn|17
+|
+|t:|1796720630
+|move|p1a: Flygon|Outrage|p2a: Palossand|[from] lockedmove
+|-damage|p2a: Palossand|68\/100
+|-start|p1a: Flygon|confusion|[fatigue]
+|-enditem|p1a: Flygon|Lum Berry|[eat]
+|-end|p1a: Flygon|confusion
+|move|p2a: Palossand|Earth Power|p1a: Flygon
+|-immune|p1a: Flygon|[from] ability: Levitate
+|
+|-heal|p2a: Palossand|74\/100|[from] item: Leftovers
+|upkeep
+|turn|18
+|
+|t:|1796720630
+|move|p1a: Flygon|Outrage|p2a: Palossand
+|-damage|p2a: Palossand|41\/100
+|move|p2a: Palossand|Earth Power|p1a: Flygon
+|-immune|p1a: Flygon|[from] ability: Levitate
+|
+|-heal|p2a: Palossand|47\/100|[from] item: Leftovers
+|upkeep
+|turn|19
+|
+|t:|1796720630
+|move|p1a: Flygon|Outrage|p2a: Palossand|[from] lockedmove
+|-damage|p2a: Palossand|16\/100
+|move|p2a: Palossand|Earth Power|p1a: Flygon
+|-immune|p1a: Flygon|[from] ability: Levitate
+|
+|-heal|p2a: Palossand|22\/100|[from] item: Leftovers
+|upkeep
+|turn|20
+|
+|t:|1796720630
+|move|p1a: Flygon|Outrage|p2a: Palossand|[from] lockedmove
+|-damage|p2a: Palossand|0 fnt
+|faint|p2a: Palossand
+|-start|p1a: Flygon|confusion|[fatigue]
+|
+|upkeep
+|
+|t:|1796720630
+|switch|p2a: Emboar|Emboar, L84, F|47\/100
+|turn|21
+|
+|t:|1796720630
+|-activate|p1a: Flygon|confusion
+|move|p1a: Flygon|Outrage|p2a: Emboar
+|-damage|p2a: Emboar|3\/100
+|move|p2a: Emboar|Drain Punch|p1a: Flygon
+|-damage|p1a: Flygon|0 fnt
+|-heal|p2a: Emboar|6\/100|[from] drain|[of] p1a: Flygon
+|faint|p1a: Flygon
+|
+|-heal|p2a: Emboar|12\/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1796720630
+|switch|p1a: Banette|Banette, L93, M|270\/270
+|turn|22
+|
+|t:|1796720630
+|move|p1a: Banette|Poltergeist|p2a: Emboar
+|-activate|p2a: Emboar|move: Poltergeist|Leftovers
+|-damage|p2a: Emboar|0 fnt
+|faint|p2a: Emboar
+|-damage|p1a: Banette|243\/270|[from] item: Life Orb
+|
+|win|TinyPolicy70fb0</script>
+</div>
+<script>
+let daily = Math.floor(Date.now()/1000/60/60/24);document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version'+daily+'"></'+'script>');
+</script>

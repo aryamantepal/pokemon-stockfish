@@ -11,6 +11,8 @@ pytestmark = [pytest.mark.eval, pytest.mark.predict]
 
 @pytest.mark.parametrize("case_id", case_ids("predict"))
 def test_actual_move_is_among_predicted_replies(case_id, fx, recorder):
+    if not hasattr(recorder.backend, "predict"):
+        pytest.skip("this backend has no predict role")
     truth, pos = TRUTH[case_id], fx.position(case_id)
     out = recorder.call("predict", "recall", case_id, lambda: recorder.backend.predict(pos.state, pos.opp_state))
     if out is None:

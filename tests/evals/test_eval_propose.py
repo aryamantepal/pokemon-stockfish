@@ -19,6 +19,9 @@ def test_best_action_is_among_candidates(case_id, fx, recorder):
     chance = chance_recall_set(truth["n_actions"], len(truth["good"]), n)
     recorder.check("propose", "recall (as shipped)", case_id, lambda: assert_recall_at_k(out.value, truth["good"]),
                    outs=[out], chance=chance, size=n)
+    # The first candidate alone: what an agent that plays one action (Porimon) is scored on, so the rows compare
+    recorder.check("propose", "recall (first candidate only)", case_id, lambda: assert_recall_at_k(out.value[:1], truth["good"]),
+                   chance=chance_recall_set(truth["n_actions"], len(truth["good"]), 1), size=1)
     if out.llm_only is not None:
         # PokeChamp adds HeuristicBot's pick to the model's list; this scores the model's own list
         recorder.check("propose", "recall (model's own list)", case_id,

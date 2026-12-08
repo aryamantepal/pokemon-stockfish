@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>gen9randombattle replay: agents/tinypolicy/agent.py vs. v0-heuristic</title>
+<style>html,body{font-family:Verdana,sans-serif;font-size:10pt;margin:0;padding:0;}body{padding:12px 0;}</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+<input type="hidden" name="replayid" value="battle-gen9randombattle-721" />
+<div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>
+<h1 style="font-weight:normal;text-align:center"><strong>gen9randombattle</strong><br />agents/tinypolicy/agent.py vs. v0-heuristic</h1>
+<script type="text/plain" class="battle-log-data">|init|battle
+|title|TinyPolicy70fb0 vs. HeuristicBot70fb1
+|j|☆TinyPolicy70fb0
+|j|☆HeuristicBot70fb1
+|t:|1796720629
+|gametype|singles
+|player|p1|TinyPolicy70fb0|2|
+|player|p2|HeuristicBot70fb1|265|
+|gen|9
+|tier|[Gen 9] Random Battle
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|t:|1796720629
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Charizard|Charizard, L85, F|271\/271
+|switch|p2a: Cresselia|Cresselia, L80, F|100\/100
+|turn|1
+|
+|t:|1796720629
+|move|p1a: Charizard|Flamethrower|p2a: Cresselia
+|-damage|p2a: Cresselia|72\/100
+|move|p2a: Cresselia|Calm Mind|p2a: Cresselia
+|-boost|p2a: Cresselia|spa|1
+|-boost|p2a: Cresselia|spd|1
+|
+|-heal|p2a: Cresselia|78\/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1796720629
+|move|p1a: Charizard|Flamethrower|p2a: Cresselia
+|-damage|p2a: Cresselia|59\/100
+|move|p2a: Cresselia|Calm Mind|p2a: Cresselia
+|-boost|p2a: Cresselia|spa|1
+|-boost|p2a: Cresselia|spd|1
+|
+|-heal|p2a: Cresselia|66\/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1796720629
+|move|p1a: Charizard|Flamethrower|p2a: Cresselia
+|-damage|p2a: Cresselia|51\/100
+|move|p2a: Cresselia|Psyshock|p1a: Charizard
+|-damage|p1a: Charizard|127\/271
+|
+|-heal|p2a: Cresselia|57\/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1796720629
+|move|p1a: Charizard|Flamethrower|p2a: Cresselia
+|-damage|p2a: Cresselia|42\/100
+|move|p2a: Cresselia|Psyshock|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|
+|-heal|p2a: Cresselia|48\/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1796720629
+|switch|p1a: Ludicolo|Ludicolo, L90, F|290\/290
+|turn|5
+|
+|t:|1796720629
+|move|p2a: Cresselia|Psyshock|p1a: Ludicolo
+|-damage|p1a: Ludicolo|155\/290
+|move|p1a: Ludicolo|Giga Drain|p2a: Cresselia
+|-damage|p2a: Cresselia|32\/100
+|-heal|p1a: Ludicolo|181\/290|[from] drain|[of] p2a: Cresselia
+|-damage|p1a: Ludicolo|152\/290|[from] item: Life Orb
+|
+|-heal|p2a: Cresselia|39\/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1796720629
+|move|p2a: Cresselia|Psyshock|p1a: Ludicolo
+|-damage|p1a: Ludicolo|0 fnt
+|faint|p1a: Ludicolo
+|
+|-heal|p2a: Cresselia|45\/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1796720629
+|switch|p1a: Misdreavus|Misdreavus, L90, F|254\/254
+|turn|7
+|
+|t:|1796720629
+|move|p1a: Misdreavus|Shadow Ball|p2a: Cresselia
+|-supereffective|p2a: Cresselia
+|-damage|p2a: Cresselia|24\/100
+|move|p2a: Cresselia|Psyshock|p1a: Misdreavus
+|-damage|p1a: Misdreavus|146\/254
+|
+|-heal|p2a: Cresselia|30\/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1796720629
+|move|p1a: Misdreavus|Shadow Ball|p2a: Cresselia
+|-supereffective|p2a: Cresselia
+|-damage|p2a: Cresselia|8\/100
+|move|p2a: Cresselia|Psyshock|p1a: Misdreavus
+|-damage|p1a: Misdreavus|44\/254
+|
+|-heal|p2a: Cresselia|14\/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1796720629
+|-terastallize|p2a: Cresselia|Fairy
+|move|p1a: Misdreavus|Shadow Ball|p2a: Cresselia
+|-damage|p2a: Cresselia|2\/100
+|move|p2a: Cresselia|Psyshock|p1a: Misdreavus
+|-damage|p1a: Misdreavus|0 fnt
+|faint|p1a: Misdreavus
+|
+|-heal|p2a: Cresselia|9\/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1796720629
+|switch|p1a: Alcremie|Alcremie-Rainbow-Swirl, L90, F|263\/263
+|turn|10
+|
+|t:|1796720629
+|move|p2a: Cresselia|Moonblast|p1a: Alcremie
+|-damage|p1a: Alcremie|161\/263
+|move|p1a: Alcremie|Alluring Voice|p2a: Cresselia
+|-damage|p2a: Cresselia|0 fnt
+|faint|p2a: Cresselia
+|
+|-heal|p1a: Alcremie|177\/263|[from] item: Leftovers
+|upkeep
+|
+|t:|1796720629
+|switch|p2a: Bastiodon|Bastiodon, L89, M|100\/100
+|turn|11
+|
+|t:|1796720629
+|switch|p2a: Vivillon|Vivillon, L83, F|100\/100
+|move|p1a: Alcremie|Recover|p1a: Alcremie
+|-heal|p1a: Alcremie|263\/263
+|
+|upkeep
+|turn|12
+|
+|t:|1796720629
+|move|p2a: Vivillon|Hurricane|p1a: Alcremie
+|-damage|p1a: Alcremie|178\/263
+|move|p1a: Alcremie|Alluring Voice|p2a: Vivillon
+|-damage|p2a: Vivillon|43\/100
+|
+|-heal|p1a: Alcremie|194\/263|[from] item: Leftovers
+|upkeep
+|turn|13
+|
+|t:|1796720629
+|move|p2a: Vivillon|Hurricane|p1a: Alcremie
+|-damage|p1a: Alcremie|115\/263
+|move|p1a: Alcremie|Alluring Voice|p2a: Vivillon
+|-crit|p2a: Vivillon
+|-damage|p2a: Vivillon|0 fnt
+|faint|p2a: Vivillon
+|
+|-heal|p1a: Alcremie|131\/263|[from] item: Leftovers
+|upkeep
+|
+|t:|1796720629
+|switch|p2a: Bastiodon|Bastiodon, L89, M|100\/100
+|turn|14
+|
+|t:|1796720629
+|switch|p2a: Iron Bundle|Iron Bundle, L78|100\/100
+|move|p1a: Alcremie|Recover|p1a: Alcremie
+|-heal|p1a: Alcremie|263\/263
+|
+|upkeep
+|turn|15
+|
+|t:|1796720629
+|move|p2a: Iron Bundle|Ice Beam|p1a: Alcremie
+|-crit|p1a: Alcremie
+|-damage|p1a: Alcremie|154\/263
+|move|p1a: Alcremie|Alluring Voice|p2a: Iron Bundle
+|-damage|p2a: Iron Bundle|32\/100
+|
+|-heal|p1a: Alcremie|170\/263|[from] item: Leftovers
+|upkeep
+|turn|16
+|
+|t:|1796720629
+|move|p2a: Iron Bundle|Ice Beam|p1a: Alcremie
+|-damage|p1a: Alcremie|94\/263
+|move|p1a: Alcremie|Alluring Voice|p2a: Iron Bundle
+|-damage|p2a: Iron Bundle|0 fnt
+|faint|p2a: Iron Bundle
+|-end|p2a: Iron Bundle|Quark Drive|[silent]
+|
+|-heal|p1a: Alcremie|110\/263|[from] item: Leftovers
+|upkeep
+|
+|t:|1796720629
+|switch|p2a: Bastiodon|Bastiodon, L89, M|100\/100
+|turn|17
+|
+|t:|1796720629
+|move|p1a: Alcremie|Recover|p1a: Alcremie
+|-heal|p1a: Alcremie|242\/263
+|move|p2a: Bastiodon|Foul Play|p1a: Alcremie
+|-resisted|p1a: Alcremie
+|-damage|p1a: Alcremie|220\/263
+|
+|-heal|p1a: Alcremie|236\/263|[from] item: Leftovers
+|upkeep
+|turn|18
+|
+|t:|1796720630
+|switch|p2a: Vikavolt|Vikavolt, L83, F|100\/100
+|move|p1a: Alcremie|Recover|p1a: Alcremie
+|-heal|p1a: Alcremie|263\/263
+|
+|upkeep
+|turn|19
+|
+|t:|1796720630
+|move|p1a: Alcremie|Alluring Voice|p2a: Vikavolt
+|-damage|p2a: Vikavolt|49\/100
+|move|p2a: Vikavolt|Discharge|p1a: Alcremie
+|-damage|p1a: Alcremie|181\/263
+|
+|-heal|p1a: Alcremie|197\/263|[from] item: Leftovers
+|upkeep
+|turn|20
+|
+|t:|1796720630
+|move|p1a: Alcremie|Alluring Voice|p2a: Vikavolt
+|-crit|p2a: Vikavolt
+|-damage|p2a: Vikavolt|0 fnt
+|faint|p2a: Vikavolt
+|
+|-heal|p1a: Alcremie|213\/263|[from] item: Leftovers
+|upkeep
+|
+|t:|1796720630
+|switch|p2a: Bastiodon|Bastiodon, L89, M|100\/100
+|turn|21
+|
+|t:|1796720630
+|switch|p2a: Exeggutor|Exeggutor, L89, M|100\/100
+|move|p1a: Alcremie|Recover|p1a: Alcremie
+|-heal|p1a: Alcremie|263\/263
+|
+|upkeep
+|turn|22
+|
+|t:|1796720630
+|move|p1a: Alcremie|Alluring Voice|p2a: Exeggutor
+|-damage|p2a: Exeggutor|63\/100
+|move|p2a: Exeggutor|Psychic Noise|p1a: Alcremie
+|-damage|p1a: Alcremie|185\/263
+|-block|p1a: Alcremie|ability: Aroma Veil|[of] p1a: Alcremie
+|
+|-heal|p1a: Alcremie|201\/263|[from] item: Leftovers
+|upkeep
+|turn|23
+|
+|t:|1796720630
+|move|p1a: Alcremie|Alluring Voice|p2a: Exeggutor
+|-damage|p2a: Exeggutor|25\/100
+|-enditem|p2a: Exeggutor|Sitrus Berry|[eat]
+|-heal|p2a: Exeggutor|50\/100|[from] item: Sitrus Berry
+|move|p2a: Exeggutor|Psychic Noise|p1a: Alcremie
+|-damage|p1a: Alcremie|128\/263
+|-block|p1a: Alcremie|ability: Aroma Veil|[of] p1a: Alcremie
+|
+|-heal|p1a: Alcremie|144\/263|[from] item: Leftovers
+|upkeep
+|turn|24
+|
+|t:|1796720630
+|move|p1a: Alcremie|Alluring Voice|p2a: Exeggutor
+|-damage|p2a: Exeggutor|14\/100
+|move|p2a: Exeggutor|Psychic Noise|p1a: Alcremie
+|-damage|p1a: Alcremie|65\/263
+|-block|p1a: Alcremie|ability: Aroma Veil|[of] p1a: Alcremie
+|
+|-heal|p1a: Alcremie|81\/263|[from] item: Leftovers
+|-item|p2a: Exeggutor|Sitrus Berry|[from] ability: Harvest
+|upkeep
+|-enditem|p2a: Exeggutor|Sitrus Berry|[eat]
+|-heal|p2a: Exeggutor|39\/100|[from] item: Sitrus Berry
+|turn|25
+|
+|t:|1796720630
+|move|p1a: Alcremie|Alluring Voice|p2a: Exeggutor
+|-damage|p2a: Exeggutor|2\/100
+|move|p2a: Exeggutor|Psychic Noise|p1a: Alcremie
+|-damage|p1a: Alcremie|2\/263
+|-block|p1a: Alcremie|ability: Aroma Veil|[of] p1a: Alcremie
+|
+|-heal|p1a: Alcremie|18\/263|[from] item: Leftovers
+|upkeep
+|turn|26
+|
+|t:|1796720630
+|move|p1a: Alcremie|Alluring Voice|p2a: Exeggutor
+|-damage|p2a: Exeggutor|0 fnt
+|faint|p2a: Exeggutor
+|
+|-heal|p1a: Alcremie|34\/263|[from] item: Leftovers
+|upkeep
+|
+|t:|1796720630
+|switch|p2a: Bastiodon|Bastiodon, L89, M|100\/100
+|turn|27
+|
+|t:|1796720630
+|move|p1a: Alcremie|Recover|p1a: Alcremie
+|-heal|p1a: Alcremie|166\/263
+|move|p2a: Bastiodon|Foul Play|p1a: Alcremie
+|-resisted|p1a: Alcremie
+|-damage|p1a: Alcremie|148\/263
+|
+|-heal|p1a: Alcremie|164\/263|[from] item: Leftovers
+|upkeep
+|turn|28
+|
+|t:|1796720630
+|move|p1a: Alcremie|Recover|p1a: Alcremie
+|-heal|p1a: Alcremie|263\/263
+|move|p2a: Bastiodon|Foul Play|p1a: Alcremie
+|-resisted|p1a: Alcremie
+|-damage|p1a: Alcremie|242\/263
+|
+|-heal|p1a: Alcremie|258\/263|[from] item: Leftovers
+|upkeep
+|turn|29
+|
+|t:|1796720630
+|move|p1a: Alcremie|Recover|p1a: Alcremie
+|-heal|p1a: Alcremie|263\/263
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|2
+|
+|upkeep
+|turn|30
+|
+|t:|1796720630
+|move|p1a: Alcremie|Alluring Voice|p2a: Bastiodon
+|-immune|p2a: Bastiodon|[from] ability: Soundproof
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|2
+|
+|upkeep
+|turn|31
+|
+|t:|1796720630
+|move|p1a: Alcremie|Alluring Voice|p2a: Bastiodon
+|-immune|p2a: Bastiodon|[from] ability: Soundproof
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|2
+|
+|upkeep
+|turn|32
+|
+|t:|1796720630
+|move|p1a: Alcremie|Alluring Voice|p2a: Bastiodon
+|-immune|p2a: Bastiodon|[from] ability: Soundproof
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|33
+|
+|t:|1796720630
+|move|p1a: Alcremie|Alluring Voice|p2a: Bastiodon
+|-immune|p2a: Bastiodon|[from] ability: Soundproof
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|34
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|1
+|-boost|p1a: Alcremie|spd|1
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|35
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|1
+|-boost|p1a: Alcremie|spd|1
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|36
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|1
+|-boost|p1a: Alcremie|spd|1
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|37
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|1
+|-boost|p1a: Alcremie|spd|1
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|38
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|1
+|-boost|p1a: Alcremie|spd|1
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|39
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|1
+|-boost|p1a: Alcremie|spd|1
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|40
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|0
+|-boost|p1a: Alcremie|spd|0
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|41
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|0
+|-boost|p1a: Alcremie|spd|0
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|42
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|0
+|-boost|p1a: Alcremie|spd|0
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|43
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|0
+|-boost|p1a: Alcremie|spd|0
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|44
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|0
+|-boost|p1a: Alcremie|spd|0
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|45
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|0
+|-boost|p1a: Alcremie|spd|0
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|46
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|0
+|-boost|p1a: Alcremie|spd|0
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|47
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|0
+|-boost|p1a: Alcremie|spd|0
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|48
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|0
+|-boost|p1a: Alcremie|spd|0
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|49
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|0
+|-boost|p1a: Alcremie|spd|0
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|50
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|0
+|-boost|p1a: Alcremie|spd|0
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|51
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|0
+|-boost|p1a: Alcremie|spd|0
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|52
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|0
+|-boost|p1a: Alcremie|spd|0
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|53
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|0
+|-boost|p1a: Alcremie|spd|0
+|move|p2a: Bastiodon|Rest|p2a: Bastiodon
+|-fail|p2a: Bastiodon|heal
+|
+|upkeep
+|turn|54
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|0
+|-boost|p1a: Alcremie|spd|0
+|move|p2a: Bastiodon|Rest|p2a: Bastiodon
+|-fail|p2a: Bastiodon|heal
+|
+|upkeep
+|turn|55
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|0
+|-boost|p1a: Alcremie|spd|0
+|move|p2a: Bastiodon|Rest|p2a: Bastiodon
+|-fail|p2a: Bastiodon|heal
+|
+|upkeep
+|turn|56
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|0
+|-boost|p1a: Alcremie|spd|0
+|move|p2a: Bastiodon|Rest|p2a: Bastiodon
+|-fail|p2a: Bastiodon|heal
+|
+|upkeep
+|turn|57
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|0
+|-boost|p1a: Alcremie|spd|0
+|move|p2a: Bastiodon|Rest|p2a: Bastiodon
+|-fail|p2a: Bastiodon|heal
+|
+|upkeep
+|turn|58
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|0
+|-boost|p1a: Alcremie|spd|0
+|move|p2a: Bastiodon|Rest|p2a: Bastiodon
+|-fail|p2a: Bastiodon|heal
+|
+|upkeep
+|turn|59
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|0
+|-boost|p1a: Alcremie|spd|0
+|move|p2a: Bastiodon|Rest|p2a: Bastiodon
+|-fail|p2a: Bastiodon|heal
+|
+|upkeep
+|turn|60
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|0
+|-boost|p1a: Alcremie|spd|0
+|move|p2a: Bastiodon|Rest|p2a: Bastiodon
+|-fail|p2a: Bastiodon|heal
+|
+|upkeep
+|turn|61
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|0
+|-boost|p1a: Alcremie|spd|0
+|move|p2a: Bastiodon|Foul Play|p1a: Alcremie
+|-resisted|p1a: Alcremie
+|-crit|p1a: Alcremie
+|-damage|p1a: Alcremie|235\/263
+|
+|-heal|p1a: Alcremie|251\/263|[from] item: Leftovers
+|upkeep
+|turn|62
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|0
+|-boost|p1a: Alcremie|spd|0
+|move|p2a: Bastiodon|Foul Play|p1a: Alcremie
+|-resisted|p1a: Alcremie
+|-damage|p1a: Alcremie|233\/263
+|
+|-heal|p1a: Alcremie|249\/263|[from] item: Leftovers
+|upkeep
+|turn|63
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|0
+|-boost|p1a: Alcremie|spd|0
+|move|p2a: Bastiodon|Foul Play|p1a: Alcremie
+|-resisted|p1a: Alcremie
+|-damage|p1a: Alcremie|228\/263
+|
+|-heal|p1a: Alcremie|244\/263|[from] item: Leftovers
+|upkeep
+|turn|64
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|0
+|-boost|p1a: Alcremie|spd|0
+|move|p2a: Bastiodon|Foul Play|p1a: Alcremie
+|-resisted|p1a: Alcremie
+|-damage|p1a: Alcremie|223\/263
+|
+|-heal|p1a: Alcremie|239\/263|[from] item: Leftovers
+|upkeep
+|turn|65
+|
+|t:|1796720630
+|move|p1a: Alcremie|Calm Mind|p1a: Alcremie
+|-boost|p1a: Alcremie|spa|0
+|-boost|p1a: Alcremie|spd|0
+|move|p2a: Bastiodon|Foul Play|p1a: Alcremie
+|-resisted|p1a: Alcremie
+|-damage|p1a: Alcremie|218\/263
+|
+|-heal|p1a: Alcremie|234\/263|[from] item: Leftovers
+|upkeep
+|turn|66
+|
+|t:|1796720630
+|move|p1a: Alcremie|Psyshock|p2a: Bastiodon
+|-resisted|p2a: Bastiodon
+|-damage|p2a: Bastiodon|93\/100
+|move|p2a: Bastiodon|Foul Play|p1a: Alcremie
+|-resisted|p1a: Alcremie
+|-damage|p1a: Alcremie|212\/263
+|
+|-heal|p1a: Alcremie|228\/263|[from] item: Leftovers
+|upkeep
+|turn|67
+|
+|t:|1796720630
+|move|p1a: Alcremie|Psyshock|p2a: Bastiodon
+|-resisted|p2a: Bastiodon
+|-damage|p2a: Bastiodon|84\/100
+|move|p2a: Bastiodon|Foul Play|p1a: Alcremie
+|-resisted|p1a: Alcremie
+|-damage|p1a: Alcremie|207\/263
+|
+|-heal|p1a: Alcremie|223\/263|[from] item: Leftovers
+|upkeep
+|turn|68
+|
+|t:|1796720630
+|move|p1a: Alcremie|Psyshock|p2a: Bastiodon
+|-resisted|p2a: Bastiodon
+|-damage|p2a: Bastiodon|77\/100
+|move|p2a: Bastiodon|Foul Play|p1a: Alcremie
+|-resisted|p1a: Alcremie
+|-damage|p1a: Alcremie|202\/263
+|
+|-heal|p1a: Alcremie|218\/263|[from] item: Leftovers
+|upkeep
+|turn|69
+|
+|t:|1796720630
+|move|p1a: Alcremie|Psyshock|p2a: Bastiodon
+|-resisted|p2a: Bastiodon
+|-damage|p2a: Bastiodon|68\/100
+|move|p2a: Bastiodon|Foul Play|p1a: Alcremie
+|-resisted|p1a: Alcremie
+|-damage|p1a: Alcremie|198\/263
+|
+|-heal|p1a: Alcremie|214\/263|[from] item: Leftovers
+|upkeep
+|turn|70
+|
+|t:|1796720630
+|move|p1a: Alcremie|Psyshock|p2a: Bastiodon
+|-resisted|p2a: Bastiodon
+|-damage|p2a: Bastiodon|60\/100
+|move|p2a: Bastiodon|Foul Play|p1a: Alcremie
+|-resisted|p1a: Alcremie
+|-damage|p1a: Alcremie|195\/263
+|
+|-heal|p1a: Alcremie|211\/263|[from] item: Leftovers
+|upkeep
+|turn|71
+|
+|t:|1796720630
+|move|p1a: Alcremie|Psyshock|p2a: Bastiodon
+|-resisted|p2a: Bastiodon
+|-damage|p2a: Bastiodon|52\/100
+|move|p2a: Bastiodon|Foul Play|p1a: Alcremie
+|-resisted|p1a: Alcremie
+|-damage|p1a: Alcremie|191\/263
+|
+|-heal|p1a: Alcremie|207\/263|[from] item: Leftovers
+|upkeep
+|turn|72
+|
+|t:|1796720630
+|move|p1a: Alcremie|Psyshock|p2a: Bastiodon
+|-resisted|p2a: Bastiodon
+|-damage|p2a: Bastiodon|44\/100
+|move|p2a: Bastiodon|Foul Play|p1a: Alcremie
+|-resisted|p1a: Alcremie
+|-crit|p1a: Alcremie
+|-damage|p1a: Alcremie|177\/263
+|
+|-heal|p1a: Alcremie|193\/263|[from] item: Leftovers
+|upkeep
+|turn|73
+|
+|t:|1796720630
+|move|p1a: Alcremie|Psyshock|p2a: Bastiodon
+|-resisted|p2a: Bastiodon
+|-damage|p2a: Bastiodon|36\/100
+|move|p2a: Bastiodon|Foul Play|p1a: Alcremie
+|-resisted|p1a: Alcremie
+|-damage|p1a: Alcremie|175\/263
+|
+|-heal|p1a: Alcremie|191\/263|[from] item: Leftovers
+|upkeep
+|turn|74
+|
+|t:|1796720630
+|move|p1a: Alcremie|Psyshock|p2a: Bastiodon
+|-resisted|p2a: Bastiodon
+|-damage|p2a: Bastiodon|28\/100
+|move|p2a: Bastiodon|Foul Play|p1a: Alcremie
+|-resisted|p1a: Alcremie
+|-damage|p1a: Alcremie|171\/263
+|
+|-heal|p1a: Alcremie|187\/263|[from] item: Leftovers
+|upkeep
+|turn|75
+|
+|t:|1796720630
+|move|p1a: Alcremie|Psyshock|p2a: Bastiodon
+|-resisted|p2a: Bastiodon
+|-damage|p2a: Bastiodon|20\/100
+|move|p2a: Bastiodon|Foul Play|p1a: Alcremie
+|-resisted|p1a: Alcremie
+|-damage|p1a: Alcremie|167\/263
+|
+|-heal|p1a: Alcremie|183\/263|[from] item: Leftovers
+|upkeep
+|turn|76
+|
+|t:|1796720630
+|move|p1a: Alcremie|Psyshock|p2a: Bastiodon
+|-resisted|p2a: Bastiodon
+|-damage|p2a: Bastiodon|12\/100
+|move|p2a: Bastiodon|Foul Play|p1a: Alcremie
+|-resisted|p1a: Alcremie
+|-damage|p1a: Alcremie|163\/263
+|
+|-heal|p1a: Alcremie|179\/263|[from] item: Leftovers
+|upkeep
+|turn|77
+|
+|t:|1796720630
+|move|p1a: Alcremie|Psyshock|p2a: Bastiodon
+|-resisted|p2a: Bastiodon
+|-damage|p2a: Bastiodon|3\/100
+|move|p2a: Bastiodon|Foul Play|p1a: Alcremie
+|-resisted|p1a: Alcremie
+|-damage|p1a: Alcremie|160\/263
+|
+|-heal|p1a: Alcremie|176\/263|[from] item: Leftovers
+|upkeep
+|turn|78
+|
+|t:|1796720630
+|move|p1a: Alcremie|Psyshock|p2a: Bastiodon
+|-resisted|p2a: Bastiodon
+|-damage|p2a: Bastiodon|0 fnt
+|faint|p2a: Bastiodon
+|
+|win|TinyPolicy70fb0
+|deinit</script>
+</div>
+<script>
+let daily = Math.floor(Date.now()/1000/60/60/24);document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version'+daily+'"></'+'script>');
+</script>
