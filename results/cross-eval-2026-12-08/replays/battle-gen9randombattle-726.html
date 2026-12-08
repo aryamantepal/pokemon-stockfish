@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>gen9randombattle replay: agents/tinypolicy/agent.py vs. v0-heuristic</title>
+<style>html,body{font-family:Verdana,sans-serif;font-size:10pt;margin:0;padding:0;}body{padding:12px 0;}</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+<input type="hidden" name="replayid" value="battle-gen9randombattle-726" />
+<div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>
+<h1 style="font-weight:normal;text-align:center"><strong>gen9randombattle</strong><br />agents/tinypolicy/agent.py vs. v0-heuristic</h1>
+<script type="text/plain" class="battle-log-data">|init|battle
+|title|TinyPolicy70fb0 vs. HeuristicBot70fb1
+|j|☆TinyPolicy70fb0
+|j|☆HeuristicBot70fb1
+|t:|1796720631
+|gametype|singles
+|player|p1|TinyPolicy70fb0|2|
+|player|p2|HeuristicBot70fb1|265|
+|gen|9
+|tier|[Gen 9] Random Battle
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|t:|1796720631
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Luxray|Luxray, L88, F|284\/284
+|switch|p2a: Registeel|Registeel, L81|100\/100
+|-ability|p1a: Luxray|Intimidate|boost
+|-fail|p2a: Registeel|unboost|[from] ability: Clear Body|[of] p2a: Registeel
+|turn|1
+|
+|t:|1796720631
+|switch|p2a: Rillaboom|Rillaboom, L79, F|100\/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1a: Luxray|Volt Switch|p2a: Rillaboom
+|-resisted|p2a: Rillaboom
+|-damage|p2a: Rillaboom|82\/100
+|
+|t:|1796720631
+|switch|p1a: Hydrapple|Hydrapple, L83, F|312\/312|[from] Volt Switch
+|
+|-heal|p2a: Rillaboom|89\/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1796720631
+|move|p2a: Rillaboom|Swords Dance|p2a: Rillaboom
+|-boost|p2a: Rillaboom|atk|2
+|move|p1a: Hydrapple|Draco Meteor|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|-unboost|p1a: Hydrapple|spa|2
+|faint|p2a: Rillaboom
+|
+|upkeep
+|
+|t:|1796720631
+|switch|p2a: Electivire|Electivire, L84, F|100\/100
+|turn|3
+|
+|t:|1796720631
+|move|p2a: Electivire|Ice Punch|p1a: Hydrapple
+|-supereffective|p1a: Hydrapple
+|-damage|p1a: Hydrapple|31\/312
+|-damage|p2a: Electivire|91\/100|[from] item: Life Orb
+|move|p1a: Hydrapple|Draco Meteor|p2a: Electivire
+|-damage|p2a: Electivire|43\/100
+|-unboost|p1a: Hydrapple|spa|2
+|
+|-heal|p2a: Electivire|49\/100|[from] Grassy Terrain
+|-heal|p1a: Hydrapple|50\/312|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1796720631
+|-terastallize|p2a: Electivire|Ground
+|move|p2a: Electivire|Ice Punch|p1a: Hydrapple
+|-supereffective|p1a: Hydrapple
+|-crit|p1a: Hydrapple
+|-damage|p1a: Hydrapple|0 fnt
+|faint|p1a: Hydrapple
+|-damage|p2a: Electivire|39\/100|[from] item: Life Orb
+|
+|-heal|p2a: Electivire|45\/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1796720631
+|switch|p1a: Arcanine|Arcanine-Hisui, L79, F|279\/279
+|turn|5
+|
+|t:|1796720631
+|move|p2a: Electivire|Earthquake|p1a: Arcanine
+|-supereffective|p1a: Arcanine
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|-damage|p2a: Electivire|35\/100|[from] item: Life Orb
+|
+|-heal|p2a: Electivire|41\/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1796720631
+|switch|p1a: Overqwil|Overqwil, L82, F|274\/274
+|-ability|p1a: Overqwil|Intimidate|boost
+|-unboost|p2a: Electivire|atk|1
+|turn|6
+|
+|t:|1796720631
+|move|p2a: Electivire|Earthquake|p1a: Overqwil
+|-supereffective|p1a: Overqwil
+|-damage|p1a: Overqwil|48\/274
+|-damage|p2a: Electivire|31\/100|[from] item: Life Orb
+|move|p1a: Overqwil|Crunch|p2a: Electivire
+|-damage|p2a: Electivire|0 fnt
+|faint|p2a: Electivire
+|-damage|p1a: Overqwil|21\/274|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1796720631
+|switch|p2a: Zamazenta|Zamazenta, L71|100\/100
+|-ability|p2a: Zamazenta|Dauntless Shield|boost
+|-boost|p2a: Zamazenta|def|1
+|turn|7
+|
+|t:|1796720631
+|move|p2a: Zamazenta|Close Combat|p1a: Overqwil
+|-damage|p1a: Overqwil|0 fnt
+|-unboost|p2a: Zamazenta|def|1
+|-unboost|p2a: Zamazenta|spd|1
+|faint|p1a: Overqwil
+|
+|upkeep
+|
+|t:|1796720631
+|switch|p1a: Luxray|Luxray, L88, F|284\/284
+|-ability|p1a: Luxray|Intimidate|boost
+|-unboost|p2a: Zamazenta|atk|1
+|turn|8
+|
+|t:|1796720631
+|-terastallize|p1a: Luxray|Fairy
+|move|p2a: Zamazenta|Close Combat|p1a: Luxray
+|-resisted|p1a: Luxray
+|-damage|p1a: Luxray|230\/284
+|-unboost|p2a: Zamazenta|def|1
+|-unboost|p2a: Zamazenta|spd|1
+|move|p1a: Luxray|Volt Switch|p2a: Zamazenta
+|-damage|p2a: Zamazenta|34\/100
+|
+|t:|1796720631
+|switch|p1a: Vileplume|Vileplume, L85, M|266\/266|[from] Volt Switch
+|
+|upkeep
+|turn|9
+|
+|t:|1796720631
+|move|p2a: Zamazenta|Close Combat|p1a: Vileplume
+|-resisted|p1a: Vileplume
+|-damage|p1a: Vileplume|208\/266
+|-unboost|p2a: Zamazenta|def|1
+|-unboost|p2a: Zamazenta|spd|1
+|move|p1a: Vileplume|Sludge Bomb|p2a: Zamazenta
+|-damage|p2a: Zamazenta|0 fnt
+|faint|p2a: Zamazenta
+|
+|-heal|p1a: Vileplume|224\/266|[from] item: Leftovers
+|upkeep
+|
+|t:|1796720631
+|switch|p2a: Registeel|Registeel, L81|100\/100
+|turn|10
+|
+|t:|1796720631
+|move|p1a: Vileplume|Giga Drain|p2a: Registeel
+|-resisted|p2a: Registeel
+|-damage|p2a: Registeel|89\/100
+|-heal|p1a: Vileplume|239\/266|[from] drain|[of] p2a: Registeel
+|move|p2a: Registeel|Iron Head|p1a: Vileplume
+|-crit|p1a: Vileplume
+|-damage|p1a: Vileplume|130\/266
+|
+|-heal|p1a: Vileplume|146\/266|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1796720631
+|move|p1a: Vileplume|Giga Drain|p2a: Registeel
+|-resisted|p2a: Registeel
+|-damage|p2a: Registeel|77\/100
+|-heal|p1a: Vileplume|162\/266|[from] drain|[of] p2a: Registeel
+|move|p2a: Registeel|Iron Head|p1a: Vileplume
+|-crit|p1a: Vileplume
+|-damage|p1a: Vileplume|69\/266
+|-status|p2a: Registeel|slp|[from] ability: Effect Spore|[of] p1a: Vileplume
+|-enditem|p2a: Registeel|Chesto Berry|[eat]
+|-curestatus|p2a: Registeel|slp|[msg]
+|
+|-heal|p1a: Vileplume|85\/266|[from] item: Leftovers
+|upkeep
+|turn|12
+|
+|t:|1796720631
+|move|p1a: Vileplume|Giga Drain|p2a: Registeel
+|-resisted|p2a: Registeel
+|-damage|p2a: Registeel|65\/100
+|-heal|p1a: Vileplume|101\/266|[from] drain|[of] p2a: Registeel
+|move|p2a: Registeel|Iron Head|p1a: Vileplume
+|-damage|p1a: Vileplume|32\/266
+|
+|-heal|p1a: Vileplume|48\/266|[from] item: Leftovers
+|upkeep
+|turn|13
+|
+|t:|1796720631
+|move|p1a: Vileplume|Giga Drain|p2a: Registeel
+|-resisted|p2a: Registeel
+|-damage|p2a: Registeel|52\/100
+|-heal|p1a: Vileplume|65\/266|[from] drain|[of] p2a: Registeel
+|move|p2a: Registeel|Iron Head|p1a: Vileplume
+|-damage|p1a: Vileplume|0 fnt
+|faint|p1a: Vileplume
+|
+|upkeep
+|
+|t:|1796720631
+|switch|p1a: Luxray|Luxray, L88, F, tera:Fairy|230\/284
+|-ability|p1a: Luxray|Intimidate|boost
+|-fail|p2a: Registeel|unboost|[from] ability: Clear Body|[of] p2a: Registeel
+|turn|14
+|
+|t:|1796720631
+|move|p1a: Luxray|Volt Switch|p2a: Registeel
+|-damage|p2a: Registeel|31\/100
+|
+|t:|1796720631
+|switch|p1a: Conkeldurr|Conkeldurr, L80, M|299\/299|[from] Volt Switch
+|move|p2a: Registeel|Iron Head|p1a: Conkeldurr
+|-damage|p1a: Conkeldurr|235\/299
+|
+|-status|p1a: Conkeldurr|brn|[from] item: Flame Orb
+|upkeep
+|turn|15
+|
+|t:|1796720631
+|move|p1a: Conkeldurr|Mach Punch|p2a: Registeel
+|-supereffective|p2a: Registeel
+|-crit|p2a: Registeel
+|-damage|p2a: Registeel|0 fnt
+|faint|p2a: Registeel
+|
+|-damage|p1a: Conkeldurr|217\/299 brn|[from] brn
+|upkeep
+|
+|t:|1796720631
+|switch|p2a: Houndstone|Houndstone, L86, M|100\/100
+|turn|16
+|
+|t:|1796720631
+|move|p2a: Houndstone|Play Rough|p1a: Conkeldurr
+|-supereffective|p1a: Conkeldurr
+|-damage|p1a: Conkeldurr|89\/299 brn
+|move|p1a: Conkeldurr|Knock Off|p2a: Houndstone
+|-supereffective|p2a: Houndstone
+|-damage|p2a: Houndstone|58\/100
+|-enditem|p2a: Houndstone|Assault Vest|[from] move: Knock Off|[of] p1a: Conkeldurr
+|
+|-damage|p1a: Conkeldurr|71\/299 brn|[from] brn
+|upkeep
+|turn|17
+|
+|t:|1796720631
+|move|p2a: Houndstone|Play Rough|p1a: Conkeldurr
+|-supereffective|p1a: Conkeldurr
+|-damage|p1a: Conkeldurr|0 fnt
+|faint|p1a: Conkeldurr
+|
+|upkeep
+|
+|t:|1796720631
+|switch|p1a: Luxray|Luxray, L88, F, tera:Fairy|230\/284
+|-ability|p1a: Luxray|Intimidate|boost
+|-unboost|p2a: Houndstone|atk|1
+|turn|18
+|
+|t:|1796720631
+|move|p1a: Luxray|Throat Chop|p2a: Houndstone
+|-supereffective|p2a: Houndstone
+|-damage|p2a: Houndstone|34\/100
+|-start|p2a: Houndstone|Throat Chop|[silent]
+|move|p2a: Houndstone|Poltergeist|p1a: Luxray
+|-activate|p1a: Luxray|move: Poltergeist|Assault Vest
+|-damage|p1a: Luxray|137\/284
+|
+|upkeep
+|turn|19
+|
+|t:|1796720631
+|move|p1a: Luxray|Throat Chop|p2a: Houndstone
+|-supereffective|p2a: Houndstone
+|-damage|p2a: Houndstone|10\/100
+|move|p2a: Houndstone|Poltergeist|p1a: Luxray
+|-activate|p1a: Luxray|move: Poltergeist|Assault Vest
+|-damage|p1a: Luxray|53\/284
+|
+|-end|p2a: Houndstone|Throat Chop|[silent]
+|upkeep
+|turn|20
+|
+|t:|1796720631
+|move|p1a: Luxray|Throat Chop|p2a: Houndstone
+|-supereffective|p2a: Houndstone
+|-damage|p2a: Houndstone|0 fnt
+|faint|p2a: Houndstone
+|
+|upkeep
+|
+|t:|1796720631
+|switch|p2a: Golduck|Golduck, L90, M|100\/100
+|-ability|p2a: Golduck|Cloud Nine
+|turn|21
+|
+|t:|1796720631
+|move|p2a: Golduck|Hydro Pump|p1a: Luxray
+|-damage|p1a: Luxray|0 fnt
+|faint|p1a: Luxray
+|-damage|p2a: Golduck|90\/100|[from] item: Life Orb
+|
+|win|HeuristicBot70fb1
+|deinit</script>
+</div>
+<script>
+let daily = Math.floor(Date.now()/1000/60/60/24);document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version'+daily+'"></'+'script>');
+</script>

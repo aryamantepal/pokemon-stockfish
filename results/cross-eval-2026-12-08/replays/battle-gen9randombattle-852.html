@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>gen9randombattle replay: v0-heuristic vs. v1-search</title>
+<style>html,body{font-family:Verdana,sans-serif;font-size:10pt;margin:0;padding:0;}body{padding:12px 0;}</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+<input type="hidden" name="replayid" value="battle-gen9randombattle-852" />
+<div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>
+<h1 style="font-weight:normal;text-align:center"><strong>gen9randombattle</strong><br />v0-heuristic vs. v1-search</h1>
+<script type="text/plain" class="battle-log-data">|init|battle
+|title|HeuristicBot683b0 vs. SearchBotv1683b1
+|j|☆HeuristicBot683b0
+|j|☆SearchBotv1683b1
+|t:|1796721234
+|gametype|singles
+|player|p1|HeuristicBot683b0|265|
+|player|p2|SearchBotv1683b1|1|
+|gen|9
+|tier|[Gen 9] Random Battle
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|t:|1796721234
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Skarmory|Skarmory, L80, M|235\/235
+|switch|p2a: Stantler|Stantler, L90, F|100\/100
+|-ability|p2a: Stantler|Intimidate|boost
+|-unboost|p1a: Skarmory|atk|1
+|turn|1
+|
+|t:|1796721234
+|switch|p2a: Pecharunt|Pecharunt, L77|100\/100
+|switch|p1a: Orthworm|Orthworm, L88, F|266\/266
+|
+|upkeep
+|turn|2
+|
+|t:|1796721234
+|switch|p1a: Cyclizar|Cyclizar, L84, F|255\/255
+|move|p2a: Pecharunt|Shadow Ball|p1a: Cyclizar
+|-immune|p1a: Cyclizar
+|
+|upkeep
+|turn|3
+|
+|t:|1796721234
+|move|p1a: Cyclizar|Draco Meteor|p2a: Pecharunt
+|-damage|p2a: Pecharunt|49\/100
+|-unboost|p1a: Cyclizar|spa|2
+|move|p2a: Pecharunt|Malignant Chain|p1a: Cyclizar
+|-damage|p1a: Cyclizar|156\/255
+|-status|p1a: Cyclizar|tox
+|-start|p1a: Cyclizar|confusion|[from] ability: Poison Puppeteer|[of] p2a: Pecharunt
+|
+|-heal|p2a: Pecharunt|55\/100|[from] item: Leftovers
+|-damage|p1a: Cyclizar|141\/255 tox|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1796721234
+|-activate|p1a: Cyclizar|confusion
+|-damage|p1a: Cyclizar|106\/255 tox|[from] confusion
+|move|p2a: Pecharunt|Recover|p2a: Pecharunt
+|-heal|p2a: Pecharunt|100\/100
+|
+|-damage|p1a: Cyclizar|76\/255 tox|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1796721235
+|-activate|p1a: Cyclizar|confusion
+|-damage|p1a: Cyclizar|39\/255 tox|[from] confusion
+|move|p2a: Pecharunt|Shadow Ball|p1a: Cyclizar
+|-immune|p1a: Cyclizar
+|
+|-damage|p1a: Cyclizar|0 fnt|[from] psn
+|faint|p1a: Cyclizar
+|upkeep
+|
+|t:|1796721235
+|switch|p1a: Skarmory|Skarmory, L80, M|235\/235
+|turn|6
+|
+|t:|1796721235
+|switch|p1a: Orthworm|Orthworm, L88, F|266\/266
+|move|p2a: Pecharunt|Shadow Ball|p1a: Orthworm
+|-damage|p1a: Orthworm|185\/266
+|
+|-heal|p1a: Orthworm|201\/266|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1796721235
+|switch|p1a: Skarmory|Skarmory, L80, M|235\/235
+|move|p2a: Pecharunt|Shadow Ball|p1a: Skarmory
+|-damage|p1a: Skarmory|157\/235
+|
+|-heal|p1a: Skarmory|171\/235|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1796721235
+|switch|p1a: Staraptor|Staraptor, L79, F|263\/263
+|move|p2a: Pecharunt|Shadow Ball|p1a: Staraptor
+|-immune|p1a: Staraptor
+|
+|upkeep
+|turn|9
+|
+|t:|1796721235
+|move|p1a: Staraptor|Brave Bird|p2a: Pecharunt
+|-damage|p2a: Pecharunt|37\/100
+|-damage|p1a: Staraptor|208\/263|[from] Recoil
+|move|p2a: Pecharunt|Malignant Chain|p1a: Staraptor
+|-damage|p1a: Staraptor|99\/263
+|
+|-heal|p2a: Pecharunt|43\/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1796721236
+|move|p1a: Staraptor|Brave Bird|p2a: Pecharunt
+|-crit|p2a: Pecharunt
+|-damage|p2a: Pecharunt|0 fnt
+|faint|p2a: Pecharunt
+|-damage|p1a: Staraptor|62\/263|[from] Recoil
+|
+|upkeep
+|
+|t:|1796721236
+|switch|p2a: Plusle|Plusle, L95, M|100\/100
+|turn|11
+|
+|t:|1796721236
+|move|p2a: Plusle|Thunderbolt|p1a: Staraptor
+|-supereffective|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|-damage|p2a: Plusle|91\/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1796721236
+|switch|p1a: Orthworm|Orthworm, L88, F|201\/266
+|turn|12
+|
+|t:|1796721236
+|move|p2a: Plusle|Thunderbolt|p1a: Orthworm
+|-damage|p1a: Orthworm|26\/266
+|-damage|p2a: Plusle|81\/100|[from] item: Life Orb
+|move|p1a: Orthworm|Body Press|p2a: Plusle
+|-damage|p2a: Plusle|35\/100
+|
+|-heal|p1a: Orthworm|42\/266|[from] item: Leftovers
+|upkeep
+|turn|13
+|
+|t:|1796721237
+|move|p2a: Plusle|Thunderbolt|p1a: Orthworm
+|-damage|p1a: Orthworm|0 fnt
+|faint|p1a: Orthworm
+|-damage|p2a: Plusle|25\/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1796721237
+|switch|p1a: Flareon|Flareon, L90, M|263\/263
+|turn|14
+|
+|t:|1796721237
+|switch|p2a: Stantler|Stantler, L90, F|100\/100
+|-ability|p2a: Stantler|Intimidate|boost
+|-unboost|p1a: Flareon|atk|1
+|-terastallize|p1a: Flareon|Normal
+|move|p1a: Flareon|Flare Blitz|p2a: Stantler
+|-damage|p2a: Stantler|65\/100
+|-damage|p1a: Flareon|230\/263|[from] Recoil
+|
+|-status|p1a: Flareon|tox|[from] item: Toxic Orb
+|upkeep
+|turn|15
+|
+|t:|1796721237
+|-terastallize|p2a: Stantler|Ground
+|move|p2a: Stantler|Throat Chop|p1a: Flareon
+|-damage|p1a: Flareon|148\/263 tox
+|-start|p1a: Flareon|Throat Chop|[silent]
+|move|p1a: Flareon|Will-O-Wisp|p2a: Stantler
+|-status|p2a: Stantler|brn
+|
+|-damage|p1a: Flareon|132\/263 tox|[from] psn
+|-damage|p2a: Stantler|58\/100 brn|[from] brn
+|upkeep
+|turn|16
+|
+|t:|1796721237
+|switch|p2a: Flamigo|Flamigo, L82, F|100\/100
+|move|p1a: Flareon|Flare Blitz|p2a: Flamigo
+|-damage|p2a: Flamigo|28\/100
+|-damage|p1a: Flareon|67\/263 tox|[from] Recoil
+|
+|-damage|p1a: Flareon|35\/263 tox|[from] psn
+|-end|p1a: Flareon|Throat Chop|[silent]
+|upkeep
+|turn|17
+|
+|t:|1796721237
+|move|p2a: Flamigo|Close Combat|p1a: Flareon
+|-supereffective|p1a: Flareon
+|-damage|p1a: Flareon|0 fnt
+|-unboost|p2a: Flamigo|def|1
+|-unboost|p2a: Flamigo|spd|1
+|faint|p1a: Flareon
+|-damage|p2a: Flamigo|18\/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1796721237
+|switch|p1a: Skarmory|Skarmory, L80, M|171\/235
+|turn|18
+|
+|t:|1796721238
+|move|p2a: Flamigo|Close Combat|p1a: Skarmory
+|-damage|p1a: Skarmory|41\/235
+|-unboost|p2a: Flamigo|def|1
+|-unboost|p2a: Flamigo|spd|1
+|-damage|p2a: Flamigo|8\/100|[from] item: Life Orb
+|move|p1a: Skarmory|Brave Bird|p2a: Flamigo
+|-supereffective|p2a: Flamigo
+|-damage|p2a: Flamigo|0 fnt
+|faint|p2a: Flamigo
+|-damage|p1a: Skarmory|34\/235|[from] Recoil
+|
+|-heal|p1a: Skarmory|48\/235|[from] item: Leftovers
+|upkeep
+|
+|t:|1796721238
+|switch|p2a: Plusle|Plusle, L95, M|25\/100
+|turn|19
+|
+|t:|1796721238
+|move|p2a: Plusle|Alluring Voice|p1a: Skarmory
+|-resisted|p1a: Skarmory
+|-damage|p1a: Skarmory|0 fnt
+|faint|p1a: Skarmory
+|-damage|p2a: Plusle|15\/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1796721238
+|switch|p1a: Dewgong|Dewgong, L94, F|322\/322
+|turn|20
+|
+|t:|1796721238
+|move|p2a: Plusle|Thunderbolt|p1a: Dewgong
+|-supereffective|p1a: Dewgong
+|-damage|p1a: Dewgong|93\/322
+|-damage|p2a: Plusle|6\/100|[from] item: Life Orb
+|move|p1a: Dewgong|Surf|p2a: Plusle
+|-damage|p2a: Plusle|0 fnt
+|faint|p2a: Plusle
+|
+|upkeep
+|
+|t:|1796721239
+|switch|p2a: Chesnaught|Chesnaught, L84, F|100\/100
+|turn|21
+|
+|t:|1796721239
+|move|p1a: Dewgong|Surf|p2a: Chesnaught
+|-resisted|p2a: Chesnaught
+|-damage|p2a: Chesnaught|80\/100
+|move|p2a: Chesnaught|Trailblaze|p1a: Dewgong
+|-supereffective|p1a: Dewgong
+|-damage|p1a: Dewgong|0 fnt
+|-boost|p2a: Chesnaught|spe|1
+|faint|p1a: Dewgong
+|
+|win|SearchBotv1683b1
+|deinit</script>
+</div>
+<script>
+let daily = Math.floor(Date.now()/1000/60/60/24);document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version'+daily+'"></'+'script>');
+</script>
