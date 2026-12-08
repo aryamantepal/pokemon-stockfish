@@ -34,6 +34,8 @@ class Examples:
     n_legal: IntArray  # [n]: how many slots were legal
     battle: List[str] = field(default_factory=list)  # [n]: "run/battle_id"
     agent: List[str] = field(default_factory=list)  # [n]: the teacher's name
+    turn: Optional[IntArray] = None  # [n]: the turn of the decision (None in a cache written before #176)
+    length: Optional[IntArray] = None  # [n]: the battle's last turn (None in a cache written before #176)
 
     def __len__(self) -> int:
         return len(self.slot)
@@ -41,11 +43,14 @@ class Examples:
     def subset(self, idx: Sequence[int]) -> Examples:
         rows = np.asarray(idx, dtype=np.int64)
         return Examples(self.x[rows], self.slot[rows], self.value[rows], self.n_legal[rows],
-                        [self.battle[i] for i in rows], [self.agent[i] for i in rows])
+                        [self.battle[i] for i in rows], [self.agent[i] for i in rows],
+                        None if self.turn is None else self.turn[rows],
+                        None if self.length is None else self.length[rows])
 
     def save(self, path: Union[str, Path]) -> None:
+        extra: Dict[str, Any] = {} if self.turn is None or self.length is None else {"turn": self.turn, "length": self.length}
         np.savez_compressed(Path(path), x=self.x, slot=self.slot, value=self.value, n_legal=self.n_legal,
-                            battle=np.asarray(self.battle), agent=np.asarray(self.agent))
+                            battle=np.asarray(self.battle), agent=np.asarray(self.agent), **extra)
 
     @classmethod
     def load(cls, path: Union[str, Path]) -> Examples:
@@ -53,7 +58,8 @@ class Examples:
             if d["x"].shape[1] != INPUT_DIM:
                 raise ValueError(f"{path} holds {d['x'].shape[1]}-wide states; this encoder makes {INPUT_DIM}")
             return cls(d["x"], d["slot"], d["value"], d["n_legal"], [str(b) for b in d["battle"]],
-                       [str(a) for a in d["agent"]])
+                       [str(a) for a in d["agent"]], d["turn"] if "turn" in d else None,
+                       d["length"] if "length" in d else None)
 
 
 def battle_key(row: Mapping[str, Any]) -> str:
@@ -74,6 +80,8 @@ def examples_from_rows(rows: Iterable[Mapping[str, Any]], encoder: Encoder, agen
     n_legal: List[int] = []
     battles: List[str] = []
     names: List[str] = []
+    turns: List[int] = []
+    lengths: List[int] = []
     for row in rows:
         counts["lines"] += 1
         if agents is not None and row.get("agent") not in agents:
@@ -100,12 +108,15 @@ def examples_from_rows(rows: Iterable[Mapping[str, Any]], encoder: Encoder, agen
         n_legal.append(int(space.mask.sum()))
         battles.append(battle_key(row))
         names.append(str(row.get("agent")))
+        turns.append(int(row.get("turn") or 0))
+        lengths.append(int(row.get("turns") or 0))
         counts["examples"] += 1
         if limit is not None and len(slots) >= limit:
             break
     x16 = np.stack(xs) if xs else np.zeros((0, INPUT_DIM), dtype=np.float16)
     examples = Examples(x16, np.asarray(slots, dtype=np.int64), np.asarray(values, dtype=np.float32),
-                        np.asarray(n_legal, dtype=np.int64), battles, names)
+                        np.asarray(n_legal, dtype=np.int64), battles, names,
+                        np.asarray(turns, dtype=np.int64), np.asarray(lengths, dtype=np.int64))
     return examples, dict(counts)
 
 
