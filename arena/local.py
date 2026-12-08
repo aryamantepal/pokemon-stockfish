@@ -36,7 +36,7 @@ from arena.runner import (
 from arena.sim import AgentForfeit
 from pkmn_engine.agent import PokeEnvAgentAdapter
 from pkmn_engine.showdown_sim import SHOWDOWN_DIR, available
-from pkmn_engine.state import BattleState
+from pkmn_engine.state import IGNORE_OWN_TERA_ENV, BattleState
 
 if TYPE_CHECKING:
     from arena.decision_log import DecisionLog
@@ -139,6 +139,7 @@ class Seat:
     choices_sent: int = 0  # for this request: more than one means Showdown rejected an earlier one
     invalid_actions: int = 0
     last_choice: Optional[str] = None
+    read_own_tera: Optional[bool] = None  # False: leave our Tera types unknown (A/B only); None: the default
     log: Optional[List[Dict[str, Any]]] = None  # this battle's decision rows, when the decision log records this side
 
     def feed(self, lines: List[str]) -> None:
@@ -186,7 +187,7 @@ class Seat:
                 return "default"
             if battle.teampreview:
                 return self.team_order()
-            state = BattleState.from_poke_env(battle)
+            state = BattleState.from_poke_env(battle, self.read_own_tera)
             random_before = self._random_moves() if self.log is not None else 0
             action = self.timed.choose_action(state)
         except AgentForfeit:
@@ -263,6 +264,8 @@ def play_battle(
     }
     ours = seats["p1" if challenger_is_p1 else "p2"]
     theirs = seats["p2" if challenger_is_p1 else "p1"]
+    if os.environ.get(IGNORE_OWN_TERA_ENV) == "benchmark":  # an A/B holds the opponent at the old behaviour; "1" does it for both
+        theirs.read_own_tera = False
     if decision_log is not None:
         ours.log = [] if decision_log.logs("challenger") else None
         theirs.log = [] if decision_log.logs("benchmark") else None

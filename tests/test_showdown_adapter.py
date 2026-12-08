@@ -302,3 +302,32 @@ def test_showdown_integration_heuristic_vs_random():
 def test_from_poke_env_carries_the_opponent_team_size():
     assert BattleState.from_poke_env(fake_battle(_team_size={"p1": 6, "p2": 6}, opponent_role="p2")).opponent_team_size == 6
     assert BattleState.from_poke_env(fake_battle()).opponent_team_size is None
+
+
+def _request_with_tera():
+    return {"side": {"pokemon": [
+        {"ident": "p1: Iron Valiant", "teraType": "Steel"},
+        {"ident": "p1: Garchomp", "teraType": "Fire"},
+    ]}}
+
+
+def test_from_poke_env_reads_our_tera_types_from_the_request(monkeypatch):
+    monkeypatch.delenv("POKEMON_IGNORE_OWN_TERA", raising=False)
+    state = BattleState.from_poke_env(fake_battle(last_request=_request_with_tera()))
+    assert [(m.species, m.tera_type, m.tera_sampled) for m in state.team] == [
+        ("garchomp", "fire", False), ("ironvaliant", "steel", False)]
+    assert state.opponent_active.tera_type is None
+
+
+def test_a_tera_type_poke_env_already_knows_is_kept(monkeypatch):
+    monkeypatch.delenv("POKEMON_IGNORE_OWN_TERA", raising=False)
+    me = fake_mon("garchomp", ["dragon", "ground"], moves=["earthquake"], is_terastallized=True, tera_type=PokemonType.GROUND)
+    state = BattleState.from_poke_env(fake_battle(active_pokemon=me, team={"p1: Garchomp": me}, last_request=_request_with_tera()))
+    assert state.team[0].tera_type == "ground"
+
+
+def test_the_env_flag_or_a_missing_request_leaves_our_tera_type_unknown(monkeypatch):
+    monkeypatch.setenv("POKEMON_IGNORE_OWN_TERA", "1")
+    assert all(m.tera_type is None for m in BattleState.from_poke_env(fake_battle(last_request=_request_with_tera())).team)
+    monkeypatch.delenv("POKEMON_IGNORE_OWN_TERA")
+    assert all(m.tera_type is None for m in BattleState.from_poke_env(fake_battle()).team)
