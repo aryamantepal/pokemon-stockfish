@@ -1,0 +1,4 @@
+300 paired battles
+A results/tinypolicy-ppo-2026-12-08/ppo-vs-max-power.jsonl: 267/300 (89.0%, 95% 85.0% to 92.1%)
+B results/tinypolicy-ppo-2026-12-08/bc-vs-max-power.jsonl: 270/300 (90.0%, 95% 86.1% to 92.9%)
+A minus B: -1.0 points, 95% -5.4 to +3.4; A won and B lost 21, the reverse 24, McNemar p = 0.766

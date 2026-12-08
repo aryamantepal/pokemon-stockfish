@@ -1,0 +1,9 @@
+total battles 5120 secs 5568
+it 1-10: v1-search 0.19 (n=204), v0-heuristic 0.45 (n=103), max-power 0.80 (n=74), ckpt 0.52 (n=259), kl_ref 0.081, entropy 0.84
+it 11-20: v1-search 0.15 (n=181), v0-heuristic 0.43 (n=93), max-power 0.82 (n=68), ckpt 0.48 (n=298), kl_ref 0.180, entropy 0.83
+it 21-30: v1-search 0.15 (n=195), v0-heuristic 0.43 (n=100), max-power 0.88 (n=67), ckpt 0.55 (n=278), kl_ref 0.247, entropy 0.78
+it 31-40: v1-search 0.18 (n=183), v0-heuristic 0.45 (n=105), max-power 0.86 (n=73), ckpt 0.50 (n=279), kl_ref 0.293, entropy 0.76
+it 41-50: v1-search 0.20 (n=194), v0-heuristic 0.44 (n=93), max-power 0.87 (n=71), ckpt 0.48 (n=282), kl_ref 0.315, entropy 0.75
+it 51-60: v1-search 0.17 (n=197), v0-heuristic 0.41 (n=103), max-power 0.94 (n=63), ckpt 0.51 (n=277), kl_ref 0.296, entropy 0.75
+it 61-70: v1-search 0.17 (n=191), v0-heuristic 0.46 (n=84), max-power 0.89 (n=73), ckpt 0.47 (n=292), kl_ref 0.324, entropy 0.67
+it 71-80: v1-search 0.21 (n=200), v0-heuristic 0.46 (n=89), max-power 0.82 (n=57), ckpt 0.47 (n=294), kl_ref 0.340, entropy 0.67
