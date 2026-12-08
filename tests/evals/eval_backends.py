@@ -47,6 +47,7 @@ class Out:
     usage: Usage = field(default_factory=Usage)
     raw: List[str] = field(default_factory=list)  # the model's replies, for the legality checks and the trace
     llm_only: Optional[List[Action]] = None  # the actions parsed from the reply, before PokeChamp's tool pick is added
+    fallback: bool = False  # Porimon: the model gave no usable answer and the fallback played
 
 
 class CountingLLM:
@@ -171,6 +172,42 @@ def reply_is_clean_actions(raw: str, state: BattleState) -> Tuple[bool, str]:
     return True, ""
 
 
+class PorimonBackend:
+    """Porimon (``agents/porimon``) choosing one action. Only ``propose`` applies: the agent has no search, so there is
+    nothing to predict or score. ``Out.value`` is the action the agent would play (its fallback after a bad answer),
+    and ``Out.raw`` the model's replies, so the legality checks see a bad answer even when the fallback hides it.
+    Memory is empty here: a recorded position has no earlier turns and the note store is a fresh directory."""
+
+    is_llm = True
+    score_range = 1.0
+
+    def __init__(self, llm: Any, name: str, tools: bool, memory_dir: str):
+        from agents.porimon.agent import PorimonAgent
+
+        self.counting = CountingLLM(llm)
+        self.agent = PorimonAgent(llm=self.counting, tools="tools" if tools else "precomputed", memory_dir=memory_dir, reflect=False)
+        self.name = name
+
+    def propose(self, state: BattleState, opp_state: BattleState) -> Out:
+        self.agent.reset(f"eval-{id(state)}")  # a fresh short-term memory per position
+        self.agent.fallback_used = False
+        start = time.perf_counter()
+        action = self.agent.choose_action(state)
+        seconds = time.perf_counter() - start
+        results = self.counting.take()
+        out = Out([action], _usage(results, seconds), [r.text for r in results])
+        out.fallback = self.agent.fallback_used
+        return out
+
+    @staticmethod
+    def reply_check(raw: str, state: BattleState) -> Tuple[bool, str]:
+        from agents.porimon.agent import reply_action_number
+
+        if reply_action_number(raw, len(state.get_legal_actions())) is None:
+            return False, f"no listed action number in the last reply: {raw[:80]!r}"
+        return True, ""
+
+
 def reply_is_bare_number(raw: str) -> bool:
     return bool(_BARE_NUMBER.match(raw))
 
@@ -186,10 +223,13 @@ def parse_spec(spec: str) -> Tuple[str, Optional[str], Optional[str]]:
     """``heuristic`` or ``llm:<provider>/<model>``."""
     if spec == "heuristic":
         return "heuristic", None, None
-    if spec.startswith("llm:") and "/" in spec[4:]:
-        provider, model = spec[4:].split("/", 1)
-        return "llm", provider, model
-    raise EvalConfigError(f"--eval-backend must be 'heuristic' or 'llm:<provider>/<model>', got {spec!r}")
+    for prefix in ("llm", "porimon", "porimon-tools"):
+        if spec.startswith(prefix + ":") and "/" in spec[len(prefix) + 1:]:
+            provider, model = spec[len(prefix) + 1:].split("/", 1)
+            return prefix, provider, model
+    raise EvalConfigError(
+        f"--eval-backend must be 'heuristic', 'llm:<provider>/<model>', 'porimon:<provider>/<model>' or "
+        f"'porimon-tools:<provider>/<model>', got {spec!r}")
 
 
 def is_paid(provider: str, model: str) -> bool:
@@ -214,5 +254,10 @@ def make_backend(spec: str, engine: Any, allow_spend: bool = False, max_usd: flo
     budget = None
     if budget_path:
         budget = DailyBudget(budget_path, max_usd=max_usd if max_usd > 0 else 0.0)
+    if kind.startswith("porimon"):
+        import tempfile
+
+        client = LLMClient.from_env(provider, model, agent="PorimonEval", log_dir=log_dir, budget=budget, retries=0)
+        return PorimonBackend(client, f"{kind}:{provider}/{model}", kind == "porimon-tools", tempfile.mkdtemp(prefix="porimon-eval-"))
     client = LLMClient.from_env(provider, model, agent="PokeChampEval", log_dir=log_dir, budget=budget)
     return LLMBackend(client, name=f"{provider}/{model}")

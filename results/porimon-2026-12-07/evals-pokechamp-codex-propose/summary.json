@@ -1,0 +1,88 @@
+{
+ "meta": {
+  "backend": "codex/gpt-6-luna",
+  "repeats": 2,
+  "commit": "34ccf20",
+  "cases": 75
+ },
+ "tags": {
+  "propose": {
+   "n": 75,
+   "passed": 45,
+   "rate": 0.6,
+   "ci_low": 0.48688038796210664,
+   "ci_high": 0.7033748435413321,
+   "chance": 0.4492751322751323,
+   "errors": 0,
+   "mean_size": 2.36,
+   "calls_per_case": 0.3333333333333333,
+   "tokens_per_case": 6376.706666666667,
+   "cost_per_case": 0.0,
+   "latency_mean_s": 7.615706696187456,
+   "latency_p50_s": 0,
+   "calls_per_correct": 0.4,
+   "tokens_per_correct": 7650.044444444445,
+   "cost_per_correct": 0.0,
+   "latency_per_correct_s": 7.7151223732223215
+  }
+ },
+ "kinds": {
+  "propose/recall (as shipped)": {
+   "n": 25,
+   "passed": 18,
+   "rate": 0.72,
+   "ci_low": 0.5242339480963842,
+   "ci_high": 0.8571614614904344,
+   "chance": 0.5884603174603175,
+   "errors": 0,
+   "mean_size": 3.2,
+   "calls_per_case": 1.0,
+   "tokens_per_case": 19130.12,
+   "cost_per_case": 0.0,
+   "latency_mean_s": 22.84712008856237,
+   "latency_p50_s": 6.94596691703191,
+   "calls_per_correct": 1.0,
+   "tokens_per_correct": 19125.11111111111,
+   "cost_per_correct": 0.0,
+   "latency_per_correct_s": 19.287805933055804
+  },
+  "propose/recall (first candidate only)": {
+   "n": 25,
+   "passed": 9,
+   "rate": 0.36,
+   "ci_low": 0.20247880774458224,
+   "ci_high": 0.5548150225183514,
+   "chance": 0.21541269841269842,
+   "errors": 0,
+   "mean_size": 1.0,
+   "calls_per_case": 0.0,
+   "tokens_per_case": 0.0,
+   "cost_per_case": 0.0,
+   "latency_mean_s": 0.0,
+   "latency_p50_s": 0,
+   "calls_per_correct": 0.0,
+   "tokens_per_correct": 0.0,
+   "cost_per_correct": 0.0,
+   "latency_per_correct_s": 0.0
+  },
+  "propose/recall (model's own list)": {
+   "n": 25,
+   "passed": 18,
+   "rate": 0.72,
+   "ci_low": 0.5242339480963842,
+   "ci_high": 0.8571614614904344,
+   "chance": 0.543952380952381,
+   "errors": 0,
+   "mean_size": 2.88,
+   "calls_per_case": 0.0,
+   "tokens_per_case": 0.0,
+   "cost_per_case": 0.0,
+   "latency_mean_s": 0.0,
+   "latency_p50_s": 0,
+   "calls_per_correct": 0.0,
+   "tokens_per_correct": 0.0,
+   "cost_per_correct": 0.0,
+   "latency_per_correct_s": 0.0
+  }
+ }
+}
