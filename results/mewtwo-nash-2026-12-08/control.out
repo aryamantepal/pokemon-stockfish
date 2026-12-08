@@ -1,0 +1,61 @@
+🚀 Initializing arena: Challenger 'v1-search' vs Benchmark 'v1-search'
+🎮 Format: gen9randombattle | Engine: local | Matches: 1000
+Workers: 2
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.95 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.59 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 7.59 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.95 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.95 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 7.59 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 6.95 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 7.59 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 7.59 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 7.59 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 7.59 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 7.59 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 7.59 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 7.59 ms each
+
+=======================================================
+🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD
+=======================================================
+╒═════════════════════════════════════╤═════════════════════════════════════════════════════════════════════╕
+│ Challenger                          │ SearchBot-v1                                                        │
+├─────────────────────────────────────┼─────────────────────────────────────────────────────────────────────┤
+│ Benchmark                           │ SearchBot-v1                                                        │
+├─────────────────────────────────────┼─────────────────────────────────────────────────────────────────────┤
+│ Matches Played                      │ 1000                                                                │
+├─────────────────────────────────────┼─────────────────────────────────────────────────────────────────────┤
+│ Challenger Wins                     │ 541                                                                 │
+├─────────────────────────────────────┼─────────────────────────────────────────────────────────────────────┤
+│ Benchmark Wins                      │ 459                                                                 │
+├─────────────────────────────────────┼─────────────────────────────────────────────────────────────────────┤
+│ Draws                               │ 0                                                                   │
+├─────────────────────────────────────┼─────────────────────────────────────────────────────────────────────┤
+│ Challenger Win Rate                 │ 54.1%                                                               │
+├─────────────────────────────────────┼─────────────────────────────────────────────────────────────────────┤
+│ Avg Turns per Match                 │ 27.1                                                                │
+├─────────────────────────────────────┼─────────────────────────────────────────────────────────────────────┤
+│ Avg Decision Latency                │ 230.42 ms                                                           │
+├─────────────────────────────────────┼─────────────────────────────────────────────────────────────────────┤
+│ Timeout Violations                  │ 0                                                                   │
+├─────────────────────────────────────┼─────────────────────────────────────────────────────────────────────┤
+│ Forfeits                            │ 0                                                                   │
+├─────────────────────────────────────┼─────────────────────────────────────────────────────────────────────┤
+│ Illegal Actions / Agent Errors      │ 0 / 0                                                               │
+├─────────────────────────────────────┼─────────────────────────────────────────────────────────────────────┤
+│ LLM fallback battles                │ n/a                                                                 │
+├─────────────────────────────────────┼─────────────────────────────────────────────────────────────────────┤
+│ Agent exceptions (battles)          │ 0 (0)                                                               │
+├─────────────────────────────────────┼─────────────────────────────────────────────────────────────────────┤
+│ Unplayed battles (no decision made) │ 0                                                                   │
+├─────────────────────────────────────┼─────────────────────────────────────────────────────────────────────┤
+│ Clean Win Rate                      │ 54.1% (541/1000 battles, no fallback, exception or unplayed battle) │
+╘═════════════════════════════════════╧═════════════════════════════════════════════════════════════════════╛
+=======================================================
+Tera: 989/1000 battles, median turn 5, turns 1-2: 214 (21.4%)
+Tera turns: 1:129, 2:85, 3:154, 4:121, 5:96, 6:86, 7:58, 8:43, 9:43, 10:32, 11:21, 12:11, 13:18, 14:15, 15:7, 16:13, 17:12, 18:12, 19:6, 20:3, 21:4, 22:4, 23:2, 24:1, 25:2, 27:1, 28:1, 29:1, 30:1, 35:1, 36:1, 37:2, 40:1, 47:1, 76:1
+Switching: 3422 voluntary switches (3.42 per battle); stayed in and KO'd before moving: 2332 (2.33 per battle, 8.61 per 100 turns, 27092 turns)
+Failed repeats: 35 (0.04 per battle, 20902 moves): first-turn moves 0, Protect 35, Curse with nothing to raise 0
+
+Per-battle results written to results/mewtwo-nash-2026-12-08/control.jsonl

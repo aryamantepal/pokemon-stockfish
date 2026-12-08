@@ -1,0 +1,36 @@
+13:26  up 7 days,  8:54, 9 users, load averages: 1.77 2.14 2.12
+13:28  up 7 days,  8:56, 9 users, load averages: 9.10 4.94 3.24
+13:30  up 7 days,  8:58, 9 users, load averages: 8.68 6.15 3.94
+13:32  up 7 days, 9 hrs, 9 users, load averages: 8.71 7.20 4.66
+13:34  up 7 days,  9:02, 9 users, load averages: 9.68 7.96 5.28
+13:36  up 7 days,  9:04, 9 users, load averages: 10.53 8.70 5.91
+13:38  up 7 days,  9:06, 9 users, load averages: 10.77 9.28 6.50
+13:40  up 7 days,  9:08, 9 users, load averages: 8.64 8.96 6.74
+13:42  up 7 days,  9:10, 10 users, load averages: 8.44 8.79 6.96
+13:44  up 7 days,  9:12, 10 users, load averages: 10.20 9.25 7.37
+13:46  up 7 days,  9:14, 9 users, load averages: 12.54 10.38 8.05
+13:48  up 7 days,  9:16, 9 users, load averages: 9.87 10.12 8.26
+13:50  up 7 days,  9:18, 9 users, load averages: 8.88 9.72 8.34
+13:52  up 7 days,  9:20, 9 users, load averages: 10.31 9.88 8.58
+13:54  up 7 days,  9:22, 9 users, load averages: 9.33 9.65 8.65
+13:56  up 7 days,  9:24, 9 users, load averages: 9.24 9.45 8.70
+13:58  up 7 days,  9:26, 9 users, load averages: 9.49 9.35 8.74
+14:00  up 7 days,  9:28, 9 users, load averages: 9.19 9.20 8.75
+14:02  up 7 days,  9:30, 9 users, load averages: 9.23 9.20 8.80
+14:04  up 7 days,  9:32, 9 users, load averages: 10.33 9.61 9.02
+14:06  up 7 days,  9:34, 9 users, load averages: 8.92 9.35 8.99
+14:08  up 7 days,  9:36, 9 users, load averages: 8.68 9.04 8.91
+14:10  up 7 days,  9:38, 9 users, load averages: 9.32 9.08 8.93
+14:12  up 7 days,  9:40, 9 users, load averages: 9.33 9.09 8.95
+14:14  up 7 days,  9:42, 9 users, load averages: 9.62 9.27 9.04
+14:16  up 7 days,  9:44, 9 users, load averages: 10.59 9.82 9.28
+14:18  up 7 days,  9:46, 9 users, load averages: 9.48 9.64 9.28
+14:20  up 7 days,  9:48, 9 users, load averages: 8.96 9.46 9.26
+14:22  up 7 days,  9:50, 9 users, load averages: 9.27 9.45 9.28
+14:24  up 7 days,  9:52, 9 users, load averages: 9.15 9.31 9.24
+14:26  up 7 days,  9:54, 9 users, load averages: 10.46 9.94 9.52
+14:28  up 7 days,  9:56, 9 users, load averages: 8.92 9.63 9.45
+14:30  up 7 days,  9:58, 9 users, load averages: 8.98 9.48 9.42
+14:32  up 7 days, 10 hrs, 9 users, load averages: 9.16 9.33 9.35
+14:34  up 7 days, 10:02, 9 users, load averages: 8.90 9.17 9.29
+14:36  up 7 days, 10:04, 9 users, load averages: 10.32 9.71 9.49
