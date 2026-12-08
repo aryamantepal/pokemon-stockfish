@@ -5,19 +5,26 @@ import argparse
 import csv
 from collections import defaultdict
 from contextlib import ExitStack
-import socket
 import itertools
 import json
+import logging
 import math
 from pathlib import Path
 import random
+import socket
 import subprocess
+from typing import Any, Optional, Sequence
 
 import numpy as np
 
+from arena.bots import DEFAULT_TIMEOUT, decision_timeout
+from arena.local import FallbackCounter
 from arena.round_robin import DEFAULT_AGENTS
 from arena.runner import load_agent_from_path, run_showdown_tournament
 from arena.replay import write_replay
+
+CPU_DEADLINE_SECONDS = DEFAULT_TIMEOUT  # 0.5 s: the CPU League fairness clock shared by every pool agent
+MISS_RATE_WARNING_THRESHOLD = 0.02
 
 
 def fit_ratings(names, games):
@@ -99,13 +106,32 @@ def report(names, games, metadata, ratings=None):
             expected = 1 / (1 + 10 ** ((ratings[b] - ratings[a]) / 400))
             actual = sum(g['score'] if g['a'] == a else 1 - g['score'] for g in held) / len(held)
             lines.append(f'| {a} vs {b} | {expected:.3f} | {actual:.3f} | {len(held)} |')
-    lines += ['', '## Loss accounting (all games)', '', '| Agent | Decision misses | Forfeit losses | Other play losses |', '|---|---|---|---|']
+    lines += ['', '## Loss accounting (all games)', '',
+              '| Agent | Decision misses | Forfeit losses | Other play losses | Deadline | Decisions | Miss rate | Fallbacks |',
+              '|---|---|---|---|---|---|---|---|']
+    deadlines = metadata.get('agent_deadlines') or {}
+    default_deadline = metadata.get('decision_seconds')
+    high_miss = []
     for n in names:
         involved = [(g, 0 if g['a'] == n else 1) for g in games if n in (g['a'], g['b'])]
         losses = [(g, side) for g, side in involved if g['score'] == side]
         forfeits = sum(g['clocks'][side]['forfeited'] for g, side in losses)
-        lines.append(f"| {n} | {sum(g['clocks'][side]['timeouts'] for g, side in involved)} | {forfeits} | {len(losses)-forfeits} |")
+        misses = sum(g['clocks'][side]['timeouts'] for g, side in involved)
+        decisions = sum(g['clocks'][side].get('decisions', 0) for g, side in involved)
+        fallbacks = sum((g.get('fallbacks') or [0, 0])[side] for g, side in involved)
+        deadline = deadlines.get(n, default_deadline)
+        deadline_text = f'{deadline:g} s' if deadline is not None else 'n/a'
+        miss_rate = f'{100 * misses / decisions:.2f}%' if decisions else 'n/a'
+        if decisions and misses / decisions > MISS_RATE_WARNING_THRESHOLD:
+            high_miss.append(f'{n} ({misses}/{decisions}, {100 * misses / decisions:.2f}%)')
+        lines.append(
+            f'| {n} | {misses} | {forfeits} | {len(losses)-forfeits} | '
+            f'{deadline_text} | {decisions} | {miss_rate} | {fallbacks} |'
+        )
+    if high_miss:
+        lines += ['', 'Warning: deadline misses exceeded 2% of decisions for: ' + ', '.join(high_miss) + '.']
     lines += ['', 'Held-out games are a later reserved block and never enter the fit. No timeout losses are removed.',
+              'Every agent in the pool runs under the same decision deadline; lookahead fallbacks to the fast sim are counted above.',
               'Wall-clock watchdog stalls stop the run and are recorded separately; they are not fabricated wins.',
               'See battles.jsonl and replays/ for battle IDs and protocol evidence; ratings.csv contains cumulative fit snapshots.']
     return '\n'.join(lines) + '\n'
@@ -115,38 +141,84 @@ def git_value(directory, *args):
     return subprocess.check_output(['git', '-C', str(directory), *args], text=True).strip()
 
 
-def main(argv=None):
-    root = Path(__file__).resolve().parent.parent
+def build_parser(root: Optional[Path] = None) -> argparse.ArgumentParser:
+    if root is None:
+        root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--agents', nargs='+', default=None,
+                        help='Agent names or paths (default: the four CPU reference bots)')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--matches', type=int, default=25, help='Fit games per directed pair')
     parser.add_argument('--held-out', type=int, default=5, help='Later games per directed pair')
     parser.add_argument('--seed', type=int, default=100)
     parser.add_argument('--port', type=int, default=8000)
     parser.add_argument('--showdown-dir', type=Path, default=root / '.showdown')
+    return parser
+
+
+def resolve_agents(requested: Optional[Sequence[str]]) -> list[str]:
+    names = list(DEFAULT_AGENTS) if requested is None else list(requested)
+    if len(names) < 2:
+        raise ValueError('cross_eval requires at least two agents')
+    if len(set(names)) != len(names):
+        raise ValueError(f'duplicate agents in pool: {names}')
+    return names
+
+
+def check_cpu_league_eligibility(spec: str, agent: Any, deadline: float = CPU_DEADLINE_SECONDS) -> None:
+    """Rejects agents whose hosted clock exceeds the shared CPU League deadline (e.g. Arceus at 10 s)."""
+    agent_name = getattr(agent, 'name', '')
+    hosted_deadline = max(decision_timeout(spec), decision_timeout(agent_name))
+    if hosted_deadline > deadline:
+        raise ValueError(
+            f'{spec!r} ({agent_name}) requires a {hosted_deadline:g}s clock and does not qualify for '
+            f'the {deadline:g}s CPU cross-eval pool; use agents/arceus_cpu/agent.py instead'
+        )
+
+
+def main(argv=None):
+    root = Path(__file__).resolve().parent.parent
+    parser = build_parser(root)
     args = parser.parse_args(argv)
     if args.matches < 1 or args.held_out < 1:
         parser.error('game counts must be positive')
-    names = DEFAULT_AGENTS
+    try:
+        names = resolve_agents(args.agents)
+    except ValueError as e:
+        parser.error(str(e))
     metadata = dict(agents=names, git_sha=git_value(root, 'rev-parse', 'HEAD'),
                     dirty=bool(git_value(root, 'status', '--porcelain', '--untracked-files=no')),
                     showdown_sha=git_value(args.showdown_dir, 'rev-parse', 'HEAD'),
                     showdown_dirty=bool(git_value(args.showdown_dir, 'status', '--porcelain', '--untracked-files=no')),
-                    format='gen9randombattle', decision_seconds=0.5, watchdog_seconds=600,
+                    format='gen9randombattle', decision_seconds=CPU_DEADLINE_SECONDS,
+                    agent_deadlines={n: CPU_DEADLINE_SECONDS for n in names},
+                    watchdog_seconds=600,
                     model=None, temperature=None, token_cap=0, spend_cap_usd=0,
                     search_engine='automatic Showdown lookahead with fast-sim fallback',
                     seed=args.seed, seed_scope='pair ordering only; Showdown teams/rolls and agent RNG are not seeded',
                     fit_per_directed_pair=args.matches, held_out_per_directed_pair=args.held_out,
-                    stalled_battles=0)
+                    stalled_battles=0,
+                    agent_decisions={n: 0 for n in names},
+                    agent_timeouts={n: 0 for n in names},
+                    agent_fallbacks={n: 0 for n in names})
     with socket.create_connection(('localhost', args.port), timeout=5):
         pass
     with ExitStack() as cleanup:
+        counter = FallbackCounter()
+        fallback_loggers = [logging.getLogger('agents')]
+        search_logger = logging.getLogger('agents.v1_search.agent')
+        if not search_logger.propagate:
+            fallback_loggers.append(search_logger)
+        for log in fallback_loggers:
+            log.addHandler(counter)
+            cleanup.callback(log.removeHandler, counter)
         agents = {}
         for name in names:
             agent = agents[name] = load_agent_from_path(name)
             close = getattr(agent, 'close', None)
             if close is not None:
                 cleanup.callback(close)
+            check_cpu_league_eligibility(name, agent, metadata['decision_seconds'])
         args.out.mkdir(parents=True, exist_ok=False)
         (args.out / 'metadata.json').write_text(json.dumps(metadata, indent=2))
         games = []
@@ -159,13 +231,22 @@ def main(argv=None):
             for split, count in [('fit', args.matches), ('held-out', args.held_out)]:
                 for a, b in schedule:
                     print(f'{split}: {a} vs {b} ({count} games)', flush=True)
+                    prev_fb = [counter.by_agent.get(agents[a].name, 0), counter.by_agent.get(agents[b].name, 0)]
 
                     def save(game):
                         protocol = game.pop('protocol')
-                        game.update(a=a, b=b, split=split)
+                        cur_a = counter.by_agent.get(agents[a].name, 0)
+                        cur_b = counter.by_agent.get(agents[b].name, 0)
+                        fb = [cur_a - prev_fb[0], cur_b - prev_fb[1]]
+                        prev_fb[0], prev_fb[1] = cur_a, cur_b
+                        game.update(a=a, b=b, split=split, fallbacks=fb)
                         replay = write_replay(args.out / 'replays', game['battle_id'], protocol, a, b, battle_format=metadata['format'])
                         game['replay'] = str(replay.relative_to(args.out))
                         games.append(game)
+                        for side, agent_spec in enumerate((a, b)):
+                            metadata['agent_decisions'][agent_spec] += game['clocks'][side].get('decisions', 0)
+                            metadata['agent_timeouts'][agent_spec] += game['clocks'][side].get('timeouts', 0)
+                            metadata['agent_fallbacks'][agent_spec] += fb[side]
                         output.write(json.dumps(game) + '\n')
                         output.flush()
                     stats = run_showdown_tournament(agents[a], agents[b],

@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>gen9randombattle replay: agents/tinypolicy/agent.py vs. v0-heuristic</title>
+<style>html,body{font-family:Verdana,sans-serif;font-size:10pt;margin:0;padding:0;}body{padding:12px 0;}</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+<input type="hidden" name="replayid" value="battle-gen9randombattle-1019" />
+<div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>
+<h1 style="font-weight:normal;text-align:center"><strong>gen9randombattle</strong><br />agents/tinypolicy/agent.py vs. v0-heuristic</h1>
+<script type="text/plain" class="battle-log-data">|init|battle
+|title|TinyPolicyca110 vs. HeuristicBotca111
+|j|☆TinyPolicyca110
+|j|☆HeuristicBotca111
+|t:|1796721988
+|gametype|singles
+|player|p1|TinyPolicyca110|102|
+|player|p2|HeuristicBotca111|102|
+|gen|9
+|tier|[Gen 9] Random Battle
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|t:|1796721988
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L79, F|280\/280
+|switch|p2a: Bastiodon|Bastiodon, L89, M|100\/100
+|turn|1
+|
+|t:|1796721988
+|switch|p2a: Sandy Shocks|Sandy Shocks, L80|100\/100
+|move|p1a: Arcanine|Flare Blitz|p2a: Sandy Shocks
+|-damage|p2a: Sandy Shocks|56\/100
+|
+|-heal|p2a: Sandy Shocks|62\/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1796721988
+|-terastallize|p2a: Sandy Shocks|Grass
+|move|p2a: Sandy Shocks|Earth Power|p1a: Arcanine
+|-supereffective|p1a: Arcanine
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|
+|-heal|p2a: Sandy Shocks|68\/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1796721988
+|switch|p1a: Lumineon|Lumineon, L93, F|279\/279
+|turn|3
+|
+|t:|1796721988
+|move|p1a: Lumineon|Ice Beam|p2a: Sandy Shocks
+|-supereffective|p2a: Sandy Shocks
+|-damage|p2a: Sandy Shocks|23\/100
+|move|p2a: Sandy Shocks|Thunder Wave|p1a: Lumineon
+|-status|p1a: Lumineon|par
+|
+|-heal|p2a: Sandy Shocks|29\/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1796721988
+|move|p2a: Sandy Shocks|Thunderbolt|p1a: Lumineon
+|-supereffective|p1a: Lumineon
+|-damage|p1a: Lumineon|85\/279 par
+|move|p1a: Lumineon|Ice Beam|p2a: Sandy Shocks
+|-supereffective|p2a: Sandy Shocks
+|-damage|p2a: Sandy Shocks|0 fnt
+|faint|p2a: Sandy Shocks
+|-end|p2a: Sandy Shocks|Protosynthesis|[silent]
+|
+|upkeep
+|
+|t:|1796721988
+|switch|p2a: Lanturn|Lanturn, L89, F|100\/100
+|turn|5
+|
+|t:|1796721988
+|move|p2a: Lanturn|Thunderbolt|p1a: Lumineon
+|-supereffective|p1a: Lumineon
+|-damage|p1a: Lumineon|0 fnt
+|faint|p1a: Lumineon
+|
+|upkeep
+|
+|t:|1796721988
+|switch|p1a: Regice|Regice, L88|284\/284
+|turn|6
+|
+|t:|1796721988
+|-terastallize|p1a: Regice|Electric
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice
+|-immune|p1a: Regice
+|move|p1a: Regice|Body Press|p2a: Lanturn
+|-damage|p2a: Lanturn|80\/100
+|
+|-heal|p2a: Lanturn|86\/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1796721988
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice
+|-immune|p1a: Regice
+|move|p1a: Regice|Thunderbolt|p2a: Lanturn
+|-heal|p2a: Lanturn|100\/100|[from] ability: Volt Absorb|[of] p1a: Regice
+|
+|upkeep
+|turn|8
+|
+|t:|1796721988
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice
+|-immune|p1a: Regice
+|move|p1a: Regice|Thunderbolt|p2a: Lanturn
+|-immune|p2a: Lanturn|[from] ability: Volt Absorb
+|
+|upkeep
+|turn|9
+|
+|t:|1796721988
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice
+|-immune|p1a: Regice
+|move|p1a: Regice|Thunderbolt|p2a: Lanturn
+|-immune|p2a: Lanturn|[from] ability: Volt Absorb
+|
+|upkeep
+|turn|10
+|
+|t:|1796721989
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice
+|-immune|p1a: Regice
+|move|p1a: Regice|Thunderbolt|p2a: Lanturn
+|-immune|p2a: Lanturn|[from] ability: Volt Absorb
+|
+|upkeep
+|turn|11
+|
+|t:|1796721989
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice|[miss]
+|-miss|p2a: Lanturn|p1a: Regice
+|move|p1a: Regice|Thunderbolt|p2a: Lanturn
+|-immune|p2a: Lanturn|[from] ability: Volt Absorb
+|
+|upkeep
+|turn|12
+|
+|t:|1796721989
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice|[miss]
+|-miss|p2a: Lanturn|p1a: Regice
+|move|p1a: Regice|Thunderbolt|p2a: Lanturn
+|-immune|p2a: Lanturn|[from] ability: Volt Absorb
+|
+|upkeep
+|turn|13
+|
+|t:|1796721989
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice
+|-immune|p1a: Regice
+|move|p1a: Regice|Thunderbolt|p2a: Lanturn
+|-immune|p2a: Lanturn|[from] ability: Volt Absorb
+|
+|upkeep
+|turn|14
+|
+|t:|1796721989
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice
+|-immune|p1a: Regice
+|move|p1a: Regice|Thunderbolt|p2a: Lanturn
+|-immune|p2a: Lanturn|[from] ability: Volt Absorb
+|
+|upkeep
+|turn|15
+|
+|t:|1796721989
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice
+|-immune|p1a: Regice
+|move|p1a: Regice|Thunderbolt|p2a: Lanturn
+|-immune|p2a: Lanturn|[from] ability: Volt Absorb
+|
+|upkeep
+|turn|16
+|
+|t:|1796721989
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice
+|-immune|p1a: Regice
+|move|p1a: Regice|Thunderbolt|p2a: Lanturn
+|-immune|p2a: Lanturn|[from] ability: Volt Absorb
+|
+|upkeep
+|turn|17
+|
+|t:|1796721989
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice
+|-immune|p1a: Regice
+|move|p1a: Regice|Thunderbolt|p2a: Lanturn
+|-immune|p2a: Lanturn|[from] ability: Volt Absorb
+|
+|upkeep
+|turn|18
+|
+|t:|1796721989
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice
+|-immune|p1a: Regice
+|move|p1a: Regice|Thunderbolt|p2a: Lanturn
+|-immune|p2a: Lanturn|[from] ability: Volt Absorb
+|
+|upkeep
+|turn|19
+|
+|t:|1796721989
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice
+|-immune|p1a: Regice
+|move|p1a: Regice|Thunderbolt|p2a: Lanturn
+|-immune|p2a: Lanturn|[from] ability: Volt Absorb
+|
+|upkeep
+|turn|20
+|
+|t:|1796721989
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice
+|-immune|p1a: Regice
+|move|p1a: Regice|Thunderbolt|p2a: Lanturn
+|-immune|p2a: Lanturn|[from] ability: Volt Absorb
+|
+|upkeep
+|turn|21
+|
+|t:|1796721989
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice
+|-immune|p1a: Regice
+|move|p1a: Regice|Thunderbolt|p2a: Lanturn
+|-immune|p2a: Lanturn|[from] ability: Volt Absorb
+|
+|upkeep
+|turn|22
+|
+|t:|1796721989
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice
+|-immune|p1a: Regice
+|move|p1a: Regice|Thunderbolt|p2a: Lanturn
+|-immune|p2a: Lanturn|[from] ability: Volt Absorb
+|
+|upkeep
+|turn|23
+|
+|t:|1796721989
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice
+|-immune|p1a: Regice
+|move|p1a: Regice|Thunderbolt|p2a: Lanturn
+|-immune|p2a: Lanturn|[from] ability: Volt Absorb
+|
+|upkeep
+|turn|24
+|
+|t:|1796721989
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice|[miss]
+|-miss|p2a: Lanturn|p1a: Regice
+|move|p1a: Regice|Thunderbolt|p2a: Lanturn
+|-immune|p2a: Lanturn|[from] ability: Volt Absorb
+|
+|upkeep
+|turn|25
+|
+|t:|1796721989
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice
+|-immune|p1a: Regice
+|move|p1a: Regice|Thunderbolt|p2a: Lanturn
+|-immune|p2a: Lanturn|[from] ability: Volt Absorb
+|
+|upkeep
+|turn|26
+|
+|t:|1796721989
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice
+|-immune|p1a: Regice
+|move|p1a: Regice|Thunderbolt|p2a: Lanturn
+|-immune|p2a: Lanturn|[from] ability: Volt Absorb
+|
+|upkeep
+|turn|27
+|
+|t:|1796721989
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice
+|-immune|p1a: Regice
+|move|p1a: Regice|Thunderbolt|p2a: Lanturn
+|-immune|p2a: Lanturn|[from] ability: Volt Absorb
+|
+|upkeep
+|turn|28
+|
+|t:|1796721989
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice
+|-immune|p1a: Regice
+|move|p1a: Regice|Thunderbolt|p2a: Lanturn
+|-immune|p2a: Lanturn|[from] ability: Volt Absorb
+|
+|upkeep
+|turn|29
+|
+|t:|1796721989
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice
+|-immune|p1a: Regice
+|move|p1a: Regice|Thunderbolt|p2a: Lanturn
+|-immune|p2a: Lanturn|[from] ability: Volt Absorb
+|
+|upkeep
+|turn|30
+|
+|t:|1796721989
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice
+|-immune|p1a: Regice
+|move|p1a: Regice|Thunderbolt|p2a: Lanturn
+|-immune|p2a: Lanturn|[from] ability: Volt Absorb
+|
+|upkeep
+|turn|31
+|
+|t:|1796721989
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice
+|-immune|p1a: Regice
+|move|p1a: Regice|Body Press|p2a: Lanturn
+|-damage|p2a: Lanturn|78\/100
+|
+|-heal|p2a: Lanturn|84\/100|[from] item: Leftovers
+|upkeep
+|turn|32
+|
+|t:|1796721989
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice
+|-immune|p1a: Regice
+|move|p1a: Regice|Body Press|p2a: Lanturn
+|-damage|p2a: Lanturn|62\/100
+|
+|-heal|p2a: Lanturn|68\/100|[from] item: Leftovers
+|upkeep
+|turn|33
+|
+|t:|1796721989
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice
+|-immune|p1a: Regice
+|move|p1a: Regice|Body Press|p2a: Lanturn
+|-damage|p2a: Lanturn|44\/100
+|
+|-heal|p2a: Lanturn|50\/100|[from] item: Leftovers
+|upkeep
+|turn|34
+|
+|t:|1796721989
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice
+|-immune|p1a: Regice
+|move|p1a: Regice|Body Press|p2a: Lanturn
+|-damage|p2a: Lanturn|27\/100
+|
+|-heal|p2a: Lanturn|33\/100|[from] item: Leftovers
+|upkeep
+|turn|35
+|
+|t:|1796721989
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice
+|-immune|p1a: Regice
+|move|p1a: Regice|Body Press|p2a: Lanturn
+|-damage|p2a: Lanturn|10\/100
+|
+|-heal|p2a: Lanturn|16\/100|[from] item: Leftovers
+|upkeep
+|turn|36
+|
+|t:|1796721989
+|move|p2a: Lanturn|Thunder Wave|p1a: Regice
+|-immune|p1a: Regice
+|move|p1a: Regice|Body Press|p2a: Lanturn
+|-damage|p2a: Lanturn|0 fnt
+|faint|p2a: Lanturn
+|
+|upkeep
+|
+|t:|1796721989
+|switch|p2a: Passimian|Passimian, L83, F|100\/100
+|turn|37
+|
+|t:|1796721989
+|move|p2a: Passimian|Earthquake|p1a: Regice
+|-supereffective|p1a: Regice
+|-damage|p1a: Regice|140\/284
+|move|p1a: Regice|Ice Beam|p2a: Passimian
+|-damage|p2a: Passimian|50\/100
+|-status|p2a: Passimian|frz
+|
+|upkeep
+|turn|38
+|
+|t:|1796721989
+|cant|p2a: Passimian|frz
+|move|p1a: Regice|Ice Beam|p2a: Passimian
+|-damage|p2a: Passimian|6\/100 frz
+|
+|upkeep
+|turn|39
+|
+|t:|1796721989
+|cant|p2a: Passimian|frz
+|move|p1a: Regice|Ice Beam|p2a: Passimian
+|-damage|p2a: Passimian|0 fnt
+|faint|p2a: Passimian
+|
+|upkeep
+|
+|t:|1796721989
+|switch|p2a: Comfey|Comfey, L85, F|100\/100
+|turn|40
+|
+|t:|1796721989
+|move|p2a: Comfey|Calm Mind|p2a: Comfey
+|-boost|p2a: Comfey|spa|1
+|-boost|p2a: Comfey|spd|1
+|move|p1a: Regice|Ice Beam|p2a: Comfey
+|-damage|p2a: Comfey|75\/100
+|
+|-heal|p2a: Comfey|81\/100|[from] item: Leftovers
+|upkeep
+|turn|41
+|
+|t:|1796721989
+|move|p2a: Comfey|Calm Mind|p2a: Comfey
+|-boost|p2a: Comfey|spa|1
+|-boost|p2a: Comfey|spd|1
+|move|p1a: Regice|Ice Beam|p2a: Comfey
+|-damage|p2a: Comfey|62\/100
+|
+|-heal|p2a: Comfey|68\/100|[from] item: Leftovers
+|upkeep
+|turn|42
+|
+|t:|1796721989
+|move|p2a: Comfey|Tera Blast|p1a: Regice
+|-damage|p1a: Regice|85\/284
+|move|p1a: Regice|Ice Beam|p2a: Comfey
+|-damage|p2a: Comfey|50\/100
+|
+|-heal|p2a: Comfey|56\/100|[from] item: Leftovers
+|upkeep
+|turn|43
+|
+|t:|1796721989
+|move|p2a: Comfey|Tera Blast|p1a: Regice
+|-damage|p1a: Regice|35\/284
+|move|p1a: Regice|Ice Beam|p2a: Comfey
+|-damage|p2a: Comfey|35\/100
+|
+|-heal|p2a: Comfey|41\/100|[from] item: Leftovers
+|upkeep
+|turn|44
+|
+|t:|1796721989
+|move|p2a: Comfey|Tera Blast|p1a: Regice
+|-damage|p1a: Regice|0 fnt
+|faint|p1a: Regice
+|
+|-heal|p2a: Comfey|47\/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1796721989
+|switch|p1a: Arbok|Arbok, L87, F|246\/246
+|-ability|p1a: Arbok|Intimidate|boost
+|-unboost|p2a: Comfey|atk|1
+|turn|45
+|
+|t:|1796721989
+|move|p2a: Comfey|Tera Blast|p1a: Arbok
+|-damage|p1a: Arbok|129\/246
+|move|p1a: Arbok|Gunk Shot|p2a: Comfey
+|-supereffective|p2a: Comfey
+|-damage|p2a: Comfey|0 fnt
+|faint|p2a: Comfey
+|
+|-heal|p1a: Arbok|144\/246|[from] item: Leftovers
+|upkeep
+|
+|t:|1796721989
+|switch|p2a: Bastiodon|Bastiodon, L89, M|100\/100
+|turn|46
+|
+|t:|1796721989
+|switch|p2a: Dondozo|Dondozo, L78, M|100\/100
+|move|p1a: Arbok|Earthquake|p2a: Dondozo
+|-damage|p2a: Dondozo|82\/100
+|
+|-heal|p1a: Arbok|159\/246|[from] item: Leftovers
+|-heal|p2a: Dondozo|88\/100|[from] item: Leftovers
+|upkeep
+|turn|47
+|
+|t:|1796721989
+|move|p1a: Arbok|Trailblaze|p2a: Dondozo
+|-supereffective|p2a: Dondozo
+|-damage|p2a: Dondozo|72\/100
+|-boost|p1a: Arbok|spe|1
+|move|p2a: Dondozo|Wave Crash|p1a: Arbok
+|-damage|p1a: Arbok|23\/246
+|-damage|p2a: Dondozo|59\/100|[from] Recoil
+|
+|-heal|p1a: Arbok|38\/246|[from] item: Leftovers
+|-heal|p2a: Dondozo|65\/100|[from] item: Leftovers
+|upkeep
+|turn|48
+|
+|t:|1796721989
+|move|p1a: Arbok|Trailblaze|p2a: Dondozo
+|-supereffective|p2a: Dondozo
+|-damage|p2a: Dondozo|47\/100
+|-boost|p1a: Arbok|spe|1
+|move|p2a: Dondozo|Wave Crash|p1a: Arbok
+|-damage|p1a: Arbok|0 fnt
+|faint|p1a: Arbok
+|-damage|p2a: Dondozo|43\/100|[from] Recoil
+|
+|-heal|p2a: Dondozo|49\/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1796721989
+|switch|p1a: Gouging Fire|Gouging Fire, L74|277\/277
+|turn|49
+|
+|t:|1796721989
+|move|p1a: Gouging Fire|Outrage|p2a: Dondozo
+|-damage|p2a: Dondozo|21\/100
+|move|p2a: Dondozo|Wave Crash|p1a: Gouging Fire
+|-damage|p1a: Gouging Fire|169\/277
+|-damage|p2a: Dondozo|11\/100|[from] Recoil
+|
+|-heal|p2a: Dondozo|17\/100|[from] item: Leftovers
+|upkeep
+|turn|50
+|
+|t:|1796721989
+|move|p1a: Gouging Fire|Outrage|p2a: Dondozo|[from] lockedmove
+|-damage|p2a: Dondozo|0 fnt
+|faint|p2a: Dondozo
+|-start|p1a: Gouging Fire|confusion|[fatigue]
+|
+|upkeep
+|
+|t:|1796721989
+|switch|p2a: Bastiodon|Bastiodon, L89, M|100\/100
+|turn|51
+|
+|t:|1796721989
+|-activate|p1a: Gouging Fire|confusion
+|move|p1a: Gouging Fire|Heat Crash|p2a: Bastiodon
+|-damage|p2a: Bastiodon|85\/100
+|move|p2a: Bastiodon|Foul Play|p1a: Gouging Fire
+|-damage|p1a: Gouging Fire|103\/277
+|
+|upkeep
+|turn|52
+|
+|t:|1796721989
+|-activate|p1a: Gouging Fire|confusion
+|-damage|p1a: Gouging Fire|80\/277|[from] confusion
+|move|p2a: Bastiodon|Foul Play|p1a: Gouging Fire
+|-damage|p1a: Gouging Fire|20\/277
+|
+|upkeep
+|turn|53
+|
+|t:|1796721989
+|-end|p1a: Gouging Fire|confusion
+|move|p1a: Gouging Fire|Heat Crash|p2a: Bastiodon
+|-damage|p2a: Bastiodon|67\/100
+|move|p2a: Bastiodon|Foul Play|p1a: Gouging Fire
+|-damage|p1a: Gouging Fire|0 fnt
+|faint|p1a: Gouging Fire
+|-end|p1a: Gouging Fire|Protosynthesis|[silent]
+|
+|upkeep
+|
+|t:|1796721989
+|switch|p1a: Leafeon|Leafeon, L88, F|258\/258
+|turn|54
+|
+|t:|1796721989
+|move|p1a: Leafeon|Knock Off|p2a: Bastiodon
+|-damage|p2a: Bastiodon|46\/100
+|-enditem|p2a: Bastiodon|Chesto Berry|[from] move: Knock Off|[of] p1a: Leafeon
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|2
+|
+|upkeep
+|turn|55
+|
+|t:|1796721989
+|move|p1a: Leafeon|Knock Off|p2a: Bastiodon
+|-damage|p2a: Bastiodon|40\/100
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|2
+|
+|upkeep
+|turn|56
+|
+|t:|1796721989
+|move|p1a: Leafeon|Knock Off|p2a: Bastiodon
+|-damage|p2a: Bastiodon|36\/100
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|2
+|
+|upkeep
+|turn|57
+|
+|t:|1796721989
+|move|p1a: Leafeon|Knock Off|p2a: Bastiodon
+|-damage|p2a: Bastiodon|32\/100
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|58
+|
+|t:|1796721989
+|move|p1a: Leafeon|Knock Off|p2a: Bastiodon
+|-damage|p2a: Bastiodon|29\/100
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|59
+|
+|t:|1796721989
+|move|p1a: Leafeon|Knock Off|p2a: Bastiodon
+|-damage|p2a: Bastiodon|26\/100
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|60
+|
+|t:|1796721989
+|move|p1a: Leafeon|Knock Off|p2a: Bastiodon
+|-damage|p2a: Bastiodon|22\/100
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|61
+|
+|t:|1796721989
+|move|p1a: Leafeon|Knock Off|p2a: Bastiodon
+|-damage|p2a: Bastiodon|18\/100
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|62
+|
+|t:|1796721989
+|move|p1a: Leafeon|Knock Off|p2a: Bastiodon
+|-damage|p2a: Bastiodon|15\/100
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|63
+|
+|t:|1796721989
+|move|p1a: Leafeon|Knock Off|p2a: Bastiodon
+|-damage|p2a: Bastiodon|12\/100
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|64
+|
+|t:|1796721989
+|move|p1a: Leafeon|Knock Off|p2a: Bastiodon
+|-damage|p2a: Bastiodon|8\/100
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|65
+|
+|t:|1796721989
+|move|p1a: Leafeon|Knock Off|p2a: Bastiodon
+|-damage|p2a: Bastiodon|4\/100
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|66
+|
+|t:|1796721989
+|move|p1a: Leafeon|Knock Off|p2a: Bastiodon
+|-damage|p2a: Bastiodon|1\/100
+|move|p2a: Bastiodon|Iron Defense|p2a: Bastiodon
+|-boost|p2a: Bastiodon|def|0
+|
+|upkeep
+|turn|67
+|
+|t:|1796721989
+|move|p1a: Leafeon|Knock Off|p2a: Bastiodon
+|-damage|p2a: Bastiodon|0 fnt
+|faint|p2a: Bastiodon
+|
+|win|TinyPolicyca110
+|deinit</script>
+</div>
+<script>
+let daily = Math.floor(Date.now()/1000/60/60/24);document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version'+daily+'"></'+'script>');
+</script>

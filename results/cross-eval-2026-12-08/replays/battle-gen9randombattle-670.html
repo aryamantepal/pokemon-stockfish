@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>gen9randombattle replay: agents/arceus_cpu/agent.py vs. v1-search</title>
+<style>html,body{font-family:Verdana,sans-serif;font-size:10pt;margin:0;padding:0;}body{padding:12px 0;}</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+<input type="hidden" name="replayid" value="battle-gen9randombattle-670" />
+<div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>
+<h1 style="font-weight:normal;text-align:center"><strong>gen9randombattle</strong><br />agents/arceus_cpu/agent.py vs. v1-search</h1>
+<script type="text/plain" class="battle-log-data">|init|battle
+|title|ArceusCPU42e10 vs. SearchBotv142e11
+|j|☆ArceusCPU42e10
+|j|☆SearchBotv142e11
+|t:|1796720469
+|gametype|singles
+|player|p1|ArceusCPU42e10|170|
+|player|p2|SearchBotv142e11|266|
+|gen|9
+|tier|[Gen 9] Random Battle
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|t:|1796720469
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Coalossal|Coalossal, L89, F|341\/341
+|switch|p2a: Toxtricity|Toxtricity, L82, F|100\/100
+|turn|1
+|
+|t:|1796720469
+|move|p2a: Toxtricity|Overdrive|p1a: Coalossal
+|-crit|p1a: Coalossal
+|-damage|p1a: Coalossal|182\/341
+|-enditem|p2a: Toxtricity|Throat Spray
+|-boost|p2a: Toxtricity|spa|1|[from] item: Throat Spray
+|move|p1a: Coalossal|Stone Edge|p2a: Toxtricity|[miss]
+|-miss|p1a: Coalossal|p2a: Toxtricity
+|
+|upkeep
+|turn|2
+|
+|t:|1796720470
+|move|p2a: Toxtricity|Overdrive|p1a: Coalossal
+|-damage|p1a: Coalossal|4\/341
+|move|p1a: Coalossal|Flamethrower|p2a: Toxtricity
+|-damage|p2a: Toxtricity|55\/100
+|-status|p2a: Toxtricity|brn
+|
+|-damage|p2a: Toxtricity|48\/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1796720470
+|switch|p1a: Arbok|Arbok, L87, M|246\/246
+|-ability|p1a: Arbok|Intimidate|boost
+|-unboost|p2a: Toxtricity|atk|1
+|move|p2a: Toxtricity|Boomburst|p1a: Arbok
+|-damage|p1a: Arbok|24\/246
+|
+|-heal|p1a: Arbok|39\/246|[from] item: Leftovers
+|-damage|p2a: Toxtricity|42\/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1796720471
+|move|p1a: Arbok|Earthquake|p2a: Toxtricity
+|-supereffective|p2a: Toxtricity
+|-damage|p2a: Toxtricity|0 fnt
+|faint|p2a: Toxtricity
+|
+|-heal|p1a: Arbok|54\/246|[from] item: Leftovers
+|upkeep
+|
+|t:|1796720471
+|switch|p2a: Kleavor|Kleavor, L78, M|100\/100
+|turn|5
+|
+|t:|1796720471
+|switch|p1a: Landorus|Landorus-Therian, L76, M|260\/260
+|-ability|p1a: Landorus|Intimidate|boost
+|-unboost|p2a: Kleavor|atk|1
+|move|p2a: Kleavor|Stone Axe|p1a: Landorus
+|-damage|p1a: Landorus|181\/260
+|-sidestart|p1: ArceusCPU42e10|move: Stealth Rock
+|
+|-heal|p1a: Landorus|197\/260|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1796720472
+|switch|p2a: Calyrex|Calyrex-Ice, L72|100\/100
+|-ability|p2a: Calyrex|As One
+|-ability|p2a: Calyrex|Unnerve
+|move|p1a: Landorus|Taunt|p2a: Calyrex
+|-start|p2a: Calyrex|move: Taunt
+|
+|-heal|p1a: Landorus|213\/260|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1796720472
+|switch|p1a: Araquanid|Araquanid, L82, F|246\/246
+|move|p2a: Calyrex|Glacial Lance|p1a: Araquanid
+|-resisted|p1a: Araquanid
+|-crit|p1a: Araquanid
+|-damage|p1a: Araquanid|134\/246
+|
+|upkeep
+|turn|8
+|
+|t:|1796720473
+|move|p1a: Araquanid|Liquidation|p2a: Calyrex
+|-damage|p2a: Calyrex|62\/100
+|move|p2a: Calyrex|Glacial Lance|p1a: Araquanid
+|-resisted|p1a: Araquanid
+|-damage|p1a: Araquanid|68\/246
+|
+|-end|p2a: Calyrex|move: Taunt
+|upkeep
+|turn|9
+|
+|t:|1796720473
+|move|p1a: Araquanid|Leech Life|p2a: Calyrex
+|-supereffective|p2a: Calyrex
+|-damage|p2a: Calyrex|24\/100
+|-heal|p1a: Araquanid|119\/246|[from] drain|[of] p2a: Calyrex
+|-enditem|p2a: Calyrex|Weakness Policy
+|-boost|p2a: Calyrex|atk|2|[from] item: Weakness Policy
+|-boost|p2a: Calyrex|spa|2|[from] item: Weakness Policy
+|move|p2a: Calyrex|Glacial Lance|p1a: Araquanid
+|-resisted|p1a: Araquanid
+|-damage|p1a: Araquanid|0 fnt
+|faint|p1a: Araquanid
+|-ability|p2a: Calyrex|Chilling Neigh|boost
+|-boost|p2a: Calyrex|atk|1
+|
+|upkeep
+|
+|t:|1796720473
+|switch|p1a: Crawdaunt|Crawdaunt, L84, M|243\/243
+|-damage|p1a: Crawdaunt|213\/243|[from] Stealth Rock
+|turn|10
+|
+|t:|1796720474
+|move|p1a: Crawdaunt|Crabhammer|p2a: Calyrex
+|-damage|p2a: Calyrex|0 fnt
+|faint|p2a: Calyrex
+|-damage|p1a: Crawdaunt|189\/243|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1796720474
+|switch|p2a: Latias|Latias, L79, F|100\/100
+|turn|11
+|
+|t:|1796720474
+|move|p2a: Latias|Draco Meteor|p1a: Crawdaunt|[miss]
+|-miss|p2a: Latias|p1a: Crawdaunt
+|move|p1a: Crawdaunt|Crabhammer|p2a: Latias
+|-resisted|p2a: Latias
+|-damage|p2a: Latias|55\/100
+|-damage|p1a: Crawdaunt|165\/243|[from] item: Life Orb
+|
+|upkeep
+|turn|12
+|
+|t:|1796720475
+|move|p2a: Latias|Draco Meteor|p1a: Crawdaunt
+|-damage|p1a: Crawdaunt|0 fnt
+|-unboost|p2a: Latias|spa|2
+|faint|p1a: Crawdaunt
+|
+|upkeep
+|
+|t:|1796720475
+|switch|p1a: Espathra|Espathra, L80, M|283\/283
+|-damage|p1a: Espathra|248\/283|[from] Stealth Rock
+|turn|13
+|
+|t:|1796720476
+|-terastallize|p2a: Latias|Steel
+|-terastallize|p1a: Espathra|Fairy
+|move|p2a: Latias|Recover|p2a: Latias
+|-heal|p2a: Latias|100\/100
+|move|p1a: Espathra|Dazzling Gleam|p2a: Latias
+|-resisted|p2a: Latias
+|-damage|p2a: Latias|82\/100
+|
+|-ability|p1a: Espathra|Speed Boost|boost
+|-boost|p1a: Espathra|spe|1
+|upkeep
+|turn|14
+|
+|t:|1796720476
+|switch|p1a: Landorus|Landorus-Therian, L76, M|213\/260
+|-damage|p1a: Landorus|181\/260|[from] Stealth Rock
+|-ability|p1a: Landorus|Intimidate|boost
+|-unboost|p2a: Latias|atk|1
+|switch|p2a: Sunflora|Sunflora, M|100\/100
+|
+|-heal|p1a: Landorus|197\/260|[from] item: Leftovers
+|upkeep
+|turn|15
+|
+|t:|1796720476
+|move|p1a: Landorus|U-turn|p2a: Sunflora
+|-supereffective|p2a: Sunflora
+|-damage|p2a: Sunflora|59\/100
+|
+|t:|1796720477
+|switch|p1a: Arbok|Arbok, L87, M|54\/246|[from] U-turn
+|-damage|p1a: Arbok|24\/246|[from] Stealth Rock
+|-ability|p1a: Arbok|Intimidate|boost
+|-unboost|p2a: Sunflora|atk|1
+|move|p2a: Sunflora|Leaf Storm|p1a: Arbok
+|-resisted|p1a: Arbok
+|-damage|p1a: Arbok|0 fnt
+|-unboost|p2a: Sunflora|spa|2
+|faint|p1a: Arbok
+|
+|upkeep
+|
+|t:|1796720477
+|switch|p1a: Landorus|Landorus-Therian, L76, M|197\/260
+|-damage|p1a: Landorus|165\/260|[from] Stealth Rock
+|-ability|p1a: Landorus|Intimidate|boost
+|-unboost|p2a: Sunflora|atk|1
+|turn|16
+|
+|t:|1796720478
+|move|p1a: Landorus|U-turn|p2a: Sunflora
+|-supereffective|p2a: Sunflora
+|-damage|p2a: Sunflora|20\/100
+|
+|t:|1796720478
+|switch|p1a: Espathra|Espathra, L80, M, tera:Fairy|248\/283|[from] U-turn
+|-damage|p1a: Espathra|213\/283|[from] Stealth Rock
+|move|p2a: Sunflora|Leaf Storm|p1a: Espathra
+|-damage|p1a: Espathra|0 fnt
+|-unboost|p2a: Sunflora|spa|2
+|faint|p1a: Espathra
+|
+|upkeep
+|
+|t:|1796720478
+|switch|p1a: Landorus|Landorus-Therian, L76, M|165\/260
+|-damage|p1a: Landorus|133\/260|[from] Stealth Rock
+|-ability|p1a: Landorus|Intimidate|boost
+|-unboost|p2a: Sunflora|atk|1
+|turn|17
+|
+|t:|1796720479
+|switch|p2a: Kilowattrel|Kilowattrel, L83, F|100\/100
+|move|p1a: Landorus|Stone Edge|p2a: Kilowattrel
+|-supereffective|p2a: Kilowattrel
+|-damage|p2a: Kilowattrel|10\/100
+|
+|-heal|p1a: Landorus|149\/260|[from] item: Leftovers
+|upkeep
+|turn|18
+|
+|t:|1796720479
+|move|p2a: Kilowattrel|Hurricane|p1a: Landorus
+|-damage|p1a: Landorus|0 fnt
+|faint|p1a: Landorus
+|
+|upkeep
+|
+|t:|1796720479
+|switch|p1a: Coalossal|Coalossal, L89, F|4\/341
+|turn|19
+|
+|t:|1796720480
+|move|p2a: Kilowattrel|Thunderbolt|p1a: Coalossal
+|-damage|p1a: Coalossal|0 fnt
+|faint|p1a: Coalossal
+|
+|win|SearchBotv142e11</script>
+</div>
+<script>
+let daily = Math.floor(Date.now()/1000/60/60/24);document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version'+daily+'"></'+'script>');
+</script>
