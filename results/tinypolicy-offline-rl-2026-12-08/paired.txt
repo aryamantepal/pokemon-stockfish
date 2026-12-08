@@ -1,0 +1,45 @@
+== bc: 171 wins /      500
+== awbc: 144 wins /      500
+== filter: 134 wins /      500
+== return: 147 wins /      500
+== alakazam: 92 wins /      500
+== awbc minus bc
+500 paired battles
+A results/tinypolicy-offline-rl-2026-12-08/awbc-vs-mewtwo.jsonl: 144/500 (28.8%, 95% 25.0% to 32.9%)
+B results/tinypolicy-offline-rl-2026-12-08/bc-vs-mewtwo.jsonl: 171/500 (34.2%, 95% 30.2% to 38.5%)
+A minus B: -5.4 points, 95% -10.2 to -0.6; A won and B lost 62, the reverse 89, McNemar p = 0.034
+== filter minus bc
+500 paired battles
+A results/tinypolicy-offline-rl-2026-12-08/filter-vs-mewtwo.jsonl: 134/500 (26.8%, 95% 23.1% to 30.8%)
+B results/tinypolicy-offline-rl-2026-12-08/bc-vs-mewtwo.jsonl: 171/500 (34.2%, 95% 30.2% to 38.5%)
+A minus B: -7.4 points, 95% -12.5 to -2.3; A won and B lost 67, the reverse 104, McNemar p = 0.00575
+== return minus bc
+500 paired battles
+A results/tinypolicy-offline-rl-2026-12-08/return-vs-mewtwo.jsonl: 147/500 (29.4%, 95% 25.6% to 33.5%)
+B results/tinypolicy-offline-rl-2026-12-08/bc-vs-mewtwo.jsonl: 171/500 (34.2%, 95% 30.2% to 38.5%)
+A minus B: -4.8 points, 95% -9.9 to +0.3; A won and B lost 72, the reverse 96, McNemar p = 0.0757
+== bc minus alakazam
+500 paired battles
+A results/tinypolicy-offline-rl-2026-12-08/bc-vs-mewtwo.jsonl: 171/500 (34.2%, 95% 30.2% to 38.5%)
+B results/tinypolicy-offline-rl-2026-12-08/alakazam-vs-mewtwo.jsonl: 92/500 (18.4%, 95% 15.2% to 22.0%)
+A minus B: +15.8 points, 95% +11.0 to +20.6; A won and B lost 121, the reverse 42, McNemar p = 4.56e-10
+== bc minus first-BC (old run)
+500 paired battles
+A results/tinypolicy-offline-rl-2026-12-08/bc-vs-mewtwo.jsonl: 171/500 (34.2%, 95% 30.2% to 38.5%)
+B results/tinypolicy-bc-2026-12-06/tiny-vs-mewtwo.jsonl: 93/500 (18.6%, 95% 15.4% to 22.2%)
+A minus B: +15.6 points, 95% +10.9 to +20.3; A won and B lost 118, the reverse 40, McNemar p = 3.97e-10
+== awbc minus alakazam
+500 paired battles
+A results/tinypolicy-offline-rl-2026-12-08/awbc-vs-mewtwo.jsonl: 144/500 (28.8%, 95% 25.0% to 32.9%)
+B results/tinypolicy-offline-rl-2026-12-08/alakazam-vs-mewtwo.jsonl: 92/500 (18.4%, 95% 15.2% to 22.0%)
+A minus B: +10.4 points, 95% +5.6 to +15.2; A won and B lost 105, the reverse 53, McNemar p = 4.28e-05
+== filter minus alakazam
+500 paired battles
+A results/tinypolicy-offline-rl-2026-12-08/filter-vs-mewtwo.jsonl: 134/500 (26.8%, 95% 23.1% to 30.8%)
+B results/tinypolicy-offline-rl-2026-12-08/alakazam-vs-mewtwo.jsonl: 92/500 (18.4%, 95% 15.2% to 22.0%)
+A minus B: +8.4 points, 95% +3.6 to +13.2; A won and B lost 99, the reverse 57, McNemar p = 0.000966
+== return minus alakazam
+500 paired battles
+A results/tinypolicy-offline-rl-2026-12-08/return-vs-mewtwo.jsonl: 147/500 (29.4%, 95% 25.6% to 33.5%)
+B results/tinypolicy-offline-rl-2026-12-08/alakazam-vs-mewtwo.jsonl: 92/500 (18.4%, 95% 15.2% to 22.0%)
+A minus B: +11.0 points, 95% +6.2 to +15.8; A won and B lost 105, the reverse 50, McNemar p = 1.18e-05

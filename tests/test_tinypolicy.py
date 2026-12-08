@@ -374,3 +374,106 @@ def test_agent_plays_the_best_legal_slot(monkeypatch, tmp_path, states, encoder,
             best = int(model(x)[0].argmax())
         assert action == slot_to_action(state, best)
     assert ms < 100, f"{ms:.1f} ms a decision"
+
+
+# --- offline RL (#176) ------------------------------------------------------------------------------
+
+
+def test_examples_keep_turns_and_returns_discount(rows, encoder):
+    from agents.tinypolicy.offline_rl import returns
+
+    ex, _ = examples_from_rows(rows, encoder)
+    assert ex.turn is not None and ex.length is not None and (ex.length >= ex.turn).all()
+    flat = returns(ex)
+    assert set(np.unique(flat)) <= {-1.0, 0.0, 1.0} and (np.sign(flat) == np.sign(2 * ex.value - 1)).all()
+    disc = returns(ex, 0.9)
+    assert (np.abs(disc) <= np.abs(flat) + 1e-6).all() and np.abs(disc).min() < 1.0
+    last = ex.turn == ex.length
+    assert last.any() and np.allclose(np.abs(disc[last]), 1.0)  # nothing left to discount on the last turn
+
+
+def test_old_cache_without_turns_loads_but_cannot_discount(rows, encoder, tmp_path):
+    from agents.tinypolicy.offline_rl import returns
+
+    ex, _ = examples_from_rows(rows, encoder, limit=20)
+    ex.save(tmp_path / "new.npz")
+    assert Examples.load(tmp_path / "new.npz").turn is not None
+    ex.turn = ex.length = None
+    ex.save(tmp_path / "old.npz")
+    old = Examples.load(tmp_path / "old.npz")
+    assert old.turn is None and len(returns(old)) == 20
+    with pytest.raises(ValueError, match="turn numbers"):
+        returns(old, 0.9)
+
+
+def test_make_weights_modes(rows, encoder):
+    from agents.tinypolicy.offline_rl import make_weights, returns
+
+    ex, _ = examples_from_rows(rows, encoder)
+    train, _ = split_by_battle(ex.battle, 0.0)
+    ret = returns(ex)
+    flt = make_weights(ex, train, "filter", ret=ret)
+    assert flt[ex.value < 0.5].max() == 0 and np.isclose(flt[train].mean(), 1.0)
+    no_baseline = make_weights(ex, train, "return", ret=ret, beta=1.0)
+    assert np.isclose(no_baseline[train].mean(), 1.0) and no_baseline[ex.value > 0.5].min() > no_baseline[ex.value < 0.5].max()
+    # a value estimate that already expects the outcome leaves no advantage: the weights go flat
+    sure = (0.5 + 0.5 * ret).astype(np.float32)
+    assert np.allclose(make_weights(ex, train, "awbc", ret=ret, v=sure), 1.0, atol=1e-5)
+    # a value estimate that expects the opposite doubles the advantage of a decision, so it weighs more
+    wrong = (1.0 - sure).astype(np.float32)
+    assert np.isclose(make_weights(ex, train, "awbc", ret=ret, v=wrong, max_weight=1e9, beta=1.0)[train].mean(), 1.0)
+    with pytest.raises(ValueError):
+        make_weights(ex, train, "awbc", ret=ret)
+    with pytest.raises(ValueError):
+        make_weights(ex, train, "nope", ret=ret)
+
+
+def test_weighted_fit_follows_the_weights(rows, encoder, vocabs):
+    """The same positions twice, the second copy with a wrong label and no weight: the model learns the first."""
+    ex, _ = examples_from_rows(rows, encoder, limit=60)
+    first_of = {}
+    for i in range(len(ex)):  # one copy per position, so no two labels contradict each other
+        first_of.setdefault(ex.x[i].tobytes(), i)
+    ex = ex.subset(sorted(first_of.values()))
+    n = len(ex)
+    both = Examples(np.concatenate([ex.x, ex.x]), np.concatenate([ex.slot, (ex.slot + 1) % N_SLOTS]),
+                    np.concatenate([ex.value, ex.value]), np.concatenate([ex.n_legal, ex.n_legal]),
+                    ex.battle + ex.battle, ex.agent + ex.agent)
+    w = np.concatenate([np.full(n, 2.0), np.zeros(n)]).astype(np.float32)
+    torch.manual_seed(0)
+    model = TinyPolicyNet(ModelConfig.for_vocabs(vocabs, **SMALL))
+    all_idx = np.arange(2 * n)
+    fit(model, both, all_idx, all_idx[:0], epochs=200, batch_size=20, lr=3e-3, weight_decay=0.0, seed=0, weights=w)
+    cpu = torch.device("cpu")
+    assert evaluate(model, both, np.arange(n), cpu)["top1"] >= 0.98
+    assert evaluate(model, both, np.arange(n, 2 * n), cpu, weights=w)["top1"] < 0.2
+
+
+def test_cross_fit_values_are_held_out(rows, encoder, vocabs):
+    from agents.tinypolicy.offline_rl import cross_fit_values, returns
+
+    ex, _ = examples_from_rows(rows, encoder)
+    train, val = split_by_battle(ex.battle, 0.0)
+    target = (0.5 + 0.5 * returns(ex)).astype(np.float32)
+    v, report = cross_fit_values(ex, train, val, target, ModelConfig.for_vocabs(vocabs, **SMALL), folds=3, epochs=2)
+    assert len(report["folds"]) == 3 and np.isfinite(v[train]).all() and ((v[train] > 0) & (v[train] < 1)).all()
+    assert report["oof_bce"] > 0 and "base_rate_bce" in report
+
+
+def test_train_cli_offline_rl_modes(tmp_path, capsys):
+    base = ["--data", str(FIXTURE), "--epochs", "2", "--device", "cpu", "--val-frac", "0.45", "--d-model", "32",
+            "--layers", "1", "--heads", "2", "--d-ff", "64", "--d-embed", "8", "--cache", str(tmp_path / "c.npz")]
+    for mode, extra in (("awbc", ["--value-epochs", "1", "--gamma", "0.97", "--value-cache", str(tmp_path / "v.npz")]),
+                        ("return", []), ("filter", [])):
+        out = tmp_path / mode
+        assert train_main(base + ["--out", str(out), "--offline-rl", mode, *extra]) == 0
+        text = capsys.readouterr().out
+        assert f"{mode} weights" in text
+        _, _, data = load_checkpoint(out / "best.pt")
+        assert data["train"]["offline_rl"]["weights"]["effective_share"] <= 1.0 + 1e-6
+        assert "policy_loss_w" in data["train"]["metrics"]["val"]
+    assert (tmp_path / "v.npz").exists()
+    # the value cache is reused instead of refitting
+    assert train_main(base + ["--out", str(tmp_path / "again"), "--offline-rl", "awbc", "--gamma", "0.97",
+                              "--value-cache", str(tmp_path / "v.npz")]) == 0
+    assert "Read cross-fitted values" in capsys.readouterr().out
