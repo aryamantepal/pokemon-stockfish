@@ -1,0 +1,4 @@
+300 paired battles
+A results/tinypolicy-ppo-2026-12-08/ppo-vs-v0-heuristic.jsonl: 151/300 (50.3%, 95% 44.7% to 56.0%)
+B results/tinypolicy-ppo-2026-12-08/bc-vs-v0-heuristic.jsonl: 163/300 (54.3%, 95% 48.7% to 59.9%)
+A minus B: -4.0 points, 95% -10.7 to +2.7; A won and B lost 46, the reverse 58, McNemar p = 0.281

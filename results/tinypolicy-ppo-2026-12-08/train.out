@@ -1,0 +1,192 @@
+it 1: 64 battles in 68s, score 0.375, {'ckpt': 0.55, 'max-power': 0.89, 'v0-heuristic': 0.23, 'v1-search': 0.05}, kl_ref 0.0130 approx_kl 0.0127 entropy 0.841 value 1.007
+it 2: 64 battles in 74s, score 0.453, {'ckpt': 0.68, 'max-power': 0.57, 'v0-heuristic': 0.0, 'v1-search': 0.18}, kl_ref 0.0560 approx_kl 0.0128 entropy 0.903 value 0.478
+it 3: 64 battles in 57s, score 0.453, {'ckpt': 0.61, 'max-power': 0.86, 'v0-heuristic': 0.2, 'v1-search': 0.11}, kl_ref 0.0408 approx_kl 0.0142 entropy 0.892 value 0.443
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 10.35 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 10.35 ms each
+it 4: 64 battles in 78s, score 0.297, {'ckpt': 0.38, 'max-power': 0.6, 'v0-heuristic': 0.33, 'v1-search': 0.12}, kl_ref 0.0639 approx_kl 0.0116 entropy 0.846 value 0.383
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 8.17 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 8.17 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 8.17 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 8.17 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 8.17 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 8.17 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 8.17 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 8.17 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 8.17 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 8.17 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 8.17 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 8.17 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 8.17 ms each
+it 5: 64 battles in 85s, score 0.344, {'ckpt': 0.39, 'max-power': 0.8, 'v0-heuristic': 0.33, 'v1-search': 0.21}, kl_ref 0.0714 approx_kl 0.0108 entropy 0.860 value 0.457
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.57 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 6.57 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 6.57 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 6.57 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 6.57 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 6.57 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 6.57 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 6.57 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 6.57 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 6.57 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 6.57 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 6.57 ms each
+it 6: 64 battles in 68s, score 0.406, {'ckpt': 0.35, 'max-power': 0.71, 'v0-heuristic': 0.64, 'v1-search': 0.26}, kl_ref 0.0908 approx_kl 0.0138 entropy 0.830 value 0.462
+it 7: 64 battles in 77s, score 0.453, {'ckpt': 0.45, 'max-power': 1.0, 'v0-heuristic': 0.5, 'v1-search': 0.29}, kl_ref 0.1093 approx_kl 0.0145 entropy 0.788 value 0.482
+it 8: 64 battles in 50s, score 0.562, {'ckpt': 0.59, 'max-power': 0.88, 'v0-heuristic': 0.62, 'v1-search': 0.23}, kl_ref 0.1148 approx_kl 0.0096 entropy 0.798 value 0.476
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 5.34 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 8.52 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 8.52 ms each
+it 9: 64 battles in 79s, score 0.406, {'ckpt': 0.52, 'max-power': 0.8, 'v0-heuristic': 0.33, 'v1-search': 0.14}, kl_ref 0.1351 approx_kl 0.0185 entropy 0.813 value 0.496
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 5.98 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 5.98 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 5.98 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 5.98 ms each
+it 10: 64 battles in 54s, score 0.578, {'ckpt': 0.57, 'max-power': 0.8, 'v0-heuristic': 0.69, 'v1-search': 0.31}, kl_ref 0.1155 approx_kl 0.0138 entropy 0.841 value 0.529
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.54 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.54 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.54 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.54 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 10.10 ms each
+it 11: 64 battles in 67s, score 0.359, {'ckpt': 0.39, 'max-power': 0.71, 'v0-heuristic': 0.45, 'v1-search': 0.11}, kl_ref 0.1287 approx_kl 0.0146 entropy 0.791 value 0.418
+it 12: 64 battles in 46s, score 0.516, {'ckpt': 0.53, 'max-power': 0.88, 'v0-heuristic': 0.67, 'v1-search': 0.08}, kl_ref 0.1395 approx_kl 0.0125 entropy 0.837 value 0.492
+it 13: 64 battles in 71s, score 0.453, {'ckpt': 0.51, 'max-power': 1.0, 'v0-heuristic': 0.29, 'v1-search': 0.13}, kl_ref 0.1511 approx_kl 0.0134 entropy 0.813 value 0.514
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 12 pairs at 9.51 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 9.51 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 9.51 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 9.51 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 9.51 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 9.51 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 9.51 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.51 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.51 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.51 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.51 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 9.51 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 9.51 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 9.51 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 35 pairs at 9.51 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 9.51 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 9.51 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 9.51 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 9.51 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 91 pairs at 9.51 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 91 pairs at 9.51 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 104 pairs at 9.51 ms each
+it 14: 64 battles in 73s, score 0.406, {'ckpt': 0.46, 'max-power': 0.8, 'v0-heuristic': 0.43, 'v1-search': 0.25}, kl_ref 0.1678 approx_kl 0.0139 entropy 0.816 value 0.493
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 7.36 ms each
+it 15: 64 battles in 74s, score 0.406, {'ckpt': 0.5, 'max-power': 1.0, 'v0-heuristic': 0.33, 'v1-search': 0.09}, kl_ref 0.1950 approx_kl 0.0118 entropy 0.841 value 0.509
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.95 ms each
+it 16: 64 battles in 68s, score 0.406, {'ckpt': 0.52, 'max-power': 0.83, 'v0-heuristic': 0.33, 'v1-search': 0.15}, kl_ref 0.1851 approx_kl 0.0145 entropy 0.836 value 0.512
+it 17: 64 battles in 56s, score 0.359, {'ckpt': 0.38, 'max-power': 0.78, 'v0-heuristic': 0.43, 'v1-search': 0.06}, kl_ref 0.1925 approx_kl 0.0140 entropy 0.814 value 0.525
+it 18: 64 battles in 80s, score 0.375, {'ckpt': 0.44, 'max-power': 0.83, 'v0-heuristic': 0.44, 'v1-search': 0.17}, kl_ref 0.2174 approx_kl 0.0127 entropy 0.845 value 0.487
+it 19: 64 battles in 59s, score 0.344, {'ckpt': 0.44, 'max-power': 0.33, 'v0-heuristic': 0.56, 'v1-search': 0.06}, kl_ref 0.2040 approx_kl 0.0148 entropy 0.835 value 0.461
+it 20: 64 battles in 46s, score 0.531, {'ckpt': 0.61, 'max-power': 0.75, 'v0-heuristic': 0.31, 'v1-search': 0.42}, kl_ref 0.2176 approx_kl 0.0107 entropy 0.826 value 0.505
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 7.54 ms each
+it 21: 64 battles in 78s, score 0.312, {'ckpt': 0.5, 'max-power': 0.67, 'v0-heuristic': 0.27, 'v1-search': 0.08}, kl_ref 0.2060 approx_kl 0.0155 entropy 0.802 value 0.423
+it 22: 64 battles in 64s, score 0.359, {'ckpt': 0.47, 'max-power': 1.0, 'v0-heuristic': 0.4, 'v1-search': 0.1}, kl_ref 0.2125 approx_kl 0.0110 entropy 0.809 value 0.541
+it 23: 64 battles in 68s, score 0.484, {'ckpt': 0.55, 'max-power': 0.89, 'v0-heuristic': 0.75, 'v1-search': 0.15}, kl_ref 0.2430 approx_kl 0.0178 entropy 0.840 value 0.506
+it 24: 64 battles in 61s, score 0.547, {'ckpt': 0.73, 'max-power': 0.89, 'v0-heuristic': 0.36, 'v1-search': 0.22}, kl_ref 0.2335 approx_kl 0.0138 entropy 0.803 value 0.500
+it 25: 64 battles in 79s, score 0.484, {'ckpt': 0.64, 'max-power': 0.89, 'v0-heuristic': 0.14, 'v1-search': 0.26}, kl_ref 0.2763 approx_kl 0.0116 entropy 0.791 value 0.502
+it 26: 64 battles in 74s, score 0.375, {'ckpt': 0.44, 'max-power': 1.0, 'v0-heuristic': 0.38, 'v1-search': 0.09}, kl_ref 0.2407 approx_kl 0.0114 entropy 0.734 value 0.513
+it 27: 64 battles in 87s, score 0.516, {'ckpt': 0.65, 'max-power': 0.83, 'v0-heuristic': 0.7, 'v1-search': 0.18}, kl_ref 0.2382 approx_kl 0.0137 entropy 0.771 value 0.472
+it 28: 64 battles in 66s, score 0.438, {'ckpt': 0.59, 'max-power': 0.8, 'v0-heuristic': 0.36, 'v1-search': 0.19}, kl_ref 0.2580 approx_kl 0.0120 entropy 0.782 value 0.524
+it 29: 64 battles in 55s, score 0.469, {'ckpt': 0.44, 'max-power': 0.8, 'v0-heuristic': 0.6, 'v1-search': 0.17}, kl_ref 0.2523 approx_kl 0.0125 entropy 0.741 value 0.491
+it 30: 64 battles in 44s, score 0.469, {'ckpt': 0.54, 'max-power': 1.0, 'v0-heuristic': 0.44, 'v1-search': 0.08}, kl_ref 0.3131 approx_kl 0.0143 entropy 0.745 value 0.459
+it 31: 64 battles in 54s, score 0.531, {'ckpt': 0.61, 'max-power': 0.8, 'v0-heuristic': 0.36, 'v1-search': 0.4}, kl_ref 0.2806 approx_kl 0.0141 entropy 0.721 value 0.513
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 6.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 6.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 6.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 6.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 55 pairs at 6.38 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 6.38 ms each
+it 32: 64 battles in 55s, score 0.469, {'ckpt': 0.55, 'max-power': 0.75, 'v0-heuristic': 0.36, 'v1-search': 0.25}, kl_ref 0.2963 approx_kl 0.0128 entropy 0.745 value 0.580
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 5.13 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 5.13 ms each
+it 33: 64 battles in 63s, score 0.453, {'ckpt': 0.54, 'max-power': 0.9, 'v0-heuristic': 0.55, 'v1-search': 0.05}, kl_ref 0.2648 approx_kl 0.0155 entropy 0.737 value 0.519
+it 34: 64 battles in 66s, score 0.469, {'ckpt': 0.65, 'max-power': 0.88, 'v0-heuristic': 0.3, 'v1-search': 0.15}, kl_ref 0.2909 approx_kl 0.0153 entropy 0.779 value 0.556
+it 35: 64 battles in 48s, score 0.391, {'ckpt': 0.36, 'max-power': 0.91, 'v0-heuristic': 0.31, 'v1-search': 0.13}, kl_ref 0.2539 approx_kl 0.0137 entropy 0.729 value 0.554
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.66 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.66 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 5.02 ms each
+it 36: 64 battles in 75s, score 0.375, {'ckpt': 0.43, 'max-power': 1.0, 'v0-heuristic': 0.29, 'v1-search': 0.05}, kl_ref 0.3231 approx_kl 0.0138 entropy 0.778 value 0.498
+it 37: 64 battles in 84s, score 0.438, {'ckpt': 0.64, 'max-power': 0.67, 'v0-heuristic': 0.7, 'v1-search': 0.12}, kl_ref 0.2865 approx_kl 0.0115 entropy 0.759 value 0.510
+it 38: 64 battles in 36s, score 0.484, {'ckpt': 0.39, 'max-power': 0.9, 'v0-heuristic': 0.5, 'v1-search': 0.33}, kl_ref 0.3071 approx_kl 0.0149 entropy 0.774 value 0.513
+it 39: 64 battles in 84s, score 0.406, {'ckpt': 0.39, 'max-power': 1.0, 'v0-heuristic': 0.75, 'v1-search': 0.24}, kl_ref 0.3025 approx_kl 0.0116 entropy 0.778 value 0.491
+it 40: 64 battles in 70s, score 0.406, {'ckpt': 0.46, 'max-power': 0.71, 'v0-heuristic': 0.42, 'v1-search': 0.21}, kl_ref 0.3236 approx_kl 0.0105 entropy 0.770 value 0.475
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 5.92 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 5.92 ms each
+it 41: 64 battles in 54s, score 0.375, {'ckpt': 0.38, 'max-power': 1.0, 'v0-heuristic': 0.38, 'v1-search': 0.12}, kl_ref 0.3147 approx_kl 0.0098 entropy 0.808 value 0.472
+it 42: 64 battles in 56s, score 0.312, {'ckpt': 0.3, 'max-power': 0.7, 'v0-heuristic': 0.25, 'v1-search': 0.12}, kl_ref 0.3245 approx_kl 0.0097 entropy 0.778 value 0.420
+it 43: 64 battles in 70s, score 0.453, {'ckpt': 0.63, 'max-power': 0.5, 'v0-heuristic': 0.5, 'v1-search': 0.18}, kl_ref 0.3219 approx_kl 0.0139 entropy 0.779 value 0.451
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 5.95 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 5.95 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 5.95 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 5.95 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 5.95 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 5.95 ms each
+it 44: 64 battles in 48s, score 0.516, {'ckpt': 0.52, 'max-power': 1.0, 'v0-heuristic': 0.67, 'v1-search': 0.25}, kl_ref 0.3151 approx_kl 0.0138 entropy 0.756 value 0.543
+it 45: 64 battles in 88s, score 0.531, {'ckpt': 0.48, 'max-power': 1.0, 'v0-heuristic': 0.38, 'v1-search': 0.48}, kl_ref 0.2962 approx_kl 0.0112 entropy 0.730 value 0.545
+it 46: 64 battles in 80s, score 0.500, {'ckpt': 0.54, 'max-power': 1.0, 'v0-heuristic': 0.43, 'v1-search': 0.32}, kl_ref 0.3277 approx_kl 0.0129 entropy 0.768 value 0.498
+it 47: 64 battles in 62s, score 0.438, {'ckpt': 0.57, 'max-power': 0.88, 'v0-heuristic': 0.57, 'v1-search': 0.05}, kl_ref 0.3386 approx_kl 0.0089 entropy 0.759 value 0.468
+it 48: 64 battles in 47s, score 0.453, {'ckpt': 0.56, 'max-power': 0.88, 'v0-heuristic': 0.18, 'v1-search': 0.15}, kl_ref 0.3039 approx_kl 0.0183 entropy 0.734 value 0.497
+it 49: 64 battles in 77s, score 0.406, {'ckpt': 0.48, 'max-power': 0.83, 'v0-heuristic': 0.64, 'v1-search': 0.12}, kl_ref 0.3007 approx_kl 0.0144 entropy 0.702 value 0.471
+it 50: 64 battles in 50s, score 0.344, {'ckpt': 0.34, 'max-power': 0.86, 'v0-heuristic': 0.38, 'v1-search': 0.07}, kl_ref 0.3083 approx_kl 0.0144 entropy 0.707 value 0.446
+it 51: 64 battles in 66s, score 0.531, {'ckpt': 0.6, 'max-power': 1.0, 'v0-heuristic': 0.33, 'v1-search': 0.36}, kl_ref 0.3112 approx_kl 0.0148 entropy 0.751 value 0.485
+it 52: 64 battles in 67s, score 0.484, {'ckpt': 0.6, 'max-power': 0.89, 'v0-heuristic': 0.67, 'v1-search': 0.1}, kl_ref 0.3120 approx_kl 0.0127 entropy 0.756 value 0.464
+it 53: 64 battles in 58s, score 0.438, {'ckpt': 0.54, 'max-power': 0.91, 'v0-heuristic': 0.3, 'v1-search': 0.06}, kl_ref 0.3230 approx_kl 0.0120 entropy 0.813 value 0.452
+it 54: 64 battles in 71s, score 0.422, {'ckpt': 0.53, 'max-power': 0.67, 'v0-heuristic': 0.44, 'v1-search': 0.23}, kl_ref 0.2758 approx_kl 0.0128 entropy 0.755 value 0.471
+it 55: 64 battles in 60s, score 0.359, {'ckpt': 0.43, 'max-power': 1.0, 'v0-heuristic': 0.23, 'v1-search': 0.12}, kl_ref 0.2799 approx_kl 0.0121 entropy 0.753 value 0.480
+it 56: 64 battles in 58s, score 0.422, {'ckpt': 0.46, 'max-power': 1.0, 'v0-heuristic': 0.12, 'v1-search': 0.31}, kl_ref 0.2821 approx_kl 0.0077 entropy 0.774 value 0.472
+it 57: 64 battles in 56s, score 0.453, {'ckpt': 0.5, 'max-power': 1.0, 'v0-heuristic': 0.4, 'v1-search': 0.22}, kl_ref 0.3015 approx_kl 0.0178 entropy 0.742 value 0.491
+it 58: 64 battles in 62s, score 0.391, {'ckpt': 0.45, 'max-power': 0.75, 'v0-heuristic': 0.64, 'v1-search': 0.06}, kl_ref 0.2870 approx_kl 0.0115 entropy 0.740 value 0.458
+it 59: 64 battles in 82s, score 0.438, {'ckpt': 0.6, 'max-power': 1.0, 'v0-heuristic': 0.54, 'v1-search': 0.08}, kl_ref 0.2853 approx_kl 0.0140 entropy 0.695 value 0.466
+it 60: 64 battles in 81s, score 0.391, {'ckpt': 0.48, 'max-power': 1.0, 'v0-heuristic': 0.36, 'v1-search': 0.18}, kl_ref 0.2997 approx_kl 0.0121 entropy 0.715 value 0.473
+it 61: 64 battles in 84s, score 0.344, {'ckpt': 0.48, 'max-power': 0.71, 'v0-heuristic': 0.17, 'v1-search': 0.09}, kl_ref 0.3058 approx_kl 0.0155 entropy 0.674 value 0.391
+it 62: 64 battles in 56s, score 0.406, {'ckpt': 0.48, 'max-power': 1.0, 'v0-heuristic': 0.38, 'v1-search': 0.11}, kl_ref 0.3345 approx_kl 0.0105 entropy 0.703 value 0.466
+it 63: 64 battles in 37s, score 0.500, {'ckpt': 0.47, 'max-power': 0.8, 'v0-heuristic': 0.5, 'v1-search': 0.3}, kl_ref 0.2976 approx_kl 0.0127 entropy 0.682 value 0.499
+it 64: 64 battles in 90s, score 0.344, {'ckpt': 0.33, 'max-power': 0.67, 'v0-heuristic': 0.71, 'v1-search': 0.17}, kl_ref 0.2683 approx_kl 0.0100 entropy 0.667 value 0.460
+it 65: 64 battles in 61s, score 0.531, {'ckpt': 0.59, 'max-power': 0.91, 'v0-heuristic': 0.62, 'v1-search': 0.17}, kl_ref 0.3008 approx_kl 0.0145 entropy 0.664 value 0.439
+it 66: 64 battles in 104s, score 0.422, {'ckpt': 0.5, 'max-power': 1.0, 'v0-heuristic': 0.67, 'v1-search': 0.21}, kl_ref 0.3375 approx_kl 0.0132 entropy 0.686 value 0.476
+it 67: 64 battles in 58s, score 0.406, {'ckpt': 0.42, 'max-power': 1.0, 'v0-heuristic': 0.57, 'v1-search': 0.06}, kl_ref 0.3506 approx_kl 0.0077 entropy 0.682 value 0.460
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 3.91 ms each
+it 68: 64 battles in 56s, score 0.438, {'ckpt': 0.57, 'max-power': 1.0, 'v0-heuristic': 0.4, 'v1-search': 0.15}, kl_ref 0.3529 approx_kl 0.0090 entropy 0.650 value 0.468
+it 69: 64 battles in 56s, score 0.438, {'ckpt': 0.41, 'max-power': 0.89, 'v0-heuristic': 0.2, 'v1-search': 0.33}, kl_ref 0.3362 approx_kl 0.0127 entropy 0.638 value 0.472
+it 70: 64 battles in 44s, score 0.469, {'ckpt': 0.5, 'max-power': 1.0, 'v0-heuristic': 0.38, 'v1-search': 0.21}, kl_ref 0.3551 approx_kl 0.0117 entropy 0.676 value 0.470
+it 71: 64 battles in 64s, score 0.453, {'ckpt': 0.42, 'max-power': 1.0, 'v0-heuristic': 0.44, 'v1-search': 0.37}, kl_ref 0.3662 approx_kl 0.0124 entropy 0.642 value 0.453
+it 72: 64 battles in 79s, score 0.391, {'ckpt': 0.58, 'max-power': 0.8, 'v0-heuristic': 0.14, 'v1-search': 0.19}, kl_ref 0.3597 approx_kl 0.0153 entropy 0.626 value 0.395
+it 73: 64 battles in 76s, score 0.500, {'ckpt': 0.62, 'max-power': 0.75, 'v0-heuristic': 0.64, 'v1-search': 0.2}, kl_ref 0.3394 approx_kl 0.0154 entropy 0.627 value 0.476
+it 74: 64 battles in 78s, score 0.328, {'ckpt': 0.38, 'max-power': 0.75, 'v0-heuristic': 0.27, 'v1-search': 0.24}, kl_ref 0.3352 approx_kl 0.0153 entropy 0.686 value 0.529
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 91 pairs at 4.35 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 91 pairs at 4.35 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 91 pairs at 4.35 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 91 pairs at 4.35 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 91 pairs at 4.35 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 91 pairs at 4.35 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 9.89 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 9.89 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 9.89 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 9.89 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 9.89 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 9.89 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 9.89 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 9.89 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 9.89 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 9.89 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 9.89 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 9.89 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 9.89 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 9.89 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.89 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.89 ms each
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.89 ms each
+it 75: 64 battles in 59s, score 0.422, {'ckpt': 0.33, 'max-power': 0.89, 'v0-heuristic': 0.57, 'v1-search': 0.28}, kl_ref 0.3203 approx_kl 0.0102 entropy 0.675 value 0.526
+it 76: 64 battles in 64s, score 0.453, {'ckpt': 0.43, 'max-power': 0.75, 'v0-heuristic': 0.67, 'v1-search': 0.24}, kl_ref 0.3331 approx_kl 0.0109 entropy 0.651 value 0.489
+WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.03 ms each
+it 77: 64 battles in 43s, score 0.438, {'ckpt': 0.5, 'max-power': 0.8, 'v0-heuristic': 0.38, 'v1-search': 0.17}, kl_ref 0.3504 approx_kl 0.0143 entropy 0.676 value 0.496
+it 78: 64 battles in 68s, score 0.500, {'ckpt': 0.58, 'max-power': 1.0, 'v0-heuristic': 0.83, 'v1-search': 0.18}, kl_ref 0.3206 approx_kl 0.0161 entropy 0.668 value 0.505
+it 79: 64 battles in 77s, score 0.375, {'ckpt': 0.47, 'max-power': 0.8, 'v0-heuristic': 0.6, 'v1-search': 0.09}, kl_ref 0.3521 approx_kl 0.0108 entropy 0.686 value 0.486
+it 80: 64 battles in 73s, score 0.359, {'ckpt': 0.41, 'max-power': 0.71, 'v0-heuristic': 0.29, 'v1-search': 0.22}, kl_ref 0.3272 approx_kl 0.0156 entropy 0.719 value 0.494

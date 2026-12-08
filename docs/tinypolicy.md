@@ -85,3 +85,7 @@ python -m arena.paired results/tinypolicy-bc/tiny-vs-mewtwo.jsonl results/tinypo
 ```
 
 About 160,000 Mewtwo decisions encode in about a minute. On MPS an epoch over about 145,000 training decisions takes about 25 s, so 20 epochs take about 10 minutes (about 20 minutes on the CPU). Each 500-battle run against Mewtwo takes 12 to 15 minutes on 4 workers, since Mewtwo's 230 ms decisions set the pace and the policy's 1 ms ones add nothing. The Mewtwo mirror takes about 40 minutes on 2 workers. `arena.paired` pairs battles by id and reports each run's win rate with a Wilson interval, the paired difference with its 95% interval and McNemar's exact p-value. Behaviour cloning should land at or below its teacher, so the mirror control (about 50%) is the ceiling to compare against. Beating the teacher is the RL phase's job.
+
+## PPO self-play (#178)
+
+`python -m agents.tinypolicy.ppo` fine-tunes a checkpoint with PPO on the local runner: the policy samples its own actions against a population (Mewtwo, Alakazam, Rampardos, the start checkpoint and frozen snapshots), a KL penalty keeps it near the start policy, and the outcome is the only reward. `--bench N` measures battles a minute with no update. The design, throughput and the first short run (no gain over the BC start against Mewtwo) are in [`results/tinypolicy-ppo-2026-12-08/`](../results/tinypolicy-ppo-2026-12-08/README.md). The update runs in eval mode, so dropout in the start checkpoint does not change the log-probs.

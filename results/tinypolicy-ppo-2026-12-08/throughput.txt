@@ -1,0 +1,4 @@
+v1-search                                16 battles in 51s: 19.0 battles/min, 28.2 decisions a battle, score {'v1-search': {'n': 16, 'score': 0.25}}
+v0-heuristic                             16 battles in 1s: 694.2 battles/min, 30.2 decisions a battle, score {'v0-heuristic': {'n': 16, 'score': 0.625}}
+max-power                                16 battles in 1s: 857.1 battles/min, 25.1 decisions a battle, score {'max-power': {'n': 16, 'score': 0.75}}
+ckpt:/Users/aryamantepal/Documents/pokem 16 battles in 2s: 560.6 battles/min, 27.9 decisions a battle, score {'ckpt': {'n': 16, 'score': 0.5}}
