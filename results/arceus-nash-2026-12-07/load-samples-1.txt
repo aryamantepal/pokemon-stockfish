@@ -1,0 +1,84 @@
+ 3:36  up 6 days, 23:04, 9 users, load averages: 5.54 7.86 10.08
+ 3:37  up 6 days, 23:05, 9 users, load averages: 12.08 9.19 10.41
+ 3:38  up 6 days, 23:06, 9 users, load averages: 12.37 9.91 10.61
+ 3:39  up 6 days, 23:07, 9 users, load averages: 13.46 10.66 10.83
+ 3:40  up 6 days, 23:08, 9 users, load averages: 12.37 10.83 10.88
+ 3:41  up 6 days, 23:09, 9 users, load averages: 10.51 10.63 10.80
+ 3:42  up 6 days, 23:10, 9 users, load averages: 13.93 11.43 11.08
+ 3:43  up 6 days, 23:11, 9 users, load averages: 12.37 11.46 11.12
+ 3:44  up 6 days, 23:12, 9 users, load averages: 12.23 11.62 11.20
+ 3:45  up 6 days, 23:13, 9 users, load averages: 13.85 12.21 11.45
+ 3:46  up 6 days, 23:14, 9 users, load averages: 14.76 12.77 11.71
+ 3:47  up 6 days, 23:15, 9 users, load averages: 12.92 12.61 11.72
+ 3:48  up 6 days, 23:16, 9 users, load averages: 12.58 12.64 11.79
+ 3:49  up 6 days, 23:17, 9 users, load averages: 13.94 13.07 12.01
+ 3:50  up 6 days, 23:18, 9 users, load averages: 14.07 13.17 12.11
+ 3:51  up 6 days, 23:19, 9 users, load averages: 13.08 13.14 12.18
+ 3:52  up 6 days, 23:20, 9 users, load averages: 12.52 12.99 12.19
+ 3:53  up 6 days, 23:21, 9 users, load averages: 13.57 13.11 12.28
+ 3:54  up 6 days, 23:22, 9 users, load averages: 14.33 13.48 12.48
+ 3:55  up 6 days, 23:23, 9 users, load averages: 11.66 12.89 12.33
+ 3:56  up 6 days, 23:24, 9 users, load averages: 12.67 13.00 12.41
+ 3:57  up 6 days, 23:25, 9 users, load averages: 14.32 13.43 12.61
+ 3:58  up 6 days, 23:26, 9 users, load averages: 14.25 13.61 12.73
+ 3:59  up 6 days, 23:27, 9 users, load averages: 14.71 13.77 12.84
+ 4:00  up 6 days, 23:28, 9 users, load averages: 14.02 13.80 12.91
+ 4:01  up 6 days, 23:29, 9 users, load averages: 13.85 13.76 12.96
+ 4:02  up 6 days, 23:30, 9 users, load averages: 14.47 13.98 13.09
+ 4:03  up 6 days, 23:31, 9 users, load averages: 14.28 14.00 13.16
+ 4:04  up 6 days, 23:32, 9 users, load averages: 13.99 14.04 13.23
+ 4:05  up 6 days, 23:33, 9 users, load averages: 14.18 14.05 13.29
+ 4:06  up 6 days, 23:34, 9 users, load averages: 12.30 13.57 13.16
+ 4:07  up 6 days, 23:35, 9 users, load averages: 13.48 13.62 13.20
+ 4:08  up 6 days, 23:36, 9 users, load averages: 11.67 13.08 13.03
+ 4:09  up 6 days, 23:37, 9 users, load averages: 11.41 12.74 12.90
+ 4:10  up 6 days, 23:38, 9 users, load averages: 14.40 13.28 13.09
+ 4:11  up 6 days, 23:39, 9 users, load averages: 12.41 13.01 13.01
+ 4:12  up 6 days, 23:40, 9 users, load averages: 12.57 12.93 12.97
+ 4:13  up 6 days, 23:41, 9 users, load averages: 13.58 13.19 13.07
+ 4:14  up 6 days, 23:42, 9 users, load averages: 15.35 14.07 13.42
+ 4:15  up 6 days, 23:43, 9 users, load averages: 12.76 13.56 13.28
+ 4:16  up 6 days, 23:44, 9 users, load averages: 13.91 13.63 13.31
+ 4:17  up 6 days, 23:45, 9 users, load averages: 10.94 12.85 13.04
+ 4:18  up 6 days, 23:46, 9 users, load averages: 11.39 12.54 12.90
+ 4:19  up 6 days, 23:47, 9 users, load averages: 12.72 12.76 12.96
+ 4:20  up 6 days, 23:48, 9 users, load averages: 10.78 12.17 12.72
+ 4:21  up 6 days, 23:49, 9 users, load averages: 10.23 11.80 12.55
+ 4:22  up 6 days, 23:50, 9 users, load averages: 9.46 11.24 12.29
+ 4:23  up 6 days, 23:51, 9 users, load averages: 11.27 11.52 12.32
+ 4:24  up 6 days, 23:52, 9 users, load averages: 10.43 11.20 12.15
+ 4:25  up 6 days, 23:53, 9 users, load averages: 10.72 11.27 12.11
+ 4:26  up 6 days, 23:54, 9 users, load averages: 11.14 11.37 12.09
+ 4:27  up 6 days, 23:55, 9 users, load averages: 10.71 11.17 11.97
+ 4:28  up 6 days, 23:56, 9 users, load averages: 10.60 11.10 11.89
+ 4:29  up 6 days, 23:57, 9 users, load averages: 13.66 11.84 12.11
+ 4:30  up 6 days, 23:58, 9 users, load averages: 12.20 11.78 12.07
+ 4:31  up 6 days, 23:59, 9 users, load averages: 12.45 11.89 12.09
+ 4:32  up 7 days, 0 sec, 9 users, load averages: 12.69 12.03 12.12
+ 4:33  up 7 days, 1 min, 9 users, load averages: 11.44 11.83 12.04
+ 4:34  up 7 days, 2 mins, 9 users, load averages: 10.39 11.43 11.87
+ 4:35  up 7 days, 3 mins, 9 users, load averages: 11.03 11.41 11.83
+ 4:36  up 7 days, 4 mins, 9 users, load averages: 10.13 11.02 11.65
+ 4:37  up 7 days, 5 mins, 9 users, load averages: 10.74 10.91 11.56
+ 4:38  up 7 days, 6 mins, 9 users, load averages: 9.71 10.56 11.38
+ 4:39  up 7 days, 7 mins, 9 users, load averages: 9.77 10.42 11.27
+ 4:40  up 7 days, 8 mins, 9 users, load averages: 9.10 10.12 11.10
+ 4:41  up 7 days, 9 mins, 9 users, load averages: 9.70 10.05 11.00
+ 4:42  up 7 days, 10 mins, 9 users, load averages: 8.70 9.64 10.78
+ 4:43  up 7 days, 11 mins, 9 users, load averages: 9.76 9.79 10.75
+ 4:44  up 7 days, 12 mins, 9 users, load averages: 9.65 9.74 10.67
+ 4:45  up 7 days, 13 mins, 9 users, load averages: 10.48 9.88 10.65
+ 4:46  up 7 days, 14 mins, 9 users, load averages: 9.82 9.82 10.57
+ 4:47  up 7 days, 15 mins, 9 users, load averages: 10.75 10.13 10.64
+ 4:48  up 7 days, 16 mins, 9 users, load averages: 10.48 10.10 10.59
+ 4:49  up 7 days, 17 mins, 9 users, load averages: 9.60 9.97 10.51
+ 4:50  up 7 days, 18 mins, 9 users, load averages: 9.12 9.93 10.46
+ 4:51  up 7 days, 19 mins, 9 users, load averages: 7.84 9.41 10.23
+ 4:52  up 7 days, 20 mins, 9 users, load averages: 7.47 9.05 10.04
+ 4:53  up 7 days, 21 mins, 9 users, load averages: 8.07 8.94 9.93
+ 4:54  up 7 days, 22 mins, 9 users, load averages: 7.61 8.70 9.78
+ 4:55  up 7 days, 23 mins, 9 users, load averages: 8.20 8.60 9.66
+ 4:56  up 7 days, 24 mins, 9 users, load averages: 6.89 8.20 9.44
+ 4:57  up 7 days, 25 mins, 9 users, load averages: 7.54 8.10 9.31
+ 4:58  up 7 days, 26 mins, 9 users, load averages: 7.03 7.83 9.12
+ 4:59  up 7 days, 27 mins, 9 users, load averages: 7.26 7.75 9.01
