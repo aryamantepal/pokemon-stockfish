@@ -9,6 +9,7 @@
 
 import copy
 import gzip
+import json
 import logging
 import subprocess
 import sys
@@ -23,7 +24,7 @@ torch = pytest.importorskip("torch")
 from agents.tinypolicy import encoder as enc  # noqa: E402
 from agents.tinypolicy.actions import N_SLOTS, SWITCH, action_to_slot, legal_mask, slot_to_action, slots  # noqa: E402
 from agents.tinypolicy.agent import CHECKPOINT_ENV, TinyPolicy  # noqa: E402
-from agents.tinypolicy.data import Examples, examples_from_rows, split_by_battle  # noqa: E402
+from agents.tinypolicy.data import Examples, examples_from_rows, fallback_sides, load_examples, split_by_battle  # noqa: E402
 from agents.tinypolicy.model import (  # noqa: E402
     MASKED, ModelConfig, TinyPolicyNet, count_params, load_checkpoint, save_checkpoint, size_mb,
 )
@@ -312,6 +313,23 @@ def test_split_by_battle_never_splits_a_battle(rows, encoder):
     assert set(only.agent) == {"SearchBot-v1"} and counts["other agent"] > 0
     flagged = [dict(r, own=False) if i % 2 else r for i, r in enumerate(rows)]
     assert len(examples_from_rows(flagged, encoder)[0]) == (len(rows) + 1) // 2
+
+
+def test_drop_fallbacks_leaves_out_one_side_of_a_battle(rows, encoder, tmp_path):
+    shard = tmp_path / "log"
+    shard.mkdir()
+    with gzip.open(shard / "a.jsonl.gz", "wt") as f:
+        f.writelines(json.dumps(r) + "\n" for r in rows)
+    first = rows[0]
+    side = first["side"]
+    results = tmp_path / "results.jsonl"
+    results.write_text(json.dumps({"battle_id": first["battle_id"], f"{side}_fallbacks": 3,
+                                   "challenger_fallbacks" if side == "benchmark" else "benchmark_fallbacks": 0}) + "\n")
+    assert fallback_sides(results) == {(first["battle_id"], side)}
+    gone = sum(1 for r in rows if r["battle_id"] == first["battle_id"] and r["side"] == side)
+    kept, counts = load_examples([shard], encoder, drop_fallbacks={shard: results})
+    base, _ = load_examples([shard], encoder)
+    assert gone > 0 and counts["fallback"] == gone and len(kept) == len(base) - gone
 
 
 def test_overfits_fifty_decisions(rows, encoder, vocabs):
