@@ -1,0 +1,628 @@
+{
+ "loss-battle-gen9randombattle-1001-t11": {
+  "n_actions": 9,
+  "played": "switch:luxray",
+  "played_tera": false,
+  "right": null,
+  "role": "loss-turn",
+  "source": "battle-gen9randombattle-1001#t11",
+  "swing": 0.71,
+  "tag": "replays"
+ },
+ "loss-battle-gen9randombattle-1001-t19": {
+  "n_actions": 9,
+  "played": "switch:ariados",
+  "played_tera": false,
+  "right": null,
+  "role": "loss-turn",
+  "source": "battle-gen9randombattle-1001#t19",
+  "swing": 0.61,
+  "tag": "replays"
+ },
+ "loss-battle-gen9randombattle-1052-t8": {
+  "n_actions": 8,
+  "played": "switch:reshiram",
+  "played_tera": false,
+  "right": null,
+  "role": "loss-turn",
+  "source": "battle-gen9randombattle-1052#t8",
+  "swing": 0.73,
+  "tag": "replays"
+ },
+ "loss-battle-gen9randombattle-1052-t9": {
+  "n_actions": 8,
+  "played": "switch:appletun",
+  "played_tera": false,
+  "right": null,
+  "role": "loss-turn",
+  "source": "battle-gen9randombattle-1052#t9",
+  "swing": 0.5,
+  "tag": "replays"
+ },
+ "loss-battle-gen9randombattle-644-t1": {
+  "n_actions": 9,
+  "played": "switch:dusknoir",
+  "played_tera": false,
+  "right": null,
+  "role": "loss-turn",
+  "source": "battle-gen9randombattle-644#t1",
+  "swing": 0.53,
+  "tag": "replays"
+ },
+ "loss-battle-gen9randombattle-644-t11": {
+  "n_actions": 8,
+  "played": "switch:gurdurr",
+  "played_tera": false,
+  "right": null,
+  "role": "loss-turn",
+  "source": "battle-gen9randombattle-644#t11",
+  "swing": 0.66,
+  "tag": "replays"
+ },
+ "loss-battle-gen9randombattle-652-t13": {
+  "n_actions": 7,
+  "played": "move:thunderbolt",
+  "played_tera": false,
+  "right": null,
+  "role": "loss-turn",
+  "source": "battle-gen9randombattle-652#t13",
+  "swing": 0.6,
+  "tag": "replays"
+ },
+ "loss-battle-gen9randombattle-652-t7": {
+  "n_actions": 7,
+  "played": "move:knockoff",
+  "played_tera": false,
+  "right": null,
+  "role": "loss-turn",
+  "source": "battle-gen9randombattle-652#t7",
+  "swing": 0.67,
+  "tag": "replays"
+ },
+ "loss-battle-gen9randombattle-659-t16": {
+  "n_actions": 6,
+  "played": "move:facade",
+  "played_tera": false,
+  "right": null,
+  "role": "loss-turn",
+  "source": "battle-gen9randombattle-659#t16",
+  "swing": 0.56,
+  "tag": "replays"
+ },
+ "loss-battle-gen9randombattle-659-t21": {
+  "n_actions": 6,
+  "played": "move:swordsdance",
+  "played_tera": false,
+  "right": null,
+  "role": "loss-turn",
+  "source": "battle-gen9randombattle-659#t21",
+  "swing": 0.55,
+  "tag": "replays"
+ },
+ "loss-battle-gen9randombattle-664-t17": {
+  "n_actions": 8,
+  "played": "switch:thundurustherian",
+  "played_tera": false,
+  "right": null,
+  "role": "loss-turn",
+  "source": "battle-gen9randombattle-664#t17",
+  "swing": 0.62,
+  "tag": "replays"
+ },
+ "loss-battle-gen9randombattle-664-t30": {
+  "n_actions": 4,
+  "played": "move:stoneedge",
+  "played_tera": false,
+  "right": null,
+  "role": "loss-turn",
+  "source": "battle-gen9randombattle-664#t30",
+  "swing": 1.0,
+  "tag": "replays"
+ },
+ "loss-battle-gen9randombattle-668-t12": {
+  "n_actions": 6,
+  "played": "move:surf",
+  "played_tera": false,
+  "right": null,
+  "role": "loss-turn",
+  "source": "battle-gen9randombattle-668#t12",
+  "swing": 0.84,
+  "tag": "replays"
+ },
+ "loss-battle-gen9randombattle-668-t17": {
+  "n_actions": 4,
+  "played": "move:shellsmash",
+  "played_tera": false,
+  "right": null,
+  "role": "loss-turn",
+  "source": "battle-gen9randombattle-668#t17",
+  "swing": 1.0,
+  "tag": "replays"
+ },
+ "loss-battle-gen9randombattle-705-t7": {
+  "n_actions": 9,
+  "played": "switch:lilliganthisui",
+  "played_tera": false,
+  "right": null,
+  "role": "loss-turn",
+  "source": "battle-gen9randombattle-705#t7",
+  "swing": 0.77,
+  "tag": "replays"
+ },
+ "loss-battle-gen9randombattle-705-t8": {
+  "n_actions": 9,
+  "played": "switch:jolteon",
+  "played_tera": false,
+  "right": null,
+  "role": "loss-turn",
+  "source": "battle-gen9randombattle-705#t8",
+  "swing": 0.81,
+  "tag": "replays"
+ },
+ "loss-battle-gen9randombattle-817-t13": {
+  "n_actions": 9,
+  "played": "switch:kyuremwhite",
+  "played_tera": false,
+  "right": null,
+  "role": "loss-turn",
+  "source": "battle-gen9randombattle-817#t13",
+  "swing": 0.54,
+  "tag": "replays"
+ },
+ "loss-battle-gen9randombattle-817-t15": {
+  "n_actions": 9,
+  "played": "move:bravebird",
+  "played_tera": false,
+  "right": null,
+  "role": "loss-turn",
+  "source": "battle-gen9randombattle-817#t15",
+  "swing": 0.41,
+  "tag": "replays"
+ },
+ "loss-battle-gen9randombattle-861-t1": {
+  "n_actions": 9,
+  "played": "switch:reshiram",
+  "played_tera": false,
+  "right": null,
+  "role": "loss-turn",
+  "source": "battle-gen9randombattle-861#t1",
+  "swing": 1.0,
+  "tag": "replays"
+ },
+ "loss-battle-gen9randombattle-861-t19": {
+  "n_actions": 4,
+  "played": "move:thunderwave",
+  "played_tera": false,
+  "right": null,
+  "role": "loss-turn",
+  "source": "battle-gen9randombattle-861#t19",
+  "swing": 0.7,
+  "tag": "replays"
+ },
+ "loss-battle-gen9randombattle-945-t1": {
+  "n_actions": 9,
+  "played": "switch:victreebel",
+  "played_tera": false,
+  "right": null,
+  "role": "loss-turn",
+  "source": "battle-gen9randombattle-945#t1",
+  "swing": 0.46,
+  "tag": "replays"
+ },
+ "loss-battle-gen9randombattle-994-t14": {
+  "n_actions": 8,
+  "played": "switch:dodrio",
+  "played_tera": false,
+  "right": null,
+  "role": "loss-turn",
+  "source": "battle-gen9randombattle-994#t14",
+  "swing": 0.79,
+  "tag": "replays"
+ },
+ "loss-battle-gen9randombattle-994-t16": {
+  "n_actions": 7,
+  "played": "switch:smeargle",
+  "played_tera": false,
+  "right": null,
+  "role": "loss-turn",
+  "source": "battle-gen9randombattle-994#t16",
+  "swing": 1.0,
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-1001-t13": {
+  "actual": "move:tachyoncutter",
+  "n_opp_actions": 7,
+  "role": "predict",
+  "source": "battle-gen9randombattle-1001#t13",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-1001-t22": {
+  "actual": "move:shadowball",
+  "n_opp_actions": 8,
+  "role": "predict",
+  "source": "battle-gen9randombattle-1001#t22",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-1001-t4": {
+  "actual": "move:tachyoncutter",
+  "n_opp_actions": 6,
+  "role": "predict",
+  "source": "battle-gen9randombattle-1001#t4",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-1052-t1": {
+  "actual": "move:dracometeor",
+  "n_opp_actions": 4,
+  "role": "predict",
+  "source": "battle-gen9randombattle-1052#t1",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-1052-t12": {
+  "actual": "move:crunch",
+  "n_opp_actions": 4,
+  "role": "predict",
+  "source": "battle-gen9randombattle-1052#t12",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-1052-t7": {
+  "actual": "move:crunch",
+  "n_opp_actions": 4,
+  "role": "predict",
+  "source": "battle-gen9randombattle-1052#t7",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-644-t1": {
+  "actual": "move:stoneedge",
+  "n_opp_actions": 4,
+  "role": "predict",
+  "source": "battle-gen9randombattle-644#t1",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-644-t12": {
+  "actual": "move:psyblade",
+  "n_opp_actions": 4,
+  "role": "predict",
+  "source": "battle-gen9randombattle-644#t12",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-644-t7": {
+  "actual": "move:psyblade",
+  "n_opp_actions": 4,
+  "role": "predict",
+  "source": "battle-gen9randombattle-644#t7",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-652-t1": {
+  "actual": "move:dragondance",
+  "n_opp_actions": 4,
+  "role": "predict",
+  "source": "battle-gen9randombattle-652#t1",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-652-t15": {
+  "actual": "switch:gyarados",
+  "n_opp_actions": 5,
+  "role": "predict",
+  "source": "battle-gen9randombattle-652#t15",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-652-t7": {
+  "actual": "move:shadowsneak",
+  "n_opp_actions": 4,
+  "role": "predict",
+  "source": "battle-gen9randombattle-652#t7",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-659-t10": {
+  "actual": "switch:sableye",
+  "n_opp_actions": 7,
+  "role": "predict",
+  "source": "battle-gen9randombattle-659#t10",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-659-t18": {
+  "actual": "move:recover",
+  "n_opp_actions": 7,
+  "role": "predict",
+  "source": "battle-gen9randombattle-659#t18",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-659-t2": {
+  "actual": "move:doubleedge",
+  "n_opp_actions": 5,
+  "role": "predict",
+  "source": "battle-gen9randombattle-659#t2",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-664-t14": {
+  "actual": "move:psychic",
+  "n_opp_actions": 7,
+  "role": "predict",
+  "source": "battle-gen9randombattle-664#t14",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-664-t2": {
+  "actual": "move:supercellslam",
+  "n_opp_actions": 5,
+  "role": "predict",
+  "source": "battle-gen9randombattle-664#t2",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-664-t22": {
+  "actual": "switch:clodsire",
+  "n_opp_actions": 6,
+  "role": "predict",
+  "source": "battle-gen9randombattle-664#t22",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-668-t1": {
+  "actual": "move:shadowball",
+  "n_opp_actions": 4,
+  "role": "predict",
+  "source": "battle-gen9randombattle-668#t1",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-668-t11": {
+  "actual": "move:swordsdance",
+  "n_opp_actions": 5,
+  "role": "predict",
+  "source": "battle-gen9randombattle-668#t11",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-668-t7": {
+  "actual": "move:darkpulse",
+  "n_opp_actions": 5,
+  "role": "predict",
+  "source": "battle-gen9randombattle-668#t7",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-705-t16": {
+  "actual": "move:bravebird",
+  "n_opp_actions": 4,
+  "role": "predict",
+  "source": "battle-gen9randombattle-705#t16",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-705-t2": {
+  "actual": "move:icebeam",
+  "n_opp_actions": 4,
+  "role": "predict",
+  "source": "battle-gen9randombattle-705#t2",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-705-t8": {
+  "actual": "move:bodyslam",
+  "n_opp_actions": 4,
+  "role": "predict",
+  "source": "battle-gen9randombattle-705#t8",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-817-t16": {
+  "actual": "move:icepunch",
+  "n_opp_actions": 5,
+  "role": "predict",
+  "source": "battle-gen9randombattle-817#t16",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-817-t2": {
+  "actual": "move:focusblast",
+  "n_opp_actions": 5,
+  "role": "predict",
+  "source": "battle-gen9randombattle-817#t2",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-817-t26": {
+  "actual": "move:earthpower",
+  "n_opp_actions": 5,
+  "role": "predict",
+  "source": "battle-gen9randombattle-817#t26",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-861-t14": {
+  "actual": "move:swordsdance",
+  "n_opp_actions": 5,
+  "role": "predict",
+  "source": "battle-gen9randombattle-861#t14",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-861-t5": {
+  "actual": "move:liquidation",
+  "n_opp_actions": 5,
+  "role": "predict",
+  "source": "battle-gen9randombattle-861#t5",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-861-t9": {
+  "actual": "move:earthquake",
+  "n_opp_actions": 5,
+  "role": "predict",
+  "source": "battle-gen9randombattle-861#t9",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-945-t1": {
+  "actual": "move:earthpower",
+  "n_opp_actions": 4,
+  "role": "predict",
+  "source": "battle-gen9randombattle-945#t1",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-945-t15": {
+  "actual": "move:surf",
+  "n_opp_actions": 7,
+  "role": "predict",
+  "source": "battle-gen9randombattle-945#t15",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-945-t25": {
+  "actual": "move:dragontail",
+  "n_opp_actions": 5,
+  "role": "predict",
+  "source": "battle-gen9randombattle-945#t25",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-994-t11": {
+  "actual": "switch:hitmontop",
+  "n_opp_actions": 7,
+  "role": "predict",
+  "source": "battle-gen9randombattle-994#t11",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-994-t17": {
+  "actual": "move:focusblast",
+  "n_opp_actions": 6,
+  "role": "predict",
+  "source": "battle-gen9randombattle-994#t17",
+  "tag": "replays"
+ },
+ "rpred-battle-gen9randombattle-994-t2": {
+  "actual": "move:bravebird",
+  "n_opp_actions": 5,
+  "role": "predict",
+  "source": "battle-gen9randombattle-994#t2",
+  "tag": "replays"
+ },
+ "tera-pred-battle-gen9randombattle-1001-t25": {
+  "actual": "move:psyshock",
+  "actual_tera": true,
+  "n_opp_actions": 8,
+  "role": "predict-tera",
+  "source": "battle-gen9randombattle-1001#t25",
+  "tag": "tera"
+ },
+ "tera-pred-battle-gen9randombattle-1001-t4": {
+  "actual": "move:tachyoncutter",
+  "actual_tera": false,
+  "n_opp_actions": 6,
+  "role": "predict-tera",
+  "source": "battle-gen9randombattle-1001#t4",
+  "tag": "tera"
+ },
+ "tera-pred-battle-gen9randombattle-1052-t1": {
+  "actual": "move:dracometeor",
+  "actual_tera": false,
+  "n_opp_actions": 4,
+  "role": "predict-tera",
+  "source": "battle-gen9randombattle-1052#t1",
+  "tag": "tera"
+ },
+ "tera-pred-battle-gen9randombattle-644-t1": {
+  "actual": "move:stoneedge",
+  "actual_tera": false,
+  "n_opp_actions": 4,
+  "role": "predict-tera",
+  "source": "battle-gen9randombattle-644#t1",
+  "tag": "tera"
+ },
+ "tera-pred-battle-gen9randombattle-644-t16": {
+  "actual": "move:swordsdance",
+  "actual_tera": true,
+  "n_opp_actions": 5,
+  "role": "predict-tera",
+  "source": "battle-gen9randombattle-644#t16",
+  "tag": "tera"
+ },
+ "tera-pred-battle-gen9randombattle-652-t1": {
+  "actual": "move:dragondance",
+  "actual_tera": false,
+  "n_opp_actions": 4,
+  "role": "predict-tera",
+  "source": "battle-gen9randombattle-652#t1",
+  "tag": "tera"
+ },
+ "tera-pred-battle-gen9randombattle-652-t4": {
+  "actual": "move:poltergeist",
+  "actual_tera": true,
+  "n_opp_actions": 4,
+  "role": "predict-tera",
+  "source": "battle-gen9randombattle-652#t4",
+  "tag": "tera"
+ },
+ "tera-pred-battle-gen9randombattle-659-t2": {
+  "actual": "move:doubleedge",
+  "actual_tera": true,
+  "n_opp_actions": 5,
+  "role": "predict-tera",
+  "source": "battle-gen9randombattle-659#t2",
+  "tag": "tera"
+ },
+ "tera-pred-battle-gen9randombattle-664-t2": {
+  "actual": "move:supercellslam",
+  "actual_tera": false,
+  "n_opp_actions": 5,
+  "role": "predict-tera",
+  "source": "battle-gen9randombattle-664#t2",
+  "tag": "tera"
+ },
+ "tera-pred-battle-gen9randombattle-664-t4": {
+  "actual": "move:psychic",
+  "actual_tera": true,
+  "n_opp_actions": 6,
+  "role": "predict-tera",
+  "source": "battle-gen9randombattle-664#t4",
+  "tag": "tera"
+ },
+ "tera-pred-battle-gen9randombattle-668-t1": {
+  "actual": "move:shadowball",
+  "actual_tera": false,
+  "n_opp_actions": 4,
+  "role": "predict-tera",
+  "source": "battle-gen9randombattle-668#t1",
+  "tag": "tera"
+ },
+ "tera-pred-battle-gen9randombattle-668-t3": {
+  "actual": "move:wavecrash",
+  "actual_tera": true,
+  "n_opp_actions": 4,
+  "role": "predict-tera",
+  "source": "battle-gen9randombattle-668#t3",
+  "tag": "tera"
+ },
+ "tera-pred-battle-gen9randombattle-705-t2": {
+  "actual": "move:icebeam",
+  "actual_tera": false,
+  "n_opp_actions": 4,
+  "role": "predict-tera",
+  "source": "battle-gen9randombattle-705#t2",
+  "tag": "tera"
+ },
+ "tera-pred-battle-gen9randombattle-817-t2": {
+  "actual": "move:focusblast",
+  "actual_tera": false,
+  "n_opp_actions": 5,
+  "role": "predict-tera",
+  "source": "battle-gen9randombattle-817#t2",
+  "tag": "tera"
+ },
+ "tera-pred-battle-gen9randombattle-861-t5": {
+  "actual": "move:liquidation",
+  "actual_tera": true,
+  "n_opp_actions": 5,
+  "role": "predict-tera",
+  "source": "battle-gen9randombattle-861#t5",
+  "tag": "tera"
+ },
+ "tera-pred-battle-gen9randombattle-945-t1": {
+  "actual": "move:earthpower",
+  "actual_tera": false,
+  "n_opp_actions": 4,
+  "role": "predict-tera",
+  "source": "battle-gen9randombattle-945#t1",
+  "tag": "tera"
+ },
+ "tera-pred-battle-gen9randombattle-994-t13": {
+  "actual": "move:focusblast",
+  "actual_tera": true,
+  "n_opp_actions": 6,
+  "role": "predict-tera",
+  "source": "battle-gen9randombattle-994#t13",
+  "tag": "tera"
+ },
+ "tera-pred-battle-gen9randombattle-994-t2": {
+  "actual": "move:bravebird",
+  "actual_tera": false,
+  "n_opp_actions": 5,
+  "role": "predict-tera",
+  "source": "battle-gen9randombattle-994#t2",
+  "tag": "tera"
+ }
+}
