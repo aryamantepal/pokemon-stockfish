@@ -6,6 +6,8 @@ The 2.1M-parameter policy trained three ways that use the battle outcome (advant
 
 Offline RL did not help. All three variants play worse than plain BC on the same data, by 5 to 7 points.
 
+**Correction, 2026-12-09:** the same plain-BC checkpoint, played again on the same 500 seeds, won 151 (30.2%), 4.0 points below this run's 171 (`results/tinypolicy-bc-more-data-2026-12-09/`). Runs of 500 battles vary by about that much, so 34.2% was probably a good draw. Only `filter`'s gap (−7.4, p = 0.006) is clearly beyond noise. `awbc` and `return` are within noise of plain BC.
+
 | challenger vs Mewtwo (500 battles, seed 173000) | wins | 95% Wilson | minus plain BC (paired) | McNemar p |
 |---|---|---|---|---|
 | Plain BC, 15,000 battles | 171 (34.2%) | 30.2% to 38.5% | | |
