@@ -16,11 +16,20 @@ from typing import Dict, List
 
 HERE = Path(__file__).resolve().parent
 FIXTURES = HERE / "fixtures"
-TAGS = ("propose", "predict", "evaluate", "legality", "known-failures")
+TAGS = ("propose", "predict", "evaluate", "legality", "known-failures", "replays", "tera")
+REPLAY_POSITIONS = FIXTURES / "replay_fixtures.pkl"
+REPLAY_TRUTH = FIXTURES / "replay_truth.json"
 
 
 def load_truth() -> Dict[str, dict]:
-    return json.loads((FIXTURES / "ground_truth.json").read_text())
+    """The recorded-battle cases, the replay cases (``replays_to_fixtures.py``) and the hand-built Tera cases."""
+    import eval_tera_cases
+
+    truth = json.loads((FIXTURES / "ground_truth.json").read_text())
+    if REPLAY_TRUTH.exists():
+        truth.update(json.loads(REPLAY_TRUTH.read_text()))
+    truth.update({c["id"]: c["truth"] for c in eval_tera_cases.cases()})
+    return truth
 
 
 TRUTH = load_truth()
@@ -38,6 +47,12 @@ class Fixtures:
     def __init__(self) -> None:
         with open(FIXTURES / "fixtures.pkl", "rb") as f:
             self._positions: Dict[str, dict] = pickle.load(f)
+        if REPLAY_POSITIONS.exists():
+            with open(REPLAY_POSITIONS, "rb") as f:
+                self._positions.update(pickle.load(f))
+        import eval_tera_cases
+
+        self._positions.update({c["id"]: {"state": c["state"], "opp_state": c["opp_state"]} for c in eval_tera_cases.cases()})
 
     def position(self, position_id: str) -> SimpleNamespace:
         p = self._positions[position_id]
@@ -64,4 +79,6 @@ def estimate_calls(repeats: int = 2) -> Dict[str, int]:
             out[tag] += 1 if t.get("forced_switch") else 3  # propose; a position with a move to make adds predict and evaluate
         elif tag == "known-failures":
             out[tag] += 1 if t["role"] == "propose" else 2
+        elif tag in ("replays", "tera"):
+            out[tag] += 1  # one propose or predict call per case
     return out

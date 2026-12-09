@@ -91,3 +91,27 @@ def chance_recall_set(n_actions: int, n_good: int, k: int) -> float:
     for i in range(k):
         miss *= (n_actions - n_good - i) / (n_actions - i)
     return 1.0 - miss
+
+
+def assert_first_is_not(candidates: Sequence[Action], played: str) -> None:
+    """The first candidate is not the action a losing bot played (an unreviewed loss turn)."""
+    keys = collapse_keys(candidates)
+    assert keys, "no candidates"
+    assert keys[0] != played, f"first candidate is {keys[0]}, the action played in the lost game"
+
+
+def assert_first_with_tera(candidates: Sequence[Action], right: Iterable[str], tera: bool) -> None:
+    """The first candidate is one of ``right`` and does (``tera`` True) or does not (False) Terastallize."""
+    assert candidates, "no candidates"
+    first = candidates[0]
+    key = action_key(first)
+    assert key in set(right), f"first candidate is {key}, the agreed answer is one of {sorted(right)}"
+    assert first.terastallize == tera, f"first candidate {key} {'terastallizes' if first.terastallize else 'does not terastallize'}, " \
+                                       f"the agreed answer {'does' if tera else 'does not'}"
+
+
+def assert_predicted_with_tera(replies: Sequence[Action], actual: str, tera: bool) -> None:
+    """Some reply is this move with (``tera`` True) or without (False) Terastallization."""
+    found = {(action_key(a), a.terastallize) for a in replies}
+    shown = sorted(k + (" tera" if t else "") for k, t in found)
+    assert (actual, tera) in found, f"the opponent played {actual}{' with Tera' if tera else ''}, not among the replies {shown}"

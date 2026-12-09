@@ -37,7 +37,9 @@ from eval_report import render_markdown, summarize, write_outputs  # noqa: E402
 MARKERS = {"eval": "decision-level eval; skipped without --run-evals", "propose": "tag: the best action is among the candidates",
            "predict": "tag: the opponent's actual move is among the predicted replies",
            "evaluate": "tag: the score orders positions right and repeats", "legality": "tag: output parses and is legal",
-           "known_failures": "tag: hand-picked positions with an agreed answer"}
+           "known_failures": "tag: hand-picked positions with an agreed answer",
+           "replays": "tag: positions rebuilt from battle replays (loss turns, the opponent's actual move)",
+           "tera": "tag: Terastallization cases, hand-built and from replays"}
 
 
 def pytest_addoption(parser):
