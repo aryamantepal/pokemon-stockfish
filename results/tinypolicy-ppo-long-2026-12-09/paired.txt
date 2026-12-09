@@ -1,0 +1,4 @@
+500 paired battles
+A results/tinypolicy-ppo-long-2026-12-09/ppo-long-vs-mewtwo.jsonl: 145/500 (29.0%, 95% 25.2% to 33.1%)
+B results/tinypolicy-bc-more-data-2026-12-09/best-vs-mewtwo.jsonl: 151/500 (30.2%, 95% 26.3% to 34.4%)
+A minus B: -1.2 points, 95% -6.3 to +3.9; A won and B lost 81, the reverse 87, McNemar p = 0.7
