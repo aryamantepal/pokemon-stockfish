@@ -8,11 +8,12 @@ split as the data grows.
 
 from __future__ import annotations
 
+import json
 import zlib
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
+from typing import Any, Dict, Iterable, Iterator, List, Mapping, Optional, Sequence, Set, Tuple, Union
 
 import numpy as np
 import numpy.typing as npt
@@ -120,10 +121,45 @@ def examples_from_rows(rows: Iterable[Mapping[str, Any]], encoder: Encoder, agen
     return examples, dict(counts)
 
 
+def fallback_sides(results: Union[str, Path]) -> Set[Tuple[str, str]]:
+    """(battle_id, side) pairs where that side's agent fell back to a cheaper engine, from the ``--results-jsonl`` of
+    the run (``challenger_fallbacks`` or ``benchmark_fallbacks`` above zero). Mewtwo does this on a crowded machine."""
+    out: Set[Tuple[str, str]] = set()
+    with open(results, encoding="utf-8") as f:
+        for line in f:
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            for side in ("challenger", "benchmark"):
+                if (r.get(f"{side}_fallbacks") or 0) > 0:
+                    out.add((str(r["battle_id"]), side))
+    return out
+
+
 def load_examples(paths: Iterable[Union[str, Path]], encoder: Encoder, agents: Optional[Sequence[str]] = None,
-                  limit: Optional[int] = None) -> Tuple[Examples, Dict[str, int]]:
-    """``examples_from_rows`` over the decision files or directories in ``paths``."""
-    return examples_from_rows(read_decisions(paths), encoder, agents, limit)
+                  limit: Optional[int] = None,
+                  drop_fallbacks: Optional[Mapping[Union[str, Path], Union[str, Path]]] = None,
+                  ) -> Tuple[Examples, Dict[str, int]]:
+    """``examples_from_rows`` over the decision files or directories in ``paths``. ``drop_fallbacks`` maps a path in
+    ``paths`` to the results file of the run that wrote it; the decisions of a side in a battle that fell back
+    (see ``fallback_sides``) are left out, and counted as ``fallback``."""
+    drop = {Path(k).resolve(): fallback_sides(v) for k, v in (drop_fallbacks or {}).items()}
+    if not drop:
+        return examples_from_rows(read_decisions(paths), encoder, agents, limit)
+    dropped = [0]
+
+    def rows() -> Iterator[Dict[str, Any]]:
+        for path in paths:
+            bad = drop.get(Path(path).resolve())
+            for row in read_decisions([path]):
+                if bad and (str(row.get("battle_id")), str(row.get("side"))) in bad:
+                    dropped[0] += 1
+                    continue
+                yield row
+
+    examples, counts = examples_from_rows(rows(), encoder, agents, limit)
+    counts["fallback"] = dropped[0]
+    return examples, counts
 
 
 def split_by_battle(battles: Sequence[str], val_frac: float, seed: int = 0) -> Tuple[IntArray, IntArray]:

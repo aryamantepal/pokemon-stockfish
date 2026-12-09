@@ -1,0 +1,14 @@
+Read 1109839 encoded examples from data/decisions/more-A.npz
+22652 battles: 996437 training and 113402 held-out decisions
+Model: 2,107,140 parameters, 8.4 MB; input 1282 floats; device mps
+epoch   1  loss 1.533  train top-1 58.9%  held-out top-1 58.4% (choices 57.3%, random 17.8%)  value acc 71.8%  259s
+epoch   2  loss 1.332  train top-1 61.8%  held-out top-1 61.3% (choices 60.3%, random 17.8%)  value acc 71.9%  259s
+epoch   3  loss 1.280  train top-1 62.9%  held-out top-1 62.2% (choices 61.2%, random 17.8%)  value acc 72.3%  260s
+epoch   4  loss 1.251  train top-1 63.9%  held-out top-1 63.2% (choices 62.3%, random 17.8%)  value acc 71.8%  263s
+epoch   5  loss 1.226  train top-1 64.7%  held-out top-1 63.8% (choices 62.9%, random 17.8%)  value acc 72.1%  269s
+epoch   6  loss 1.205  train top-1 65.3%  held-out top-1 64.4% (choices 63.5%, random 17.8%)  value acc 72.4%  268s
+epoch   7  loss 1.185  train top-1 66.1%  held-out top-1 65.1% (choices 64.2%, random 17.8%)  value acc 72.1%  280s
+epoch   8  loss 1.167  train top-1 66.5%  held-out top-1 65.6% (choices 64.7%, random 17.8%)  value acc 72.1%  266s
+epoch   9  loss 1.152  train top-1 67.0%  held-out top-1 65.9% (choices 65.0%, random 17.8%)  value acc 72.0%  263s
+epoch  10  loss 1.143  train top-1 67.2%  held-out top-1 65.9% (choices 65.0%, random 17.8%)  value acc 71.9%  268s
+Best held-out top-1 65.9%; checkpoints in checkpoints/tinypolicy-more-A/ (best.pt, last.pt)

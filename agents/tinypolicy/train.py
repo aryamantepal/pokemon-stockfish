@@ -157,6 +157,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p.add_argument("--data", nargs="+", required=True, help="Decision shards or directories (arena.run --log-decisions).")
     p.add_argument("--out", default="checkpoints/tinypolicy", help="Checkpoint directory. Default: checkpoints/tinypolicy.")
     p.add_argument("--agents", nargs="*", default=None, help="Learn only from these agents' decisions (names as logged).")
+    p.add_argument("--drop-fallbacks", nargs="*", default=[], metavar="DATA=RESULTS",
+                   help="Leave out the decisions of a side in battles where it fell back to a cheaper engine: pairs of a "
+                        "--data path and the --results-jsonl of the run that wrote it.")
     p.add_argument("--cache", default=None, help="An .npz of encoded examples: read if it exists, else written after encoding.")
     p.add_argument("--limit", type=int, default=None, help="Use at most this many examples (a quick check).")
     p.add_argument("--vocab", default=str(VOCAB_PATH), help="Token tables. Default: agents/tinypolicy/vocab.json.")
@@ -197,7 +200,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         counts = {"examples": len(ex), "from cache": 1}
         print(f"Read {len(ex)} encoded examples from {args.cache}")
     else:
-        ex, counts = load_examples(args.data, Encoder(vocabs), args.agents, args.limit)
+        ex, counts = load_examples(args.data, Encoder(vocabs), args.agents, args.limit,
+                                  dict(a.split("=", 1) for a in args.drop_fallbacks))
         print(f"Encoded {len(ex)} examples in {time.perf_counter() - started:.0f}s: {counts}")
         if args.cache:
             ex.save(args.cache)

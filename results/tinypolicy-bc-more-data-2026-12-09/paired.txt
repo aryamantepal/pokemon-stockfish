@@ -1,0 +1,20 @@
+== A vs best
+500 paired battles
+A results/tinypolicy-bc-more-data-2026-12-09/A-vs-mewtwo.jsonl: 149/500 (29.8%, 95% 26.0% to 34.0%)
+B results/tinypolicy-bc-more-data-2026-12-09/best-vs-mewtwo.jsonl: 151/500 (30.2%, 95% 26.3% to 34.4%)
+A minus B: -0.4 points, 95% -5.4 to +4.6; A won and B lost 79, the reverse 81, McNemar p = 0.937
+== B vs best
+500 paired battles
+A results/tinypolicy-bc-more-data-2026-12-09/B-vs-mewtwo.jsonl: 155/500 (31.0%, 95% 27.1% to 35.2%)
+B results/tinypolicy-bc-more-data-2026-12-09/best-vs-mewtwo.jsonl: 151/500 (30.2%, 95% 26.3% to 34.4%)
+A minus B: +0.8 points, 95% -4.3 to +5.9; A won and B lost 85, the reverse 81, McNemar p = 0.816
+== B vs A
+500 paired battles
+A results/tinypolicy-bc-more-data-2026-12-09/B-vs-mewtwo.jsonl: 155/500 (31.0%, 95% 27.1% to 35.2%)
+B results/tinypolicy-bc-more-data-2026-12-09/A-vs-mewtwo.jsonl: 149/500 (29.8%, 95% 26.0% to 34.0%)
+A minus B: +1.2 points, 95% -4.1 to +6.5; A won and B lost 95, the reverse 89, McNemar p = 0.713
+== best rerun vs 12-08 run of same checkpoint
+500 paired battles
+A results/tinypolicy-bc-more-data-2026-12-09/best-vs-mewtwo.jsonl: 151/500 (30.2%, 95% 26.3% to 34.4%)
+B results/tinypolicy-offline-rl-2026-12-08/bc-vs-mewtwo.jsonl: 171/500 (34.2%, 95% 30.2% to 38.5%)
+A minus B: -4.0 points, 95% -8.9 to +0.9; A won and B lost 67, the reverse 87, McNemar p = 0.125
