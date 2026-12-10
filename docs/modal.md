@@ -63,6 +63,11 @@ Rates from `modal billing rates` on 2026-12-10: T4 $0.54 an hour, L4 $0.74, CPU 
 
 Measured runs (actual cost from `modal billing report`):
 
-RUNS_TABLE
+| Run (2026-12-10) | Data | GPU | Function wall time | Actual cost |
+|---|---|---|---|---|
+| 1, empty volume | synthetic batch, 1,024 positions | T4 | 3.9 s | $0.0099: T4 $0.0030, CPU $0.0061, memory $0.0003, egress $0.0006. This run also built the image (about 70 s). |
+| 2, one uploaded shard | 1,024 positions from 18 battles | T4 | 5.0 s | $0.0019: T4 $0.0015, CPU $0.0003, memory $0.0001 |
+
+Both runs were covered by the starter credits. A run with the image already built costs about $0.002.
 
 Check the spend with `modal billing summary` (this month) or `modal billing report --for today -r h --show-resources`.
