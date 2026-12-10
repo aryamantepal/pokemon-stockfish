@@ -1,0 +1,104 @@
+🚀 Initializing arena: Challenger 'v2-pokechamp-cpu' vs Benchmark 'v1-search'
+🎮 Format: gen9randombattle | Engine: local | Matches: 81
+Workers: 1
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 6.06 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 6.06 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 6.06 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 6.06 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 6.06 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 6.06 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 63 pairs at 6.06 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 4.74 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 4.74 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 56 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 56 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 49 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 56 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 10.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.06 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 7.06 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 7.06 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.22 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 5.49 ms each
+
+=======================================================
+🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD
+=======================================================
+╒═════════════════════════════════════╤══════════════════════════════════════════════════════════════════╕
+│ Challenger                          │ ArceusCPU                                                        │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Benchmark                           │ SearchBot-v1                                                     │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Matches Played                      │ 81                                                               │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Challenger Wins                     │ 48                                                               │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Benchmark Wins                      │ 33                                                               │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Draws                               │ 0                                                                │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Challenger Win Rate                 │ 59.3%                                                            │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Avg Turns per Match                 │ 26.9                                                             │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Avg Decision Latency                │ 293.73 ms                                                        │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Timeout Violations                  │ 0                                                                │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Forfeits                            │ 0                                                                │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Illegal Actions / Agent Errors      │ 0 / 0                                                            │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Fast-sim fallbacks, challenger      │ 0                                                                │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Fast-sim fallbacks, benchmark       │ no_known_opponent 1, too_slow 52                                 │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ LLM fallback battles                │ n/a                                                              │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Agent exceptions (battles)          │ 0 (0)                                                            │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Unplayed battles (no decision made) │ 0                                                                │
+├─────────────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ Clean Win Rate                      │ 59.3% (48/81 battles, no fallback, exception or unplayed battle) │
+╘═════════════════════════════════════╧══════════════════════════════════════════════════════════════════╛
+=======================================================
+Tera: 81/81 battles, median turn 2, turns 1-2: 41 (50.6%)
+Tera turns: 1:28, 2:13, 3:8, 4:7, 5:8, 6:3, 7:1, 8:2, 9:2, 10:2, 11:2, 13:1, 15:1, 17:1, 23:2
+Switching: 371 voluntary switches (4.58 per battle); stayed in and KO'd before moving: 145 (1.79 per battle, 6.67 per 100 turns, 2175 turns)
+Failed repeats: 12 (0.15 per battle, 1627 moves): first-turn moves 0, Protect 12, Curse with nothing to raise 0
+
+Per-battle results written to results/fallback-audit-2026-12-10/arceuscpu-vs-mewtwo-part2.jsonl

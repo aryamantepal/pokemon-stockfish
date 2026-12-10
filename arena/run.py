@@ -51,6 +51,14 @@ def main() -> None:
         help="Number of matches to execute. Default: 10.",
     )
     parser.add_argument(
+        "--first-battle",
+        type=int,
+        default=1,
+        help="With --engine local, the number of the first battle to play (1 by default): with the same --seed, "
+             "battles keep the numbers, sides and seeds they have in a run from 1, so an interrupted run can be "
+             "finished in a fresh process.",
+    )
+    parser.add_argument(
         "--format",
         type=str,
         default="gen9randombattle",
@@ -162,6 +170,10 @@ def main() -> None:
         parser.error("--workers is only supported with --engine local")
     if args.workers is not None and args.workers < 1:
         parser.error("--workers must be at least 1")
+    if args.first_battle != 1 and args.engine != "local":
+        parser.error("--first-battle is only supported with --engine local")
+    if args.first_battle < 1:
+        parser.error("--first-battle must be at least 1")
     if args.log_decisions and args.engine != "local":
         parser.error("--log-decisions is only supported with --engine local")
     if args.engine == "fast-sim" and is_fixed_team_format(args.format):
@@ -212,6 +224,7 @@ def main() -> None:
                 decision_log=args.log_decisions,
                 log_sides=("challenger", "benchmark") if args.log_sides == "both" else (args.log_sides,),
                 strict_fallbacks=args.no_fallback,
+                first_battle=args.first_battle,
             )
         elif args.engine == "showdown":
             from arena.runner import load_team, run_showdown_tournament

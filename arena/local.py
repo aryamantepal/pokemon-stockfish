@@ -423,6 +423,7 @@ def run_local_tournament(
     decision_log: Optional[str] = None,
     log_sides: Sequence[str] = ("challenger",),
     strict_fallbacks: bool = False,
+    first_battle: int = 1,
 ) -> ArenaStatistics:
     """Plays ``matches`` battles between two agents (a keyword or path, as ``load_agent_from_path`` takes)
     on ``workers`` processes and returns the same statistics ``run_showdown_tournament`` does.
@@ -432,7 +433,9 @@ def run_local_tournament(
     ``stalled_battles`` and left out, as the server path does; the series goes on. Fixed-team formats need a team for each side (Showdown export text).
     ``decision_log`` is a directory for the decision log of ``log_sides`` (``arena/decision_log.py``); None, the
     default, logs nothing. With ``strict_fallbacks``, a lookahead agent's fall back to the fast sim raises
-    ``LookaheadFallbackError`` in the worker and stops the run."""
+    ``LookaheadFallbackError`` in the worker and stops the run. ``first_battle`` numbers the first battle (1 by
+    default); a battle's number fixes its sides and, with ``seed``, its seeds, so a run from ``first_battle`` N plays
+    the same battles as numbers N onwards of a run from 1."""
     if is_fixed_team_format(battle_format) and not (challenger_team and benchmark_team):
         raise ValueError(f"{battle_format} needs a team for both sides (Showdown export format)")
     if not available():
@@ -458,7 +461,7 @@ def run_local_tournament(
         initializer=_init_worker, initargs=(config,),
     )
     try:
-        futures = [executor.submit(_play_index, i) for i in range(matches)]
+        futures = [executor.submit(_play_index, i) for i in range(first_battle - 1, first_battle - 1 + matches)]
         for future in as_completed(futures):
             result = future.result()
             if result is None or result.stalled:

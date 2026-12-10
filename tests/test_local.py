@@ -189,6 +189,19 @@ def test_jsonl_from_a_tournament(tmp_path):
 
 
 @needs_showdown
+def test_a_run_from_a_later_battle_replays_the_same_battles(tmp_path):
+    """--first-battle: battle 3 of a run from 3 is battle 3 of a run from 1 (deterministic agents, same seed)."""
+    full, tail = tmp_path / "full.jsonl", tmp_path / "tail.jsonl"
+    run_local_tournament("max-power", "max-power", matches=4, workers=1, seed=5, results_jsonl=str(full))
+    run_local_tournament("max-power", "max-power", matches=2, workers=1, seed=5, results_jsonl=str(tail), first_battle=3)
+    rows = {r["battle_id"]: r for r in map(json.loads, full.read_text().splitlines())}
+    later = [json.loads(l) for l in tail.read_text().splitlines()]
+    assert sorted(r["battle_id"] for r in later) == ["battle-gen9randombattle-3", "battle-gen9randombattle-4"]
+    for r in later:
+        assert (r["outcome"], r["turns"]) == (rows[r["battle_id"]]["outcome"], rows[r["battle_id"]]["turns"])
+
+
+@needs_showdown
 def test_missed_deadlines_play_random_moves_then_forfeit(host, pool):
     """The clock policy of TimedAgentWrapper: each miss is a random move, the third in a row forfeits."""
     ta, tb, result = play(host, pool, Sleeper("Slow"), RandomBot("Fast"), timeout=0.05, seed=9)
