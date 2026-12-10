@@ -41,9 +41,9 @@ from typing import Any, Dict, Optional, Tuple
 from agents.pokechamp.search import (Budget, Engine, SearchTimeout, depth_settings, heuristic_roles, minimax,
                                      replies_setting, search_settings)
 from agents.v0_heuristic.agent import HeuristicBot
-from agents.v1_search.agent import default_engine
+from agents.v1_search.agent import default_engine, is_default_fast_sim
 from pkmn_engine.action import Action
-from pkmn_engine.agent import BaseAgent
+from pkmn_engine.agent import BaseAgent, LookaheadFallbackError
 from pkmn_engine.deterministic import DeterministicEngine
 from pkmn_engine.speed_evidence import SpeedTracker
 from pkmn_engine.state import BattleState
@@ -62,6 +62,7 @@ class PokeChampNoLLM(BaseAgent):
         self._engine = None
         self._search_thread: Optional[threading.Thread] = None  # the last decision's search, which may outlive it
         self.fallback = DeterministicEngine(seed=42)
+        self._pending_strict: Optional[LookaheadFallbackError] = None  # a strict fallback raised on the search thread
         self.sweep_value = None  # None: SearchBot's default (agents.v1_search.agent.SWEEP_VALUE)
         self.speed_tracker = SpeedTracker()
         self.monotone_eval = True  # False: SearchBot's evaluation from before the monotone fix, for A/B runs
@@ -85,6 +86,7 @@ class PokeChampNoLLM(BaseAgent):
 
     def choose_action(self, state: BattleState) -> Action:
         started = time.monotonic()
+        self._raise_pending_strict()
         if self.speed_beliefs:
             self.speed_tracker.update(state)  # attaches the move orders seen so far to the opponent's Pokémon
         legal = state.get_legal_actions()
@@ -132,6 +134,8 @@ class PokeChampNoLLM(BaseAgent):
                 box["action"] = self._search_or_fall_back(state, engine, budget)
             except SearchTimeout:
                 pass  # the decision was answered without it
+            except LookaheadFallbackError as e:
+                self._pending_strict = e  # --no-fallback: not a search failure, it stops the run
             except Exception as e:
                 box["error"] = e
             finally:
@@ -141,6 +145,7 @@ class PokeChampNoLLM(BaseAgent):
         self._search_thread.start()
         self._wait(done, budget.deadline)
         budget.cancelled = True
+        self._raise_pending_strict()
         action = box.get("action")
         if action is not None:
             return action, "depth1" if budget.depth2_completed is False else f"depth{self.depth}"
@@ -153,11 +158,18 @@ class PokeChampNoLLM(BaseAgent):
             return best, "depth1" if played >= max(1, self.samples) else "depth1-partial"
         return heuristic, "heuristic"
 
+    def _raise_pending_strict(self) -> None:
+        error, self._pending_strict = self._pending_strict, None
+        if error is not None:
+            raise error
+
     def _wait(self, done: threading.Event, deadline: float) -> None:
         """Returns once the search is done or ``deadline`` (``time.monotonic``) has passed."""
         done.wait(max(0.0, deadline - time.monotonic()))
 
     def _search_or_fall_back(self, state: BattleState, engine: Engine, budget: Optional[Budget]) -> Action:
+        if engine is not self.fallback and is_default_fast_sim(engine):
+            self._record_fallback("no_showdown", "Showdown is not installed")
         try:
             return self._search(state, engine, budget)
         except RuntimeError as e:
@@ -165,7 +177,7 @@ class PokeChampNoLLM(BaseAgent):
             # (p1-Cinderace). Decide on the fast sim instead, as SearchBot does.
             if engine is self.fallback or (budget is not None and budget.cancelled):
                 raise
-            logger.warning("%s: lookahead engine failed, using the fast sim: %s", self.name, (str(e).splitlines() or [""])[0])
+            self._record_fallback("engine_failed", (str(e).splitlines() or [""])[0])
             return self._search(state, self.fallback, budget)
 
     def _search(self, state: BattleState, engine: Engine, budget: Optional[Budget]) -> Action:

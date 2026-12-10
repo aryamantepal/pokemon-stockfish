@@ -8,7 +8,7 @@ import pytest
 
 from agents.random.agent import RandomBot
 from arena.local import BattleHost, HostError, Seat, play_battle, run_local_tournament
-from arena.runner import TimedAgentWrapper, battle_record, new_battle_clock
+from arena.runner import FALLBACK_FIELDS, TimedAgentWrapper, battle_record, new_battle_clock
 from pkmn_engine.agent import BaseAgent
 from pkmn_engine.showdown_sim import available
 
@@ -167,7 +167,8 @@ def test_the_record_has_the_server_paths_fields(host, pool):
     ta, tb, result = play(host, pool, RandomBot("A"), RandomBot("B"), seed=5)
     reference = battle_record("battle-x", "gen9randombattle", ta, "B", "win", 1, new_battle_clock())
     assert set(reference) <= set(result.record)
-    assert set(result.record) - set(reference) == set()  # no extras without a fallback counter
+    assert set(result.record) - set(reference) == set(FALLBACK_FIELDS)  # the fallback fields are all it adds
+    assert result.record["challenger_fallbacks"] == result.record["benchmark_fallbacks"] == 0
     r = result.record
     assert r["format"] == "gen9randombattle" and r["challenger"] == "A" and r["benchmark"] == "B"
     assert isinstance(r["turns"], int) and r["turns"] > 0 and r["unplayed"] is False
@@ -261,6 +262,6 @@ def test_a_battle_that_fails_in_the_runner_is_dropped_and_the_host_restarted(mon
                   battle_timeout_seconds=60.0)
     with ThreadPoolExecutor(max_workers=2) as threads:
         monkeypatch.setattr(local, "_worker", dict(config=config, challenger=challenger, benchmark=benchmark, host=host,
-                                                   pool=threads, counter=local.FallbackCounter()))
+                                                   pool=threads))
         assert local._play_index(0) is None
     assert host.restarts == 1

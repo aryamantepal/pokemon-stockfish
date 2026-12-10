@@ -103,6 +103,11 @@ def default_engine():
     return ShowdownSimEngine(seed=42) if showdown_available() else DeterministicEngine(seed=42)
 
 
+def is_default_fast_sim(engine: object) -> bool:
+    """True when ``engine`` is the fast sim that ``default_engine`` hands out because Showdown is not installed."""
+    return isinstance(engine, DeterministicEngine) and not showdown_available()
+
+
 class SearchBot(BaseAgent):
     """Tier 1 reference bot: one turn of sampled lookahead over its actions and the opponent's replies.
 
@@ -439,16 +444,24 @@ class SearchBot(BaseAgent):
             return legal[0]
         engine = self.engine
         known = state.opponent_revealed_team or [state.opponent_active]
-        if not getattr(engine, "alive", True) or all(p.is_fainted for p in known):
-            # A dead engine process, or no opponent Pokémon the sim could play (its next one is unrevealed)
+        on_fast_sim = self._owns_engine and is_default_fast_sim(engine)  # Showdown is not installed
+        if on_fast_sim:
+            self._record_fallback("no_showdown", "Showdown is not installed")
+        reason, detail = None, ""
+        if not getattr(engine, "alive", True):
+            reason, detail = "engine_dead", "the lookahead process is not running"
+        elif all(p.is_fainted for p in known):
+            reason, detail = "no_known_opponent", "no opponent Pokémon the sim could play (its next one is unrevealed)"
+        if reason is not None:
+            if not on_fast_sim:  # already counted as no_showdown: it was on the fast sim anyway
+                self._record_fallback(reason, detail)
             engine = self.fallback
         try:
             action = self._choose(engine, state, legal, deadline)
         except RuntimeError as e:  # the engine failed or is too slow here: decide on the fast sim
             if engine is self.fallback:
                 raise
-            reason = "too slow" if isinstance(e, _OutOfTime) else "failed"
-            logger.warning("%s: lookahead engine %s, using the fast sim: %s", self.name, reason, (str(e).splitlines() or [""])[0])
+            self._record_fallback("too_slow" if isinstance(e, _OutOfTime) else "engine_failed", (str(e).splitlines() or [""])[0])
             action = self._choose(self.fallback, state, legal, max(deadline, time.perf_counter() + 0.05))
         if action.terastallize:
             species = state.active_pokemon.species if state.active_pokemon else "?"

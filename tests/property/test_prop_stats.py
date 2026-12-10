@@ -136,7 +136,9 @@ def test_bt_with_no_games_is_all_1000_and_an_undefeated_agent_stays_finite():
 @settings(max_examples=25)
 def test_report_never_raises_and_lists_every_agent(ng):
     names, games = ng
-    split = [{**g, "split": "fit" if i % 3 else "held-out", "clocks": [{"forfeited": False, "timeouts": 0}] * 2}
+    split = [{**g, "split": "fit" if i % 3 else "held-out", "clocks": [{"forfeited": False, "timeouts": 0}] * 2,
+              "challenger_fallbacks": 0, "benchmark_fallbacks": 0,
+              "challenger_fallback_reasons": {}, "benchmark_fallback_reasons": {}}
              for i, g in enumerate(games)]
     text = report(names, split, {})
     assert all(f"| {n} |" in text for n in names)

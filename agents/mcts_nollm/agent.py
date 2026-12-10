@@ -18,9 +18,10 @@ import json
 import logging
 import os
 import time
+from typing import Optional
 
 from agents.mcts_nollm import search
-from agents.v1_search.agent import SearchBot, default_engine
+from agents.v1_search.agent import SearchBot, default_engine, is_default_fast_sim
 from pkmn_engine.action import Action
 from pkmn_engine.agent import BaseAgent
 from pkmn_engine.deterministic import DeterministicEngine
@@ -38,7 +39,7 @@ class MCTSNoLLM(BaseAgent):
         self.decision_log = os.environ.get("MCTS_DECISION_LOG", "").strip()
         self._engine = None
         self.fallback = DeterministicEngine(seed=42)
-        self._forced_switch = None  # SearchBot, on the same engine
+        self._forced_switch: Optional[SearchBot] = None  # on the same engine
         self._battles = 0
         self._tree = None  # the last decision's search tree, freed at the start of the next one (``_release_tree``)
 
@@ -50,9 +51,13 @@ class MCTSNoLLM(BaseAgent):
 
     @property
     def forced_switch_bot(self) -> SearchBot:
-        if self._forced_switch is None:
-            self._forced_switch = SearchBot(engine=self.engine)
-        return self._forced_switch
+        bot = self._forced_switch
+        if bot is None:
+            bot = self._forced_switch = SearchBot(engine=self.engine)
+        # Its fallbacks are this agent's: one tally, and the same strict setting
+        bot.fallbacks = self.fallbacks
+        bot.strict_fallbacks = self.strict_fallbacks
+        return bot
 
     def reset(self, battle_id: str) -> None:
         self._release_tree()
@@ -74,7 +79,10 @@ class MCTSNoLLM(BaseAgent):
         if len(legal) <= 1 or state.opponent_active is None:
             return legal[0] if legal else Action.create_move("struggle")
         engine = self.engine
-        if not getattr(engine, "alive", True):
+        if is_default_fast_sim(engine):
+            self._record_fallback("no_showdown", "Showdown is not installed")
+        elif not getattr(engine, "alive", True):
+            self._record_fallback("engine_dead", "the lookahead process is not running")
             engine = self.fallback
         if state.force_switch or state.active_pokemon is None or state.active_pokemon.is_fainted:
             return self.forced_switch_bot.choose_action(state)
@@ -93,7 +101,7 @@ class MCTSNoLLM(BaseAgent):
                 # Showdown's simulator rejects a position it can't play, such as the fast sim's made-up species. Decide on the fast sim.
                 if engine is self.fallback:
                     raise
-                logger.warning("%s: lookahead engine failed, using the fast sim: %s", self.name, (str(e).splitlines() or [""])[0])
+                self._record_fallback("engine_failed", (str(e).splitlines() or [""])[0])
                 action, tree = search.mcts(state, self.fallback, self.settings, seed=seed, started=started)
         except BaseException:
             gc.enable()

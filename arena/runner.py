@@ -10,14 +10,14 @@ import random
 import sys
 import threading
 import time
-from dataclasses import astuple, dataclass
+from dataclasses import astuple, dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from tabulate import tabulate
 
 from pkmn_engine.action import Action
-from pkmn_engine.agent import BaseAgent
+from pkmn_engine.agent import BaseAgent, LookaheadFallbackError
 from pkmn_engine.state import BattleState
 from arena.replay import write_replay
 from arena.sim import AgentForfeit, BattleSimulator, MatchResult
@@ -99,6 +99,9 @@ class ArenaStatistics:
     unplayed_battles: int = 0  # the challenger never chose an action; left out of the clean win rate
     clean_matches: Optional[int] = None
     clean_wins: int = 0
+    # Decisions each seat made on the fast sim instead of its lookahead engine, by reason (from the records)
+    challenger_fallback_reasons: Dict[str, int] = field(default_factory=dict)
+    benchmark_fallback_reasons: Dict[str, int] = field(default_factory=dict)
 
     @property
     def challenger_win_rate(self) -> float:
@@ -137,9 +140,13 @@ class TimedAgentWrapper(BaseAgent):
         max_consecutive_timeouts: int = 3,
         reset_timeout_seconds: float = 10.0,
         seed: Optional[int] = None,
+        seat: str = "agent",
     ):
         super().__init__(name=agent.name)
         self.agent = agent
+        self.seat = seat  # "challenger" or "benchmark", named in a strict-mode error
+        self._fallbacks_seen: Dict[str, int] = dict(getattr(agent, "fallbacks", None) or {})
+        self._strict_error: Optional[LookaheadFallbackError] = None
         self.timeout_seconds = timeout_seconds
         self.max_consecutive_timeouts = max_consecutive_timeouts
         self.reset_timeout_seconds = reset_timeout_seconds
@@ -159,6 +166,9 @@ class TimedAgentWrapper(BaseAgent):
         Any still-running earlier call shares this deadline: we wait for it first and
         only start fn if it finishes in time, so an agent never runs two calls at once.
         """
+        late, self._strict_error = self._strict_error, None
+        if late is not None:  # a strict error from an earlier call that had missed its deadline
+            raise late
         deadline = time.perf_counter() + timeout
         inflight = self._inflight  # read once: another battle's handler may clear it meanwhile
         if inflight is not None:
@@ -172,6 +182,8 @@ class TimedAgentWrapper(BaseAgent):
         def target() -> None:
             try:
                 box["result"] = fn(*args)
+            except LookaheadFallbackError as e:  # --no-fallback: stops the run, it is not an agent exception
+                self._strict_error = box["strict"] = e
             except Exception as e:
                 box["error"] = e
 
@@ -184,11 +196,32 @@ class TimedAgentWrapper(BaseAgent):
             return False, None
 
         self._inflight = None
+        if "strict" in box:
+            self._strict_error = None
+            raise box["strict"]
         if "error" in box:
             self.error_count += 1
             logger.warning("Agent %s raised an exception: %r", self.name, box["error"])
             return True, None
         return True, box.get("result")
+
+    def set_strict_fallbacks(self, strict: bool) -> None:
+        """With ``strict``, any fast-sim fallback of the wrapped agent raises ``LookaheadFallbackError`` and stops the run."""
+        self.agent.strict_fallbacks = strict
+
+    def check_strict(self, battle_id: str) -> None:
+        """Raises a strict fallback error that came too late for its decision (the call had already missed its deadline)."""
+        error, self._strict_error = self._strict_error, None
+        if error is not None:
+            error.where = f"{self.seat} seat, battle {battle_id}"
+            raise error
+
+    def take_fallbacks(self) -> Dict[str, int]:
+        """The wrapped agent's fast-sim fallbacks by reason since the last call (or since this wrapper was made)."""
+        now = dict(getattr(self.agent, "fallbacks", None) or {})
+        delta = {r: n - self._fallbacks_seen.get(r, 0) for r, n in now.items() if n > self._fallbacks_seen.get(r, 0)}
+        self._fallbacks_seen = now
+        return delta
 
     def _forfeit(self, battle_id: str, reason: str) -> None:
         self.forfeit_count += 1
@@ -207,7 +240,11 @@ class TimedAgentWrapper(BaseAgent):
                 self._forfeit(battle_id, "still running a call from a previous battle")
 
         errors_before = self.error_count
-        finished, _ = self._call_with_deadline(self.agent.reset, battle_id, timeout=timeout)
+        try:
+            finished, _ = self._call_with_deadline(self.agent.reset, battle_id, timeout=timeout)
+        except LookaheadFallbackError as e:
+            e.where = f"{self.seat} seat, battle {battle_id}, reset"
+            raise
         self._clock(battle_id)["errors"] += self.error_count - errors_before
         if not finished:
             self._forfeit(battle_id, f"reset did not finish within {self.reset_timeout_seconds:.1f}s")
@@ -218,9 +255,13 @@ class TimedAgentWrapper(BaseAgent):
 
         errors_before = self.error_count
         start = time.perf_counter()
-        finished, action = self._call_with_deadline(
-            self.agent.choose_action, agent_state, timeout=self.timeout_seconds
-        )
+        try:
+            finished, action = self._call_with_deadline(
+                self.agent.choose_action, agent_state, timeout=self.timeout_seconds
+            )
+        except LookaheadFallbackError as e:
+            e.where = f"{self.seat} seat, battle {state.battle_id}, turn {state.turn_number}"
+            raise
         latency_ms = (time.perf_counter() - start) * 1000.0
         self.latencies_ms.append(latency_ms)
         clock = self._clock(state.battle_id)
@@ -320,13 +361,64 @@ def load_agent_from_path(agent_path_or_keyword: str) -> BaseAgent:
     return (own or found)[0]()
 
 
+# Every per-battle record carries these (``ResultsWriter`` and ``arena.ab`` refuse one that does not): the fast-sim
+# fallbacks of each seat's own agent instance in that battle, in total and by reason (``FALLBACK_REASONS``).
+FALLBACK_FIELDS = ("challenger_fallbacks", "benchmark_fallbacks",
+                   "challenger_fallback_reasons", "benchmark_fallback_reasons")
+
+
+class MissingFallbackFields(ValueError):
+    """A per-battle record without the fallback fields, so its fast-sim fallbacks would go uncounted."""
+
+
+def fallback_fields(challenger: Dict[str, int], benchmark: Dict[str, int]) -> Dict[str, Any]:
+    """The four ``FALLBACK_FIELDS`` from the two seats' fallbacks by reason."""
+    return {
+        "challenger_fallbacks": sum(challenger.values()), "benchmark_fallbacks": sum(benchmark.values()),
+        "challenger_fallback_reasons": dict(challenger), "benchmark_fallback_reasons": dict(benchmark),
+    }
+
+
+def validate_fallback_fields(record: Dict[str, Any], where: str = "record") -> None:
+    """Raises ``MissingFallbackFields`` unless ``record`` has all four ``FALLBACK_FIELDS``, with ints and dicts that agree."""
+    missing = [f for f in FALLBACK_FIELDS if f not in record]
+    if missing:
+        raise MissingFallbackFields(f"{where} has no {', '.join(missing)}")
+    for side in ("challenger", "benchmark"):
+        total, reasons = record[f"{side}_fallbacks"], record[f"{side}_fallback_reasons"]
+        if not isinstance(total, int) or isinstance(total, bool) or not isinstance(reasons, dict) \
+                or total != sum(reasons.values()):
+            raise MissingFallbackFields(f"{where}: {side}_fallbacks {total!r} does not match {side}_fallback_reasons {reasons!r}")
+
+
+def battle_fallbacks(challenger: TimedAgentWrapper, benchmark: TimedAgentWrapper, battle_id: str) -> Dict[str, Any]:
+    """This battle's ``FALLBACK_FIELDS``, read from each seat's own agent instance. Raises a strict error that came late."""
+    challenger.check_strict(battle_id)
+    benchmark.check_strict(battle_id)
+    return fallback_fields(challenger.take_fallbacks(), benchmark.take_fallbacks())
+
+
+def sum_reasons(records: List[Dict[str, Any]], side: str) -> Dict[str, int]:
+    """One seat's fallbacks by reason, totalled over ``records``."""
+    total: Dict[str, int] = {}
+    for r in records:
+        for reason, n in (r.get(f"{side}_fallback_reasons") or {}).items():
+            total[reason] = total.get(reason, 0) + n
+    return total
+
+
+def format_fallbacks(reasons: Dict[str, int]) -> str:
+    return ", ".join(f"{r} {n}" for r, n in sorted(reasons.items())) or "0"
+
+
 def battle_record(
     battle_id: str, battle_format: str, challenger: TimedAgentWrapper, benchmark_name: str,
-    outcome: str, turns: int, clock: Dict[str, Any],
+    outcome: str, turns: int, clock: Dict[str, Any], fallbacks: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """One battle's line for ``--results-jsonl``: the outcome for the challenger and how it played.
 
-    ``clock`` is the challenger's ``new_battle_clock`` record. When the challenger is an
+    ``clock`` is the challenger's ``new_battle_clock`` record, and ``fallbacks`` is ``battle_fallbacks`` (a record
+    without it cannot be written). When the challenger is an
     ``LLMAgent`` the record also carries ``llm_fallback`` (and the reason) and that battle's
     LLM calls, tokens and cost."""
     decisions = clock["decisions"]
@@ -346,6 +438,8 @@ def battle_record(
         # crashed handler), so the result says nothing about its strength.
         "unplayed": decisions == 0,
     }
+    if fallbacks is not None:
+        record.update(fallbacks)
     finished = getattr(challenger.agent, "battle_finished", None)
     if finished is not None:  # an agent that keeps notes across battles learns the result here
         finished(battle_id, outcome)
@@ -359,6 +453,8 @@ def _summarize_records(stats: ArenaStatistics, records: List[Dict[str, Any]]) ->
     """Fills the fallback and clean-win fields of ``stats`` from the per-battle records."""
     if any("llm_fallback" in r for r in records):
         stats.llm_fallback_battles = sum(1 for r in records if r.get("llm_fallback"))
+    stats.challenger_fallback_reasons = sum_reasons(records, "challenger")
+    stats.benchmark_fallback_reasons = sum_reasons(records, "benchmark")
     stats.exception_battles = sum(1 for r in records if r["agent_exceptions"])
     stats.unplayed_battles = sum(1 for r in records if r.get("unplayed"))
     clean = [r for r in records if not r.get("llm_fallback") and not r["agent_exceptions"] and not r.get("unplayed")]
@@ -377,6 +473,7 @@ class ResultsWriter:
             self.path.write_text("", encoding="utf-8")
 
     def write(self, record: Dict[str, Any]) -> None:
+        validate_fallback_fields(record, f"the record of {record.get('battle_id', '?')}")
         if self.path is None:
             return
         with open(self.path, "a", encoding="utf-8") as f:
@@ -416,10 +513,12 @@ def run_tournament(
     timeout_seconds: float = 0.500,
     reset_timeout_seconds: float = 10.0,
     results_jsonl: Optional[str] = None,
+    strict_fallbacks: bool = False,
 ) -> ArenaStatistics:
     """Runs a series of matches between challenger and benchmark agents.
 
-    ``results_jsonl`` is a file that gets one line per battle (see ``battle_record``).
+    ``results_jsonl`` is a file that gets one line per battle (see ``battle_record``). With ``strict_fallbacks``, a
+    lookahead agent's fall back to the fast sim raises ``LookaheadFallbackError`` and stops the run.
 
     If ``replay_dir`` is set, every match is also saved there as a Pokémon Showdown replay.
     With a ``seed``, battle randomness and timeout fallbacks are reproducible
@@ -428,12 +527,14 @@ def run_tournament(
     sim = BattleSimulator(max_turns=100, seed=seed)
     # Distinct fallback RNG streams so both sides' random timeout moves aren't correlated
     timed_challenger = TimedAgentWrapper(
-        challenger, timeout_seconds, reset_timeout_seconds=reset_timeout_seconds, seed=seed
+        challenger, timeout_seconds, reset_timeout_seconds=reset_timeout_seconds, seed=seed, seat="challenger"
     )
     timed_benchmark = TimedAgentWrapper(
         benchmark, timeout_seconds, reset_timeout_seconds=reset_timeout_seconds,
-        seed=None if seed is None else seed + 1,
+        seed=None if seed is None else seed + 1, seat="benchmark",
     )
+    timed_challenger.set_strict_fallbacks(strict_fallbacks)
+    timed_benchmark.set_strict_fallbacks(strict_fallbacks)
 
     results: List[MatchResult] = []
     records: List[Dict[str, Any]] = []
@@ -445,7 +546,8 @@ def run_tournament(
         results.append(res)
         outcome = "win" if res.winner == timed_challenger.name else "draw" if res.winner == "draw" else "loss"
         record = battle_record(f"battle-{i+1}", battle_format, timed_challenger, benchmark.name, outcome, res.turns,
-                               timed_challenger.pop_battle_clock(f"battle-{i+1}"))
+                               timed_challenger.pop_battle_clock(f"battle-{i+1}"),
+                               battle_fallbacks(timed_challenger, timed_benchmark, f"battle-{i+1}"))
         records.append(record)
         writer.write(record)
         if replay_dir:
@@ -485,6 +587,7 @@ def run_showdown_tournament(
     battle_timeout_seconds: float = 600.0,
     on_battle: Optional[Callable[[dict], None]] = None,
     results_jsonl: Optional[str] = None,
+    strict_fallbacks: bool = False,
 ) -> ArenaStatistics:
     """Runs ``matches`` battles between two agents on a Pokémon Showdown server via poke-env.
 
@@ -493,7 +596,8 @@ def run_showdown_tournament(
     ``gen9ou``) need ``challenger_team`` and ``benchmark_team`` (Showdown export text).
     ``battle_timeout_seconds`` bounds each battle: a battle that exceeds it is counted in
     ``stalled_battles`` and the series stops there, returning the battles completed so far.
-    ``results_jsonl`` is a file that gets one line per battle (see ``battle_record``).
+    ``results_jsonl`` is a file that gets one line per battle (see ``battle_record``). With ``strict_fallbacks``, a
+    lookahead agent's fall back to the fast sim raises ``LookaheadFallbackError`` and stops the series.
     """
     import asyncio
     import uuid
@@ -522,12 +626,17 @@ def run_showdown_tournament(
             )
         )
     challenger_adapter, benchmark_adapter = adapters
+    for seat, adapter in zip(("challenger", "benchmark"), adapters):
+        adapter.timed.seat = seat
+        adapter.timed.set_strict_fallbacks(strict_fallbacks)
 
     recorded = set()
     records: List[Dict[str, Any]] = []
     writer = ResultsWriter(results_jsonl)
 
     def record_finished() -> None:
+        for adapter in adapters:
+            adapter.raise_strict_error()  # a strict fallback forfeited its battle: stop before recording it
         for battle in challenger_adapter.player.battles.values():
             if not battle.finished or battle.battle_tag in recorded:
                 continue
@@ -536,6 +645,7 @@ def run_showdown_tournament(
             record = battle_record(
                 battle.battle_tag, battle_format, challenger_adapter.timed, benchmark.name,
                 "win" if battle.won else "loss" if battle.lost else "draw", battle.turn, clocks[0],
+                battle_fallbacks(challenger_adapter.timed, benchmark_adapter.timed, battle.battle_tag),
             )
             records.append(record)
             writer.write(record)
@@ -545,6 +655,7 @@ def run_showdown_tournament(
                     "score": 1.0 if battle.won else 0.0 if battle.lost else 0.5,
                     "turns": battle.turn,
                     "clocks": clocks,
+                    **{f: record[f] for f in FALLBACK_FIELDS},
                     "protocol": ["|".join(parts) for parts in getattr(battle, "_replay_data", ())],
                 })
 
@@ -771,6 +882,10 @@ def print_scorecard(stats: ArenaStatistics) -> None:
         ["Timeout Violations", stats.challenger_timeouts],
         ["Forfeits", stats.challenger_forfeits],
         ["Illegal Actions / Agent Errors", f"{stats.challenger_invalid_actions} / {stats.challenger_errors}"],
+    ]
+    table_data += [
+        ["Fast-sim fallbacks, challenger", format_fallbacks(stats.challenger_fallback_reasons)],
+        ["Fast-sim fallbacks, benchmark", format_fallbacks(stats.benchmark_fallback_reasons)],
     ]
     if stats.clean_matches is not None:
         fallbacks = "n/a" if stats.llm_fallback_battles is None else stats.llm_fallback_battles

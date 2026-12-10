@@ -26,6 +26,8 @@ Stopping rule
 Engine: ``--engine local`` (default, ``arena.local``) or ``--engine showdown`` with ``--server`` (a running server).
 Every config in a stage plays at the same time (``--workers`` battles each with the local engine, one at a time on a
 server), so the configs share the machine's load. Nothing here calls a paid API unless an agent you name does.
+The table's last column is each config's fast-sim fallbacks by reason against its opponent's, read from the per-battle JSONL
+(so a mirror shows each seat's own count). ``--no-fallback`` stops the run at the first fallback instead.
 """
 
 from __future__ import annotations
@@ -42,13 +44,14 @@ import sys
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+from arena.runner import format_fallbacks, sum_reasons, validate_fallback_fields
 from arena.stats import difference_interval, two_proportion_z, wilson_interval
 
 ROOT = Path(__file__).resolve().parent.parent
+STRICT_EXIT_CODE = 2  # what ``arena.run --no-fallback`` exits with after a fallback
 RESULTS_START, RESULTS_END = "<!-- results:start -->", "<!-- results:end -->"
-FALLBACK_LINE = re.compile(r"(?:^|\s)([\w.\-]+): lookahead engine .*using the fast sim")
 
 
 @dataclass(frozen=True)
@@ -97,7 +100,9 @@ class ArmResult:
     random_moves: int = 0
     exceptions: int = 0
     unplayed: int = 0  # battles left out of wins and n: the challenger never chose an action
-    fallbacks: Dict[str, int] = field(default_factory=dict)  # agent name -> lookahead fallbacks to the fast sim
+    # Decisions made on the fast sim instead of the lookahead engine, by reason, for the config's own agent and its opponent
+    fallbacks: Dict[str, int] = field(default_factory=dict)
+    opponent_fallbacks: Dict[str, int] = field(default_factory=dict)
     elapsed_s: float = 0.0
 
     @property
@@ -134,15 +139,18 @@ def confirm_verdict(cmp: Comparison) -> str:
     return "no measured difference"
 
 
-def read_arm(config: Config, opponent: str, jsonl: Path, log: Optional[Path], elapsed_s: float = 0.0) -> ArmResult:
-    """Totals from one arm's per-battle JSONL and its stdout/stderr log (for the fallback warnings)."""
+def read_arm(config: Config, opponent: str, jsonl: Path, elapsed_s: float = 0.0) -> ArmResult:
+    """Totals from one arm's per-battle JSONL. A record without the fallback fields raises ``MissingFallbackFields``."""
     arm = ArmResult(config, opponent, elapsed_s=elapsed_s)
     means: List[float] = []
+    records: List[Dict[str, Any]] = []
     if jsonl.exists():
-        for line in jsonl.read_text(encoding="utf-8").splitlines():
+        for number, line in enumerate(jsonl.read_text(encoding="utf-8").splitlines(), 1):
             if not line.strip():
                 continue
             r = json.loads(line)
+            validate_fallback_fields(r, f"{jsonl} line {number}")
+            records.append(r)
             if r.get("unplayed"):  # the challenger never chose an action (see arena.runner.battle_record)
                 arm.unplayed += 1
                 continue
@@ -154,11 +162,8 @@ def read_arm(config: Config, opponent: str, jsonl: Path, log: Optional[Path], el
             arm.random_moves += r["random_moves"]
             arm.exceptions += r["agent_exceptions"]
     arm.mean_ms = sum(means) / len(means) if means else 0.0
-    if log is not None and log.exists():
-        for line in log.read_text(encoding="utf-8", errors="replace").splitlines():
-            m = FALLBACK_LINE.search(line)
-            if m:
-                arm.fallbacks[m.group(1)] = arm.fallbacks.get(m.group(1), 0) + 1
+    arm.fallbacks = sum_reasons(records, "challenger")
+    arm.opponent_fallbacks = sum_reasons(records, "benchmark")
     return arm
 
 
@@ -195,12 +200,16 @@ def run_stage(
             proc = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=out, stderr=subprocess.STDOUT)
         procs.append((proc, config, opponent, jsonl, log))
     results = []
+    stopped: List[str] = []
     for proc, config, opponent, jsonl, log in procs:
         code = proc.wait()
-        arm = read_arm(config, opponent, jsonl, log, time.monotonic() - started)
         if code != 0:
             print(f"warning: {config.name} vs {opponent} exited with {code}; see {log}", file=sys.stderr)
-        results.append(arm)
+        results.append(read_arm(config, opponent, jsonl, time.monotonic() - started))
+        if code == STRICT_EXIT_CODE and "--no-fallback" in extra:
+            stopped.append(f"{config.name} vs {opponent} (see {log})")
+    if stopped:
+        raise RuntimeError("--no-fallback stopped the run: " + "; ".join(stopped))
     return results
 
 
@@ -252,7 +261,7 @@ def readme_skeleton(
 
 
 def _fmt_fallbacks(arm: ArmResult) -> str:
-    return ", ".join(f"{k} {v}" for k, v in sorted(arm.fallbacks.items())) or "0"
+    return f"{format_fallbacks(arm.fallbacks)} / {format_fallbacks(arm.opponent_fallbacks)}"
 
 
 def _fmt_flags(arm: ArmResult) -> str:
@@ -266,7 +275,7 @@ def _fmt_flags(arm: ArmResult) -> str:
 def results_table(arms: Sequence[ArmResult], control: ArmResult) -> str:
     """A markdown table of one stage: each arm against ``control`` (the control row has no comparison)."""
     rows = [
-        "| config | wins | n | Wilson 95% | vs control | z | p | mean / max decision | flags | fast-sim fallbacks |",
+        "| config | wins | n | Wilson 95% | vs control | z | p | mean / max decision | flags | fast-sim fallbacks (config / opponent) |",
         "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for arm in arms:
@@ -309,13 +318,14 @@ class Experiment:
     timeout: float = 0.5
     server: str = "localhost:8000"
     battle_format: str = "gen9randombattle"
+    no_fallback: bool = False
 
 
 def run_experiment(exp: Experiment, readme: Path) -> str:
     """Runs the tiers and writes the results into ``readme``. Returns the results markdown."""
     run = lambda arms, stage: run_stage(
         arms, exp.out_dir, stage, engine=exp.engine, workers=exp.workers, timeout=exp.timeout,
-        server=exp.server, battle_format=exp.battle_format,
+        server=exp.server, battle_format=exp.battle_format, extra=["--no-fallback"] if exp.no_fallback else [],
     )
     sections: List[str] = []
 
@@ -391,6 +401,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p.add_argument("--server", default="localhost:8000", help="--engine showdown: host:port of a running server.")
     p.add_argument("--timeout", type=float, default=0.5, help="Seconds per decision. Default: 0.5.")
     p.add_argument("--format", default="gen9randombattle")
+    p.add_argument("--no-fallback", action="store_true",
+                   help="Pass --no-fallback to every arena.run: an arm stops at the first fast-sim fallback and exits nonzero.")
     p.add_argument("--out-dir", default=None)
     args = p.parse_args(argv)
 
@@ -428,6 +440,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         screen_battles=args.screen_battles, confirm_battles=args.confirm_battles, heldout=args.heldout,
         heldout_battles=args.heldout_battles, drop_margin=args.drop_margin / 100, engine=args.engine,
         workers=workers, timeout=args.timeout, server=args.server, battle_format=args.format,
+        no_fallback=args.no_fallback,
     )
     print(f"Run folder: {out_dir}")
     print(run_experiment(exp, readme))

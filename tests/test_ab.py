@@ -86,41 +86,54 @@ def write_jsonl(path, rows):
     path.write_text("".join(json.dumps(r) + "\n" for r in rows))
 
 
-def row(outcome, mean=100.0, mx=200.0, **kw):
+def row(outcome, mean=100.0, mx=200.0, challenger_reasons=None, benchmark_reasons=None, **kw):
+    cr, br = challenger_reasons or {}, benchmark_reasons or {}
     return {"battle_id": "b", "format": "f", "challenger": "c", "benchmark": "o", "outcome": outcome, "turns": 20,
             "latency_mean_ms": mean, "latency_max_ms": mx, "timeouts": 0, "random_moves": 0, "agent_exceptions": 0,
-            "unplayed": False, **kw}
+            "unplayed": False, "challenger_fallbacks": sum(cr.values()), "benchmark_fallbacks": sum(br.values()),
+            "challenger_fallback_reasons": cr, "benchmark_fallback_reasons": br, **kw}
 
 
-def test_read_arm_totals_and_counts_fallbacks_by_agent(tmp_path):
-    jsonl, log = tmp_path / "a.jsonl", tmp_path / "a.out"
-    write_jsonl(jsonl, [row("win", 100, 300), row("loss", 200, 900, timeouts=2, random_moves=2), row("win", 300, 500, unplayed=True)])
-    log.write_text(
-        "WARNING agents.v1_search.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 120 ms\n"
-        "SearchBot-v1: lookahead engine failed, using the fast sim: boom\n"
-        "WARNING arena.runner: Agent X exceeded 500ms budget\n"
-        "Mewtwo-b: lookahead engine too slow, using the fast sim: 3 ms\n"
-    )
-    a = read_arm(Config("c", "random"), "o", jsonl, log, elapsed_s=12.5)
+def test_read_arm_totals_and_counts_fallbacks_by_seat_and_reason(tmp_path):
+    jsonl = tmp_path / "a.jsonl"
+    write_jsonl(jsonl, [
+        row("win", 100, 300, challenger_reasons={"too_slow": 1}),
+        row("loss", 200, 900, timeouts=2, random_moves=2, challenger_reasons={"too_slow": 1, "engine_failed": 1},
+            benchmark_reasons={"too_slow": 4}),
+        row("win", 300, 500, unplayed=True),
+    ])
+    a = read_arm(Config("c", "random"), "o", jsonl, elapsed_s=12.5)
     # the unplayed battle is left out of wins, n and the decision times
     assert (a.wins, a.n, a.timeouts, a.random_moves, a.unplayed) == (1, 2, 2, 2, 1)
     assert a.mean_ms == pytest.approx(150.0) and a.max_ms == 900
-    assert a.fallbacks == {"SearchBot-v1": 2, "Mewtwo-b": 1}
+    assert a.fallbacks == {"too_slow": 2, "engine_failed": 1}
+    assert a.opponent_fallbacks == {"too_slow": 4}
+
+
+def test_read_arm_refuses_a_record_without_the_fallback_fields(tmp_path):
+    from arena.runner import MissingFallbackFields
+
+    jsonl = tmp_path / "a.jsonl"
+    bad = row("win")
+    del bad["benchmark_fallback_reasons"]
+    write_jsonl(jsonl, [row("win"), bad])
+    with pytest.raises(MissingFallbackFields, match="benchmark_fallback_reasons"):
+        read_arm(Config("c", "random"), "o", jsonl)
 
 
 def test_read_arm_with_no_files_is_empty(tmp_path):
-    a = read_arm(Config("c", "random"), "o", tmp_path / "missing.jsonl", None)
+    a = read_arm(Config("c", "random"), "o", tmp_path / "missing.jsonl")
     assert a.n == 0 and a.rate == 0.0
 
 
 def test_results_table_has_the_columns_the_readmes_use():
-    ctl, c = arm("ctl", 150, 300, mean_ms=800, max_ms=2100), arm("c", 170, 300, mean_ms=1100, max_ms=4400, timeouts=1, fallbacks={"SearchBot-v1": 7})
+    ctl, c = arm("ctl", 150, 300, mean_ms=800, max_ms=2100), arm("c", 170, 300, mean_ms=1100, max_ms=4400, timeouts=1, fallbacks={"too_slow": 7})
     table = ab.results_table([ctl, c], ctl)
     header, _, ctl_row, c_row = table.splitlines()
     for col in ("wins", "n", "Wilson 95%", "z", "p", "mean / max decision", "flags", "fast-sim fallbacks"):
         assert col in header
     assert "(control)" in ctl_row and "150" in ctl_row
-    assert "170" in c_row and "57% (51-62%)" in c_row and "+6.7 pts" in c_row and "1 timeouts" in c_row and "SearchBot-v1 7" in c_row
+    assert "170" in c_row and "57% (51-62%)" in c_row and "+6.7 pts" in c_row and "1 timeouts" in c_row and "too_slow 7 / 0" in c_row
     assert "1,100 ms / 4,400 ms" in c_row
 
 

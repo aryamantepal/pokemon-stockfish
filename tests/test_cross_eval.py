@@ -1,6 +1,8 @@
 import pytest
 from arena.cross_eval import fit_ratings, wilson
 
+NO_FALLBACKS = dict(challenger_fallbacks=0, benchmark_fallbacks=0, challenger_fallback_reasons={}, benchmark_fallback_reasons={})
+
 
 def test_full_history_order_and_separation():
     games = [dict(a='a', b='b', score=1)] * 25
@@ -21,9 +23,9 @@ def test_draws_and_wilson():
 def test_held_out_does_not_change_fit_and_losses_are_separate():
     from arena.cross_eval import report
     clock = dict(timeouts=0, forfeited=False)
-    training = dict(a='a', b='b', score=1, split='fit', clocks=[clock, clock])
+    training = dict(a='a', b='b', score=1, split='fit', clocks=[clock, clock], **NO_FALLBACKS)
     held = dict(a='a', b='b', score=0, split='held-out',
-                clocks=[dict(timeouts=3, forfeited=True), clock])
+                clocks=[dict(timeouts=3, forfeited=True), clock], **NO_FALLBACKS)
     before = report(['a', 'b'], [training], {})
     after = report(['a', 'b'], [training, held], {})
     rating_row = next(line for line in before.splitlines() if line.startswith('| a |'))
@@ -57,7 +59,7 @@ def test_command_reuses_agents_and_records_actual_settings(tmp_path, monkeypatch
         played.append(kwargs)
         kwargs['on_battle'](dict(battle_id=f'battle-{len(played)}', score=1,
                                 clocks=[dict(timeouts=0, forfeited=False)] * 2,
-                                protocol=[]))
+                                protocol=[], **NO_FALLBACKS))
         return SimpleNamespace(stalled_battles=0, total_matches=1)
     monkeypatch.setattr(module, 'DEFAULT_AGENTS', ['a', 'b'])
     monkeypatch.setattr(module, 'load_agent_from_path', load)
@@ -128,19 +130,18 @@ def test_fairness_rule_rejects_ten_second_arceus_and_allows_arceus_cpu(tmp_path,
 
 def test_custom_agents_fallbacks_and_miss_rate_accounting(tmp_path, monkeypatch):
     import json
-    import logging
     from contextlib import nullcontext
     from types import SimpleNamespace
     from arena import cross_eval as module
-
-    agents_logger = logging.getLogger('agents.v1_search.agent')
 
     def load(spec):
         return SimpleNamespace(name=f'Bot-{spec}', close=lambda: None)
 
     def run(a, b, **kwargs):
+        # x falls back once in every game it plays as the challenger, y never does
+        fb = dict(NO_FALLBACKS)
         if a.name == 'Bot-x':
-            agents_logger.warning('%s: lookahead engine too slow, using the fast sim: test', a.name)
+            fb.update(challenger_fallbacks=1, challenger_fallback_reasons={'too_slow': 1})
         kwargs['on_battle'](dict(
             battle_id=f'battle-{a.name}-{b.name}',
             score=1,
@@ -149,6 +150,7 @@ def test_custom_agents_fallbacks_and_miss_rate_accounting(tmp_path, monkeypatch)
                 dict(timeouts=0, forfeited=False, decisions=50),
             ],
             protocol=[],
+            **fb,
         ))
         return SimpleNamespace(stalled_battles=0, total_matches=1)
 
@@ -163,6 +165,7 @@ def test_custom_agents_fallbacks_and_miss_rate_accounting(tmp_path, monkeypatch)
     assert meta['agents'] == ['x', 'y']
     assert meta['agent_deadlines'] == {'x': 0.5, 'y': 0.5}
     assert meta['agent_fallbacks'] == {'x': 2, 'y': 0}
+    assert meta['agent_fallback_reasons'] == {'x': {'too_slow': 2}, 'y': {}}
     assert meta['agent_timeouts'] == {'x': 4, 'y': 4}
     assert meta['agent_decisions'] == {'x': 200, 'y': 200}
 
@@ -173,7 +176,7 @@ def test_custom_agents_fallbacks_and_miss_rate_accounting(tmp_path, monkeypatch)
     # When an agent exceeds 2% deadline misses, loss accounting calls it out explicitly
     high_miss_report = module.report(
         ['x', 'y'],
-        [dict(a='x', b='y', score=0, split='fit', fallbacks=[1, 0],
+        [dict(a='x', b='y', score=0, split='fit', **NO_FALLBACKS,
               clocks=[dict(timeouts=3, forfeited=False, decisions=100),
                       dict(timeouts=0, forfeited=False, decisions=100)])],
         dict(decision_seconds=0.5, agent_deadlines={'x': 0.5, 'y': 0.5}),
