@@ -2,7 +2,9 @@ import logging
 import random
 import time
 from agents.random.agent import RandomBot
-from agents.v1_search.agent import NOOP_SWITCH_MARGIN, TERA_COST_EARLY, TERA_COST_LATER, SearchBot, tera_cost
+from agents.v1_search.agent import (
+    NOOP_SWITCH_MARGIN, PAIR_SAMPLE_CAP_S, RETIME_EVERY, TERA_COST_EARLY, TERA_COST_LATER, SearchBot, tera_cost,
+)
 from arena.runner import run_tournament
 from pkmn_engine.action import Action
 from pkmn_engine.deterministic import DeterministicEngine
@@ -357,6 +359,43 @@ def test_too_slow_engine_falls_back_within_the_deadline():
     t0 = time.perf_counter()
     assert bot.choose_action(battle(me, opp)).choice == "thunderbolt"
     assert time.perf_counter() - t0 < 0.15
+
+
+def test_one_stalled_round_does_not_shut_off_the_lookahead():
+    """A round timed across a stall (a paused process: 640,000 ms a pair) is clamped, and the estimate is
+    re-timed within RETIME_EVERY decisions, so the lookahead comes back instead of ratcheting off."""
+    me = mon("Pikachu", ("electric",), moves=[move("thunderbolt", "electric"), move("tackle", "normal", 40, "physical")])
+    opp = mon("Squirtle", ("water",), moves=[move("surf", "water")])
+    bot = SearchBot(engine=ShowdownLikeEngine(seed=0), budget_ms=250)
+    bot.choose_action(battle(me, opp))
+    normal = bot._pair_seconds
+    assert 0 < normal < 0.01 and not bot.fallbacks
+    bot._time_sample(640.0)  # the stall
+    assert bot._pair_seconds == PAIR_SAMPLE_CAP_S
+    ShowdownLikeEngine.calls = 0
+    for _ in range(RETIME_EVERY):
+        bot.choose_action(battle(me, opp))
+    assert bot.fallbacks == {"too_slow": RETIME_EVERY - 1}
+    assert ShowdownLikeEngine.calls >= 2  # the re-timing probe, then the rounds it let through
+    assert bot._pair_seconds < 0.01
+    for _ in range(10):
+        bot.choose_action(battle(me, opp))
+    assert bot.fallbacks == {"too_slow": RETIME_EVERY - 1}
+    assert bot._pair_seconds < 2 * normal + 0.001
+
+
+def test_a_slow_engine_is_still_skipped_after_re_timing():
+    me = mon("Pikachu", ("electric",), moves=[move("thunderbolt", "electric"), move("tackle", "normal", 40, "physical")])
+    opp = mon("Squirtle", ("water",), moves=[move("surf", "water")])
+    slow = ShowdownLikeEngine(seed=0)
+    slow.pair_seconds = 0.05  # 10 pairs a round: 500 ms
+    bot = SearchBot(engine=slow, budget_ms=100.0)
+    bot._pair_seconds = 0.05
+    for _ in range(2 * RETIME_EVERY):
+        t0 = time.perf_counter()
+        bot.choose_action(battle(me, opp))
+        assert time.perf_counter() - t0 < 0.4  # a re-timing probe is 4 pairs, never the full round
+    assert bot.fallbacks == {"too_slow": 2 * RETIME_EVERY}
 
 
 def test_default_engine_starts_on_the_first_decision():

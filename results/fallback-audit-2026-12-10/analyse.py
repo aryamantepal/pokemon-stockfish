@@ -9,7 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).parent
-RUNS = ["arceus-vs-mewtwo", "arceuscpu-vs-mewtwo", "tinypolicy-vs-mewtwo"]
+RUNS = ["arceus-vs-mewtwo", "arceuscpu-vs-mewtwo", "tinypolicy-vs-mewtwo", "tinypolicy-vs-mewtwo-retimed"]
 
 
 def wilson(k: int, n: int, z: float = 1.96):

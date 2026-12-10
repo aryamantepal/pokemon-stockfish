@@ -25,6 +25,30 @@ Fast-sim fallbacks by seat (decisions, the battles they fell in, and why):
 
 TinyPolicy's "all" rate counts nearly half its battles against a Mewtwo that was playing on the fast sim. Its no-fallback rate, 30%, is the one to quote.
 
+## The `too_slow` fix, and TinyPolicy again
+
+`SearchBot` (`agents/v1_search/agent.py`) now recovers from one slow round:
+
+- No timing sample counts for more than `PAIR_SAMPLE_CAP_S` (0.3 s a pair, the round cap), so a pause timed as a round can no longer set a 640,000 ms estimate.
+- A faster round lowers the estimate by an EWMA with weight 0.3. A slower round still becomes the estimate at once, so an engine that really is slow does not start a 500 ms round against the clock.
+- After `RETIME_EVERY` (5) decisions in a row skipped as too slow, the bot times 4 pairs again and uses that as the estimate. If the round now fits, it searches on that same decision. One stall therefore costs at most 4 fallback decisions.
+
+`tests/test_search_bot.py::test_one_stalled_round_does_not_shut_off_the_lookahead` injects a 640 s sample and checks that the estimate returns to normal after 4 fallbacks. `test_a_slow_engine_is_still_skipped_after_re_timing` checks that an engine that really is slow keeps falling back without running a full slow round.
+
+TinyPolicy (best BC) v Mewtwo was played again on the same 500 battles (`--seed 173000 --first-battle 1`), alone on the machine (load average about 3 to 4), into `tinypolicy-vs-mewtwo-retimed.jsonl`:
+
+| run | battles | wins/n | rate | Wilson 95% |
+|---|---|---|---|---|
+| TinyPolicy v Mewtwo, after the fix | all | 151/500 | 30.2% | 26.3% to 34.4% |
+| | no fallback | 131/448 | 29.2% | 25.2% to 33.6% |
+
+| seat | fallbacks |
+|---|---|
+| TinyPolicy (challenger) | 0 (no lookahead) |
+| Mewtwo (benchmark) | 61 in 52 battles: `no_known_opponent` 57, `too_slow` 4 |
+
+The 4 `too_slow` decisions are all in battle 2, from one re-time cycle (45 pairs at 21.35 ms each), and none came after. The "all" rate fell from 42.0% to 30.2%, and it now agrees with the first run's no-fallback rate (30.1%). The 42% came from a Mewtwo that was playing on the fast sim.
+
 ## The pause, and how the runs were finished
 
 The runs were paused with SIGSTOP at about 01:58 for about 13 hours because the machine was under heavy load. TinyPolicy had already finished all 500 battles. Arceus had written 359 battles, and ArceusCPU 418.
@@ -40,7 +64,7 @@ Both runs were stopped. The battle each one was playing at the pause (Arceus 360
 
 **Mewtwo's fast-sim fallbacks: root cause.** Only two triggers fired. `engine_dead`, `engine_failed` and `no_showdown` never fired in any run.
 
-- `too_slow`, 6,346 decisions in total, from a ratchet in `SearchBot._choose` (`agents/v1_search/agent.py`). A round slower than the running estimate becomes the new estimate at once. A round projected over `ROUND_CAP_S` (0.3 s) is never started, and the first round raises `_OutOfTime`. Nothing is timed when no round runs, so the estimate never comes back down. It resets only when the lookahead process is recycled, every 150 battles. One slow round under load therefore disables Mewtwo's lookahead for up to 150 battles. In TinyPolicy's run, a single estimate of 481.75 ms a pair accounts for 3,725 fallback decisions. The `too_slow` fallbacks came in runs of battles: TinyPolicy battles 4 to 300, when three runs shared the machine and the load average reached 10 to 17 (`load.log`); Arceus battles 6 to 284; ArceusCPU battles 9 to 60. Part 2 had fewer (309 for Arceus and 52 for ArceusCPU, in battles 432 to 448 and 442 to 499). **Not fixed on this branch.** Fixing it would mean timing the probe again (or decaying the estimate) after a skipped round.
+- `too_slow`, 6,346 decisions in total, from a ratchet in `SearchBot._choose` (`agents/v1_search/agent.py`). A round slower than the running estimate becomes the new estimate at once. A round projected over `ROUND_CAP_S` (0.3 s) is never started, and the first round raises `_OutOfTime`. Nothing is timed when no round runs, so the estimate never comes back down. It resets only when the lookahead process is recycled, every 150 battles. One slow round under load therefore disables Mewtwo's lookahead for up to 150 battles. In TinyPolicy's run, a single estimate of 481.75 ms a pair accounts for 3,725 fallback decisions. The `too_slow` fallbacks came in runs of battles: TinyPolicy battles 4 to 300, when three runs shared the machine and the load average reached 10 to 17 (`load.log`); Arceus battles 6 to 284; ArceusCPU battles 9 to 60. Part 2 had fewer (309 for Arceus and 52 for ArceusCPU, in battles 432 to 448 and 442 to 499). Fixed on this branch: see the next section.
 - `no_known_opponent`, 83 decisions: every opponent Pokémon Mewtwo knows of has fainted and the next one is unrevealed, so Showdown's simulator has no opponent to play. This is expected and rare (0.02 to 0.12 per battle).
 
 **Mirror-match per-seat attribution.** Fixed in dbc88a9. Each seat's fallbacks are read from its own agent instance (`TimedAgentWrapper.take_fallbacks`) rather than by agent name, so two seats with the same name are counted separately (`tests/test_fallbacks.py::test_two_seats_with_the_same_name_are_counted_separately`).
