@@ -49,6 +49,26 @@ TinyPolicy (best BC) v Mewtwo was played again on the same 500 battles (`--seed 
 
 The 4 `too_slow` decisions are all in battle 2, from one re-time cycle (45 pairs at 21.35 ms each), and none came after. The "all" rate fell from 42.0% to 30.2%, and it now agrees with the first run's no-fallback rate (30.1%). The 42% came from a Mewtwo that was playing on the fast sim.
 
+### Arceus and ArceusCPU again
+
+Both runs were played again with the fix, one at a time, on the same 500 battles (`--seed 173000 --first-battle 1`), each under `caffeinate`, with `run_retimed.sh arceuscpu` and then `run_retimed.sh arceus`. They ran from a worktree at 9789d5b. Each run logged its load average once a minute to `*-retimed.load.log`. Another session did light data work on the machine during both runs. No battle went unplayed and no decision missed its clock.
+
+| run | battles | wins/n | rate | Wilson 95% |
+|---|---|---|---|---|
+| ArceusCPU v Mewtwo, after the fix | all | 253/500 | 50.6% | 46.2% to 55.0% |
+| | no fallback | 241/480 | 50.2% | 45.8% to 54.7% |
+| Arceus v Mewtwo, after the fix | all | 254/500 | 50.8% | 46.4% to 55.2% |
+| | no fallback | 248/489 | 50.7% | 46.3% to 55.1% |
+
+| run | challenger | Mewtwo (benchmark) | load average (1 min) |
+|---|---|---|---|
+| ArceusCPU v Mewtwo | 0 | 24 in 20 battles: `no_known_opponent` 19, `too_slow` 5 (battles 56 and 335) | mean 5.7, 4.2 to 12.6 |
+| Arceus v Mewtwo | 0 | 12 in 11 battles: `no_known_opponent` 9, `too_slow` 3 (battles 101, 263 and 276) | mean 9.0, 2.8 to 54.6 (above 15 for 10 of 86 minutes, 01:01 to 01:20) |
+
+Before the fix, Mewtwo had 426 `too_slow` fallbacks in the ArceusCPU run and 661 in the Arceus run. After it, there were 5 and 3, each from a short slow spell that the re-timing cleared. Even the load spike to 54.6 in the Arceus run cost only a few decisions.
+
+Neither bot beats Mewtwo: both intervals include 50%. ArceusCPU's earlier 54.7% (273/499) came partly from Mewtwo's fallbacks. Arceus took 258 ms a decision on average (2.0 s at most), within its 10 s clock.
+
 ## The pause, and how the runs were finished
 
 The runs were paused with SIGSTOP at about 01:58 for about 13 hours because the machine was under heavy load. TinyPolicy had already finished all 500 battles. Arceus had written 359 battles, and ArceusCPU 418.
