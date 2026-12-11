@@ -12,7 +12,6 @@ memorising random labels.
 from __future__ import annotations
 
 import json
-import math
 import platform
 import subprocess
 import time
@@ -22,47 +21,15 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 
 import torch
 import torch.nn.functional as F
-from torch import Tensor, nn
+from torch import Tensor
 
 from agents.tinypolicy import encoder as enc
 from agents.tinypolicy.data import load_examples
+from agents.tinypolicy.value_net import ID_SEGMENTS, ValueNet
 from agents.tinypolicy.vocab import Vocabs
 from arena.decision_log import SHARD_SUFFIX
 
 MAX_POSITIONS = 1024
-MON_TABLES = ("species", "items", "abilities", "types", "types", "types")  # the columns of mon_ids
-MOVE_TABLES = ("moves", "types")  # the columns of move_ids and act_ids
-ID_SEGMENTS = (("mon_ids", MON_TABLES), ("move_ids", MOVE_TABLES), ("act_ids", MOVE_TABLES))
-FEAT_SEGMENTS = {"mon_ids": "mon_feats", "move_ids": "move_feats", "act_ids": "act_feats"}
-
-
-class ValueMLP(nn.Module):
-    """Embeds every token id of an encoded state, lays the embeddings and features side by side, and returns the
-    logit that we win from an MLP."""
-
-    def __init__(self, sizes: Dict[str, int], d_embed: int = 16, hidden: int = 128):
-        super().__init__()
-        # keyed "<table>_ids": a ModuleDict refuses "items", the name of one of its methods
-        self.embed = nn.ModuleDict({f"{name}_ids": nn.Embedding(n, d_embed) for name, n in sizes.items()})
-        width = enc.GLOBAL_FEATS
-        for ids, tables in ID_SEGMENTS:
-            *tokens, feats = enc.SEGMENTS[FEAT_SEGMENTS[ids]]
-            width += math.prod(tokens) * (len(tables) * d_embed + feats)
-        self.mlp = nn.Sequential(nn.Linear(width, hidden), nn.ReLU(), nn.Linear(hidden, hidden), nn.ReLU(),
-                                 nn.Linear(hidden, 1))
-
-    def _segment(self, x: Tensor, name: str) -> Tensor:
-        a, b = enc.OFFSETS[name]
-        return x[:, a:b].reshape(x.shape[0], *enc.SEGMENTS[name])
-
-    def forward(self, x: Tensor) -> Tensor:
-        parts = [self._segment(x, "global")]
-        for ids, tables in ID_SEGMENTS:
-            idx = self._segment(x, ids).long()
-            embedded = [self.embed[f"{t}_ids"](idx[..., i]) for i, t in enumerate(tables)]
-            parts.append(torch.cat([*embedded, self._segment(x, FEAT_SEGMENTS[ids])], dim=-1).flatten(1))
-        out: Tensor = self.mlp(torch.cat(parts, dim=1)).squeeze(-1)
-        return out
 
 
 def synthetic_batch(n: int, sizes: Dict[str, int], seed: int) -> Tuple[Tensor, Tensor]:
@@ -124,7 +91,7 @@ def run_smoke(data_dir: Union[str, Path], steps: int = 200, max_positions: int =
     source = "decisions" if battles else "synthetic"
     x, y = x.to(dev), y.to(dev)
 
-    model = ValueMLP(sizes).to(dev)
+    model = ValueNet(sizes).to(dev)
     opt = torch.optim.Adam(model.parameters(), lr=lr)
 
     def batch_loss() -> float:

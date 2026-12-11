@@ -1,12 +1,13 @@
 # GPU jobs on Modal
 
-[Modal](https://modal.com) runs this repo's GPU jobs ([#197](https://github.com/aryamantepal/pokemon-stockfish/issues/197)). There is one job so far: a smoke test for the learned leaf value ([#140](https://github.com/aryamantepal/pokemon-stockfish/issues/140)), which checks that the GPU stack works. It is not a training run.
+[Modal](https://modal.com) runs this repo's GPU jobs ([#197](https://github.com/aryamantepal/pokemon-stockfish/issues/197)). There are two jobs: a smoke test for the learned leaf value ([#140](https://github.com/aryamantepal/pokemon-stockfish/issues/140)), which checks that the GPU stack works, and value net v0's training sweep and held-out evaluation ([#198](https://github.com/aryamantepal/pokemon-stockfish/issues/198)).
 
 | File | What it is |
 |---|---|
 | `requirements-modal.txt` | The Modal client. `requirements.txt` stays CPU-only. |
-| `infra/modal_app.py` | The Modal app: image, volume, optional secret, the `smoke_value_net` function and the `modal run` entrypoint. |
+| `infra/modal_app.py` | The Modal app: image, volume, optional secret, the `smoke_value_net` and `train_value_net` functions and their `modal run` entrypoints. |
 | `infra/value_smoke.py` | The smoke test itself. It runs on a CPU too, with no Modal (`tests/test_value_smoke.py`). |
+| `agents/tinypolicy/value_data.py`, `agents/tinypolicy/value_net.py` | Value net v0: the dataset, audit and split (CPU, local), and the training sweep and evaluation (the job; also runs on a CPU). |
 
 ## Setup (once)
 
@@ -71,3 +72,24 @@ Measured runs (actual cost from `modal billing report`):
 Both runs were covered by the starter credits. A run with the image already built costs about $0.002.
 
 Check the spend with `modal billing summary` (this month) or `modal billing report --for today -r h --show-resources`.
+
+## Value net v0 (#198)
+
+`train_value_net` trains the six configs of `agents/tinypolicy/value_net.py`'s sweep on the volume's `/value-net-v0/dataset.npz`, scores the one with the best validation log-loss on the held-out battles against Arceus's leaf score, and writes `report.json`, `value_net.pt` and `heldout_predictions.npz` to `/checkpoints/value-net-v0/<run id>/`. Results and the full procedure: [`results/value-net-v0-2026-12-11/`](../results/value-net-v0-2026-12-11/README.md).
+
+```bash
+# Once, after building the dataset locally (the command is in the results README)
+modal volume put stockfish-data data/value-net-v0/dataset.npz /value-net-v0/dataset.npz
+# --spent: what this budget has cost so far, from `modal billing report`; required
+modal run infra/modal_app.py::train --expected-s 300 --spent 0.02
+modal run infra/modal_app.py::train --configs 1 --max-epochs 2 --spent 0.02   # a short timing run
+```
+
+The function asks for 2 cores and 8 GiB (the dataset is 1.4 GB once loaded), with `timeout=3600`, `retries=0`, no `min_containers` and no schedule. On an L4 that is $0.899 an hour, so one job costs at most $0.899. The entrypoint prints the projected cost and refuses to start when `--spent` plus that worst case passes `BUDGET_CAP` ($14, under the $15 workspace limit).
+
+| Run (2026-12-11) | GPU | Function wall time | Actual cost |
+|---|---|---|---|
+| 1 config, 2 epochs | L4 | 14.5 s | $0.0068: L4 $0.0056, CPU $0.0007, memory $0.0005 |
+| The sweep (6 configs) and held-out evaluation | L4 | 53.6 s | $0.0160: L4 $0.0132, CPU $0.0017, memory $0.0011 |
+
+An epoch over the 438,285 training positions takes about 2.5 s on an L4. The 57 MB dataset costs about half a cent a month to store.

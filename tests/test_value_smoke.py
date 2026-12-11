@@ -9,7 +9,8 @@ import torch
 
 from agents.tinypolicy import encoder as enc
 from agents.tinypolicy.vocab import Vocabs
-from infra.value_smoke import MAX_POSITIONS, ValueMLP, run_smoke, synthetic_batch
+from agents.tinypolicy.value_net import ValueNet
+from infra.value_smoke import MAX_POSITIONS, run_smoke, synthetic_batch
 
 FIXTURE = Path(__file__).with_name("fixtures") / "tinypolicy_decisions.jsonl.gz"
 
@@ -48,7 +49,7 @@ def test_synthetic_ids_stay_inside_their_tables():
     x, y = synthetic_batch(32, sizes, seed=3)
     assert x.shape == (32, enc.INPUT_DIM)
     assert set(y.tolist()) <= {0.0, 1.0}
-    ValueMLP(sizes)(x)  # an id past its table would raise here
+    ValueNet(sizes)(x)  # an id past its table would raise here
 
 
 @pytest.mark.parametrize("kwargs", [{"max_positions": 0}, {"max_positions": MAX_POSITIONS + 1}, {"steps": 0}])

@@ -1,0 +1,243 @@
+{
+ "sources": [
+  {
+   "source": "arceus-alakazam",
+   "matchup": "Arceus v Alakazam",
+   "mirror": false,
+   "sides_logged": {
+    "benchmark+challenger": 1000
+   },
+   "battles_in_log": 1000,
+   "battles_in_results": 1000,
+   "duplicate_records": 0,
+   "battles_joined": 1000,
+   "results_without_log": 0,
+   "positions": 54631,
+   "positions_not_own": 0,
+   "draw_battles": 0,
+   "fallback_fields": "1000/1000",
+   "labeled_battles": 1000,
+   "clean": 1000,
+   "fallback": 0,
+   "unknown": 0,
+   "fallback_decisions": 0,
+   "fallbacks_by_agent": {},
+   "kept_battles": 1000,
+   "kept_positions": 54631,
+   "heldout_battles": 100
+  },
+  {
+   "source": "arceus-mewtwo",
+   "matchup": "Arceus v Mewtwo",
+   "mirror": false,
+   "sides_logged": {
+    "benchmark+challenger": 4000
+   },
+   "battles_in_log": 4000,
+   "battles_in_results": 4000,
+   "duplicate_records": 0,
+   "battles_joined": 4000,
+   "results_without_log": 0,
+   "positions": 256924,
+   "positions_not_own": 0,
+   "draw_battles": 0,
+   "fallback_fields": "4000/4000",
+   "labeled_battles": 4000,
+   "clean": 3652,
+   "fallback": 348,
+   "unknown": 0,
+   "fallback_decisions": 7670,
+   "fallbacks_by_agent": {
+    "Mewtwo": {
+     "decisions": 7670,
+     "battles": 348
+    }
+   },
+   "kept_battles": 3652,
+   "kept_positions": 235845,
+   "heldout_battles": 365
+  },
+  {
+   "source": "mewtwo-alakazam",
+   "matchup": "Mewtwo v Alakazam",
+   "mirror": false,
+   "sides_logged": {
+    "benchmark+challenger": 1000
+   },
+   "battles_in_log": 1000,
+   "battles_in_results": 1000,
+   "duplicate_records": 0,
+   "battles_joined": 1000,
+   "results_without_log": 0,
+   "positions": 53708,
+   "positions_not_own": 0,
+   "draw_battles": 0,
+   "fallback_fields": "1000/1000",
+   "labeled_battles": 1000,
+   "clean": 999,
+   "fallback": 1,
+   "unknown": 0,
+   "fallback_decisions": 1,
+   "fallbacks_by_agent": {
+    "Mewtwo": {
+     "decisions": 1,
+     "battles": 1
+    }
+   },
+   "kept_battles": 999,
+   "kept_positions": 53630,
+   "heldout_battles": 101
+  },
+  {
+   "source": "mewtwo-alakazam2",
+   "matchup": "Mewtwo v Alakazam",
+   "mirror": false,
+   "sides_logged": {
+    "benchmark+challenger": 3000
+   },
+   "battles_in_log": 3000,
+   "battles_in_results": 3000,
+   "duplicate_records": 0,
+   "battles_joined": 3000,
+   "results_without_log": 0,
+   "positions": 155527,
+   "positions_not_own": 0,
+   "draw_battles": 0,
+   "fallback_fields": "3000/3000",
+   "labeled_battles": 3000,
+   "clean": 3000,
+   "fallback": 0,
+   "unknown": 0,
+   "fallback_decisions": 0,
+   "fallbacks_by_agent": {},
+   "kept_battles": 3000,
+   "kept_positions": 155527,
+   "heldout_battles": 299
+  },
+  {
+   "source": "mewtwo-rampardos",
+   "matchup": "Mewtwo v Rampardos",
+   "mirror": false,
+   "sides_logged": {
+    "benchmark+challenger": 1000
+   },
+   "battles_in_log": 1000,
+   "battles_in_results": 1000,
+   "duplicate_records": 0,
+   "battles_joined": 1000,
+   "results_without_log": 0,
+   "positions": 42219,
+   "positions_not_own": 0,
+   "draw_battles": 0,
+   "fallback_fields": "1000/1000",
+   "labeled_battles": 1000,
+   "clean": 1000,
+   "fallback": 0,
+   "unknown": 0,
+   "fallback_decisions": 0,
+   "fallbacks_by_agent": {},
+   "kept_battles": 1000,
+   "kept_positions": 42219,
+   "heldout_battles": 100
+  },
+  {
+   "source": "mewtwo-self",
+   "matchup": "Mewtwo v Mewtwo",
+   "mirror": true,
+   "sides_logged": {
+    "benchmark+challenger": 2000
+   },
+   "battles_in_log": 2000,
+   "battles_in_results": 2000,
+   "duplicate_records": 0,
+   "battles_joined": 2000,
+   "results_without_log": 0,
+   "positions": 124295,
+   "positions_not_own": 0,
+   "draw_battles": 0,
+   "fallback_fields": "2000/2000",
+   "labeled_battles": 2000,
+   "clean": 1997,
+   "fallback": 3,
+   "unknown": 0,
+   "fallback_decisions": 36,
+   "fallbacks_by_agent": {
+    "Mewtwo (both seats)": {
+     "decisions": 36,
+     "battles": 3
+    }
+   },
+   "kept_battles": 0,
+   "kept_positions": 0,
+   "heldout_battles": 0
+  },
+  {
+   "source": "mewtwo-self2",
+   "matchup": "Mewtwo v Mewtwo",
+   "mirror": true,
+   "sides_logged": {
+    "benchmark+challenger": 12000
+   },
+   "battles_in_log": 12000,
+   "battles_in_results": 12000,
+   "duplicate_records": 0,
+   "battles_joined": 12000,
+   "results_without_log": 0,
+   "positions": 748129,
+   "positions_not_own": 6,
+   "draw_battles": 0,
+   "fallback_fields": "12000/12000",
+   "labeled_battles": 12000,
+   "clean": 11855,
+   "fallback": 145,
+   "unknown": 0,
+   "fallback_decisions": 1969,
+   "fallbacks_by_agent": {
+    "Mewtwo (both seats)": {
+     "decisions": 1969,
+     "battles": 145
+    }
+   },
+   "kept_battles": 0,
+   "kept_positions": 0,
+   "heldout_battles": 0
+  }
+ ],
+ "total": {
+  "battles_in_log": 24000,
+  "battles_in_results": 24000,
+  "battles_joined": 24000,
+  "results_without_log": 0,
+  "positions": 1435433,
+  "positions_not_own": 6,
+  "draw_battles": 0,
+  "labeled_battles": 24000,
+  "clean": 23503,
+  "fallback": 497,
+  "unknown": 0,
+  "fallback_decisions": 9676,
+  "kept_battles": 9651,
+  "kept_positions": 541852,
+  "heldout_battles": 965
+ },
+ "outcome_mismatches": 0,
+ "split_by_matchup": {
+  "Arceus v Alakazam": {
+   "heldout": 100,
+   "train": 900
+  },
+  "Arceus v Mewtwo": {
+   "train": 3287,
+   "heldout": 365
+  },
+  "Mewtwo v Alakazam": {
+   "train": 3599,
+   "heldout": 400
+  },
+  "Mewtwo v Rampardos": {
+   "train": 900,
+   "heldout": 100
+  }
+ },
+ "read_seconds": 145.0
+}
