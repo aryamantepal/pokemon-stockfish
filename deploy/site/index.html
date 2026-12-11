@@ -284,7 +284,7 @@
       renderGroup(el('pick-level'), data.levels.map(function (l) { return [l.label, l.key]; }), pick.level,
         function (v) { pick.level = v; });
       renderGroup(el('pick-bot'), data.bots.map(function (b, i) {
-        var tag = i === 0 ? ' (easiest)' : i === data.bots.length - 1 ? ' (hardest)' : '';
+        var tag = i === 0 ? ' (easiest)' : '';
         return [b.name + tag, b.name];
       }), pick.bot, function (v) { pick.bot = v; });
 

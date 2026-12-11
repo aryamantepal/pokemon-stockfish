@@ -118,7 +118,7 @@ def serves_trainer_formats(name: str) -> bool:
 
 
 def boss_username() -> str:
-    """The strongest hosted bot. The leaderboard ranks win rate against it."""
+    """The boss: the last hosted bot, which plays about even with Mewtwo (#200). The leaderboard ranks win rate against it."""
     return HOSTED_BOTS[-1][0]
 
 
