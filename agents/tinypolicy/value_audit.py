@@ -32,7 +32,6 @@ decisions after removing each decision's mean from each score.
 from __future__ import annotations
 
 import argparse
-import copy
 import hashlib
 import json
 import time
@@ -45,9 +44,10 @@ import numpy as np
 import numpy.typing as npt
 
 from agents.tinypolicy.value_data import UNSEEN_VALUE, display
+from agents.tinypolicy.value_leaf import ValueLeaf
 from arena.decision_log import action_from_json, read_decisions, shard_paths
 from arena.stats import wilson_interval
-from pkmn_engine.state import BattleState, PokemonState
+from pkmn_engine.state import BattleState
 
 SEED = 198
 VARIANTS = ("current", "unseen_adj", "value_net", "current_reseeded")
@@ -57,30 +57,10 @@ DEFAULT_REPORT = "results/value-net-v0-2026-12-11/report.json"
 
 PathLike = Union[str, Path]
 FloatArray = npt.NDArray[np.float64]
-Position = Tuple[BattleState, BattleState]
 
 
 def decision_seed(key: str, salt: str = "") -> int:
     return int.from_bytes(hashlib.blake2b(f"{SEED}/{key}{salt}".encode(), digest_size=4).digest(), "big") & 0x7fffffff
-
-
-def agent_view(state: BattleState) -> BattleState:
-    """``state`` without the opponent moves a sampled set filled in, as a logged state would hold it. A shallow copy;
-    ``state`` is not changed."""
-    theirs = list(state.opponent_revealed_team)
-    if state.opponent_active is not None and all(p is not state.opponent_active for p in theirs):
-        theirs.append(state.opponent_active)
-    if not any(m.sampled for p in theirs for m in p.moves):
-        return state
-    copies: Dict[int, PokemonState] = {}
-    for p in theirs:
-        c = copy.copy(p)
-        c.moves = [m for m in p.moves if not m.sampled]
-        copies[id(p)] = c
-    view = copy.copy(state)
-    view.opponent_revealed_team = [copies[id(p)] for p in state.opponent_revealed_team]
-    view.opponent_active = None if state.opponent_active is None else copies[id(state.opponent_active)]
-    return view
 
 
 def unseen(state: BattleState, opp_state: BattleState) -> int:
@@ -132,51 +112,13 @@ class Auditor:
     """A process's engine, net and evaluators."""
 
     def __init__(self, checkpoint: PathLike, fit: Tuple[float, float], sim_workers: int):
-        import torch
-
-        from agents.tinypolicy import encoder as enc
-        from agents.tinypolicy.encoder import Encoder
-        from agents.tinypolicy.value_net import ValueNet
-        from agents.tinypolicy.vocab import Vocabs
         from pkmn_engine.showdown_sim import ShowdownSimEngine, available
 
         if not available():
             raise RuntimeError("Showdown's simulator is not installed: set SHOWDOWN_DIR (Arceus searches on it)")
-        torch.set_num_threads(1)
-        ckpt = torch.load(str(checkpoint), map_location="cpu")
-        if ckpt["encoder"] != enc.layout():
-            raise ValueError(f"{checkpoint} was trained on another encoder layout")
-        cfg = ckpt["config"]
-        self.net = ValueNet(ckpt["vocab_sizes"], d_embed=cfg["d_embed"], hidden=tuple(cfg["hidden"]),
-                            dropout=cfg["dropout"])
-        self.net.load_state_dict(ckpt["state_dict"])
-        self.net.eval()
-        self.encoder = Encoder(Vocabs.load())
-        self.a, self.b = fit
+        self.leaf = ValueLeaf(checkpoint, fit)
         self.sim_workers = sim_workers
         self.engine = ShowdownSimEngine(seed=0, workers=sim_workers)
-
-    def encode(self, states: Sequence[BattleState]) -> FloatArray:
-        """The net's inputs; no rows when a round's every sim ended the battle (no leaf to score)."""
-        from agents.tinypolicy.encoder import INPUT_DIM
-
-        if not states:
-            return np.zeros((0, INPUT_DIM))
-        return np.stack([self.encoder.encode(agent_view(s)).astype(np.float64) for s in states])
-
-    def net_logits(self, x: FloatArray) -> FloatArray:
-        import torch
-
-        if not len(x):
-            return np.zeros(0)
-        with torch.no_grad():
-            out: FloatArray = self.net(torch.from_numpy(x).float()).double().numpy()
-        return out
-
-    def net_scores(self, positions: List[Position]) -> List[float]:
-        """The net's leaf values in the leaf score's units."""
-        logits = self.net_logits(self.encode([s for s, _ in positions]))
-        return [float(v) for v in (logits - self.b) / self.a]
 
     def search(self, state: BattleState, variant: str, seed: int,
                record: Optional[List[Tuple[float, FloatArray, int]]] = None) -> str:
@@ -191,14 +133,14 @@ class Auditor:
         if variant == "unseen_adj":
             roles.evaluate = lambda s, o: current(s, o) - UNSEEN_VALUE * unseen(s, o)
         elif variant == "value_net":
-            roles.evaluate = lambda s, o: self.net_scores([(s, o)])[0]
-            roles.evaluate_many = self.net_scores
+            roles.evaluate = self.leaf.score
+            roles.evaluate_many = self.leaf.scores
         elif record is not None:
             root = state.turn_number
 
             def recorded(s: BattleState, o: BattleState) -> float:
                 value = current(s, o)
-                record.append((value, self.encoder.encode(agent_view(s)).astype(np.float64), s.turn_number - root))
+                record.append((value, self.leaf.encode_one(s), s.turn_number - root))
                 return value
 
             roles.evaluate = recorded
@@ -233,7 +175,7 @@ class Auditor:
             return out
         out["seconds"] = seconds
         heuristic = np.asarray([v for v, _, _ in record])
-        net = self.net_logits(np.stack([x for _, x, _ in record]) if record else np.zeros((0, 0)))
+        net = self.leaf.logits(np.stack([x for _, x, _ in record]) if record else np.zeros((0, 0)))
         depth = np.asarray([d for _, _, d in record], dtype=np.int8)
         np.savez_compressed(leaves_dir / f"{safe_name(key)}.npz", heuristic=heuristic.astype(np.float32),
                             net_logit=net.astype(np.float32), depth=depth)

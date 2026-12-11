@@ -3,9 +3,10 @@
 import json
 
 import numpy as np
+import pytest
 
-from agents.tinypolicy.value_audit import (agent_view, decision_seed, pooled_demeaned_spearman, safe_name, spearman,
-                                           summarize, unseen)
+from agents.tinypolicy.value_audit import decision_seed, pooled_demeaned_spearman, safe_name, spearman, summarize, unseen
+from agents.tinypolicy.value_leaf import agent_view
 from agents.v1_search.agent import SearchBot
 from tests.test_tinypolicy import hand_state, move
 
@@ -76,3 +77,31 @@ def test_summary_rates_and_intervals(tmp_path):
     assert s["differs_from_current"]["unseen_adj"]["k"] == 0
     assert s["current_differs_from_logged"]["k"] == 0
     json.dumps(s)  # the summary is written as JSON
+
+
+def test_arceus_value_refuses_to_start_without_a_checkpoint(monkeypatch):
+    from agents.arceus_value.agent import ArceusValue
+
+    monkeypatch.delenv("ARCEUS_VALUE_NET", raising=False)
+    with pytest.raises(RuntimeError, match="ARCEUS_VALUE_NET"):
+        ArceusValue()
+
+
+def test_value_leaf_scores_in_leaf_units(tmp_path):
+    import torch
+
+    from agents.tinypolicy import encoder as enc
+    from agents.tinypolicy.value_leaf import ValueLeaf
+    from agents.tinypolicy.value_net import ValueNet
+    from agents.tinypolicy.vocab import Vocabs
+
+    sizes = Vocabs.load().sizes()
+    net = ValueNet(sizes, d_embed=0, hidden=(8,))
+    torch.save({"encoder": enc.layout(), "vocab_sizes": sizes,
+                "config": {"d_embed": 0, "hidden": (8,), "dropout": 0.0},
+                "state_dict": net.state_dict()}, str(tmp_path / "value_net.pt"))
+    leaf = ValueLeaf(tmp_path / "value_net.pt", fit=(0.5, -1.0))
+    state = hand_state()
+    logit = float(leaf.logits(leaf.encode([state]))[0])
+    assert leaf.score(state, state) == pytest.approx((logit + 1.0) / 0.5, rel=1e-6)
+    assert leaf.scores([]) == []
