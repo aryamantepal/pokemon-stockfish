@@ -4,7 +4,39 @@ A small MLP trained on Modal to predict P(win) from one position, scored against
 
 ## Verdict
 
-The value net beats Arceus's leaf score clearly. Held-out log-loss is 0.495 against 0.632, a paired difference of −0.137 (95% bootstrap over battles, −0.167 to −0.101). Brier is 0.162 against 0.222, and accuracy 75.3% against 63.1%. The intervals don't overlap, so this meets #198's success condition. Almost all of that gap comes from one thing the leaf score leaves out: opponent Pokémon not seen yet. The leaf score minus 2 per unseen opponent Pokémon reaches 0.488 log-loss and 76.1% accuracy. The net does not beat that corrected score: +0.007 log-loss (−0.001 to +0.016), −0.8 points of accuracy (−1.5 to −0.2). In Arceus's search the opponent has only the Pokémon it has revealed, so within one decision the correction shifts every heuristic-scored leaf by the same amount. It can only change a choice where those leaves are averaged with, or compared against, simulated battle ends, which are scored as a large win or loss. So the net's offline edge is weak evidence that it would pick better moves; only the in-battle test (step 3, not run) can show that. The data is pre-fix (below), and the maintainer will check the net on fresh post-fix battles once the Arceus rerun is done.
+The value net beats Arceus's leaf score clearly. Held-out log-loss is 0.495 against 0.632, a paired difference of −0.137 (95% bootstrap over battles, −0.167 to −0.101). Brier is 0.162 against 0.222, and accuracy 75.3% against 63.1%. The intervals don't overlap, so this meets #198's success condition. Almost all of that gap comes from one thing the leaf score leaves out: opponent Pokémon not seen yet. The leaf score minus 2 per unseen opponent Pokémon reaches 0.488 log-loss and 76.1% accuracy. The net does not beat that corrected score: +0.007 log-loss (−0.001 to +0.016), −0.8 points of accuracy (−1.5 to −0.2). In Arceus's search the opponent has only the Pokémon it has revealed, so within one decision the correction shifts every heuristic-scored leaf by the same amount. It can only change a choice where those leaves are averaged with, or compared against, simulated battle ends, which are scored as a large win or loss. So the net's offline edge is weak evidence that it would pick better moves. It would pick different ones: swapped in as Arceus's leaf score, it changes the move in 44% of 2,000 held-out decisions, against 29% for the same search run from another seed, while the corrected score changes none ([decision-change audit](#decision-change-audit)). Only the in-battle test (step 3, not run) can show whether those moves are better. The data is pre-fix (below), and the maintainer will check the net on fresh post-fix battles once the Arceus rerun is done.
+
+## Decision-change audit
+
+2,000 of Arceus's own decisions, drawn at random (seed 198) from the 14,379 where it searches in the 465 held-out battles (it searches whenever it has at least two legal actions; 311 decisions had one). They come from 459 battles: 399 decisions against Alakazam and 1,601 against Mewtwo. Each was searched four times at Arceus's fixed setting on Showdown's simulator, with the simulator's random stream started from the same seed for that decision each time. Two searches therefore play identical sims wherever they play the same pairs, and differ only where the leaf scores send them to different pairs. The same search with the same seed always returns the same move.
+
+| Leaf score | Move differs from the current leaf score's | 95% Wilson interval |
+|---|---|---|
+| Leaf score − 2 per unseen opponent | 0 of 2,000 (0.0%) | 0.0% to 0.2% |
+| Value net | 874 of 2,000 (43.7%) | 41.5% to 45.9% |
+| Current leaf score from another seed | 585 of 2,000 (29.3%) | 27.3% to 31.3% |
+
+- The −2 correction never changed a move. Within one decision it shifts every leaf by the same amount, and no simulated battle end (scored ±1000) sat close enough to a margin for that shift to matter.
+- The net changes the move in 44% of decisions. Part of any change rate is Arceus's own sampling: the search run from another seed changes 29% of moves, and the rerun differs from the move Arceus played in the logged battle about as often (591 of 2,000, 29.6%). The net's changes are not only that noise. Among the 1,415 decisions where the reseeded search kept the move, the net changed 577 (40.8%, 38.2% to 43.4%).
+- The net changes more moves early in the battle: 52% on turns 1 to 5 (36% from another seed), 47% on turns 6 to 15 (28%), 37% on turns 16 to 30 (28%) and 40% from turn 31 on (27%). Against each opponent the rate is about the same: 43% against Alakazam, 44% against Mewtwo.
+- The net switches more. 616 of its 2,000 choices are switches (30.8%, 28.8% to 32.9%), against 544 for the current score (27.2%) and 558 from another seed. It terastallizes as often (69, 69 and 59).
+
+The Wilson intervals treat the decisions as independent. They come from 459 battles, about four from each, so the intervals are somewhat too narrow.
+
+The net scores a leaf by its P(win) for the position as the agent would log it: the opponent moves the simulator drew from a sampled set are removed (the encoder already hides sampled items, abilities and Tera types). P(win) goes into the leaf score's units through the training battles' fit, `(logit p + 0.926) / 0.195`, so a simulated battle end weighs the same in every variant (±1000). The checkpoint is the Modal job's: on the CPU it reproduces the job's saved held-out predictions to within 5e-7.
+
+### Agreement on the leaves
+
+During each current-score search the net also scored every leaf the search scored: every simulated position after one turn and after two, a median of 840 per decision. The Spearman rank correlation between the net and the leaf score over those leaves:
+
+| | decisions | median | 25th to 75th percentile | below 0 |
+|---|---|---|---|---|
+| All leaves of a decision | 1,994 | 0.81 | 0.70 to 0.88 | 0.05% |
+| First-turn leaves only | 1,901 | 0.80 | 0.66 to 0.88 | 1.7% |
+
+Removing a decision's mean does not change a correlation within that decision. Pooled over all decisions, with each decision's mean removed from each score, the correlation is 0.758 (0.748 over first-turn leaves). It is lower where the net changed the move: a median of 0.77 per decision, against 0.83 where it kept it. A decision without a correlation (6 decisions, 99 for first-turn leaves) had fewer than three leaves or one score constant across them.
+
+So the two scores mostly agree on which leaves are better. At a correlation near 0.8 they still disagree on enough close calls for the search, which takes the worst reply to each action and then the best action, to land on a different action in 44% of decisions.
 
 ## Held-out results
 
@@ -113,6 +145,7 @@ The dataset on the volume (57 MB) costs about half a cent a month at $0.09 a GiB
 ## Files
 
 - `audit.md`, `audit.json`: the step 0 audit. `split.json`: the frozen held-out battles.
+- `decision-audit.json`: the decision-change audit's summary (`agents/tinypolicy/value_audit.py`). Four decisions first failed on a bug in the audit (an empty batch for the net when every sim of a round ended the battle) and were rerun after the fix, so its `wall_seconds` (36) covers only that rerun; the full run took 815 s.
 - `report.json`: the sweep (every validation check), the chosen config, and the held-out evaluation. It was rescored on a Mac from the job's saved predictions (`--rescore`) to add the comparison with the corrected leaf score. Every number both reports hold came out the same, to within 2e-15.
 - On the `stockfish-data` volume, `/checkpoints/value-net-v0/20261211T060558Z/`: `value_net.pt` (304 KB), `heldout_predictions.npz` and the job's own `report.json`. The dataset is at `/value-net-v0/dataset.npz`.
 
@@ -131,3 +164,11 @@ python -m agents.tinypolicy.value_net --dataset data/value-net-v0/dataset.npz --
 ```
 
 The split is read back from `split.json` when it exists, so a rebuild keeps the same held-out battles.
+
+The decision-change audit, on the CPU (about 14 minutes on a 10-core Mac, 4 processes with 2 simulator processes each, with no other heavy run going):
+
+```bash
+SHOWDOWN_DIR=$PWD/.showdown python -m agents.tinypolicy.value_audit --decisions data/decisions \
+    --checkpoint 20261211T060558Z/value_net.pt --work /tmp/value-audit --n 2000 --workers 4 \
+    --out results/value-net-v0-2026-12-11/decision-audit.json
+```
