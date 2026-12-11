@@ -9,7 +9,8 @@ An agent author gets four things:
 * ``DailyBudget``: a token and dollar cap per day (``ARENA_LLM_DAILY_USD``, default $2, and
   ``ARENA_LLM_DAILY_TOKENS``). Free-tier models cost $0, so the token cap is what limits them.
   ``chat`` raises ``BudgetExhausted`` once the day's cap is reached. It is saved to disk, so
-  restarting the agent does not reset it.
+  restarting the agent does not reset it. Agents that set the same ``ARENA_LLM_BUDGET_FILE``
+  share one cap.
 * ``LLMAgent``: a ``BaseAgent`` whose ``decide`` uses the client. When the budget is gone or a call
   fails, it plays the fallback agent (``HeuristicBot``) instead and sets ``fallback_used``.
   ``arena.remote`` tells the Arena server about that, and the server leaves those battles off the
@@ -571,13 +572,16 @@ class LLMClient:
         self.provider, self.model, self.agent = provider, model, agent
         self.price = price if price is not None else price_for(provider, model)
         self._key = ""
-        if spec.key_variable:
+        # A transport marked ``offline`` (``arena.llm_mock.MockTransport``) never reaches a provider, so the key is not read.
+        if spec.key_variable and not getattr(transport, "offline", False):
             self._key = env.get(spec.key_variable, "").strip()
             if not self._key:
                 raise LLMConfigError(f"{spec.key_variable} is not set (put it in .env.local)")
         self.base_url = (env.get(spec.url_variable, "").strip() or spec.default_url).rstrip("/")
         self.log_dir = Path(log_dir or env.get("ARENA_LLM_LOG_DIR", "").strip() or DEFAULT_LOG_DIR)
-        self.budget = budget if budget is not None else DailyBudget.from_env(self.log_dir / f"budget-{_UNSAFE.sub('_', agent)}.json", env)
+        # ARENA_LLM_BUDGET_FILE lets several agents share one cap, as the players of an LLM League run do
+        budget_path = env.get("ARENA_LLM_BUDGET_FILE", "").strip() or self.log_dir / f"budget-{_UNSAFE.sub('_', agent)}.json"
+        self.budget = budget if budget is not None else DailyBudget.from_env(budget_path, env)
         self.tracer = tracer if tracer is not None else tracer_from_env(env)
         if transport is None and provider == "anthropic":
             try:

@@ -313,7 +313,8 @@ class TimedAgentWrapper(BaseAgent):
 
 
 def load_agent_from_path(agent_path_or_keyword: str) -> BaseAgent:
-    """Loads an agent instance given a file path or keyword ('random', 'v0-heuristic')."""
+    """Loads an agent instance given a file path or keyword ('random', 'v0-heuristic', or an LLM League player such as
+    'llm:deepseek/deepseek-chat' and its dry-run copy 'llm-mock:deepseek/deepseek-chat')."""
     keyword = agent_path_or_keyword.strip().lower()
 
     if keyword in ("random", "randombot", "magikarp"):
@@ -339,6 +340,12 @@ def load_agent_from_path(agent_path_or_keyword: str) -> BaseAgent:
     if keyword in ("v2-pokechamp-cpu", "v2_pokechamp_cpu", "arceus-cpu", "arceuscpu"):
         from agents.arceus_cpu.agent import ArceusCPU
         return ArceusCPU()
+
+    if keyword.startswith(("llm:", "llm-mock:")):  # an LLM League player: llm:deepseek/deepseek-chat
+        from agents.llm_player.agent import LLMPlayer, parse_spec
+        kind, _, player = agent_path_or_keyword.strip().partition(":")
+        provider, model = parse_spec(player)
+        return LLMPlayer(provider, model, mock=kind.lower() == "llm-mock")
 
     path = Path(agent_path_or_keyword).resolve()
     if not path.exists():

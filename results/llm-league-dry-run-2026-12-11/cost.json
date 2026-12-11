@@ -1,0 +1,170 @@
+{
+  "run": "results/llm-league-dry-run-2026-12-11",
+  "mock": true,
+  "format": "gen9randombattlelongtimer",
+  "battles": 200,
+  "skipped": 0,
+  "reference_tokenizer": "deepseek",
+  "league_battles_per_opponent": 100,
+  "opponents": [
+    {
+      "opponent": "random",
+      "name": "Magikarp",
+      "battles": 40,
+      "turns_per_battle": 21.475,
+      "calls_per_battle": 22.925,
+      "prompt_tokens_per_call": 1384.5493238822248,
+      "tokens_per_turn": 1568.3307217694999,
+      "tokens_per_battle": 33679.90225000001,
+      "tokens_per_battle_min": 19025.0,
+      "tokens_per_battle_max": 116603.49000000002
+    },
+    {
+      "opponent": "max-power",
+      "name": "Rampardos",
+      "battles": 40,
+      "turns_per_battle": 19.975,
+      "calls_per_battle": 22.925,
+      "prompt_tokens_per_call": 1213.0468266085056,
+      "tokens_per_turn": 1489.2725657071337,
+      "tokens_per_battle": 29748.219499999996,
+      "tokens_per_battle_min": 13278.81,
+      "tokens_per_battle_max": 61347.0
+    },
+    {
+      "opponent": "v0-heuristic",
+      "name": "Alakazam",
+      "battles": 40,
+      "turns_per_battle": 22.7,
+      "calls_per_battle": 26.1,
+      "prompt_tokens_per_call": 1198.0738122605364,
+      "tokens_per_turn": 1474.750220264317,
+      "tokens_per_battle": 33476.83,
+      "tokens_per_battle_min": 18160.0,
+      "tokens_per_battle_max": 85981.23000000001
+    },
+    {
+      "opponent": "v1-search",
+      "name": "Mewtwo",
+      "battles": 40,
+      "turns_per_battle": 22.5,
+      "calls_per_battle": 26.475,
+      "prompt_tokens_per_call": 1188.669820585458,
+      "tokens_per_turn": 1498.1801111111113,
+      "tokens_per_battle": 33709.052500000005,
+      "tokens_per_battle_min": 20260.68,
+      "tokens_per_battle_max": 79969.53
+    },
+    {
+      "opponent": "v2-pokechamp",
+      "name": "Arceus",
+      "battles": 40,
+      "turns_per_battle": 22.35,
+      "calls_per_battle": 26.1,
+      "prompt_tokens_per_call": 1187.6631034482766,
+      "tokens_per_turn": 1485.7206823266226,
+      "tokens_per_battle": 33205.857250000015,
+      "tokens_per_battle_min": 15177.15,
+      "tokens_per_battle_max": 53711.0
+    }
+  ],
+  "models": [
+    {
+      "player": "deepseek/deepseek-chat",
+      "input_per_m": 0.3,
+      "output_per_m": 1.1,
+      "tokens_per_turn": 1502.9345091743119,
+      "tokens_per_battle": 32763.9723,
+      "usd_per_battle": 0.01151434413,
+      "usd_per_100": 1.151434413,
+      "usd_league": 5.757172065000001,
+      "own_battles": 25,
+      "own_usd_per_battle": 0.012443880000000001
+    },
+    {
+      "player": "deepseek/deepseek-flash",
+      "input_per_m": 0.3,
+      "output_per_m": 1.2,
+      "tokens_per_turn": 1502.9345091743119,
+      "tokens_per_battle": 32763.9723,
+      "usd_per_battle": 0.011724988184999998,
+      "usd_per_100": 1.1724988184999998,
+      "usd_league": 5.8624940925,
+      "own_battles": 25,
+      "own_usd_per_battle": 0.011634199999999999
+    },
+    {
+      "player": "mistral/mistral-small-latest",
+      "input_per_m": 0.2,
+      "output_per_m": 0.6,
+      "tokens_per_turn": 1727.5109300854162,
+      "tokens_per_battle": 37659.73827586207,
+      "usd_per_battle": 0.00850042606896552,
+      "usd_per_100": 0.8500426068965519,
+      "usd_league": 4.2502130344827584,
+      "own_battles": 25,
+      "own_usd_per_battle": 0.00855728
+    },
+    {
+      "player": "mistral/mistral-medium-latest",
+      "input_per_m": 0.5,
+      "output_per_m": 2.5,
+      "tokens_per_turn": 1727.5109300854162,
+      "tokens_per_battle": 37659.73827586207,
+      "usd_per_battle": 0.023672261206896552,
+      "usd_per_100": 2.367226120689655,
+      "usd_league": 11.836130603448275,
+      "own_battles": 25,
+      "own_usd_per_battle": 0.02534196
+    },
+    {
+      "player": "mistral/mistral-large-latest",
+      "input_per_m": 2.0,
+      "output_per_m": 6.0,
+      "tokens_per_turn": 1727.5109300854162,
+      "tokens_per_battle": 37659.73827586207,
+      "usd_per_battle": 0.08500426068965518,
+      "usd_per_100": 8.500426068965519,
+      "usd_league": 42.502130344827584,
+      "own_battles": 25,
+      "own_usd_per_battle": 0.086646
+    },
+    {
+      "player": "anthropic/claude-haiku-5-5",
+      "input_per_m": 0.1,
+      "output_per_m": 0.5,
+      "tokens_per_turn": 2277.1734987489576,
+      "tokens_per_battle": 49642.38227272728,
+      "usd_per_battle": 0.006240868863636364,
+      "usd_per_100": 0.6240868863636364,
+      "usd_league": 3.120434431818182,
+      "own_battles": 25,
+      "own_usd_per_battle": 0.00577364
+    },
+    {
+      "player": "anthropic/claude-sonnet-5-5",
+      "input_per_m": 2.0,
+      "output_per_m": 10.0,
+      "tokens_per_turn": 2277.1734987489576,
+      "tokens_per_battle": 49642.38227272728,
+      "usd_per_battle": 0.12481737727272729,
+      "usd_per_100": 12.48173772727273,
+      "usd_league": 62.408688636363635,
+      "own_battles": 25,
+      "own_usd_per_battle": 0.11478296
+    },
+    {
+      "player": "anthropic/claude-opus-5-5",
+      "input_per_m": 4.0,
+      "output_per_m": 20.0,
+      "tokens_per_turn": 2277.1734987489576,
+      "tokens_per_battle": 49642.38227272728,
+      "usd_per_battle": 0.24963475454545458,
+      "usd_per_100": 24.96347545454546,
+      "usd_league": 124.81737727272727,
+      "own_battles": 25,
+      "own_usd_per_battle": 0.24619423999999998
+    }
+  ],
+  "league_usd_all_models": 260.5546404811677
+}

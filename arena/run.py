@@ -36,7 +36,8 @@ def main() -> None:
         "--challenger",
         type=str,
         required=True,
-        help="Path to challenger agent file (e.g. agents/v0_heuristic/agent.py) or name ('v0-heuristic', 'random').",
+        help="Path to challenger agent file (e.g. agents/v0_heuristic/agent.py) or name ('v0-heuristic', 'random', "
+        "or an LLM League player: 'llm:deepseek/deepseek-chat', or 'llm-mock:deepseek/deepseek-chat' for a dry run with no API call).",
     )
     parser.add_argument(
         "--benchmark",

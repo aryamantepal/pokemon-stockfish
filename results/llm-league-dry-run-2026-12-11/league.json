@@ -1,0 +1,227 @@
+{
+  "date": "2026-12-11",
+  "mock": true,
+  "format": "gen9randombattlelongtimer",
+  "battles_per_pair": 5,
+  "timeout_s": 300.0,
+  "players": [
+    "deepseek/deepseek-chat",
+    "deepseek/deepseek-flash",
+    "mistral/mistral-small-latest",
+    "mistral/mistral-medium-latest",
+    "mistral/mistral-large-latest",
+    "anthropic/claude-haiku-5-5",
+    "anthropic/claude-sonnet-5-5",
+    "anthropic/claude-opus-5-5"
+  ],
+  "opponents": [
+    "random",
+    "max-power",
+    "v0-heuristic",
+    "v1-search",
+    "v2-pokechamp"
+  ],
+  "max_usd": null,
+  "pairs": [
+    {
+      "player": "deepseek/deepseek-chat",
+      "opponent": "random",
+      "file": "deepseek-deepseek-chat--vs--random.jsonl"
+    },
+    {
+      "player": "deepseek/deepseek-chat",
+      "opponent": "max-power",
+      "file": "deepseek-deepseek-chat--vs--max-power.jsonl"
+    },
+    {
+      "player": "deepseek/deepseek-chat",
+      "opponent": "v0-heuristic",
+      "file": "deepseek-deepseek-chat--vs--v0-heuristic.jsonl"
+    },
+    {
+      "player": "deepseek/deepseek-chat",
+      "opponent": "v1-search",
+      "file": "deepseek-deepseek-chat--vs--v1-search.jsonl"
+    },
+    {
+      "player": "deepseek/deepseek-chat",
+      "opponent": "v2-pokechamp",
+      "file": "deepseek-deepseek-chat--vs--v2-pokechamp.jsonl"
+    },
+    {
+      "player": "deepseek/deepseek-flash",
+      "opponent": "random",
+      "file": "deepseek-deepseek-flash--vs--random.jsonl"
+    },
+    {
+      "player": "deepseek/deepseek-flash",
+      "opponent": "max-power",
+      "file": "deepseek-deepseek-flash--vs--max-power.jsonl"
+    },
+    {
+      "player": "deepseek/deepseek-flash",
+      "opponent": "v0-heuristic",
+      "file": "deepseek-deepseek-flash--vs--v0-heuristic.jsonl"
+    },
+    {
+      "player": "deepseek/deepseek-flash",
+      "opponent": "v1-search",
+      "file": "deepseek-deepseek-flash--vs--v1-search.jsonl"
+    },
+    {
+      "player": "deepseek/deepseek-flash",
+      "opponent": "v2-pokechamp",
+      "file": "deepseek-deepseek-flash--vs--v2-pokechamp.jsonl"
+    },
+    {
+      "player": "mistral/mistral-small-latest",
+      "opponent": "random",
+      "file": "mistral-mistral-small-latest--vs--random.jsonl"
+    },
+    {
+      "player": "mistral/mistral-small-latest",
+      "opponent": "max-power",
+      "file": "mistral-mistral-small-latest--vs--max-power.jsonl"
+    },
+    {
+      "player": "mistral/mistral-small-latest",
+      "opponent": "v0-heuristic",
+      "file": "mistral-mistral-small-latest--vs--v0-heuristic.jsonl"
+    },
+    {
+      "player": "mistral/mistral-small-latest",
+      "opponent": "v1-search",
+      "file": "mistral-mistral-small-latest--vs--v1-search.jsonl"
+    },
+    {
+      "player": "mistral/mistral-small-latest",
+      "opponent": "v2-pokechamp",
+      "file": "mistral-mistral-small-latest--vs--v2-pokechamp.jsonl"
+    },
+    {
+      "player": "mistral/mistral-medium-latest",
+      "opponent": "random",
+      "file": "mistral-mistral-medium-latest--vs--random.jsonl"
+    },
+    {
+      "player": "mistral/mistral-medium-latest",
+      "opponent": "max-power",
+      "file": "mistral-mistral-medium-latest--vs--max-power.jsonl"
+    },
+    {
+      "player": "mistral/mistral-medium-latest",
+      "opponent": "v0-heuristic",
+      "file": "mistral-mistral-medium-latest--vs--v0-heuristic.jsonl"
+    },
+    {
+      "player": "mistral/mistral-medium-latest",
+      "opponent": "v1-search",
+      "file": "mistral-mistral-medium-latest--vs--v1-search.jsonl"
+    },
+    {
+      "player": "mistral/mistral-medium-latest",
+      "opponent": "v2-pokechamp",
+      "file": "mistral-mistral-medium-latest--vs--v2-pokechamp.jsonl"
+    },
+    {
+      "player": "mistral/mistral-large-latest",
+      "opponent": "random",
+      "file": "mistral-mistral-large-latest--vs--random.jsonl"
+    },
+    {
+      "player": "mistral/mistral-large-latest",
+      "opponent": "max-power",
+      "file": "mistral-mistral-large-latest--vs--max-power.jsonl"
+    },
+    {
+      "player": "mistral/mistral-large-latest",
+      "opponent": "v0-heuristic",
+      "file": "mistral-mistral-large-latest--vs--v0-heuristic.jsonl"
+    },
+    {
+      "player": "mistral/mistral-large-latest",
+      "opponent": "v1-search",
+      "file": "mistral-mistral-large-latest--vs--v1-search.jsonl"
+    },
+    {
+      "player": "mistral/mistral-large-latest",
+      "opponent": "v2-pokechamp",
+      "file": "mistral-mistral-large-latest--vs--v2-pokechamp.jsonl"
+    },
+    {
+      "player": "anthropic/claude-haiku-5-5",
+      "opponent": "random",
+      "file": "anthropic-claude-haiku-5-5--vs--random.jsonl"
+    },
+    {
+      "player": "anthropic/claude-haiku-5-5",
+      "opponent": "max-power",
+      "file": "anthropic-claude-haiku-5-5--vs--max-power.jsonl"
+    },
+    {
+      "player": "anthropic/claude-haiku-5-5",
+      "opponent": "v0-heuristic",
+      "file": "anthropic-claude-haiku-5-5--vs--v0-heuristic.jsonl"
+    },
+    {
+      "player": "anthropic/claude-haiku-5-5",
+      "opponent": "v1-search",
+      "file": "anthropic-claude-haiku-5-5--vs--v1-search.jsonl"
+    },
+    {
+      "player": "anthropic/claude-haiku-5-5",
+      "opponent": "v2-pokechamp",
+      "file": "anthropic-claude-haiku-5-5--vs--v2-pokechamp.jsonl"
+    },
+    {
+      "player": "anthropic/claude-sonnet-5-5",
+      "opponent": "random",
+      "file": "anthropic-claude-sonnet-5-5--vs--random.jsonl"
+    },
+    {
+      "player": "anthropic/claude-sonnet-5-5",
+      "opponent": "max-power",
+      "file": "anthropic-claude-sonnet-5-5--vs--max-power.jsonl"
+    },
+    {
+      "player": "anthropic/claude-sonnet-5-5",
+      "opponent": "v0-heuristic",
+      "file": "anthropic-claude-sonnet-5-5--vs--v0-heuristic.jsonl"
+    },
+    {
+      "player": "anthropic/claude-sonnet-5-5",
+      "opponent": "v1-search",
+      "file": "anthropic-claude-sonnet-5-5--vs--v1-search.jsonl"
+    },
+    {
+      "player": "anthropic/claude-sonnet-5-5",
+      "opponent": "v2-pokechamp",
+      "file": "anthropic-claude-sonnet-5-5--vs--v2-pokechamp.jsonl"
+    },
+    {
+      "player": "anthropic/claude-opus-5-5",
+      "opponent": "random",
+      "file": "anthropic-claude-opus-5-5--vs--random.jsonl"
+    },
+    {
+      "player": "anthropic/claude-opus-5-5",
+      "opponent": "max-power",
+      "file": "anthropic-claude-opus-5-5--vs--max-power.jsonl"
+    },
+    {
+      "player": "anthropic/claude-opus-5-5",
+      "opponent": "v0-heuristic",
+      "file": "anthropic-claude-opus-5-5--vs--v0-heuristic.jsonl"
+    },
+    {
+      "player": "anthropic/claude-opus-5-5",
+      "opponent": "v1-search",
+      "file": "anthropic-claude-opus-5-5--vs--v1-search.jsonl"
+    },
+    {
+      "player": "anthropic/claude-opus-5-5",
+      "opponent": "v2-pokechamp",
+      "file": "anthropic-claude-opus-5-5--vs--v2-pokechamp.jsonl"
+    }
+  ]
+}
