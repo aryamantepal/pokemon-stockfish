@@ -2,19 +2,62 @@ from __future__ import annotations
 
 import logging
 from abc import ABC, abstractmethod
-from typing import Any, Collection, Optional
+from typing import Any, Collection, Dict, Optional
 
 from pkmn_engine.action import Action
 from pkmn_engine.state import BattleState
 
 logger = logging.getLogger(__name__)
 
+# Why a lookahead agent decided on the fast sim instead of its own engine (``BaseAgent._record_fallback``).
+FALLBACK_REASONS = ("too_slow", "engine_failed", "engine_dead", "no_known_opponent", "no_showdown")
+_FALLBACK_PHRASES = {
+    "too_slow": "too slow",
+    "engine_failed": "failed",
+    "engine_dead": "is dead",
+    "no_known_opponent": "has no opponent Pokémon to play",
+    "no_showdown": "is the fast sim because Showdown is not installed",
+}
+_LOGGED_ONCE = {"no_showdown"}  # happens on every decision of a run, so only the first is logged
+
+
+class LookaheadFallbackError(Exception):
+    """A lookahead agent fell back to the fast sim while ``strict_fallbacks`` was on (``--no-fallback``).
+
+    The runners do not treat it as an agent exception: it stops the run. ``where`` is filled in by the runner
+    with the seat and battle."""
+
+    def __init__(self, reason: str, detail: str = "", agent: str = ""):
+        super().__init__(reason, detail, agent)
+        self.reason, self.detail, self.agent = reason, detail, agent
+        self.where = ""
+
+    def __str__(self) -> str:
+        where = f" ({self.where})" if self.where else ""
+        return f"{self.agent or 'agent'} fell back to the fast sim: {self.reason}{where}: {self.detail}"
+
 
 class BaseAgent(ABC):
-    """Base class for all Pokémon Stockfish agents (see AGENTS.md, Core agent interface)."""
+    """Base class for all Pokémon Stockfish agents (see AGENTS.md, Core agent interface).
+
+    ``fallbacks`` counts, by reason, the decisions a lookahead agent made on the fast sim instead of its own
+    engine. It stays empty for an agent with no lookahead. With ``strict_fallbacks`` set, a fallback raises
+    ``LookaheadFallbackError`` instead."""
 
     def __init__(self, name: str):
         self.name = name
+        self.fallbacks: Dict[str, int] = {}
+        self.strict_fallbacks = False
+
+    def _record_fallback(self, reason: str, detail: str = "") -> None:
+        """Counts one fallback to the fast sim, logs it, and raises in strict mode. Call it before deciding on the fast sim."""
+        if reason not in FALLBACK_REASONS:
+            raise ValueError(f"unknown fallback reason {reason!r}")
+        self.fallbacks[reason] = self.fallbacks.get(reason, 0) + 1
+        if self.strict_fallbacks:
+            raise LookaheadFallbackError(reason, detail, self.name)
+        if reason not in _LOGGED_ONCE or self.fallbacks[reason] == 1:
+            logger.warning("%s: lookahead engine %s, using the fast sim: %s", self.name, _FALLBACK_PHRASES[reason], detail)
 
     def reset(self, battle_id: str) -> None:
         """Called at the start of a new battle to reset internal state or beliefs."""
@@ -57,6 +100,7 @@ class PokeEnvAgentAdapter:
             reset_timeout_seconds=reset_timeout_seconds,
         )
         self.invalid_action_count = 0
+        self.strict_error: Optional[LookaheadFallbackError] = None  # --no-fallback: stops the run, see ``raise_strict_error``
         self._started: set[str] = set()
 
         from poke_env.player import Player
@@ -114,6 +158,12 @@ class PokeEnvAgentAdapter:
     def error_count(self) -> int:
         return self.timed.error_count
 
+    def raise_strict_error(self) -> None:
+        """Raises the ``LookaheadFallbackError`` a decision hit in strict mode, if one did."""
+        error, self.strict_error = self.strict_error, None
+        if error is not None:
+            raise error
+
     async def handle_choose_move(self, battle: Any) -> Any:
         import asyncio
 
@@ -127,6 +177,11 @@ class PokeEnvAgentAdapter:
             state = BattleState.from_poke_env(battle)
             action = await asyncio.to_thread(self.timed.choose_action, state)
         except AgentForfeit:
+            return ForfeitBattleOrder()
+        except LookaheadFallbackError as e:
+            # poke-env would log and drop an exception here and leave the battle hanging. Forfeit it, and let the
+            # runner raise the error once the battle ends (``raise_strict_error``).
+            self.strict_error = self.strict_error or e
             return ForfeitBattleOrder()
 
         order, invalid = self.resolve_order(self.timed, action, state, battle)

@@ -7,7 +7,6 @@ from collections import defaultdict
 from contextlib import ExitStack
 import itertools
 import json
-import logging
 import math
 from pathlib import Path
 import random
@@ -18,9 +17,8 @@ from typing import Any, Optional, Sequence
 import numpy as np
 
 from arena.bots import DEFAULT_TIMEOUT, decision_timeout
-from arena.local import FallbackCounter
 from arena.round_robin import DEFAULT_AGENTS
-from arena.runner import load_agent_from_path, run_showdown_tournament
+from arena.runner import load_agent_from_path, run_showdown_tournament, validate_fallback_fields
 from arena.replay import write_replay
 
 CPU_DEADLINE_SECONDS = DEFAULT_TIMEOUT  # 0.5 s: the CPU League fairness clock shared by every pool agent
@@ -118,7 +116,7 @@ def report(names, games, metadata, ratings=None):
         forfeits = sum(g['clocks'][side]['forfeited'] for g, side in losses)
         misses = sum(g['clocks'][side]['timeouts'] for g, side in involved)
         decisions = sum(g['clocks'][side].get('decisions', 0) for g, side in involved)
-        fallbacks = sum((g.get('fallbacks') or [0, 0])[side] for g, side in involved)
+        fallbacks = sum(g['challenger_fallbacks' if side == 0 else 'benchmark_fallbacks'] for g, side in involved)
         deadline = deadlines.get(n, default_deadline)
         deadline_text = f'{deadline:g} s' if deadline is not None else 'n/a'
         miss_rate = f'{100 * misses / decisions:.2f}%' if decisions else 'n/a'
@@ -153,6 +151,8 @@ def build_parser(root: Optional[Path] = None) -> argparse.ArgumentParser:
     parser.add_argument('--seed', type=int, default=100)
     parser.add_argument('--port', type=int, default=8000)
     parser.add_argument('--showdown-dir', type=Path, default=root / '.showdown')
+    parser.add_argument('--no-fallback', action='store_true',
+                        help='Stop with an error the first time a lookahead agent decides on the fast sim instead of its own engine.')
     return parser
 
 
@@ -200,18 +200,12 @@ def main(argv=None):
                     stalled_battles=0,
                     agent_decisions={n: 0 for n in names},
                     agent_timeouts={n: 0 for n in names},
-                    agent_fallbacks={n: 0 for n in names})
+                    agent_fallbacks={n: 0 for n in names},
+                    agent_fallback_reasons={n: {} for n in names},
+                    no_fallback=args.no_fallback)
     with socket.create_connection(('localhost', args.port), timeout=5):
         pass
     with ExitStack() as cleanup:
-        counter = FallbackCounter()
-        fallback_loggers = [logging.getLogger('agents')]
-        search_logger = logging.getLogger('agents.v1_search.agent')
-        if not search_logger.propagate:
-            fallback_loggers.append(search_logger)
-        for log in fallback_loggers:
-            log.addHandler(counter)
-            cleanup.callback(log.removeHandler, counter)
         agents = {}
         for name in names:
             agent = agents[name] = load_agent_from_path(name)
@@ -231,29 +225,30 @@ def main(argv=None):
             for split, count in [('fit', args.matches), ('held-out', args.held_out)]:
                 for a, b in schedule:
                     print(f'{split}: {a} vs {b} ({count} games)', flush=True)
-                    prev_fb = [counter.by_agent.get(agents[a].name, 0), counter.by_agent.get(agents[b].name, 0)]
 
                     def save(game):
                         protocol = game.pop('protocol')
-                        cur_a = counter.by_agent.get(agents[a].name, 0)
-                        cur_b = counter.by_agent.get(agents[b].name, 0)
-                        fb = [cur_a - prev_fb[0], cur_b - prev_fb[1]]
-                        prev_fb[0], prev_fb[1] = cur_a, cur_b
-                        game.update(a=a, b=b, split=split, fallbacks=fb)
+                        validate_fallback_fields(game, f"the game {game.get('battle_id', '?')}")
+                        game.update(a=a, b=b, split=split)
                         replay = write_replay(args.out / 'replays', game['battle_id'], protocol, a, b, battle_format=metadata['format'])
                         game['replay'] = str(replay.relative_to(args.out))
                         games.append(game)
                         for side, agent_spec in enumerate((a, b)):
                             metadata['agent_decisions'][agent_spec] += game['clocks'][side].get('decisions', 0)
                             metadata['agent_timeouts'][agent_spec] += game['clocks'][side].get('timeouts', 0)
-                            metadata['agent_fallbacks'][agent_spec] += fb[side]
+                            side_name = 'challenger' if side == 0 else 'benchmark'
+                            metadata['agent_fallbacks'][agent_spec] += game[f'{side_name}_fallbacks']
+                            for reason, n in game[f'{side_name}_fallback_reasons'].items():
+                                by_reason = metadata['agent_fallback_reasons'][agent_spec]
+                                by_reason[reason] = by_reason.get(reason, 0) + n
                         output.write(json.dumps(game) + '\n')
                         output.flush()
                     stats = run_showdown_tournament(agents[a], agents[b],
                                                     matches=count, server_port=args.port, on_battle=save,
                                                     battle_format=metadata['format'],
                                                     timeout_seconds=metadata['decision_seconds'],
-                                                    battle_timeout_seconds=metadata['watchdog_seconds'])
+                                                    battle_timeout_seconds=metadata['watchdog_seconds'],
+                                                    strict_fallbacks=args.no_fallback)
                     metadata['stalled_battles'] += stats.stalled_battles
                     training = [g for g in games if g['split'] == 'fit']
                     if split == 'fit':

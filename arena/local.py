@@ -30,11 +30,11 @@ from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Sequence,
 
 from arena.runner import (
     ArenaStatistics, FailedMoveStats, ResultsWriter, SwitchingStats, TimedAgentWrapper, _summarize_records,
-    battle_record, challenger_failed_moves, challenger_switching, challenger_tera_turn,
+    battle_fallbacks, battle_record, challenger_failed_moves, challenger_switching, challenger_tera_turn,
     is_fixed_team_format, load_agent_from_path,
 )
 from arena.sim import AgentForfeit
-from pkmn_engine.agent import PokeEnvAgentAdapter
+from pkmn_engine.agent import LookaheadFallbackError, PokeEnvAgentAdapter
 from pkmn_engine.showdown_sim import SHOWDOWN_DIR, available
 from pkmn_engine.state import IGNORE_OWN_TERA_ENV, BattleState
 
@@ -244,14 +244,13 @@ def play_battle(
     battle_timeout_seconds: float = 600.0,
     pool: Optional[ThreadPoolExecutor] = None,
     keep_protocol: bool = False,
-    fallback_counts: Optional[Callable[[], Tuple[int, int]]] = None,
     decision_log: Optional["DecisionLog"] = None,
 ) -> BattleResult:
     """Plays battle number ``index`` (0-based) and returns its result.
 
     The challenger is p1 on even indexes and p2 on odd ones. ``seed`` fixes the simulator's randomness
     (teams, rolls, speed ties); agents with their own unseeded randomness still vary.
-    ``fallback_counts`` returns the (challenger, benchmark) lookahead fallbacks logged so far.
+    The record's fallbacks are what each seat's own agent logged since the wrappers' last battle.
     ``decision_log`` records each decision of the sides it logs, written when the battle ends (not if it stalls)."""
     battle_id = f"battle-{battle_format}-{index + 1}"
     challenger_is_p1 = index % 2 == 0
@@ -274,7 +273,6 @@ def play_battle(
     mixer = random.Random(random.getrandbits(64) if seed is None else seed * 1_000_003 + index)
     sim_seed = [mixer.getrandbits(16) for _ in range(4)]
     player_seeds = [[mixer.getrandbits(16) for _ in range(4)] for _ in range(2)]
-    fallbacks_before = fallback_counts() if fallback_counts else (0, 0)
 
     own_pool = pool is None
     pool = pool or ThreadPoolExecutor(max_workers=2)
@@ -331,11 +329,8 @@ def play_battle(
                 })
     ours_clock = challenger.pop_battle_clock(battle_id)
     theirs_clock = benchmark.pop_battle_clock(battle_id)
-    record = battle_record(battle_id, battle_format, challenger, benchmark.name, outcome, turns, ours_clock)
-    if fallback_counts:
-        now = fallback_counts()
-        record["challenger_fallbacks"] = now[0] - fallbacks_before[0]
-        record["benchmark_fallbacks"] = now[1] - fallbacks_before[1]
+    record = battle_record(battle_id, battle_format, challenger, benchmark.name, outcome, turns, ours_clock,
+                           battle_fallbacks(challenger, benchmark, battle_id))
     return BattleResult(
         battle_id=battle_id, record=record, challenger_clock=ours_clock, benchmark_clock=theirs_clock,
         challenger_invalid=ours.invalid_actions, benchmark_invalid=theirs.invalid_actions,
@@ -350,21 +345,6 @@ def _outcome(battle: Any) -> str:
     return "win" if battle.won else "loss" if battle.lost else "draw"
 
 
-class FallbackCounter(logging.Handler):
-    """Counts the search agents' "using the fast sim" warnings by agent name (Mewtwo's lookahead was too slow or
-    failed, or Showdown's sim rejected an Arceus position)."""
-
-    def __init__(self) -> None:
-        super().__init__(level=logging.WARNING)
-        self.by_agent: Dict[str, int] = {}
-
-    def emit(self, record: logging.LogRecord) -> None:
-        message = record.getMessage()
-        if "using the fast sim" in message:
-            name = message.split(":", 1)[0]
-            self.by_agent[name] = self.by_agent.get(name, 0) + 1
-
-
 # --- worker processes -------------------------------------------------------------------------------
 
 _worker: Dict[str, Any] = {}
@@ -377,20 +357,20 @@ def _init_worker(config: Dict[str, Any]) -> None:
     challenger = load_agent_from_path(config["challenger"])
     benchmark = load_agent_from_path(config["benchmark"])
     timeout, reset_timeout = config["timeout_seconds"], config["reset_timeout_seconds"]
-    counter = FallbackCounter()
-    logging.getLogger("agents").addHandler(counter)  # agents.v1_search and agents.pokechamp_nollm (Arceus) both warn
     _worker.update(
         config=config,
-        challenger=TimedAgentWrapper(challenger, timeout, reset_timeout_seconds=reset_timeout, seed=config["seed"]),
+        challenger=TimedAgentWrapper(
+            challenger, timeout, reset_timeout_seconds=reset_timeout, seed=config["seed"], seat="challenger"),
         benchmark=TimedAgentWrapper(
             benchmark, timeout, reset_timeout_seconds=reset_timeout,
-            seed=None if config["seed"] is None else config["seed"] + 1,
+            seed=None if config["seed"] is None else config["seed"] + 1, seat="benchmark",
         ),
         host=BattleHost(),
         pool=ThreadPoolExecutor(max_workers=2),
-        counter=counter,
         log=None,
     )
+    for side in ("challenger", "benchmark"):
+        _worker[side].set_strict_fallbacks(config["strict_fallbacks"])
     if config.get("decision_log"):
         from arena.decision_log import DecisionLog
 
@@ -401,20 +381,21 @@ def _play_index(index: int) -> Optional[BattleResult]:
     """Plays battle ``index`` on this worker. A battle the runner can't finish (the Node host fails, or a line
     poke-env can't parse) is logged and returns None, and the worker starts a fresh Node for the next one."""
     w, c = _worker, _worker["config"]
-    names = (w["challenger"].name, w["benchmark"].name)
-    counts = lambda: tuple(w["counter"].by_agent.get(n, 0) for n in names)
     try:
         return play_battle(
             w["host"], w["challenger"], w["benchmark"], index=index, battle_format=c["battle_format"], seed=c["seed"],
             challenger_team=c["challenger_team"], benchmark_team=c["benchmark_team"],
-            battle_timeout_seconds=c["battle_timeout_seconds"], pool=w["pool"], fallback_counts=counts,
+            battle_timeout_seconds=c["battle_timeout_seconds"], pool=w["pool"],
             decision_log=w["log"],
         )
+    except LookaheadFallbackError:
+        raise  # --no-fallback: the run stops, the battle is not dropped
     except Exception:
         logger.exception("battle %d failed in the runner and was dropped", index + 1)
         battle_id = f"battle-{c['battle_format']}-{index + 1}"
         w["challenger"].pop_battle_clock(battle_id)
         w["benchmark"].pop_battle_clock(battle_id)
+        w["challenger"].take_fallbacks(), w["benchmark"].take_fallbacks()  # a dropped battle's fallbacks are not the next one's
         w["host"].restart()
         return None
 
@@ -441,6 +422,8 @@ def run_local_tournament(
     on_result: Optional[Callable[[BattleResult], None]] = None,
     decision_log: Optional[str] = None,
     log_sides: Sequence[str] = ("challenger",),
+    strict_fallbacks: bool = False,
+    first_battle: int = 1,
 ) -> ArenaStatistics:
     """Plays ``matches`` battles between two agents (a keyword or path, as ``load_agent_from_path`` takes)
     on ``workers`` processes and returns the same statistics ``run_showdown_tournament`` does.
@@ -449,7 +432,10 @@ def run_local_tournament(
     A battle that outlives ``battle_timeout_seconds``, or fails inside the runner, is counted in
     ``stalled_battles`` and left out, as the server path does; the series goes on. Fixed-team formats need a team for each side (Showdown export text).
     ``decision_log`` is a directory for the decision log of ``log_sides`` (``arena/decision_log.py``); None, the
-    default, logs nothing."""
+    default, logs nothing. With ``strict_fallbacks``, a lookahead agent's fall back to the fast sim raises
+    ``LookaheadFallbackError`` in the worker and stops the run. ``first_battle`` numbers the first battle (1 by
+    default); a battle's number fixes its sides and, with ``seed``, its seeds, so a run from ``first_battle`` N plays
+    the same battles as numbers N onwards of a run from 1."""
     if is_fixed_team_format(battle_format) and not (challenger_team and benchmark_team):
         raise ValueError(f"{battle_format} needs a team for both sides (Showdown export format)")
     if not available():
@@ -459,6 +445,7 @@ def run_local_tournament(
         timeout_seconds=timeout_seconds, reset_timeout_seconds=reset_timeout_seconds,
         battle_timeout_seconds=battle_timeout_seconds, challenger_team=challenger_team, benchmark_team=benchmark_team,
         decision_log=decision_log, log_sides=tuple(log_sides), run=None,
+        strict_fallbacks=strict_fallbacks,
     )
     if decision_log:
         from arena.decision_log import new_run_id
@@ -474,7 +461,7 @@ def run_local_tournament(
         initializer=_init_worker, initargs=(config,),
     )
     try:
-        futures = [executor.submit(_play_index, i) for i in range(matches)]
+        futures = [executor.submit(_play_index, i) for i in range(first_battle - 1, first_battle - 1 + matches)]
         for future in as_completed(futures):
             result = future.result()
             if result is None or result.stalled:

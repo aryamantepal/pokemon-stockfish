@@ -8,7 +8,7 @@ import pytest
 
 from agents.random.agent import RandomBot
 from arena.local import BattleHost, HostError, Seat, play_battle, run_local_tournament
-from arena.runner import TimedAgentWrapper, battle_record, new_battle_clock
+from arena.runner import FALLBACK_FIELDS, TimedAgentWrapper, battle_record, new_battle_clock
 from pkmn_engine.agent import BaseAgent
 from pkmn_engine.showdown_sim import available
 
@@ -167,7 +167,8 @@ def test_the_record_has_the_server_paths_fields(host, pool):
     ta, tb, result = play(host, pool, RandomBot("A"), RandomBot("B"), seed=5)
     reference = battle_record("battle-x", "gen9randombattle", ta, "B", "win", 1, new_battle_clock())
     assert set(reference) <= set(result.record)
-    assert set(result.record) - set(reference) == set()  # no extras without a fallback counter
+    assert set(result.record) - set(reference) == set(FALLBACK_FIELDS)  # the fallback fields are all it adds
+    assert result.record["challenger_fallbacks"] == result.record["benchmark_fallbacks"] == 0
     r = result.record
     assert r["format"] == "gen9randombattle" and r["challenger"] == "A" and r["benchmark"] == "B"
     assert isinstance(r["turns"], int) and r["turns"] > 0 and r["unplayed"] is False
@@ -185,6 +186,19 @@ def test_jsonl_from_a_tournament(tmp_path):
     assert all(set(r) >= {"outcome", "turns", "latency_mean_ms", "latency_max_ms", "timeouts", "random_moves", "agent_exceptions", "unplayed"} for r in rows)
     assert stats.challenger_wins + stats.benchmark_wins + stats.draws == 4
     assert stats.tera_turns is not None and len(stats.tera_turns) == 4
+
+
+@needs_showdown
+def test_a_run_from_a_later_battle_replays_the_same_battles(tmp_path):
+    """--first-battle: battle 3 of a run from 3 is battle 3 of a run from 1 (deterministic agents, same seed)."""
+    full, tail = tmp_path / "full.jsonl", tmp_path / "tail.jsonl"
+    run_local_tournament("max-power", "max-power", matches=4, workers=1, seed=5, results_jsonl=str(full))
+    run_local_tournament("max-power", "max-power", matches=2, workers=1, seed=5, results_jsonl=str(tail), first_battle=3)
+    rows = {r["battle_id"]: r for r in map(json.loads, full.read_text().splitlines())}
+    later = [json.loads(l) for l in tail.read_text().splitlines()]
+    assert sorted(r["battle_id"] for r in later) == ["battle-gen9randombattle-3", "battle-gen9randombattle-4"]
+    for r in later:
+        assert (r["outcome"], r["turns"]) == (rows[r["battle_id"]]["outcome"], rows[r["battle_id"]]["turns"])
 
 
 @needs_showdown
@@ -261,6 +275,6 @@ def test_a_battle_that_fails_in_the_runner_is_dropped_and_the_host_restarted(mon
                   battle_timeout_seconds=60.0)
     with ThreadPoolExecutor(max_workers=2) as threads:
         monkeypatch.setattr(local, "_worker", dict(config=config, challenger=challenger, benchmark=benchmark, host=host,
-                                                   pool=threads, counter=local.FallbackCounter()))
+                                                   pool=threads))
         assert local._play_index(0) is None
     assert host.restarts == 1
