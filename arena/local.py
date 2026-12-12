@@ -197,7 +197,11 @@ class Seat:
         if self.log is not None:
             from arena.decision_log import decision_row
 
-            self.log.append(decision_row(state, action, own=self._random_moves() == random_before))
+            own = self._random_moves() == random_before
+            # An agent that keeps its search (agents/arceus_traced) sets last_search in the call that just finished;
+            # a missed deadline or an exception leaves own False, and the search is not this move's
+            search = getattr(self.timed.agent, "last_search", None) if own else None
+            self.log.append(decision_row(state, action, own=own, search=search))
         message = order.message
         return message.removeprefix("/choose ")
 
@@ -318,6 +322,7 @@ def play_battle(
     battle = ours.battle
     outcome = _outcome(battle)
     turns = battle.turn
+    fallbacks = battle_fallbacks(challenger, benchmark, battle_id)
     if decision_log is not None and not stalled:
         for side, seat, other in (("challenger", ours, theirs), ("benchmark", theirs, ours)):
             if seat.log:
@@ -326,11 +331,12 @@ def play_battle(
                     "player_seeds": player_seeds, "format": battle_format, "side": side, "role": seat.role,
                     "agent": seat.timed.name, "opponent": other.timed.name,
                     "outcome": _outcome(seat.battle), "turns": seat.battle.turn,
+                    "fallbacks": {s: dict(fallbacks[f"{s}_fallback_reasons"]) for s in ("challenger", "benchmark")},
                 })
     ours_clock = challenger.pop_battle_clock(battle_id)
     theirs_clock = benchmark.pop_battle_clock(battle_id)
     record = battle_record(battle_id, battle_format, challenger, benchmark.name, outcome, turns, ours_clock,
-                           battle_fallbacks(challenger, benchmark, battle_id))
+                           fallbacks)
     return BattleResult(
         battle_id=battle_id, record=record, challenger_clock=ours_clock, benchmark_clock=theirs_clock,
         challenger_invalid=ours.invalid_actions, benchmark_invalid=theirs.invalid_actions,
@@ -424,6 +430,7 @@ def run_local_tournament(
     log_sides: Sequence[str] = ("challenger",),
     strict_fallbacks: bool = False,
     first_battle: int = 1,
+    run_id: Optional[str] = None,
 ) -> ArenaStatistics:
     """Plays ``matches`` battles between two agents (a keyword or path, as ``load_agent_from_path`` takes)
     on ``workers`` processes and returns the same statistics ``run_showdown_tournament`` does.
@@ -435,7 +442,8 @@ def run_local_tournament(
     default, logs nothing. With ``strict_fallbacks``, a lookahead agent's fall back to the fast sim raises
     ``LookaheadFallbackError`` in the worker and stops the run. ``first_battle`` numbers the first battle (1 by
     default); a battle's number fixes its sides and, with ``seed``, its seeds, so a run from ``first_battle`` N plays
-    the same battles as numbers N onwards of a run from 1."""
+    the same battles as numbers N onwards of a run from 1. ``run_id`` names the decision log's run (default: a new
+    ``decision_log.new_run_id``)."""
     if is_fixed_team_format(battle_format) and not (challenger_team and benchmark_team):
         raise ValueError(f"{battle_format} needs a team for both sides (Showdown export format)")
     if not available():
@@ -450,7 +458,7 @@ def run_local_tournament(
     if decision_log:
         from arena.decision_log import new_run_id
 
-        config["run"] = new_run_id()
+        config["run"] = run_id or new_run_id()
     names = (load_agent_from_path(challenger).name, load_agent_from_path(benchmark).name)
     writer = ResultsWriter(results_jsonl)
     results: List[BattleResult] = []

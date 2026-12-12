@@ -27,6 +27,10 @@ websocket.
 ``POKECHAMP_DECISION_LOG``, when set to a path, gets one JSON line per decision: its time, whether the deeper turns
 finished, and which answer it played (``answer``): ``depth2`` (``depth<N>`` for the search's depth N, every turn
 done), ``depth1``, ``depth1-partial`` (some of the first turn's rounds) or ``heuristic``.
+
+``record_search`` (a class attribute, off here; ``agents/arceus_traced`` turns it on) keeps each decision's root
+search in ``last_search`` (``search_record``), which the local runner's decision log stores as the line's ``search``
+(#198). It reads what the search computes anyway and changes no decision.
 """
 
 from __future__ import annotations
@@ -38,8 +42,8 @@ import threading
 import time
 from typing import Any, Dict, Optional, Tuple
 
-from agents.pokechamp.search import (Budget, Engine, SearchTimeout, depth_settings, heuristic_roles, minimax,
-                                     replies_setting, search_settings)
+from agents.pokechamp.search import (Budget, DecisionTrace, Engine, Roles, SearchTimeout, depth_settings,
+                                     heuristic_roles, minimax, replies_setting, search_settings)
 from agents.v0_heuristic.agent import HeuristicBot
 from agents.v1_search.agent import default_engine, is_default_fast_sim
 from pkmn_engine.action import Action
@@ -51,10 +55,49 @@ from pkmn_engine.state import BattleState
 logger = logging.getLogger(__name__)
 
 STALLED_AFTER_S = 2.0  # a simulator request unanswered this long is stuck: one takes tens of milliseconds
+VALUE_DECIMALS = 4  # search values in ``search_record``
+
+
+def search_record(trace: DecisionTrace, chosen: Action, engine: str, settings: Dict[str, int]) -> Dict[str, Any]:
+    """One decision's root search as JSON-ready data, for the decision log's ``search`` field (#198).
+
+    - ``candidates``: our root actions (``[type, choice, terastallize]``), in the order the search proposed them;
+    - ``values``: each candidate's value from the root call, over every reply (the agent's reduce over replies of each
+      pair's mean over sims). Under the pruned search (``root_depth`` 1) that is the first turn; every candidate has
+      one, so they rank all the siblings;
+    - ``deep_values``: the deeper value of each candidate the pruned search kept, else None (all None when the
+      deeper turns did not finish: ``depth2_completed`` False);
+    - ``replies`` and ``pair_values``: the opponent's root replies and the mean over sims of each (candidate, reply)
+      pair (None when there were no replies to search);
+    - ``best``: the action the search returned; ``engine``: ``showdown`` or ``fast`` (a fast-sim fallback).
+
+    A battle end in a sim scores +-(1000 + turns left) (``search._terminal_value``); other leaves are in
+    ``SearchBot.evaluate_state``'s units."""
+    from arena.decision_log import action_to_json
+
+    root = trace.root_values or []
+    deep: Dict[Action, float] = {}
+    if trace.values is not None and trace.values is not trace.root_values and trace.depth2_completed:
+        deep = dict(trace.values)
+    pairs = trace.pair_values
+    return {
+        "kind": "minimax",
+        "engine": engine,
+        **settings,
+        "root_depth": 1 if settings.get("depth", 1) >= 2 and settings.get("top_k", 0) > 0 else settings.get("depth", 1),
+        "candidates": [action_to_json(a) for a, _ in root],
+        "values": [round(v, VALUE_DECIMALS) for _, v in root],
+        "deep_values": [None if a not in deep else round(deep[a], VALUE_DECIMALS) for a, _ in root],
+        "replies": [action_to_json(a) for a in trace.root_replies or []],
+        "pair_values": None if pairs is None else [[round(v, VALUE_DECIMALS) for v in row] for row in pairs],
+        "depth2_completed": trace.depth2_completed,
+        "best": action_to_json(chosen),
+    }
 
 
 class PokeChampNoLLM(BaseAgent):
     speed_beliefs = False  # True: weight the opponent's sampled sets by who moved first (pkmn_engine/speed_evidence.py)
+    record_search = False  # True: keep each decision's root search in ``last_search`` (see the module docstring)
 
     def __init__(self, name: str = "PokeChampNoLLM"):
         super().__init__(name=name)
@@ -66,6 +109,10 @@ class PokeChampNoLLM(BaseAgent):
         self.sweep_value = None  # None: SearchBot's default (agents.v1_search.agent.SWEEP_VALUE)
         self.speed_tracker = SpeedTracker()
         self.monotone_eval = True  # False: SearchBot's evaluation from before the monotone fix, for A/B runs
+        # With ``record_search``: the last decision's ``search_record`` (None when it played without a finished
+        # search), and the search's own record keyed by the state it searched, until choose_action reads it.
+        self.last_search: Optional[Dict[str, Any]] = None
+        self._searched: Optional[Tuple[BattleState, Dict[str, Any]]] = None
 
     def read_settings(self) -> None:
         """Sets the search's settings from the ``POKECHAMP_*`` environment variables. A subclass can fix them instead."""
@@ -86,6 +133,7 @@ class PokeChampNoLLM(BaseAgent):
 
     def choose_action(self, state: BattleState) -> Action:
         started = time.monotonic()
+        self.last_search = self._searched = None
         self._raise_pending_strict()
         if self.speed_beliefs:
             self.speed_tracker.update(state)  # attaches the move orders seen so far to the opponent's Pokémon
@@ -106,6 +154,9 @@ class PokeChampNoLLM(BaseAgent):
             with open(log, "a") as f:
                 f.write(json.dumps({"ms": round((time.monotonic() - started) * 1000, 1), "depth2_completed": done,
                                     "answer": answer}) + "\n")
+        searched = self._searched
+        if searched is not None and searched[0] is state:  # not an abandoned search of an earlier decision
+            self.last_search = {**searched[1], "answer": answer, "ms": round((time.monotonic() - started) * 1000, 1)}
         return action
 
     def _answer_by_deadline(self, state: BattleState, budget: Budget) -> Tuple[Action, str]:
@@ -183,6 +234,19 @@ class PokeChampNoLLM(BaseAgent):
     def _search(self, state: BattleState, engine: Engine, budget: Optional[Budget]) -> Action:
         roles = heuristic_roles(engine, self.sweep_value, self.monotone_eval)
         roles.budget = budget
-        return minimax(state, self.depth, roles, engine, reduce=self.reduce,
-                       samples=self.samples, top_k=self.top_k, samples2=self.samples2,
-                       top_k_replies=self.top_k_replies)
+        return self._minimax(state, roles, engine)
+
+    def _minimax(self, state: BattleState, roles: Roles, engine: Engine) -> Action:
+        """``minimax`` at this agent's settings; with ``record_search``, also its ``search_record``."""
+        trace = DecisionTrace() if self.record_search else None
+        if trace is not None:
+            roles.trace = trace
+        action = minimax(state, self.depth, roles, engine, reduce=self.reduce,
+                         samples=self.samples, top_k=self.top_k, samples2=self.samples2,
+                         top_k_replies=self.top_k_replies)
+        if trace is not None:
+            settings = {"depth": self.depth, "samples": self.samples, "samples2": self.samples2, "top_k": self.top_k,
+                        "top_k_replies": self.top_k_replies}
+            kind = "fast" if isinstance(engine, DeterministicEngine) else "showdown"
+            self._searched = (state, search_record(trace, action, kind, settings))
+        return action

@@ -16,7 +16,7 @@ import os
 from typing import Optional
 
 from agents.arceus.agent import Arceus
-from agents.pokechamp.search import Budget, Engine, heuristic_roles, minimax
+from agents.pokechamp.search import Budget, Engine, heuristic_roles
 from agents.tinypolicy.value_leaf import ValueLeaf
 from pkmn_engine.action import Action
 from pkmn_engine.state import BattleState
@@ -35,5 +35,4 @@ class ArceusValue(Arceus):
         roles.evaluate = self.leaf.score
         roles.evaluate_many = self.leaf.scores
         roles.budget = budget
-        return minimax(state, self.depth, roles, engine, reduce=self.reduce, samples=self.samples, top_k=self.top_k,
-                       samples2=self.samples2, top_k_replies=self.top_k_replies)
+        return self._minimax(state, roles, engine)

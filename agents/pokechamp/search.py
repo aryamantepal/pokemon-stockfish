@@ -70,6 +70,12 @@ class DecisionTrace:
     # At depth 2 (``_pruned_values``): True when every kept action got its second turn (the values are depth-2 values),
     # False when the time budget ran out first (the values are the depth-1 ones), None when depth 2 wasn't tried.
     depth2_completed: Optional[bool] = None
+    # The root call's values for every candidate, kept when ``values`` is later replaced by the deeper values of the
+    # kept actions (one turn deep under ``_pruned_values``, else the search's depth); the opponent's replies; and the
+    # mean over sims of each (candidate, reply) pair (candidates x replies; None when there were no replies).
+    root_values: Optional[List[Tuple[Action, float]]] = None
+    root_replies: Optional[List[Action]] = None
+    pair_values: Optional[List[List[float]]] = None
     _claimed: bool = False
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
 
@@ -316,21 +322,26 @@ def _action_values(engine: Engine, state: BattleState, opp_state: BattleState, d
 
     At depth 1 every round goes to the engine at once (``_rounds``). Deeper, each round's positions are searched before
     the next round is played."""
-    root = roles.trace is not None and roles.trace.claim_values()
+    trace = roles.trace if roles.trace is not None and roles.trace.claim_values() else None  # set at the root only
     node = _Node.of(roles, state, opp_state)
     if not node.replies:
         flat = _unsearched(roles, state, opp_state, node)
-        if root:
-            roles.trace.values = flat
+        if trace is not None:
+            trace.values = trace.root_values = flat
+            trace.root_replies = []
         return flat
+    if trace is not None and keep is None:
+        keep = {}  # only read for the trace
     jobs = [(state, opp_state, node.steps, max(1, samples))]
     source = _rounds(engine, jobs, roles.budget) if depth == 1 else _rounds_one_by_one(engine, jobs)
     try:
         result = _node_values(engine, node, depth, roles, reduce, samples, source, keep, interruptible, report)
     finally:
         source.close()
-    if root:
-        roles.trace.values = result
+    if trace is not None:
+        trace.values = trace.root_values = result
+        trace.root_replies = list(node.replies)
+        trace.pair_values = keep["pair_values"] if keep else None
     return result
 
 

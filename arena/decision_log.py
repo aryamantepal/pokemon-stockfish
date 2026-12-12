@@ -26,6 +26,11 @@ The fields of a line:
   ``own`` is False a random legal move was played instead, and ``chosen`` is either the agent's illegal action or,
   after a missed deadline, an exception or no action, that random move. A dataset leaves those lines out.
 - ``outcome``: ``win``, ``loss`` or ``draw`` for this side. ``turns``: the battle's last turn.
+- ``fallbacks``: each seat's fast-sim fallback decisions in the battle by reason, ``{"challenger": {...},
+  "benchmark": {...}}`` (the per-battle record's ``*_fallback_reasons``); an empty dict is a clean seat. Missing from
+  lines written before #198's generator.
+- ``search``: only for an agent with ``last_search`` set after the decision (``agents/arceus_traced``), and only when
+  ``own`` is True: the agent's root search values for the decision (``agents.pokechamp_nollm.agent.search_record``).
 """
 
 from __future__ import annotations
@@ -157,15 +162,19 @@ def state_from_dict(d: Mapping[str, Any]) -> BattleState:
     )
 
 
-def decision_row(state: BattleState, chosen: Optional[Action], own: bool) -> Dict[str, Any]:
+def decision_row(state: BattleState, chosen: Optional[Action], own: bool,
+                 search: Optional[Mapping[str, Any]] = None) -> Dict[str, Any]:
     """The per-decision fields of a line; ``DecisionLog.write_battle`` adds the battle's."""
-    return {
+    row: Dict[str, Any] = {
         "turn": state.turn_number,
         "state": state_to_dict(state),
         "legal": [action_to_json(a) for a in state.get_legal_actions()],
         "chosen": None if chosen is None else action_to_json(chosen),
         "own": own,
     }
+    if search is not None:
+        row["search"] = dict(search)
+    return row
 
 
 class DecisionLog:
