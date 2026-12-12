@@ -1,0 +1,130 @@
+{
+ "paired_battles": 200,
+ "only_in_one_run": [],
+ "arceus_value": {
+  "outcomes": {
+   "loss": 102,
+   "win": 98
+  },
+  "score": 98.0,
+  "n": 200,
+  "rate": 0.49,
+  "wilson95": [
+   0.42156278331213176,
+   0.5588141232154135
+  ],
+  "fallbacks": {
+   "challenger": {
+    "decisions": 0,
+    "battles": 0,
+    "reasons": {}
+   },
+   "benchmark": {
+    "decisions": 15,
+    "battles": 6,
+    "reasons": {
+     "no_known_opponent": 5,
+     "too_slow": 10
+    }
+   }
+  },
+  "challenger_timeouts": 0,
+  "challenger_random_moves": 0,
+  "agent_exceptions": 0,
+  "unplayed": 0,
+  "latency_mean_ms": 344.38559999999995,
+  "latency_max_ms": 1818.14,
+  "mean_turns": 28.895,
+  "clean_battles": 194,
+  "loadavg": {
+   "samples": 175,
+   "every_s": 15,
+   "one_min": {
+    "mean": 8.926514285714287,
+    "max": 16.96,
+    "min": 4.96
+   },
+   "five_min": {
+    "mean": 8.846171428571429,
+    "max": 11.58
+   },
+   "cpus": 10
+  },
+  "start": "2026-12-12T07:51:53Z",
+  "end": "2026-12-12T08:35:41Z exit 0"
+ },
+ "arceus": {
+  "outcomes": {
+   "loss": 91,
+   "win": 109
+  },
+  "score": 109.0,
+  "n": 200,
+  "rate": 0.545,
+  "wilson95": [
+   0.47578611372488105,
+   0.6125178069011651
+  ],
+  "fallbacks": {
+   "challenger": {
+    "decisions": 0,
+    "battles": 0,
+    "reasons": {}
+   },
+   "benchmark": {
+    "decisions": 5,
+    "battles": 3,
+    "reasons": {
+     "no_known_opponent": 5
+    }
+   }
+  },
+  "challenger_timeouts": 0,
+  "challenger_random_moves": 0,
+  "agent_exceptions": 0,
+  "unplayed": 0,
+  "latency_mean_ms": 258.28915,
+  "latency_max_ms": 934.31,
+  "mean_turns": 26.705,
+  "clean_battles": 197,
+  "loadavg": {
+   "samples": 131,
+   "every_s": 15,
+   "one_min": {
+    "mean": 7.416106870229007,
+    "max": 10.48,
+    "min": 5.32
+   },
+   "five_min": {
+    "mean": 7.333435114503817,
+    "max": 8.06
+   },
+   "cpus": 10
+  },
+  "start": "2026-12-12T08:35:41Z",
+  "end": "2026-12-12T09:08:28Z exit 0"
+ },
+ "paired": {
+  "a_minus_b": -0.055,
+  "ci95": [
+   -0.1430888772702677,
+   0.03308887727026769
+  ],
+  "a_only": 35,
+  "b_only": 46,
+  "mcnemar_p": 0.26641230967132035
+ },
+ "paired_clean": {
+  "n": 191,
+  "score_a": 93.0,
+  "score_b": 103.0,
+  "a_minus_b": -0.05235602094240838,
+  "ci95": [
+   -0.1417401288623214,
+   0.03702808697750465
+  ],
+  "a_only": 33,
+  "b_only": 43,
+  "mcnemar_p": 0.3018724904870077
+ }
+}

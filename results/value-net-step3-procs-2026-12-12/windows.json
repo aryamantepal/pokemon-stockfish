@@ -1,0 +1,141 @@
+{
+ "arceus-value": [
+  {
+   "battle": 15,
+   "fallbacks": 1,
+   "reasons": {
+    "no_known_opponent": 1
+   },
+   "played_between": [
+    "07:51:53Z",
+    "08:04:37Z"
+   ],
+   "exact": false,
+   "overlaps": [
+    "tests",
+    "dryrun"
+   ],
+   "load1_mean": 10.41
+  },
+  {
+   "battle": 16,
+   "fallbacks": 1,
+   "reasons": {
+    "no_known_opponent": 1
+   },
+   "played_between": [
+    "07:51:53Z",
+    "08:04:37Z"
+   ],
+   "exact": false,
+   "overlaps": [
+    "tests",
+    "dryrun"
+   ],
+   "load1_mean": 10.41
+  },
+  {
+   "battle": 35,
+   "fallbacks": 10,
+   "reasons": {
+    "too_slow": 10
+   },
+   "played_between": [
+    "07:51:53Z",
+    "08:04:37Z"
+   ],
+   "exact": false,
+   "overlaps": [
+    "tests",
+    "dryrun"
+   ],
+   "load1_mean": 10.41
+  },
+  {
+   "battle": 93,
+   "fallbacks": 1,
+   "reasons": {
+    "no_known_opponent": 1
+   },
+   "played_between": [
+    "08:14:24Z",
+    "08:14:29Z"
+   ],
+   "exact": true,
+   "overlaps": [],
+   "load1_mean": 6.04
+  },
+  {
+   "battle": 126,
+   "fallbacks": 1,
+   "reasons": {
+    "no_known_opponent": 1
+   },
+   "played_between": [
+    "08:20:00Z",
+    "08:20:05Z"
+   ],
+   "exact": true,
+   "overlaps": [],
+   "load1_mean": 8.27
+  },
+  {
+   "battle": 194,
+   "fallbacks": 1,
+   "reasons": {
+    "no_known_opponent": 1
+   },
+   "played_between": [
+    "08:34:24Z",
+    "08:34:34Z"
+   ],
+   "exact": true,
+   "overlaps": [],
+   "load1_mean": 5.55
+  }
+ ],
+ "arceus-plain": [
+  {
+   "battle": 137,
+   "fallbacks": 3,
+   "reasons": {
+    "no_known_opponent": 3
+   },
+   "played_between": [
+    "08:58:29Z",
+    "08:58:34Z"
+   ],
+   "exact": true,
+   "overlaps": [],
+   "load1_mean": 7.48
+  },
+  {
+   "battle": 173,
+   "fallbacks": 1,
+   "reasons": {
+    "no_known_opponent": 1
+   },
+   "played_between": [
+    "09:03:51Z",
+    "09:03:56Z"
+   ],
+   "exact": true,
+   "overlaps": [],
+   "load1_mean": 7.22
+  },
+  {
+   "battle": 199,
+   "fallbacks": 1,
+   "reasons": {
+    "no_known_opponent": 1
+   },
+   "played_between": [
+    "09:08:02Z",
+    "09:08:12Z"
+   ],
+   "exact": true,
+   "overlaps": [],
+   "load1_mean": 8.67
+  }
+ ]
+}

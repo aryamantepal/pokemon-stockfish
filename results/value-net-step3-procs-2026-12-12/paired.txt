@@ -1,0 +1,4 @@
+200 paired battles
+A results/value-net-step3-procs-2026-12-12/arceus-value.jsonl: 98/200 (49.0%, 95% 42.2% to 55.9%)
+B results/value-net-step3-procs-2026-12-12/arceus-plain.jsonl: 109/200 (54.5%, 95% 47.6% to 61.3%)
+A minus B: -5.5 points, 95% -14.3 to +3.3; A won and B lost 35, the reverse 46, McNemar p = 0.266
