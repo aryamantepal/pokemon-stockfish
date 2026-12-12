@@ -200,7 +200,7 @@ class Seat:
             own = self._random_moves() == random_before
             # An agent that keeps its search (agents/arceus_traced) sets last_search in the call that just finished;
             # a missed deadline or an exception leaves own False, and the search is not this move's
-            search = getattr(self.timed.agent, "last_search", None) if own else None
+            search = getattr(getattr(self.timed, "agent", None), "last_search", None) if own else None
             self.log.append(decision_row(state, action, own=own, search=search))
         message = order.message
         return message.removeprefix("/choose ")

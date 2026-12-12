@@ -1,0 +1,64 @@
+{
+ "options": {
+  "loss": "pairwise",
+  "clip": 10.0,
+  "temperature": 0.5,
+  "margin": 0.1,
+  "hard": false,
+  "hidden": [
+   256,
+   256
+  ],
+  "d_embed": 16,
+  "dropout": 0.3,
+  "id_dropout": 0.5,
+  "weight_decay": 0.1,
+  "lr": 0.0003,
+  "batch_size": 128,
+  "max_steps": 30,
+  "eval_every": 10,
+  "patience": 10,
+  "seed": 0,
+  "device": "cpu"
+ },
+ "rows": {
+  "fit": 669,
+  "validation": 0,
+  "heldout": 63
+ },
+ "best_step": 30,
+ "history": [
+  {
+   "step": 10,
+   "train_loss": 0.65637,
+   "seconds": 0.1
+  },
+  {
+   "step": 20,
+   "train_loss": 0.63368,
+   "seconds": 0.2
+  },
+  {
+   "step": 30,
+   "train_loss": 0.63066,
+   "seconds": 0.3
+  }
+ ],
+ "validation": null,
+ "heldout": {
+  "loss": 0.66098,
+  "rows": 63.0,
+  "siblings_mean": 7.03175,
+  "top1_best": 0.1746,
+  "top1_chance": 0.17785,
+  "pair_accuracy": 0.67479,
+  "pairs": 1313.0,
+  "played_agreement": 0.19048
+ },
+ "params": 1108637,
+ "train_seconds": 0.3,
+ "device": "cpu",
+ "dataset": "rank-ds/dataset.npz",
+ "torch_version": "2.15.0",
+ "python_version": "3.14.7"
+}

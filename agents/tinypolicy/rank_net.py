@@ -7,8 +7,11 @@ The net is value net v0's (``value_net.ValueNet``: embeddings of every token id 
 13 outputs, one per slot of ``actions.py``, and the illegal slots masked from the legal mask in the input.
 
 The values are in ``SearchBot.evaluate_state``'s units, where a battle end in a sim is +-1000, so each is clipped to
-``+-clip`` first; ``temperature`` sets how far apart two values must be to count as a clear preference (about 5 units is
-one logit of P(win) on v0's fit, ``value_leaf.LEAF_FIT``). Over a decision's siblings (the slots with a value):
+``+-clip`` first; ``temperature`` sets how far apart two values must be to count as a clear preference. The defaults
+come from the 10-battle dry run (``results/value-net-v1-2026-12-12/``), not from tuning: siblings are close, with a
+median spread of 1.36 units between a decision's best and worst root value and a median gap of 0.18 between the best
+two, so ``temperature`` 0.5, ``margin`` 0.1 and ``clip`` 10 (90% of root values were between -1.3 and 8.4). Over a
+decision's siblings (the slots with a value):
 
 - ``listwise``: cross-entropy from ``softmax(clip(v) / temperature)`` to ``softmax(scores)``;
 - ``pairwise`` (RankNet): for each pair of siblings whose values differ by at least ``margin``, binary cross-entropy of
@@ -44,9 +47,9 @@ from agents.tinypolicy.value_net import ValueNet
 from agents.tinypolicy.vocab import Vocabs
 
 LOSSES = ("listwise", "pairwise")
-CLIP = 50.0
-TEMPERATURE = 5.0
-MARGIN = 0.5
+CLIP = 10.0
+TEMPERATURE = 0.5
+MARGIN = 0.1
 VAL_SEED = 1198  # the validation battles, drawn from the training battles; the held-out split uses 198
 VAL_FRAC = 0.1
 MASKED = -1e9

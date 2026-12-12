@@ -1,0 +1,31 @@
+{
+ "issue": 198,
+ "decisions": "rank-dryrun",
+ "dataset": "rank-dryrun/../rank-ds/dataset.npz",
+ "clean_battles": false,
+ "shards": 1,
+ "lines": 784,
+ "kept": 732,
+ "dropped": {
+  "no_search": 17,
+  "not_own": 0,
+  "fast_engine": 0,
+  "seat_fallback": 0,
+  "other_seat_fallback": 0,
+  "too_few_slots": 0,
+  "flat_values": 35
+ },
+ "candidates_without_a_legal_slot": 0,
+ "battles": 10,
+ "heldout_battles": 1,
+ "heldout_decisions": 63,
+ "battle_tags": {
+  "clean": 10
+ },
+ "matchups": {
+  "Arceus v Arceus": 10
+ },
+ "siblings_mean": 7.56,
+ "played_is_best_root": 0.6858,
+ "seconds": 0.3
+}
