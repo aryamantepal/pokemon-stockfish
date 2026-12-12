@@ -3684,14 +3684,14 @@
 {
 "agent": "mewtwo",
 "outcome": "win",
-"turns": 32,
-"protocol": "378278fa9e210a8f"
+"turns": 23,
+"protocol": "fa935c12b859825a"
 },
 {
 "agent": "arceus",
 "outcome": "win",
-"turns": 11,
-"protocol": "48a367a8387d32ba"
+"turns": 20,
+"protocol": "dfb0dd8d87abff09"
 }
 ],
 "battles_fast": [

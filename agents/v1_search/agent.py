@@ -59,6 +59,13 @@ NOOP_SWITCH_MARGIN = 0.75
 # Don't start a lookahead round the timing estimate puts past this. The harness deadline
 # is 500 ms, and a round sometimes runs about twice the estimate.
 ROUND_CAP_S = 0.30
+# A pair normally costs about 0.5 ms. No timing sample counts for more than this (a paused process once
+# timed a round at 640 s a pair); at this cost a round of even two pairs is past the cap anyway.
+PAIR_SAMPLE_CAP_S = ROUND_CAP_S
+# After this many decisions in a row that skipped the lookahead as too slow, time a few pairs again.
+# Nothing is timed while rounds are skipped, so without this a high estimate never comes down.
+RETIME_EVERY = 5
+RETIME_PAIRS = 4
 # The Showdown subprocess gets slower after a few hundred battles; start a fresh one.
 ENGINE_RECYCLE_BATTLES = 150
 
@@ -103,6 +110,11 @@ def default_engine():
     return ShowdownSimEngine(seed=42) if showdown_available() else DeterministicEngine(seed=42)
 
 
+def is_default_fast_sim(engine: object) -> bool:
+    """True when ``engine`` is the fast sim that ``default_engine`` hands out because Showdown is not installed."""
+    return isinstance(engine, DeterministicEngine) and not showdown_available()
+
+
 class SearchBot(BaseAgent):
     """Tier 1 reference bot: one turn of sampled lookahead over its actions and the opponent's replies.
 
@@ -138,6 +150,7 @@ class SearchBot(BaseAgent):
         self.worst_case_weight = worst_case_weight
         self.fallback = DeterministicEngine(seed=42)
         self._pair_seconds = 0.0  # running estimate of one step_many pair's cost
+        self._skipped_rounds = 0  # decisions in a row whose first round was too slow to start
         self._announced_engine = False
         self._calibrated = False
         self._owns_engine = engine is None
@@ -158,6 +171,7 @@ class SearchBot(BaseAgent):
         self._announced_engine = False
         self._calibrated = False
         self._pair_seconds = 0.0
+        self._skipped_rounds = 0
 
     def _calibrate_engine(self) -> None:
         if self._calibrated:
@@ -180,7 +194,17 @@ class SearchBot(BaseAgent):
                 self.name, (str(e).splitlines() or [""])[0],
             )
             return
-        self._pair_seconds = (time.perf_counter() - start) / len(pairs)
+        self._pair_seconds = min((time.perf_counter() - start) / len(pairs), PAIR_SAMPLE_CAP_S)
+
+    def _time_sample(self, per_pair: float) -> None:
+        """Folds one round's cost a pair into the estimate, clamped to PAIR_SAMPLE_CAP_S. A slower round
+        becomes the estimate at once, so the next decision does not repeat it against the clock; a faster
+        one decays it (EWMA)."""
+        per_pair = min(per_pair, PAIR_SAMPLE_CAP_S)
+        if not self._pair_seconds or per_pair > self._pair_seconds:
+            self._pair_seconds = per_pair
+        else:
+            self._pair_seconds += 0.3 * (per_pair - self._pair_seconds)
 
     @property
     def engine(self):
@@ -399,14 +423,21 @@ class SearchBot(BaseAgent):
                         break  # this round wouldn't finish in time
                     # The first round may overrun the budget by half, but not the hard cap (the deadline is 2x the budget)
                     if projected > ROUND_CAP_S or start + projected > deadline + self.budget_ms / 2000.0:
-                        raise _OutOfTime(f"{len(pairs)} pairs at {self._pair_seconds * 1000:.2f} ms each")
+                        self._skipped_rounds += 1
+                        if self._skipped_rounds < RETIME_EVERY:
+                            raise _OutOfTime(f"{len(pairs)} pairs at {self._pair_seconds * 1000:.2f} ms each")
+                        # The estimate is stale: replace it with a fresh measurement and try again
+                        probe = [(actions[i], replies[j]) for i, j in pairs[:RETIME_PAIRS]]
+                        engine.step_many(state, opp_state, probe)
+                        self._pair_seconds = min((time.perf_counter() - start) / len(probe), PAIR_SAMPLE_CAP_S)
+                        self._skipped_rounds = 0
+                        start = time.perf_counter()
+                        projected = len(pairs) * self._pair_seconds
+                        if projected > ROUND_CAP_S or start + projected > deadline + self.budget_ms / 2000.0:
+                            raise _OutOfTime(f"{len(pairs)} pairs at {self._pair_seconds * 1000:.2f} ms each (re-timed)")
                 results = engine.step_many(state, opp_state, [(actions[i], replies[j]) for i, j in pairs])
-                per_pair = (time.perf_counter() - start) / len(pairs)
-                # A slow round becomes the estimate immediately, so the next decision does not repeat it
-                if self._pair_seconds and per_pair > self._pair_seconds:
-                    self._pair_seconds = per_pair
-                else:
-                    self._pair_seconds = 0.7 * self._pair_seconds + 0.3 * per_pair if self._pair_seconds else per_pair
+                self._skipped_rounds = 0
+                self._time_sample((time.perf_counter() - start) / len(pairs))
                 for (i, j), result in zip(pairs, results):
                     totals[i, j] = totals.get((i, j), 0.0) + self.evaluate_state(result.state1, result.state2)
                     counts[i, j] = counts.get((i, j), 0) + 1
@@ -439,16 +470,24 @@ class SearchBot(BaseAgent):
             return legal[0]
         engine = self.engine
         known = state.opponent_revealed_team or [state.opponent_active]
-        if not getattr(engine, "alive", True) or all(p.is_fainted for p in known):
-            # A dead engine process, or no opponent Pokémon the sim could play (its next one is unrevealed)
+        on_fast_sim = self._owns_engine and is_default_fast_sim(engine)  # Showdown is not installed
+        if on_fast_sim:
+            self._record_fallback("no_showdown", "Showdown is not installed")
+        reason, detail = None, ""
+        if not getattr(engine, "alive", True):
+            reason, detail = "engine_dead", "the lookahead process is not running"
+        elif all(p.is_fainted for p in known):
+            reason, detail = "no_known_opponent", "no opponent Pokémon the sim could play (its next one is unrevealed)"
+        if reason is not None:
+            if not on_fast_sim:  # already counted as no_showdown: it was on the fast sim anyway
+                self._record_fallback(reason, detail)
             engine = self.fallback
         try:
             action = self._choose(engine, state, legal, deadline)
         except RuntimeError as e:  # the engine failed or is too slow here: decide on the fast sim
             if engine is self.fallback:
                 raise
-            reason = "too slow" if isinstance(e, _OutOfTime) else "failed"
-            logger.warning("%s: lookahead engine %s, using the fast sim: %s", self.name, reason, (str(e).splitlines() or [""])[0])
+            self._record_fallback("too_slow" if isinstance(e, _OutOfTime) else "engine_failed", (str(e).splitlines() or [""])[0])
             action = self._choose(self.fallback, state, legal, max(deadline, time.perf_counter() + 0.05))
         if action.terastallize:
             species = state.active_pokemon.species if state.active_pokemon else "?"

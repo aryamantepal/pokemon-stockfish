@@ -37,9 +37,12 @@ and flag any agent whose miss rate exceeds 2%.
 win-rate matrices with Wilson 95% intervals, and loss accounting (including
 decision counts, miss rates, and lookahead fallbacks).
 `battles.jsonl` records outcomes, per-side deadline misses, forfeits, and
-fast-sim fallbacks, battle IDs and local replay paths. `ratings.csv` records
+fast-sim fallbacks (`challenger_fallbacks`, `benchmark_fallbacks` and their
+`*_fallback_reasons`, read from each seat's own agent instance), battle IDs and local replay paths. `ratings.csv` records
 cumulative full-history fits after each training block. `metadata.json` records
-run settings and aggregate per-agent decision/timeout/fallback counts. Watchdog
+run settings and aggregate per-agent decision/timeout/fallback counts
+(`agent_fallback_reasons` splits them by reason). `--no-fallback` stops the run
+at the first fast-sim fallback. Watchdog
 stalls abort the run with partial artifacts rather than treating uncompleted
 games as draws.
 

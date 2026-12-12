@@ -4,7 +4,10 @@ import argparse
 import logging
 import sys
 from typing import Optional
-from arena.runner import is_fixed_team_format, load_agent_from_path, print_scorecard, run_tournament
+from arena.runner import (
+    MissingFallbackFields, is_fixed_team_format, load_agent_from_path, print_scorecard, run_tournament,
+)
+from pkmn_engine.agent import LookaheadFallbackError
 
 
 def battle_timeout(explicit: Optional[float], decision_timeout: float) -> float:
@@ -46,6 +49,14 @@ def main() -> None:
         type=int,
         default=10,
         help="Number of matches to execute. Default: 10.",
+    )
+    parser.add_argument(
+        "--first-battle",
+        type=int,
+        default=1,
+        help="With --engine local, the number of the first battle to play (1 by default): with the same --seed, "
+             "battles keep the numbers, sides and seeds they have in a run from 1, so an interrupted run can be "
+             "finished in a fresh process.",
     )
     parser.add_argument(
         "--format",
@@ -129,6 +140,13 @@ def main() -> None:
     )
 
     parser.add_argument(
+        "--no-fallback",
+        action="store_true",
+        help="Stop the run with an error the first time a lookahead agent (either seat) decides on the fast sim "
+        "instead of its own engine (too slow, engine failed or dead, no opponent Pokémon to play, or Showdown "
+        "not installed). Without it, fallbacks are counted per seat and reason in the records and the scorecard.",
+    )
+    parser.add_argument(
         "--log-decisions",
         type=str,
         default=None,
@@ -152,6 +170,10 @@ def main() -> None:
         parser.error("--workers is only supported with --engine local")
     if args.workers is not None and args.workers < 1:
         parser.error("--workers must be at least 1")
+    if args.first_battle != 1 and args.engine != "local":
+        parser.error("--first-battle is only supported with --engine local")
+    if args.first_battle < 1:
+        parser.error("--first-battle must be at least 1")
     if args.log_decisions and args.engine != "local":
         parser.error("--log-decisions is only supported with --engine local")
     if args.engine == "fast-sim" and is_fixed_team_format(args.format):
@@ -181,54 +203,65 @@ def main() -> None:
         print(f"❌ Error loading agent: {e}", file=sys.stderr)
         sys.exit(1)
 
-    if args.engine == "local":
-        from arena.local import default_workers, run_local_tournament
-        from arena.runner import load_team
-        workers = args.workers or default_workers()
-        print(f"Workers: {min(workers, args.matches)}")
-        stats = run_local_tournament(
-            challenger=args.challenger,
-            benchmark=args.benchmark,
-            matches=args.matches,
-            battle_format=args.format,
-            workers=workers,
-            timeout_seconds=args.timeout,
-            battle_timeout_seconds=battle_timeout(args.battle_timeout, args.timeout),
-            seed=args.seed,
-            challenger_team=load_team(args.challenger_team or args.team),
-            benchmark_team=load_team(args.benchmark_team or args.team),
-            results_jsonl=args.results_jsonl,
-            decision_log=args.log_decisions,
-            log_sides=("challenger", "benchmark") if args.log_sides == "both" else (args.log_sides,),
-        )
-    elif args.engine == "showdown":
-        from arena.runner import load_team, run_showdown_tournament
-        from arena.server import parse_server_address
-        host, port = parse_server_address(args.server)
-        stats = run_showdown_tournament(
-            challenger=challenger_agent,
-            benchmark=benchmark_agent,
-            matches=args.matches,
-            battle_format=args.format,
-            server_host=host,
-            server_port=port,
-            timeout_seconds=args.timeout,
-            battle_timeout_seconds=battle_timeout(args.battle_timeout, args.timeout),
-            challenger_team=load_team(args.challenger_team or args.team),
-            benchmark_team=load_team(args.benchmark_team or args.team),
-            results_jsonl=args.results_jsonl,
-        )
-    else:
-        stats = run_tournament(
-            challenger=challenger_agent,
-            benchmark=benchmark_agent,
-            matches=args.matches,
-            battle_format=args.format,
-            replay_dir=args.replay_dir,
-            seed=args.seed,
-            timeout_seconds=args.timeout,
-            results_jsonl=args.results_jsonl,
-        )
+    try:
+        if args.engine == "local":
+            from arena.local import default_workers, run_local_tournament
+            from arena.runner import load_team
+            workers = args.workers or default_workers()
+            print(f"Workers: {min(workers, args.matches)}")
+            stats = run_local_tournament(
+                challenger=args.challenger,
+                benchmark=args.benchmark,
+                matches=args.matches,
+                battle_format=args.format,
+                workers=workers,
+                timeout_seconds=args.timeout,
+                battle_timeout_seconds=battle_timeout(args.battle_timeout, args.timeout),
+                seed=args.seed,
+                challenger_team=load_team(args.challenger_team or args.team),
+                benchmark_team=load_team(args.benchmark_team or args.team),
+                results_jsonl=args.results_jsonl,
+                decision_log=args.log_decisions,
+                log_sides=("challenger", "benchmark") if args.log_sides == "both" else (args.log_sides,),
+                strict_fallbacks=args.no_fallback,
+                first_battle=args.first_battle,
+            )
+        elif args.engine == "showdown":
+            from arena.runner import load_team, run_showdown_tournament
+            from arena.server import parse_server_address
+            host, port = parse_server_address(args.server)
+            stats = run_showdown_tournament(
+                challenger=challenger_agent,
+                benchmark=benchmark_agent,
+                matches=args.matches,
+                battle_format=args.format,
+                server_host=host,
+                server_port=port,
+                timeout_seconds=args.timeout,
+                battle_timeout_seconds=battle_timeout(args.battle_timeout, args.timeout),
+                challenger_team=load_team(args.challenger_team or args.team),
+                benchmark_team=load_team(args.benchmark_team or args.team),
+                results_jsonl=args.results_jsonl,
+                strict_fallbacks=args.no_fallback,
+            )
+        else:
+            stats = run_tournament(
+                challenger=challenger_agent,
+                benchmark=benchmark_agent,
+                matches=args.matches,
+                battle_format=args.format,
+                replay_dir=args.replay_dir,
+                seed=args.seed,
+                timeout_seconds=args.timeout,
+                results_jsonl=args.results_jsonl,
+                strict_fallbacks=args.no_fallback,
+            )
+    except LookaheadFallbackError as e:
+        print(f"❌ --no-fallback: {e}", file=sys.stderr)
+        sys.exit(2)
+    except MissingFallbackFields as e:
+        print(f"❌ Bug in the runner: {e}", file=sys.stderr)
+        sys.exit(3)
 
     print_scorecard(stats)
     if args.results_jsonl:

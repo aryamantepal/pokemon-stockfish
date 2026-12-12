@@ -92,7 +92,7 @@ About 160,000 Mewtwo decisions encode in about a minute. On MPS an epoch over ab
 
 ## PPO self-play (#178)
 
-`python -m agents.tinypolicy.ppo` fine-tunes a checkpoint with PPO on the local runner: the policy samples its own actions against a population (Mewtwo, Alakazam, Rampardos, the start checkpoint and frozen snapshots), a KL penalty keeps it near the start policy, and the outcome is the only reward. `--bench N` measures battles a minute with no update. The design, throughput and the first short run (no gain over the BC start against Mewtwo) are in [`results/tinypolicy-ppo-2026-12-08/`](../results/tinypolicy-ppo-2026-12-08/README.md). The update runs in eval mode, so dropout in the start checkpoint does not change the log-probs.
+`python -m agents.tinypolicy.ppo` fine-tunes a checkpoint with PPO on the local runner: the policy samples its own actions against a population (Mewtwo, Alakazam, Rampardos, the start checkpoint and frozen snapshots), a KL penalty keeps it near the start policy, and the outcome is the only reward. `--bench N` measures battles a minute with no update. The design, throughput and the first short run (no gain over the BC start against Mewtwo) are in [`results/tinypolicy-ppo-2026-12-08/`](../results/tinypolicy-ppo-2026-12-08/README.md). A 300-iteration run from the best BC checkpoint also gained nothing (145 of 500 against Mewtwo, against 151 for its start, p = 0.7): [`results/tinypolicy-ppo-long-2026-12-09/`](../results/tinypolicy-ppo-long-2026-12-09/README.md). The update runs in eval mode, so dropout in the start checkpoint does not change the log-probs.
 
 ## More teacher data (#171)
 
