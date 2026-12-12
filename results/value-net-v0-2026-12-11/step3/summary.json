@@ -1,0 +1,115 @@
+{
+ "paired_battles": 200,
+ "only_in_one_run": [],
+ "arceus_value": {
+  "outcomes": {
+   "loss": 114,
+   "win": 86
+  },
+  "score": 86.0,
+  "n": 200,
+  "rate": 0.43,
+  "wilson95": [
+   0.36334322333434416,
+   0.4992951223584731
+  ],
+  "fallbacks": {
+   "challenger": {
+    "decisions": 0,
+    "battles": 0,
+    "reasons": {}
+   },
+   "benchmark": {
+    "decisions": 46,
+    "battles": 19,
+    "reasons": {
+     "no_known_opponent": 8,
+     "too_slow": 38
+    }
+   }
+  },
+  "challenger_timeouts": 0,
+  "challenger_random_moves": 0,
+  "agent_exceptions": 0,
+  "unplayed": 0,
+  "latency_mean_ms": 393.55385,
+  "latency_max_ms": 2389.87,
+  "mean_turns": 28.12,
+  "clean_battles": 181
+ },
+ "arceus": {
+  "outcomes": {
+   "loss": 100,
+   "win": 100
+  },
+  "score": 100.0,
+  "n": 200,
+  "rate": 0.5,
+  "wilson95": [
+   0.43136085960389187,
+   0.5686391403961082
+  ],
+  "fallbacks": {
+   "challenger": {
+    "decisions": 0,
+    "battles": 0,
+    "reasons": {}
+   },
+   "benchmark": {
+    "decisions": 12,
+    "battles": 5,
+    "reasons": {
+     "too_slow": 10,
+     "no_known_opponent": 2
+    }
+   }
+  },
+  "challenger_timeouts": 0,
+  "challenger_random_moves": 0,
+  "agent_exceptions": 0,
+  "unplayed": 0,
+  "latency_mean_ms": 335.3261,
+  "latency_max_ms": 1472.27,
+  "mean_turns": 27.33,
+  "clean_battles": 195
+ },
+ "paired": {
+  "a_minus_b": -0.07,
+  "ci95": [
+   -0.15622005828984376,
+   0.016220058289843756
+  ],
+  "a_only": 32,
+  "b_only": 46,
+  "mcnemar_p": 0.14053828626952244
+ },
+ "paired_clean": {
+  "n": 176,
+  "score_a": 78.0,
+  "score_b": 87.0,
+  "a_minus_b": -0.05113636363636364,
+  "ci95": [
+   -0.14223531741137377,
+   0.039962590138646496
+  ],
+  "a_only": 29,
+  "b_only": 38,
+  "mcnemar_p": 0.3284320626971899
+ },
+ "loadavg": {
+  "samples": 192,
+  "every_s": 15,
+  "one_min": {
+   "mean": 11.11125,
+   "max": 24.36,
+   "min": 4.84
+  },
+  "five_min": {
+   "mean": 11.187760416666668,
+   "max": 16.16
+  },
+  "cpus": 10
+ },
+ "start": "2026-12-11T08:28:52Z",
+ "end": "2026-12-11T09:16:57Z"
+}

@@ -66,3 +66,6 @@ logs/
 # Tiny policy (#171): decision logs and checkpoints stay local. Never commit data or weights.
 /data/
 /checkpoints/
+
+# Modal (#197): the client keeps its token in ~/.modal.toml. Never commit a copy of it.
+.modal.toml
