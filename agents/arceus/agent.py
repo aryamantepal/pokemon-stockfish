@@ -17,7 +17,9 @@ The settings are fixed here. Unlike ``PokeChampNoLLM``, Arceus ignores the ``POK
 variable left in a server's environment cannot change the hosted bot. It runs no time budget either.
 
 Measured against Mewtwo (``v1-search``) in ``gen9randombattle`` on a local Showdown server with a 60 s clock, this
-setting won 712 of 1,310 battles (54%, 95% Wilson interval 52% to 57%). A decision took about 0.8 s on average and
+setting won 712 of 1,310 battles (54%, 95% Wilson interval 52% to 57%), but those runs predate the Mewtwo timing fix
+(#196), which had pushed Mewtwo onto its fast-sim fallback. After the fix it won 254 of 500 (50.8%, 46.4% to 55.2%):
+not stronger than Mewtwo (``results/fallback-audit-2026-12-10/``, #200). A decision took about 0.8 s on average and
 2.9 s at most in any of those runs on a 10-core Mac (``results/pokechamp-depth-k-2026-11-25/`` and ``results/pokechamp-depth2-2026-11-21/``).
 That is far over the CPU League's 500 ms clock, so the hosted Arceus has its own longer clock (``arena.bots.DECISION_TIMEOUTS``).
 """

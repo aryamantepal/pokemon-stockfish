@@ -10,8 +10,9 @@ the opponent's unrevealed Pokémon, moves and items never reach a side's ``Battl
 not in that side's lines.
 
 The clock and forfeit policy are ``TimedAgentWrapper``'s, shared with the server path. Both agents
-decide at the same time, each on its own thread, as the two adapters do on a server.
-Workers play one battle at a time, so each decision has a worker to itself. How much CPU the other
+decide at the same time, as the two adapters do on a server. Each worker runs each agent, inside its clock, in a process
+of its own (``arena/agent_process.py``), so one agent's Python work cannot hold the GIL while the other's clock runs.
+Workers play one battle at a time, so each decision has its agent's process to itself. How much CPU the other
 workers take from it is up to the caller: the clock counts wall time (see ``results/fast-runner-2026-11-26/``).
 """
 
@@ -26,8 +27,9 @@ import time
 from concurrent.futures import Future, ProcessPoolExecutor, ThreadPoolExecutor, as_completed, wait
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Sequence, Tuple
+from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Sequence, Tuple, Union
 
+from arena.agent_process import AgentProcess
 from arena.runner import (
     ArenaStatistics, FailedMoveStats, ResultsWriter, SwitchingStats, TimedAgentWrapper, _summarize_records,
     battle_fallbacks, battle_record, challenger_failed_moves, challenger_switching, challenger_tera_turn,
@@ -42,6 +44,8 @@ if TYPE_CHECKING:
     from arena.decision_log import DecisionLog
 
 logger = logging.getLogger(__name__)
+
+Clocked = Union[TimedAgentWrapper, AgentProcess]  # an agent behind its clock, in this process or in its own
 
 HOST = Path(__file__).with_name("local_host.js")
 NAMES = ("ChallengerBot", "BenchmarkBot")  # the two Showdown usernames; sides alternate between p1 and p2
@@ -133,7 +137,7 @@ class Seat:
 
     role: str  # "p1" or "p2"
     battle: Any
-    timed: TimedAgentWrapper
+    timed: Clocked
     needs_choice: bool = False
     started: bool = False  # reset() has been called for this battle
     choices_sent: int = 0  # for this request: more than one means Showdown rejected an earlier one
@@ -237,8 +241,8 @@ class BattleResult:
 
 def play_battle(
     host: BattleHost,
-    challenger: TimedAgentWrapper,
-    benchmark: TimedAgentWrapper,
+    challenger: Clocked,
+    benchmark: Clocked,
     *,
     index: int,
     battle_format: str = "gen9randombattle",
@@ -250,7 +254,8 @@ def play_battle(
     keep_protocol: bool = False,
     decision_log: Optional["DecisionLog"] = None,
 ) -> BattleResult:
-    """Plays battle number ``index`` (0-based) and returns its result.
+    """Plays battle number ``index`` (0-based) and returns its result. Each agent's clock is a ``TimedAgentWrapper``
+    in this process or an ``AgentProcess``; the runner's workers use ``AgentProcess``.
 
     The challenger is p1 on even indexes and p2 on odd ones. ``seed`` fixes the simulator's randomness
     (teams, rolls, speed ties); agents with their own unseeded randomness still vary.
@@ -357,18 +362,16 @@ _worker: Dict[str, Any] = {}
 
 
 def _init_worker(config: Dict[str, Any]) -> None:
-    """Builds this process's agents, clock wrappers and battle host (once per worker)."""
+    """Starts this worker's two agent processes and its battle host (once per worker)."""
     os.environ.setdefault("LANGFUSE_HOST", "")  # no tracing events from benchmark runs
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
-    challenger = load_agent_from_path(config["challenger"])
-    benchmark = load_agent_from_path(config["benchmark"])
     timeout, reset_timeout = config["timeout_seconds"], config["reset_timeout_seconds"]
     _worker.update(
         config=config,
-        challenger=TimedAgentWrapper(
-            challenger, timeout, reset_timeout_seconds=reset_timeout, seed=config["seed"], seat="challenger"),
-        benchmark=TimedAgentWrapper(
-            benchmark, timeout, reset_timeout_seconds=reset_timeout,
+        challenger=AgentProcess(
+            config["challenger"], timeout, reset_timeout_seconds=reset_timeout, seed=config["seed"], seat="challenger"),
+        benchmark=AgentProcess(
+            config["benchmark"], timeout, reset_timeout_seconds=reset_timeout,
             seed=None if config["seed"] is None else config["seed"] + 1, seat="benchmark",
         ),
         host=BattleHost(),
@@ -407,7 +410,7 @@ def _play_index(index: int) -> Optional[BattleResult]:
 
 
 def default_workers() -> int:
-    """Half the cores: each decision runs as a Python thread and Mewtwo and Arceus also start Node, so a full
+    """Half the cores: each worker runs a process per agent and Mewtwo and Arceus also start Node, so a full
     pool crowds the 500 ms clock (see the speed table in results/fast-runner-2026-11-26/)."""
     return max(1, (os.cpu_count() or 2) // 2)
 
@@ -433,7 +436,8 @@ def run_local_tournament(
     run_id: Optional[str] = None,
 ) -> ArenaStatistics:
     """Plays ``matches`` battles between two agents (a keyword or path, as ``load_agent_from_path`` takes)
-    on ``workers`` processes and returns the same statistics ``run_showdown_tournament`` does.
+    on ``workers`` processes, each with a process per agent, and returns the same statistics
+    ``run_showdown_tournament`` does.
 
     ``results_jsonl`` gets one line per battle as each finishes, so the order is completion order.
     A battle that outlives ``battle_timeout_seconds``, or fails inside the runner, is counted in

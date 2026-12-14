@@ -115,7 +115,9 @@ clocks = st.fixed_dictionaries({
 
 class FakeChallenger:
     name = "C"
-    agent = object()
+
+    def end_battle(self, battle_id, outcome):
+        return {}
 
 
 @given(st.lists(st.tuples(st.sampled_from(["win", "loss", "draw"]), clocks), max_size=30))
