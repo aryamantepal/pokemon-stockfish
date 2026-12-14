@@ -12,7 +12,7 @@ import threading
 import time
 from dataclasses import astuple, dataclass, field
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional, Tuple
+from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Tuple, Union
 
 from tabulate import tabulate
 
@@ -21,6 +21,9 @@ from pkmn_engine.agent import BaseAgent, LookaheadFallbackError
 from pkmn_engine.state import BattleState
 from arena.replay import write_replay
 from arena.sim import AgentForfeit, BattleSimulator, MatchResult
+
+if TYPE_CHECKING:
+    from arena.agent_process import AgentProcess
 
 logger = logging.getLogger(__name__)
 
@@ -311,6 +314,15 @@ class TimedAgentWrapper(BaseAgent):
         """A battle's ``new_battle_clock`` record, forgotten afterwards."""
         return self.battle_clocks.pop(battle_id, None) or new_battle_clock()
 
+    def end_battle(self, battle_id: str, outcome: str) -> Dict[str, Any]:
+        """Tells an agent that keeps notes across battles how ``battle_id`` ended, and returns the fields an
+        ``LLMAgent`` adds to its record (its calls, tokens and cost); other agents add none."""
+        finished = getattr(self.agent, "battle_finished", None)
+        if finished is not None:
+            finished(battle_id, outcome)
+        summary = getattr(self.agent, "llm_battle_summary", None)
+        return dict(summary(battle_id)) if summary is not None else {}
+
 
 def load_agent_from_path(agent_path_or_keyword: str) -> BaseAgent:
     """Loads an agent instance given a file path or keyword ('random', 'v0-heuristic')."""
@@ -391,7 +403,9 @@ def validate_fallback_fields(record: Dict[str, Any], where: str = "record") -> N
             raise MissingFallbackFields(f"{where}: {side}_fallbacks {total!r} does not match {side}_fallback_reasons {reasons!r}")
 
 
-def battle_fallbacks(challenger: TimedAgentWrapper, benchmark: TimedAgentWrapper, battle_id: str) -> Dict[str, Any]:
+def battle_fallbacks(
+    challenger: Union[TimedAgentWrapper, AgentProcess], benchmark: Union[TimedAgentWrapper, AgentProcess], battle_id: str,
+) -> Dict[str, Any]:
     """This battle's ``FALLBACK_FIELDS``, read from each seat's own agent instance. Raises a strict error that came late."""
     challenger.check_strict(battle_id)
     benchmark.check_strict(battle_id)
@@ -412,7 +426,7 @@ def format_fallbacks(reasons: Dict[str, int]) -> str:
 
 
 def battle_record(
-    battle_id: str, battle_format: str, challenger: TimedAgentWrapper, benchmark_name: str,
+    battle_id: str, battle_format: str, challenger: Union[TimedAgentWrapper, AgentProcess], benchmark_name: str,
     outcome: str, turns: int, clock: Dict[str, Any], fallbacks: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """One battle's line for ``--results-jsonl``: the outcome for the challenger and how it played.
@@ -440,12 +454,7 @@ def battle_record(
     }
     if fallbacks is not None:
         record.update(fallbacks)
-    finished = getattr(challenger.agent, "battle_finished", None)
-    if finished is not None:  # an agent that keeps notes across battles learns the result here
-        finished(battle_id, outcome)
-    summary = getattr(challenger.agent, "llm_battle_summary", None)
-    if summary is not None:
-        record.update(summary(battle_id))
+    record.update(challenger.end_battle(battle_id, outcome))
     return record
 
 

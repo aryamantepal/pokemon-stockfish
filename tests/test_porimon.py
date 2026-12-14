@@ -182,15 +182,13 @@ def test_notes_from_one_battle_reach_the_next_prompt(tmp_path):
 
 
 def test_the_runner_tells_the_agent_how_the_battle_ended(tmp_path):
-    from types import SimpleNamespace
-
-    from arena.runner import battle_record
+    from arena.runner import TimedAgentWrapper, battle_record
 
     agent = PorimonAgent(llm=FakeLLM(['{"action": 1}']), memory_dir=str(tmp_path), reflect=False)
     agent.reset("b1")
     agent.choose_action(position("b1"))
     clock = {"decisions": 1, "latency_total_ms": 5.0, "max_decision_ms": 5.0, "timeouts": 0, "random_moves": 0, "errors": 0}
-    record = battle_record("b1", "gen9randombattle", SimpleNamespace(name="Porimon", agent=agent), "Alakazam", "win", 9, clock)
+    record = battle_record("b1", "gen9randombattle", TimedAgentWrapper(agent), "Alakazam", "win", 9, clock)
     assert record["outcome"] == "win" and "b1" not in agent._pending
     assert {n["kind"] for n in NoteStore(tmp_path).all()} == {"set", "matchup"}
 

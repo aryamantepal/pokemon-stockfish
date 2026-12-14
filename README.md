@@ -113,7 +113,7 @@ python -m arena.round_robin --matches 100 --format gen9ou --team arena/teams/gen
 
 ### Fast local runner and A/B tests
 
-`--engine local` plays the same real Showdown battles with no server and no websocket: Showdown's own simulator runs in a Node process, and each side's agent sees only the protocol lines and request that side would receive on a server. `--workers N` plays N battles at once, one Python process and one Node process each (default: half the cores). Each decision still runs against the wall clock, so more workers share the CPU and slow a search agent down: check the fallback counts and timeouts when you raise it, or pass `--no-fallback` to stop at the first one.
+`--engine local` plays the same real Showdown battles with no server and no websocket: Showdown's own simulator runs in a Node process, and each side's agent sees only the protocol lines and request that side would receive on a server. `--workers N` plays N battles at once (default: half the cores). Each worker runs the battle in a Python process and a Node process, and each agent, with its clock, in a Python process of its own, so one agent's work can't slow the other's clock. Each decision still runs against the wall clock, so more workers share the CPU and slow a search agent down: check the fallback counts and timeouts when you raise it, or pass `--no-fallback` to stop at the first one.
 
 ```bash
 python -m arena.run --challenger v1-search --benchmark v0-heuristic --engine local --workers 4 --matches 300 --results-jsonl out.jsonl
