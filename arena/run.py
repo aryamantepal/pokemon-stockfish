@@ -160,6 +160,12 @@ def main() -> None:
         default="challenger",
         help="Whose decisions --log-decisions records. Default: challenger.",
     )
+    parser.add_argument(
+        "--oracle-teams",
+        action="store_true",
+        help="--engine local only: show the challenger the opponent's true team in every state (pkmn_engine/oracle.py), "
+        "for ceiling tests with agents/arceus_oracle. Only an agent that reads it changes. Off by default.",
+    )
 
     args = parser.parse_args()
     _configure_logging()
@@ -174,6 +180,8 @@ def main() -> None:
         parser.error("--first-battle is only supported with --engine local")
     if args.first_battle < 1:
         parser.error("--first-battle must be at least 1")
+    if args.oracle_teams and args.engine != "local":
+        parser.error("--oracle-teams is only supported with --engine local")
     if args.log_decisions and args.engine != "local":
         parser.error("--log-decisions is only supported with --engine local")
     if args.engine == "fast-sim" and is_fixed_team_format(args.format):
@@ -225,6 +233,7 @@ def main() -> None:
                 log_sides=("challenger", "benchmark") if args.log_sides == "both" else (args.log_sides,),
                 strict_fallbacks=args.no_fallback,
                 first_battle=args.first_battle,
+                oracle_challenger=args.oracle_teams,
             )
         elif args.engine == "showdown":
             from arena.runner import load_team, run_showdown_tournament

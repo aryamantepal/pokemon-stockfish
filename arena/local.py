@@ -37,6 +37,7 @@ from arena.runner import (
 )
 from arena.sim import AgentForfeit
 from pkmn_engine.agent import LookaheadFallbackError, PokeEnvAgentAdapter
+from pkmn_engine.oracle import OracleBattleState
 from pkmn_engine.showdown_sim import SHOWDOWN_DIR, available
 from pkmn_engine.state import IGNORE_OWN_TERA_ENV, BattleState
 
@@ -154,6 +155,7 @@ class Seat:
     last_choice: Optional[str] = None
     read_own_tera: Optional[bool] = None  # False: leave our Tera types unknown (A/B only); None: the default
     log: Optional[List[Dict[str, Any]]] = None  # this battle's decision rows, when the decision log records this side
+    oracle_from: Optional["Seat"] = field(default=None, repr=False)  # --oracle-teams: this agent is shown that seat's true team
 
     def feed(self, lines: List[str]) -> None:
         """Hands this side's lines to its ``Battle`` the way poke-env's ``Player`` does.
@@ -201,6 +203,8 @@ class Seat:
             if battle.teampreview:
                 return self.team_order()
             state = BattleState.from_poke_env(battle, self.read_own_tera)
+            if self.oracle_from is not None:  # an oracle experiment (pkmn_engine/oracle.py): the local runner alone does this
+                state = OracleBattleState.of(state, BattleState.from_poke_env(self.oracle_from.battle).team)
             random_before = self._random_moves() if self.log is not None else 0
             action = self.timed.choose_action(state)
         except AgentForfeit:
@@ -263,6 +267,7 @@ def play_battle(
     pool: Optional[ThreadPoolExecutor] = None,
     keep_protocol: bool = False,
     decision_log: Optional["DecisionLog"] = None,
+    oracle_challenger: bool = False,
 ) -> BattleResult:
     """Plays battle number ``index`` (0-based) and returns its result. Each agent's clock is a ``TimedAgentWrapper``
     in this process or an ``AgentProcess``; the runner's workers use ``AgentProcess``.
@@ -270,7 +275,9 @@ def play_battle(
     The challenger is p1 on even indexes and p2 on odd ones. ``seed`` fixes the simulator's randomness
     (teams, rolls, speed ties); agents with their own unseeded randomness still vary.
     The record's fallbacks are what each seat's own agent logged since the wrappers' last battle.
-    ``decision_log`` records each decision of the sides it logs, written when the battle ends (not if it stalls)."""
+    ``decision_log`` records each decision of the sides it logs, written when the battle ends (not if it stalls).
+    ``oracle_challenger`` shows the challenger the opponent's true team in each state (``OracleBattleState``), for
+    ceiling tests (``agents/arceus_oracle``); off, every agent gets a plain ``BattleState``."""
     battle_id = f"battle-{battle_format}-{index + 1}"
     challenger_is_p1 = index % 2 == 0
     timed = (challenger, benchmark) if challenger_is_p1 else (benchmark, challenger)
@@ -282,6 +289,8 @@ def play_battle(
     }
     ours = seats["p1" if challenger_is_p1 else "p2"]
     theirs = seats["p2" if challenger_is_p1 else "p1"]
+    if oracle_challenger:
+        ours.oracle_from = theirs
     if os.environ.get(IGNORE_OWN_TERA_ENV) == "benchmark":  # an A/B holds the opponent at the old behaviour; "1" does it for both
         theirs.read_own_tera = False
     if decision_log is not None:
@@ -405,7 +414,7 @@ def _play_index(index: int) -> Optional[BattleResult]:
             w["host"], w["challenger"], w["benchmark"], index=index, battle_format=c["battle_format"], seed=c["seed"],
             challenger_team=c["challenger_team"], benchmark_team=c["benchmark_team"],
             battle_timeout_seconds=c["battle_timeout_seconds"], pool=w["pool"],
-            decision_log=w["log"],
+            decision_log=w["log"], oracle_challenger=c["oracle_challenger"],
         )
     except LookaheadFallbackError:
         raise  # --no-fallback: the run stops, the battle is not dropped
@@ -444,6 +453,7 @@ def run_local_tournament(
     strict_fallbacks: bool = False,
     first_battle: int = 1,
     run_id: Optional[str] = None,
+    oracle_challenger: bool = False,
 ) -> ArenaStatistics:
     """Plays ``matches`` battles between two agents (a keyword or path, as ``load_agent_from_path`` takes)
     on ``workers`` processes, each with a process per agent, and returns the same statistics
@@ -457,7 +467,7 @@ def run_local_tournament(
     ``LookaheadFallbackError`` in the worker and stops the run. ``first_battle`` numbers the first battle (1 by
     default); a battle's number fixes its sides and, with ``seed``, its seeds, so a run from ``first_battle`` N plays
     the same battles as numbers N onwards of a run from 1. ``run_id`` names the decision log's run (default: a new
-    ``decision_log.new_run_id``)."""
+    ``decision_log.new_run_id``). ``oracle_challenger``: see ``play_battle``."""
     if is_fixed_team_format(battle_format) and not (challenger_team and benchmark_team):
         raise ValueError(f"{battle_format} needs a team for both sides (Showdown export format)")
     if not available():
@@ -467,7 +477,7 @@ def run_local_tournament(
         timeout_seconds=timeout_seconds, reset_timeout_seconds=reset_timeout_seconds,
         battle_timeout_seconds=battle_timeout_seconds, challenger_team=challenger_team, benchmark_team=benchmark_team,
         decision_log=decision_log, log_sides=tuple(log_sides), run=None,
-        strict_fallbacks=strict_fallbacks,
+        strict_fallbacks=strict_fallbacks, oracle_challenger=oracle_challenger,
     )
     if decision_log:
         from arena.decision_log import new_run_id
