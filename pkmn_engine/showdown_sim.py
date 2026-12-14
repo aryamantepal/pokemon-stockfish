@@ -76,6 +76,14 @@ class SampledSet:
     tera_type: Optional[str] = None  # lowercase, as views hold it
 
 
+def _sampled(s: Dict[str, Any]) -> SampledSet:
+    return SampledSet([MoveInfo(
+        id=m["id"], name=m["name"], type=m["type"], base_power=m["basePower"], accuracy=m["accuracy"],
+        category=m["category"], current_pp=m["pp"], max_pp=m["pp"], priority=m["priority"],
+        status=m["status"], status_chance=m["statusChance"], sampled=True,
+    ) for m in s["moves"]], s["item"], s["ability"] or None, s["teraType"] or None)
+
+
 def _mon(mon: PokemonState) -> Dict[str, Any]:
     return {
         "species": mon.species,
@@ -311,11 +319,26 @@ class ShowdownSimEngine:
         reply = self._send({"seed": self.rng.getrandbits(31), "sample": [_mon(m) for m in mons]})
         if len(reply.get("sets", ())) != len(mons):
             raise RuntimeError("the Showdown sim returned the wrong number of sampled sets")
-        return [SampledSet([MoveInfo(
-            id=m["id"], name=m["name"], type=m["type"], base_power=m["basePower"], accuracy=m["accuracy"],
-            category=m["category"], current_pp=m["pp"], max_pp=m["pp"], priority=m["priority"],
-            status=m["status"], status_chance=m["statusChance"], sampled=True,
-        ) for m in s["moves"]], s["item"], s["ability"] or None, s["teraType"] or None) for s in reply["sets"]]
+        return [_sampled(s) for s in reply["sets"]]
+
+    def sample_sets_in_role(
+        self, mons: Sequence[PokemonState], truths: Sequence[Dict[str, Any]],
+    ) -> Tuple[List[Optional[SampledSet]], List[int]]:
+        """``sample_sets`` with the role known, for auditing the sampler (#198). ``truths[i]`` is Pokémon i's true set,
+        ``{"moves": [ids], "ability": id, "teraType": id}``; its set is drawn only from the roles of the species whose move
+        pool, abilities and Tera types hold it. Returns the sets (``None`` where no role fits or the species has no table)
+        and, for each, the number of roles that fit."""
+        reply = self._send({"seed": self.rng.getrandbits(31),
+                            "sampleWithRole": [{"mon": _mon(m), "truth": t} for m, t in zip(mons, truths)]})
+        if len(reply.get("sets", ())) != len(mons):
+            raise RuntimeError("the Showdown sim returned the wrong number of sampled sets")
+        return [None if s is None else _sampled(s) for s in reply["sets"]], list(reply["fits"])
+
+    def species_priors(self, species: Sequence[str], draws: int = 400) -> List[Optional[Dict[str, Any]]]:
+        """For each species, the most common item, ability and Tera type (ids), and its moves by frequency, over ``draws``
+        unconditioned random-battle draws; ``None`` for a species with no table. A baseline for ``sample_sets`` (#198)."""
+        reply = self._send({"seed": self.rng.getrandbits(31), "prior": list(species), "draws": draws})
+        return list(reply["priors"])
 
     def sampler_stats(self, reset: bool = False) -> Dict[str, Dict[str, int]]:
         """How the sets drawn so far fit what was revealed, per request kind (``sample``: ``sample_sets``;

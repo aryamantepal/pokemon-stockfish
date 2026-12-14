@@ -7,6 +7,10 @@
 //   {seed, field, sides: [side, side], pairs: [[choice1, choice2], ...]}
 //   -> {results: [result, ...]}   (one per pair, each played from a fresh Battle)
 //   {seed, sample: [mon, ...]} -> {sets: [{moves, item, ability, teraType}, ...]}   (one sampled set per mon: the moves it doesn't list, and the rest of the set)
+//   {seed, sampleWithRole: [{mon, truth: {moves, ability, teraType}}, ...]} -> {sets: [...], fits: [n, ...]}   (as sample, but each set is
+//     drawn only from the roles of the species that can have the true set; fits is how many do. For auditing the sampler, #198)
+//   {seed, prior: [species, ...], draws} -> {priors: [{item, ability, teraType, moves: [id by frequency], n}, ...]}   (the most common
+//     item, ability, Tera type and moves over unconditioned draws of the species, for auditing the sampler)
 //   {counters: true, reset?: bool} -> {counters: {sample: {...}, step: {...}}, copying}   (how the sampled sets matched what
 //     was revealed; whether pairs play on copies of a built battle, null before the first step: see playOne)
 //   {rounds: [{seeds: [seed, ...], field, sides, pairs}, ...], ms?} -> one line per job and seed, in that order:
@@ -32,7 +36,7 @@ function seedOf(n) {
 
 // How many sets were drawn, per request kind ("sample" for opponent_view, "step" for a turn), and how:
 // free (nothing revealed), matched, composed, relaxed1..3 (see consistentSet) or noData. Read with {counters: true}.
-const counters = {sample: {draws: 0, unexplainedMoves: 0, speedSeen: 0, speedFiltered: 0}, step: {draws: 0, unexplainedMoves: 0, speedSeen: 0, speedFiltered: 0}};
+const counters = {sample: {draws: 0, unexplainedMoves: 0, speedSeen: 0, speedFiltered: 0}, audit: {draws: 0, unexplainedMoves: 0, speedSeen: 0, speedFiltered: 0}, step: {draws: 0, unexplainedMoves: 0, speedSeen: 0, speedFiltered: 0}};
 const DRAWS = 48; // the most random-battle sets drawn at one constraint level (a draw costs about 0.03 ms)
 // No cache of failed levels: a draw must depend only on the request (its seed and the views), so that worker
 // processes and replayed seeds agree (ShowdownSimEngine(workers=N), step_many(seed=)). A hopeless level costs
@@ -75,7 +79,7 @@ function weighted(weights) {
 // A known move that no role of the species has (called by Metronome, taken by Mimic, or a gap in
 // Showdown's data) is left out of the matching; the caller still keeps it in the set.
 // Returns {set, how}; `set` is null for a species with no table.
-function consistentSet(species, known, ability, tera, item, path, speed) {
+function consistentSet(species, known, ability, tera, item, path, speed, only = null) {
 	const table = rolesOf(species);
 	if (!table) return {set: null, how: 'noData'};
 	const explained = known.filter(m => table.roles.some(r => r.pool.has(m)));
@@ -88,10 +92,11 @@ function consistentSet(species, known, ability, tera, item, path, speed) {
 		const drop = Math.max(level, 0);
 		const use = {ability: drop < 2 && ability, tera: drop < 3 && tera, item: drop < 1 && item};
 		const fits = r => (!use.ability || r.abilities.includes(use.ability)) && (!use.tera || r.teras.includes(use.tera));
-		let roles = table.roles.filter(r => count(r) === explained.length && fits(r));
+		let roles = table.roles.filter(r => count(r) === explained.length && fits(r) && (!only || only.has(r)));
 		if (!roles.length && drop === 3) { // no single role has all the known moves: take those with the most
-			const most = Math.max(...table.roles.map(count));
-			roles = table.roles.filter(r => count(r) === most);
+			const pool = table.roles.filter(r => !only || only.has(r));
+			const most = Math.max(...pool.map(count));
+			roles = pool.filter(r => count(r) === most);
 		}
 		if (!roles.length) continue;
 		let best = null;
@@ -138,12 +143,23 @@ function speedFits(set, speed) {
 	});
 }
 
+// The roles of the species whose move pool, abilities and Tera types hold a true set (moves, ability and Tera type as ids), as a
+// Set; null when the species has no table or no role fits (the caller then draws from every role).
+function fittingRoles(species, truth) {
+	const table = rolesOf(species);
+	if (!table) return null;
+	const moves = truth.moves.filter(m => table.roles.some(r => r.pool.has(m)));
+	const fit = table.roles.filter(r => moves.every(m => r.pool.has(m)) && (!truth.ability || r.abilities.includes(truth.ability))
+		&& (!truth.teraType || r.teras.includes(truth.teraType)));
+	return fit.length ? new Set(fit) : null;
+}
+
 // A full set for one of our mons: what the observation knows, the rest drawn from gen9 random-battle
 // sets that agree with it (see consistentSet). A move id Showdown doesn't know (such as SearchBot's
 // `guessrock`) gets no slot: Showdown would otherwise accept it as a choice and play a move that does nothing.
 // A sampled item, ability or Tera type (mon.itemSampled, abilitySampled, teraSampled) was drawn by an
 // earlier request: it is kept, but is no evidence.
-function completeSet(mon, path = 'step') {
+function completeSet(mon, path = 'step', truth = null) {
 	const known = mon.moves.map(m => m.id).filter(id => generator.dex.moves.get(id).exists);
 	const item = typeof mon.item === 'string' && mon.item && !mon.itemSampled ? toID(mon.item) : null;
 	const ability = mon.ability && !mon.abilitySampled ? toID(mon.ability) : null;
@@ -151,7 +167,9 @@ function completeSet(mon, path = 'step') {
 	let best = null;
 	if (known.length < 4 || !mon.ability || mon.item === null || !mon.teraType) {
 		const speed = mon.speedObs?.length ? {stat: mon.stats.spe, obs: mon.speedObs} : null;
-		const {set, how} = consistentSet(mon.species, known, ability, tera, item, path, speed);
+		let only = null;
+		if (truth) only = fittingRoles(mon.species, truth);
+		const {set, how} = consistentSet(mon.species, known, ability, tera, item, path, speed, only);
 		if (speed && !(how === 'noData')) counters[path].speedSeen++;
 		best = set;
 		counters[path].draws++;
@@ -418,6 +436,34 @@ function answer(line) {
 			const reply = {counters: JSON.parse(JSON.stringify(counters)), copying};
 			if (req.reset) for (const path of Object.keys(counters)) counters[path] = {draws: 0, unexplainedMoves: 0, speedSeen: 0, speedFiltered: 0};
 			return reply;
+		}
+		if (req.prior) {
+			return {priors: req.prior.map(species => {
+				const table = rolesOf(species);
+				if (!table) return null;
+				const tally = {item: {}, ability: {}, teraType: {}, moves: {}};
+				const add = (kind, key) => { tally[kind][key] = (tally[kind][key] || 0) + 1; };
+				for (let k = 0; k < req.draws; k++) {
+					const s = generator.randomSet(table.name);
+					add('item', toID(s.item)); add('ability', toID(s.ability)); add('teraType', toID(s.teraType));
+					for (const m of s.moves.map(toID)) add('moves', m);
+				}
+				const top = obj => Object.entries(obj).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(e => e[0]);
+				return {item: top(tally.item)[0], ability: top(tally.ability)[0], teraType: top(tally.teraType)[0],
+					moves: top(tally.moves), n: req.draws};
+			})};
+		}
+		if (req.sampleWithRole) {
+			const fits = [];
+			const sets = req.sampleWithRole.map(({mon, truth}) => {
+				const known = mon.moves.map(m => m.id), roles = fittingRoles(mon.species, truth);
+				fits.push(roles ? roles.size : 0);
+				if (!roles) return null;
+				const set = completeSet(mon, 'audit', truth);
+				return {moves: set.moves.filter(id => !known.includes(id)).map(moveData), item: toID(set.item),
+					ability: toID(set.ability), teraType: toID(set.teraType)};
+			});
+			return {sets, fits};
 		}
 		if (req.sample) {
 			return {sets: req.sample.map(mon => {

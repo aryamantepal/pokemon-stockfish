@@ -1,0 +1,2311 @@
+{
+ "battles": 269,
+ "command": {
+  "battles": null,
+  "boot": 2000,
+  "decisions": "data/rank-selfplay",
+  "every": 1,
+  "prior_draws": 400,
+  "samples": 8,
+  "seed": 198,
+  "workers": 8
+ },
+ "headroom_no_fitting_role": 167,
+ "headroom_no_fitting_role_species": {
+  "gardevoir": 87,
+  "greninja": 67,
+  "ogerponcornerstonetera": 13
+ },
+ "item_none_in_view": 9467,
+ "machine": "macOS-26.5.2-arm64-arm-64bit-Mach-O arm64",
+ "metrics": {
+  "all": {
+   "current": {
+    "ability": {
+     "battles": 268,
+     "hi": 0.9594,
+     "lo": 0.9455,
+     "rows": 48994,
+     "value": 0.9527
+    },
+    "exact": {
+     "battles": 268,
+     "hi": 0.4444,
+     "lo": 0.4212,
+     "rows": 76609,
+     "value": 0.433
+    },
+    "item": {
+     "battles": 268,
+     "hi": 0.7879,
+     "lo": 0.7594,
+     "rows": 42658,
+     "value": 0.7733
+    },
+    "precision": {
+     "battles": 268,
+     "hi": 0.8037,
+     "lo": 0.7896,
+     "rows": 73004,
+     "value": 0.7967
+    },
+    "recall": {
+     "battles": 268,
+     "hi": 0.8033,
+     "lo": 0.7891,
+     "rows": 73046,
+     "value": 0.7962
+    },
+    "tera": {
+     "battles": 268,
+     "hi": 0.5955,
+     "lo": 0.5717,
+     "rows": 60257,
+     "value": 0.5834
+    }
+   },
+   "current_minus_headroom": {
+    "ability": {
+     "battles": 268,
+     "hi": -0.0146,
+     "lo": -0.0238,
+     "rows": 48954,
+     "value": -0.0189
+    },
+    "exact": {
+     "battles": 268,
+     "hi": -0.0623,
+     "lo": -0.0723,
+     "rows": 76442,
+     "value": -0.0672
+    },
+    "item": {
+     "battles": 268,
+     "hi": -0.0789,
+     "lo": -0.0958,
+     "rows": 42548,
+     "value": -0.0876
+    },
+    "precision": {
+     "battles": 268,
+     "hi": -0.0611,
+     "lo": -0.069,
+     "rows": 72837,
+     "value": -0.065
+    },
+    "recall": {
+     "battles": 268,
+     "hi": -0.0611,
+     "lo": -0.069,
+     "rows": 72879,
+     "value": -0.0649
+    },
+    "tera": {
+     "battles": 268,
+     "hi": -0.048,
+     "lo": -0.06,
+     "rows": 60138,
+     "value": -0.0537
+    }
+   },
+   "current_minus_prior": {
+    "ability": {
+     "battles": 268,
+     "hi": 0.0522,
+     "lo": 0.0282,
+     "rows": 48994,
+     "value": 0.0401
+    },
+    "exact": {
+     "battles": 268,
+     "hi": 0.147,
+     "lo": 0.1182,
+     "rows": 76609,
+     "value": 0.133
+    },
+    "item": {
+     "battles": 268,
+     "hi": 0.1005,
+     "lo": 0.0635,
+     "rows": 42658,
+     "value": 0.0816
+    },
+    "precision": {
+     "battles": 268,
+     "hi": 0.0832,
+     "lo": 0.0608,
+     "rows": 73004,
+     "value": 0.0717
+    },
+    "recall": {
+     "battles": 268,
+     "hi": 0.0831,
+     "lo": 0.0608,
+     "rows": 73046,
+     "value": 0.0716
+    },
+    "tera": {
+     "battles": 268,
+     "hi": 0.0383,
+     "lo": 0.0043,
+     "rows": 60257,
+     "value": 0.0215
+    }
+   },
+   "headroom": {
+    "ability": {
+     "battles": 268,
+     "hi": 0.9781,
+     "lo": 0.9664,
+     "rows": 48954,
+     "value": 0.9724
+    },
+    "exact": {
+     "battles": 268,
+     "hi": 0.5137,
+     "lo": 0.4881,
+     "rows": 76442,
+     "value": 0.5011
+    },
+    "item": {
+     "battles": 268,
+     "hi": 0.875,
+     "lo": 0.8498,
+     "rows": 42548,
+     "value": 0.8619
+    },
+    "precision": {
+     "battles": 268,
+     "hi": 0.8684,
+     "lo": 0.8557,
+     "rows": 72837,
+     "value": 0.8622
+    },
+    "recall": {
+     "battles": 268,
+     "hi": 0.868,
+     "lo": 0.8551,
+     "rows": 72879,
+     "value": 0.8616
+    },
+    "tera": {
+     "battles": 268,
+     "hi": 0.6506,
+     "lo": 0.6252,
+     "rows": 60138,
+     "value": 0.6376
+    }
+   },
+   "prior": {
+    "ability": {
+     "battles": 268,
+     "hi": 0.9264,
+     "lo": 0.8979,
+     "rows": 48994,
+     "value": 0.9127
+    },
+    "exact": {
+     "battles": 268,
+     "hi": 0.3167,
+     "lo": 0.2835,
+     "rows": 76609,
+     "value": 0.3
+    },
+    "item": {
+     "battles": 268,
+     "hi": 0.7156,
+     "lo": 0.6692,
+     "rows": 42658,
+     "value": 0.6917
+    },
+    "precision": {
+     "battles": 268,
+     "hi": 0.738,
+     "lo": 0.7111,
+     "rows": 73011,
+     "value": 0.725
+    },
+    "recall": {
+     "battles": 268,
+     "hi": 0.7377,
+     "lo": 0.7108,
+     "rows": 73046,
+     "value": 0.7245
+    },
+    "tera": {
+     "battles": 268,
+     "hi": 0.5822,
+     "lo": 0.5407,
+     "rows": 60257,
+     "value": 0.562
+    }
+   },
+   "units": 76902
+  },
+  "by_revealed_moves": {
+   "0": {
+    "current": {
+     "ability": {
+      "battles": 268,
+      "hi": 0.9329,
+      "lo": 0.8961,
+      "rows": 6578,
+      "value": 0.9149
+     },
+     "exact": {
+      "battles": 268,
+      "hi": 0.2667,
+      "lo": 0.2316,
+      "rows": 9507,
+      "value": 0.2483
+     },
+     "item": {
+      "battles": 268,
+      "hi": 0.7279,
+      "lo": 0.6739,
+      "rows": 8035,
+      "value": 0.7007
+     },
+     "precision": {
+      "battles": 268,
+      "hi": 0.7746,
+      "lo": 0.7503,
+      "rows": 9507,
+      "value": 0.7627
+     },
+     "recall": {
+      "battles": 268,
+      "hi": 0.7746,
+      "lo": 0.7503,
+      "rows": 9507,
+      "value": 0.7627
+     },
+     "tera": {
+      "battles": 268,
+      "hi": 0.5571,
+      "lo": 0.5118,
+      "rows": 9231,
+      "value": 0.5343
+     }
+    },
+    "current_minus_headroom": {
+     "ability": {
+      "battles": 268,
+      "hi": -0.0369,
+      "lo": -0.0653,
+      "rows": 6569,
+      "value": -0.0503
+     },
+     "exact": {
+      "battles": 268,
+      "hi": -0.1233,
+      "lo": -0.1554,
+      "rows": 9496,
+      "value": -0.1388
+     },
+     "item": {
+      "battles": 268,
+      "hi": -0.1403,
+      "lo": -0.1825,
+      "rows": 8024,
+      "value": -0.1607
+     },
+     "precision": {
+      "battles": 268,
+      "hi": -0.1098,
+      "lo": -0.1333,
+      "rows": 9496,
+      "value": -0.1214
+     },
+     "recall": {
+      "battles": 268,
+      "hi": -0.1098,
+      "lo": -0.1333,
+      "rows": 9496,
+      "value": -0.1214
+     },
+     "tera": {
+      "battles": 268,
+      "hi": -0.091,
+      "lo": -0.1244,
+      "rows": 9220,
+      "value": -0.1069
+     }
+    },
+    "current_minus_prior": {
+     "ability": {
+      "battles": 268,
+      "hi": 0.0238,
+      "lo": -0.0138,
+      "rows": 6578,
+      "value": 0.004
+     },
+     "exact": {
+      "battles": 268,
+      "hi": 0.0861,
+      "lo": 0.0266,
+      "rows": 9507,
+      "value": 0.0572
+     },
+     "item": {
+      "battles": 268,
+      "hi": 0.0313,
+      "lo": -0.0286,
+      "rows": 8035,
+      "value": 0.0011
+     },
+     "precision": {
+      "battles": 268,
+      "hi": 0.0009,
+      "lo": -0.0268,
+      "rows": 9507,
+      "value": -0.0132
+     },
+     "recall": {
+      "battles": 268,
+      "hi": 0.0009,
+      "lo": -0.0268,
+      "rows": 9507,
+      "value": -0.0132
+     },
+     "tera": {
+      "battles": 268,
+      "hi": 0.0239,
+      "lo": -0.047,
+      "rows": 9231,
+      "value": -0.0117
+     }
+    },
+    "headroom": {
+     "ability": {
+      "battles": 268,
+      "hi": 0.9793,
+      "lo": 0.9527,
+      "rows": 6569,
+      "value": 0.9665
+     },
+     "exact": {
+      "battles": 268,
+      "hi": 0.4154,
+      "lo": 0.3611,
+      "rows": 9496,
+      "value": 0.3874
+     },
+     "item": {
+      "battles": 268,
+      "hi": 0.8834,
+      "lo": 0.8389,
+      "rows": 8024,
+      "value": 0.8613
+     },
+     "precision": {
+      "battles": 268,
+      "hi": 0.8934,
+      "lo": 0.8749,
+      "rows": 9496,
+      "value": 0.8843
+     },
+     "recall": {
+      "battles": 268,
+      "hi": 0.8934,
+      "lo": 0.8749,
+      "rows": 9496,
+      "value": 0.8843
+     },
+     "tera": {
+      "battles": 268,
+      "hi": 0.6665,
+      "lo": 0.6169,
+      "rows": 9220,
+      "value": 0.6411
+     }
+    },
+    "prior": {
+     "ability": {
+      "battles": 268,
+      "hi": 0.9386,
+      "lo": 0.8795,
+      "rows": 6578,
+      "value": 0.9109
+     },
+     "exact": {
+      "battles": 268,
+      "hi": 0.2268,
+      "lo": 0.1576,
+      "rows": 9507,
+      "value": 0.1911
+     },
+     "item": {
+      "battles": 268,
+      "hi": 0.7444,
+      "lo": 0.6571,
+      "rows": 8035,
+      "value": 0.6997
+     },
+     "precision": {
+      "battles": 268,
+      "hi": 0.7941,
+      "lo": 0.7566,
+      "rows": 9507,
+      "value": 0.7759
+     },
+     "recall": {
+      "battles": 268,
+      "hi": 0.7941,
+      "lo": 0.7566,
+      "rows": 9507,
+      "value": 0.7759
+     },
+     "tera": {
+      "battles": 268,
+      "hi": 0.5845,
+      "lo": 0.5056,
+      "rows": 9231,
+      "value": 0.546
+     }
+    },
+    "units": 9507
+   },
+   "1": {
+    "current": {
+     "ability": {
+      "battles": 268,
+      "hi": 0.9556,
+      "lo": 0.9356,
+      "rows": 20215,
+      "value": 0.9459
+     },
+     "exact": {
+      "battles": 268,
+      "hi": 0.3844,
+      "lo": 0.3522,
+      "rows": 31585,
+      "value": 0.3685
+     },
+     "item": {
+      "battles": 268,
+      "hi": 0.7471,
+      "lo": 0.7078,
+      "rows": 20153,
+      "value": 0.7275
+     },
+     "precision": {
+      "battles": 268,
+      "hi": 0.8046,
+      "lo": 0.7883,
+      "rows": 31490,
+      "value": 0.7964
+     },
+     "recall": {
+      "battles": 268,
+      "hi": 0.8046,
+      "lo": 0.7883,
+      "rows": 31490,
+      "value": 0.7964
+     },
+     "tera": {
+      "battles": 268,
+      "hi": 0.5915,
+      "lo": 0.5596,
+      "rows": 25123,
+      "value": 0.5757
+     }
+    },
+    "current_minus_headroom": {
+     "ability": {
+      "battles": 268,
+      "hi": -0.0167,
+      "lo": -0.0304,
+      "rows": 20213,
+      "value": -0.0235
+     },
+     "exact": {
+      "battles": 268,
+      "hi": -0.0731,
+      "lo": -0.0885,
+      "rows": 31493,
+      "value": -0.0805
+     },
+     "item": {
+      "battles": 268,
+      "hi": -0.0846,
+      "lo": -0.1091,
+      "rows": 20079,
+      "value": -0.0971
+     },
+     "precision": {
+      "battles": 268,
+      "hi": -0.0646,
+      "lo": -0.0761,
+      "rows": 31398,
+      "value": -0.0702
+     },
+     "recall": {
+      "battles": 268,
+      "hi": -0.0646,
+      "lo": -0.0761,
+      "rows": 31398,
+      "value": -0.0702
+     },
+     "tera": {
+      "battles": 268,
+      "hi": -0.0499,
+      "lo": -0.0676,
+      "rows": 25067,
+      "value": -0.0586
+     }
+    },
+    "current_minus_prior": {
+     "ability": {
+      "battles": 268,
+      "hi": 0.0445,
+      "lo": 0.0141,
+      "rows": 20215,
+      "value": 0.0289
+     },
+     "exact": {
+      "battles": 268,
+      "hi": 0.1702,
+      "lo": 0.1304,
+      "rows": 31585,
+      "value": 0.1506
+     },
+     "item": {
+      "battles": 268,
+      "hi": 0.1108,
+      "lo": 0.0578,
+      "rows": 20153,
+      "value": 0.0835
+     },
+     "precision": {
+      "battles": 268,
+      "hi": 0.0719,
+      "lo": 0.0474,
+      "rows": 31490,
+      "value": 0.0593
+     },
+     "recall": {
+      "battles": 268,
+      "hi": 0.0719,
+      "lo": 0.0474,
+      "rows": 31490,
+      "value": 0.0593
+     },
+     "tera": {
+      "battles": 268,
+      "hi": 0.0533,
+      "lo": 0.0075,
+      "rows": 25123,
+      "value": 0.0298
+     }
+    },
+    "headroom": {
+     "ability": {
+      "battles": 268,
+      "hi": 0.9768,
+      "lo": 0.9616,
+      "rows": 20213,
+      "value": 0.9695
+     },
+     "exact": {
+      "battles": 268,
+      "hi": 0.4668,
+      "lo": 0.432,
+      "rows": 31493,
+      "value": 0.4498
+     },
+     "item": {
+      "battles": 268,
+      "hi": 0.8462,
+      "lo": 0.8068,
+      "rows": 20079,
+      "value": 0.8258
+     },
+     "precision": {
+      "battles": 268,
+      "hi": 0.8743,
+      "lo": 0.8601,
+      "rows": 31398,
+      "value": 0.8672
+     },
+     "recall": {
+      "battles": 268,
+      "hi": 0.8743,
+      "lo": 0.8601,
+      "rows": 31398,
+      "value": 0.8672
+     },
+     "tera": {
+      "battles": 268,
+      "hi": 0.6499,
+      "lo": 0.6193,
+      "rows": 25067,
+      "value": 0.6349
+     }
+    },
+    "prior": {
+     "ability": {
+      "battles": 268,
+      "hi": 0.9345,
+      "lo": 0.8988,
+      "rows": 20215,
+      "value": 0.917
+     },
+     "exact": {
+      "battles": 268,
+      "hi": 0.2386,
+      "lo": 0.1981,
+      "rows": 31585,
+      "value": 0.2179
+     },
+     "item": {
+      "battles": 268,
+      "hi": 0.6758,
+      "lo": 0.6112,
+      "rows": 20153,
+      "value": 0.644
+     },
+     "precision": {
+      "battles": 268,
+      "hi": 0.7504,
+      "lo": 0.7233,
+      "rows": 31490,
+      "value": 0.7371
+     },
+     "recall": {
+      "battles": 268,
+      "hi": 0.7504,
+      "lo": 0.7233,
+      "rows": 31490,
+      "value": 0.7371
+     },
+     "tera": {
+      "battles": 268,
+      "hi": 0.5732,
+      "lo": 0.5172,
+      "rows": 25123,
+      "value": 0.5459
+     }
+    },
+    "units": 31585
+   },
+   "2": {
+    "current": {
+     "ability": {
+      "battles": 262,
+      "hi": 0.9745,
+      "lo": 0.9513,
+      "rows": 13235,
+      "value": 0.963
+     },
+     "exact": {
+      "battles": 268,
+      "hi": 0.4846,
+      "lo": 0.4436,
+      "rows": 21424,
+      "value": 0.464
+     },
+     "item": {
+      "battles": 259,
+      "hi": 0.8738,
+      "lo": 0.8289,
+      "rows": 9953,
+      "value": 0.8515
+     },
+     "precision": {
+      "battles": 268,
+      "hi": 0.8083,
+      "lo": 0.7846,
+      "rows": 21424,
+      "value": 0.7963
+     },
+     "recall": {
+      "battles": 268,
+      "hi": 0.8079,
+      "lo": 0.7845,
+      "rows": 21424,
+      "value": 0.796
+     },
+     "tera": {
+      "battles": 267,
+      "hi": 0.6082,
+      "lo": 0.5683,
+      "rows": 16036,
+      "value": 0.5884
+     }
+    },
+    "current_minus_headroom": {
+     "ability": {
+      "battles": 262,
+      "hi": -0.0044,
+      "lo": -0.015,
+      "rows": 13211,
+      "value": -0.0093
+     },
+     "exact": {
+      "battles": 268,
+      "hi": -0.0414,
+      "lo": -0.0588,
+      "rows": 21365,
+      "value": -0.0498
+     },
+     "item": {
+      "battles": 259,
+      "hi": -0.03,
+      "lo": -0.0541,
+      "rows": 9928,
+      "value": -0.0416
+     },
+     "precision": {
+      "battles": 268,
+      "hi": -0.0415,
+      "lo": -0.0565,
+      "rows": 21365,
+      "value": -0.0487
+     },
+     "recall": {
+      "battles": 268,
+      "hi": -0.0414,
+      "lo": -0.0564,
+      "rows": 21365,
+      "value": -0.0487
+     },
+     "tera": {
+      "battles": 267,
+      "hi": -0.0333,
+      "lo": -0.0536,
+      "rows": 15989,
+      "value": -0.0432
+     }
+    },
+    "current_minus_prior": {
+     "ability": {
+      "battles": 262,
+      "hi": 0.083,
+      "lo": 0.0396,
+      "rows": 13235,
+      "value": 0.0608
+     },
+     "exact": {
+      "battles": 268,
+      "hi": 0.1621,
+      "lo": 0.111,
+      "rows": 21424,
+      "value": 0.1377
+     },
+     "item": {
+      "battles": 259,
+      "hi": 0.1621,
+      "lo": 0.0883,
+      "rows": 9953,
+      "value": 0.1253
+     },
+     "precision": {
+      "battles": 268,
+      "hi": 0.1173,
+      "lo": 0.0797,
+      "rows": 21424,
+      "value": 0.0979
+     },
+     "recall": {
+      "battles": 268,
+      "hi": 0.1173,
+      "lo": 0.0798,
+      "rows": 21424,
+      "value": 0.098
+     },
+     "tera": {
+      "battles": 267,
+      "hi": 0.0256,
+      "lo": -0.0277,
+      "rows": 16036,
+      "value": -0.0014
+     }
+    },
+    "headroom": {
+     "ability": {
+      "battles": 262,
+      "hi": 0.9837,
+      "lo": 0.9632,
+      "rows": 13211,
+      "value": 0.974
+     },
+     "exact": {
+      "battles": 268,
+      "hi": 0.5365,
+      "lo": 0.4943,
+      "rows": 21365,
+      "value": 0.5151
+     },
+     "item": {
+      "battles": 259,
+      "hi": 0.9165,
+      "lo": 0.8732,
+      "rows": 9928,
+      "value": 0.895
+     },
+     "precision": {
+      "battles": 268,
+      "hi": 0.8569,
+      "lo": 0.8351,
+      "rows": 21365,
+      "value": 0.8457
+     },
+     "recall": {
+      "battles": 268,
+      "hi": 0.8564,
+      "lo": 0.8347,
+      "rows": 21365,
+      "value": 0.8454
+     },
+     "tera": {
+      "battles": 267,
+      "hi": 0.6549,
+      "lo": 0.6108,
+      "rows": 15989,
+      "value": 0.6324
+     }
+    },
+    "prior": {
+     "ability": {
+      "battles": 262,
+      "hi": 0.9261,
+      "lo": 0.878,
+      "rows": 13235,
+      "value": 0.9022
+     },
+     "exact": {
+      "battles": 268,
+      "hi": 0.3547,
+      "lo": 0.299,
+      "rows": 21424,
+      "value": 0.3263
+     },
+     "item": {
+      "battles": 259,
+      "hi": 0.7709,
+      "lo": 0.6839,
+      "rows": 9953,
+      "value": 0.7262
+     },
+     "precision": {
+      "battles": 268,
+      "hi": 0.7169,
+      "lo": 0.6781,
+      "rows": 21424,
+      "value": 0.6983
+     },
+     "recall": {
+      "battles": 268,
+      "hi": 0.7164,
+      "lo": 0.6777,
+      "rows": 21424,
+      "value": 0.6979
+     },
+     "tera": {
+      "battles": 267,
+      "hi": 0.6224,
+      "lo": 0.5584,
+      "rows": 16036,
+      "value": 0.5899
+     }
+    },
+    "units": 21424
+   },
+   "3": {
+    "current": {
+     "ability": {
+      "battles": 206,
+      "hi": 0.9904,
+      "lo": 0.9586,
+      "rows": 6488,
+      "value": 0.976
+     },
+     "exact": {
+      "battles": 248,
+      "hi": 0.6681,
+      "lo": 0.5985,
+      "rows": 10583,
+      "value": 0.6332
+     },
+     "item": {
+      "battles": 175,
+      "hi": 0.9555,
+      "lo": 0.8976,
+      "rows": 3465,
+      "value": 0.9281
+     },
+     "precision": {
+      "battles": 248,
+      "hi": 0.8571,
+      "lo": 0.7988,
+      "rows": 10583,
+      "value": 0.8291
+     },
+     "recall": {
+      "battles": 248,
+      "hi": 0.8571,
+      "lo": 0.7988,
+      "rows": 10583,
+      "value": 0.829
+     },
+     "tera": {
+      "battles": 228,
+      "hi": 0.6771,
+      "lo": 0.6053,
+      "rows": 7351,
+      "value": 0.6409
+     }
+    },
+    "current_minus_headroom": {
+     "ability": {
+      "battles": 206,
+      "hi": 0.0018,
+      "lo": -0.0012,
+      "rows": 6483,
+      "value": 0.0002
+     },
+     "exact": {
+      "battles": 248,
+      "hi": -0.012,
+      "lo": -0.0307,
+      "rows": 10578,
+      "value": -0.0207
+     },
+     "item": {
+      "battles": 175,
+      "hi": -0.007,
+      "lo": -0.0401,
+      "rows": 3465,
+      "value": -0.0222
+     },
+     "precision": {
+      "battles": 248,
+      "hi": -0.0199,
+      "lo": -0.0446,
+      "rows": 10578,
+      "value": -0.0317
+     },
+     "recall": {
+      "battles": 248,
+      "hi": -0.0199,
+      "lo": -0.0446,
+      "rows": 10578,
+      "value": -0.0317
+     },
+     "tera": {
+      "battles": 228,
+      "hi": -0.0017,
+      "lo": -0.0212,
+      "rows": 7346,
+      "value": -0.011
+     }
+    },
+    "current_minus_prior": {
+     "ability": {
+      "battles": 206,
+      "hi": 0.0863,
+      "lo": 0.0305,
+      "rows": 6488,
+      "value": 0.0567
+     },
+     "exact": {
+      "battles": 248,
+      "hi": 0.196,
+      "lo": 0.108,
+      "rows": 10583,
+      "value": 0.1519
+     },
+     "item": {
+      "battles": 175,
+      "hi": 0.1799,
+      "lo": 0.069,
+      "rows": 3465,
+      "value": 0.1215
+     },
+     "precision": {
+      "battles": 248,
+      "hi": 0.1723,
+      "lo": 0.0913,
+      "rows": 10583,
+      "value": 0.132
+     },
+     "recall": {
+      "battles": 248,
+      "hi": 0.1723,
+      "lo": 0.0913,
+      "rows": 10583,
+      "value": 0.132
+     },
+     "tera": {
+      "battles": 228,
+      "hi": 0.1065,
+      "lo": 0.0024,
+      "rows": 7351,
+      "value": 0.0532
+     }
+    },
+    "headroom": {
+     "ability": {
+      "battles": 206,
+      "hi": 0.9916,
+      "lo": 0.9585,
+      "rows": 6483,
+      "value": 0.9765
+     },
+     "exact": {
+      "battles": 248,
+      "hi": 0.6858,
+      "lo": 0.623,
+      "rows": 10578,
+      "value": 0.6543
+     },
+     "item": {
+      "battles": 175,
+      "hi": 0.9703,
+      "lo": 0.9259,
+      "rows": 3465,
+      "value": 0.9503
+     },
+     "precision": {
+      "battles": 248,
+      "hi": 0.8834,
+      "lo": 0.8367,
+      "rows": 10578,
+      "value": 0.8609
+     },
+     "recall": {
+      "battles": 248,
+      "hi": 0.8833,
+      "lo": 0.8366,
+      "rows": 10578,
+      "value": 0.8608
+     },
+     "tera": {
+      "battles": 228,
+      "hi": 0.6887,
+      "lo": 0.6173,
+      "rows": 7346,
+      "value": 0.6521
+     }
+    },
+    "prior": {
+     "ability": {
+      "battles": 206,
+      "hi": 0.9516,
+      "lo": 0.8845,
+      "rows": 6488,
+      "value": 0.9192
+     },
+     "exact": {
+      "battles": 248,
+      "hi": 0.5295,
+      "lo": 0.4357,
+      "rows": 10583,
+      "value": 0.4813
+     },
+     "item": {
+      "battles": 175,
+      "hi": 0.8685,
+      "lo": 0.7359,
+      "rows": 3465,
+      "value": 0.8066
+     },
+     "precision": {
+      "battles": 248,
+      "hi": 0.7464,
+      "lo": 0.647,
+      "rows": 10583,
+      "value": 0.6971
+     },
+     "recall": {
+      "battles": 248,
+      "hi": 0.7464,
+      "lo": 0.6469,
+      "rows": 10583,
+      "value": 0.697
+     },
+     "tera": {
+      "battles": 228,
+      "hi": 0.6451,
+      "lo": 0.5271,
+      "rows": 7351,
+      "value": 0.5877
+     }
+    },
+    "units": 10583
+   },
+   "4": {
+    "current": {
+     "ability": {
+      "battles": 98,
+      "hi": 1.0,
+      "lo": 0.9825,
+      "rows": 2455,
+      "value": 0.9932
+     },
+     "exact": {
+      "battles": 132,
+      "hi": 0.7739,
+      "lo": 0.6669,
+      "rows": 3487,
+      "value": 0.7207
+     },
+     "item": {
+      "battles": 58,
+      "hi": 0.9857,
+      "lo": 0.9147,
+      "rows": 1052,
+      "value": 0.9564
+     },
+     "precision": {
+      "battles": 0,
+      "hi": NaN,
+      "lo": NaN,
+      "rows": 0,
+      "value": NaN
+     },
+     "recall": {
+      "battles": 9,
+      "hi": 0.0,
+      "lo": 0.0,
+      "rows": 35,
+      "value": 0.0
+     },
+     "tera": {
+      "battles": 105,
+      "hi": 0.6962,
+      "lo": 0.5852,
+      "rows": 2516,
+      "value": 0.641
+     }
+    },
+    "current_minus_headroom": {
+     "ability": {
+      "battles": 98,
+      "hi": 0.0031,
+      "lo": -0.0015,
+      "rows": 2455,
+      "value": 0.0006
+     },
+     "exact": {
+      "battles": 132,
+      "hi": 0.0047,
+      "lo": -0.0057,
+      "rows": 3487,
+      "value": -0.0006
+     },
+     "item": {
+      "battles": 58,
+      "hi": 0.0082,
+      "lo": -0.0005,
+      "rows": 1052,
+      "value": 0.0031
+     },
+     "precision": {
+      "battles": 0,
+      "hi": NaN,
+      "lo": NaN,
+      "rows": 0,
+      "value": NaN
+     },
+     "recall": {
+      "battles": 9,
+      "hi": 0.0,
+      "lo": 0.0,
+      "rows": 35,
+      "value": 0.0
+     },
+     "tera": {
+      "battles": 105,
+      "hi": 0.0057,
+      "lo": -0.0085,
+      "rows": 2516,
+      "value": -0.0016
+     }
+    },
+    "current_minus_prior": {
+     "ability": {
+      "battles": 98,
+      "hi": 0.1419,
+      "lo": 0.0179,
+      "rows": 2455,
+      "value": 0.0734
+     },
+     "exact": {
+      "battles": 132,
+      "hi": 0.1667,
+      "lo": 0.0244,
+      "rows": 3487,
+      "value": 0.0955
+     },
+     "item": {
+      "battles": 58,
+      "hi": 0.2154,
+      "lo": 0.0464,
+      "rows": 1052,
+      "value": 0.118
+     },
+     "precision": {
+      "battles": 0,
+      "hi": NaN,
+      "lo": NaN,
+      "rows": 0,
+      "value": NaN
+     },
+     "recall": {
+      "battles": 9,
+      "hi": 0.0,
+      "lo": 0.0,
+      "rows": 35,
+      "value": 0.0
+     },
+     "tera": {
+      "battles": 105,
+      "hi": 0.201,
+      "lo": 0.026,
+      "rows": 2516,
+      "value": 0.1128
+     }
+    },
+    "headroom": {
+     "ability": {
+      "battles": 98,
+      "hi": 1.0,
+      "lo": 0.9799,
+      "rows": 2455,
+      "value": 0.9926
+     },
+     "exact": {
+      "battles": 132,
+      "hi": 0.7753,
+      "lo": 0.6671,
+      "rows": 3487,
+      "value": 0.7213
+     },
+     "item": {
+      "battles": 58,
+      "hi": 0.985,
+      "lo": 0.9094,
+      "rows": 1052,
+      "value": 0.9533
+     },
+     "precision": {
+      "battles": 0,
+      "hi": NaN,
+      "lo": NaN,
+      "rows": 0,
+      "value": NaN
+     },
+     "recall": {
+      "battles": 9,
+      "hi": 0.0,
+      "lo": 0.0,
+      "rows": 35,
+      "value": 0.0
+     },
+     "tera": {
+      "battles": 105,
+      "hi": 0.698,
+      "lo": 0.5862,
+      "rows": 2516,
+      "value": 0.6426
+     }
+    },
+    "prior": {
+     "ability": {
+      "battles": 98,
+      "hi": 0.9733,
+      "lo": 0.8521,
+      "rows": 2455,
+      "value": 0.9198
+     },
+     "exact": {
+      "battles": 132,
+      "hi": 0.7085,
+      "lo": 0.5333,
+      "rows": 3487,
+      "value": 0.6252
+     },
+     "item": {
+      "battles": 58,
+      "hi": 0.9218,
+      "lo": 0.7257,
+      "rows": 1052,
+      "value": 0.8384
+     },
+     "precision": {
+      "battles": 0,
+      "hi": NaN,
+      "lo": NaN,
+      "rows": 0,
+      "value": NaN
+     },
+     "recall": {
+      "battles": 9,
+      "hi": 0.0,
+      "lo": 0.0,
+      "rows": 35,
+      "value": 0.0
+     },
+     "tera": {
+      "battles": 105,
+      "hi": 0.6312,
+      "lo": 0.424,
+      "rows": 2516,
+      "value": 0.5282
+     }
+    },
+    "units": 3780
+   }
+  },
+  "by_turn": {
+   "1-3": {
+    "current": {
+     "ability": {
+      "battles": 252,
+      "hi": 0.9459,
+      "lo": 0.9131,
+      "rows": 1450,
+      "value": 0.9298
+     },
+     "exact": {
+      "battles": 268,
+      "hi": 0.3886,
+      "lo": 0.3452,
+      "rows": 2292,
+      "value": 0.3664
+     },
+     "item": {
+      "battles": 268,
+      "hi": 0.7654,
+      "lo": 0.7228,
+      "rows": 1833,
+      "value": 0.7437
+     },
+     "precision": {
+      "battles": 268,
+      "hi": 0.802,
+      "lo": 0.7794,
+      "rows": 2292,
+      "value": 0.7906
+     },
+     "recall": {
+      "battles": 268,
+      "hi": 0.802,
+      "lo": 0.7794,
+      "rows": 2292,
+      "value": 0.7906
+     },
+     "tera": {
+      "battles": 268,
+      "hi": 0.5778,
+      "lo": 0.5332,
+      "rows": 1688,
+      "value": 0.5554
+     }
+    },
+    "current_minus_headroom": {
+     "ability": {
+      "battles": 252,
+      "hi": -0.0275,
+      "lo": -0.052,
+      "rows": 1447,
+      "value": -0.0392
+     },
+     "exact": {
+      "battles": 268,
+      "hi": -0.0869,
+      "lo": -0.1128,
+      "rows": 2283,
+      "value": -0.0999
+     },
+     "item": {
+      "battles": 268,
+      "hi": -0.096,
+      "lo": -0.1292,
+      "rows": 1824,
+      "value": -0.1129
+     },
+     "precision": {
+      "battles": 268,
+      "hi": -0.0782,
+      "lo": -0.0954,
+      "rows": 2283,
+      "value": -0.0869
+     },
+     "recall": {
+      "battles": 268,
+      "hi": -0.0782,
+      "lo": -0.0954,
+      "rows": 2283,
+      "value": -0.0869
+     },
+     "tera": {
+      "battles": 268,
+      "hi": -0.0827,
+      "lo": -0.1136,
+      "rows": 1679,
+      "value": -0.0981
+     }
+    },
+    "current_minus_prior": {
+     "ability": {
+      "battles": 252,
+      "hi": 0.0405,
+      "lo": 0.0023,
+      "rows": 1450,
+      "value": 0.0216
+     },
+     "exact": {
+      "battles": 268,
+      "hi": 0.124,
+      "lo": 0.0717,
+      "rows": 2292,
+      "value": 0.0976
+     },
+     "item": {
+      "battles": 268,
+      "hi": 0.0392,
+      "lo": -0.0093,
+      "rows": 1833,
+      "value": 0.0149
+     },
+     "precision": {
+      "battles": 268,
+      "hi": 0.0371,
+      "lo": 0.0068,
+      "rows": 2292,
+      "value": 0.0212
+     },
+     "recall": {
+      "battles": 268,
+      "hi": 0.0371,
+      "lo": 0.0068,
+      "rows": 2292,
+      "value": 0.0212
+     },
+     "tera": {
+      "battles": 268,
+      "hi": 0.0039,
+      "lo": -0.054,
+      "rows": 1688,
+      "value": -0.0258
+     }
+    },
+    "headroom": {
+     "ability": {
+      "battles": 252,
+      "hi": 0.9819,
+      "lo": 0.9595,
+      "rows": 1447,
+      "value": 0.971
+     },
+     "exact": {
+      "battles": 268,
+      "hi": 0.491,
+      "lo": 0.4452,
+      "rows": 2283,
+      "value": 0.4677
+     },
+     "item": {
+      "battles": 268,
+      "hi": 0.8772,
+      "lo": 0.8385,
+      "rows": 1824,
+      "value": 0.8578
+     },
+     "precision": {
+      "battles": 268,
+      "hi": 0.8867,
+      "lo": 0.869,
+      "rows": 2283,
+      "value": 0.8783
+     },
+     "recall": {
+      "battles": 268,
+      "hi": 0.8867,
+      "lo": 0.869,
+      "rows": 2283,
+      "value": 0.8783
+     },
+     "tera": {
+      "battles": 268,
+      "hi": 0.6762,
+      "lo": 0.6307,
+      "rows": 1679,
+      "value": 0.6537
+     }
+    },
+    "prior": {
+     "ability": {
+      "battles": 252,
+      "hi": 0.9332,
+      "lo": 0.8816,
+      "rows": 1450,
+      "value": 0.9083
+     },
+     "exact": {
+      "battles": 268,
+      "hi": 0.2984,
+      "lo": 0.2402,
+      "rows": 2292,
+      "value": 0.2688
+     },
+     "item": {
+      "battles": 268,
+      "hi": 0.7609,
+      "lo": 0.6958,
+      "rows": 1833,
+      "value": 0.7289
+     },
+     "precision": {
+      "battles": 268,
+      "hi": 0.786,
+      "lo": 0.7515,
+      "rows": 2292,
+      "value": 0.7694
+     },
+     "recall": {
+      "battles": 268,
+      "hi": 0.786,
+      "lo": 0.7515,
+      "rows": 2292,
+      "value": 0.7694
+     },
+     "tera": {
+      "battles": 268,
+      "hi": 0.6183,
+      "lo": 0.5458,
+      "rows": 1688,
+      "value": 0.5812
+     }
+    },
+    "units": 2292
+   },
+   "13+": {
+    "current": {
+     "ability": {
+      "battles": 267,
+      "hi": 0.9633,
+      "lo": 0.9497,
+      "rows": 37417,
+      "value": 0.9566
+     },
+     "exact": {
+      "battles": 267,
+      "hi": 0.4517,
+      "lo": 0.4258,
+      "rows": 58064,
+      "value": 0.4391
+     },
+     "item": {
+      "battles": 267,
+      "hi": 0.7974,
+      "lo": 0.7662,
+      "rows": 30640,
+      "value": 0.7819
+     },
+     "precision": {
+      "battles": 267,
+      "hi": 0.8049,
+      "lo": 0.7884,
+      "rows": 54678,
+      "value": 0.7965
+     },
+     "recall": {
+      "battles": 267,
+      "hi": 0.8044,
+      "lo": 0.788,
+      "rows": 54712,
+      "value": 0.7959
+     },
+     "tera": {
+      "battles": 267,
+      "hi": 0.6013,
+      "lo": 0.5762,
+      "rows": 46988,
+      "value": 0.5893
+     }
+    },
+    "current_minus_headroom": {
+     "ability": {
+      "battles": 267,
+      "hi": -0.0116,
+      "lo": -0.0211,
+      "rows": 37395,
+      "value": -0.016
+     },
+     "exact": {
+      "battles": 267,
+      "hi": -0.0582,
+      "lo": -0.0687,
+      "rows": 57947,
+      "value": -0.0633
+     },
+     "item": {
+      "battles": 267,
+      "hi": -0.0724,
+      "lo": -0.0903,
+      "rows": 30565,
+      "value": -0.0813
+     },
+     "precision": {
+      "battles": 267,
+      "hi": -0.0581,
+      "lo": -0.0665,
+      "rows": 54561,
+      "value": -0.0621
+     },
+     "recall": {
+      "battles": 267,
+      "hi": -0.0581,
+      "lo": -0.0664,
+      "rows": 54595,
+      "value": -0.062
+     },
+     "tera": {
+      "battles": 267,
+      "hi": -0.0427,
+      "lo": -0.0551,
+      "rows": 46914,
+      "value": -0.0487
+     }
+    },
+    "current_minus_prior": {
+     "ability": {
+      "battles": 267,
+      "hi": 0.0559,
+      "lo": 0.0297,
+      "rows": 37417,
+      "value": 0.0427
+     },
+     "exact": {
+      "battles": 267,
+      "hi": 0.1498,
+      "lo": 0.1193,
+      "rows": 58064,
+      "value": 0.1349
+     },
+     "item": {
+      "battles": 267,
+      "hi": 0.1122,
+      "lo": 0.0716,
+      "rows": 30640,
+      "value": 0.0923
+     },
+     "precision": {
+      "battles": 267,
+      "hi": 0.0905,
+      "lo": 0.0657,
+      "rows": 54678,
+      "value": 0.0781
+     },
+     "recall": {
+      "battles": 267,
+      "hi": 0.0902,
+      "lo": 0.0657,
+      "rows": 54712,
+      "value": 0.0779
+     },
+     "tera": {
+      "battles": 267,
+      "hi": 0.0441,
+      "lo": 0.0068,
+      "rows": 46988,
+      "value": 0.0257
+     }
+    },
+    "headroom": {
+     "ability": {
+      "battles": 267,
+      "hi": 0.9789,
+      "lo": 0.967,
+      "rows": 37395,
+      "value": 0.9731
+     },
+     "exact": {
+      "battles": 267,
+      "hi": 0.5174,
+      "lo": 0.4891,
+      "rows": 57947,
+      "value": 0.5032
+     },
+     "item": {
+      "battles": 267,
+      "hi": 0.8777,
+      "lo": 0.8506,
+      "rows": 30565,
+      "value": 0.8643
+     },
+     "precision": {
+      "battles": 267,
+      "hi": 0.8664,
+      "lo": 0.8518,
+      "rows": 54561,
+      "value": 0.8591
+     },
+     "recall": {
+      "battles": 267,
+      "hi": 0.8658,
+      "lo": 0.851,
+      "rows": 54595,
+      "value": 0.8584
+     },
+     "tera": {
+      "battles": 267,
+      "hi": 0.6515,
+      "lo": 0.6255,
+      "rows": 46914,
+      "value": 0.6384
+     }
+    },
+    "prior": {
+     "ability": {
+      "battles": 267,
+      "hi": 0.9283,
+      "lo": 0.8991,
+      "rows": 37417,
+      "value": 0.9138
+     },
+     "exact": {
+      "battles": 267,
+      "hi": 0.321,
+      "lo": 0.2874,
+      "rows": 58064,
+      "value": 0.3042
+     },
+     "item": {
+      "battles": 267,
+      "hi": 0.7142,
+      "lo": 0.6648,
+      "rows": 30640,
+      "value": 0.6896
+     },
+     "precision": {
+      "battles": 267,
+      "hi": 0.7327,
+      "lo": 0.7043,
+      "rows": 54685,
+      "value": 0.7184
+     },
+     "recall": {
+      "battles": 267,
+      "hi": 0.7324,
+      "lo": 0.7038,
+      "rows": 54712,
+      "value": 0.718
+     },
+     "tera": {
+      "battles": 267,
+      "hi": 0.586,
+      "lo": 0.5404,
+      "rows": 46988,
+      "value": 0.5636
+     }
+    },
+    "units": 58316
+   },
+   "4-7": {
+    "current": {
+     "ability": {
+      "battles": 265,
+      "hi": 0.952,
+      "lo": 0.9301,
+      "rows": 3474,
+      "value": 0.9416
+     },
+     "exact": {
+      "battles": 268,
+      "hi": 0.4415,
+      "lo": 0.4067,
+      "rows": 5583,
+      "value": 0.4236
+     },
+     "item": {
+      "battles": 267,
+      "hi": 0.7705,
+      "lo": 0.7372,
+      "rows": 3664,
+      "value": 0.7532
+     },
+     "precision": {
+      "battles": 268,
+      "hi": 0.8095,
+      "lo": 0.7912,
+      "rows": 5552,
+      "value": 0.8003
+     },
+     "recall": {
+      "battles": 268,
+      "hi": 0.8095,
+      "lo": 0.791,
+      "rows": 5553,
+      "value": 0.8002
+     },
+     "tera": {
+      "battles": 267,
+      "hi": 0.5795,
+      "lo": 0.5424,
+      "rows": 3729,
+      "value": 0.5607
+     }
+    },
+    "current_minus_headroom": {
+     "ability": {
+      "battles": 265,
+      "hi": -0.0206,
+      "lo": -0.0361,
+      "rows": 3470,
+      "value": -0.0281
+     },
+     "exact": {
+      "battles": 268,
+      "hi": -0.0708,
+      "lo": -0.0873,
+      "rows": 5571,
+      "value": -0.079
+     },
+     "item": {
+      "battles": 267,
+      "hi": -0.0862,
+      "lo": -0.1102,
+      "rows": 3653,
+      "value": -0.0976
+     },
+     "precision": {
+      "battles": 268,
+      "hi": -0.0663,
+      "lo": -0.0785,
+      "rows": 5540,
+      "value": -0.0724
+     },
+     "recall": {
+      "battles": 268,
+      "hi": -0.0662,
+      "lo": -0.0785,
+      "rows": 5541,
+      "value": -0.0724
+     },
+     "tera": {
+      "battles": 266,
+      "hi": -0.0643,
+      "lo": -0.087,
+      "rows": 3717,
+      "value": -0.0753
+     }
+    },
+    "current_minus_prior": {
+     "ability": {
+      "battles": 265,
+      "hi": 0.0455,
+      "lo": 0.0162,
+      "rows": 3474,
+      "value": 0.0308
+     },
+     "exact": {
+      "battles": 268,
+      "hi": 0.1551,
+      "lo": 0.1145,
+      "rows": 5583,
+      "value": 0.1357
+     },
+     "item": {
+      "battles": 267,
+      "hi": 0.085,
+      "lo": 0.0378,
+      "rows": 3664,
+      "value": 0.0619
+     },
+     "precision": {
+      "battles": 268,
+      "hi": 0.0662,
+      "lo": 0.0419,
+      "rows": 5552,
+      "value": 0.0541
+     },
+     "recall": {
+      "battles": 268,
+      "hi": 0.0662,
+      "lo": 0.0419,
+      "rows": 5553,
+      "value": 0.0541
+     },
+     "tera": {
+      "battles": 267,
+      "hi": 0.0341,
+      "lo": -0.0171,
+      "rows": 3729,
+      "value": 0.0078
+     }
+    },
+    "headroom": {
+     "ability": {
+      "battles": 265,
+      "hi": 0.9786,
+      "lo": 0.962,
+      "rows": 3470,
+      "value": 0.9707
+     },
+     "exact": {
+      "battles": 268,
+      "hi": 0.5214,
+      "lo": 0.4868,
+      "rows": 5571,
+      "value": 0.5035
+     },
+     "item": {
+      "battles": 267,
+      "hi": 0.8675,
+      "lo": 0.8362,
+      "rows": 3653,
+      "value": 0.8516
+     },
+     "precision": {
+      "battles": 268,
+      "hi": 0.8808,
+      "lo": 0.8655,
+      "rows": 5540,
+      "value": 0.8732
+     },
+     "recall": {
+      "battles": 268,
+      "hi": 0.8805,
+      "lo": 0.8655,
+      "rows": 5541,
+      "value": 0.8731
+     },
+     "tera": {
+      "battles": 266,
+      "hi": 0.6533,
+      "lo": 0.619,
+      "rows": 3717,
+      "value": 0.6364
+     }
+    },
+    "prior": {
+     "ability": {
+      "battles": 265,
+      "hi": 0.9292,
+      "lo": 0.8912,
+      "rows": 3474,
+      "value": 0.9108
+     },
+     "exact": {
+      "battles": 268,
+      "hi": 0.313,
+      "lo": 0.2657,
+      "rows": 5583,
+      "value": 0.2878
+     },
+     "item": {
+      "battles": 267,
+      "hi": 0.7213,
+      "lo": 0.6635,
+      "rows": 3664,
+      "value": 0.6913
+     },
+     "precision": {
+      "battles": 268,
+      "hi": 0.7613,
+      "lo": 0.7313,
+      "rows": 5552,
+      "value": 0.7463
+     },
+     "recall": {
+      "battles": 268,
+      "hi": 0.7611,
+      "lo": 0.7312,
+      "rows": 5553,
+      "value": 0.7461
+     },
+     "tera": {
+      "battles": 267,
+      "hi": 0.5825,
+      "lo": 0.523,
+      "rows": 3729,
+      "value": 0.553
+     }
+    },
+    "units": 5589
+   },
+   "8-12": {
+    "current": {
+     "ability": {
+      "battles": 268,
+      "hi": 0.9514,
+      "lo": 0.9332,
+      "rows": 6653,
+      "value": 0.942
+     },
+     "exact": {
+      "battles": 268,
+      "hi": 0.4324,
+      "lo": 0.4053,
+      "rows": 10670,
+      "value": 0.4192
+     },
+     "item": {
+      "battles": 268,
+      "hi": 0.7681,
+      "lo": 0.7366,
+      "rows": 6521,
+      "value": 0.7526
+     },
+     "precision": {
+      "battles": 268,
+      "hi": 0.8046,
+      "lo": 0.79,
+      "rows": 10482,
+      "value": 0.7973
+     },
+     "recall": {
+      "battles": 268,
+      "hi": 0.804,
+      "lo": 0.7892,
+      "rows": 10489,
+      "value": 0.7967
+     },
+     "tera": {
+      "battles": 268,
+      "hi": 0.5802,
+      "lo": 0.5516,
+      "rows": 7852,
+      "value": 0.5655
+     }
+    },
+    "current_minus_headroom": {
+     "ability": {
+      "battles": 268,
+      "hi": -0.02,
+      "lo": -0.0323,
+      "rows": 6642,
+      "value": -0.0262
+     },
+     "exact": {
+      "battles": 268,
+      "hi": -0.0683,
+      "lo": -0.0823,
+      "rows": 10641,
+      "value": -0.0752
+     },
+     "item": {
+      "battles": 268,
+      "hi": -0.0931,
+      "lo": -0.1161,
+      "rows": 6506,
+      "value": -0.1046
+     },
+     "precision": {
+      "battles": 268,
+      "hi": -0.0663,
+      "lo": -0.0764,
+      "rows": 10453,
+      "value": -0.0714
+     },
+     "recall": {
+      "battles": 268,
+      "hi": -0.0662,
+      "lo": -0.0764,
+      "rows": 10460,
+      "value": -0.0713
+     },
+     "tera": {
+      "battles": 268,
+      "hi": -0.0555,
+      "lo": -0.0722,
+      "rows": 7828,
+      "value": -0.0638
+     }
+    },
+    "current_minus_prior": {
+     "ability": {
+      "battles": 268,
+      "hi": 0.0464,
+      "lo": 0.0217,
+      "rows": 6653,
+      "value": 0.0339
+     },
+     "exact": {
+      "battles": 268,
+      "hi": 0.1468,
+      "lo": 0.1108,
+      "rows": 10670,
+      "value": 0.1291
+     },
+     "item": {
+      "battles": 268,
+      "hi": 0.0828,
+      "lo": 0.0413,
+      "rows": 6521,
+      "value": 0.0613
+     },
+     "precision": {
+      "battles": 268,
+      "hi": 0.071,
+      "lo": 0.0476,
+      "rows": 10482,
+      "value": 0.059
+     },
+     "recall": {
+      "battles": 268,
+      "hi": 0.071,
+      "lo": 0.0477,
+      "rows": 10489,
+      "value": 0.059
+     },
+     "tera": {
+      "battles": 268,
+      "hi": 0.0338,
+      "lo": -0.0079,
+      "rows": 7852,
+      "value": 0.0129
+     }
+    },
+    "headroom": {
+     "ability": {
+      "battles": 268,
+      "hi": 0.9767,
+      "lo": 0.9625,
+      "rows": 6642,
+      "value": 0.9698
+     },
+     "exact": {
+      "battles": 268,
+      "hi": 0.51,
+      "lo": 0.4806,
+      "rows": 10641,
+      "value": 0.4954
+     },
+     "item": {
+      "battles": 268,
+      "hi": 0.8722,
+      "lo": 0.8441,
+      "rows": 6506,
+      "value": 0.8578
+     },
+     "precision": {
+      "battles": 268,
+      "hi": 0.8758,
+      "lo": 0.8628,
+      "rows": 10453,
+      "value": 0.8694
+     },
+     "recall": {
+      "battles": 268,
+      "hi": 0.8753,
+      "lo": 0.8621,
+      "rows": 10460,
+      "value": 0.8687
+     },
+     "tera": {
+      "battles": 268,
+      "hi": 0.6442,
+      "lo": 0.6156,
+      "rows": 7828,
+      "value": 0.6299
+     }
+    },
+    "prior": {
+     "ability": {
+      "battles": 268,
+      "hi": 0.9237,
+      "lo": 0.8922,
+      "rows": 6653,
+      "value": 0.9082
+     },
+     "exact": {
+      "battles": 268,
+      "hi": 0.3103,
+      "lo": 0.2705,
+      "rows": 10670,
+      "value": 0.2902
+     },
+     "item": {
+      "battles": 268,
+      "hi": 0.7187,
+      "lo": 0.6649,
+      "rows": 6521,
+      "value": 0.6913
+     },
+     "precision": {
+      "battles": 268,
+      "hi": 0.7512,
+      "lo": 0.7252,
+      "rows": 10482,
+      "value": 0.7383
+     },
+     "recall": {
+      "battles": 268,
+      "hi": 0.7506,
+      "lo": 0.7245,
+      "rows": 10489,
+      "value": 0.7377
+     },
+     "tera": {
+      "battles": 268,
+      "hi": 0.5785,
+      "lo": 0.5268,
+      "rows": 7852,
+      "value": 0.5526
+     }
+    },
+    "units": 10705
+   }
+  }
+ },
+ "mismatch": {
+  "item_none": 9467,
+  "known_ability_differs_from_start": 302,
+  "known_item_differs_from_start": 44,
+  "known_tera_differs_from_truth": 35,
+  "match_base": 172,
+  "match_exact": 76730,
+  "no_other_side_rows": 1,
+  "revealed_move_not_in_true_set": 192,
+  "units": 76903
+ },
+ "mismatch_examples": {
+  "eiscuenoice->eiscue": 27,
+  "mimikyubusted->mimikyu": 20,
+  "morpekohangry->morpeko": 13,
+  "ogerponcornerstonetera->ogerponcornerstone": 13,
+  "ogerpontealtera->ogerpon": 13,
+  "palafinhero->palafin": 59,
+  "terapagosterastal->terapagos": 27
+ },
+ "sampler_stats": {
+  "audit": {
+   "composed": 564,
+   "draws": 611536,
+   "free": 44832,
+   "matched": 563812,
+   "relaxed1": 272,
+   "relaxed2": 1776,
+   "relaxed3": 280,
+   "speedFiltered": 0,
+   "speedSeen": 0,
+   "unexplainedMoves": 1536
+  },
+  "sample": {
+   "composed": 616,
+   "draws": 612872,
+   "free": 44904,
+   "matched": 564640,
+   "relaxed1": 208,
+   "relaxed2": 2120,
+   "relaxed3": 384,
+   "speedFiltered": 0,
+   "speedSeen": 0,
+   "unexplainedMoves": 1640
+  },
+  "step": {
+   "draws": 0,
+   "speedFiltered": 0,
+   "speedSeen": 0,
+   "unexplainedMoves": 0
+  }
+ },
+ "seconds": 30.7,
+ "unit_rows": 76902
+}
