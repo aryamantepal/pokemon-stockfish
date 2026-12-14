@@ -11,6 +11,9 @@ For each revealed opponent Pokemon, three samplers are scored on the parts of it
 * ``headroom``: the same draw restricted to the roles of the species that can have the true set (``sample_sets_in_role``).
 * ``prior``: the most common item, ability and Tera type of the species, and its most common moves not already
   revealed, over unconditioned draws (``species_priors``).
+* ``filtered`` (with ``--filters``): the ``current`` draw with the battle's evidence as extra constraints
+  (``pkmn_engine/set_beliefs.py``: items ruled out by what happened, and hits the set has to explain). ``current`` then
+  runs without the evidence, so the two are paired draws on the same rows.
 
 Per Pokemon and decision, a draw is scored on item, ability and Tera type (1 if it equals the truth, when the view
 does not reveal it), recall and precision of the unrevealed moves against the true moves the view does not list, and
@@ -40,10 +43,11 @@ import numpy as np
 from agents.tinypolicy.rank_data import is_heldout
 from agents.tinypolicy.value_data import run_dirs
 from arena.decision_log import read_decisions, state_from_dict
+from pkmn_engine.set_beliefs import SetBeliefs, clear_evidence
 from pkmn_engine.showdown_sim import SampledSet
 from pkmn_engine.state import PokemonState
 
-SAMPLERS = ("current", "headroom", "prior")
+SAMPLERS = ("current", "headroom", "prior", "filtered")
 METRICS = ("item", "ability", "tera", "recall", "precision", "exact")
 TURN_BUCKETS = ((1, 3), (4, 7), (8, 12), (13, 10 ** 6))
 PRIOR_DRAWS = 400
@@ -157,9 +161,9 @@ def species_prior(species: str) -> Optional[Dict[str, Any]]:
     return _priors[species]
 
 
-def audit_battle(args: Tuple[str, List[Dict[str, Any]], int, int]) -> Dict[str, Any]:
+def audit_battle(args: Tuple[str, List[Dict[str, Any]], int, int, bool, Optional[str]]) -> Dict[str, Any]:
     """One battle: the unit rows (one per decision and revealed opponent Pokemon), mismatch counts and sampler counters."""
-    key, rows, every, samples = args
+    key, rows, every, samples, filters, only = args
     engine = _engine
     engine.sampler_stats(reset=True)
     first: Dict[str, Dict[str, Any]] = {}
@@ -168,9 +172,20 @@ def audit_battle(args: Tuple[str, List[Dict[str, Any]], int, int]) -> Dict[str, 
     mism: Counter[str] = Counter()
     examples: Counter[str] = Counter()
     units: List[Dict[str, Any]] = []
+    states: Dict[int, Any] = {}
+    beliefs: Counter[str] = Counter()
+    if filters:  # a side's decisions in order, each read against the one before (every row, whatever ``every`` is)
+        for side in ("challenger", "benchmark"):
+            tracker = SetBeliefs(only=None if only is None else set(only.split(",")))
+            for r in sorted((r for r in rows if r["side"] == side), key=lambda r: (r["turn"], r.get("index", 0))):
+                st = state_from_dict(r["state"])
+                tracker.update(st)
+                states[id(r)] = st
+            beliefs.update({f"fired_{k}": v for k, v in tracker.fired.items()})
+            beliefs.update({f"seen_{k}": v for k, v in tracker.seen.items()})
     for row in choose_rows(rows, every):
         other = first.get("benchmark" if row["side"] == "challenger" else "challenger")
-        state = state_from_dict(row["state"])
+        state = states.get(id(row)) or state_from_dict(row["state"])
         turn = int(row["turn"])
         picked: List[Tuple[PokemonState, Dict[str, Any], str]] = []
         for mon in state.opponent_revealed_team:
@@ -188,10 +203,14 @@ def audit_battle(args: Tuple[str, List[Dict[str, Any]], int, int]) -> Dict[str, 
             picked.append((mon, true_set(truth_mon), how))
         if not picked:
             continue
-        mons = [m for m, _, _ in picked]
+        evidence = [len(m.item_rules) + len(m.damage_obs) for m, _, _ in picked]
+        mons = [clear_evidence(m) if filters else m for m, _, _ in picked]
         truths = [t for _, t, _ in picked]
         engine.rng = random.Random(seed_of(key, turn, row["side"], row.get("index", 0), "current"))
         cur = [engine.sample_sets(mons) for _ in range(samples)]
+        if filters:
+            engine.rng = random.Random(seed_of(key, turn, row["side"], row.get("index", 0), "current"))
+            filt = [engine.sample_sets([m for m, _, _ in picked], kind="filtered") for _ in range(samples)]
         engine.rng = random.Random(seed_of(key, turn, row["side"], row.get("index", 0), "headroom"))
         head: List[Tuple[List[Optional[SampledSet]], List[int]]] = [
             engine.sample_sets_in_role(mons, [{"moves": t["moves"], "ability": t["ability"], "teraType": t["tera"]}
@@ -212,6 +231,10 @@ def audit_battle(args: Tuple[str, List[Dict[str, Any]], int, int]) -> Dict[str, 
                                     "known_item": known["item"], "item_none": mon.item is None}
             unit["current"] = mean_of([score_draw(known, revealed, truth, norm(d[i].item), norm(d[i].ability),
                                                   norm(d[i].tera_type), [norm(m.id) for m in d[i].moves]) for d in cur])
+            if filters:
+                unit["filtered"] = mean_of([score_draw(known, revealed, truth, norm(d[i].item), norm(d[i].ability),
+                                                       norm(d[i].tera_type), [norm(m.id) for m in d[i].moves]) for d in filt])
+                unit["evidence"] = evidence[i]
             fits = head[0][1][i]
             unit["fits"] = fits
             if fits:
@@ -227,7 +250,8 @@ def audit_battle(args: Tuple[str, List[Dict[str, Any]], int, int]) -> Dict[str, 
                 item, ability, tera, moves = prior_draw(prior, revealed, 4 - len(revealed))
                 unit["prior"] = score_draw(known, revealed, truth, item, ability, tera, moves)
             units.append(unit)
-    return {"units": units, "mismatch": dict(mism), "examples": dict(examples), "stats": engine.sampler_stats(reset=True)}
+    return {"units": units, "mismatch": dict(mism), "examples": dict(examples), "stats": engine.sampler_stats(reset=True),
+            "beliefs": dict(beliefs)}
 
 
 def battles(decisions: Path, limit: Optional[int]) -> Iterator[Tuple[str, List[Dict[str, Any]]]]:
@@ -258,17 +282,26 @@ def summarize(units: Sequence[Mapping[str, Any]], boot: int = 2000) -> Dict[str,
     nrev = np.array([u["nrev"] for u in units])
     bucket = np.array([u["bucket"] for u in units])
 
+    samplers = [s for s in SAMPLERS if s in units[0]]
+    evidence = np.array([u.get("evidence", 0) for u in units])
+
     def table(mask: np.ndarray) -> Dict[str, Any]:
         out: Dict[str, Any] = {"units": int(mask.sum())}
-        for s in SAMPLERS:
+        for s in samplers:
             out[s] = {m: boot_stat(battle[mask], column(units, s, m)[mask], boot=boot) for m in METRICS}
         for other in ("headroom", "prior"):
             out[f"current_minus_{other}"] = {
                 m: boot_stat(battle[mask], (column(units, "current", m) - column(units, other, m))[mask], boot=boot)
                 for m in METRICS}
+        if "filtered" in samplers:
+            out["filtered_minus_current"] = {
+                m: boot_stat(battle[mask], (column(units, "filtered", m) - column(units, "current", m))[mask], boot=boot)
+                for m in METRICS}
         return out
 
     result: Dict[str, Any] = {"all": table(np.ones(len(units), dtype=bool))}
+    if "filtered" in samplers:
+        result["with_evidence"] = table(evidence > 0)
     result["by_revealed_moves"] = {str(k): table(nrev == k) for k in range(5) if (nrev == k).any()}
     result["by_turn"] = {b: table(bucket == b) for b in sorted(set(bucket), key=lambda b: int(b.split("-")[0].rstrip("+")))}
     return result
@@ -283,12 +316,15 @@ def main() -> None:
     p.add_argument("--samples", type=int, default=8)
     p.add_argument("--workers", type=int, default=8)
     p.add_argument("--boot", type=int, default=2000)
+    p.add_argument("--only", default=None, help="With --filters: only these evidence kinds, comma-separated (damage, boots, assault_vest, choice, leftovers, black_sludge, life_orb).")
+    p.add_argument("--filters", action="store_true", help="Also score the sampler with the battle's evidence (set_beliefs.py).")
     a = p.parse_args()
     t0 = time.time()
     units: List[Dict[str, Any]] = []
     mismatch: Counter[str] = Counter()
     examples: Counter[str] = Counter()
     stats: Dict[str, Counter[str]] = {}
+    beliefs: Counter[str] = Counter()
     n_battles = 0
     with ProcessPoolExecutor(a.workers, mp_context=mp.get_context("spawn"), initializer=_init_worker) as pool:
         pending: deque[Any] = deque()
@@ -300,11 +336,12 @@ def main() -> None:
             units.extend(res["units"])
             mismatch.update(res["mismatch"])
             examples.update(res["examples"])
+            beliefs.update(res["beliefs"])
             for kind, counts in res["stats"].items():
                 stats.setdefault(kind, Counter()).update(counts)
 
         for key, rows in battles(a.decisions, a.battles):
-            pending.append(pool.submit(audit_battle, (key, rows, a.every, a.samples)))
+            pending.append(pool.submit(audit_battle, (key, rows, a.every, a.samples, a.filters, a.only)))
             while len(pending) >= 2 * a.workers:
                 take()
         while pending:
@@ -313,7 +350,7 @@ def main() -> None:
     a.out.mkdir(parents=True, exist_ok=True)
     summary = {
         "command": {"decisions": str(a.decisions), "battles": a.battles, "every": a.every, "samples": a.samples,
-                    "workers": a.workers, "boot": a.boot, "seed": SEED, "prior_draws": PRIOR_DRAWS},
+                    "workers": a.workers, "boot": a.boot, "seed": SEED, "filters": a.filters, "only": a.only, "prior_draws": PRIOR_DRAWS},
         "machine": f"{platform.platform()} {platform.machine()}", "seconds": round(seconds, 1),
         "battles": n_battles, "unit_rows": len(units),
         "mismatch": dict(mismatch), "mismatch_examples": dict(examples.most_common(40)),
@@ -321,6 +358,8 @@ def main() -> None:
         "headroom_no_fitting_role_species": dict(Counter(u["species"] for u in units if not u["fits"]).most_common(15)),
         "item_none_in_view": sum(1 for u in units if u["item_none"]),
         "sampler_stats": {k: dict(v) for k, v in stats.items()},
+        "belief_counts": dict(beliefs),
+        "units_with_evidence": sum(1 for u in units if u.get("evidence")),
         "metrics": summarize(units, a.boot) if units else {},
     }
     (a.out / "summary.json").write_text(json.dumps(summary, indent=1, sort_keys=True))

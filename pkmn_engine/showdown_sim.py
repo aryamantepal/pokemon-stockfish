@@ -106,7 +106,13 @@ def _mon(mon: PokemonState) -> Dict[str, Any]:
         "teraSampled": mon.tera_sampled,
         "speedObs": [{"ours": o.ours, "theirs": o.theirs, "weather": o.weather, "terrain": o.terrain, "oppFirst": o.opp_first}
                      for o in mon.speed_obs],  # move orders the set has to explain (speed_evidence.py)
+        "itemRules": [r.to_json() for r in mon.item_rules],  # items it does not hold, and hits its set has to explain (set_beliefs.py)
+        "damageObs": [o.to_json() for o in mon.damage_obs],
     }
+
+
+def _name(value: str) -> str:
+    return value  # the sim looks items, abilities and types up by id as well as by name
 
 
 def _playable(s1: BattleState, s2: BattleState) -> bool:
@@ -310,13 +316,13 @@ class ShowdownSimEngine:
                                               defaulted=tuple(r["defaulted"])))
         return results
 
-    def sample_sets(self, mons: Sequence[PokemonState]) -> List[SampledSet]:
+    def sample_sets(self, mons: Sequence[PokemonState], kind: str = "sample") -> List[SampledSet]:
         """For each Pokémon, one gen9 random-battle set sampled the way ``step`` samples one
         (one that agrees with the listed moves, ability, Tera type and revealed item). ``moves`` are the ones it doesn't list, with
         ``sampled=True`` and full PP. Write them, the item, ability and Tera type into a view (with
         ``item_sampled``, ``ability_sampled``, ``tera_sampled``) and ``step`` plays this set: its move
         choices are exactly these moves, and the item, ability and Tera type can't change between steps."""
-        reply = self._send({"seed": self.rng.getrandbits(31), "sample": [_mon(m) for m in mons]})
+        reply = self._send({"seed": self.rng.getrandbits(31), "sample": [_mon(m) for m in mons], "kind": kind})
         if len(reply.get("sets", ())) != len(mons):
             raise RuntimeError("the Showdown sim returned the wrong number of sampled sets")
         return [_sampled(s) for s in reply["sets"]]
@@ -333,6 +339,18 @@ class ShowdownSimEngine:
         if len(reply.get("sets", ())) != len(mons):
             raise RuntimeError("the Showdown sim returned the wrong number of sampled sets")
         return [None if s is None else _sampled(s) for s in reply["sets"]], list(reply["fits"])
+
+    def damage_fits(self, obs: Any, candidates: Sequence[Dict[str, str]]) -> List[bool]:
+        """For each candidate ``{"item", "ability", "teraType"}`` (names or ids), whether it can explain the hit ``obs``
+        (a ``set_beliefs.DamageObs``) on Showdown's damage code. For tests and audits."""
+        names = [{k: _name(v) for k, v in c.items()} for c in candidates]
+        reply = self._send({"seed": 1, "damageCheck": {"obs": obs.to_json(), "candidates": names}})
+        return [bool(x) for x in reply["fits"]]
+
+    def damage_range(self, obs: Any, candidate: Dict[str, str]) -> Tuple[int, int, int]:
+        """The least and most damage and the defender's max HP that Showdown's damage code gives ``candidate`` for ``obs``."""
+        r = self._send({"seed": 1, "damageRange": {"obs": obs.to_json(), "set": {k: _name(v) for k, v in candidate.items()}}})["range"]
+        return int(r["mn"]), int(r["mx"]), int(r["maxhp"])
 
     def species_priors(self, species: Sequence[str], draws: int = 400) -> List[Optional[Dict[str, Any]]]:
         """For each species, the most common item, ability and Tera type (ids), and its moves by frequency, over ``draws``

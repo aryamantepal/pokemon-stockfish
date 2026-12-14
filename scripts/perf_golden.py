@@ -43,7 +43,7 @@ def _field_names(cls) -> List[str]:
 
 
 def mon_to_dict(p: PokemonState) -> Dict[str, Any]:
-    d = {name: getattr(p, name) for name in _field_names(PokemonState) if name not in ("moves", "types", "stats", "boosts", "speed_obs")}  # speed_obs: agent evidence, no simulator reads it
+    d = {name: getattr(p, name) for name in _field_names(PokemonState) if name not in ("moves", "types", "stats", "boosts", "speed_obs", "item_rules", "damage_obs")}  # speed_obs: agent evidence, no simulator reads it
     d.update(types=list(p.types), stats=dict(p.stats), boosts=dict(p.boosts), moves=[{n: getattr(m, n) for n in _field_names(MoveInfo)} for m in p.moves])
     return d
 

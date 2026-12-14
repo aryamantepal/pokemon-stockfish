@@ -49,6 +49,7 @@ from agents.v1_search.agent import default_engine, is_default_fast_sim
 from pkmn_engine.action import Action
 from pkmn_engine.agent import BaseAgent, LookaheadFallbackError
 from pkmn_engine.deterministic import DeterministicEngine
+from pkmn_engine.set_beliefs import SetBeliefs, filters_enabled
 from pkmn_engine.speed_evidence import SpeedTracker
 from pkmn_engine.state import BattleState
 
@@ -97,6 +98,7 @@ def search_record(trace: DecisionTrace, chosen: Action, engine: str, settings: D
 
 class PokeChampNoLLM(BaseAgent):
     speed_beliefs = False  # True: weight the opponent's sampled sets by who moved first (pkmn_engine/speed_evidence.py)
+    set_filters = False  # True: rule out opponent sets that its battle contradicts (pkmn_engine/set_beliefs.py); the env var SETPRED_FILTERS=1 turns it on too
     record_search = False  # True: keep each decision's root search in ``last_search`` (see the module docstring)
 
     def __init__(self, name: str = "PokeChampNoLLM"):
@@ -108,6 +110,7 @@ class PokeChampNoLLM(BaseAgent):
         self._pending_strict: Optional[LookaheadFallbackError] = None  # a strict fallback raised on the search thread
         self.sweep_value = None  # None: SearchBot's default (agents.v1_search.agent.SWEEP_VALUE)
         self.speed_tracker = SpeedTracker()
+        self.set_beliefs = SetBeliefs(max_obs=6)
         self.monotone_eval = True  # False: SearchBot's evaluation from before the monotone fix, for A/B runs
         # With ``record_search``: the last decision's ``search_record`` (None when it played without a finished
         # search), and the search's own record keyed by the state it searched, until choose_action reads it.
@@ -130,6 +133,7 @@ class PokeChampNoLLM(BaseAgent):
 
     def reset(self, battle_id: str) -> None:
         self.speed_tracker.reset()
+        self.set_beliefs.reset()
 
     def choose_action(self, state: BattleState) -> Action:
         started = time.monotonic()
@@ -137,6 +141,8 @@ class PokeChampNoLLM(BaseAgent):
         self._raise_pending_strict()
         if self.speed_beliefs:
             self.speed_tracker.update(state)  # attaches the move orders seen so far to the opponent's Pokémon
+        if self.set_filters or filters_enabled():
+            self.set_beliefs.update(state)  # the items its battle rules out, and the hits its set has to explain
         legal = state.get_legal_actions()
         if len(legal) <= 1 or state.opponent_active is None:
             return legal[0] if legal else Action.create_move("struggle")

@@ -36,7 +36,7 @@ function seedOf(n) {
 
 // How many sets were drawn, per request kind ("sample" for opponent_view, "step" for a turn), and how:
 // free (nothing revealed), matched, composed, relaxed1..3 (see consistentSet) or noData. Read with {counters: true}.
-const counters = {sample: {draws: 0, unexplainedMoves: 0, speedSeen: 0, speedFiltered: 0}, audit: {draws: 0, unexplainedMoves: 0, speedSeen: 0, speedFiltered: 0}, step: {draws: 0, unexplainedMoves: 0, speedSeen: 0, speedFiltered: 0}};
+const counters = {sample: {draws: 0, unexplainedMoves: 0, speedSeen: 0, speedFiltered: 0}, filtered: {draws: 0, unexplainedMoves: 0, speedSeen: 0, speedFiltered: 0}, audit: {draws: 0, unexplainedMoves: 0, speedSeen: 0, speedFiltered: 0}, step: {draws: 0, unexplainedMoves: 0, speedSeen: 0, speedFiltered: 0}};
 const DRAWS = 48; // the most random-battle sets drawn at one constraint level (a draw costs about 0.03 ms)
 // No cache of failed levels: a draw must depend only on the request (its seed and the views), so that worker
 // processes and replayed seeds agree (ShowdownSimEngine(workers=N), step_many(seed=)). A hopeless level costs
@@ -79,7 +79,7 @@ function weighted(weights) {
 // A known move that no role of the species has (called by Metronome, taken by Mimic, or a gap in
 // Showdown's data) is left out of the matching; the caller still keeps it in the set.
 // Returns {set, how}; `set` is null for a species with no table.
-function consistentSet(species, known, ability, tera, item, path, speed, only = null) {
+function consistentSet1(species, known, ability, tera, item, path, speed, only, ev) {
 	const table = rolesOf(species);
 	if (!table) return {set: null, how: 'noData'};
 	const explained = known.filter(m => table.roles.some(r => r.pool.has(m)));
@@ -113,6 +113,7 @@ function consistentSet(species, known, ability, tera, item, path, speed, only = 
 				if (use.item && toID(s.item) !== use.item) continue;
 				if (use.ability && toID(s.ability) !== use.ability) continue;
 				if (level < 0 && !speedFits(s, speed)) continue;
+				if (ev && evidenceRejects(ev, s, path)) continue;
 				const moves = s.moves.map(toID);
 				const hits = wantMoves ? explained.filter(m => moves.includes(m)).length : explained.length;
 				if (!best || hits > best.hits) best = {s, hits};
@@ -123,9 +124,122 @@ function consistentSet(species, known, ability, tera, item, path, speed, only = 
 		}
 		if (!best || (level < 0 && best.hits < explained.length)) continue;
 		if (level < 0) counters[path].speedFiltered++;
-		return {set: best.s, how: free ? 'free' : drop ? `relaxed${drop}` : best.hits === explained.length ? 'matched' : 'composed'};
+		return {set: best.s, how: free ? 'free' : drop ? `relaxed${drop}` : best.hits === explained.length ? 'matched' : 'composed', drop};
 	}
-	return {set: null, how: 'noData'};
+	return {set: null, how: 'noData', drop: 4};
+}
+
+// consistentSet1 with the battle's evidence about the set (see set_beliefs.py) as extra constraints on each draw. When no
+// draw fits the evidence at the level where the observation alone is matched, the evidence is dropped: the sampler never
+// gives up a revealed item, ability or Tera type to keep a rule (a wrong rule can only cost a hit, not the truth).
+function consistentSet(species, known, ability, tera, item, path, speed, only = null, ev = null) {
+	if (!ev) return consistentSet1(species, known, ability, tera, item, path, speed, only, null);
+	const withEv = consistentSet1(species, known, ability, tera, item, path, speed, only, ev);
+	counters[path].evDraws = (counters[path].evDraws || 0) + 1;
+	if (withEv.set && withEv.drop === 0) return withEv;
+	const without = consistentSet1(species, known, ability, tera, item, path, speed, only, null);
+	if (withEv.set && withEv.drop <= without.drop) return withEv;
+	counters[path].evRelaxed = (counters[path].evRelaxed || 0) + 1;
+	return without;
+}
+
+// ---- Evidence from the battle (pkmn_engine/set_beliefs.py): items ruled out, and hits the set has to explain.
+function evidenceOf(mon) {
+	const rules = mon.itemRules || [], obs = mon.damageObs || [];
+	return rules.length || obs.length ? {rules, obs} : null;
+}
+
+// The name of the first piece of evidence a drawn set (Showdown's set: item, ability names) contradicts, or null.
+function evidenceRejects(ev, s, path) {
+	const item = toID(s.item), ability = toID(s.ability);
+	let why = null;
+	for (const r of ev.rules) {
+		if (r.items.includes(item) && !r.unless.includes(ability)) { why = r.rule; break; }
+	}
+	if (!why) for (const o of ev.obs) if (!damageFits(o, s)) { why = 'damage'; break; }
+	if (why) counters[path]['rej_' + why] = (counters[path]['rej_' + why] || 0) + 1;
+	return why;
+}
+
+// Moves whose damage the single-battle replay does not get right (variable power, several hits, a charge turn, a type or
+// effect set by an event it does not run), and abilities or items that act outside the damage formula: no verdict.
+const ATTACKER_SKIP_ABILITIES = new Set(['sheerforce', 'parentalbond', 'normalize', 'pixilate', 'aerilate', 'galvanize', 'refrigerate',
+	'protean', 'libero', 'scrappy', 'stakeout', 'analytic', 'supremeoverlord', 'protosynthesis', 'quarkdrive', 'flashfire',
+	'slowstart', 'imposter', 'illusion', 'terashift', 'terashell', 'embodyaspect', 'mimicry', 'sandforce']);
+const DEFENDER_SKIP_ABILITIES = new Set(['disguise', 'iceface', 'illusion', 'imposter', 'protosynthesis', 'quarkdrive', 'sturdy',
+	'terashell', 'terashift', 'wonderguard', 'mimicry']);
+const SKIP_ITEMS = new Set(['metronome', 'boosterenergy', 'loadeddice', 'focussash']);
+const LOW_ITEM = {leftovers: 1 / 16, sitrusberry: 0.25, shellbell: 0.1, oranberry: 0.1, blacksludge: 1 / 16};
+const BERRIES = new Set(['sitrusberry', 'oranberry', 'figyberry', 'wikiberry', 'magoberry', 'aguavberry', 'iapapaberry']);
+// The replay leaves out things that move the damage a little (a roll of the Showdown build, a mid-turn effect): the
+// window is widened by this share of the predicted damage on each side.
+const TOLERANCE = 0.08;
+const MOLD_BREAKERS = new Set(['moldbreaker', 'teravolt', 'turboblaze']);
+const dmgCache = new Map();
+
+function damageFits(obs, s) {
+	const key = `${obs.key}|${toID(s.item)}|${toID(s.ability)}`;
+	let hit = dmgCache.get(key);
+	if (hit === undefined) {
+		try { hit = damageFitsUncached(obs, s); } catch { hit = true; }
+		if (dmgCache.size > 50000) dmgCache.clear();
+		dmgCache.set(key, hit);
+	}
+	return hit;
+}
+
+function damageFitsUncached(obs, s, rangeOnly = false) {
+	const moveData = generator.dex.moves.get(obs.move);
+	if (!moveData.exists || moveData.basePowerCallback || moveData.damageCallback || moveData.ohko || moveData.multihit
+		|| moveData.onModifyType || moveData.onModifyMove || moveData.damage || moveData.selfdestruct || moveData.flags.charge
+		|| moveData.isMax || moveData.isZ || moveData.overrideOffensivePokemon || moveData.overrideDefensivePokemon) return true;
+	const cand = {species: obs.theirs.species, level: obs.theirs.level, gender: '', moves: obs.role === 'atk' ? [obs.move] : ['tackle'],
+		ability: s.ability, item: s.item, teraType: obs.theirs.terastallized && obs.theirs.teraType ? generator.dex.types.get(obs.theirs.teraType).name : (s.teraType || generator.dex.species.get(obs.theirs.species).types[0])};
+	const ours = knownSet(obs.ours);
+	if (obs.role === 'def' ? (ATTACKER_SKIP_ABILITIES.has(toID(ours.ability)) || DEFENDER_SKIP_ABILITIES.has(toID(cand.ability)))
+		: (ATTACKER_SKIP_ABILITIES.has(toID(cand.ability)) || DEFENDER_SKIP_ABILITIES.has(toID(ours.ability)))) return true;
+	const attItem = toID(obs.role === 'def' ? ours.item : cand.item), defItem = toID(obs.role === 'def' ? cand.item : ours.item);
+	if (SKIP_ITEMS.has(attItem) || SKIP_ITEMS.has(defItem)) return true;
+	const theirsMon = {...obs.theirs, ability: cand.ability, item: cand.item};
+	const side = (mon, conditions) => ({team: [mon], active: 0, canTera: false, forceSwitch: false, conditions});
+	const req = {seed: 1, field: obs.field, sides: [side(obs.ours, obs.conds[0]), side(theirsMon, obs.conds[1])]};
+	const {battle} = build(req, [[ours], [{...cand, name: generator.dex.species.get(cand.species).baseSpecies, species: generator.dex.species.get(cand.species).name,
+		evs: ours.evs, ivs: ours.ivs}]], [0, 0]);
+	const ai = obs.role === 'def' ? 0 : 1, di = 1 - ai;
+	const atk = battle.sides[ai].active[0], def = battle.sides[di].active[0];
+	const tr = battle.trunc;
+	const range = [];
+	for (const [k, crit] of [[15, false], [0, true]]) {
+		battle.randomizer = b => tr(tr(b * (100 - k)) / 100);
+		const move = battle.dex.getActiveMove(obs.move);
+		if (move.willCrit === undefined) move.willCrit = crit;
+		if (MOLD_BREAKERS.has(atk.ability)) move.ignoreAbility = true;
+		battle.activeMove = move; battle.activePokemon = atk; battle.activeTarget = def;
+		const d = battle.actions.getDamage(atk, def, move, true);
+		range.push(typeof d === 'number' ? d : 0);
+	}
+	const maxhp = def.maxhp, margin = 1;
+	let [mn, mx] = [Math.min(...range), Math.max(...range)];
+	if (rangeOnly) return {mn, mx, maxhp};
+	const defAbility = toID(obs.role === 'def' ? cand.ability : ours.ability);
+	let low = obs.lowSlack + (LOW_ITEM[defItem] || 0) + (BERRIES.has(defItem) ? (defAbility === 'cheekpouch' ? 1 / 3 : 0) + (defAbility === 'ripen' ? 0.25 : 0) : 0), high = obs.highSlack + (defItem === 'blacksludge' && !def.hasType('Poison') ? 1 / 8 : 0);
+	let shift = 0;
+	// Life Orb on the defender's side of the hit: it pays 10% when its own attack hit, and that adds to the change we saw
+	if (obs.role === 'def' && defItem === 'lifeorb' && obs.yAttacked && !['magicguard', 'sheerforce'].includes(toID(cand.ability))) {
+		if (obs.yHit) shift = Math.max(1, Math.floor(maxhp / 10)); else high += 0.1;
+	}
+	const drop = obs.drop * maxhp, slack = obs.quant * maxhp + margin;
+	return drop >= mn * (1 - TOLERANCE) + shift - low * maxhp - slack - 0.01 && drop <= mx * (1 + TOLERANCE) + shift + high * maxhp + slack + 0.01;
+}
+
+// One of our mons (or a known one) as a Showdown set: its moves, ability, item and Tera type as the view has them.
+function knownSet(mon) {
+	const species = generator.dex.species.get(mon.species);
+	const moves = mon.moves.map(m => m.id).filter(id => generator.dex.moves.get(id).exists);
+	return {name: species.baseSpecies, species: species.name, level: mon.level, gender: '', moves: moves.length ? moves.slice(0, 4) : ['tackle'],
+		ability: mon.ability || species.abilities[0], item: typeof mon.item === 'string' ? mon.item : '',
+		teraType: generator.dex.types.get(mon.teraType || species.types[0]).name,
+		evs: {hp: 84, atk: 84, def: 84, spa: 84, spd: 84, spe: 84}, ivs: {hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31}};
 }
 
 // The speed of a set's Pokémon (its stat, from the observation) with its item and ability, against the move orders seen.
@@ -169,7 +283,7 @@ function completeSet(mon, path = 'step', truth = null) {
 		const speed = mon.speedObs?.length ? {stat: mon.stats.spe, obs: mon.speedObs} : null;
 		let only = null;
 		if (truth) only = fittingRoles(mon.species, truth);
-		const {set, how} = consistentSet(mon.species, known, ability, tera, item, path, speed, only);
+		const {set, how} = consistentSet(mon.species, known, ability, tera, item, path, speed, only, evidenceOf(mon));
 		if (speed && !(how === 'noData')) counters[path].speedSeen++;
 		best = set;
 		counters[path].draws++;
@@ -432,6 +546,12 @@ function answer(line) {
 	try {
 		const req = JSON.parse(line);
 		generator.setSeed(seedOf(req.seed + 1));
+		if (req.damageRange) { // the damage range Showdown's code gives a set for an observed hit (for tests)
+			return {range: damageFitsUncached(req.damageRange.obs, req.damageRange.set, true)};
+		}
+		if (req.damageCheck) { // whether each candidate {item, ability, teraType} (names) fits an observed hit (for tests and audits)
+			return {fits: req.damageCheck.candidates.map(c => damageFits(req.damageCheck.obs, c))};
+		}
 		if (req.counters) {
 			const reply = {counters: JSON.parse(JSON.stringify(counters)), copying};
 			if (req.reset) for (const path of Object.keys(counters)) counters[path] = {draws: 0, unexplainedMoves: 0, speedSeen: 0, speedFiltered: 0};
@@ -467,7 +587,7 @@ function answer(line) {
 		}
 		if (req.sample) {
 			return {sets: req.sample.map(mon => {
-				const known = mon.moves.map(m => m.id), set = completeSet(mon, 'sample');
+				const known = mon.moves.map(m => m.id), set = completeSet(mon, counters[req.kind] ? req.kind : 'sample');
 				return {moves: set.moves.filter(id => !known.includes(id)).map(moveData), item: toID(set.item),
 					ability: toID(set.ability), teraType: toID(set.teraType)};
 			})};

@@ -50,6 +50,8 @@ class PokemonState:
     ability_sampled: bool = False  # ``ability`` is a guess from a sampled random-battle set, not revealed
     tera_sampled: bool = False  # ``tera_type`` is a guess from a sampled random-battle set, not revealed
     speed_obs: Tuple[Any, ...] = ()  # an opponent's ``speed_evidence.SpeedObs``: move orders its set has to explain
+    item_rules: Tuple[Any, ...] = ()  # an opponent's ``set_beliefs.ItemRule``: items its battle shows it does not hold
+    damage_obs: Tuple[Any, ...] = ()  # an opponent's ``set_beliefs.DamageObs``: hits its set has to explain
 
     @property
     def is_fainted(self) -> bool:
@@ -109,6 +111,10 @@ class BattleState:
     # another move caused (a Dancer copy, a locked move) is left out. ``trick_room``: Trick Room is up.
     last_turn_moves: Tuple[Tuple[str, str, str], ...] = ()
     trick_room: bool = False
+    # Every protocol event of the previous turn, as Showdown sent it (``("", "-damage", "p2a: Garchomp", "72/100", ...)``).
+    # Only the decision log reads it, for offline set-prediction work (#198): hazard and recoil damage, end-of-turn heals,
+    # crits and misses, item and ability reveals. Empty where the events are not kept.
+    last_turn_events: Tuple[Tuple[str, ...], ...] = ()
 
     def _request_key(self) -> Tuple[Any, ...]:
         active = self.active_pokemon
@@ -209,6 +215,7 @@ class BattleState:
             opponent_team_size=team_size if isinstance(team_size, int) else None,
             available_actions=available or None,
             last_turn_moves=_last_turn_moves(battle),
+            last_turn_events=_last_turn_events(battle),
             trick_room=any(f.name == "TRICK_ROOM" for f in battle.fields),
         )
         state.available_actions_key = state._request_key()
@@ -232,6 +239,17 @@ def _read_own_tera_types(battle: Any, team: List[PokemonState]) -> None:
         tera = by_ident.get(str(key).split(": ", 1)[-1])
         if tera and not mon.tera_type and isinstance(tera, str):
             mon.tera_type = tera.lower()
+
+
+def _last_turn_events(battle: Any) -> Tuple[Tuple[str, ...], ...]:
+    """The events of the turn before the current one (the ones between the last two ``|turn|`` lines), as sent."""
+    data = getattr(battle, "_replay_data", None)
+    if not data:
+        return ()
+    marks = [i for i in range(len(data) - 1, -1, -1) if len(data[i]) > 2 and data[i][1] == "turn"]
+    if len(marks) < 2:
+        return ()
+    return tuple(tuple(str(part) for part in event) for event in data[marks[1] + 1:marks[0]])
 
 
 def _last_turn_moves(battle: Any) -> Tuple[Tuple[str, str, str], ...]:

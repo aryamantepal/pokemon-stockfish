@@ -57,7 +57,7 @@ SHARD_SUFFIX = ".jsonl.gz"
 
 PathLike = Union[str, Path]
 
-_MON_FIELDS = tuple(f.name for f in dataclasses.fields(PokemonState) if f.name != "speed_obs")  # agent evidence, never from poke-env
+_MON_FIELDS = tuple(f.name for f in dataclasses.fields(PokemonState) if f.name not in ("speed_obs", "item_rules", "damage_obs"))  # agent evidence, never from poke-env
 _MOVE_FIELDS = tuple(f.name for f in dataclasses.fields(MoveInfo))
 
 
@@ -116,7 +116,7 @@ def state_to_dict(state: BattleState) -> Dict[str, Any]:
     The active Pokémon on each side is stored as its index in its team, so the rebuilt state keeps the aliasing
     ``BattleState.from_poke_env`` sets up (``active_pokemon`` is one of ``team``)."""
     f = state.field
-    return {
+    out: Dict[str, Any] = {
         "battle_id": state.battle_id,
         "turn_number": state.turn_number,
         "team": [_mon_to_dict(p) for p in state.team],
@@ -135,6 +135,9 @@ def state_to_dict(state: BattleState) -> Dict[str, Any]:
         "last_turn_moves": [list(m) for m in state.last_turn_moves],
         "trick_room": state.trick_room,
     }
+    if state.last_turn_events:  # absent from older logs, so a state without events writes the old form
+        out["last_turn_events"] = [list(e) for e in state.last_turn_events]
+    return out
 
 
 def state_from_dict(d: Mapping[str, Any]) -> BattleState:
@@ -158,6 +161,7 @@ def state_from_dict(d: Mapping[str, Any]) -> BattleState:
         available_actions=None if available is None else [action_from_json(a) for a in available],
         available_actions_key=None if key is None else tuple(key),
         last_turn_moves=tuple((str(m[0]), str(m[1]), str(m[2])) for m in d.get("last_turn_moves", ())),
+        last_turn_events=tuple(tuple(str(p) for p in e) for e in d.get("last_turn_events", ())),
         trick_room=bool(d.get("trick_room", False)),
     )
 

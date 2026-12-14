@@ -1,0 +1,294 @@
+{
+ "abl_damage": {
+  "evDraws": 194448,
+  "evRelaxed": 2834,
+  "metrics": {
+   "ability": {
+    "current": {
+     "battles": 268,
+     "hi": 0.9594,
+     "lo": 0.9455,
+     "rows": 48994,
+     "value": 0.9527
+    },
+    "filtered": {
+     "battles": 268,
+     "hi": 0.9606,
+     "lo": 0.9466,
+     "rows": 48994,
+     "value": 0.9537
+    },
+    "filtered_minus_current": {
+     "battles": 268,
+     "hi": 0.0021,
+     "lo": 0.0002,
+     "rows": 48994,
+     "value": 0.001
+    }
+   },
+   "exact": {
+    "current": {
+     "battles": 268,
+     "hi": 0.4444,
+     "lo": 0.4212,
+     "rows": 76609,
+     "value": 0.433
+    },
+    "filtered": {
+     "battles": 268,
+     "hi": 0.4477,
+     "lo": 0.4246,
+     "rows": 76609,
+     "value": 0.4363
+    },
+    "filtered_minus_current": {
+     "battles": 268,
+     "hi": 0.0049,
+     "lo": 0.002,
+     "rows": 76609,
+     "value": 0.0033
+    }
+   },
+   "item": {
+    "current": {
+     "battles": 268,
+     "hi": 0.7879,
+     "lo": 0.7594,
+     "rows": 42658,
+     "value": 0.7733
+    },
+    "filtered": {
+     "battles": 268,
+     "hi": 0.7993,
+     "lo": 0.7716,
+     "rows": 42658,
+     "value": 0.7852
+    },
+    "filtered_minus_current": {
+     "battles": 268,
+     "hi": 0.0167,
+     "lo": 0.0077,
+     "rows": 42658,
+     "value": 0.0119
+    }
+   },
+   "precision": {
+    "current": {
+     "battles": 268,
+     "hi": 0.8037,
+     "lo": 0.7896,
+     "rows": 73004,
+     "value": 0.7967
+    },
+    "filtered": {
+     "battles": 268,
+     "hi": 0.8066,
+     "lo": 0.7925,
+     "rows": 73004,
+     "value": 0.7996
+    },
+    "filtered_minus_current": {
+     "battles": 268,
+     "hi": 0.0041,
+     "lo": 0.0017,
+     "rows": 73004,
+     "value": 0.0028
+    }
+   },
+   "recall": {
+    "current": {
+     "battles": 268,
+     "hi": 0.8033,
+     "lo": 0.7891,
+     "rows": 73046,
+     "value": 0.7962
+    },
+    "filtered": {
+     "battles": 268,
+     "hi": 0.8059,
+     "lo": 0.7921,
+     "rows": 73046,
+     "value": 0.799
+    },
+    "filtered_minus_current": {
+     "battles": 268,
+     "hi": 0.0041,
+     "lo": 0.0017,
+     "rows": 73046,
+     "value": 0.0028
+    }
+   },
+   "tera": {
+    "current": {
+     "battles": 268,
+     "hi": 0.5955,
+     "lo": 0.5717,
+     "rows": 60257,
+     "value": 0.5834
+    },
+    "filtered": {
+     "battles": 268,
+     "hi": 0.5966,
+     "lo": 0.5726,
+     "rows": 60257,
+     "value": 0.5844
+    },
+    "filtered_minus_current": {
+     "battles": 268,
+     "hi": 0.0019,
+     "lo": 0.0002,
+     "rows": 60257,
+     "value": 0.001
+    }
+   }
+  },
+  "only": "damage",
+  "units_with_evidence": 24408
+ },
+ "abl_rules": {
+  "evDraws": 256232,
+  "evRelaxed": 640,
+  "metrics": {
+   "ability": {
+    "current": {
+     "battles": 268,
+     "hi": 0.9594,
+     "lo": 0.9455,
+     "rows": 48994,
+     "value": 0.9527
+    },
+    "filtered": {
+     "battles": 268,
+     "hi": 0.9597,
+     "lo": 0.9457,
+     "rows": 48994,
+     "value": 0.9529
+    },
+    "filtered_minus_current": {
+     "battles": 268,
+     "hi": 0.0004,
+     "lo": -0.0,
+     "rows": 48994,
+     "value": 0.0002
+    }
+   },
+   "exact": {
+    "current": {
+     "battles": 268,
+     "hi": 0.4444,
+     "lo": 0.4212,
+     "rows": 76609,
+     "value": 0.433
+    },
+    "filtered": {
+     "battles": 268,
+     "hi": 0.447,
+     "lo": 0.4234,
+     "rows": 76609,
+     "value": 0.4355
+    },
+    "filtered_minus_current": {
+     "battles": 268,
+     "hi": 0.0037,
+     "lo": 0.0016,
+     "rows": 76609,
+     "value": 0.0025
+    }
+   },
+   "item": {
+    "current": {
+     "battles": 268,
+     "hi": 0.7879,
+     "lo": 0.7594,
+     "rows": 42658,
+     "value": 0.7733
+    },
+    "filtered": {
+     "battles": 268,
+     "hi": 0.7961,
+     "lo": 0.7685,
+     "rows": 42658,
+     "value": 0.7822
+    },
+    "filtered_minus_current": {
+     "battles": 268,
+     "hi": 0.012,
+     "lo": 0.006,
+     "rows": 42658,
+     "value": 0.0089
+    }
+   },
+   "precision": {
+    "current": {
+     "battles": 268,
+     "hi": 0.8037,
+     "lo": 0.7896,
+     "rows": 73004,
+     "value": 0.7967
+    },
+    "filtered": {
+     "battles": 268,
+     "hi": 0.8057,
+     "lo": 0.792,
+     "rows": 73004,
+     "value": 0.7989
+    },
+    "filtered_minus_current": {
+     "battles": 268,
+     "hi": 0.0032,
+     "lo": 0.0014,
+     "rows": 73004,
+     "value": 0.0022
+    }
+   },
+   "recall": {
+    "current": {
+     "battles": 268,
+     "hi": 0.8033,
+     "lo": 0.7891,
+     "rows": 73046,
+     "value": 0.7962
+    },
+    "filtered": {
+     "battles": 268,
+     "hi": 0.8051,
+     "lo": 0.7915,
+     "rows": 73046,
+     "value": 0.7984
+    },
+    "filtered_minus_current": {
+     "battles": 268,
+     "hi": 0.0032,
+     "lo": 0.0014,
+     "rows": 73046,
+     "value": 0.0022
+    }
+   },
+   "tera": {
+    "current": {
+     "battles": 268,
+     "hi": 0.5955,
+     "lo": 0.5717,
+     "rows": 60257,
+     "value": 0.5834
+    },
+    "filtered": {
+     "battles": 268,
+     "hi": 0.5967,
+     "lo": 0.5728,
+     "rows": 60257,
+     "value": 0.5847
+    },
+    "filtered_minus_current": {
+     "battles": 268,
+     "hi": 0.0022,
+     "lo": 0.0005,
+     "rows": 60257,
+     "value": 0.0012
+    }
+   }
+  },
+  "only": "boots,assault_vest,choice,leftovers,black_sludge,life_orb",
+  "units_with_evidence": 32240
+ }
+}

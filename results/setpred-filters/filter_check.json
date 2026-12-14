@@ -1,0 +1,376 @@
+{
+ "battles": 269,
+ "counts": {
+  "damage": 2385,
+  "damage_wrong": 17,
+  "rule_assault_vest": 814,
+  "rule_black_sludge": 3,
+  "rule_boots": 83,
+  "rule_choice": 1115,
+  "rule_choice_wrong": 5,
+  "rule_leftovers": 79,
+  "rule_leftovers_wrong": 1,
+  "rule_life_orb": 278
+ },
+ "wrong": [
+  {
+   "battle": "battle-gen9randombattle-1409",
+   "rule": "choice",
+   "species": "sunflora",
+   "truth": "choicespecs"
+  },
+  {
+   "battle": "battle-gen9randombattle-1784",
+   "drop_hp": 87.0,
+   "key": "be359f2a887e5098",
+   "maxhp": 249,
+   "move": "stoneaxe",
+   "range": [
+    264,
+    468
+   ],
+   "role": "atk",
+   "rule": "damage",
+   "species": "kleavor",
+   "truth": [
+    "choicescarf",
+    "sharpness"
+   ],
+   "yAttacked": true
+  },
+  {
+   "battle": "battle-gen9randombattle-1784",
+   "drop_hp": 85.0,
+   "key": "585f434a0e69309b",
+   "maxhp": 250,
+   "move": "stoneaxe",
+   "range": [
+    264,
+    468
+   ],
+   "role": "def",
+   "rule": "damage",
+   "species": "cinderace",
+   "truth": [
+    "heavydutyboots",
+    "libero"
+   ],
+   "yAttacked": true
+  },
+  {
+   "battle": "battle-gen9randombattle-1841",
+   "drop_hp": 199.0,
+   "key": "82e6e8fa51ba0eee",
+   "maxhp": 564,
+   "move": "surf",
+   "range": [
+    49,
+    87
+   ],
+   "role": "atk",
+   "rule": "damage",
+   "species": "cramorant",
+   "truth": [
+    "heavydutyboots",
+    "gulpmissile"
+   ],
+   "yAttacked": true
+  },
+  {
+   "battle": "battle-gen9randombattle-1841",
+   "drop_hp": 197.0,
+   "key": "2b910dbd01c08bf9",
+   "maxhp": 564,
+   "move": "surf",
+   "range": [
+    49,
+    87
+   ],
+   "role": "def",
+   "rule": "damage",
+   "species": "chansey",
+   "truth": [
+    "eviolite",
+    "naturalcure"
+   ],
+   "yAttacked": true
+  },
+  {
+   "battle": "battle-gen9randombattle-1936",
+   "drop_hp": 85.0,
+   "key": "a4a97befbbcf4c07",
+   "maxhp": 265,
+   "move": "thunderbolt",
+   "range": [
+    42,
+    74
+   ],
+   "role": "def",
+   "rule": "damage",
+   "species": "archaludon",
+   "truth": [
+    "assaultvest",
+    "stamina"
+   ],
+   "yAttacked": true
+  },
+  {
+   "battle": "battle-gen9randombattle-1936",
+   "drop_hp": 92.0,
+   "key": "c71edb28b991dc32",
+   "maxhp": 265,
+   "move": "thunderbolt",
+   "range": [
+    42,
+    74
+   ],
+   "role": "def",
+   "rule": "damage",
+   "species": "archaludon",
+   "truth": [
+    "assaultvest",
+    "stamina"
+   ],
+   "yAttacked": true
+  },
+  {
+   "battle": "battle-gen9randombattle-1936",
+   "drop_hp": 86.0,
+   "key": "2305d4474026e44d",
+   "maxhp": 265,
+   "move": "thunderbolt",
+   "range": [
+    42,
+    74
+   ],
+   "role": "atk",
+   "rule": "damage",
+   "species": "bellibolt",
+   "truth": [
+    "leftovers",
+    "electromorphosis"
+   ],
+   "yAttacked": true
+  },
+  {
+   "battle": "battle-gen9randombattle-1936",
+   "drop_hp": 93.0,
+   "key": "4edbbea67d337210",
+   "maxhp": 265,
+   "move": "thunderbolt",
+   "range": [
+    42,
+    74
+   ],
+   "role": "atk",
+   "rule": "damage",
+   "species": "bellibolt",
+   "truth": [
+    "leftovers",
+    "electromorphosis"
+   ],
+   "yAttacked": true
+  },
+  {
+   "battle": "battle-gen9randombattle-263",
+   "rule": "choice",
+   "species": "scovillain",
+   "truth": "choicespecs"
+  },
+  {
+   "battle": "battle-gen9randombattle-1165",
+   "drop_hp": 156.0,
+   "key": "d51da261c430686e",
+   "maxhp": 246,
+   "move": "psychicfangs",
+   "range": [
+    0,
+    0
+   ],
+   "role": "atk",
+   "rule": "damage",
+   "species": "metagross",
+   "truth": [
+    "leftovers",
+    "clearbody"
+   ],
+   "yAttacked": true
+  },
+  {
+   "battle": "battle-gen9randombattle-1165",
+   "drop_hp": 155.0,
+   "key": "2e8a6396a08f2328",
+   "maxhp": 246,
+   "move": "psychicfangs",
+   "range": [
+    0,
+    0
+   ],
+   "role": "def",
+   "rule": "damage",
+   "species": "greninja",
+   "truth": [
+    "lifeorb",
+    "protean"
+   ],
+   "yAttacked": true
+  },
+  {
+   "battle": "battle-gen9randombattle-1368",
+   "rule": "leftovers",
+   "species": "bellossom",
+   "truth": "leftovers"
+  },
+  {
+   "battle": "battle-gen9randombattle-2024",
+   "rule": "choice",
+   "species": "flamigo",
+   "truth": "choiceband"
+  },
+  {
+   "battle": "battle-gen9randombattle-2480",
+   "drop_hp": 129.0,
+   "key": "e4303e837cd540be",
+   "maxhp": 307,
+   "move": "earthquake",
+   "range": [
+    228,
+    404
+   ],
+   "role": "def",
+   "rule": "damage",
+   "species": "entei",
+   "truth": [
+    "choiceband",
+    "innerfocus"
+   ],
+   "yAttacked": true
+  },
+  {
+   "battle": "battle-gen9randombattle-2480",
+   "drop_hp": 129.0,
+   "key": "b90ee4e402e5b7d4",
+   "maxhp": 307,
+   "move": "earthquake",
+   "range": [
+    228,
+    404
+   ],
+   "role": "atk",
+   "rule": "damage",
+   "species": "piloswine",
+   "truth": [
+    "eviolite",
+    "thickfat"
+   ],
+   "yAttacked": true
+  },
+  {
+   "battle": "battle-gen9randombattle-943",
+   "rule": "choice",
+   "species": "rampardos",
+   "truth": "choicescarf"
+  },
+  {
+   "battle": "battle-gen9randombattle-1155",
+   "rule": "choice",
+   "species": "medicham",
+   "truth": "choiceband"
+  },
+  {
+   "battle": "battle-gen9randombattle-2112",
+   "drop_hp": 63.0,
+   "key": "333b5c727e4632e8",
+   "maxhp": 270,
+   "move": "earthquake",
+   "range": [
+    120,
+    216
+   ],
+   "role": "atk",
+   "rule": "damage",
+   "species": "quagsire",
+   "truth": [
+    "leftovers",
+    "unaware"
+   ],
+   "yAttacked": true
+  },
+  {
+   "battle": "battle-gen9randombattle-2112",
+   "drop_hp": 62.0,
+   "key": "0f059deff9169913",
+   "maxhp": 270,
+   "move": "earthquake",
+   "range": [
+    120,
+    216
+   ],
+   "role": "def",
+   "rule": "damage",
+   "species": "porygon2",
+   "truth": [
+    "eviolite",
+    "download"
+   ],
+   "yAttacked": true
+  },
+  {
+   "battle": "battle-gen9randombattle-242",
+   "drop_hp": 55.0,
+   "key": "14233e47d0c66798",
+   "maxhp": 268,
+   "move": "bodyslam",
+   "range": [
+    102,
+    180
+   ],
+   "role": "atk",
+   "rule": "damage",
+   "species": "farigiraf",
+   "truth": [
+    "leftovers",
+    "sapsipper"
+   ],
+   "yAttacked": true
+  },
+  {
+   "battle": "battle-gen9randombattle-242",
+   "drop_hp": 54.0,
+   "key": "5bacf0ee7141f3ee",
+   "maxhp": 268,
+   "move": "bodyslam",
+   "range": [
+    102,
+    180
+   ],
+   "role": "def",
+   "rule": "damage",
+   "species": "hooh",
+   "truth": [
+    "heavydutyboots",
+    "regenerator"
+   ],
+   "yAttacked": true
+  },
+  {
+   "battle": "battle-gen9randombattle-865",
+   "drop_hp": 95.0,
+   "key": "3a5647605101c647",
+   "maxhp": 262,
+   "move": "lunge",
+   "range": [
+    45,
+    79
+   ],
+   "role": "atk",
+   "rule": "damage",
+   "species": "volbeat",
+   "truth": [
+    "heavydutyboots",
+    "prankster"
+   ],
+   "yAttacked": true
+  }
+ ]
+}
