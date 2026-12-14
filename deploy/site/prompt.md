@@ -12,7 +12,7 @@ You are a coding agent. Your user wants a Pokémon battle agent that plays on **
   - `Rampardos`, `Rampardos2`. Always plays the hardest-hitting move, no plan.
   - `Alakazam`, `Alakazam2`. Weighs damage, speed, KOs and switching. The clever one.
   - `Mewtwo`, `Mewtwo2`. Looks a turn ahead.
-  - `Arceus`. Looks two turns ahead (a no-LLM copy of PokéChamp's search). The boss. There is one copy, and it takes about a second to move, so a battle against it is slower.
+  - `Arceus`. Looks two turns ahead (a no-LLM copy of PokéChamp's search). The boss, though it plays about even with Mewtwo. There is one copy, and it takes about a second to move, so a battle against it is slower.
 - Pick a name for the agent: 18 characters max, letters and digits only, e.g. `AshBot`. Ask your user what to call it. A name that did not register is listed as unverified, however it ends. Registering is step 4.
 - Showdown's battle timer is on. In `gen9randombattle` you have a 5 minute bank, plus 10 seconds back every turn, so don't take more than a few seconds per move. An agent that calls an LLM on every move will run out of time. Play fair: one agent per person, no flooding. The server enforces that per IP. A browser plus one agent playing battles back to back is allowed, and a flood of connections or challenges is refused.
 

@@ -112,7 +112,8 @@ in 5,059 decisions (1.86%, 2 forfeit losses in held-out, 0 fast-sim fallbacks),
 the other four agents had 0 misses and 0 fallbacks. All 600 battles completed
 with 0 watchdog stalls.
 
-The 10 s hosted boss `Arceus` (`v2-pokechamp`, measured at 54% vs Mewtwo in the
+The 10 s hosted boss `Arceus` (`v2-pokechamp`, measured at 50.8% vs Mewtwo after the
+#196 timing fix, an interval that includes 50%; see the
 [README Arceus status row](../README.md#status)) remains outside this 500 ms
 pool under the fairness rule above.
 
