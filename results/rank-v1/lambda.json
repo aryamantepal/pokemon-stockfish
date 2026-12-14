@@ -1,0 +1,376 @@
+{
+ "dataset": "data/rank-v1/dataset.npz",
+ "rows": {
+  "fit": 138940,
+  "validation": 17324,
+  "heldout": 17168
+ },
+ "battles": {
+  "validation": 262,
+  "heldout": 268
+ },
+ "boot": 2000,
+ "checkpoints": {
+  "checkpoints/rank-v1/listwise": {
+   "validation": {
+    "top1": {
+     "value": 0.39,
+     "lo": 0.3782,
+     "hi": 0.4018,
+     "rows": 17324,
+     "battles": 262
+    },
+    "top1_chance": {
+     "value": 0.1471,
+     "lo": 0.1451,
+     "hi": 0.1492,
+     "rows": 17324,
+     "battles": 262
+    },
+    "played": {
+     "value": 0.3767,
+     "lo": 0.3683,
+     "hi": 0.3859,
+     "rows": 17324,
+     "battles": 262
+    },
+    "played_chance": {
+     "value": 0.1471,
+     "lo": 0.1451,
+     "hi": 0.1492,
+     "rows": 17324,
+     "battles": 262
+    },
+    "pair_accuracy": {
+     "value": 0.7308,
+     "lo": 0.7251,
+     "hi": 0.7368,
+     "rows": 17324,
+     "battles": 262
+    },
+    "pair_chance": 0.5,
+    "top1_minus_chance": {
+     "value": 0.243,
+     "lo": 0.2314,
+     "hi": 0.2542,
+     "rows": 17324,
+     "battles": 262
+    },
+    "played_minus_chance": {
+     "value": 0.2296,
+     "lo": 0.2211,
+     "hi": 0.2385,
+     "rows": 17324,
+     "battles": 262
+    }
+   },
+   "heldout": {
+    "top1": {
+     "value": 0.3958,
+     "lo": 0.386,
+     "hi": 0.4052,
+     "rows": 17168,
+     "battles": 268
+    },
+    "top1_chance": {
+     "value": 0.1497,
+     "lo": 0.1476,
+     "hi": 0.1519,
+     "rows": 17168,
+     "battles": 268
+    },
+    "played": {
+     "value": 0.3786,
+     "lo": 0.3698,
+     "hi": 0.3878,
+     "rows": 17168,
+     "battles": 268
+    },
+    "played_chance": {
+     "value": 0.1497,
+     "lo": 0.1476,
+     "hi": 0.1519,
+     "rows": 17168,
+     "battles": 268
+    },
+    "pair_accuracy": {
+     "value": 0.7272,
+     "lo": 0.7219,
+     "hi": 0.733,
+     "rows": 17168,
+     "battles": 268
+    },
+    "pair_chance": 0.5,
+    "top1_minus_chance": {
+     "value": 0.2461,
+     "lo": 0.236,
+     "hi": 0.2555,
+     "rows": 17168,
+     "battles": 268
+    },
+    "played_minus_chance": {
+     "value": 0.2288,
+     "lo": 0.22,
+     "hi": 0.2378,
+     "rows": 17168,
+     "battles": 268
+    }
+   }
+  },
+  "checkpoints/rank-v1/pairwise": {
+   "validation": {
+    "top1": {
+     "value": 0.3837,
+     "lo": 0.374,
+     "hi": 0.3935,
+     "rows": 17324,
+     "battles": 262
+    },
+    "top1_chance": {
+     "value": 0.1471,
+     "lo": 0.1451,
+     "hi": 0.1492,
+     "rows": 17324,
+     "battles": 262
+    },
+    "played": {
+     "value": 0.3674,
+     "lo": 0.3596,
+     "hi": 0.3762,
+     "rows": 17324,
+     "battles": 262
+    },
+    "played_chance": {
+     "value": 0.1471,
+     "lo": 0.1451,
+     "hi": 0.1492,
+     "rows": 17324,
+     "battles": 262
+    },
+    "pair_accuracy": {
+     "value": 0.7455,
+     "lo": 0.7398,
+     "hi": 0.7521,
+     "rows": 17324,
+     "battles": 262
+    },
+    "pair_chance": 0.5,
+    "top1_minus_chance": {
+     "value": 0.2366,
+     "lo": 0.2271,
+     "hi": 0.2463,
+     "rows": 17324,
+     "battles": 262
+    },
+    "played_minus_chance": {
+     "value": 0.2203,
+     "lo": 0.2124,
+     "hi": 0.2289,
+     "rows": 17324,
+     "battles": 262
+    }
+   },
+   "heldout": {
+    "top1": {
+     "value": 0.3885,
+     "lo": 0.3789,
+     "hi": 0.3977,
+     "rows": 17168,
+     "battles": 268
+    },
+    "top1_chance": {
+     "value": 0.1497,
+     "lo": 0.1476,
+     "hi": 0.1519,
+     "rows": 17168,
+     "battles": 268
+    },
+    "played": {
+     "value": 0.3744,
+     "lo": 0.3661,
+     "hi": 0.3836,
+     "rows": 17168,
+     "battles": 268
+    },
+    "played_chance": {
+     "value": 0.1497,
+     "lo": 0.1476,
+     "hi": 0.1519,
+     "rows": 17168,
+     "battles": 268
+    },
+    "pair_accuracy": {
+     "value": 0.7415,
+     "lo": 0.7362,
+     "hi": 0.7468,
+     "rows": 17168,
+     "battles": 268
+    },
+    "pair_chance": 0.5,
+    "top1_minus_chance": {
+     "value": 0.2388,
+     "lo": 0.2293,
+     "hi": 0.2479,
+     "rows": 17168,
+     "battles": 268
+    },
+    "played_minus_chance": {
+     "value": 0.2246,
+     "lo": 0.2163,
+     "hi": 0.2337,
+     "rows": 17168,
+     "battles": 268
+    }
+   }
+  }
+ },
+ "lambda": {
+  "checkpoint": "checkpoints/rank-v1/pairwise",
+  "grid": [
+   {
+    "lambda": 0.0,
+    "validation_deep_agreement": {
+     "value": 0.6787,
+     "lo": 0.6699,
+     "hi": 0.6878,
+     "rows": 16074,
+     "battles": 262
+    },
+    "validation_top2_changed": 0.0
+   },
+   {
+    "lambda": 0.01,
+    "validation_deep_agreement": {
+     "value": 0.6833,
+     "lo": 0.6746,
+     "hi": 0.6928,
+     "rows": 16074,
+     "battles": 262
+    },
+    "validation_top2_changed": 0.1113
+   },
+   {
+    "lambda": 0.02,
+    "validation_deep_agreement": {
+     "value": 0.6836,
+     "lo": 0.6749,
+     "hi": 0.693,
+     "rows": 16074,
+     "battles": 262
+    },
+    "validation_top2_changed": 0.1205
+   },
+   {
+    "lambda": 0.05,
+    "validation_deep_agreement": {
+     "value": 0.6837,
+     "lo": 0.6749,
+     "hi": 0.693,
+     "rows": 16074,
+     "battles": 262
+    },
+    "validation_top2_changed": 0.1426
+   },
+   {
+    "lambda": 0.1,
+    "validation_deep_agreement": {
+     "value": 0.6831,
+     "lo": 0.6745,
+     "hi": 0.6921,
+     "rows": 16074,
+     "battles": 262
+    },
+    "validation_top2_changed": 0.183
+   },
+   {
+    "lambda": 0.2,
+    "validation_deep_agreement": {
+     "value": 0.6748,
+     "lo": 0.6662,
+     "hi": 0.6836,
+     "rows": 16074,
+     "battles": 262
+    },
+    "validation_top2_changed": 0.2489
+   },
+   {
+    "lambda": 0.3,
+    "validation_deep_agreement": {
+     "value": 0.6696,
+     "lo": 0.661,
+     "hi": 0.6786,
+     "rows": 16074,
+     "battles": 262
+    },
+    "validation_top2_changed": 0.2996
+   },
+   {
+    "lambda": 0.5,
+    "validation_deep_agreement": {
+     "value": 0.6578,
+     "lo": 0.6491,
+     "hi": 0.6669,
+     "rows": 16074,
+     "battles": 262
+    },
+    "validation_top2_changed": 0.3736
+   },
+   {
+    "lambda": 1.0,
+    "validation_deep_agreement": {
+     "value": 0.6368,
+     "lo": 0.6285,
+     "hi": 0.6457,
+     "rows": 16074,
+     "battles": 262
+    },
+    "validation_top2_changed": 0.4782
+   },
+   {
+    "lambda": 2.0,
+    "validation_deep_agreement": {
+     "value": 0.6171,
+     "lo": 0.609,
+     "hi": 0.6259,
+     "rows": 16074,
+     "battles": 262
+    },
+    "validation_top2_changed": 0.5657
+   },
+   {
+    "lambda": 5.0,
+    "validation_deep_agreement": {
+     "value": 0.596,
+     "lo": 0.5873,
+     "hi": 0.605,
+     "rows": 16074,
+     "battles": 262
+    },
+    "validation_top2_changed": 0.6352
+   }
+  ],
+  "chosen": 0.05,
+  "heldout_deep_agreement": {
+   "value": 0.6905,
+   "lo": 0.6822,
+   "hi": 0.6985,
+   "rows": 15864,
+   "battles": 268
+  },
+  "heldout_deep_agreement_lambda0": {
+   "value": 0.687,
+   "lo": 0.6786,
+   "hi": 0.6951,
+   "rows": 15864,
+   "battles": 268
+  },
+  "heldout_gain_over_lambda0": {
+   "value": 0.0035,
+   "lo": -0.0,
+   "hi": 0.0068,
+   "rows": 15864,
+   "battles": 268
+  },
+  "heldout_top2_changed": 0.1467
+ }
+}

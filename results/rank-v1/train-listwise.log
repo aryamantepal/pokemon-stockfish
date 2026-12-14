@@ -1,0 +1,80 @@
+173,432 decisions from 2,747 battles: fit 138,940, validation 17,324, held out 17,168; loss listwise; device cpu.
+  step 200: train 1.8821, val 1.8787, top-1 0.298
+  step 400: train 1.8590, val 1.8627, top-1 0.343
+  step 600: train 1.8410, val 1.8564, top-1 0.365
+  step 800: train 1.8339, val 1.8477, top-1 0.367
+  step 1000: train 1.8273, val 1.8442, top-1 0.373
+  step 1200: train 1.8227, val 1.8419, top-1 0.367
+  step 1400: train 1.8217, val 1.8404, top-1 0.371
+  step 1600: train 1.8168, val 1.8386, top-1 0.377
+  step 1800: train 1.8169, val 1.8378, top-1 0.381
+  step 2000: train 1.8158, val 1.8357, top-1 0.374
+  step 2200: train 1.8138, val 1.8354, top-1 0.378
+  step 2400: train 1.8094, val 1.8355, top-1 0.375
+  step 2600: train 1.8099, val 1.8391, top-1 0.384
+  step 2800: train 1.8068, val 1.8356, top-1 0.376
+  step 3000: train 1.8062, val 1.8339, top-1 0.382
+  step 3200: train 1.8052, val 1.8341, top-1 0.378
+  step 3400: train 1.8032, val 1.8335, top-1 0.387
+  step 3600: train 1.8036, val 1.8327, top-1 0.388
+  step 3800: train 1.8016, val 1.8358, top-1 0.381
+  step 4000: train 1.8010, val 1.8329, top-1 0.384
+  step 4200: train 1.7994, val 1.8337, top-1 0.384
+  step 4400: train 1.8002, val 1.8308, top-1 0.379
+  step 4600: train 1.7961, val 1.8325, top-1 0.376
+  step 4800: train 1.7940, val 1.8316, top-1 0.389
+  step 5000: train 1.7940, val 1.8308, top-1 0.386
+  step 5200: train 1.7965, val 1.8317, top-1 0.384
+  step 5400: train 1.7916, val 1.8333, top-1 0.383
+  step 5600: train 1.7957, val 1.8308, top-1 0.386
+  step 5800: train 1.7954, val 1.8312, top-1 0.386
+  step 6000: train 1.7905, val 1.8304, top-1 0.381
+  step 6200: train 1.7914, val 1.8297, top-1 0.383
+  step 6400: train 1.7854, val 1.8325, top-1 0.380
+  step 6600: train 1.7893, val 1.8310, top-1 0.379
+  step 6800: train 1.7892, val 1.8348, top-1 0.379
+  step 7000: train 1.7879, val 1.8328, top-1 0.378
+  step 7200: train 1.7883, val 1.8320, top-1 0.384
+  step 7400: train 1.7884, val 1.8314, top-1 0.388
+  step 7600: train 1.7841, val 1.8304, top-1 0.387
+  step 7800: train 1.7878, val 1.8294, top-1 0.385
+  step 8000: train 1.7853, val 1.8271, top-1 0.390
+  step 8200: train 1.7860, val 1.8274, top-1 0.382
+  step 8400: train 1.7862, val 1.8290, top-1 0.389
+  step 8600: train 1.7848, val 1.8282, top-1 0.393
+  step 8800: train 1.7841, val 1.8272, top-1 0.388
+  step 9000: train 1.7822, val 1.8291, top-1 0.385
+  step 9200: train 1.7834, val 1.8319, top-1 0.387
+  step 9400: train 1.7834, val 1.8314, top-1 0.392
+  step 9600: train 1.7840, val 1.8302, top-1 0.387
+  step 9800: train 1.7792, val 1.8303, top-1 0.389
+  step 10000: train 1.7825, val 1.8307, top-1 0.388
+{
+ "rows": {
+  "fit": 138940,
+  "validation": 17324,
+  "heldout": 17168
+ },
+ "best_step": 8000,
+ "validation": {
+  "loss": 1.82713,
+  "rows": 17324.0,
+  "siblings_mean": 7.6461,
+  "top1_best": 0.39004,
+  "top1_chance": 0.14707,
+  "pair_accuracy": 0.73076,
+  "pairs": 392737.0,
+  "played_agreement": 0.3767
+ },
+ "heldout": {
+  "loss": 1.81678,
+  "rows": 17168.0,
+  "siblings_mean": 7.57333,
+  "top1_best": 0.39579,
+  "top1_chance": 0.14973,
+  "pair_accuracy": 0.72722,
+  "pairs": 384670.0,
+  "played_agreement": 0.37855
+ },
+ "train_seconds": 103.3
+}

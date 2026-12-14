@@ -1,0 +1,21 @@
+Run 20261213T204329-e90372: 20 of 20 battles (Arceus v Arceus) in 138 s on 4 worker(s): 520.6 battles/hour.
+Decisions logged: 1410 (1379 with a search, 0 of them on the fast sim; 0 not the agent's own move).
+Battles: 20 clean, 0 with a fallback. Fallback decisions: challenger none, benchmark none.
+Timeouts: challenger 0, benchmark 0; dropped battles: 0. Load average: mean 19.99, max 29.84 on 10 cores.
+
+At 130.1 battles/hour per worker (measured on 4; other worker counts assume the same rate per worker):
+
+| workers | hours | battles | decisions | with a search | disk (MB) |
+|---|---|---|---|---|---|
+| 1* | 1 | 130 | 9,165 | 8,964 | 3.6 |
+| 1* | 4 | 520 | 36,660 | 35,854 | 14.3 |
+| 1* | 8 | 1,041 | 73,390 | 71,777 | 28.6 |
+| 2* | 1 | 260 | 18,330 | 17,927 | 7.1 |
+| 2* | 4 | 1,041 | 73,390 | 71,777 | 28.6 |
+| 2* | 8 | 2,082 | 146,781 | 143,554 | 57.2 |
+| 4 | 1 | 520 | 36,660 | 35,854 | 14.3 |
+| 4 | 4 | 2,082 | 146,781 | 143,554 | 57.2 |
+| 4 | 8 | 4,164 | 293,562 | 287,108 | 114.4 |
+
+\* extrapolated, not measured.
+

@@ -1,0 +1,4 @@
+500 paired battles
+A results/rank-v1/paired/arceus-rank.jsonl: 262/500 (52.4%, 95% 48.0% to 56.7%)
+B results/rank-v1/paired/arceus-plain.jsonl: 250/500 (50.0%, 95% 45.6% to 54.4%)
+A minus B: +2.4 points, 95% -3.1 to +7.9; A won and B lost 103, the reverse 91, McNemar p = 0.43

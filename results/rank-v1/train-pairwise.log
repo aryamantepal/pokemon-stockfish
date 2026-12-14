@@ -1,0 +1,98 @@
+173,432 decisions from 2,747 battles: fit 138,940, validation 17,324, held out 17,168; loss pairwise; device cpu.
+  step 200: train 0.6445, val 0.6396, top-1 0.277
+  step 400: train 0.6370, val 0.6352, top-1 0.309
+  step 600: train 0.6309, val 0.6337, top-1 0.347
+  step 800: train 0.6279, val 0.6300, top-1 0.353
+  step 1000: train 0.6252, val 0.6274, top-1 0.363
+  step 1200: train 0.6221, val 0.6270, top-1 0.359
+  step 1400: train 0.6218, val 0.6259, top-1 0.372
+  step 1600: train 0.6202, val 0.6257, top-1 0.372
+  step 1800: train 0.6191, val 0.6244, top-1 0.369
+  step 2000: train 0.6188, val 0.6238, top-1 0.373
+  step 2200: train 0.6174, val 0.6235, top-1 0.370
+  step 2400: train 0.6161, val 0.6234, top-1 0.371
+  step 2600: train 0.6162, val 0.6236, top-1 0.371
+  step 2800: train 0.6153, val 0.6227, top-1 0.373
+  step 3000: train 0.6140, val 0.6231, top-1 0.376
+  step 3200: train 0.6136, val 0.6225, top-1 0.380
+  step 3400: train 0.6133, val 0.6219, top-1 0.384
+  step 3600: train 0.6123, val 0.6224, top-1 0.383
+  step 3800: train 0.6117, val 0.6225, top-1 0.378
+  step 4000: train 0.6117, val 0.6230, top-1 0.378
+  step 4200: train 0.6104, val 0.6210, top-1 0.378
+  step 4400: train 0.6112, val 0.6209, top-1 0.381
+  step 4600: train 0.6098, val 0.6213, top-1 0.379
+  step 4800: train 0.6091, val 0.6220, top-1 0.385
+  step 5000: train 0.6094, val 0.6208, top-1 0.385
+  step 5200: train 0.6091, val 0.6210, top-1 0.381
+  step 5400: train 0.6083, val 0.6223, top-1 0.382
+  step 5600: train 0.6084, val 0.6209, top-1 0.379
+  step 5800: train 0.6084, val 0.6214, top-1 0.386
+  step 6000: train 0.6073, val 0.6209, top-1 0.384
+  step 6200: train 0.6066, val 0.6206, top-1 0.384
+  step 6400: train 0.6059, val 0.6208, top-1 0.382
+  step 6600: train 0.6069, val 0.6206, top-1 0.384
+  step 6800: train 0.6059, val 0.6215, top-1 0.388
+  step 7000: train 0.6056, val 0.6210, top-1 0.379
+  step 7200: train 0.6055, val 0.6204, top-1 0.384
+  step 7400: train 0.6056, val 0.6212, top-1 0.382
+  step 7600: train 0.6048, val 0.6207, top-1 0.381
+  step 7800: train 0.6055, val 0.6203, top-1 0.381
+  step 8000: train 0.6051, val 0.6200, top-1 0.381
+  step 8200: train 0.6042, val 0.6201, top-1 0.382
+  step 8400: train 0.6040, val 0.6198, top-1 0.381
+  step 8600: train 0.6044, val 0.6201, top-1 0.385
+  step 8800: train 0.6035, val 0.6203, top-1 0.384
+  step 9000: train 0.6033, val 0.6211, top-1 0.378
+  step 9200: train 0.6022, val 0.6203, top-1 0.386
+  step 9400: train 0.6030, val 0.6208, top-1 0.385
+  step 9600: train 0.6028, val 0.6198, top-1 0.382
+  step 9800: train 0.6023, val 0.6209, top-1 0.384
+  step 10000: train 0.6022, val 0.6211, top-1 0.379
+  step 10200: train 0.6018, val 0.6197, top-1 0.381
+  step 10400: train 0.6016, val 0.6203, top-1 0.380
+  step 10600: train 0.6015, val 0.6208, top-1 0.379
+  step 10800: train 0.6018, val 0.6202, top-1 0.380
+  step 11000: train 0.6014, val 0.6201, top-1 0.384
+  step 11200: train 0.6012, val 0.6203, top-1 0.385
+  step 11400: train 0.6005, val 0.6200, top-1 0.383
+  step 11600: train 0.6011, val 0.6196, top-1 0.384
+  step 11800: train 0.5997, val 0.6200, top-1 0.385
+  step 12000: train 0.6007, val 0.6205, top-1 0.386
+  step 12200: train 0.5992, val 0.6205, top-1 0.388
+  step 12400: train 0.5998, val 0.6199, top-1 0.385
+  step 12600: train 0.6004, val 0.6197, top-1 0.389
+  step 12800: train 0.5995, val 0.6200, top-1 0.385
+  step 13000: train 0.5998, val 0.6207, top-1 0.381
+  step 13200: train 0.5995, val 0.6201, top-1 0.381
+  step 13400: train 0.5991, val 0.6206, top-1 0.385
+  step 13600: train 0.5986, val 0.6204, top-1 0.385
+{
+ "rows": {
+  "fit": 138940,
+  "validation": 17324,
+  "heldout": 17168
+ },
+ "best_step": 11600,
+ "validation": {
+  "loss": 0.6196,
+  "rows": 17324.0,
+  "siblings_mean": 7.6461,
+  "top1_best": 0.38369,
+  "top1_chance": 0.14707,
+  "pair_accuracy": 0.74546,
+  "pairs": 392737.0,
+  "played_agreement": 0.36741
+ },
+ "heldout": {
+  "loss": 0.6193,
+  "rows": 17168.0,
+  "siblings_mean": 7.57333,
+  "top1_best": 0.38851,
+  "top1_chance": 0.14973,
+  "pair_accuracy": 0.74152,
+  "pairs": 384670.0,
+  "played_agreement": 0.37436
+ },
+ "train_seconds": 150.8
+}

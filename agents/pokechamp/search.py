@@ -144,6 +144,10 @@ class Roles:
     # its unfinished sims; finished ones still count as wins or losses. One LLM leaf call per pair, not N.
     one_leaf_per_pair: bool = False
     budget: Optional[Budget] = None  # when set, ``_pruned_values`` stops deepening once it expires
+    # At the root of ``_pruned_values`` only: extra score per candidate, added to its one-turn value when choosing which
+    # ``top_k`` actions get the deeper turns (``agents/arceus_rank``). It never changes a value, only which actions are
+    # kept; None keeps the plain order.
+    rank_bonus: Optional[Callable[[BattleState, List[Action]], List[float]]] = None
 
     def evaluate_all(self, positions: List[Position]) -> List[float]:
         if self.evaluate_many is not None:
@@ -503,7 +507,10 @@ def _deepen(engine: Engine, state: BattleState, opp_state: BattleState, depth: i
         return first
     pair_values, rounds, pairs = keep["pair_values"], keep["rounds"], keep["pairs"]
     index = {pair: k for k, pair in enumerate(pairs)}
-    ranked = sorted(range(len(first)), key=lambda i: -first[i][1])  # stable: a tie keeps the proposed order
+    bonus = [0.0] * len(first)
+    if roles.rank_bonus is not None and not interruptible:  # the root only
+        bonus = list(roles.rank_bonus(state, [a for a, _ in first]))
+    ranked = sorted(range(len(first)), key=lambda i: -(first[i][1] + bonus[i]))  # stable: a tie keeps the proposed order
     # (action, [(reply, its first samples2 sims)]), best action first: a budget that runs out has spent its time on the
     # likeliest actions
     kept = []

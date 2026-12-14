@@ -1,0 +1,127 @@
+{
+ "paired_battles": 500,
+ "only_in_one_run": [],
+ "arceus_rank": {
+  "outcomes": {
+   "win": 262,
+   "loss": 238
+  },
+  "score": 262.0,
+  "n": 500,
+  "rate": 0.524,
+  "wilson95": [
+   0.48020822109105976,
+   0.5674258105667859
+  ],
+  "fallbacks": {
+   "challenger": {
+    "decisions": 0,
+    "battles": 0,
+    "reasons": {}
+   },
+   "benchmark": {
+    "decisions": 13,
+    "battles": 12,
+    "reasons": {
+     "no_known_opponent": 13
+    }
+   }
+  },
+  "challenger_timeouts": 0,
+  "challenger_random_moves": 0,
+  "agent_exceptions": 0,
+  "unplayed": 0,
+  "latency_mean_ms": 257.86042000000003,
+  "latency_max_ms": 973.94,
+  "mean_turns": 28.392,
+  "clean_battles": 488
+ },
+ "arceus": {
+  "outcomes": {
+   "win": 250,
+   "loss": 250
+  },
+  "score": 250.0,
+  "n": 500,
+  "rate": 0.5,
+  "wilson95": [
+   0.4563412653024843,
+   0.5436587346975157
+  ],
+  "fallbacks": {
+   "challenger": {
+    "decisions": 0,
+    "battles": 0,
+    "reasons": {}
+   },
+   "benchmark": {
+    "decisions": 20,
+    "battles": 20,
+    "reasons": {
+     "no_known_opponent": 20
+    }
+   }
+  },
+  "challenger_timeouts": 0,
+  "challenger_random_moves": 0,
+  "agent_exceptions": 0,
+  "unplayed": 0,
+  "latency_mean_ms": 229.54182,
+  "latency_max_ms": 705.36,
+  "mean_turns": 28.546,
+  "clean_battles": 480
+ },
+ "paired": {
+  "a_minus_b": 0.024,
+  "ci95": [
+   -0.030612376872945442,
+   0.07861237687294545
+  ],
+  "a_only": 103,
+  "b_only": 91,
+  "mcnemar_p": 0.42974749501447806
+ },
+ "paired_clean": {
+  "n": 473,
+  "score_a": 248.0,
+  "score_b": 236.0,
+  "a_minus_b": 0.02536997885835095,
+  "ci95": [
+   -0.031155894548507434,
+   0.08189585226520933
+  ],
+  "a_only": 99,
+  "b_only": 87,
+  "mcnemar_p": 0.4199949098683646
+ },
+ "paired_no_fallback": {
+  "n": 473,
+  "score_a": 248.0,
+  "score_b": 236.0,
+  "a_minus_b": 0.02536997885835095,
+  "ci95": [
+   -0.031155894548507434,
+   0.08189585226520933
+  ],
+  "a_only": 99,
+  "b_only": 87,
+  "mcnemar_p": 0.4199949098683646
+ },
+ "loadavg": {
+  "samples": 332,
+  "every_s": 15,
+  "one_min": {
+   "mean": 8.089819277108434,
+   "max": 9.98,
+   "min": 3.38
+  },
+  "five_min": {
+   "mean": 8.769036144578314,
+   "max": 18.29
+  },
+  "cpus": 10
+ },
+ "start": "2026-12-14T08:27:30Z",
+ "mid": "2026-12-14T09:10:32Z",
+ "end": "2026-12-14T09:50:25Z"
+}

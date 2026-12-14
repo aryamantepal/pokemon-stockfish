@@ -1,0 +1,808 @@
+{
+ "options": {
+  "loss": "listwise",
+  "clip": 10.0,
+  "temperature": 0.5,
+  "margin": 0.1,
+  "hard": false,
+  "hidden": [
+   256,
+   256
+  ],
+  "d_embed": 16,
+  "dropout": 0.3,
+  "id_dropout": 0.5,
+  "weight_decay": 0.1,
+  "lr": 0.0003,
+  "batch_size": 512,
+  "max_steps": 20000,
+  "eval_every": 200,
+  "patience": 10,
+  "seed": 0,
+  "device": null
+ },
+ "rows": {
+  "fit": 138940,
+  "validation": 17324,
+  "heldout": 17168
+ },
+ "best_step": 8000,
+ "history": [
+  {
+   "step": 200,
+   "train_loss": 1.88215,
+   "seconds": 2.0,
+   "val": {
+    "loss": 1.87866,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.29756,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.70631,
+    "pairs": 392737.0,
+    "played_agreement": 0.3023
+   }
+  },
+  {
+   "step": 400,
+   "train_loss": 1.85902,
+   "seconds": 4.2,
+   "val": {
+    "loss": 1.86269,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.34328,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.71921,
+    "pairs": 392737.0,
+    "played_agreement": 0.33832
+   }
+  },
+  {
+   "step": 600,
+   "train_loss": 1.84101,
+   "seconds": 6.3,
+   "val": {
+    "loss": 1.8564,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.3655,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.72368,
+    "pairs": 392737.0,
+    "played_agreement": 0.35927
+   }
+  },
+  {
+   "step": 800,
+   "train_loss": 1.83389,
+   "seconds": 8.4,
+   "val": {
+    "loss": 1.84768,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.36735,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.72456,
+    "pairs": 392737.0,
+    "played_agreement": 0.36325
+   }
+  },
+  {
+   "step": 1000,
+   "train_loss": 1.8273,
+   "seconds": 10.5,
+   "val": {
+    "loss": 1.84421,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.3726,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.72631,
+    "pairs": 392737.0,
+    "played_agreement": 0.36862
+   }
+  },
+  {
+   "step": 1200,
+   "train_loss": 1.8227,
+   "seconds": 12.4,
+   "val": {
+    "loss": 1.84189,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.36741,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.72591,
+    "pairs": 392737.0,
+    "played_agreement": 0.36204
+   }
+  },
+  {
+   "step": 1400,
+   "train_loss": 1.82174,
+   "seconds": 14.4,
+   "val": {
+    "loss": 1.84036,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.3711,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.72729,
+    "pairs": 392737.0,
+    "played_agreement": 0.36533
+   }
+  },
+  {
+   "step": 1600,
+   "train_loss": 1.81677,
+   "seconds": 16.4,
+   "val": {
+    "loss": 1.83861,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.37682,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.72785,
+    "pairs": 392737.0,
+    "played_agreement": 0.36868
+   }
+  },
+  {
+   "step": 1800,
+   "train_loss": 1.81692,
+   "seconds": 18.5,
+   "val": {
+    "loss": 1.83783,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.38063,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.72737,
+    "pairs": 392737.0,
+    "played_agreement": 0.37439
+   }
+  },
+  {
+   "step": 2000,
+   "train_loss": 1.81584,
+   "seconds": 20.4,
+   "val": {
+    "loss": 1.83566,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.37359,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.72696,
+    "pairs": 392737.0,
+    "played_agreement": 0.36747
+   }
+  },
+  {
+   "step": 2200,
+   "train_loss": 1.8138,
+   "seconds": 22.4,
+   "val": {
+    "loss": 1.83538,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.37768,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.72799,
+    "pairs": 392737.0,
+    "played_agreement": 0.37001
+   }
+  },
+  {
+   "step": 2400,
+   "train_loss": 1.80939,
+   "seconds": 24.3,
+   "val": {
+    "loss": 1.83546,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.37526,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.72643,
+    "pairs": 392737.0,
+    "played_agreement": 0.37232
+   }
+  },
+  {
+   "step": 2600,
+   "train_loss": 1.80988,
+   "seconds": 26.4,
+   "val": {
+    "loss": 1.83906,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.38398,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.7296,
+    "pairs": 392737.0,
+    "played_agreement": 0.3748
+   }
+  },
+  {
+   "step": 2800,
+   "train_loss": 1.80681,
+   "seconds": 28.4,
+   "val": {
+    "loss": 1.83557,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.3763,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.7296,
+    "pairs": 392737.0,
+    "played_agreement": 0.36741
+   }
+  },
+  {
+   "step": 3000,
+   "train_loss": 1.80617,
+   "seconds": 30.3,
+   "val": {
+    "loss": 1.8339,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.38178,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.72773,
+    "pairs": 392737.0,
+    "played_agreement": 0.37382
+   }
+  },
+  {
+   "step": 3200,
+   "train_loss": 1.80515,
+   "seconds": 32.4,
+   "val": {
+    "loss": 1.83415,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.3782,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.72704,
+    "pairs": 392737.0,
+    "played_agreement": 0.37232
+   }
+  },
+  {
+   "step": 3400,
+   "train_loss": 1.80317,
+   "seconds": 34.5,
+   "val": {
+    "loss": 1.83354,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.38715,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.72957,
+    "pairs": 392737.0,
+    "played_agreement": 0.37445
+   }
+  },
+  {
+   "step": 3600,
+   "train_loss": 1.80357,
+   "seconds": 36.5,
+   "val": {
+    "loss": 1.83266,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.38767,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.72891,
+    "pairs": 392737.0,
+    "played_agreement": 0.37763
+   }
+  },
+  {
+   "step": 3800,
+   "train_loss": 1.80162,
+   "seconds": 38.4,
+   "val": {
+    "loss": 1.83585,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.38074,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.72949,
+    "pairs": 392737.0,
+    "played_agreement": 0.37491
+   }
+  },
+  {
+   "step": 4000,
+   "train_loss": 1.80099,
+   "seconds": 40.4,
+   "val": {
+    "loss": 1.83293,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.38421,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.72979,
+    "pairs": 392737.0,
+    "played_agreement": 0.37376
+   }
+  },
+  {
+   "step": 4200,
+   "train_loss": 1.79943,
+   "seconds": 42.5,
+   "val": {
+    "loss": 1.83368,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.38432,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.73121,
+    "pairs": 392737.0,
+    "played_agreement": 0.37514
+   }
+  },
+  {
+   "step": 4400,
+   "train_loss": 1.80022,
+   "seconds": 44.6,
+   "val": {
+    "loss": 1.83081,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.37942,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.72997,
+    "pairs": 392737.0,
+    "played_agreement": 0.3711
+   }
+  },
+  {
+   "step": 4600,
+   "train_loss": 1.79606,
+   "seconds": 46.7,
+   "val": {
+    "loss": 1.83252,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.37566,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.72939,
+    "pairs": 392737.0,
+    "played_agreement": 0.36949
+   }
+  },
+  {
+   "step": 4800,
+   "train_loss": 1.79398,
+   "seconds": 48.7,
+   "val": {
+    "loss": 1.8316,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.38906,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.73155,
+    "pairs": 392737.0,
+    "played_agreement": 0.37774
+   }
+  },
+  {
+   "step": 5000,
+   "train_loss": 1.79405,
+   "seconds": 50.8,
+   "val": {
+    "loss": 1.83082,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.38565,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.73067,
+    "pairs": 392737.0,
+    "played_agreement": 0.37711
+   }
+  },
+  {
+   "step": 5200,
+   "train_loss": 1.79645,
+   "seconds": 52.9,
+   "val": {
+    "loss": 1.83174,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.38426,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.73137,
+    "pairs": 392737.0,
+    "played_agreement": 0.37543
+   }
+  },
+  {
+   "step": 5400,
+   "train_loss": 1.79156,
+   "seconds": 55.0,
+   "val": {
+    "loss": 1.8333,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.38259,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.73214,
+    "pairs": 392737.0,
+    "played_agreement": 0.37451
+   }
+  },
+  {
+   "step": 5600,
+   "train_loss": 1.79567,
+   "seconds": 57.1,
+   "val": {
+    "loss": 1.83084,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.38628,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.73176,
+    "pairs": 392737.0,
+    "played_agreement": 0.37561
+   }
+  },
+  {
+   "step": 5800,
+   "train_loss": 1.79542,
+   "seconds": 59.2,
+   "val": {
+    "loss": 1.83115,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.38617,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.73256,
+    "pairs": 392737.0,
+    "played_agreement": 0.37867
+   }
+  },
+  {
+   "step": 6000,
+   "train_loss": 1.79054,
+   "seconds": 61.3,
+   "val": {
+    "loss": 1.83038,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.38138,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.73258,
+    "pairs": 392737.0,
+    "played_agreement": 0.37266
+   }
+  },
+  {
+   "step": 6200,
+   "train_loss": 1.7914,
+   "seconds": 63.4,
+   "val": {
+    "loss": 1.82967,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.38305,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.72996,
+    "pairs": 392737.0,
+    "played_agreement": 0.37128
+   }
+  },
+  {
+   "step": 6400,
+   "train_loss": 1.78536,
+   "seconds": 65.5,
+   "val": {
+    "loss": 1.83247,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.37988,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.73208,
+    "pairs": 392737.0,
+    "played_agreement": 0.37289
+   }
+  },
+  {
+   "step": 6600,
+   "train_loss": 1.78933,
+   "seconds": 67.6,
+   "val": {
+    "loss": 1.83103,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.37913,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.72917,
+    "pairs": 392737.0,
+    "played_agreement": 0.37284
+   }
+  },
+  {
+   "step": 6800,
+   "train_loss": 1.7892,
+   "seconds": 69.7,
+   "val": {
+    "loss": 1.83479,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.37907,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.73319,
+    "pairs": 392737.0,
+    "played_agreement": 0.37232
+   }
+  },
+  {
+   "step": 7000,
+   "train_loss": 1.78792,
+   "seconds": 71.8,
+   "val": {
+    "loss": 1.8328,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.37803,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.73201,
+    "pairs": 392737.0,
+    "played_agreement": 0.36972
+   }
+  },
+  {
+   "step": 7200,
+   "train_loss": 1.78834,
+   "seconds": 73.9,
+   "val": {
+    "loss": 1.83202,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.38375,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.73046,
+    "pairs": 392737.0,
+    "played_agreement": 0.37318
+   }
+  },
+  {
+   "step": 7400,
+   "train_loss": 1.78842,
+   "seconds": 76.0,
+   "val": {
+    "loss": 1.83135,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.38842,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.73372,
+    "pairs": 392737.0,
+    "played_agreement": 0.37826
+   }
+  },
+  {
+   "step": 7600,
+   "train_loss": 1.78414,
+   "seconds": 78.1,
+   "val": {
+    "loss": 1.83042,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.3868,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.73313,
+    "pairs": 392737.0,
+    "played_agreement": 0.3752
+   }
+  },
+  {
+   "step": 7800,
+   "train_loss": 1.78784,
+   "seconds": 80.1,
+   "val": {
+    "loss": 1.82938,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.38519,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.73228,
+    "pairs": 392737.0,
+    "played_agreement": 0.37422
+   }
+  },
+  {
+   "step": 8000,
+   "train_loss": 1.78535,
+   "seconds": 82.2,
+   "val": {
+    "loss": 1.82713,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.39004,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.73076,
+    "pairs": 392737.0,
+    "played_agreement": 0.3767
+   }
+  },
+  {
+   "step": 8200,
+   "train_loss": 1.78603,
+   "seconds": 84.3,
+   "val": {
+    "loss": 1.82744,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.38161,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.73227,
+    "pairs": 392737.0,
+    "played_agreement": 0.36943
+   }
+  },
+  {
+   "step": 8400,
+   "train_loss": 1.7862,
+   "seconds": 86.4,
+   "val": {
+    "loss": 1.829,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.38882,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.73212,
+    "pairs": 392737.0,
+    "played_agreement": 0.37491
+   }
+  },
+  {
+   "step": 8600,
+   "train_loss": 1.78479,
+   "seconds": 88.5,
+   "val": {
+    "loss": 1.82825,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.39263,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.73292,
+    "pairs": 392737.0,
+    "played_agreement": 0.37918
+   }
+  },
+  {
+   "step": 8800,
+   "train_loss": 1.78415,
+   "seconds": 90.5,
+   "val": {
+    "loss": 1.82721,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.3875,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.73282,
+    "pairs": 392737.0,
+    "played_agreement": 0.37561
+   }
+  },
+  {
+   "step": 9000,
+   "train_loss": 1.78223,
+   "seconds": 92.6,
+   "val": {
+    "loss": 1.82914,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.38536,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.73227,
+    "pairs": 392737.0,
+    "played_agreement": 0.37353
+   }
+  },
+  {
+   "step": 9200,
+   "train_loss": 1.7834,
+   "seconds": 94.7,
+   "val": {
+    "loss": 1.83194,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.38727,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.73436,
+    "pairs": 392737.0,
+    "played_agreement": 0.37486
+   }
+  },
+  {
+   "step": 9400,
+   "train_loss": 1.7834,
+   "seconds": 96.8,
+   "val": {
+    "loss": 1.83139,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.3916,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.7334,
+    "pairs": 392737.0,
+    "played_agreement": 0.3789
+   }
+  },
+  {
+   "step": 9600,
+   "train_loss": 1.78396,
+   "seconds": 98.8,
+   "val": {
+    "loss": 1.83018,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.38692,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.73451,
+    "pairs": 392737.0,
+    "played_agreement": 0.37532
+   }
+  },
+  {
+   "step": 9800,
+   "train_loss": 1.77925,
+   "seconds": 100.9,
+   "val": {
+    "loss": 1.83034,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.38917,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.73505,
+    "pairs": 392737.0,
+    "played_agreement": 0.3797
+   }
+  },
+  {
+   "step": 10000,
+   "train_loss": 1.78249,
+   "seconds": 103.0,
+   "val": {
+    "loss": 1.83072,
+    "rows": 17324.0,
+    "siblings_mean": 7.6461,
+    "top1_best": 0.38802,
+    "top1_chance": 0.14707,
+    "pair_accuracy": 0.73367,
+    "pairs": 392737.0,
+    "played_agreement": 0.37688
+   }
+  }
+ ],
+ "validation": {
+  "loss": 1.82713,
+  "rows": 17324.0,
+  "siblings_mean": 7.6461,
+  "top1_best": 0.39004,
+  "top1_chance": 0.14707,
+  "pair_accuracy": 0.73076,
+  "pairs": 392737.0,
+  "played_agreement": 0.3767
+ },
+ "heldout": {
+  "loss": 1.81678,
+  "rows": 17168.0,
+  "siblings_mean": 7.57333,
+  "top1_best": 0.39579,
+  "top1_chance": 0.14973,
+  "pair_accuracy": 0.72722,
+  "pairs": 384670.0,
+  "played_agreement": 0.37855
+ },
+ "params": 1108637,
+ "train_seconds": 103.3,
+ "device": "cpu",
+ "dataset": "data/rank-v1/dataset.npz",
+ "torch_version": "2.15.0",
+ "python_version": "3.14.7"
+}
