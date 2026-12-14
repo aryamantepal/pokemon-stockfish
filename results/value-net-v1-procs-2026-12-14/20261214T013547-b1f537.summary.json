@@ -1,0 +1,176 @@
+{
+ "issue": 198,
+ "run": "20261214T013547-b1f537",
+ "started_utc": "2026-12-14T01:35:47Z",
+ "command": "python -m agents.tinypolicy.rank_selfplay --battles 3 --workers 1 --seed 198400 --out /tmp/rank-smoke",
+ "matchup": "Arceus v Arceus",
+ "challenger": "agents/arceus_traced/agent.py",
+ "benchmark": "agents/arceus_traced/agent.py",
+ "seed": 198400,
+ "first_battle": 1,
+ "timeout_s": 10.0,
+ "workers": 1,
+ "log_sides": [
+  "challenger",
+  "benchmark"
+ ],
+ "battles_requested": 3,
+ "battles_played": 3,
+ "dropped_battles": 0,
+ "wall_s": 87.1,
+ "battles_per_hour": 124.04,
+ "decisions": 222,
+ "searched_decisions": 217,
+ "searched_fast": 0,
+ "rankable_decisions": 217,
+ "not_own": 0,
+ "tags": {
+  "clean": 3
+ },
+ "fallback_reasons": {
+  "challenger": {},
+  "benchmark": {}
+ },
+ "timeouts": {
+  "challenger": 0,
+  "benchmark": 0
+ },
+ "forfeits": {
+  "challenger": 0,
+  "benchmark": 0
+ },
+ "agent_exceptions": {
+  "challenger": 0,
+  "benchmark": 0
+ },
+ "challenger_wins": 1,
+ "draws": 0,
+ "avg_turns": 32.0,
+ "shard_bytes": 85842,
+ "load": {
+  "every_s": 15.0,
+  "samples": 6,
+  "cores": 4,
+  "mean": 2.78,
+  "min": 1.15,
+  "max": 3.86
+ },
+ "load_samples": [
+  [
+   0.0,
+   1.15
+  ],
+  [
+   15.0,
+   2.22
+  ],
+  [
+   30.0,
+   2.6
+  ],
+  [
+   45.0,
+   3.1
+  ],
+  [
+   60.0,
+   3.75
+  ],
+  [
+   75.0,
+   3.86
+  ]
+ ],
+ "machine": {
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "cores": 4
+ },
+ "estimate": {
+  "battles_per_hour_per_worker": 124.0,
+  "measured_workers": 1,
+  "table": [
+   {
+    "workers": 1,
+    "hours": 1,
+    "battles": 124,
+    "decisions": 9176,
+    "searched_decisions": 8969,
+    "disk_mb": 3.5,
+    "measured": true
+   },
+   {
+    "workers": 1,
+    "hours": 4,
+    "battles": 496,
+    "decisions": 36704,
+    "searched_decisions": 35877,
+    "disk_mb": 14.2,
+    "measured": true
+   },
+   {
+    "workers": 1,
+    "hours": 8,
+    "battles": 992,
+    "decisions": 73408,
+    "searched_decisions": 71755,
+    "disk_mb": 28.4,
+    "measured": true
+   },
+   {
+    "workers": 2,
+    "hours": 1,
+    "battles": 248,
+    "decisions": 18352,
+    "searched_decisions": 17939,
+    "disk_mb": 7.1,
+    "measured": false
+   },
+   {
+    "workers": 2,
+    "hours": 4,
+    "battles": 992,
+    "decisions": 73408,
+    "searched_decisions": 71755,
+    "disk_mb": 28.4,
+    "measured": false
+   },
+   {
+    "workers": 2,
+    "hours": 8,
+    "battles": 1984,
+    "decisions": 146816,
+    "searched_decisions": 143509,
+    "disk_mb": 56.8,
+    "measured": false
+   },
+   {
+    "workers": 4,
+    "hours": 1,
+    "battles": 496,
+    "decisions": 36704,
+    "searched_decisions": 35877,
+    "disk_mb": 14.2,
+    "measured": false
+   },
+   {
+    "workers": 4,
+    "hours": 4,
+    "battles": 1984,
+    "decisions": 146816,
+    "searched_decisions": 143509,
+    "disk_mb": 56.8,
+    "measured": false
+   },
+   {
+    "workers": 4,
+    "hours": 8,
+    "battles": 3969,
+    "decisions": 293706,
+    "searched_decisions": 287091,
+    "disk_mb": 113.6,
+    "measured": false
+   }
+  ]
+ }
+}

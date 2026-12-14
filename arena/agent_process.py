@@ -38,7 +38,11 @@ class AgentProcess(BaseAgent):
 
     ``battle_clocks`` mirrors the child's after every call. ``rng`` picks team order and replaces illegal actions here,
     seeded like the child's, which picks the random moves of missed deadlines. A child that dies is replaced at the next
-    call, with a fresh agent. ``close`` stops it; it is a daemon, so it also stops when this process exits."""
+    call, with a fresh agent. ``close`` stops it; it is a daemon, so it also stops when this process exits.
+
+    ``last_search`` is the child agent's ``last_search`` (``agents/arceus_traced``) as it stood when the child answered
+    ``choose_action``, sent back with the move, so ``arena.local`` reads it at the same point as for an agent in this
+    process. It is None for an agent that keeps none."""
 
     def __init__(
         self, agent: str, timeout_seconds: float = 0.500, reset_timeout_seconds: float = 10.0,
@@ -50,6 +54,7 @@ class AgentProcess(BaseAgent):
         self.seat = seat
         self.rng = random.Random(seed)
         self.battle_clocks: Dict[str, Dict[str, Any]] = {}
+        self.last_search: Optional[Dict[str, Any]] = None
         self._start()
 
     def _start(self) -> None:
@@ -93,7 +98,9 @@ class AgentProcess(BaseAgent):
         self._call("reset", battle_id)
 
     def choose_action(self, state: BattleState) -> Action:
-        action: Action = self._call("choose_action", state)
+        self.last_search = None  # a call that raises leaves no search from an earlier decision
+        action: Action
+        action, self.last_search = self._call("choose_action", state)
         return action
 
     def note_random_move(self, battle_id: str) -> None:
@@ -168,7 +175,10 @@ def _serve(conn: Connection, config: Dict[str, Any]) -> None:
         try:
             if op not in OPS:
                 raise ValueError(f"unknown call {op!r}")
-            reply = ("ok", getattr(timed, op)(*args), timed.battle_clocks)
+            value = getattr(timed, op)(*args)
+            if op == "choose_action":  # the agent's search goes back with the move (see AgentProcess.last_search)
+                value = (value, getattr(timed.agent, "last_search", None))
+            reply = ("ok", value, timed.battle_clocks)
         except AgentForfeit as e:
             reply = ("forfeit", str(e).removeprefix(f"{timed.name} forfeited: "), timed.battle_clocks)
         except Exception as e:

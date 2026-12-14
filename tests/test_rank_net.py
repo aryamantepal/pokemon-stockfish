@@ -190,17 +190,43 @@ class Recorder(RandomBot):
         return super().choose_action(state)
 
 
+RECORDER_FILE = """from agents.random.agent import RandomBot
+
+
+class Recorder(RandomBot):
+    def choose_action(self, state):
+        self.last_search = {"turn": state.turn_number}
+        return super().choose_action(state)
+"""
+
+
 @needs_showdown
-def test_the_local_runner_logs_the_search_and_both_seats_fallbacks(tmp_path):
+@pytest.mark.parametrize("clocked", ["in_process", "agent_process"])
+def test_the_local_runner_logs_the_search_and_both_seats_fallbacks(tmp_path, clocked):
+    """In this process and through #206's AgentProcess, which runs each agent in a child and sends its
+    ``last_search`` back with the move."""
+    from arena.agent_process import AgentProcess
     from arena.decision_log import DecisionLog
     from arena.local import BattleHost, play_battle
     from arena.runner import TimedAgentWrapper
 
-    log = DecisionLog(tmp_path, run="live", sides=("challenger", "benchmark"))
-    a, b = TimedAgentWrapper(Recorder("A"), 2.0, seed=1), TimedAgentWrapper(RandomBot("B"), 2.0, seed=2)
-    with BattleHost() as host:
-        play_battle(host, a, b, index=0, seed=11, decision_log=log)
-    got = list(read_decisions([tmp_path]))
+    log = DecisionLog(tmp_path / "log", run="live", sides=("challenger", "benchmark"))
+    if clocked == "in_process":
+        a, b = TimedAgentWrapper(Recorder("A"), 2.0, seed=1), TimedAgentWrapper(RandomBot("B"), 2.0, seed=2)
+    else:
+        path = tmp_path / "recorder_agent.py"
+        path.write_text(RECORDER_FILE)
+        a = AgentProcess(str(path), timeout_seconds=2.0, seed=1, seat="challenger")
+        b = AgentProcess("random", timeout_seconds=2.0, seed=2, seat="benchmark")
+    try:
+        with BattleHost() as host:
+            play_battle(host, a, b, index=0, seed=11, decision_log=log)
+    finally:
+        for proxy in (a, b):
+            if isinstance(proxy, AgentProcess):
+                proxy.close()
+    got = list(read_decisions([tmp_path / "log"]))
+    assert got
     assert {r["side"] for r in got} == {"challenger", "benchmark"}
     for r in got:
         assert r["fallbacks"] == {"challenger": {}, "benchmark": {}}

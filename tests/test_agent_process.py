@@ -56,6 +56,17 @@ AGENTS = {
     def llm_battle_summary(self, battle_id):
         return {"llm_calls": 3, "outcome_seen": self.results[battle_id]}
 ''',
+    "searches": """class Searches(BaseAgent):
+    def __init__(self):
+        super().__init__(name="Searches")
+        self.last_search = None
+        self.n = 0
+
+    def choose_action(self, state):
+        self.n += 1
+        self.last_search = {"decision": self.n, "values": [0.5, -1.25]}
+        return state.get_legal_actions()[0]
+""",
 }
 
 
@@ -146,3 +157,14 @@ def test_an_illegal_action_is_counted_on_the_childs_clock(spawn):
     proxy.note_random_move("battle-1")
     assert proxy.battle_clocks["battle-1"]["random_moves"] == 1
     assert proxy.pop_battle_clock("battle-1")["random_moves"] == 1
+
+
+def test_the_childs_search_comes_back_with_each_move(spawn):
+    proxy = spawn("searches")
+    state = hand_state()
+    for n in (1, 2):
+        assert proxy.choose_action(state) == state.get_legal_actions()[0]
+        assert proxy.last_search == {"decision": n, "values": [0.5, -1.25]}
+    plain = spawn("random")
+    plain.choose_action(state)
+    assert plain.last_search is None  # an agent with no last_search sends none

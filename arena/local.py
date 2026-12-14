@@ -47,6 +47,15 @@ logger = logging.getLogger(__name__)
 
 Clocked = Union[TimedAgentWrapper, AgentProcess]  # an agent behind its clock, in this process or in its own
 
+
+def last_search(timed: Clocked) -> Optional[Dict[str, Any]]:
+    """The clocked agent's ``last_search`` after its latest decision: an ``AgentProcess`` keeps the copy its child sent
+    back, a ``TimedAgentWrapper`` reads its agent's. None for an agent that keeps none."""
+    if isinstance(timed, AgentProcess):
+        return timed.last_search
+    search: Optional[Dict[str, Any]] = getattr(timed.agent, "last_search", None)
+    return search
+
 HOST = Path(__file__).with_name("local_host.js")
 NAMES = ("ChallengerBot", "BenchmarkBot")  # the two Showdown usernames; sides alternate between p1 and p2
 MESSAGES_TO_IGNORE = {"t:", "expire", "uhtmlchange", "tempnotify", "tempnotifyoff"}  # poke-env's Player ignores these
@@ -202,9 +211,10 @@ class Seat:
             from arena.decision_log import decision_row
 
             own = self._random_moves() == random_before
-            # An agent that keeps its search (agents/arceus_traced) sets last_search in the call that just finished;
-            # a missed deadline or an exception leaves own False, and the search is not this move's
-            search = getattr(getattr(self.timed, "agent", None), "last_search", None) if own else None
+            # An agent that keeps its search (agents/arceus_traced) sets last_search in the call that just finished
+            # (an AgentProcess brings it back from its child with the move); a missed deadline or an exception leaves
+            # own False, and the search is not this move's
+            search = last_search(self.timed) if own else None
             self.log.append(decision_row(state, action, own=own, search=search))
         message = order.message
         return message.removeprefix("/choose ")
