@@ -1,0 +1,140 @@
+{
+ "paired_battles": 500,
+ "only_in_one_run": [],
+ "arceus_oracle": {
+  "outcomes": {
+   "win": 283,
+   "loss": 217
+  },
+  "score": 283.0,
+  "n": 500,
+  "rate": 0.566,
+  "wilson95": [
+   0.5222171596922527,
+   0.6087764273668224
+  ],
+  "fallbacks": {
+   "challenger": {
+    "decisions": 0,
+    "battles": 0,
+    "reasons": {}
+   },
+   "benchmark": {
+    "decisions": 16,
+    "battles": 16,
+    "reasons": {
+     "no_known_opponent": 16
+    }
+   }
+  },
+  "challenger_timeouts": 0,
+  "challenger_random_moves": 0,
+  "agent_exceptions": 0,
+  "unplayed": 0,
+  "latency_mean_ms": 259.094,
+  "latency_max_ms": 897.1,
+  "mean_turns": 28.33,
+  "clean_battles": 484
+ },
+ "arceus": {
+  "outcomes": {
+   "win": 257,
+   "loss": 243
+  },
+  "score": 257.0,
+  "n": 500,
+  "rate": 0.514,
+  "wilson95": [
+   0.47025151158007206,
+   0.5575350068870044
+  ],
+  "fallbacks": {
+   "challenger": {
+    "decisions": 0,
+    "battles": 0,
+    "reasons": {}
+   },
+   "benchmark": {
+    "decisions": 11,
+    "battles": 10,
+    "reasons": {
+     "no_known_opponent": 11
+    }
+   }
+  },
+  "challenger_timeouts": 0,
+  "challenger_random_moves": 0,
+  "agent_exceptions": 0,
+  "unplayed": 0,
+  "latency_mean_ms": 233.45054000000002,
+  "latency_max_ms": 615.97,
+  "mean_turns": 27.832,
+  "clean_battles": 490
+ },
+ "paired": {
+  "a_minus_b": 0.052,
+  "ci95": [
+   -0.0027441590676661326,
+   0.10674415906766613
+  ],
+  "a_only": 111,
+  "b_only": 85,
+  "mcnemar_p": 0.07387580201820067
+ },
+ "paired_clean": {
+  "n": 475,
+  "score_a": 271.0,
+  "score_b": 246.0,
+  "a_minus_b": 0.05263157894736842,
+  "ci95": [
+   -0.0033503718711641664,
+   0.108613529765901
+  ],
+  "a_only": 105,
+  "b_only": 80,
+  "mcnemar_p": 0.0773621913640207
+ },
+ "paired_no_fallback": {
+  "n": 475,
+  "score_a": 271.0,
+  "score_b": 246.0,
+  "a_minus_b": 0.05263157894736842,
+  "ci95": [
+   -0.0033503718711641664,
+   0.108613529765901
+  ],
+  "a_only": 105,
+  "b_only": 80,
+  "mcnemar_p": 0.0773621913640207
+ },
+ "oracle_sets": {
+  "decisions": 16159,
+  "sets_applied": 64039,
+  "unmatched": 425,
+  "unmatched_species": {
+   "mimikyu": 172,
+   "terapagos": 104,
+   "palafin": 81,
+   "eiscue": 60,
+   "ogerponcornerstone": 5,
+   "ogerponwellspring": 3
+  }
+ },
+ "loadavg": {
+  "samples": 329,
+  "every_s": 15,
+  "one_min": {
+   "mean": 9.037082066869301,
+   "max": 13.64,
+   "min": 3.35
+  },
+  "five_min": {
+   "mean": 8.797963525835867,
+   "max": 11.36
+  },
+  "cpus": 10
+ },
+ "start": "2026-12-14T15:44:45Z",
+ "mid": "2026-12-14T16:27:48Z",
+ "end": "2026-12-14T17:06:55Z"
+}

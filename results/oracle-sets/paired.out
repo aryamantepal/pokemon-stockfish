@@ -1,0 +1,4 @@
+500 paired battles
+A results/oracle-sets/arceus-oracle.jsonl: 283/500 (56.6%, 95% 52.2% to 60.9%)
+B results/oracle-sets/arceus-plain.jsonl: 257/500 (51.4%, 95% 47.0% to 55.8%)
+A minus B: +5.2 points, 95% -0.3 to +10.7; A won and B lost 111, the reverse 85, McNemar p = 0.0739

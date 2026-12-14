@@ -1,0 +1,67 @@
+🚀 Initializing arena: Challenger 'agents/arceus_oracle/agent.py' vs Benchmark 'v1-search'
+🎮 Format: gen9randombattle | Engine: local | Matches: 500
+Workers: 2
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+
+=======================================================
+🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD
+=======================================================
+╒═════════════════════════════════════╤════════════════════════════════════════════════════════════════════╕
+│ Challenger                          │ OracleArceus                                                       │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Benchmark                           │ SearchBot-v1                                                       │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Matches Played                      │ 500                                                                │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Challenger Wins                     │ 283                                                                │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Benchmark Wins                      │ 217                                                                │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Draws                               │ 0                                                                  │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Challenger Win Rate                 │ 56.6%                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Avg Turns per Match                 │ 28.3                                                               │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Avg Decision Latency                │ 267.23 ms                                                          │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Timeout Violations                  │ 0                                                                  │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Forfeits                            │ 0                                                                  │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Illegal Actions / Agent Errors      │ 0 / 0                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Fast-sim fallbacks, challenger      │ 0                                                                  │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Fast-sim fallbacks, benchmark       │ no_known_opponent 16                                               │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ LLM fallback battles                │ n/a                                                                │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Agent exceptions (battles)          │ 0 (0)                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Unplayed battles (no decision made) │ 0                                                                  │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Clean Win Rate                      │ 56.6% (283/500 battles, no fallback, exception or unplayed battle) │
+╘═════════════════════════════════════╧════════════════════════════════════════════════════════════════════╛
+=======================================================
+Tera: 497/500 battles, median turn 2, turns 1-2: 273 (54.6%)
+Tera turns: 1:207, 2:66, 3:64, 4:49, 5:36, 6:22, 7:9, 8:12, 9:7, 10:4, 11:7, 12:5, 14:2, 16:2, 18:1, 20:1, 22:1, 23:1, 34:1
+Switching: 2388 voluntary switches (4.78 per battle); stayed in and KO'd before moving: 844 (1.69 per battle, 5.96 per 100 turns, 14165 turns)
+Failed repeats: 61 (0.12 per battle, 10690 moves): first-turn moves 3, Protect 48, Curse with nothing to raise 10
+
+Per-battle results written to results/oracle-sets/arceus-oracle.jsonl
