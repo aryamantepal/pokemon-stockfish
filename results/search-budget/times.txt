@@ -1,0 +1,8 @@
+base start 2026-12-15T08:03:03Z
+base end 2026-12-15T08:46:30Z
+samples2x start 2026-12-15T08:46:30Z
+samples2x end 2026-12-15T10:41:13Z
+wide start 2026-12-15T10:41:13Z
+wide end 2026-12-15T12:04:25Z
+samples4x start 2026-12-15T12:04:25Z
+samples4x end 2026-12-15T20:40:45Z

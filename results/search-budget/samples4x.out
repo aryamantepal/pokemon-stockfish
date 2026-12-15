@@ -1,0 +1,317 @@
+🚀 Initializing arena: Challenger 'agents/arceus_budget/agent.py' vs Benchmark 'v1-search'
+🎮 Format: gen9randombattle | Engine: local | Matches: 500
+Workers: 2
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-80, turn 8 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-312, turn 19 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 5.34 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 5.34 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 5.34 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 5.34 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-421, turn 16 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-422, turn 8 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-422, turn 9 (2 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 10.77 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 35 pairs at 13.38 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 13.38 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 13.38 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 13.38 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 30 pairs at 10.77 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-423, turn 1 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 12.15 ms each (re-timed)
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-422, turn 11 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 10.77 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 12.15 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 10.77 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 12.15 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 12.15 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-423, turn 5 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 8.00 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-422, turn 14 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-422, turn 15 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-423, turn 6 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-423, turn 7 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-423: 3 consecutive timeouts
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-422, turn 17 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-424, turn 5 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 6.61 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 6.61 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-426, turn 3 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 56 pairs at 6.61 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-426, turn 3 (2 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 56 pairs at 6.61 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-426, turn 4 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-426: 3 consecutive timeouts
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-427: reset did not finish within 10.0s
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-428: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-429: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-430: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-431: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-432: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-433: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-434: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-435: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-436: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-437: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-438, turn 2 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-438, turn 3 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-425, turn 18 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-438, turn 6 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-438, turn 7 (2 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 11.51 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 11.51 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-425, turn 25 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 11.51 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-425, turn 27 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-438, turn 11 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 11.51 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 21.19 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 21.19 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 21.19 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 21.19 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-440, turn 1 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 4.75 ms each (re-timed)
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-440, turn 2 (2 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 4.75 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-439, turn 14 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-441, turn 9 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-441, turn 10 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-440, turn 15 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-442, turn 1 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-442, turn 4 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-442, turn 5 (2 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 14.56 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 14.56 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 14.56 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 14.56 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-444, turn 1 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-444, turn 2 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-444, turn 3 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-444: 3 consecutive timeouts
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-445: reset did not finish within 10.0s
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-446: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-447: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-448, turn 1 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-443, turn 15 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 7.54 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-443, turn 17 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 25 pairs at 12.73 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-448, turn 3 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 7.54 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 12.73 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 35 pairs at 12.73 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 12.73 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 7.54 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 7.54 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 4.36 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-448, turn 11 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-449, turn 8 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 5.41 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-448, turn 11 (2 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 8.84 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 5.41 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 5.41 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 8.84 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 8.34 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 5.41 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-448, turn 17 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 10.53 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 10.53 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 10.53 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-450, turn 1 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 10.53 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 8.98 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-451, turn 2 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 8.98 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 23.46 ms each (re-timed)
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-450, turn 5 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 55 pairs at 23.46 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-450, turn 5 (2 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 8.98 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-451, turn 4 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 23.46 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 8.98 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 91 pairs at 23.46 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-450, turn 7 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 91 pairs at 23.46 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-450, turn 8 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-451, turn 7 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 4.03 ms each (re-timed)
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-451, turn 8 (2 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 91 pairs at 4.03 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-450, turn 9 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-451, turn 9 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-451: 3 consecutive timeouts
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-452: reset did not finish within 10.0s
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-453: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 8.01 ms each
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-454: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 8.01 ms each
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-455: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 8.01 ms each
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-456: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 8.01 ms each
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-457: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.72 ms each (re-timed)
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-458: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.72 ms each
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-459: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.72 ms each
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-460: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.72 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.72 ms each
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-461: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-462: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 12.88 ms each (re-timed)
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-450, turn 11 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-463: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 12.88 ms each
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-464: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 12.88 ms each
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-465: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 12.88 ms each
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-466: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 12.88 ms each
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-467: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 8.85 ms each (re-timed)
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-468: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 8.85 ms each
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-469: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 8.85 ms each
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-470: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 8.85 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 8.85 ms each
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-471: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-472: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.11 ms each (re-timed)
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-473: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.11 ms each
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-474: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.11 ms each
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-475: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.11 ms each
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-476: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.11 ms each
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-477: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-478: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-479: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-450, turn 12 (2 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 7.49 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 7.49 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-450, turn 14 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-450, turn 15 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-450, turn 16 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-480, turn 6 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 8.96 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-480, turn 7 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-450, turn 18 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 8.96 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-480, turn 7 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-480: 3 consecutive timeouts
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-450, turn 19 (2 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 8.96 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 8.96 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-450, turn 21 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-481, turn 2 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-481, turn 3 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-450, turn 23 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-481, turn 8 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-450, turn 26 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-481, turn 9 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-450, turn 27 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-450, turn 29 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-481, turn 10 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-450, turn 30 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-482, turn 2 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-482, turn 3 (2 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.31 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.31 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.31 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-482, turn 6 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.31 ms each
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-482, turn 7 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-482, turn 8 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-482: 3 consecutive timeouts
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-483, turn 5 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-484: reset did not finish within 10.0s
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-485: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-486: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-487: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-488: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-489: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-490: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-491: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-492: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-493: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-494: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-495: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-496: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-497: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-498: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-499: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget forfeits battle-gen9randombattle-500: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusBudget exceeded 10000ms budget in battle-gen9randombattle-483, turn 6 (2 consecutive). Playing a random legal move.
+
+=======================================================
+🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD
+=======================================================
+╒═════════════════════════════════════╤════════════════════════════════════════════════════════════════════╕
+│ Challenger                          │ ArceusBudget                                                       │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Benchmark                           │ SearchBot-v1                                                       │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Matches Played                      │ 500                                                                │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Challenger Wins                     │ 239                                                                │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Benchmark Wins                      │ 261                                                                │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Draws                               │ 0                                                                  │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Challenger Win Rate                 │ 47.8%                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Avg Turns per Match                 │ 24.7                                                               │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Avg Decision Latency                │ 3255.68 ms                                                         │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Timeout Violations                  │ 84                                                                 │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Forfeits                            │ 65                                                                 │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Illegal Actions / Agent Errors      │ 0 / 0                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Fast-sim fallbacks, challenger      │ 0                                                                  │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Fast-sim fallbacks, benchmark       │ no_known_opponent 17, too_slow 100                                 │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ LLM fallback battles                │ n/a                                                                │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Agent exceptions (battles)          │ 0 (0)                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Unplayed battles (no decision made) │ 59                                                                 │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Clean Win Rate                      │ 54.2% (239/441 battles, no fallback, exception or unplayed battle) │
+╘═════════════════════════════════════╧════════════════════════════════════════════════════════════════════╛
+=======================================================
+Tera: 438/500 battles, median turn 2, turns 1-2: 250 (50.0%)
+Tera turns: 1:182, 2:68, 3:59, 4:37, 5:24, 6:22, 7:8, 8:13, 9:7, 10:3, 11:5, 12:1, 13:1, 14:2, 15:1, 17:2, 18:1, 22:1, 23:1
+Switching: 2038 voluntary switches (4.08 per battle); stayed in and KO'd before moving: 780 (1.56 per battle, 6.31 per 100 turns, 12362 turns)
+Failed repeats: 70 (0.14 per battle, 9288 moves): first-turn moves 2, Protect 53, Curse with nothing to raise 15
+
+Per-battle results written to results/search-budget/samples4x.jsonl

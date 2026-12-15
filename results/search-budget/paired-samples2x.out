@@ -1,0 +1,4 @@
+500 paired battles
+A results/search-budget/samples2x.jsonl: 253/500 (50.6%, 95% 46.2% to 55.0%)
+B results/search-budget/base.jsonl: 259/500 (51.8%, 95% 47.4% to 56.1%)
+A minus B: -1.2 points, 95% -6.8 to +4.4; A won and B lost 99, the reverse 105, McNemar p = 0.726
