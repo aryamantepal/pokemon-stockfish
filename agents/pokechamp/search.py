@@ -138,6 +138,9 @@ class Roles:
     # its unfinished sims; finished ones still count as wins or losses. One LLM leaf call per pair, not N.
     one_leaf_per_pair: bool = False
     budget: Optional[Budget] = None  # when set, ``_pruned_values`` stops deepening once it expires
+    # Called with a second-turn node's pair totals (sums over its sims, edited in place), its scored leaves as
+    # ``(ours, theirs, position, value)`` and its sim count, before the values are read off. None: no change.
+    refine: Optional[Callable[[List[List[float]], List[Tuple[int, int, Position, float]], int], None]] = None
 
     def evaluate_all(self, positions: List[Position]) -> List[float]:
         if self.evaluate_many is not None:
@@ -430,6 +433,9 @@ def _node_values(engine: Engine, node: _Node, depth: int, roles: Roles, reduce: 
         scored = leaf_values if report is not None else roles.evaluate_all([position for _, _, position in leaves])
         for (i, j, _), value in zip(leaves, scored):
             totals[i][j] += value
+        if roles.refine is not None and interruptible:
+            roles.refine(totals, [(i, j, position, value) for (i, j, position), value in zip(leaves, scored)],
+                         max(1, samples))
     n = max(1, samples)
     values = [(ours, reduce([v / n for v in vs])) for ours, vs in zip(candidates, totals)]
     if keep is not None:
