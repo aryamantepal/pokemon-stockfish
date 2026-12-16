@@ -1,0 +1,12 @@
+arceus: 260/500 (52.0%, 47.6 to 56.3); fallback-free 252/483 (52.2%, 47.7 to 56.6)
+  outcomes {'win': 260, 'loss': 240}, timeouts 0, random moves 0, exceptions 0, unplayed 0
+  decision mean 326 ms, max 3105 ms; battles with a decision over 500 ms: 342
+  challenger fallbacks: 0 in 0 battles {}
+  benchmark fallbacks: 32 in 17 battles {'no_known_opponent': 9, 'too_slow': 23}
+arceuscpu: 253/500 (50.6%, 46.2 to 55.0); fallback-free 248/483 (51.3%, 46.9 to 55.8)
+  outcomes {'win': 253, 'loss': 247}, timeouts 0, random moves 0, exceptions 0, unplayed 0
+  decision mean 290 ms, max 479 ms; battles with a decision over 500 ms: 0
+  challenger fallbacks: 0 in 0 battles {}
+  benchmark fallbacks: 24 in 17 battles {'no_known_opponent': 13, 'too_slow': 11}
+arceus minus arceuscpu: n=500, +1.4 points (-4.0 to +6.8), discordant 100/93, McNemar p=0.666
+  fallback-free in both: n=469, +0.6 points (-5.0 to +6.3), discordant 92/89, McNemar p=0.882
