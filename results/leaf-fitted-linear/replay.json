@@ -1,0 +1,10 @@
+{
+  "decisions": 300,
+  "changed_B_vs_A": 88,
+  "changed_A2_vs_A": 92,
+  "changed_B_vs_A2": 102,
+  "played_vs_A": 82,
+  "rate_B_vs_A": 0.29333333333333333,
+  "rate_A2_vs_A": 0.30666666666666664,
+  "rate_B_vs_A2": 0.34
+}

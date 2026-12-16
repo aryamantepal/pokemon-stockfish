@@ -1,0 +1,126 @@
+{
+ "paired_battles": 500,
+ "only_in_one_run": [],
+ "arceus_fitted": {
+  "outcomes": {
+   "loss": 253,
+   "win": 247
+  },
+  "score": 247.0,
+  "n": 500,
+  "rate": 0.494,
+  "wilson95": [
+   0.45039013091903213,
+   0.5377013611665066
+  ],
+  "fallbacks": {
+   "challenger": {
+    "decisions": 0,
+    "battles": 0,
+    "reasons": {}
+   },
+   "benchmark": {
+    "decisions": 208,
+    "battles": 73,
+    "reasons": {
+     "too_slow": 190,
+     "no_known_opponent": 18
+    }
+   }
+  },
+  "challenger_timeouts": 0,
+  "challenger_random_moves": 0,
+  "agent_exceptions": 0,
+  "unplayed": 0,
+  "latency_mean_ms": 636.67844,
+  "latency_max_ms": 5337.51,
+  "mean_turns": 27.298,
+  "clean_battles": 427
+ },
+ "arceus": {
+  "outcomes": {
+   "win": 253,
+   "loss": 247
+  },
+  "score": 253.0,
+  "n": 500,
+  "rate": 0.506,
+  "wilson95": [
+   0.4622986388334935,
+   0.5496098690809679
+  ],
+  "fallbacks": {
+   "challenger": {
+    "decisions": 0,
+    "battles": 0,
+    "reasons": {}
+   },
+   "benchmark": {
+    "decisions": 341,
+    "battles": 121,
+    "reasons": {
+     "no_known_opponent": 22,
+     "too_slow": 319
+    }
+   }
+  },
+  "challenger_timeouts": 0,
+  "challenger_random_moves": 0,
+  "agent_exceptions": 0,
+  "unplayed": 0,
+  "latency_mean_ms": 749.9488,
+  "latency_max_ms": 4367.44,
+  "mean_turns": 28.342,
+  "clean_battles": 379
+ },
+ "paired": {
+  "a_minus_b": -0.012,
+  "ci95": [
+   -0.06521532762352096,
+   0.04121532762352097
+  ],
+  "a_only": 89,
+  "b_only": 95,
+  "mcnemar_p": 0.7125307737127085
+ },
+ "paired_clean": {
+  "n": 322,
+  "score_a": 159.0,
+  "score_b": 161.0,
+  "a_minus_b": -0.006211180124223602,
+  "ci95": [
+   -0.07186702256223461,
+   0.05944466231378741
+  ],
+  "a_only": 57,
+  "b_only": 59,
+  "mcnemar_p": 0.9260777633148565
+ },
+ "paired_no_fallback": {
+  "n": 322,
+  "score_a": 159.0,
+  "score_b": 161.0,
+  "a_minus_b": -0.006211180124223602,
+  "ci95": [
+   -0.07186702256223461,
+   0.05944466231378741
+  ],
+  "a_only": 57,
+  "b_only": 59,
+  "mcnemar_p": 0.9260777633148565
+ },
+ "loadavg": {
+  "samples": 91,
+  "every_s": 60,
+  "one_min": {
+   "mean": 41.82945054945055,
+   "max": 91.65,
+   "min": 6.76
+  },
+  "five_min": {
+   "mean": 43.66120879120879,
+   "max": 70.16
+  },
+  "cpus": 10
+ }
+}

@@ -1,0 +1,4 @@
+500 paired battles
+A results/leaf-fitted-linear/treatment.jsonl: 247/500 (49.4%, 95% 45.0% to 53.8%)
+B results/leaf-fitted-linear/control.jsonl: 253/500 (50.6%, 95% 46.2% to 55.0%)
+A minus B: -1.2 points, 95% -6.5 to +4.1; A won and B lost 89, the reverse 95, McNemar p = 0.713

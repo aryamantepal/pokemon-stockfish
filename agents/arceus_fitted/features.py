@@ -13,7 +13,7 @@ used when a leaf is scored.
 
 from __future__ import annotations
 
-from typing import Dict, List
+from typing import Dict, List, Tuple
 
 from agents.v1_search.agent import EVAL_WEIGHTS, SearchBot
 from pkmn_engine.damage_calc import effective_speed
@@ -32,7 +32,7 @@ HAND_WEIGHTS: Dict[str, float] = {
 }
 
 
-def _team(bot: SearchBot, team: List[PokemonState]):
+def _team(bot: SearchBot, team: List[PokemonState]) -> Tuple[int, float, float]:
     alive = [p for p in team if not p.is_fainted]
     hp = sum(p.hp_fraction for p in alive)
     status = -sum(1.0 + p.hp_fraction - bot._mon_value(p) for p in alive)  # minus the status penalties
@@ -43,7 +43,7 @@ def leaf_features(bot: SearchBot, my_state: BattleState, opp_state: BattleState)
     """The ``COLUMNS`` of one position, from our side: ours minus the opponent's, as ``SearchBot.evaluation_components`` has them."""
     me, opp = my_state.active_pokemon, opp_state.active_pokemon
     mine, theirs = _team(bot, my_state.team), _team(bot, opp_state.team)
-    live = bool(me and opp and not me.is_fainted and not opp.is_fainted)
+    both = me is not None and opp is not None and not me.is_fainted and not opp.is_fainted
     field, team_size = my_state.field, len(my_state.team)
     mono = bot.monotone_eval
     return [
@@ -55,7 +55,7 @@ def leaf_features(bot: SearchBot, my_state: BattleState, opp_state: BattleState)
         bot._sweep_value(me, opp_state.team) - bot._sweep_value(opp, my_state.team),
         bot._hazards_against(field.opponent_side_conditions, opp_state.team, opp, team_size)
         - bot._hazards_against(field.side_conditions, my_state.team, me, team_size),
-        bot._matchup(me, opp) if live else 0.0,
-        (1.0 if effective_speed(me) > effective_speed(opp) else -1.0) if live else 0.0,
+        bot._matchup(me, opp) if me is not None and opp is not None and both else 0.0,
+        (1.0 if effective_speed(me) > effective_speed(opp) else -1.0) if me is not None and opp is not None and both else 0.0,
         float(len(opp_state.team)),
     ]

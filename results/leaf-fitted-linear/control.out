@@ -1,0 +1,392 @@
+🚀 Initializing arena: Challenger 'v2-pokechamp' vs Benchmark 'v1-search'
+🎮 Format: gen9randombattle | Engine: local | Matches: 500
+Workers: 2
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 5.91 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 5.91 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 7.20 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.08 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.08 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 9.08 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 9.08 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 77 pairs at 6.50 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 7.67 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 7.67 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 77 pairs at 6.50 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 77 pairs at 6.50 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 7.67 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 77 pairs at 6.50 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 8.12 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.78 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 8.12 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.78 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 8.12 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 8.12 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 22.65 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 6.17 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 56 pairs at 6.17 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 22.65 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 35 pairs at 22.65 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 22.65 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 56 pairs at 6.17 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 64 pairs at 6.17 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 5.60 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 17.53 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 17.53 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 17.53 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 17.53 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.57 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 10.07 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 4.76 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 25 pairs at 13.33 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 9.87 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 9.87 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 9.87 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 35 pairs at 9.87 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.06 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.06 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.06 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 6.06 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 10.61 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 10.61 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 10.61 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 10.61 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 18.48 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 17.49 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 17.49 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 17.49 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 17.49 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 5.92 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 5.92 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 9.20 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 9.20 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 9.20 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 15.73 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 15.73 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 15.73 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 15.73 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 6.30 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 6.30 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.94 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.94 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 7.94 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 7.94 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 12.82 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 12.82 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 12.82 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 12.82 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 11.13 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 11.13 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 11.13 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 11.13 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 7.36 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 4.22 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 4.22 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 4.22 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 4.22 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 30 pairs at 19.62 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 19.62 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 25 pairs at 19.62 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 25 pairs at 19.62 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 15.04 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 30 pairs at 15.04 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 30 pairs at 15.04 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 30 pairs at 15.04 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 11.56 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 26.42 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 26.42 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 26.42 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 26.42 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.38 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 7.38 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 7.38 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 7.38 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 5.85 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 5.85 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 5.85 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 5.85 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 13.80 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 13.80 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 13.80 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 13.80 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 13.87 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 13.87 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 13.87 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 13.87 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 10.39 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 10.39 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 10.39 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 10.39 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 30 pairs at 16.21 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 30 pairs at 16.21 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 16.21 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 25 pairs at 16.21 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 30.15 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 30.15 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 30.15 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 30.15 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 4 pairs at 27.89 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 30 pairs at 27.89 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 27.89 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 27.89 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 6.82 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 6.82 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 35 pairs at 12.85 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 12.85 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 12.85 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 12.85 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 12.62 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 12.62 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 12.62 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 12.62 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.50 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 9.18 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 9.18 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 9.18 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 9.18 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 30 pairs at 15.05 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 30 pairs at 15.05 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 30 pairs at 15.05 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 15.05 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 4.25 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.26 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.26 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 6.26 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 6.26 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 5.49 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 7.31 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 7.31 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 7.31 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 6.33 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 6.33 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 6.33 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 6.33 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.39 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.39 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.39 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.39 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 4.34 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.42 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 16.39 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 16.39 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 16.39 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 25 pairs at 16.39 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 4 pairs at 31.13 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 31.13 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 31.13 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 31.13 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 35 pairs at 12.69 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 12.69 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 12.69 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 35 pairs at 12.69 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.53 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.53 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.53 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.53 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.06 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 5.88 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.94 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.94 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.94 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 6.94 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 13.59 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 13.59 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 84 pairs at 13.59 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 84 pairs at 13.59 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 15.78 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 15.78 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 15.78 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 15.78 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.14 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.14 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.14 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 4.27 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 6.94 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 17.61 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 17.61 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 17.61 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 17.61 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.69 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.69 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.69 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 6.69 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 15.16 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 15.16 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 15.16 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 15.16 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.26 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.26 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.26 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.26 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 5.96 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 8.82 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 35 pairs at 8.82 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 8.82 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 8.82 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 18.34 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 18.34 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 18.34 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 18.34 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 11.68 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 6.50 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 6.50 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 6.50 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 6.50 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 7.01 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 7.01 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 7.01 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 7.01 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 13.59 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 13.59 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 13.59 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 13.59 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 56 pairs at 6.10 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 56 pairs at 6.10 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 7.33 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 7.33 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 84 pairs at 4.14 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 4.72 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 4.72 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 4.72 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 4.72 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.93 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.93 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.93 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 6.93 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 6.51 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 6.51 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 24.62 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.76 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.76 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.76 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 7.76 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.65 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.65 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.65 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 6.65 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 4.73 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 4.73 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 4.73 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 4.73 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 4.59 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 5.76 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 5.76 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 15.91 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 15.91 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 15.91 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 15.91 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.60 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.60 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 7.60 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 7.60 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 28.57 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 28.57 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 28.57 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.36 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 28.57 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.36 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 6.36 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 6.36 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.43 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.43 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 7.43 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 7.43 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 9.42 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 9.42 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 9.42 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 9.42 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 84 pairs at 8.47 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 8.47 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 63 pairs at 5.06 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 4.05 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 3.98 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 12.30 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 12.30 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 12.30 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 12.30 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 5.78 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 5.78 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 5.85 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 5.85 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 4.99 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 5.41 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 5.41 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 5.41 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 5.41 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 55 pairs at 6.12 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 55 pairs at 6.12 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 66 pairs at 6.12 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 66 pairs at 6.12 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 64 pairs at 6.02 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 64 pairs at 6.02 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 64 pairs at 6.02 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 64 pairs at 6.02 ms each
+
+=======================================================
+🏆 POKÉMON STOCKFISH BENCHMARK SCORECARD
+=======================================================
+╒═════════════════════════════════════╤════════════════════════════════════════════════════════════════════╕
+│ Challenger                          │ Arceus                                                             │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Benchmark                           │ SearchBot-v1                                                       │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Matches Played                      │ 500                                                                │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Challenger Wins                     │ 253                                                                │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Benchmark Wins                      │ 247                                                                │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Draws                               │ 0                                                                  │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Challenger Win Rate                 │ 50.6%                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Avg Turns per Match                 │ 28.3                                                               │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Avg Decision Latency                │ 771.22 ms                                                          │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Timeout Violations                  │ 0                                                                  │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Forfeits                            │ 0                                                                  │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Illegal Actions / Agent Errors      │ 0 / 0                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Fast-sim fallbacks, challenger      │ 0                                                                  │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Fast-sim fallbacks, benchmark       │ no_known_opponent 22, too_slow 319                                 │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ LLM fallback battles                │ n/a                                                                │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Agent exceptions (battles)          │ 0 (0)                                                              │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Unplayed battles (no decision made) │ 0                                                                  │
+├─────────────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ Clean Win Rate                      │ 50.6% (253/500 battles, no fallback, exception or unplayed battle) │
+╘═════════════════════════════════════╧════════════════════════════════════════════════════════════════════╛
+=======================================================
+Tera: 498/500 battles, median turn 2, turns 1-2: 277 (55.4%)
+Tera turns: 1:188, 2:89, 3:59, 4:34, 5:36, 6:18, 7:23, 8:16, 9:7, 10:6, 11:4, 12:4, 13:4, 14:2, 15:1, 16:2, 17:1, 19:1, 22:1, 26:1, 27:1
+Switching: 2456 voluntary switches (4.91 per battle); stayed in and KO'd before moving: 965 (1.93 per battle, 6.81 per 100 turns, 14171 turns)
+Failed repeats: 59 (0.12 per battle, 10475 moves): first-turn moves 0, Protect 59, Curse with nothing to raise 0
+
+Per-battle results written to /Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/leaf-control/results/leaf-control-216600/control.jsonl

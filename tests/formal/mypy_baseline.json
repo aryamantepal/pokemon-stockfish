@@ -23,5 +23,7 @@
  "scripts/build_site_trainers.py": 2,
  "scripts/export_decisions.py": 10,
  "scripts/fit_evaluation.py": 8,
- "scripts/perf_golden.py": 15
+ "scripts/fit_leaf_weights.py": 11,
+ "scripts/perf_golden.py": 15,
+ "scripts/replay_leaf_weights.py": 6
 }

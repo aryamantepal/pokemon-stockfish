@@ -25,7 +25,7 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 from agents.arceus.agent import Arceus
-from agents.pokechamp.search import heuristic_roles, minimax
+from agents.pokechamp.search import Budget, Engine, heuristic_roles, minimax
 from agents.v1_search.agent import SearchBot
 from arena.decision_log import action_to_json, state_to_dict
 from agents.arceus_fitted.features import COLUMNS, TERMS, leaf_features
@@ -62,7 +62,7 @@ class ArceusFitted(Arceus):
             self._write_log(state, action)
         return action
 
-    def _search(self, state: BattleState, engine, budget) -> Action:
+    def _search(self, state: BattleState, engine: Engine, budget: Optional[Budget]) -> Action:
         roles = heuristic_roles(engine, self.sweep_value, self.monotone_eval)
         roles.budget = budget
         if self.weights is not None or self.leaf_log:
