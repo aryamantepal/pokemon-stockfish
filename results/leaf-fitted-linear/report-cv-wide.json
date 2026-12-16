@@ -1,0 +1,343 @@
+{
+  "leaves": {
+    "train": 225690,
+    "held_out": 70714
+  },
+  "decisions": {
+    "train": 3398,
+    "held_out": 1039
+  },
+  "battles": {
+    "train": 112,
+    "held_out": 38
+  },
+  "scale_logit_per_point": 0.07354373088752302,
+  "l2": 100000.0,
+  "cv_log_loss": {
+    "100.0": 0.7038811289345216,
+    "300.0": 0.6993752791080295,
+    "1000.0": 0.6953306527883804,
+    "3000.0": 0.6927728598391975,
+    "10000.0": 0.6902091145085039,
+    "100000.0": 0.6861338272456788
+  },
+  "weights_hand_units": {
+    "alive": 1.0042852216535296,
+    "hp": 0.9996270266429127,
+    "status": 0.9961320286297256,
+    "active_hp": 0.0022709665639057365,
+    "boosts": 1.0010563698580153,
+    "sweep": 1.004885300741261,
+    "hazards": 0.9948766091369333,
+    "matchup": 0.3195173297425983,
+    "faster": 0.0015943241790671602
+  },
+  "hand_weights": {
+    "alive": 1.0,
+    "hp": 1.0,
+    "status": 1.0,
+    "active_hp": 0.0,
+    "boosts": 1.0,
+    "sweep": 1.0,
+    "hazards": 1.0,
+    "matchup": 0.3,
+    "faster": 0.0
+  },
+  "fitted_logit_weights": {
+    "alive": 0.07385888207560358,
+    "hp": 0.07351630103532117,
+    "status": 0.07325926584198691,
+    "active_hp": 0.00016701535383044632,
+    "boosts": 0.07362142026807858,
+    "sweep": 0.07390301413054294,
+    "hazards": 0.07316693760865804,
+    "matchup": 0.0234984965124896,
+    "faster": 0.00011725254837278629,
+    "revealed": -0.004794493116241228
+  },
+  "hand_shift_logit_weights": {
+    "alive": 0.07354373088752302,
+    "hp": 0.07354373088752302,
+    "status": 0.07354373088752302,
+    "active_hp": 0.0,
+    "boosts": 0.07354373088752302,
+    "sweep": 0.07354373088752302,
+    "hazards": 0.07354373088752302,
+    "matchup": 0.022063119266256905,
+    "faster": 0.0,
+    "revealed": -0.03132959364900588
+  },
+  "models": {
+    "constant": {
+      "log_loss": 0.6931471805599793,
+      "accuracy": 0.5,
+      "log_loss_ci": [
+        0.6931471805599754,
+        0.6931471805599828
+      ],
+      "accuracy_ci": [
+        0.5,
+        0.5
+      ],
+      "log_loss_minus_hand": {
+        "value": 0.006941501996198807,
+        "ci": [
+          -0.04138060976584805,
+          0.05466881792400021
+        ]
+      },
+      "accuracy_minus_hand": {
+        "value": -0.10190231935772032,
+        "ci": [
+          -0.2211934113543898,
+          0.01663641356954982
+        ]
+      }
+    },
+    "hand": {
+      "log_loss": 0.6862056785637805,
+      "accuracy": 0.6019023193577203,
+      "log_loss_ci": [
+        0.6384783626359792,
+        0.734527790325829
+      ],
+      "accuracy_ci": [
+        0.4833635864304501,
+        0.7211934113543897
+      ]
+    },
+    "hand+shift": {
+      "log_loss": 0.6943249229073984,
+      "accuracy": 0.5563117937853189,
+      "log_loss_ci": [
+        0.663950775244764,
+        0.7250316412738254
+      ],
+      "accuracy_ci": [
+        0.48050925908546344,
+        0.6312048618922871
+      ],
+      "log_loss_minus_hand": {
+        "value": 0.008119244343617993,
+        "ci": [
+          -0.012252261548975605,
+          0.02788979464435161
+        ]
+      },
+      "accuracy_minus_hand": {
+        "value": -0.0455905255724014,
+        "ci": [
+          -0.11411401527395013,
+          0.024170130581909866
+        ]
+      }
+    },
+    "fitted": {
+      "log_loss": 0.6871363501095193,
+      "accuracy": 0.6029900726209201,
+      "log_loss_ci": [
+        0.6420991979419196,
+        0.7328105745542419
+      ],
+      "accuracy_ci": [
+        0.4938441629191677,
+        0.7152655180094066
+      ],
+      "log_loss_minus_hand": {
+        "value": 0.0009306715457388925,
+        "ci": [
+          -0.0021004074302089226,
+          0.003856445296953756
+        ]
+      },
+      "accuracy_minus_hand": {
+        "value": 0.0010877532631997644,
+        "ci": [
+          -0.011403697079571383,
+          0.014142721498985782
+        ]
+      }
+    },
+    "fitted-bot": {
+      "log_loss": 0.6858003986380263,
+      "accuracy": 0.6044546157730725,
+      "log_loss_ci": [
+        0.6409566810219182,
+        0.7314247653699462
+      ],
+      "accuracy_ci": [
+        0.49410046863656926,
+        0.7189653281099329
+      ],
+      "log_loss_minus_hand": {
+        "value": -0.00040527992575412064,
+        "ci": [
+          -0.0035899696347327704,
+          0.0026306735774222615
+        ]
+      },
+      "accuracy_minus_hand": {
+        "value": 0.002552296415352151,
+        "ci": [
+          -0.007536978813405137,
+          0.0128856115854994
+        ]
+      }
+    }
+  },
+  "held_out_battles": [
+    "battle-gen9randombattle-101",
+    "battle-gen9randombattle-104",
+    "battle-gen9randombattle-111",
+    "battle-gen9randombattle-116",
+    "battle-gen9randombattle-117",
+    "battle-gen9randombattle-118",
+    "battle-gen9randombattle-119",
+    "battle-gen9randombattle-12",
+    "battle-gen9randombattle-123",
+    "battle-gen9randombattle-125",
+    "battle-gen9randombattle-128",
+    "battle-gen9randombattle-140",
+    "battle-gen9randombattle-141",
+    "battle-gen9randombattle-144",
+    "battle-gen9randombattle-147",
+    "battle-gen9randombattle-148",
+    "battle-gen9randombattle-17",
+    "battle-gen9randombattle-25",
+    "battle-gen9randombattle-39",
+    "battle-gen9randombattle-42",
+    "battle-gen9randombattle-44",
+    "battle-gen9randombattle-5",
+    "battle-gen9randombattle-50",
+    "battle-gen9randombattle-53",
+    "battle-gen9randombattle-56",
+    "battle-gen9randombattle-61",
+    "battle-gen9randombattle-64",
+    "battle-gen9randombattle-66",
+    "battle-gen9randombattle-67",
+    "battle-gen9randombattle-71",
+    "battle-gen9randombattle-75",
+    "battle-gen9randombattle-78",
+    "battle-gen9randombattle-79",
+    "battle-gen9randombattle-82",
+    "battle-gen9randombattle-86",
+    "battle-gen9randombattle-90",
+    "battle-gen9randombattle-94",
+    "battle-gen9randombattle-99"
+  ],
+  "train_battles": [
+    "battle-gen9randombattle-1",
+    "battle-gen9randombattle-10",
+    "battle-gen9randombattle-100",
+    "battle-gen9randombattle-102",
+    "battle-gen9randombattle-103",
+    "battle-gen9randombattle-105",
+    "battle-gen9randombattle-106",
+    "battle-gen9randombattle-107",
+    "battle-gen9randombattle-108",
+    "battle-gen9randombattle-109",
+    "battle-gen9randombattle-11",
+    "battle-gen9randombattle-110",
+    "battle-gen9randombattle-112",
+    "battle-gen9randombattle-113",
+    "battle-gen9randombattle-114",
+    "battle-gen9randombattle-115",
+    "battle-gen9randombattle-120",
+    "battle-gen9randombattle-121",
+    "battle-gen9randombattle-122",
+    "battle-gen9randombattle-124",
+    "battle-gen9randombattle-126",
+    "battle-gen9randombattle-127",
+    "battle-gen9randombattle-129",
+    "battle-gen9randombattle-13",
+    "battle-gen9randombattle-130",
+    "battle-gen9randombattle-131",
+    "battle-gen9randombattle-132",
+    "battle-gen9randombattle-133",
+    "battle-gen9randombattle-134",
+    "battle-gen9randombattle-135",
+    "battle-gen9randombattle-136",
+    "battle-gen9randombattle-137",
+    "battle-gen9randombattle-138",
+    "battle-gen9randombattle-139",
+    "battle-gen9randombattle-14",
+    "battle-gen9randombattle-142",
+    "battle-gen9randombattle-143",
+    "battle-gen9randombattle-145",
+    "battle-gen9randombattle-146",
+    "battle-gen9randombattle-149",
+    "battle-gen9randombattle-15",
+    "battle-gen9randombattle-151",
+    "battle-gen9randombattle-16",
+    "battle-gen9randombattle-18",
+    "battle-gen9randombattle-19",
+    "battle-gen9randombattle-2",
+    "battle-gen9randombattle-20",
+    "battle-gen9randombattle-21",
+    "battle-gen9randombattle-22",
+    "battle-gen9randombattle-23",
+    "battle-gen9randombattle-24",
+    "battle-gen9randombattle-26",
+    "battle-gen9randombattle-27",
+    "battle-gen9randombattle-28",
+    "battle-gen9randombattle-29",
+    "battle-gen9randombattle-3",
+    "battle-gen9randombattle-30",
+    "battle-gen9randombattle-31",
+    "battle-gen9randombattle-32",
+    "battle-gen9randombattle-33",
+    "battle-gen9randombattle-34",
+    "battle-gen9randombattle-35",
+    "battle-gen9randombattle-36",
+    "battle-gen9randombattle-37",
+    "battle-gen9randombattle-38",
+    "battle-gen9randombattle-4",
+    "battle-gen9randombattle-40",
+    "battle-gen9randombattle-41",
+    "battle-gen9randombattle-43",
+    "battle-gen9randombattle-45",
+    "battle-gen9randombattle-46",
+    "battle-gen9randombattle-47",
+    "battle-gen9randombattle-48",
+    "battle-gen9randombattle-49",
+    "battle-gen9randombattle-51",
+    "battle-gen9randombattle-52",
+    "battle-gen9randombattle-54",
+    "battle-gen9randombattle-55",
+    "battle-gen9randombattle-57",
+    "battle-gen9randombattle-58",
+    "battle-gen9randombattle-59",
+    "battle-gen9randombattle-6",
+    "battle-gen9randombattle-60",
+    "battle-gen9randombattle-62",
+    "battle-gen9randombattle-63",
+    "battle-gen9randombattle-65",
+    "battle-gen9randombattle-68",
+    "battle-gen9randombattle-69",
+    "battle-gen9randombattle-7",
+    "battle-gen9randombattle-70",
+    "battle-gen9randombattle-72",
+    "battle-gen9randombattle-73",
+    "battle-gen9randombattle-74",
+    "battle-gen9randombattle-76",
+    "battle-gen9randombattle-77",
+    "battle-gen9randombattle-8",
+    "battle-gen9randombattle-80",
+    "battle-gen9randombattle-81",
+    "battle-gen9randombattle-83",
+    "battle-gen9randombattle-84",
+    "battle-gen9randombattle-85",
+    "battle-gen9randombattle-87",
+    "battle-gen9randombattle-88",
+    "battle-gen9randombattle-89",
+    "battle-gen9randombattle-9",
+    "battle-gen9randombattle-91",
+    "battle-gen9randombattle-92",
+    "battle-gen9randombattle-93",
+    "battle-gen9randombattle-95",
+    "battle-gen9randombattle-96",
+    "battle-gen9randombattle-97",
+    "battle-gen9randombattle-98"
+  ],
+  "mean_revealed_train": 4.110491367861886
+}
