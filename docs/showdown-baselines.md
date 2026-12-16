@@ -168,7 +168,7 @@ What is in `main`: when every move scores exactly the same, none of them does an
 
 ### PokeChamp (LLM minimax) against SearchBot and HeuristicBot, gen9randombattle
 
-> The experimental agents measured in this file and the ones after it (`pokechamp_mcts`, `pokechamp_deep`, `pokechamp_expectimax`, `pokechamp_ablation`, `pokechamp_tiebreak`, `pokellmon`) were deleted from the tree. The numbers stay as history. [`results/dead-code-2026-11-30/README.md`](../results/dead-code-2026-11-30/README.md) gives the commit to check out to rerun any of them.
+> The experimental agents measured in this file and the ones after it (`pokechamp_mcts`, `pokechamp_deep`, `pokechamp_expectimax`, `pokechamp_ablation`, `pokechamp_tiebreak`) were deleted from the tree. `pokellmon` was deleted and has since been restored. The numbers stay as history. [`results/dead-code-2026-11-30/README.md`](../results/dead-code-2026-11-30/README.md) gives the commit to check out to rerun any of them.
 
 PokeChamp (`agents/pokechamp`) reproduces the paper's depth-1 minimax: the LLM proposes our actions, predicts the opponent's, and scores the leaves. PokeChampMCTS (`agents/pokechamp_mcts`) spends the same LLM roles on a Monte Carlo tree search. All runs used real Showdown battles with a 60 s decision clock (`--timeout 60`). Per-battle results are in `results/mcts-2026-11-17/`, `results/pokechamp-2026-11-18/`, `results/pokechamp-fixed-2026-11-18/` and `results/pokechamp-models-2026-11-19/`. Intervals are 95% Wilson intervals.
 
