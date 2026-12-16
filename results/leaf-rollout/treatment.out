@@ -1,0 +1,300 @@
+🚀 Initializing arena: Challenger 'agents/arceus_rollout/agent.py' vs Benchmark 'v1-search'
+🎮 Format: gen9randombattle | Engine: local | Matches: 500
+Workers: 2
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 44 pairs at 16.40 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 8.52 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 8.52 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.04 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 8.15 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 70 pairs at 8.15 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 70 pairs at 8.15 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 6.06 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 7.32 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 7.32 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 7.32 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 16.12 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 16.12 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 16.12 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 16.12 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 10.79 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 8.38 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 8.38 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 5.47 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 5.47 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 5.47 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 60 pairs at 5.47 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 8.78 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 8.78 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 8.78 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 8.78 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 7.23 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 7.23 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 7.23 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 7.20 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.37 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 6.80 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 6.80 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 64 pairs at 6.80 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.59 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.59 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 6.59 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 6.59 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 10.79 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 10.79 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 10.79 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 10.79 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 30 pairs at 10.59 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 49 pairs at 6.20 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 49 pairs at 6.20 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 49 pairs at 6.20 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 29.81 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 29.81 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 29.81 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 29.81 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.40 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.40 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 6.40 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 6.40 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 6.78 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 5.68 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.41 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 7.41 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 7.41 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 7.41 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 3.83 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.50 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 64 pairs at 4.71 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 30 pairs at 14.09 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 14.09 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 14.09 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 14.09 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 35 pairs at 10.56 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 10.56 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 30 pairs at 10.56 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 30 pairs at 10.56 ms each
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process exited
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: JSONDecodeError('Unterminated string starting at: line 1 column 28016 (char 28015)')
+ERROR arena.local: battle 122 failed in the runner and was dropped
+Traceback (most recent call last):
+  File "/Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-abcdb9a7db2801764/arena/local.py", line 79, in _send
+    self.proc.stdin.write(json.dumps(request) + "\n")
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-abcdb9a7db2801764/arena/local.py", line 388, in _play_index
+    return play_battle(
+        w["host"], w["challenger"], w["benchmark"], index=index, battle_format=c["battle_format"], seed=c["seed"],
+    ...<2 lines>...
+        decision_log=w["log"],
+    )
+  File "/Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-abcdb9a7db2801764/arena/local.py", line 318, in play_battle
+    reply = host.forfeit(forfeiter.role) if forfeiter else host.choose(choices)
+                                                           ~~~~~~~~~~~^^^^^^^^^
+  File "/Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-abcdb9a7db2801764/arena/local.py", line 99, in choose
+    return self._send({"op": "choose", "choices": choices})
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-abcdb9a7db2801764/arena/local.py", line 83, in _send
+    raise HostError(f"the battle host failed: {e!r}") from e
+arena.local.HostError: the battle host failed: BrokenPipeError(32, 'Broken pipe')
+ERROR arena.local: battle 121 failed in the runner and was dropped
+Traceback (most recent call last):
+  File "/Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-abcdb9a7db2801764/arena/local.py", line 79, in _send
+    self.proc.stdin.write(json.dumps(request) + "\n")
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-abcdb9a7db2801764/arena/local.py", line 388, in _play_index
+    return play_battle(
+        w["host"], w["challenger"], w["benchmark"], index=index, battle_format=c["battle_format"], seed=c["seed"],
+    ...<2 lines>...
+        decision_log=w["log"],
+    )
+  File "/Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-abcdb9a7db2801764/arena/local.py", line 318, in play_battle
+    reply = host.forfeit(forfeiter.role) if forfeiter else host.choose(choices)
+                                                           ~~~~~~~~~~~^^^^^^^^^
+  File "/Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-abcdb9a7db2801764/arena/local.py", line 99, in choose
+    return self._send({"op": "choose", "choices": choices})
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-abcdb9a7db2801764/arena/local.py", line 83, in _send
+    raise HostError(f"the battle host failed: {e!r}") from e
+arena.local.HostError: the battle host failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
+WARNING pkmn_engine.agent: ArceusRollout: lookahead engine failed, using the fast sim: the Showdown sim process failed: BrokenPipeError(32, 'Broken pipe')
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine is dead, using the fast sim: the lookahead process is not running
