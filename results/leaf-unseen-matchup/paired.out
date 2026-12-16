@@ -1,0 +1,4 @@
+500 paired battles
+A results/leaf-unseen-matchup/treatment.jsonl: 265/500 (53.0%, 95% 48.6% to 57.3%)
+B results/leaf-unseen-matchup/control.jsonl: 253/500 (50.6%, 95% 46.2% to 55.0%)
+A minus B: +2.4 points, 95% -2.9 to +7.7; A won and B lost 99, the reverse 87, McNemar p = 0.42

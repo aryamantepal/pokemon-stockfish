@@ -1,0 +1,140 @@
+{
+ "paired_battles": 500,
+ "only_in_one_run": [],
+ "treatment": {
+  "outcomes": {
+   "win": 265,
+   "loss": 235
+  },
+  "score": 265.0,
+  "n": 500,
+  "rate": 0.53,
+  "wilson95": [
+   0.4861905914242533,
+   0.5733519481480536
+  ],
+  "fallbacks": {
+   "challenger": {
+    "decisions": 0,
+    "battles": 0,
+    "reasons": {}
+   },
+   "benchmark": {
+    "decisions": 281,
+    "battles": 90,
+    "reasons": {
+     "too_slow": 264,
+     "no_known_opponent": 17
+    }
+   }
+  },
+  "challenger_timeouts": 0,
+  "challenger_random_moves": 0,
+  "agent_exceptions": 0,
+  "unplayed": 0,
+  "latency_mean_ms": 778.29922,
+  "latency_max_ms": 3844.09,
+  "mean_turns": 28.406,
+  "clean_battles": 410
+ },
+ "control": {
+  "outcomes": {
+   "win": 253,
+   "loss": 247
+  },
+  "score": 253.0,
+  "n": 500,
+  "rate": 0.506,
+  "wilson95": [
+   0.4622986388334935,
+   0.5496098690809679
+  ],
+  "fallbacks": {
+   "challenger": {
+    "decisions": 0,
+    "battles": 0,
+    "reasons": {}
+   },
+   "benchmark": {
+    "decisions": 341,
+    "battles": 121,
+    "reasons": {
+     "no_known_opponent": 22,
+     "too_slow": 319
+    }
+   }
+  },
+  "challenger_timeouts": 0,
+  "challenger_random_moves": 0,
+  "agent_exceptions": 0,
+  "unplayed": 0,
+  "latency_mean_ms": 749.9488,
+  "latency_max_ms": 4367.44,
+  "mean_turns": 28.342,
+  "clean_battles": 379
+ },
+ "paired": {
+  "treatment_minus_control": 0.024,
+  "ci95": [
+   -0.029472784473915097,
+   0.07747278447391509
+  ],
+  "treatment_only": 99,
+  "control_only": 87,
+  "mcnemar_p": 0.4199949098683646
+ },
+ "paired_clean": {
+  "n": 314,
+  "score_treatment": 173.0,
+  "score_control": 151.0,
+  "treatment_minus_control": 0.07006369426751592,
+  "ci95": [
+   0.0014469667736691366,
+   0.1386804217613627
+  ],
+  "treatment_only": 72,
+  "control_only": 50,
+  "mcnemar_p": 0.05682268892317514
+ },
+ "paired_no_fallback": {
+  "n": 314,
+  "score_treatment": 173.0,
+  "score_control": 151.0,
+  "treatment_minus_control": 0.07006369426751592,
+  "ci95": [
+   0.0014469667736691366,
+   0.1386804217613627
+  ],
+  "treatment_only": 72,
+  "control_only": 50,
+  "mcnemar_p": 0.05682268892317514
+ },
+ "loadavg_treatment": {
+  "samples": 112,
+  "every_s": 60,
+  "one_min": {
+   "mean": 48.93901785714286,
+   "min": 16.29,
+   "max": 95.68
+  },
+  "five_min": {
+   "mean": 49.22491071428571,
+   "max": 75.09
+  },
+  "cpus": 10
+ },
+ "loadavg_control": {
+  "samples": 112,
+  "every_s": 60,
+  "one_min": {
+   "mean": 49.94982142857143,
+   "min": 3.87,
+   "max": 96.21
+  },
+  "five_min": {
+   "mean": 48.48142857142857,
+   "max": 75.26
+  },
+  "cpus": 10
+ }
+}

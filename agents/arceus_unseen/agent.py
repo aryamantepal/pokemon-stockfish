@@ -23,12 +23,13 @@ import math
 import random
 import zlib
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 import numpy as np
 
 from agents.arceus.agent import Arceus
-from agents.pokechamp.search import heuristic_roles, minimax
+from agents.pokechamp.search import Budget, Engine, heuristic_roles, minimax
+from pkmn_engine.action import Action
 from pkmn_engine.damage_calc import calculate_damage
 from pkmn_engine.state import BattleState, MoveInfo, PokemonState, estimate_stat
 
@@ -66,9 +67,9 @@ def candidate_pool() -> List[Tuple[str, str, PokemonState]]:
     return _pool
 
 
-def _strongest(attacks: List[list], types: Tuple[str, ...]) -> List[MoveInfo]:
-    def power(a: list) -> float:
-        return a[1] * a[2] * (1.5 if a[0] in types else 1.0)
+def _strongest(attacks: List[List[Any]], types: Tuple[str, ...]) -> List[MoveInfo]:
+    def power(a: List[Any]) -> float:
+        return float(a[1] * a[2] * (1.5 if a[0] in types else 1.0))
 
     best = sorted(attacks, key=power, reverse=True)[:CANDIDATE_ATTACKS]
     return [MoveInfo(id=f"{t}{bp}", name=f"{t}{bp}", type=t, base_power=bp, accuracy=acc, category=cat, priority=prio)
@@ -95,7 +96,7 @@ class UnseenMatchup:
         self.row: Dict[str, int] = {m.species: i for i, m in enumerate(state.team)}
         self.max_hp = np.array([max(1, m.max_hp) for m in state.team], dtype=float)
         self.ready = False
-        self.candidates: set = set()
+        self.candidates: Set[str] = set()
         if not self.unseen or not state.team:
             return
         rng = random.Random(zlib.crc32(state.battle_id.encode()) + state.turn_number)
@@ -156,7 +157,7 @@ class ArceusUnseen(Arceus):
     def __init__(self, name: str = "ArceusUnseen"):
         super().__init__(name=name)
 
-    def _search(self, state: BattleState, engine, budget):
+    def _search(self, state: BattleState, engine: Engine, budget: Optional[Budget]) -> Action:
         roles = heuristic_roles(engine, self.sweep_value, self.monotone_eval)
         roles.budget = budget
         if self.coefficient:

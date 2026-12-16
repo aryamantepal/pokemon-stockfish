@@ -12,6 +12,7 @@ is a covariate of its own, so the fit credits the matchup term only for what it 
 from __future__ import annotations
 
 import argparse
+from typing import Dict, List, Tuple
 import zlib
 from pathlib import Path
 
@@ -22,9 +23,10 @@ from agents.v1_search.agent import SearchBot
 from arena.decision_log import read_decisions, state_from_dict
 
 
-def features(paths, side: str, max_battles: int, stride: int):
+def features(paths: List[Path], side: str, max_battles: int, stride: int) -> np.ndarray:
     bot = SearchBot()
-    rows, seen = [], {}
+    rows: List[Tuple[float, ...]] = []
+    seen: Dict[Tuple[str, str], int] = {}
     for d in read_decisions(paths):
         if d["side"] != side or not d["own"] or d["outcome"] == "draw":
             continue

@@ -1,0 +1,8 @@
+26277 positions, 800 battles, win share 0.478, mean unseen 2.01
+eval only: weights [-0.5791  0.1655], held-out log loss 0.67231
+eval + unseen count: weights [ 0.1811  0.6244 -1.228 ], held-out log loss 0.55179
+eval + unseen count + matchup: weights [ 0.1039  0.6542 -1.1021 -0.2561], held-out log loss 0.55578
+all battles, eval + unseen count + matchup: [ 0.0487  0.6017 -1.2019  0.    ]; matchup coefficient in evaluation points = 0.000
+  even battles: matchup coefficient = -0.391
+  odd battles: matchup coefficient = 0.460
+  bootstrap over battles: 2.5% -0.310, median -0.007, 97.5% 0.283

@@ -1,0 +1,7 @@
+20124 positions with unseen > 0
+eval + unseen count: held-out loss 0.57204
+mean best: held-out loss 0.57598 (delta +0.00394); coef all +0.038, boot [-0.360, +0.303]
+min best: held-out loss 0.57279 (delta +0.00076); coef all -0.078, boot [-0.199, +0.028]
+mean downside: held-out loss 0.57521 (delta +0.00318); coef all +0.172, boot [-0.713, +1.283]
+share answered >=0.25: held-out loss 0.57482 (delta +0.00279); coef all +0.358, boot [-0.082, +0.868]
+worst quartile mean: held-out loss 0.57577 (delta +0.00374); coef all -0.028, boot [-0.228, +0.157]
