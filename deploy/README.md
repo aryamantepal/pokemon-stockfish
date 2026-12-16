@@ -3,7 +3,7 @@
 One small server runs everything people need to battle our bots in a browser:
 
 ```
-Browser ──► Cloudflare (https) ──► Caddy :80 ──┬─ /, /prompt.md, /trainers.json, /random-sets.json  front page, agent prompt, trainer picker data (deploy/site)
+Browser ──► Cloudflare (https) ──► Caddy :80 ──┬─ /, /prompt.md, /trainers.json, /random-sets.json, /mons/<pokemon>.png  front page, agent prompt, trainer picker data, header pictures (deploy/site)
                                                ├─ /results/*     battle results the bots write (leaderboard data)
                                                ├─ /replays/*     a replay page for each finished battle
                                                ├─ /showdown/*    websocket ──► Showdown server 127.0.0.1:8000 ◄── our bots (arena.serve)

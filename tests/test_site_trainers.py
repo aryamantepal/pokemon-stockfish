@@ -94,6 +94,19 @@ def test_caddy_serves_the_picker_data_from_the_site_directory():
         assert (ROOT / "deploy" / "site" / name).is_file()
 
 
+def test_caddy_serves_the_header_pictures():
+    """The header row is pictures only. Scyther replaces the Rampardos image; the bot stays Rampardos."""
+    caddyfile = (ROOT / "deploy" / "Caddyfile").read_text(encoding="utf-8")
+    matcher = next(line for line in caddyfile.splitlines() if line.strip().startswith("@site path"))
+    html = (ROOT / "deploy" / "site" / "index.html").read_text(encoding="utf-8")
+    for name in ("magikarp", "scyther", "alakazam", "mewtwo", "arceus"):
+        assert f"/mons/{name}.png" in matcher
+        assert (ROOT / "deploy" / "site" / "mons" / f"{name}.png").is_file()
+        assert f'src="mons/{name}.png"' in html
+    assert "mons/rampardos.png" not in html
+    assert "Rampardos" in html
+
+
 def test_page_fetches_the_picker_data():
     html = (ROOT / "deploy" / "site" / "index.html").read_text(encoding="utf-8")
     assert "fetch('/trainers.json')" in html and "fetch('/random-sets.json')" in html
