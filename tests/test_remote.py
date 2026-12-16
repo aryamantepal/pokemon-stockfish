@@ -231,7 +231,7 @@ def test_the_roster_is_what_the_server_and_the_page_list():
     html = (ROOT / "deploy" / "site" / "index.html").read_text()
     for agent in REMOTE_AGENTS:
         assert f"name: '{agent.name}'" in html
-        assert f"copies: {{ normal: ['{agent.name}'], long: ['{agent.name}Long'] }}" in html
+        assert f"copies: {{ normal: ['{agent.name}'], long: ['{agent.name}Long'], ou: [] }}" in html
         for text in (agent.league, agent.model, agent.credit, agent.credit_url, agent.paper_url):
             assert text.replace("'", "\\'") in html, text
         assert agent.secret_variable == secret_variable(agent.name) == "ARENA_SECRET_" + agent.name.upper()

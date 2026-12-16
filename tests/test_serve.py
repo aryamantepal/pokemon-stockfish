@@ -157,8 +157,9 @@ def test_describe_result():
 
 
 def test_fixed_team_format_needs_team():
+    # gen9ou has a pool in arena/teams/gen9ou/; a format with none needs --team
     with pytest.raises(SystemExit):
-        serve.main(["--format", "gen9ou"])
+        serve.main(["--format", "gen9uu"])
 
 
 def test_bad_server_address():
@@ -180,3 +181,28 @@ def test_unwritable_results_file():
 def test_missing_team_file():
     with pytest.raises(SystemExit):
         serve.main(["--format", "gen9ou", "--team", "does/not/exist.txt"])
+
+
+def test_result_record_names_the_team_only_when_given():
+    assert "team" not in serve.result_record(battle(True, False), "Bot")
+    assert serve.result_record(battle(True, False), "BotOU", battle_format="gen9ou", team="stall")["team"] == "stall"
+
+
+def test_gen9ou_serves_its_pool_by_default_and_a_directory_on_request(monkeypatch, tmp_path):
+    seen = {}
+
+    async def fake_serve(*args):
+        seen["args"] = args
+
+    monkeypatch.setattr(serve, "serve", fake_serve)
+    serve.main(["--agent", "random", "--username", "MagikarpOU"])
+    args = seen["args"]
+    assert args[2] == "gen9ou" and args[3] is None  # the format, and no single team
+    assert sorted(args[-1]) == ["balance", "offense", "stall"]
+
+    (tmp_path / "only.txt").write_text("Great Tusk @ Leftovers\n- Earthquake\n", encoding="utf-8")
+    serve.main(["--agent", "random", "--username", "MagikarpOU", "--team", str(tmp_path)])
+    assert list(seen["args"][-1]) == ["only"]
+
+    serve.main(["--agent", "random", "--username", "Magikarp"])  # Random Battle has no pool
+    assert seen["args"][-1] is None

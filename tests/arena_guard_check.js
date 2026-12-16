@@ -136,7 +136,7 @@ function testArenaEnvMatchesDefaults() {
 	assert.deepStrictEqual(parseList(env.ARENA_RESERVED_NAMES).sort(), [...DEFAULT_RESERVED].sort());
 	const bots = ['magikarp', 'rampardos', 'alakazam', 'mewtwo', 'arceus'];
 	assert.deepStrictEqual(parseList(env.ARENA_BOTS), bots);
-	assert.deepStrictEqual(parseList(env.ARENA_VARIANT_SUFFIXES), ['long']);
+	assert.deepStrictEqual(parseList(env.ARENA_VARIANT_SUFFIXES), ['long', 'ou']);
 	const guard = createGuard(env);
 	for (const bot of bots.map(b => b + 'long')) {
 		assert.strictEqual(guard.filterName(bot + '2', '198.51.100.8'), '', bot + '2');

@@ -1,6 +1,7 @@
 // Extra Arena formats. install.sh and scripts/setup_showdown.sh copy this to
 // .showdown/config/custom-formats.ts, which Showdown loads next to formats.ts.
-// Keep the format ids in step with arena/bots.py (VARIANTS).
+// Keep the format ids in step with arena/bots.py (VARIANTS). gen9ou, the format of the OU copies, is
+// Showdown's own and needs nothing here.
 
 // Trainer battles: the player brings any six and a hosted bot plays the trainer's team from
 // pkmn_engine/data/bosses/<lineup>.json. One format per lineup and level rule. The id is

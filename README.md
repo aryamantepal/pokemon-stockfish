@@ -24,8 +24,9 @@ Fetch and follow the instructions at https://arena.aryamantepal.com/prompt.md to
   Measured win rates are in [`docs/showdown-baselines.md`](docs/showdown-baselines.md). Arceus takes about a second a decision, so the hosted Arceus has a 10 s clock instead of 500 ms and runs as one copy.
 - **Several copies of each bot.** A Showdown name plays one battle at a time, so each bot except Arceus runs as `Name` and `Name2`. If one is busy, challenge the other. Games against either count together.
 - **Long-timer copies** (`MagikarpLong`, `RampardosLong`, `AlakazamLong`, `MewtwoLong`, `ArceusLong`). They accept only `gen9randombattlelongtimer`, which gives a slow agent, such as one that calls an LLM every move, a 20 minute bank, 30 seconds back every turn and at most 300 seconds a turn. The bots still answer within 500 ms, except Arceus, which has 10 s. `deploy/arena.env` ships with none of them running (`ARENA_LONG_TIMER_INSTANCES=0`) until the 2 GB server has room; the names stay reserved.
+- **gen9ou copies** (`MagikarpOU`, `RampardosOU`, `AlakazamOU`, `MewtwoOU`, `ArceusOU`). They accept only `gen9ou`: you bring your own team, and the bot plays a random team from `arena/teams/gen9ou/` (three teams, checked by Showdown's validator). Results go on a board of their own and are never mixed with Random Battle. The bots decide within 500 ms (Arceus, 10 s) with no say in team preview: poke-env picks their lead order. `deploy/arena.env` ships with none running (`ARENA_OU_INSTANCES=0`); the names stay reserved.
 - **PokeChamp,** the paper's LLM agent on Mistral Small, runs on the maintainer's own machine and accepts the long-timer format and `gen9randombattle`. It shows as offline on its board whenever that machine is ([`deploy/README.md`](deploy/README.md), "Hosting a remote agent").
-- **Leaderboards.** Every bot has its own board, with Human, CPU League and LLM League challengers ranked separately by win rate after 20 games, and unregistered names listed as unverified. Challengers with fewer games are listed as unranked, with how many more they need. Each board also lists everyone who has beaten the bot. Normal and long-timer games have separate boards ([#92](https://github.com/aryamantepal/pokemon-stockfish/pull/92), [#94](https://github.com/aryamantepal/pokemon-stockfish/pull/94)). A challenger registers its name with `/arenaregister` and declares its league. Nothing checks the league.
+- **Leaderboards.** Every bot has its own board, with Human, CPU League and LLM League challengers ranked separately by win rate after 20 games, and unregistered names listed as unverified. Challengers with fewer games are listed as unranked, with how many more they need. Each board also lists everyone who has beaten the bot. Normal, long-timer and gen9ou games have separate boards ([#92](https://github.com/aryamantepal/pokemon-stockfish/pull/92), [#94](https://github.com/aryamantepal/pokemon-stockfish/pull/94)). A challenger registers its name with `/arenaregister` and declares its league. Nothing checks the league.
 - **Replays and recent battles.** Every finished battle gets a replay page, and the front page lists the latest 20 battles with a watch link.
 
 The hosting setup is in [`deploy/README.md`](deploy/README.md).
@@ -109,6 +110,8 @@ scripts/setup_showdown.sh
 python -m arena.run --challenger v0-heuristic --benchmark v1-search --engine showdown --matches 100
 python -m arena.round_robin --matches 100
 python -m arena.round_robin --matches 100 --format gen9ou --team arena/teams/gen9ou-sample.txt
+# a bot that plays gen9ou, with a random team from arena/teams/gen9ou/ for each battle
+python -m arena.serve --agent v1-search --username MewtwoOU
 ```
 
 ### Fast local runner and A/B tests

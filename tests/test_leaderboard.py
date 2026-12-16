@@ -276,6 +276,7 @@ def test_long_timer_games_are_ranked_apart_from_normal_games(tmp_path):
     ]
     long_copies = [write("MewtwoLong", results("SlowBot", wins=15, losses=5) + results("Ada", wins=3))]
     write("Alakazam", results("SlowBot", wins=MIN_GAMES))
+    write("MewtwoOU", results("OuBot", wins=7, losses=13))
 
     def rows(board):
         return {
@@ -294,8 +295,8 @@ def test_long_timer_games_are_ranked_apart_from_normal_games(tmp_path):
 
     files = {path.stem: path.read_text(encoding="utf-8") for path in tmp_path.iterdir()}
     bots = [
-        {"name": "Mewtwo", "copies": {"normal": ["Mewtwo", "Mewtwo2"], "long": ["MewtwoLong"]}},
-        {"name": "Alakazam", "copies": {"normal": ["Alakazam"], "long": ["AlakazamLong"]}},
+        {"name": "Mewtwo", "copies": {"normal": ["Mewtwo", "Mewtwo2"], "long": ["MewtwoLong"], "ou": ["MewtwoOU"]}},
+        {"name": "Alakazam", "copies": {"normal": ["Alakazam"], "long": ["AlakazamLong"], "ou": []}},
     ]
     page = _page_boards(files, bots)
 
@@ -310,13 +311,16 @@ def test_long_timer_games_are_ranked_apart_from_normal_games(tmp_path):
     assert page_rows(page["Mewtwo/normal"]) == rows(normal_board)
     assert page_rows(page["Mewtwo/long"]) == rows(long_board)
     assert page["Alakazam/long"]["battles"] == 0
+    assert page["Mewtwo/ou"]["battles"] == 20 and page_rows(page["Mewtwo/ou"])["ranked"][UNVERIFIED] == [("OuBot", 7, 20)]
+    assert page["Alakazam/ou"]["battles"] == 0
+    assert [s.name for s in standings(load_copy_results(normal)).ranked[UNVERIFIED]] == ["Red", "SlowBot"]  # no OuBot
     assert page_rows(page["Alakazam/normal"])["ranked"][UNVERIFIED] == [("SlowBot", 20, 20)]
 
 
 def test_front_page_has_a_switch_between_the_boards_and_marks_long_timer_battles():
     html = SITE.read_text(encoding="utf-8")
     assert 'id="clocks"' in html and "clock = c.key; renderBoard();" in html
-    assert "r.clock === LONG_TIMER ? ' (long timer)'" in html
+    assert "clockOf(r.clock).tag ? ' (' + clockOf(r.clock).tag + ')'" in html
     assert "t.label + ' VS ' + label" in html
 
 

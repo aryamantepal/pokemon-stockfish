@@ -1,0 +1,59 @@
+Clefable @ Leftovers
+Ability: Magic Guard
+Tera Type: Steel
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+- Moonblast
+- Moonlight
+- Calm Mind
+- Flamethrower
+
+Ting-Lu @ Leftovers
+Ability: Vessel of Ruin
+Tera Type: Poison
+EVs: 252 HP / 4 Atk / 252 SpD
+Careful Nature
+- Ruination
+- Earthquake
+- Whirlwind
+- Spikes
+
+Toxapex @ Black Sludge
+Ability: Regenerator
+Tera Type: Steel
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+- Baneful Bunker
+- Recover
+- Toxic
+- Haze
+
+Skarmory @ Rocky Helmet
+Ability: Sturdy
+Tera Type: Dragon
+EVs: 252 HP / 4 Atk / 252 Def
+Impish Nature
+- Spikes
+- Roost
+- Brave Bird
+- Whirlwind
+
+Blissey @ Heavy-Duty Boots
+Ability: Natural Cure
+Tera Type: Ghost
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+- Soft-Boiled
+- Seismic Toss
+- Thunder Wave
+- Stealth Rock
+
+Dondozo @ Leftovers
+Ability: Unaware
+Tera Type: Fairy
+EVs: 252 HP / 4 Def / 252 SpD
+Careful Nature
+- Wave Crash
+- Curse
+- Rest
+- Sleep Talk

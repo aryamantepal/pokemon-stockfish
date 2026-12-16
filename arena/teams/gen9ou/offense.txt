@@ -1,0 +1,59 @@
+Dragonite @ Heavy-Duty Boots
+Ability: Multiscale
+Tera Type: Normal
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Dragon Dance
+- Extreme Speed
+- Earthquake
+- Fire Punch
+
+Iron Valiant @ Choice Scarf
+Ability: Quark Drive
+Tera Type: Fairy
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Close Combat
+- Spirit Break
+- Knock Off
+- Thunder Wave
+
+Landorus-Therian @ Leftovers
+Ability: Intimidate
+Tera Type: Ground
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Earthquake
+- Stone Edge
+- U-turn
+- Stealth Rock
+
+Gliscor @ Toxic Orb
+Ability: Poison Heal
+Tera Type: Water
+EVs: 244 HP / 12 Def / 252 SpD
+Careful Nature
+- Earthquake
+- Knock Off
+- Swords Dance
+- Protect
+
+Kyurem @ Life Orb
+Ability: Pressure
+Tera Type: Ground
+EVs: 4 Atk / 252 SpA / 252 Spe
+Hasty Nature
+- Freeze-Dry
+- Earth Power
+- Draco Meteor
+- Ice Beam
+
+Weavile @ Focus Sash
+Ability: Pressure
+Tera Type: Dark
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Triple Axel
+- Knock Off
+- Ice Shard
+- Swords Dance

@@ -8,6 +8,8 @@
 #
 # Then play it (a Showdown server and a served bot must be running, see play.py):
 #   ~/.cache/metamon-eval/venv/bin/python -I agents/metamon/play.py --opponent Mewtwo --battles 200
+#   ~/.cache/metamon-eval/venv/bin/python -I agents/metamon/play.py --format gen9ou \
+#       --team-dir arena/teams/gen9ou --opponent MewtwoOU --battles 100
 set -euo pipefail
 
 HOME_DIR="${METAMON_HOME:-$HOME/.cache/metamon-eval}"

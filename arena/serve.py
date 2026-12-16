@@ -21,6 +21,11 @@ beside the main file and the front page does not read them.
 battle ends and adds ``league`` (``human``, ``cpu`` or ``llm``, as the challenger declared it when
 registering) to the record. A name with no account gets no ``league`` and is unverified on the boards.
 
+``--team`` takes a team file, or a directory of them (one team per ``*.txt``, chosen at random for each
+battle; the record's ``team`` is the file's stem). A fixed-team format with no ``--team`` plays the
+pool in ``arena/teams/<format>/`` (``arena.team_pool``): ``MewtwoOU`` serves ``gen9ou`` that way, and
+its results are a board of their own.
+
 ``--replays DIR`` also saves a Showdown replay page per finished battle at
 ``DIR/<battle tag>.html`` and adds ``replay``, the page's URL path, to the record.
 
@@ -42,12 +47,13 @@ import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, List, Optional
+from typing import Any, Dict, List, Optional
 
 from arena.accounts import league_for
 from arena.bots import canonical_agent_spec, decision_timeout, format_for_username, serves_trainer_formats
 from arena.replay import render_replay_html
 from arena.runner import is_fixed_team_format, load_agent_from_path, load_team, new_battle_clock, showdown_username
+from arena.team_pool import default_pool, load_team_pool, pick_team
 from arena.server import parse_server_address, server_configuration
 from arena.trainers import is_trainer_format, trainer_formats, trainer_team
 from pkmn_engine.agent import BaseAgent, PokeEnvAgentAdapter
@@ -70,12 +76,13 @@ REPLAY_TITLE = "Pokémon Stockfish Arena"
 
 def result_record(
     battle: Any, username: str, clock: Optional[dict] = None, replay: Optional[str] = None,
-    battle_format: Optional[str] = None, league: Optional[str] = None,
+    battle_format: Optional[str] = None, league: Optional[str] = None, team: Optional[str] = None,
 ) -> dict:
     """A finished battle from the served agent's point of view. ``clock`` is the agent's
     record of it (``TimedAgentWrapper.pop_battle_clock``); ``replay`` is the URL path of its
     replay page, ``battle_format`` the format it was played in and ``league`` the league the
-    challenger registered in (``arena.accounts``). Each is left out of the record when there is none."""
+    challenger registered in (``arena.accounts``). ``team`` is the name of the team the bot played, from its
+    team pool. Each is left out of the record when there is none."""
     clock = clock or new_battle_clock()
     record = {
         "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -95,6 +102,8 @@ def result_record(
         record["format"] = battle_format
     if league:
         record["league"] = league
+    if team:
+        record["team"] = team
     return record
 
 
@@ -142,9 +151,11 @@ def describe_result(record: dict) -> str:
 
 async def _accept_loop(
     player: Any, username: str, max_battles: Optional[int], results: Optional[str], replays: Optional[str] = None,
-    battle_format: Optional[str] = None, accounts: Optional[str] = None,
+    battle_format: Optional[str] = None, accounts: Optional[str] = None, team_pool: Optional[Dict[str, str]] = None,
 ) -> None:
     """Accepts queued challenges one at a time. Runs on poke-env's event loop.
+
+    With a ``team_pool``, each non-trainer battle plays a team picked from it at random.
 
     poke-env's own ``accept_challenges`` waits forever if a queued challenge was
     withdrawn (or queued twice), so we accept with a timeout and move on.
@@ -158,8 +169,12 @@ async def _accept_loop(
     while max_battles is None or played < max_battles:
         challenger = to_id_str(await player._challenge_queue.get())
         challenged_format = player.challenge_formats.pop(challenger, player.base_format)
+        team_name = None
         if is_trainer_format(challenged_format):
             player.use_format(challenged_format, trainer_team(challenged_format))
+        elif team_pool:
+            team_name, team_text = pick_team(team_pool)
+            player.use_format(challenged_format, team_text)
         else:
             player.use_format(challenged_format, None)
             player._team = own_team
@@ -184,7 +199,7 @@ async def _accept_loop(
             played_format = battle.format or battle_format
             league = league_for(accounts, battle.opponent_username or "")
             record = result_record(
-                battle, username, player.outer.timed.pop_battle_clock(battle.battle_tag), replay, played_format, league)
+                battle, username, player.outer.timed.pop_battle_clock(battle.battle_tag), replay, played_format, league, team_name)
             logger.info(describe_result(record))
             if results:
                 path = results_path_for(results, played_format or "")
@@ -213,10 +228,12 @@ async def serve(
     replays: Optional[str] = None,
     trainers: bool = False,
     accounts: Optional[str] = None,
+    team_pool: Optional[Dict[str, str]] = None,
 ) -> None:
     """Accepts challenges one battle at a time, forever (or until ``max_battles``).
 
-    ``trainers`` also accepts the trainer-lineup formats and plays the trainer's team in each."""
+    ``trainers`` also accepts the trainer-lineup formats and plays the trainer's team in each.
+    ``team_pool`` (name -> team) plays a random one of those teams in every other battle."""
     from poke_env import AccountConfiguration
 
     adapter = PokeEnvAgentAdapter(
@@ -234,12 +251,13 @@ async def serve(
         start_timer_on_battle_start=True,
         log_level=logging.WARNING,  # poke-env logs every protocol message at INFO
     )
-    await run_player(adapter.player, username, battle_format, f"{server_host}:{server_port}", max_battles, results, replays, accounts)
+    await run_player(adapter.player, username, battle_format, f"{server_host}:{server_port}", max_battles, results, replays, accounts, team_pool)
 
 
 async def run_player(
     player: Any, username: str, battle_format: str, where: str, max_battles: Optional[int] = None,
     results: Optional[str] = None, replays: Optional[str] = None, accounts: Optional[str] = None,
+    team_pool: Optional[Dict[str, str]] = None,
 ) -> None:
     """Accepts ``player``'s challenges until ``max_battles``, or until the connection to the server
     (``where``, for the error message) drops. Shared by ``serve`` and ``arena.remote``."""
@@ -247,7 +265,7 @@ async def run_player(
 
     logger.info("%s is waiting for %s challenges on %s", username, battle_format, where)
     accepting = asyncio.ensure_future(
-        handle_threaded_coroutines(_accept_loop(player, username, max_battles, results, replays, battle_format, accounts), player.ps_client.loop)
+        handle_threaded_coroutines(_accept_loop(player, username, max_battles, results, replays, battle_format, accounts, team_pool), player.ps_client.loop)
     )
     # poke-env stops listening quietly when the server goes away; stop too, so a
     # supervisor (systemd on the hosted Arena) can restart us. The listener is
@@ -271,7 +289,9 @@ def main(argv: Optional[List[str]] = None) -> None:
                              "(MewtwoLong: gen9randombattlelongtimer).")
     parser.add_argument("--trainers", action="store_true",
                         help="Also accept the trainer-lineup formats (gen9trainer...). Hosted bot names do without the flag.")
-    parser.add_argument("--team", default=None, help="Team file (Showdown export) for fixed-team formats.")
+    parser.add_argument("--team", default=None,
+                        help="Team file (Showdown export) for fixed-team formats, or a directory of them (one is picked at random "
+                             "for each battle). Default for gen9ou: the pool in arena/teams/gen9ou/.")
     parser.add_argument("--server", default="localhost:8000", help="Showdown host:port. Default: localhost:8000.")
     parser.add_argument("--timeout", type=float, default=None,
                         help="Seconds per decision: 0.5 for the CPU League (default); the LLM League allows up to 300. "
@@ -287,7 +307,12 @@ def main(argv: Optional[List[str]] = None) -> None:
         parser.error("--username must be 1-18 letters or digits")
     try:
         host, port = parse_server_address(args.server)
-        team = load_team(args.team)
+        pool = None
+        team = None
+        if args.team and Path(args.team).is_dir():
+            pool = load_team_pool(args.team)
+        else:
+            team = load_team(args.team)
         if args.results:
             open(args.results, "a", encoding="utf-8").close()  # fail now, not after the first battle
         if args.replays:
@@ -300,11 +325,16 @@ def main(argv: Optional[List[str]] = None) -> None:
     battle_format = args.format or format_for_username(username)
     timeout = args.timeout if args.timeout is not None else decision_timeout(username)
     if is_fixed_team_format(battle_format) and not args.team:
-        parser.error(f"{battle_format} needs --team")
+        try:
+            pool = default_pool(battle_format)
+        except (ValueError, OSError) as e:
+            parser.error(str(e))
+        if pool is None:
+            parser.error(f"{battle_format} needs --team")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     try:
         asyncio.run(serve(agent, username, battle_format, team, host, port, args.max_battles, timeout, args.results, args.replays,
-                         args.trainers or serves_trainer_formats(username), args.accounts))
+                         args.trainers or serves_trainer_formats(username), args.accounts, pool))
     except ConnectionError as e:
         sys.exit(str(e))
     except KeyboardInterrupt:

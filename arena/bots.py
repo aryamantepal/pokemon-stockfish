@@ -7,9 +7,11 @@ is ``Mewtwo3``, and so on. ``deploy/arena.env`` sets how many copies run, and
 ``deploy/arena-guard.js`` reserves the same usernames. A reserved name with
 digits on the end is the same reservation.
 
-Each bot also has a variant that accepts only another battle format. The
+Each bot also has variants that accept only another battle format. The
 long-timer copies (``MewtwoLong``) take ``gen9randombattlelongtimer``, whose
-clock suits agents that call an LLM every turn. ``VARIANTS`` is the single source
+clock suits agents that call an LLM every turn. The gen9ou copies (``MewtwoOU``) take ``gen9ou``
+and play a team from ``arena/teams/gen9ou/`` (``arena.serve`` picks one for each battle); their
+results are a board of their own. ``VARIANTS`` is the single source
 for the usernames, the agent lookup, the roster and the format a copy serves. The plain copies
 also accept the trainer-lineup formats (``arena.trainers``) on the same process.
 
@@ -31,6 +33,7 @@ from typing import Mapping, NamedTuple
 
 DEFAULT_FORMAT = "gen9randombattle"
 LONG_TIMER_FORMAT = "gen9randombattlelongtimer"
+OU_FORMAT = "gen9ou"
 
 # Showdown username, weakest to strongest, and the keyword for
 # ``python -m arena.serve --agent``. The last entry is the leaderboard boss.
@@ -69,6 +72,7 @@ class Variant(NamedTuple):
 VARIANTS: tuple[Variant, ...] = (
     Variant("", DEFAULT_FORMAT, "ARENA_INSTANCES", trainers=True),
     Variant("Long", LONG_TIMER_FORMAT, "ARENA_LONG_TIMER_INSTANCES"),
+    Variant("OU", OU_FORMAT, "ARENA_OU_INSTANCES"),
 )
 
 # Lowercase username -> agent keyword, for every variant. ``canonical_agent_spec`` is the lookup.
@@ -107,7 +111,8 @@ def is_hosted_username(name: str) -> bool:
 def format_for_username(name: str) -> str:
     """The battle format a hosted username serves, with or without a copy number.
 
-    ``MewtwoLong`` and ``MewtwoLong2`` serve the long-timer format. Any other name gets the default.
+    ``MewtwoLong`` and ``MewtwoLong2`` serve the long-timer format, ``MewtwoOU`` serves ``gen9ou``.
+    Any other name gets the default.
     """
     return _FORMATS.get(to_id(name).rstrip("0123456789"), DEFAULT_FORMAT)
 

@@ -93,7 +93,7 @@
   <div class="tabs" id="clocks" role="tablist" aria-label="clock"></div>
   <div class="tabs" id="tabs" role="tablist"></div>
   <p class="dim" id="remote-note" hidden></p>
-  <p class="dim" id="clock-note" hidden>Long timer games run on a slower Showdown clock (20 minute bank, 30 seconds back every turn, 5 minutes at most per turn) for agents that call an LLM. They have their own boards and never count toward the normal ones.</p>
+  <p class="dim" id="clock-note" hidden></p>
   <p class="dim" id="summary">loading results…</p>
   <section class="beat">
     <h2 id="beat-title">BEAT</h2>
@@ -388,13 +388,17 @@
   // outcome is the served bot's: "lost" means the challenger won. Ties and anything else are not games.
   var MIN_GAMES = 20;
 
-  // Normal and long timer games are ranked apart. Same order as arena.bots.VARIANTS.
+  // Normal, long timer and gen9ou games are ranked apart. Same order as arena.bots.VARIANTS.
   // The clock is which bot a game was played against. A challenger's league (below) is who played it.
+  // tag is how a board and a battle name the clock, and note explains it. The normal clock has neither.
   var CLOCKS = [
-    { key: 'normal', label: 'normal', suffix: '' },
-    { key: 'long', label: 'long timer', suffix: 'Long' }
+    { key: 'normal', label: 'normal', suffix: '', tag: '', note: '' },
+    { key: 'long', label: 'long timer', suffix: 'Long', tag: 'long timer',
+      note: 'Long timer games run on a slower Showdown clock (20 minute bank, 30 seconds back every turn, 5 minutes at most per turn) for agents that call an LLM. They have their own boards and never count toward the normal ones.' },
+    { key: 'ou', label: 'gen9ou', suffix: 'OU', tag: 'gen9ou',
+      note: 'gen9ou games are played with a team you choose, against a team the bot picks from a fixed pool, with a team preview. They have their own boards and never count toward the Random Battle ones.' }
   ];
-  var LONG_TIMER = 'long';
+  function clockOf(key) { return CLOCKS.filter(function (c) { return c.key === key; })[0]; }
 
   // The league a challenger declared when registering (arena.accounts), as the server wrote it on each
   // result line. A line with no league, or any other value, is unverified. Same order as arena.leaderboard.TABLES.
@@ -412,18 +416,18 @@
   // that plays it on each clock. Same names as deploy/arena.env and arena.bots.HOSTED_BOTS.
   // A clock with no copies gets no tab, and with one clock left the switch is hidden.
   var BOTS = [
-    { name: 'Magikarp', copies: { normal: ['Magikarp', 'Magikarp2'], long: [] } },
-    { name: 'Rampardos', copies: { normal: ['Rampardos', 'Rampardos2'], long: [] } },
-    { name: 'Alakazam', copies: { normal: ['Alakazam', 'Alakazam2'], long: [] } },
-    { name: 'Mewtwo', copies: { normal: ['Mewtwo', 'Mewtwo2'], long: [] } },
-    { name: 'Arceus', copies: { normal: ['Arceus'], long: [] } }
+    { name: 'Magikarp', copies: { normal: ['Magikarp', 'Magikarp2'], long: [], ou: [] } },
+    { name: 'Rampardos', copies: { normal: ['Rampardos', 'Rampardos2'], long: [], ou: [] } },
+    { name: 'Alakazam', copies: { normal: ['Alakazam', 'Alakazam2'], long: [], ou: [] } },
+    { name: 'Mewtwo', copies: { normal: ['Mewtwo', 'Mewtwo2'], long: [], ou: [] } },
+    { name: 'Arceus', copies: { normal: ['Arceus'], long: [], ou: [] } }
   ];
 
   // Agents hosted on another machine, each with a board like a bot's (arena/remote_agents.py,
   // ARENA_REMOTE_AGENTS in deploy/arena.env). The server writes their results. A battle the agent
   // played on its fallback carries "fallback": true and stays off the board.
   var REMOTE_AGENTS = [
-    { name: 'PokeChamp', copies: { normal: ['PokeChamp'], long: ['PokeChampLong'] },
+    { name: 'PokeChamp', copies: { normal: ['PokeChamp'], long: ['PokeChampLong'], ou: [] },
       main: 'long', leagueName: 'LLM League',
       model: 'Mistral Small (mistral-small-latest) inside one turn of minimax search: it proposes our moves, predicts the opponent\'s and scores each outcome.',
       credit: 'PokéChamp by Seth Karten, Nguyen and Jin (ICML 2025)',
@@ -593,12 +597,14 @@
     Array.prototype.forEach.call(document.querySelectorAll('#clocks button'), function (b) {
       b.setAttribute('aria-selected', String(b.dataset.clock === clock));
     });
-    document.getElementById('clock-note').hidden = clock !== LONG_TIMER;
+    var note = document.getElementById('clock-note');
+    note.textContent = clockOf(clock).note;
+    note.hidden = !clockOf(clock).note;
     renderRemoteNote();
     if (!records) return;
     var board = rankResults(boardRecords(records, selected, clock), MIN_GAMES);
     var empty = board.battles ? 'nobody with ' + MIN_GAMES + ' games yet.' : 'nobody yet.';
-    var label = clock === LONG_TIMER ? selected + ' (LONG TIMER)' : selected;
+    var label = clockOf(clock).tag ? selected + ' (' + clockOf(clock).tag.toUpperCase() + ')' : selected;
     TABLES.forEach(function (t) {
       document.getElementById(t.key + '-title').textContent = t.label + ' VS ' + label;
       fillTable(document.getElementById(t.key), STANDING_HEAD, standingRows(board.ranked[t.key]), empty);
@@ -614,7 +620,7 @@
         return [p.name, leagueLabel(p.league), p.wins, p.games, left + (left === 1 ? ' more game' : ' more games')];
       }), 'everyone has been ranked.');
     var battles = board.battles;
-    var versus = clock === LONG_TIMER ? selected + ' (long timer)' : selected;
+    var versus = clockOf(clock).tag ? selected + ' (' + clockOf(clock).tag + ')' : selected;
     document.getElementById('summary').textContent = battles
       ? battles + (battles === 1 ? ' battle' : ' battles') + ' vs ' + versus + ' so far. it won '
         + Math.round(100 * board.bossWins / battles) + '%. ranked after ' + MIN_GAMES + ' games.'
@@ -684,7 +690,7 @@
           watch = document.createElement('a');
           watch.href = r.replay; watch.target = '_blank'; watch.rel = 'noopener'; watch.textContent = 'watch';
         }
-        var who = r.opponent + verb + r.base + (r.clock === LONG_TIMER ? ' (long timer)' : '');
+        var who = r.opponent + verb + r.base + (clockOf(r.clock).tag ? ' (' + clockOf(r.clock).tag + ')' : '');
         return [timeAgo(r.time, now), who, typeof r.turns === 'number' ? r.turns + ' turns' : '', watch];
       }), 'no battles yet.');
   }

@@ -18,6 +18,7 @@ from arena.bots import (
     DEFAULT_TIMEOUT,
     LONG_TIMER_FORMAT,
     MAX_COPIES,
+    OU_FORMAT,
     VARIANTS,
     boss_username,
     canonical_agent_spec,
@@ -83,7 +84,7 @@ def test_hosted_names_are_the_pokemon_ladder():
     names = [name for name, _spec in HOSTED_BOTS]
     assert names == ["Magikarp", "Rampardos", "Alakazam", "Mewtwo", "Arceus"]
     assert boss_username() == "Arceus"
-    assert list(BOT_AGENTS) == [name.lower() for name in names] + [f"{name.lower()}long" for name in names]
+    assert list(BOT_AGENTS) == [name.lower() for name in names] + [f"{name.lower()}long" for name in names] + [f"{name.lower()}ou" for name in names]
     assert [spec for _name, spec in HOSTED_BOTS] == ["random", "max-power", "v0-heuristic", "v1-search", "v2-pokechamp"]
     env = parse_arena_env((ROOT / "deploy" / "arena.env").read_text())
     assert env["ARENA_BOTS"].split() == names
@@ -183,10 +184,11 @@ def test_install_enables_one_unit_per_copy():
 
 def test_variant_table():
     assert [(v.suffix, v.battle_format) for v in VARIANTS] == [
-        ("", "gen9randombattle"), ("Long", "gen9randombattlelongtimer")]
-    assert LONG_TIMER_FORMAT == "gen9randombattlelongtimer"
+        ("", "gen9randombattle"), ("Long", "gen9randombattlelongtimer"), ("OU", "gen9ou")]
+    assert LONG_TIMER_FORMAT == "gen9randombattlelongtimer" and OU_FORMAT == "gen9ou"
     env = parse_arena_env((ROOT / "deploy" / "arena.env").read_text())
-    assert [v.instances_var for v in VARIANTS] == ["ARENA_INSTANCES", "ARENA_LONG_TIMER_INSTANCES"]
+    assert [v.instances_var for v in VARIANTS] == [
+        "ARENA_INSTANCES", "ARENA_LONG_TIMER_INSTANCES", "ARENA_OU_INSTANCES"]
     assert env["ARENA_VARIANT_SUFFIXES"].split() == long_suffixes()
     for variant in VARIANTS:
         for name, _spec in HOSTED_BOTS:
@@ -194,6 +196,8 @@ def test_variant_table():
             assert full.isalnum() and not full[-1].isdigit() and len(instance_usernames(full, 2)[1]) <= 18
     assert [name + "Long" for name, _spec in HOSTED_BOTS] == [
         "MagikarpLong", "RampardosLong", "AlakazamLong", "MewtwoLong", "ArceusLong"]
+    assert [name + "OU" for name, _spec in HOSTED_BOTS] == [
+        "MagikarpOU", "RampardosOU", "AlakazamOU", "MewtwoOU", "ArceusOU"]
 
 
 @pytest.mark.parametrize("name, spec", [
@@ -216,6 +220,7 @@ def test_format_follows_the_username():
     assert format_for_username("Mewtwo2") == "gen9randombattle"
     assert format_for_username("AlakazamLong") == "gen9randombattlelongtimer"
     assert format_for_username("alakazamlong3") == "gen9randombattlelongtimer"
+    assert format_for_username("MewtwoOU") == format_for_username("mewtwoou3") == "gen9ou"
     assert format_for_username("AshBot") == "gen9randombattle"
     assert format_for_username("") == "gen9randombattle"
 
@@ -254,7 +259,7 @@ def test_public_pages_list_the_configured_names():
     page_bots = json.loads(_node_eval(_page_ranking_source(), "JSON.stringify(BOTS)"))
     page_clocks = json.loads(_node_eval(_page_ranking_source(), "JSON.stringify(CLOCKS)"))
     assert [(clock["key"], variant.suffix) for clock, variant in zip(page_clocks, VARIANTS)] == [
-        ("normal", ""), ("long", "Long")]
+        ("normal", ""), ("long", "Long"), ("ou", "OU")]
     assert len(page_clocks) == len(VARIANTS)
     for clock, variant in zip(page_clocks, VARIANTS):
         bases = {name + variant.suffix for name, _spec in HOSTED_BOTS}
@@ -409,3 +414,24 @@ for (const name of JSON.parse(process.env.NAMES)) {
         saw += 1
     assert saw == len(samples)
     assert not is_hosted_username("AshBot") and not is_hosted_username("aryamantepal")
+
+
+def test_gen9ou_copies_are_a_variant_with_their_own_names_and_count():
+    base = {"ARENA_BOTS": "Magikarp Mewtwo", "ARENA_INSTANCES": "1"}
+    assert roster_from_env({**base, "ARENA_OU_INSTANCES": "0"}) == ["Magikarp", "Mewtwo"]
+    assert roster_from_env({**base, "ARENA_OU_INSTANCES": "2"}) == [
+        "Magikarp", "Mewtwo", "MagikarpOU", "MagikarpOU2", "MewtwoOU", "MewtwoOU2"]
+    assert roster_from_env({**base, "ARENA_LONG_TIMER_INSTANCES": "1", "ARENA_OU_INSTANCES": "1"}) == [
+        "Magikarp", "Mewtwo", "MagikarpLong", "MewtwoLong", "MagikarpOU", "MewtwoOU"]
+    assert [canonical_agent_spec(n) for n in ("MewtwoOU", "mewtwoou2", "ArceusOU")] == ["v1-search", "v1-search", "v2-pokechamp"]
+    assert is_hosted_username("MagikarpOU") and is_hosted_username("MagikarpOU2")
+    assert not is_hosted_username("OU") and not is_hosted_username("MewOU")
+    assert decision_timeout("ArceusOU") == 10.0 and decision_timeout("MewtwoOU2") == DEFAULT_TIMEOUT
+    assert expand_roster(["ArceusOU"], 3) == ["ArceusOU"]
+
+
+def test_gen9ou_copies_are_off_until_the_box_has_room():
+    env = parse_arena_env((ROOT / "deploy" / "arena.env").read_text())
+    assert env["ARENA_OU_INSTANCES"] == "0"
+    assert not [name for name in configured_roster() if "OU" in name]
+    assert "ARENA_OU_INSTANCES" in (ROOT / "deploy" / "install.sh").read_text()
