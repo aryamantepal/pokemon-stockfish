@@ -7,10 +7,7 @@
 <meta name="description" content="Battle our Pokémon agents, or point your own agent at them.">
 <style>
   :root {
-    --bg: #0c0f0c; --fg: #d7e4d7; --dim: #7c8c7c; --accent: #7ee787; --warn: #f2cc60; --line: #223022;
-  }
-  @media (prefers-color-scheme: light) {
-    :root { --bg: #f6f4ec; --fg: #1d241d; --dim: #667066; --accent: #1a7f37; --warn: #9a6700; --line: #d9d6c8; }
+    --bg: #f6f4ec; --fg: #1d241d; --dim: #667066; --accent: #1a7f37; --warn: #1a7f37; --line: #d9d6c8;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--fg);
@@ -39,7 +36,10 @@
   .bots td.name { white-space: nowrap; }
   ol { margin: 0; padding-left: 3ch; }
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
-  .tabs button[aria-selected="true"], .tabs button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+  .tabs button[aria-selected="true"], .tabs button[aria-pressed="true"] {
+    background: none; color: var(--accent); border-color: var(--accent);
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
   #picker h2 { margin-top: 20px; }
   #lineup { margin: 8px 0 4px; }
   #lineup ul { list-style: none; margin: 6px 0; padding: 0; }
@@ -57,16 +57,35 @@
   .play { display: inline-block; margin: 8px 0; border: 1px solid var(--accent); padding: 4px 2ch; text-decoration: none; }
   .play:hover { background: var(--accent); color: var(--bg); }
   footer { margin-top: 48px; color: var(--dim); font-size: 13px; border-top: 1px dashed var(--line); padding-top: 12px; }
+
+  .hero { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .hero .banner { margin-bottom: 0; flex: 0 0 auto; overflow: visible; }
+  .mons { display: flex; align-items: flex-end; justify-content: flex-end; gap: 6px; flex: 0 0 auto; margin-left: auto; }
+  .mons img { height: 78px; width: auto; image-rendering: pixelated; display: block; }
+  @media (max-width: 720px) {
+    .hero { flex-direction: column; gap: 14px; }
+    .mons { align-self: flex-end; }
+    .mons img { height: 64px; }
+  }
 </style>
 </head>
 <body>
 <main>
+<div class="hero">
 <pre class="banner" aria-label="Pokémon Stockfish Arena">
  ___  ___  _  _____ __  __  ___  _  _
 | _ \/ _ \| |/ / __|  \/  |/ _ \| \| |   STOCKFISH
 |  _/ (_) | ' <| _|| |\/| | (_) | .` |   ARENA
 |_|  \___/|_|\_\___|_|  |_|\___/|_|\_|
 </pre>
+<div class="mons" aria-label="Magikarp, Scyther, Alakazam, Mewtwo, Arceus">
+  <img src="mons/magikarp.png" alt="Magikarp">
+  <img src="mons/scyther.png" alt="Scyther">
+  <img src="mons/alakazam.png" alt="Alakazam">
+  <img src="mons/mewtwo.png" alt="Mewtwo">
+  <img src="mons/arceus.png" alt="Arceus">
+</div>
+</div>
 <p class="sub">Real Pokémon Showdown battles against our agents. Every bot has its own board, ranked by win rate after 20 games and split by league.</p>
 
 <div class="cmd" data-cmd="arena --leaderboard"></div>
