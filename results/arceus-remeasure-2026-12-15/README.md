@@ -35,4 +35,4 @@ Neither arm had a timeout, random move, exception or unplayed battle. ArceusCPU 
 
 Over both seeds the paired gap is +0.8 points (−3.2 to +4.8, McNemar p = 0.73).
 
-`ArceusBudget` at Arceus's own settings has also played Mewtwo twice as a control arm: 259/500 on seed 198500 (#215) and 494/1,000 on seed 215000 (`results/wide-1000`, branch `wide-1000`). With those, Arceus's settings have won 1,267 of 2,500 battles since the fix, 50.7% (48.7 to 52.6). An edge of more than about 3 points over Mewtwo is unlikely.
+`ArceusBudget` at Arceus's own settings has also played Mewtwo twice as a control arm: 259/500 on seed 198500 (#215) and 494/1,000 on seed 215000 (#216). With those, Arceus's settings have won 1,267 of 2,500 battles since the fix, 50.7% (48.7 to 52.6). An edge of more than about 3 points over Mewtwo is unlikely.
