@@ -1,0 +1,4 @@
+1000 paired battles
+A results/wide-1000/wide.jsonl: 542/1000 (54.2%, 95% 51.1% to 57.3%)
+B results/wide-1000/base.jsonl: 494/1000 (49.4%, 95% 46.3% to 52.5%)
+A minus B: +4.8 points, 95% +0.9 to +8.7; A won and B lost 227, the reverse 179, McNemar p = 0.0196
