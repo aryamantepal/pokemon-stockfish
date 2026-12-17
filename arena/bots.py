@@ -48,7 +48,7 @@ DEFAULT_TIMEOUT = 0.5  # seconds per decision, the CPU League's clock
 
 # Seconds per decision for a bot that needs more than DEFAULT_TIMEOUT. ``arena.serve`` uses it
 # when ``--timeout`` isn't given. Arceus is a hosted opponent that does not meet the CPU
-# League's 500 ms rule: about 0.8 s a decision on a 10-core Mac, more on the 2-vCPU server.
+# League's 500 ms rule: about 0.7 s a decision on a 10-core Mac, more on the 2-vCPU server.
 # A missed deadline plays a random move and 3 misses in a row forfeit, so this leaves room.
 DECISION_TIMEOUTS: dict[str, float] = {"Arceus": 10.0}
 
@@ -118,7 +118,7 @@ def serves_trainer_formats(name: str) -> bool:
 
 
 def boss_username() -> str:
-    """The boss: the last hosted bot, which plays about even with Mewtwo (#200). The leaderboard ranks win rate against it."""
+    """The boss: the last hosted bot, which beats Mewtwo 54% of the time (results/wide-1000/). The leaderboard ranks win rate against it."""
     return HOSTED_BOTS[-1][0]
 
 
