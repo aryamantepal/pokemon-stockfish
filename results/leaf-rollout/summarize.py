@@ -51,17 +51,27 @@ if clean:
     c = compare({k: read_scores(A)[k] for k in clean}, {k: read_scores(B)[k] for k in clean})
     out["paired_clean"] = {"n": c.n, "score_a": c.score_a, "score_b": c.score_b, "a_minus_b": c.difference,
                            "ci95": [c.low, c.high], "a_only": c.a_only, "b_only": c.b_only, "mcnemar_p": c.p_value}
-# Without the seeds where either seat fell back to the fast sim in either run (timeouts kept)
-nofb = [k for k in shared if all(not r[k][f] for r in (ra, rb) for f in ("challenger_fallbacks", "benchmark_fallbacks"))]
+# Without the battles where Mewtwo fell back to the fast sim in either run
+nofb = [k for k in shared if not ra[k]["benchmark_fallbacks"] and not rb[k]["benchmark_fallbacks"]]
 if nofb:
     c = compare({k: read_scores(A)[k] for k in nofb}, {k: read_scores(B)[k] for k in nofb})
-    out["paired_no_fallback"] = {"n": c.n, "score_a": c.score_a, "score_b": c.score_b, "a_minus_b": c.difference,
-                                 "ci95": [c.low, c.high], "a_only": c.a_only, "b_only": c.b_only,
-                                 "mcnemar_p": c.p_value}
-loads = [line.split() for line in open(S / "loadavg.txt") if line.strip()]
-one = [float(x[2]) for x in loads]
-five = [float(x[3]) for x in loads]
-out["loadavg"] = {"samples": len(loads), "every_s": 60, "one_min": {"mean": sum(one) / len(one), "max": max(one),
-                  "min": min(one)}, "five_min": {"mean": sum(five) / len(five), "max": max(five)}, "cpus": 10}
-out["start"], out["end"] = ((S / f).read_text().strip() for f in ("start.txt", "end.txt"))
+    out["paired_no_mewtwo_fallback"] = {"n": c.n, "score_a": c.score_a, "score_b": c.score_b, "a_minus_b": c.difference,
+                                        "ci95": [c.low, c.high], "a_only": c.a_only, "b_only": c.b_only,
+                                        "mcnemar_p": c.p_value}
+# The battles before and after the pause, which ran at very different loads
+for name, part in (("battles_1_to_120", range(1, 121)), ("battles_121_to_500", range(121, 501))):
+    keys = [k for k in shared if int(k.rsplit("-", 1)[1]) in part]
+    if keys:
+        c = compare({k: read_scores(A)[k] for k in keys}, {k: read_scores(B)[k] for k in keys})
+        out[name] = {"n": c.n, "score_a": c.score_a, "score_b": c.score_b, "a_minus_b": c.difference, "ci95": [c.low, c.high],
+                     "a_only": c.a_only, "b_only": c.b_only, "mcnemar_p": c.p_value,
+                     "mewtwo_fallback_battles_a": sum(1 for k in keys if ra[k]["benchmark_fallbacks"]),
+                     "mewtwo_fallback_battles_b": sum(1 for k in keys if rb[k]["benchmark_fallbacks"]),
+                     "latency_mean_ms_a": sum(ra[k]["latency_mean_ms"] for k in keys) / len(keys),
+                     "latency_max_ms_a": max(ra[k]["latency_max_ms"] for k in keys)}
+for name, file in (("part1", "loadavg.txt"), ("part2", "loadavg-part2.txt"), ("control", "control-loadavg.txt")):
+    if (S / file).exists():
+        one = [float(line.split("{")[1].split()[0]) for line in open(S / file) if "{" in line]
+        out[f"load_1min_{name}"] = {"samples": len(one), "mean": sum(one) / len(one), "min": min(one), "max": max(one),
+                                    "share_above_8": sum(1 for x in one if x > 8) / len(one)}
 print(json.dumps(out, indent=1))
