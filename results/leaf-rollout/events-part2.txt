@@ -1,0 +1,8 @@
+2026-12-16T23:47:12Z start: 380 battles left (121 to 500), 2 workers
+2026-12-16T23:57:12Z load above 8 for 300 s (now 16.43)
+2026-12-16T23:57:40Z switched to 1 worker: 324 battles left, next is 177
+2026-12-17T00:28:03Z resume.py stopped during battle 218 (no result recorded, so it is played again); finish.py takes over
+2026-12-17T00:28:03Z finish.py start: 283 battles left, 1 worker
+2026-12-17T02:23:12Z end: 500 of 500 battles recorded
+2026-12-17T02:23:12Z replay start: 31 battles
+2026-12-17T02:40:24Z replay end

@@ -31,7 +31,7 @@ from agents.pokechamp.search import Budget, Engine, Position, heuristic_roles, m
 from agents.v0_heuristic.agent import HeuristicBot
 from agents.v1_search.agent import SearchBot
 from pkmn_engine.action import Action
-from pkmn_engine.deterministic import DeterministicEngine
+from pkmn_engine.deterministic import DeterministicEngine, StepResult
 from pkmn_engine.showdown_sim import ShowdownSimEngine, available as showdown_available
 from pkmn_engine.state import BattleState
 
@@ -84,7 +84,7 @@ class Playouts:
             totals[i] += self.bot.evaluate_state(s1, s2)
         return [t / n for t in totals]
 
-    def _step(self, positions: List[Position]):
+    def _step(self, positions: List[Position]) -> List[StepResult]:
         if not positions:
             return []
         choices = [(self.policy(s1), self.policy(s2)) for s1, s2 in positions]
@@ -103,7 +103,7 @@ class ArceusRollout(Arceus):
         self.rollout_blend = _env("ARCEUS_ROLLOUT_BLEND", BLEND)
         self.rollout_rows = int(_env("ARCEUS_ROLLOUT_ROWS", ROWS))
         self.rollout_replies = int(_env("ARCEUS_ROLLOUT_REPLIES", REPLIES))
-        self._rollout_engine = None
+        self._rollout_engine: Optional[ShowdownSimEngine] = None
 
     def _search(self, state: BattleState, engine: Engine, budget: Optional[Budget]) -> Action:
         roles = heuristic_roles(engine, self.sweep_value, self.monotone_eval)

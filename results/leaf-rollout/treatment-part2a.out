@@ -1,0 +1,269 @@
+2026-12-16T23:47:12Z start: 380 battles left (121 to 500), 2 workers
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 7.00 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 49 pairs at 7.00 ms each
+WARNING arena.runner: Agent ArceusRollout exceeded 10000ms budget in battle-gen9randombattle-134, turn 11 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusRollout exceeded 10000ms budget in battle-gen9randombattle-133, turn 18 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusRollout exceeded 10000ms budget in battle-gen9randombattle-134, turn 11 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusRollout exceeded 10000ms budget in battle-gen9randombattle-133, turn 18 (2 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 49 pairs at 7.00 ms each
+WARNING arena.runner: Agent ArceusRollout exceeded 10000ms budget in battle-gen9randombattle-134, turn 12 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-134: 3 consecutive timeouts
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.54 ms each
+WARNING arena.runner: Agent ArceusRollout exceeded 10000ms budget in battle-gen9randombattle-133, turn 19 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-133: 3 consecutive timeouts
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.00 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 9.54 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 9.54 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 9.54 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 11.83 ms each
+WARNING arena.runner: Agent ArceusRollout exceeded 10000ms budget in battle-gen9randombattle-135, turn 4 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusRollout exceeded 10000ms budget in battle-gen9randombattle-136, turn 4 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusRollout exceeded 10000ms budget in battle-gen9randombattle-135, turn 5 (2 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 63 pairs at 8.65 ms each
+WARNING arena.runner: Agent ArceusRollout exceeded 10000ms budget in battle-gen9randombattle-136, turn 4 (2 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 11.83 ms each
+WARNING arena.runner: Agent ArceusRollout exceeded 10000ms budget in battle-gen9randombattle-135, turn 6 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-135: 3 consecutive timeouts
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 8.65 ms each
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-137: reset did not finish within 10.0s
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-138: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 8.65 ms each
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-139: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 8.65 ms each
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-140: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.51 ms each (re-timed)
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-141: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.51 ms each
+WARNING arena.runner: Agent ArceusRollout exceeded 10000ms budget in battle-gen9randombattle-136, turn 5 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-136: 3 consecutive timeouts
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-142: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.51 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 11.83 ms each
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-144: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.51 ms each
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-145: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 9.51 ms each
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-146: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 8.20 ms each (re-timed)
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-147: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 8.20 ms each
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-148: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 8.20 ms each
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-149: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 8.20 ms each
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-150: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 8.20 ms each
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-151: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 8.65 ms each (re-timed)
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-152: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 8.65 ms each
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-153: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 8.65 ms each
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-143: reset did not finish within 10.0s
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-154: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 11.83 ms each
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-155: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 8.65 ms each
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-156: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 26.22 ms each (re-timed)
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-157: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 8.65 ms each
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-158: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-159: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 26.22 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 12.96 ms each (re-timed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 26.22 ms each
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-160: still running a call from a previous battle
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-161: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 12.96 ms each
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-162: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 26.22 ms each
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-163: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 12.96 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 26.22 ms each
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-165: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 12.96 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 12.96 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 11.72 ms each
+WARNING arena.runner: Agent ArceusRollout exceeded 10000ms budget in battle-gen9randombattle-164, turn 3 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 17.18 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 11.72 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 11.72 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 11.72 ms each
+WARNING arena.runner: Agent ArceusRollout exceeded 10000ms budget in battle-gen9randombattle-164, turn 4 (2 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 17.18 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 11.40 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 30 pairs at 11.40 ms each
+WARNING arena.runner: Agent ArceusRollout exceeded 10000ms budget in battle-gen9randombattle-164, turn 5 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-164: 3 consecutive timeouts
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 17.18 ms each
+WARNING arena.runner: Agent ArceusRollout exceeded 10000ms budget in battle-gen9randombattle-166, turn 9 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-167: reset did not finish within 10.0s
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-168: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 17.18 ms each
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-169: still running a call from a previous battle
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 24.11 ms each (re-timed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 24.11 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 24.11 ms each
+WARNING arena.runner: Agent ArceusRollout exceeded 10000ms budget in battle-gen9randombattle-166, turn 9 (2 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 24.11 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 21.53 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 36 pairs at 24.11 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 25 pairs at 21.53 ms each
+WARNING arena.runner: Agent ArceusRollout exceeded 10000ms budget in battle-gen9randombattle-170, turn 4 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 13.70 ms each (re-timed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 25 pairs at 21.53 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 25 pairs at 21.53 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 13.70 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 13.70 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.24 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.24 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 45 pairs at 13.70 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 13.70 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 7.24 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 7.24 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 24 pairs at 7.07 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 7.07 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 56 pairs at 8.14 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.53 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 56 pairs at 8.14 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 6.53 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 6.53 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 6.53 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 8.14 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 81 pairs at 8.14 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 9.45 ms each (re-timed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 81 pairs at 8.36 ms each (re-timed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 9.45 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 9.45 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 8.36 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 65 pairs at 9.45 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 7.21 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 64 pairs at 7.21 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 9.45 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 64 pairs at 7.21 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 4.45 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 64 pairs at 7.21 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 64 pairs at 7.48 ms each (re-timed)
+2026-12-16T23:57:12Z load above 8 for 300 s (now 16.43)
+WARNING arena.runner: Agent ArceusRollout exceeded 10000ms budget in battle-gen9randombattle-176, turn 13 (1 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusRollout exceeded 10000ms budget in battle-gen9randombattle-174, turn 42 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 64 pairs at 7.48 ms each
+WARNING arena.runner: Agent ArceusRollout exceeded 10000ms budget in battle-gen9randombattle-176, turn 13 (2 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusRollout exceeded 10000ms budget in battle-gen9randombattle-174, turn 43 (2 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 64 pairs at 7.48 ms each
+WARNING arena.runner: Agent ArceusRollout exceeded 10000ms budget in battle-gen9randombattle-176, turn 14 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-176: 3 consecutive timeouts
+WARNING arena.runner: Agent ArceusRollout exceeded 10000ms budget in battle-gen9randombattle-174, turn 44 (3 consecutive). Playing a random legal move.
+WARNING arena.runner: Agent ArceusRollout forfeits battle-gen9randombattle-174: 3 consecutive timeouts
+node:events:487
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: write EPIPE
+    at WriteWrap.onWriteComplete [as oncomplete] (node:internal/stream_base_commons:87:19)
+Emitted 'error' event on Socket instance at:
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  errno: -32,
+  code: 'EPIPE',
+  syscall: 'write'
+}
+
+Node.js v26.5.0
+node:events:487
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: write EPIPE
+    at WriteWrap.onWriteComplete [as oncomplete] (node:internal/stream_base_commons:87:19)
+Emitted 'error' event on Socket instance at:
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  errno: -32,
+  code: 'EPIPE',
+  syscall: 'write'
+}
+
+Node.js v26.5.0
+node:events:487
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: write EPIPE
+    at afterWriteDispatched (node:internal/stream_base_commons:159:15)
+    at writeGeneric (node:internal/stream_base_commons:150:3)
+    at Socket._writeGeneric (node:net:1171:11)
+    at Socket._write (node:net:1183:8)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at write (/Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-abcdb9a7db2801764/pkmn_engine/showdown_sim.js:436:17)
+    at Immediate.round [as _onImmediate] (/Users/aryamantepal/Documents/pokemon-stockfish/.claude/worktrees/agent-abcdb9a7db2801764/pkmn_engine/showdown_sim.js:472:5)
+    at process.processImmediate (node:internal/timers:534:21)
+Emitted 'error' event on Socket instance at:
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  errno: -32,
+  code: 'EPIPE',
+  syscall: 'write'
+}
+
+Node.js v26.5.0
+2026-12-16T23:57:40Z switched to 1 worker: 324 battles left, next is 177
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 11.65 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 11.65 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 11.65 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 11.65 ms each
+WARNING arena.runner: Agent ArceusRollout exceeded 10000ms budget in battle-gen9randombattle-177, turn 4 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 7.62 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 49 pairs at 6.52 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 49 pairs at 6.52 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 5.16 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 9.26 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 9.26 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 9.26 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 35 pairs at 10.72 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 10.72 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 10.72 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 42 pairs at 10.72 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 54 pairs at 7.77 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 63 pairs at 7.77 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 63 pairs at 7.77 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 63 pairs at 7.77 ms each
+WARNING arena.runner: Agent ArceusRollout exceeded 10000ms budget in battle-gen9randombattle-179, turn 13 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 4.38 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 4.38 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 72 pairs at 4.38 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 48 pairs at 6.29 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 56 pairs at 5.58 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.56 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.56 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.56 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 52 pairs at 7.56 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 20 pairs at 15.19 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 15.19 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 15.19 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 15.19 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 15.57 ms each (re-timed)
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 15.57 ms each
+WARNING arena.runner: Agent ArceusRollout exceeded 10000ms budget in battle-gen9randombattle-183, turn 14 (1 consecutive). Playing a random legal move.
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 15.57 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 15.57 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 32 pairs at 15.57 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 7.70 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 7.70 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 40 pairs at 7.70 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 16 pairs at 19.54 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 19.54 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 19.54 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 28 pairs at 19.54 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 78 pairs at 5.30 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 91 pairs at 5.30 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 91 pairs at 5.30 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine too slow, using the fast sim: 91 pairs at 5.30 ms each
+WARNING pkmn_engine.agent: SearchBot-v1: lookahead engine has no opponent Pokémon to play, using the fast sim: no opponent Pokémon the sim could play (its next one is unrevealed)

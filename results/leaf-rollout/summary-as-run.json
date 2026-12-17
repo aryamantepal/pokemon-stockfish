@@ -1,0 +1,169 @@
+{
+ "paired_battles": 500,
+ "only_in_one_run": [],
+ "arceus_rollout": {
+  "outcomes": {
+   "win": 235,
+   "loss": 265
+  },
+  "score": 235.0,
+  "n": 500,
+  "rate": 0.47,
+  "wilson95": [
+   0.4266480518519465,
+   0.5138094085757468
+  ],
+  "fallbacks": {
+   "challenger": {
+    "decisions": 0,
+    "battles": 0,
+    "reasons": {}
+   },
+   "benchmark": {
+    "decisions": 257,
+    "battles": 102,
+    "reasons": {
+     "too_slow": 232,
+     "no_known_opponent": 25
+    }
+   }
+  },
+  "challenger_timeouts": 27,
+  "challenger_random_moves": 27,
+  "agent_exceptions": 0,
+  "unplayed": 31,
+  "latency_mean_ms": 1104.70656,
+  "latency_max_ms": 10051.65,
+  "latency_over_5s_battles": 22,
+  "mean_turns": 26.03,
+  "clean_battles": 397
+ },
+ "arceus": {
+  "outcomes": {
+   "win": 253,
+   "loss": 247
+  },
+  "score": 253.0,
+  "n": 500,
+  "rate": 0.506,
+  "wilson95": [
+   0.4622986388334935,
+   0.5496098690809679
+  ],
+  "fallbacks": {
+   "challenger": {
+    "decisions": 0,
+    "battles": 0,
+    "reasons": {}
+   },
+   "benchmark": {
+    "decisions": 341,
+    "battles": 121,
+    "reasons": {
+     "no_known_opponent": 22,
+     "too_slow": 319
+    }
+   }
+  },
+  "challenger_timeouts": 0,
+  "challenger_random_moves": 0,
+  "agent_exceptions": 0,
+  "unplayed": 0,
+  "latency_mean_ms": 749.9488,
+  "latency_max_ms": 4367.44,
+  "latency_over_5s_battles": 0,
+  "mean_turns": 28.342,
+  "clean_battles": 379
+ },
+ "paired": {
+  "a_minus_b": -0.036,
+  "ci95": [
+   -0.09222924918506872,
+   0.020229249185068736
+  ],
+  "a_only": 94,
+  "b_only": 112,
+  "mcnemar_p": 0.23616110894941497
+ },
+ "paired_clean": {
+  "n": 308,
+  "score_a": 151.0,
+  "score_b": 162.0,
+  "a_minus_b": -0.03571428571428571,
+  "ci95": [
+   -0.10571299944785909,
+   0.03428442801928766
+  ],
+  "a_only": 55,
+  "b_only": 66,
+  "mcnemar_p": 0.3633632605480977
+ },
+ "paired_no_mewtwo_fallback": {
+  "n": 309,
+  "score_a": 151.0,
+  "score_b": 162.0,
+  "a_minus_b": -0.03559870550161812,
+  "ci95": [
+   -0.10537088618103752,
+   0.03417347517780126
+  ],
+  "a_only": 55,
+  "b_only": 66,
+  "mcnemar_p": 0.3633632605480977
+ },
+ "battles_1_to_120": {
+  "n": 120,
+  "score_a": 69.0,
+  "score_b": 67.0,
+  "a_minus_b": 0.016666666666666666,
+  "ci95": [
+   -0.09692690548189593,
+   0.13026023881522927
+  ],
+  "a_only": 25,
+  "b_only": 23,
+  "mcnemar_p": 0.8854334972865132,
+  "mewtwo_fallback_battles_a": 29,
+  "mewtwo_fallback_battles_b": 23,
+  "latency_mean_ms_a": 2026.7404999999999,
+  "latency_max_ms_a": 7307.45
+ },
+ "battles_121_to_500": {
+  "n": 380,
+  "score_a": 166.0,
+  "score_b": 186.0,
+  "a_minus_b": -0.05263157894736842,
+  "ci95": [
+   -0.11733298324323456,
+   0.012069825348497723
+  ],
+  "a_only": 69,
+  "b_only": 89,
+  "mcnemar_p": 0.130385703847906,
+  "mewtwo_fallback_battles_a": 73,
+  "mewtwo_fallback_battles_b": 98,
+  "latency_mean_ms_a": 813.537947368421,
+  "latency_max_ms_a": 10051.65
+ },
+ "load_1min_part1": {
+  "samples": 70,
+  "mean": 53.666428571428575,
+  "min": 34.39,
+  "max": 91.65,
+  "share_above_8": 1.0
+ },
+ "load_1min_part2": {
+  "samples": 174,
+  "mean": 6.674022988505747,
+  "min": 2.73,
+  "max": 76.97,
+  "share_above_8": 0.10344827586206896
+ },
+ "load_1min_control": {
+  "samples": 112,
+  "mean": 49.94982142857143,
+  "min": 3.87,
+  "max": 96.21,
+  "share_above_8": 0.9910714285714286
+ }
+}

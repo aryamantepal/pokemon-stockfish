@@ -1,4 +1,7 @@
-"""Summary of the rollout-leaf test (#140): ArceusRollout vs Arceus against Mewtwo on the same seeds."""
+"""Summary of the rollout-leaf test (#140): ArceusRollout vs Arceus against Mewtwo on the same seeds.
+
+    PYTHONPATH=. python results/leaf-rollout/summarize.py results/leaf-rollout/treatment-with-replays.jsonl
+"""
 
 import json
 import sys
@@ -9,8 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from arena.paired import compare, read_scores  # noqa: E402
 from arena.stats import wilson_interval  # noqa: E402
 
-S = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent
-A, B = S / "treatment.jsonl", S / "control.jsonl"
+S = Path(__file__).parent
+A, B = Path(sys.argv[1]), S / "control.jsonl"
 
 
 def records(path):
