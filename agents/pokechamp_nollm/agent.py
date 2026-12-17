@@ -36,14 +36,15 @@ import logging
 import os
 import threading
 import time
-from typing import Any, Dict, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from agents.pokechamp.search import (Budget, Engine, SearchTimeout, depth_settings, heuristic_roles, minimax,
                                      replies_setting, search_settings)
 from agents.v0_heuristic.agent import HeuristicBot
-from agents.v1_search.agent import default_engine, is_default_fast_sim
+from agents.v1_search.agent import SearchBot, default_engine, is_default_fast_sim
 from pkmn_engine.action import Action
 from pkmn_engine.agent import BaseAgent, LookaheadFallbackError
+from pkmn_engine.damage_calc import effective_speed
 from pkmn_engine.deterministic import DeterministicEngine
 from pkmn_engine.speed_evidence import SpeedTracker
 from pkmn_engine.state import BattleState
@@ -51,6 +52,26 @@ from pkmn_engine.state import BattleState
 logger = logging.getLogger(__name__)
 
 STALLED_AFTER_S = 2.0  # a simulator request unanswered this long is stuck: one takes tens of milliseconds
+
+
+def _next_opponent_unseen(state: BattleState) -> bool:
+    """True when the opponent has no Pokémon we know of left to send in, as after a double KO."""
+    return state.opponent_active is None or all(p.is_fainted for p in state.opponent_revealed_team or [state.opponent_active])
+
+
+def _switch_in_blind(state: BattleState, switches: List[Action]) -> Action:
+    """The switch to make against an opponent we haven't seen. The search can't rank these: with nobody to play
+    against, the simulator returns the position unchanged and every switch ties. So rank them by what doesn't depend
+    on the opponent: HP and status, less the entry hazards on our side, then Speed."""
+    team = {p.species.lower(): p for p in state.team}
+
+    def value(action: Action) -> Tuple[float, float]:
+        mon = team.get(action.choice)
+        if mon is None:
+            return -float("inf"), 0.0
+        return SearchBot._mon_value(mon) - SearchBot._hazard_cost(state.field.side_conditions, mon), effective_speed(mon)
+
+    return max(switches, key=value)
 
 
 class PokeChampNoLLM(BaseAgent):
@@ -90,6 +111,8 @@ class PokeChampNoLLM(BaseAgent):
         if self.speed_beliefs:
             self.speed_tracker.update(state)  # attaches the move orders seen so far to the opponent's Pokémon
         legal = state.get_legal_actions()
+        if len(legal) > 1 and all(a.is_switch for a in legal) and _next_opponent_unseen(state):
+            return _switch_in_blind(state, legal)
         if len(legal) <= 1 or state.opponent_active is None:
             return legal[0] if legal else Action.create_move("struggle")
         budget = Budget(deadline=started + self.budget_ms / 1000) if self.budget_ms > 0 else None

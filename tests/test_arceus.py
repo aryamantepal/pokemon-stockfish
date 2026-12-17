@@ -6,6 +6,7 @@ import agents.pokechamp_nollm.agent as nollm
 from agents.arceus import agent as arceus
 from agents.arceus.agent import Arceus
 from agents.pokechamp_nollm.agent import PokeChampNoLLM
+from pkmn_engine.action import Action
 
 ENV = {
     "POKECHAMP_DEPTH": "3", "POKECHAMP_TOPK": "5", "POKECHAMP_TOPK_REPLIES": "4", "POKECHAMP_SAMPLES": "1",
@@ -40,7 +41,7 @@ def test_the_search_gets_those_settings(monkeypatch):
         opponent_active = object()
 
         def get_legal_actions(self):
-            return ["a", "b"]
+            return [Action.create_move("a"), Action.create_move("b")]
 
     monkeypatch.setattr(nollm, "minimax", fake_minimax)
     monkeypatch.setattr(nollm, "heuristic_roles", lambda engine, sweep_value=None, monotone_eval=True: type("Roles", (), {"budget": None})())
