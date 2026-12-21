@@ -158,13 +158,21 @@ def _round_values(values: Dict[Action, float]) -> List[Any]:
     return [[repr(a), v] for a, v in values.items()]
 
 
+def _narrow_arceus() -> Any:
+    """Arceus deepening 2 actions against 2 replies, the setting ``golden.json`` was recorded at."""
+    from agents.arceus.agent import Arceus
+
+    agent = Arceus()
+    agent.top_k = agent.top_k_replies = 2
+    return agent
+
+
 def compute(positions: List[BattleState], *, battles: bool = True, quiet: bool = True, heavy: Optional[int] = None) -> Dict[str, Any]:
     """Runs the hot paths on ``positions`` with fixed seeds; returns JSON-ready results. ``heavy`` limits the
     slow Showdown-backed agent runs (SearchBot and Arceus) to the first positions: each engine's seed stream is
     sequential, so the results are a prefix of the full run's."""
     import agents.pokechamp.search as search
     import agents.v1_search.agent as v1
-    from agents.arceus.agent import Arceus
     from agents.v1_search.agent import SearchBot
     from pkmn_engine.deterministic import DeterministicEngine
     from pkmn_engine.showdown_sim import ShowdownSimEngine, available
@@ -230,7 +238,7 @@ def compute(positions: List[BattleState], *, battles: bool = True, quiet: bool =
                 out["searchbot_showdown"] = run_searchbot(sd2, only=heavy)
 
             arceus = []
-            agent = Arceus()
+            agent = _narrow_arceus()
             agent._engine = ShowdownSimEngine(seed=42, workers=1)
             real_pruned = search._pruned_values
             captured: List[Any] = []
@@ -283,7 +291,6 @@ def _fast_battles() -> List[Dict[str, Any]]:
 def _local_battles() -> List[Dict[str, Any]]:
     """Seeded local Showdown battles with the search agents given budgets that cannot expire."""
     import agents.v1_search.agent as v1
-    from agents.arceus.agent import Arceus
     from agents.v0_heuristic.agent import HeuristicBot
     from agents.v1_search.agent import SearchBot
     from arena.local import BattleHost, play_battle
@@ -292,7 +299,7 @@ def _local_battles() -> List[Dict[str, Any]]:
 
     res = []
     with BattleHost() as host, ThreadPoolExecutor(max_workers=2) as pool:
-        for name, make, seed in (("mewtwo", lambda: SearchBot(budget_ms=1e7, max_samples=4), 11), ("arceus", lambda: Arceus(), 12)):
+        for name, make, seed in (("mewtwo", lambda: SearchBot(budget_ms=1e7, max_samples=4), 11), ("arceus", _narrow_arceus, 12)):
             challenger = make()
             ta, tb = TimedAgentWrapper(challenger, 600.0, reset_timeout_seconds=600.0, seed=seed), TimedAgentWrapper(HeuristicBot(), 600.0, seed=seed + 1)
             r = play_battle(host, ta, tb, index=0, seed=seed, pool=pool, keep_protocol=True)

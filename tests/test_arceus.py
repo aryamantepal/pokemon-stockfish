@@ -18,7 +18,7 @@ def test_settings_are_fixed_and_ignore_the_environment(monkeypatch):
         monkeypatch.setenv(key, value)
     bot = Arceus()
     assert bot.name == "Arceus"
-    assert (bot.depth, bot.top_k, bot.top_k_replies) == (2, 2, 2)
+    assert (bot.depth, bot.top_k, bot.top_k_replies) == (2, 4, 3)
     assert (bot.samples, bot.samples2) == (8, 2)
     assert bot.reduce is min  # lambda 1.0 is the worst reply
     assert bot.budget_ms == 0 and bot.decision_log == ""
@@ -49,12 +49,12 @@ def test_the_search_gets_those_settings(monkeypatch):
     bot.speed_beliefs = False  # State here is a stub with no move history
     assert bot.choose_action(State()) == "chosen"
     assert seen["depth"] == 2 and seen["budget"] is None
-    assert (seen["top_k"], seen["top_k_replies"], seen["samples"], seen["samples2"]) == (2, 2, 8, 2)
+    assert (seen["top_k"], seen["top_k_replies"], seen["samples"], seen["samples2"]) == (4, 3, 8, 2)
     assert seen["reduce"] is min
 
 
 def test_the_constants_are_the_measured_setting():
-    assert (arceus.DEPTH, arceus.TOP_K, arceus.TOP_K_REPLIES, arceus.SAMPLES, arceus.SAMPLES2, arceus.LAMBDA) == (2, 2, 2, 8, 2, 1.0)
+    assert (arceus.DEPTH, arceus.TOP_K, arceus.TOP_K_REPLIES, arceus.SAMPLES, arceus.SAMPLES2, arceus.LAMBDA) == (2, 4, 3, 8, 2, 1.0)
 
 
 def test_a_lookahead_engine_that_fails_falls_back_to_the_fast_sim():
@@ -75,14 +75,15 @@ def test_a_lookahead_engine_that_fails_falls_back_to_the_fast_sim():
     assert agent.choose_action(state) in state.get_legal_actions()
 
 
-def test_arceus_cpu_is_arceus_with_a_400_ms_budget(monkeypatch):
+def test_arceus_cpu_is_a_narrower_arceus_with_a_400_ms_budget(monkeypatch):
     from agents.arceus_cpu.agent import BUDGET_MS, ArceusCPU
 
     for name in ("POKECHAMP_DEPTH", "POKECHAMP_TOPK", "POKECHAMP_SAMPLES", "POKECHAMP_BUDGET_MS"):
         monkeypatch.setenv(name, "7")
     a, b = ArceusCPU(), Arceus()
     assert BUDGET_MS == 400.0 and a.budget_ms == 400.0 and b.budget_ms == 0.0
-    assert (a.depth, a.top_k, a.top_k_replies, a.samples, a.samples2) == (b.depth, b.top_k, b.top_k_replies, b.samples, b.samples2)
+    assert (a.depth, a.samples, a.samples2) == (b.depth, b.samples, b.samples2)
+    assert (a.top_k, a.top_k_replies) == (2, 2)  # the setting measured inside the budget
 
 
 @pytest.mark.skipif(not __import__("pkmn_engine.showdown_sim", fromlist=["available"]).available(),
