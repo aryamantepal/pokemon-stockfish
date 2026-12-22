@@ -8,6 +8,9 @@ User=arena
 WorkingDirectory=/opt/arena
 # Arceus's Node simulator processes (agents/arceus). Each one is ~170 MB (an estimate), and its 10 s clock needs only one.
 Environment=ARCEUS_SIM_WORKERS=1
+# Arceus answers after 6 s with the best move it has. Without a limit its slowest move took 9.6 s of the 10 s clock
+# here, over 11 battles with no other bot playing. Only this server sets it: benchmark runs have no limit.
+Environment=ARCEUS_BUDGET_MS=6000
 # %i is the Showdown username: Mewtwo, or Mewtwo2 for another copy, or
 # MewtwoLong for the long-timer copy. arena.serve maps the name back to the base
 # agent and picks the battle format it serves (arena.bots VARIANTS). Each copy writes

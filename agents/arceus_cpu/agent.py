@@ -40,3 +40,6 @@ class ArceusCPU(Arceus):
         self.top_k, self.top_k_replies = TOP_K, TOP_K_REPLIES
         self.budget_ms = BUDGET_MS
         self.decision_log = os.environ.get("ARCEUS_DECISION_LOG", "").strip()
+
+    def _log_cut_short(self, answer: str) -> None:
+        """Quiet: at 400 ms this is routine, and ``ARCEUS_DECISION_LOG`` records it."""

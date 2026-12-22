@@ -28,6 +28,48 @@ def test_settings_are_fixed_and_ignore_the_environment(monkeypatch):
     assert (other.depth, other.top_k, other.top_k_replies, other.samples, other.samples2) == (3, 5, 4, 1, 9)
 
 
+def test_the_server_can_set_a_time_limit(monkeypatch):
+    from pathlib import Path
+
+    from agents.arceus_cpu.agent import ArceusCPU
+
+    monkeypatch.delenv("ARCEUS_BUDGET_MS", raising=False)
+    assert Arceus().budget_ms == 0
+    monkeypatch.setenv("ARCEUS_BUDGET_MS", "6000")
+    assert Arceus().budget_ms == 6000 and ArceusCPU().budget_ms == 400
+    unit = (Path(__file__).resolve().parent.parent / "deploy" / "arena-bot@.service").read_text()
+    assert "\nEnvironment=ARCEUS_BUDGET_MS=6000\n" in unit
+
+
+def test_a_search_past_the_limit_is_answered_and_logged(monkeypatch, caplog):
+    """The simulator never answers: Arceus still plays a legal move at its limit and says it was cut short."""
+    import threading
+
+    from arena.sim import create_sample_team
+    from pkmn_engine.state import BattleField, BattleState
+
+    release = threading.Event()
+
+    class Stuck:
+        def step(self, *a, **k):
+            release.wait(30)
+            raise RuntimeError("released")
+        step_many = step
+
+    monkeypatch.setenv("ARCEUS_BUDGET_MS", "50")
+    team1, team2 = create_sample_team("p1"), create_sample_team("p2")
+    state = BattleState("b", 1, team1[0], list(team1), team2[0], [team2[0]], BattleField())
+    agent = Arceus()
+    agent._engine = Stuck()
+    try:
+        assert agent.choose_action(state) in state.get_legal_actions()
+        assert not release.is_set() and agent._search_thread.is_alive()
+        assert "search cut short at 50 ms, played its heuristic answer" in caplog.text
+    finally:
+        release.set()
+        agent._search_thread.join(5)
+
+
 def test_the_search_gets_those_settings(monkeypatch):
     for key, value in ENV.items():
         monkeypatch.setenv(key, value)
