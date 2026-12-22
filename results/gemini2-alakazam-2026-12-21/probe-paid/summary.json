@@ -1,0 +1,59 @@
+{
+  "model": "gemini-decision-2",
+  "options": "annotated",
+  "benchmark": "v0-heuristic",
+  "commit": "5ce5ec68050f-dirty",
+  "format": "gen9randombattlelongtimer",
+  "seed": 224,
+  "first_battle": 1,
+  "matches_asked": 2,
+  "stalled_battles": 0,
+  "stopped": "",
+  "overall": {
+    "wins": 1,
+    "battles": 2,
+    "rate": 0.5,
+    "wilson95": [
+      0.0945,
+      0.9055
+    ]
+  },
+  "p1": {
+    "wins": 1,
+    "battles": 1,
+    "rate": 1.0,
+    "wilson95": [
+      0.2065,
+      1.0
+    ]
+  },
+  "p2": {
+    "wins": 0,
+    "battles": 1,
+    "rate": 0.0,
+    "wilson95": [
+      0.0,
+      0.7935
+    ]
+  },
+  "decisions": 40,
+  "fallback_decisions": 0,
+  "illegal_choices": 0,
+  "api_errors": 0,
+  "timeouts": 0,
+  "agent_exceptions": 0,
+  "random_moves": 0,
+  "benchmark_fallback_battles": 0,
+  "models_reported": [
+    "None"
+  ],
+  "latency_mean_ms": 183.2,
+  "latency_p95_ms": 499.9,
+  "calls_per_battle": 19.5,
+  "input_tokens_per_battle": 34863.5,
+  "usd_per_battle": 0.0034865,
+  "benchmark_usd_per_battle": 0.0,
+  "usd": 0.006973,
+  "usd_added_to_cap": 0.006972699999999998,
+  "usd_total_on_cap": 0.40345039399999894
+}

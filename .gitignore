@@ -66,3 +66,6 @@ logs/
 # Tiny policy (#171): decision logs and checkpoints stay local. Never commit data or weights.
 /data/
 /checkpoints/
+
+# Full prompts and replies of arena.decision_match runs (tens of MB)
+results/**/llm-logs/

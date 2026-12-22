@@ -81,6 +81,35 @@ def action_label(state: BattleState, action: Action) -> str:
     return f"Move {name}" + (" with Terastallization" if action.terastallize else "")
 
 
+def state_lines(state: BattleState, memory: BattleMemory) -> List[str]:
+    """The position and this battle's log as text: no damage numbers and no list of actions. The decision-model agents
+    (``agents/decision``) send the same lines, so both sides of that comparison see the same facts."""
+    parts: List[str] = [f"Turn {state.turn_number}"]
+    if state.force_switch:
+        parts.append("Your active Pokémon fainted: you must switch.")
+    parts += prompts._describe_side("Your", state.active_pokemon, state.team, state.field.side_conditions, "Moves")
+    parts += prompts._describe_side("Opponent", state.opponent_active, state.opponent_revealed_team,
+                                    state.field.opponent_side_conditions, "Known moves")
+    unseen = (state.opponent_team_size or 0) - len(state.opponent_revealed_team)
+    if unseen > 0:
+        parts.append(f"Opponent Pokémon not seen yet: {unseen}")
+    if state.field.weather:
+        parts.append(f"Weather: {state.field.weather}")
+    if state.field.terrain:
+        parts.append(f"Terrain: {state.field.terrain}")
+    if state.trick_room:
+        parts.append("Trick Room is up.")
+    if state.can_terastallize:
+        parts.append("You can still Terastallize (once per battle).")
+    recent = memory.recent_lines()
+    if recent:
+        parts += ["", "This battle so far:", *recent]
+    habits = memory.habit_lines()
+    if habits:
+        parts += ["", "Opponent habits:", *habits]
+    return parts
+
+
 @dataclass
 class Ask:
     """What one decision's model calls came to."""
@@ -151,29 +180,7 @@ class PorimonAgent(LLMAgent):
     # --- the decision ---
 
     def prompt(self, state: BattleState, legal: List[Action]) -> List[Dict[str, str]]:
-        parts: List[str] = [f"Turn {state.turn_number}"]
-        if state.force_switch:
-            parts.append("Your active Pokémon fainted: you must switch.")
-        parts += prompts._describe_side("Your", state.active_pokemon, state.team, state.field.side_conditions, "Moves")
-        parts += prompts._describe_side("Opponent", state.opponent_active, state.opponent_revealed_team,
-                                        state.field.opponent_side_conditions, "Known moves")
-        unseen = (state.opponent_team_size or 0) - len(state.opponent_revealed_team)
-        if unseen > 0:
-            parts.append(f"Opponent Pokémon not seen yet: {unseen}")
-        if state.field.weather:
-            parts.append(f"Weather: {state.field.weather}")
-        if state.field.terrain:
-            parts.append(f"Terrain: {state.field.terrain}")
-        if state.trick_room:
-            parts.append("Trick Room is up.")
-        if state.can_terastallize:
-            parts.append("You can still Terastallize (once per battle).")
-        recent = self.memory.recent_lines()
-        if recent:
-            parts += ["", "This battle so far:", *recent]
-        habits = self.memory.habit_lines()
-        if habits:
-            parts += ["", "Opponent habits:", *habits]
+        parts = state_lines(state, self.memory)
         notes = self.store.retrieve(state, exclude_battle=state.battle_id) if self.store else []
         if notes:
             parts += ["", "Notes from earlier battles:", *notes]
