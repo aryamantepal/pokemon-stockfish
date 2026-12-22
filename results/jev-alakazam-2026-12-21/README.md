@@ -23,4 +23,4 @@ The annotations come from the same damage calculator as our own agents, so this 
 
 There were no fallbacks, illegal choices, API errors, timeouts or random moves in 200 battles. The runs cost $0.359 at Jev's full price. They ran at the same time on one budget file, so `usd_added_to_cap` in each `summary.json` includes the other run's spending; `usd` is the run's own.
 
-This says nothing about Porimon, which has not been played.
+This says nothing about Porimon, which Jev has not played.

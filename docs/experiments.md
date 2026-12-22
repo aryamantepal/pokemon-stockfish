@@ -33,6 +33,14 @@ Branches are kept, not merged. A result linked to a branch has its write-up and 
 | Nash root in Mewtwo | -3.6 (1,000 seeds) | 0.097 | Points the wrong way | [`mewtwo-nash-2026-12-08`](../results/mewtwo-nash-2026-12-08/README.md), [#190](https://github.com/aryamantepal/pokemon-stockfish/pull/190) |
 | More simulations per pair: 2x and 4x | -1.2 and -4.0 (500 seeds) | 0.73 and 0.18 | Not stronger. The 4x run broke down near its end; on its clean battles it was level (-0.2) | [`search-budget`](https://github.com/aryamantepal/pokemon-stockfish/blob/search-budget/results/search-budget/README.md), [#215](https://github.com/aryamantepal/pokemon-stockfish/pull/215) |
 
+## Decision models: an API model picks the move, no search
+
+Win rates over 100 battles, not gaps against Mewtwo's own score. Details in [`decision-models.md`](decision-models.md).
+
+| Experiment | Result | p | Outcome | Write-up |
+|---|---|---|---|---|
+| Gemini Decision 2 and Jev score each legal action; options are bare names or carry our damage calculator's facts | Against Alakazam, bare then annotated: Gemini 55% and 70%, Jev 12% and 44%. Gemini annotated: 36% against Mewtwo, 68% against Jev, 72% against Porimon | Annotated v bare: 0.03 (Gemini), 4.4e-07 (Jev) | The facts help both models. Gemini beats Alakazam but loses to Mewtwo, which uses no model | [`gemini2-followup-2026-12-21`](../results/gemini2-followup-2026-12-21/README.md), [`gemini2-alakazam`](../results/gemini2-alakazam-2026-12-21/README.md), [`jev-alakazam`](../results/jev-alakazam-2026-12-21/README.md), [#233](https://github.com/aryamantepal/pokemon-stockfish/pull/233) |
+
 ## TinyPolicy: 2.1M parameters, no search
 
 Win rates against Mewtwo over 500 battles. The same checkpoint scored 34.2% and 30.2% on the same seeds on two days, so gaps of about 4 points are noise.
