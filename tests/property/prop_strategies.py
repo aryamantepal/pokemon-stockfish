@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import copy
-from typing import List, Optional, Tuple
+from typing import List, Tuple
 
 from hypothesis import strategies as st
 
@@ -132,7 +132,3 @@ def view_pairs(draw, **kwargs) -> Tuple[BattleState, BattleState]:
 def actions_for(state: BattleState) -> st.SearchStrategy[Action]:
     legal = state.get_legal_actions()
     return st.sampled_from(legal) if legal else st.just(Action.create_move("struggle"))
-
-
-def equal_states(a: Optional[object], b: Optional[object]) -> bool:
-    return a == b

@@ -26,10 +26,6 @@ N_MOVES = 4
 N_SWITCHES = 5
 MOVE, TERA, SWITCH = 0, N_MOVES, 2 * N_MOVES  # the first slot of each kind
 N_SLOTS = SWITCH + N_SWITCHES
-SLOT_NAMES = tuple(
-    [f"move {i + 1}" for i in range(N_MOVES)] + [f"tera {i + 1}" for i in range(N_MOVES)]
-    + [f"switch {j + 1}" for j in range(N_SWITCHES)]
-)
 
 
 @dataclass

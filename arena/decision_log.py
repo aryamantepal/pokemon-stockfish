@@ -179,7 +179,6 @@ class DecisionLog:
         self.run = run
         self.sides = tuple(sides)
         self.path = self.directory / f"{run}-{os.getpid()}{SHARD_SUFFIX}"
-        self.rows_written = 0
 
     def logs(self, side: str) -> bool:
         return side in self.sides
@@ -193,7 +192,6 @@ class DecisionLog:
         text = "".join(json.dumps({**head, **row}, separators=(",", ":")) + "\n" for row in rows)
         with gzip.open(self.path, "at", encoding="utf-8") as f:
             f.write(text)
-        self.rows_written += len(rows)
 
 
 def shard_paths(paths: Iterable[PathLike]) -> List[Path]:

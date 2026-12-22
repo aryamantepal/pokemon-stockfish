@@ -100,7 +100,7 @@ def test_evaluation_counts_boosts_for_each_side():
 
 
 def test_evaluation_scales_boosts_by_hp_and_drops_them_on_a_faint():
-    me, opp = mon("Mon1", ("normal",), moves=[move("surf", "water")]), mon("Mon2", ("normal",))
+    me = mon("Mon1", ("normal",), moves=[move("surf", "water")])
     me.boosts.update(spa=2, spe=2)
     full = SearchBot._boost_value(me)
     me.current_hp = 100

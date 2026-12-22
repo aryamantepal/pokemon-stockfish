@@ -48,7 +48,6 @@ from eval_metrics import action_key, collapse_keys  # noqa: E402
 from pkmn_engine.agent import BaseAgent  # noqa: E402
 from pkmn_engine.showdown_sim import ShowdownSimEngine  # noqa: E402
 
-PROPOSE_N = 30
 PREDICT_N = 30
 EVAL_PAIRS_MAX = 40
 LEGALITY_N = 30
