@@ -13,8 +13,10 @@ from __future__ import annotations
 import copy
 import logging
 import math
+import statistics
 import time
-from typing import Dict, List, Optional, Sequence, Tuple
+from collections import deque
+from typing import Deque, Dict, List, Optional, Sequence, Tuple
 
 from pkmn_engine.action import Action
 from pkmn_engine.agent import BaseAgent
@@ -62,10 +64,25 @@ ROUND_CAP_S = 0.30
 # A pair normally costs about 0.5 ms. No timing sample counts for more than this (a paused process once
 # timed a round at 640 s a pair); at this cost a round of even two pairs is past the cap anyway.
 PAIR_SAMPLE_CAP_S = ROUND_CAP_S
-# After this many decisions in a row that skipped the lookahead as too slow, time a few pairs again.
+# The estimate is the median of this many rounds, so one slow round doesn't switch the lookahead off...
+PAIR_SAMPLES_KEPT = 5
+# ...unless that round took this long, close to the 500 ms deadline: then it is the estimate at once. Three missed
+# deadlines in a row forfeit the battle, and a median alone would let three slow rounds start.
+OVERRUN_S = 0.35
+# Every this many decisions in a row that skip the lookahead as too slow, time some pairs again.
 # Nothing is timed while rounds are skipped, so without this a high estimate never comes down.
-RETIME_EVERY = 5
-RETIME_PAIRS = 4
+RETIME_EVERY = 2
+# How many pairs that times. Each call has a fixed cost (building the battle, sampling sets), so a few pairs overstate
+# the cost of a full round: 4 by about half. Fewer when, at the current estimate, they would take over RETIME_S.
+RETIME_PAIRS = 16
+RETIME_MIN_PAIRS = 4
+RETIME_S = 0.15
+# ``warm_up`` plays this many rounds, or stops after this long. A new Node process takes 2 to 9 times as long a pair
+# until V8 has compiled the simulator.
+WARM_UP_ROUNDS = 60
+WARM_UP_S = 20.0
+WARM_UP_MONS = (("garchomp", "earthquake"), ("tyranitar", "stoneedge"), ("gengar", "shadowball"),
+                ("gyarados", "waterfall"), ("scizor", "bulletpunch"), ("starmie", "surf"))
 # The Showdown subprocess gets slower after a few hundred battles; start a fresh one.
 ENGINE_RECYCLE_BATTLES = 150
 
@@ -150,6 +167,7 @@ class SearchBot(BaseAgent):
         self.worst_case_weight = worst_case_weight
         self.fallback = DeterministicEngine(seed=42)
         self._pair_seconds = 0.0  # running estimate of one step_many pair's cost
+        self._pair_samples: Deque[float] = deque(maxlen=PAIR_SAMPLES_KEPT)  # the last rounds' costs it comes from
         self._skipped_rounds = 0  # decisions in a row whose first round was too slow to start
         self._announced_engine = False
         self._calibrated = False
@@ -171,7 +189,34 @@ class SearchBot(BaseAgent):
         self._announced_engine = False
         self._calibrated = False
         self._pair_seconds = 0.0
+        self._pair_samples.clear()
         self._skipped_rounds = 0
+
+    def warm_up(self) -> None:
+        """Starts the lookahead process and plays full rounds on it, so that it is at full speed for the first battle.
+        ``arena.serve`` calls this before it accepts challenges; nothing else does."""
+        self._calibrate_engine()
+        engine = self.engine
+        if not hasattr(engine, "step_many"):
+            return
+        start, rounds = time.perf_counter(), 0
+        team1 = [_probe_mon(*m) for m in WARM_UP_MONS]
+        team2 = [_probe_mon(*m) for m in reversed(WARM_UP_MONS)]
+        try:
+            while rounds < WARM_UP_ROUNDS and time.perf_counter() - start < WARM_UP_S:
+                me, opp = team1[rounds % len(team1)], team2[rounds % len(team2)]
+                s1 = BattleState("warm-up", 1, me, team1, opp, [opp], BattleField())
+                s2 = BattleState("warm-up", 1, opp, team2, me, [me], BattleField())
+                pairs = [(ours, theirs) for ours in s1.get_legal_actions() for theirs in self._replies(engine, s2)]
+                began = time.perf_counter()
+                engine.step_many(s1, s2, pairs)
+                self._time_sample((time.perf_counter() - began) / len(pairs), len(pairs))
+                rounds += 1
+        except RuntimeError as e:
+            logger.warning("%s: could not warm up the lookahead simulator: %s", self.name, (str(e).splitlines() or [""])[0])
+            return
+        logger.info("%s warmed up its lookahead simulator: %d rounds in %.1f s, %.2f ms a pair",
+                    self.name, rounds, time.perf_counter() - start, self._pair_seconds * 1000)
 
     def _calibrate_engine(self) -> None:
         if self._calibrated:
@@ -194,17 +239,23 @@ class SearchBot(BaseAgent):
                 self.name, (str(e).splitlines() or [""])[0],
             )
             return
-        self._pair_seconds = min((time.perf_counter() - start) / len(pairs), PAIR_SAMPLE_CAP_S)
+        self._restart_estimate((time.perf_counter() - start) / len(pairs))
 
-    def _time_sample(self, per_pair: float) -> None:
-        """Folds one round's cost a pair into the estimate, clamped to PAIR_SAMPLE_CAP_S. A slower round
-        becomes the estimate at once, so the next decision does not repeat it against the clock; a faster
-        one decays it (EWMA)."""
-        per_pair = min(per_pair, PAIR_SAMPLE_CAP_S)
-        if not self._pair_seconds or per_pair > self._pair_seconds:
-            self._pair_seconds = per_pair
-        else:
-            self._pair_seconds += 0.3 * (per_pair - self._pair_seconds)
+    def _restart_estimate(self, per_pair: float) -> None:
+        """Makes one measurement the whole estimate, clamped to PAIR_SAMPLE_CAP_S."""
+        self._pair_samples.clear()
+        self._pair_seconds = min(per_pair, PAIR_SAMPLE_CAP_S)
+        self._pair_samples.append(self._pair_seconds)
+
+    def _time_sample(self, per_pair: float, pairs: int = 1) -> None:
+        """Folds the cost a pair of one round of ``pairs`` into the estimate, the median of the last
+        PAIR_SAMPLES_KEPT rounds. A round that took OVERRUN_S or more becomes the estimate at once, so the next
+        decision does not repeat it against the clock."""
+        if per_pair * pairs >= OVERRUN_S:
+            self._restart_estimate(per_pair)
+            return
+        self._pair_samples.append(per_pair)
+        self._pair_seconds = statistics.median(self._pair_samples)
 
     @property
     def engine(self):
@@ -427,9 +478,9 @@ class SearchBot(BaseAgent):
                         if self._skipped_rounds < RETIME_EVERY:
                             raise _OutOfTime(f"{len(pairs)} pairs at {self._pair_seconds * 1000:.2f} ms each")
                         # The estimate is stale: replace it with a fresh measurement and try again
-                        probe = [(actions[i], replies[j]) for i, j in pairs[:RETIME_PAIRS]]
+                        probe = [(actions[i], replies[j]) for i, j in pairs[:max(RETIME_MIN_PAIRS, min(RETIME_PAIRS, int(RETIME_S / self._pair_seconds)))]]
                         engine.step_many(state, opp_state, probe)
-                        self._pair_seconds = min((time.perf_counter() - start) / len(probe), PAIR_SAMPLE_CAP_S)
+                        self._restart_estimate((time.perf_counter() - start) / len(probe))
                         self._skipped_rounds = 0
                         start = time.perf_counter()
                         projected = len(pairs) * self._pair_seconds
@@ -437,7 +488,7 @@ class SearchBot(BaseAgent):
                             raise _OutOfTime(f"{len(pairs)} pairs at {self._pair_seconds * 1000:.2f} ms each (re-timed)")
                 results = engine.step_many(state, opp_state, [(actions[i], replies[j]) for i, j in pairs])
                 self._skipped_rounds = 0
-                self._time_sample((time.perf_counter() - start) / len(pairs))
+                self._time_sample((time.perf_counter() - start) / len(pairs), len(pairs))
                 for (i, j), result in zip(pairs, results):
                     totals[i, j] = totals.get((i, j), 0.0) + self.evaluate_state(result.state1, result.state2)
                     counts[i, j] = counts.get((i, j), 0) + 1

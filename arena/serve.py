@@ -302,6 +302,9 @@ def main(argv: Optional[List[str]] = None) -> None:
     if is_fixed_team_format(battle_format) and not args.team:
         parser.error(f"{battle_format} needs --team")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
+    warm_up = getattr(agent, "warm_up", None)
+    if warm_up is not None:
+        warm_up()  # before the bot logs in, so no battle waits for it
     try:
         asyncio.run(serve(agent, username, battle_format, team, host, port, args.max_battles, timeout, args.results, args.replays,
                          args.trainers or serves_trainer_formats(username), args.accounts))

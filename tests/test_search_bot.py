@@ -1,6 +1,9 @@
 import logging
 import random
 import time
+
+import pytest
+
 from agents.random.agent import RandomBot
 from agents.v1_search.agent import (
     NOOP_SWITCH_MARGIN, PAIR_SAMPLE_CAP_S, RETIME_EVERY, TERA_COST_EARLY, TERA_COST_LATER, SearchBot, tera_cost,
@@ -382,6 +385,54 @@ def test_one_stalled_round_does_not_shut_off_the_lookahead():
         bot.choose_action(battle(me, opp))
     assert bot.fallbacks == {"too_slow": RETIME_EVERY - 1}
     assert bot._pair_seconds < 2 * normal + 0.001
+
+
+def test_one_slowish_round_does_not_move_the_estimate_but_an_overrun_does():
+    bot = SearchBot(engine=ShowdownLikeEngine(seed=0))
+    for _ in range(3):
+        bot._time_sample(0.002, 50)
+    bot._time_sample(0.006, 50)  # 300 ms: slow, but inside the clock
+    assert bot._pair_seconds == 0.002
+    bot._time_sample(0.009, 50)  # 450 ms: the next round must not start blind
+    assert bot._pair_seconds == 0.009
+    bot._time_sample(0.003, 50)  # the rounds before the overrun no longer count
+    assert bot._pair_seconds == pytest.approx(0.006)
+
+
+def test_re_timing_uses_fewer_pairs_the_slower_the_estimate():
+    sizes = []
+
+    class Recording(ShowdownLikeEngine):
+        def step_many(self, s1, s2, pairs, **kwargs):
+            sizes.append(len(pairs))
+            return super().step_many(s1, s2, pairs)
+
+    me = mon("Pikachu", ("electric",), moves=[move(f"m{k}", "electric") for k in range(4)])
+    opp = mon("Squirtle", ("water",), moves=[move("surf", "water")])  # 4 x 4 pairs
+    for estimate, probe in ((0.02, 7), (0.3, 4)):
+        bot = SearchBot(engine=Recording(seed=0), max_samples=1)
+        bot._pair_seconds, bot._skipped_rounds = estimate, RETIME_EVERY - 1
+        sizes.clear()
+        bot.choose_action(battle(me, opp))
+        assert sizes == [probe, 16]  # the re-timing, then the full round it lets through
+
+
+def test_warm_up_plays_full_rounds_and_sets_the_estimate(monkeypatch):
+    from agents.v1_search import agent as agent_mod
+
+    monkeypatch.setattr(agent_mod, "WARM_UP_ROUNDS", 7)
+    sizes = []
+
+    class Recording(ShowdownLikeEngine):
+        def step_many(self, s1, s2, pairs, **kwargs):
+            sizes.append(len(pairs))
+            return super().step_many(s1, s2, pairs)
+
+    bot = SearchBot(engine=Recording(seed=0))
+    bot.warm_up()
+    assert len(sizes) == 2 + 7 and min(sizes[2:]) >= 6 * 4  # calibration, then a move and 5 switches against 4 replies
+    assert bot._pair_seconds > 0 and bot._calibrated
+    SearchBot(engine=DeterministicEngine(seed=1)).warm_up()  # the fast sim has nothing to warm up
 
 
 def test_a_slow_engine_is_still_skipped_after_re_timing():
