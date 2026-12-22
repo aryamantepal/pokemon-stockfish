@@ -20,7 +20,7 @@ from typing import Dict, List
 
 from eval_known_failures import _dmg, alakazam, corviknight, garchomp, gengar, slowbro, toxapex, tyranitar, views
 from pkmn_engine.damage_calc import effective_speed
-from pkmn_engine.state import BattleState, PokemonState
+from pkmn_engine.state import PokemonState
 
 
 def _tera(mon: PokemonState) -> PokemonState:

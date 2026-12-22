@@ -11,7 +11,6 @@ from pathlib import Path
 
 import pytest
 
-import agents.mcts_nollm.agent as mcts_agent
 import agents.v1_search.agent as search_agent
 from agents.mcts_nollm import search
 from agents.mcts_nollm.agent import MCTSNoLLM
@@ -21,7 +20,6 @@ from arena.runner import (
     FALLBACK_FIELDS, MissingFallbackFields, ResultsWriter, TimedAgentWrapper, battle_record, fallback_fields,
     load_agent_from_path, new_battle_clock, run_tournament, validate_fallback_fields,
 )
-from pkmn_engine.action import Action
 from pkmn_engine.agent import FALLBACK_REASONS, BaseAgent, LookaheadFallbackError
 from pkmn_engine.showdown_sim import available as showdown_installed
 from tests.test_pokechamp import lethal_position

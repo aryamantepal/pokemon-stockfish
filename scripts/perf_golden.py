@@ -290,7 +290,6 @@ def _fast_battles() -> List[Dict[str, Any]]:
 
 def _local_battles() -> List[Dict[str, Any]]:
     """Seeded local Showdown battles with the search agents given budgets that cannot expire."""
-    import agents.v1_search.agent as v1
     from agents.v0_heuristic.agent import HeuristicBot
     from agents.v1_search.agent import SearchBot
     from arena.local import BattleHost, play_battle

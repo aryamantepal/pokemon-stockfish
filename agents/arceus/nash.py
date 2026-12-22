@@ -23,7 +23,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 import numpy as np
 
 from agents.pokechamp import search
-from agents.pokechamp.search import Budget, Engine, Roles, SearchTimeout
+from agents.pokechamp.search import Engine, Roles, SearchTimeout
 from pkmn_engine.action import Action
 from pkmn_engine.state import BattleState
 

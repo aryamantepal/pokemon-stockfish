@@ -38,7 +38,7 @@ import os
 import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, Iterable, Iterator, List, Optional
+from typing import Dict, Iterable, Iterator, List, Optional
 
 SCORES = {"win": 1.0, "loss": 0.0, "draw": 0.5}
 LIST_FIELDS = ("candidates", "replies", "leaf_scores", "eval_components")

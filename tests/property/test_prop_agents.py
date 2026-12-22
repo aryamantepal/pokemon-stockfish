@@ -4,23 +4,19 @@ import copy
 import math
 import random
 
-import pytest
 from hypothesis import assume, given, settings, strategies as st
 
 from agents.max_power.agent import MaxPowerBot
 from agents.pokechamp_nollm.agent import PokeChampNoLLM
 from agents.random.agent import RandomBot
 from agents.v0_heuristic.agent import HeuristicBot
-from agents.v1_search.agent import (EVAL_WEIGHTS, NOOP_SWITCH_MARGIN, SWEEP_HITS, SearchBot, TERA_COST_EARLY, TERA_COST_LATER,
+from agents.v1_search.agent import (NOOP_SWITCH_MARGIN, SWEEP_HITS, SearchBot, TERA_COST_EARLY, TERA_COST_LATER,
                                     tera_cost)
 from pkmn_engine.action import Action
-from pkmn_engine.damage_calc import calculate_damage
 from pkmn_engine.deterministic import DeterministicEngine
 from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
 
-from prop_strategies import battle_states, pokemon
-
-import arena.runner as runner
+from prop_strategies import battle_states
 
 
 def legal_or_struggle(state, action):
@@ -52,7 +48,6 @@ def test_the_pokechamp_search_without_an_llm_chooses_a_legal_action(state, seed)
 
 
 # --- HeuristicBot: accuracy is applied once (#66) ---------------------------------------------------
-
 
 
 # --- MaxPowerBot -----------------------------------------------------------------------------------

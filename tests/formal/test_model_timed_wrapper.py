@@ -11,7 +11,6 @@ action), MISS (past the deadline) and RESET (a new battle starts; RESET_HUNG whe
 """
 
 import itertools
-import os
 
 import pytest
 

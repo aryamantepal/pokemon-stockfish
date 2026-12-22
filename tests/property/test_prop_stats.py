@@ -3,7 +3,6 @@
 import itertools
 import math
 
-import pytest
 from hypothesis import assume, given, settings, strategies as st
 
 from arena.cross_eval import fit_ratings, report, wilson as wilson_text
