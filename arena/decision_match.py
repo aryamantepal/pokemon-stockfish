@@ -43,17 +43,21 @@ class CapReached(RuntimeError):
 
 def estimate_usd(provider: str, model: str, options: str, matches: int, benchmark: str) -> Dict[str, float]:
     calls = matches * CALLS_PER_BATTLE
-    model_usd = price_for(provider, model).cost(calls * TOKENS_PER_CALL[options], 0)
-    porimon_usd = matches * PORIMON_USD_PER_BATTLE if benchmark == PORIMON else 0.0
-    return {"calls": calls, "model_usd": model_usd, "porimon_usd": porimon_usd, "total_usd": model_usd + porimon_usd}
+    tokens = calls * TOKENS_PER_CALL[options]
+    model_usd = price_for(provider, model).cost(tokens, 0)
+    opponent_usd = matches * PORIMON_USD_PER_BATTLE if benchmark == PORIMON else 0.0
+    for path, other, default in AGENTS.values():  # the other decision model, on the same options
+        if benchmark == path:
+            opponent_usd = price_for(other, default).cost(tokens, 0)
+    return {"calls": calls, "model_usd": model_usd, "opponent_usd": opponent_usd, "total_usd": model_usd + opponent_usd}
 
 
-def configure(model: str, options: str, out: Path, max_usd: float, budget_file: Path) -> None:
+def configure(provider: str, model: str, options: str, out: Path, max_usd: float, budget_file: Path) -> None:
     """Sets the environment the agents' processes inherit. Tracing is off whatever ``.env.local`` says."""
     for name in [n for n in os.environ if n.startswith("LANGFUSE_")]:
         del os.environ[name]
     os.environ.update({
-        "DECISION_MODEL": model, "DECISION_OPTIONS": options,
+        f"DECISION_MODEL_{provider.upper()}": model, "DECISION_OPTIONS": options,
         "PORIMON_PROVIDER": "deepseek", "PORIMON_MODEL": "deepseek-chat", "PORIMON_TOOLS": "precomputed",
         "PORIMON_MEMORY_DIR": "off",
         "ARENA_LLM_TOTAL_USD": str(max_usd), "ARENA_LLM_TOTAL_PATH": str(budget_file.resolve()),
@@ -66,13 +70,14 @@ def read_jsonl(path: Path) -> List[Dict[str, Any]]:
         return [json.loads(line) for line in f if line.strip()]
 
 
-def decision_rows(out: Path, seed: int) -> Iterator[Dict[str, Any]]:
-    """The decision lines of the run's logs, with the battle's index, seed and the side the decision model played."""
+def decision_rows(out: Path, seed: int, provider: Optional[str] = None) -> Iterator[Dict[str, Any]]:
+    """The decision lines of the run's logs, with the battle's index, seed and the side the model played. When the
+    opponent is a decision model too, its lines are here as well: ``provider`` tells them apart."""
     for path in sorted((out / "llm-logs").glob("*/*.jsonl")):
         for row in read_jsonl(path):
             if row.get("event") == "decision" and "variant" in row:
                 index = int(row["battle"].rsplit("-", 1)[1]) - 1
-                yield {"battle_id": row["battle"], "index": index, "seed": seed, "side": "p1" if index % 2 == 0 else "p2",
+                yield {"battle_id": row["battle"], "index": index, "seed": seed, "side": "p1" if (index % 2 == 0) == (provider in (None, row["provider"])) else "p2",
                        **{k: v for k, v in row.items() if k not in ("event", "battle")}}
 
 
@@ -113,7 +118,7 @@ def _commit() -> str:
 
 
 def play(challenger: str, benchmark: str, *, out: Path, matches: int, seed: int, workers: int = 1, first_battle: int = 1,
-         settings: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+         settings: Optional[Dict[str, Any]] = None, provider: Optional[str] = None) -> Dict[str, Any]:
     """Plays the battles with the environment ``configure`` set, and writes ``out``'s files. Returns the summary."""
     from arena.local import BattleResult, run_local_tournament
 
@@ -136,13 +141,13 @@ def play(challenger: str, benchmark: str, *, out: Path, matches: int, seed: int,
         stalled = stats.stalled_battles
     except CapReached as e:
         stopped = f"cap reached: {e}"
-    decisions = list(decision_rows(out, seed))
+    decisions = list(decision_rows(out, seed, provider))
     with gzip.open(out / "decisions.jsonl.gz", "wt", encoding="utf-8") as f:
         f.writelines(json.dumps(row) + "\n" for row in decisions)
     cap.exhausted()  # reads what the workers spent
     summary = {**(settings or {}), "commit": _commit(), "format": FORMAT, "seed": seed, "first_battle": first_battle,
                "matches_asked": matches, "stalled_battles": stalled, "stopped": stopped,
-               **summarize_run(read_jsonl(results), decisions),
+               **summarize_run(read_jsonl(results), [d for d in decisions if provider in (None, d["provider"])]),
                "usd_added_to_cap": cap.spent_usd - before, "usd_total_on_cap": cap.spent_usd}
     (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     return summary
@@ -153,7 +158,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p.add_argument("--provider", choices=sorted(AGENTS), required=True)
     p.add_argument("--model", help="Default: jev-1.16.0 or gemini-decision-2.")
     p.add_argument("--options", choices=["bare", "annotated"], required=True)
-    p.add_argument("--benchmark", default=PORIMON, help="Default: Porimon. v0-heuristic and v1-search are free opponents.")
+    p.add_argument("--benchmark", default=PORIMON, help="Default: Porimon. v0-heuristic and v1-search are free opponents; agents/jev/agent.py is the other decision model.")
     p.add_argument("--matches", type=int, default=10)
     p.add_argument("--first-battle", type=int, default=1)
     p.add_argument("--seed", type=int, required=True)
@@ -174,7 +179,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         p.error(str(e))
     left = args.max_usd - budget.spent_usd
     print(f"{model}, {args.options} options, {args.matches} battles against {args.benchmark}: about {estimate['calls']:.0f} "
-          f"decision calls (${estimate['model_usd']:.2f}) plus the opponent (${estimate['porimon_usd']:.2f}), "
+          f"decision calls (${estimate['model_usd']:.2f}) plus the opponent (${estimate['opponent_usd']:.2f}), "
           f"${estimate['total_usd']:.2f} in all. ${left:.2f} of the ${args.max_usd:.2f} cap is left.")
     if budget.exhausted() or estimate["total_usd"] > left:
         p.error("the estimate does not fit what is left of the cap (or the budget file can't be read)")
@@ -185,9 +190,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         p.error(f"{args.out} is not empty: give each run its own folder")
     args.out.mkdir(parents=True, exist_ok=True)
     load_env_file()
-    configure(model, args.options, args.out, args.max_usd, args.budget_file)
+    configure(provider, model, args.options, args.out, args.max_usd, args.budget_file)
     summary = play(path, args.benchmark, out=args.out, matches=args.matches, seed=args.seed, workers=args.workers,
-                   first_battle=args.first_battle, settings={"model": model, "options": args.options, "benchmark": args.benchmark})
+                   first_battle=args.first_battle, provider=provider, settings={"model": model, "options": args.options, "benchmark": args.benchmark})
     print(json.dumps(summary, indent=2))
     return 1 if summary["stopped"] else 0
 

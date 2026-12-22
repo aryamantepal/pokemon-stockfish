@@ -1,4 +1,5 @@
-"""Gemini Decision 1 and 2 as a battle agent (#225): Jev's agent on another provider. ``DECISION_MODEL`` picks the model."""
+"""Gemini Decision 1 and 2 as a battle agent (#225): Jev's agent on another provider. ``DECISION_MODEL_GEMINI``
+picks the model."""
 
 from typing import Optional
 

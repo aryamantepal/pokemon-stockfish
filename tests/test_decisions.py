@@ -330,13 +330,13 @@ def configured(tmp_path, monkeypatch):
     for name in [*os.environ]:  # ``configure`` writes to os.environ: undone by monkeypatch
         if name.startswith("LANGFUSE_"):
             monkeypatch.delenv(name)
-    for name in ("DECISION_MODEL", "DECISION_OPTIONS", "PORIMON_PROVIDER", "PORIMON_MODEL", "PORIMON_TOOLS", "PORIMON_MEMORY_DIR",
+    for name in ("DECISION_MODEL_TYPESAFE", "DECISION_MODEL_GEMINI", "DECISION_OPTIONS", "PORIMON_PROVIDER", "PORIMON_MODEL", "PORIMON_TOOLS", "PORIMON_MEMORY_DIR",
                  "ARENA_LLM_TOTAL_USD", "ARENA_LLM_TOTAL_PATH", "ARENA_LLM_LOG_DIR"):
         monkeypatch.setenv(name, "")
     monkeypatch.setenv("TYPESAFE_API_KEY", "test-key")
     out = tmp_path / "out"
     out.mkdir()
-    decision_match.configure("jev-1.16.0", "annotated", out, 8.0, tmp_path / "total.json")
+    decision_match.configure("typesafe", "jev-1.16.0", "annotated", out, 8.0, tmp_path / "total.json")
 
     def write(tokens):
         path = tmp_path / "fake_agent.py"
@@ -344,6 +344,38 @@ def configured(tmp_path, monkeypatch):
         return str(path)
 
     return out, write
+
+
+@needs_showdown
+def test_two_decision_models_play_each_other_and_are_told_apart(configured, tmp_path):
+    out, write = configured
+    jev = write(1000)
+    gemini = tmp_path / "fake_gemini.py"
+    gemini.write_text(
+        FAKE_AGENT.replace("TOKENS", "2000").replace("agents.jev.agent import JevAgent", "agents.gemini_decision.agent import GeminiDecisionAgent")
+        .replace("FakeJev(JevAgent)", "FakeGemini(GeminiDecisionAgent)").replace('"typesafe", "jev-1.16.0", "Jev"', '"gemini", "gemini-decision-2", "Gemini"')
+        .replace('"fake-1"', '"fake-2"'))
+    os.environ["GEMINI_API_KEY"] = "test-key"
+    try:
+        summary = decision_match.play(str(gemini), jev, out=out, matches=2, seed=3, provider="gemini")
+    finally:
+        del os.environ["GEMINI_API_KEY"]
+    with gzip.open(out / "decisions.jsonl.gz", "rt") as f:
+        seats = {(d["index"], d["provider"], d["side"]) for d in map(json.loads, f)}
+    assert seats == {(0, "gemini", "p1"), (0, "typesafe", "p2"), (1, "gemini", "p2"), (1, "typesafe", "p1")}
+    assert summary["models_reported"] == ["fake-2"] and summary["benchmark_usd_per_battle"] > 0
+
+
+def test_each_provider_has_its_own_model_setting(monkeypatch):
+    from agents.gemini_decision.agent import GeminiDecisionAgent
+
+    monkeypatch.setenv("TYPESAFE_API_KEY", "k")
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.setenv("DECISION_MODEL_GEMINI", "gemini-decision-1")
+    assert GeminiDecisionAgent().client.model == "gemini-decision-1" and JevAgent().client.model == "jev-1.16.0"
+    one = decision_match.estimate_usd("gemini", "gemini-decision-2", "bare", 10, "v0-heuristic")
+    both = decision_match.estimate_usd("gemini", "gemini-decision-2", "bare", 10, decision_match.AGENTS["jev"][0])
+    assert one["opponent_usd"] == 0 and both["opponent_usd"] > 0
 
 
 @needs_showdown

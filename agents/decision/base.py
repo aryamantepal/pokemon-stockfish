@@ -6,7 +6,8 @@ and one option per legal action. ``DECISION_OPTIONS`` picks what an option says:
 * ``bare``: its name only.
 * ``annotated`` (default): its name and what our calculator says about it (``options.describe``).
 
-``DECISION_MODEL`` overrides the subclass's model; it needs a price in ``arena.llm.PRICES``. When the call fails, the
+``DECISION_MODEL_TYPESAFE`` and ``DECISION_MODEL_GEMINI`` override that provider's model, so the two can play each other;
+a model needs a price in ``arena.llm.PRICES``. When the call fails, the
 answer is not an offered option or the cap is reached, ``HeuristicBot`` plays that turn and it is counted. Every
 decision is one ``"event": "decision"`` line in the battle's log.
 """
@@ -42,7 +43,7 @@ class DecisionAgent(LLMAgent):
         if self.variant not in VARIANTS:
             raise LLMConfigError(f"DECISION_OPTIONS must be one of {VARIANTS}, got {self.variant!r}")
         if client is None:  # reads the key; makes no call
-            client = DecisionClient(self.provider, os.environ.get("DECISION_MODEL", "").strip() or self.model, agent=name)
+            client = DecisionClient(self.provider, os.environ.get(f"DECISION_MODEL_{self.provider.upper()}", "").strip() or self.model, agent=name)
         super().__init__(f"{name}-{self.variant}", client)
         self.client = client
         self.memory = BattleMemory()

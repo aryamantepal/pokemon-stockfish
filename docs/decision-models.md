@@ -7,7 +7,7 @@ A decision model scores a fixed list of options and returns a probability for ea
 | [Gemini Decision 2](../results/gemini2-alakazam-2026-12-21/README.md) | 55% | 70% |
 | [Jev](../results/jev-alakazam-2026-12-21/README.md) | 12% | 44% |
 
-Gemini Decision 1 has not been run.
+Head to head with `annotated` options, [Gemini won 7 of 10 against Jev](../results/gemini2-jev-2026-12-21/README.md), too few battles to call. Gemini Decision 1 has not been run.
 
 Both share `agents/decision/base.py`. The model gets the position and battle log Porimon gets, without Porimon's damage report. `bare` options are names only. `annotated` options add damage range, type effectiveness, KO chance, speed order and the opponent's best attack. If a call fails or the pick was not offered, `HeuristicBot` plays the turn and it is counted.
 

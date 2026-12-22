@@ -790,8 +790,8 @@ class LLMClient:
         try:
             with self._lock:
                 path.parent.mkdir(parents=True, exist_ok=True)
-                with open(path, "a", encoding="utf-8") as f:
-                    f.write(json.dumps(record) + "\n")
+                with open(path, "ab", buffering=0) as f:  # one write, so two agents' lines in one file never mix
+                    f.write((json.dumps(record) + "\n").encode())
         except OSError as e:
             logger.error("Couldn't write the LLM log %s: %s", path, e)
 
