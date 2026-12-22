@@ -131,15 +131,6 @@ def clefable(**kw):
               kw.pop("moves", ["moonblast", "toxic", "flamethrower"]), **kw)
 
 
-def milotic(**kw):
-    return mk("milotic", ("water",), {"hp": 340, "atk": 150, "def": 240, "spa": 240, "spd": 280, "spe": 170},
-              kw.pop("moves", ["scald", "recover"]), **kw)
-
-
-def _filler(name: str, types=("normal",)) -> PokemonState:
-    return mk(name, types, {"hp": 300, "atk": 200, "def": 200, "spa": 200, "spd": 200, "spe": 150}, ["extremespeed"])
-
-
 # --- propose cases ---
 
 

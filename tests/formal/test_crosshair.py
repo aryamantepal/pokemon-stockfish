@@ -6,7 +6,6 @@ fails this test too, so a target can never silently drop from "proved" to "not c
 """
 
 import re
-import shutil
 import subprocess
 import sys
 from pathlib import Path

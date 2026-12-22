@@ -8,13 +8,12 @@ import tempfile
 from pathlib import Path
 
 import pytest
-from hypothesis import assume, given, settings, strategies as st
+from hypothesis import given, settings, strategies as st
 
 from agents.pokechamp.prompts import parse_score
 from agents.pokechamp.search import mixed_reduce
 from arena.ab import parse_config
 from arena.accounts import LEAGUES, load_accounts
-from arena.bots import to_id
 from arena.envfile import load_env_file, parse_env_text
 from arena.remote_agents import REMOTE_AGENTS, find_remote_agent, secret_variable
 from arena.replay import _clean, showdown_species

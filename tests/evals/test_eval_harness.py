@@ -9,11 +9,11 @@ import pytest
 import eval_known_failures as kf
 from eval_recorder import EvalRecorder
 from agents.pokechamp.fake_llm import FakeLLM
-from arena.llm import ChatResult, LLMError
+from arena.llm import LLMError
 from eval_backends import (EvalConfigError, LLMBackend, make_backend, parse_spec, reply_is_bare_number,
                            reply_is_clean_actions)
 from eval_fixtures import TAGS, TRUTH, Fixtures, case_ids, estimate_calls
-from eval_metrics import (action_key, assert_first_is, assert_legal, assert_ordered, assert_predicted,
+from eval_metrics import (assert_first_is, assert_legal, assert_ordered, assert_predicted,
                           assert_recall_at_k, assert_repeatable, chance_recall, chance_recall_set, collapse_keys, wilson)
 from eval_report import Record, render_compare, render_markdown, summarize
 from pkmn_engine.action import Action

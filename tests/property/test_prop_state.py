@@ -7,11 +7,11 @@ import copy
 
 from hypothesis import given, strategies as st
 
-from pkmn_engine.action import Action, ActionType
+from pkmn_engine.action import Action
 from pkmn_engine.bosses import calculate_stats
-from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState, clone_state, estimate_stat
+from pkmn_engine.state import clone_state, estimate_stat
 
-from prop_strategies import battle_states, moves, pokemon, teams
+from prop_strategies import battle_states, pokemon
 
 
 # --- Action -----------------------------------------------------------------------------------
@@ -74,8 +74,6 @@ def test_forced_switch_offers_only_switches(state, data):
     assert all(a.is_switch for a in legal)
     live_bench = [p for p in state.team if not p.is_fainted and p != state.active_pokemon]
     assert len(legal) == len(live_bench)
-
-
 
 
 @given(battle_states(hp_state="alive"))

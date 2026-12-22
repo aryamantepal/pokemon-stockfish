@@ -3,7 +3,7 @@
 Short-term: ``BattleMemory.observe`` runs at the start of each decision and fills in what the previous turn did, from
 ``state.last_turn_moves`` and the HP of each active, and counts the opponent's habits (moves per Pokémon, switches).
 
-Long-term: after a battle ``write_notes`` appends JSON lines to ``<dir>/notes.jsonl``: the opponent's revealed sets,
+Long-term: after a battle ``NoteStore.add`` appends JSON lines to ``<dir>/notes.jsonl``: the opponent's revealed sets,
 how each matchup went, and optionally a one-line lesson. ``NoteStore.retrieve`` picks the few notes that match the
 current position by species. The directory is chosen by the caller (the agent defaults to ``logs/porimon``, which git
 ignores), so no note is committed.

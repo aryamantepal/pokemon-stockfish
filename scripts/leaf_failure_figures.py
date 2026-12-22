@@ -414,7 +414,7 @@ def render_noise_vs_gap_svg(diag: dict[str, Any]) -> str:
         '.tick { font-size: 11px; fill: #57606a; }',
         '.ref { font-size: 11px; font-weight: 600; }',
         '</style>',
-        f'<text x="24" y="28" class="title">Repeat noise per scorer vs. best-two decision gap</text>',
+        '<text x="24" y="28" class="title">Repeat noise per scorer vs. best-two decision gap</text>',
         f'<text x="24" y="47" class="subtitle">Mean SD over 3 calls on the same position (n={n_singles} singles) vs. ground-truth gap between best two pairs ({n_dec} decisions)</text>',
     ]
 

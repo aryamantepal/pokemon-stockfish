@@ -16,7 +16,7 @@ from agents.v1_search.agent import EVAL_WEIGHTS, SearchBot
 from arena import llm
 from arena.runner import (ArenaStatistics, TimedAgentWrapper, _summarize_records, battle_record, new_battle_clock,
                           print_scorecard, run_tournament)
-from arena.sim import BattleSimulator, create_sample_team
+from arena.sim import create_sample_team
 from pkmn_engine.agent import BaseAgent
 from pkmn_engine.deterministic import DeterministicEngine
 from pkmn_engine.state import BattleField, BattleState

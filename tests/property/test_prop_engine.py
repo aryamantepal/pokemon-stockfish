@@ -3,15 +3,13 @@
 import copy
 import random
 
-import pytest
 from hypothesis import assume, given, strategies as st
 
-from pkmn_engine.action import Action
 from pkmn_engine.damage_calc import AVG_ROLL, MIN_ROLL, calculate_damage, calculate_stat_with_boost, effective_speed
-from pkmn_engine.data.type_chart import TYPE_CHART, get_type_multiplier
-from pkmn_engine.deterministic import (RESIDUAL_DIVISOR, DeterministicEngine, apply_residual, apply_status,
-                                       battle_winner, link_views)
-from pkmn_engine.state import BattleField, BattleState, MoveInfo, PokemonState
+from pkmn_engine.data.type_chart import get_type_multiplier
+from pkmn_engine.deterministic import (DeterministicEngine, apply_residual, apply_status,
+                                       battle_winner)
+from pkmn_engine.state import PokemonState
 
 from prop_strategies import STATUSES, TYPES, actions_for, moves, pokemon, view_pairs
 

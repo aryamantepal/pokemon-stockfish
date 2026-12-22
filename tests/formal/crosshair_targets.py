@@ -8,7 +8,6 @@ from pkmn_engine.action import Action
 from pkmn_engine.deterministic import apply_residual, battle_winner
 from pkmn_engine.state import BattleField, BattleState, PokemonState, estimate_stat
 from arena.bots import SHOWDOWN_USERNAME_MAX, instance_usernames
-from arena.runner import showdown_username
 from agents.v1_search.agent import tera_cost, TERA_COST_EARLY, TERA_COST_LATER
 
 

@@ -21,7 +21,6 @@ from pkmn_engine.deterministic import DeterministicEngine, battle_winner
 from pkmn_engine.showdown_sim import ShowdownSimEngine, available
 from pkmn_engine.state import BattleField, BattleState
 
-from prop_strategies import view_pairs
 
 BOTS = {"random": RandomBot, "max": MaxPowerBot, "heuristic": HeuristicBot}
 
@@ -174,7 +173,3 @@ def test_showdown_step_is_pure_conserves_teams_bounds_hp_and_agrees_on_the_winne
     assert r.winner == battle_winner(r.state1, r.state2)
     assert r.state1.opponent_active is r.state2.active_pokemon  # the views agree (#128)
     assert any(p is r.state1.opponent_active for p in r.state1.opponent_revealed_team)
-
-
-
-

@@ -2,7 +2,7 @@
 
 // Challenger accounts: the store, the /arenaregister command, the guard's checks and the
 // login wiring in deploy/showdown-config.js, without a Showdown server. The same flow
-// against a real server is in tests/test_arena_accounts_server.py.
+// against a real server is in tests/test_arena_guard_server.py.
 
 const assert = require('assert');
 const fs = require('fs');

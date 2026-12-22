@@ -1,21 +1,19 @@
 """Properties of the arena package: runner counters, leaderboard, bot naming, LLM budget and pricing, replays."""
 
 import json
-import os
 import tempfile
-import threading
 from pathlib import Path
 
 import pytest
-from hypothesis import assume, given, settings, strategies as st
+from hypothesis import assume, given, strategies as st
 
 from arena import bots
-from arena.leaderboard import MIN_GAMES, TABLES, parse_results, standings
+from arena.leaderboard import TABLES, parse_results, standings
 from arena.llm import CACHE_READ, CACHE_WRITE, DailyBudget, FREE, Price, price_from_env, LLMConfigError
-from arena.runner import (ArenaStatistics, SwitchingStats, _summarize_records, battle_record, challenger_failed_moves,
+from arena.runner import (ArenaStatistics, _summarize_records, battle_record, challenger_failed_moves,
                           challenger_switching, challenger_tera_turn, new_battle_clock, showdown_username,
                           format_tera_summary)
-from arena.serve import result_record, results_path_for
+from arena.serve import results_path_for
 from arena.trainers import is_trainer_format, trainer_format, trainer_formats
 from agents.pokechamp.prompts import TERA_WORD, parse_actions
 
@@ -279,8 +277,6 @@ def test_budget_cap_is_exhausted_exactly_when_the_total_reaches_it(cap, tokens):
             assert b.exhausted() == (total >= cap)
             b.add(0.0, t)
             total += t
-
-
 
 
 @given(st.floats(0, 100), st.floats(0, 100), st.integers(0, 10**6), st.integers(0, 10**6))

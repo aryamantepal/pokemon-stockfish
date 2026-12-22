@@ -14,7 +14,6 @@ import pytest
 
 z3 = pytest.importorskip("z3")
 
-from conftest import THOROUGH  # noqa: E402
 
 from agents.v1_search.agent import BOOST_FLOOR, BOOST_VALUE, SWEEP_HITS, SearchBot  # noqa: E402
 from pkmn_engine.damage_calc import calculate_stat_with_boost  # noqa: E402
