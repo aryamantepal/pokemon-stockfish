@@ -47,7 +47,7 @@ ledger remain under the ignored `logs/pokellmon-deepseek-2026-11-24/` directory.
 - [Loss replay protocol](battle-gen9randombattlelongtimer-17733.log) and
   [win replay protocol](battle-gen9randombattlelongtimer-17739.log).
 - [Run script](run.py) and [console output](run.out).
-- [Agent setup and differences from the paper](../../agents/pokellmon/README.md).
+- [Agent setup and differences from the paper](https://github.com/aryamantepal/pokemon-stockfish/blob/3f06c06166d7/agents/pokellmon/README.md).
 
 The implementation is independent of upstream PokéLLMon source. It uses Gen 9,
 local Showdown knowledge, snapshot feedback and a selectable LLM; it does not

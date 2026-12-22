@@ -1,0 +1,59 @@
+{
+  "model": "gemini-decision-2",
+  "options": "annotated",
+  "benchmark": "agents/porimon/agent.py",
+  "commit": "0ebd26f9d5d8-dirty",
+  "format": "gen9randombattlelongtimer",
+  "seed": 1,
+  "first_battle": 1,
+  "matches_asked": 100,
+  "stalled_battles": 0,
+  "stopped": "",
+  "overall": {
+    "wins": 72,
+    "battles": 100,
+    "rate": 0.72,
+    "wilson95": [
+      0.6251,
+      0.7986
+    ]
+  },
+  "p1": {
+    "wins": 37,
+    "battles": 50,
+    "rate": 0.74,
+    "wilson95": [
+      0.6045,
+      0.8413
+    ]
+  },
+  "p2": {
+    "wins": 35,
+    "battles": 50,
+    "rate": 0.7,
+    "wilson95": [
+      0.5625,
+      0.809
+    ]
+  },
+  "decisions": 3054,
+  "fallback_decisions": 0,
+  "illegal_choices": 0,
+  "api_errors": 0,
+  "timeouts": 0,
+  "agent_exceptions": 0,
+  "random_moves": 0,
+  "benchmark_fallback_battles": 1,
+  "models_reported": [
+    "None"
+  ],
+  "latency_mean_ms": 148.6,
+  "latency_p95_ms": 225.9,
+  "calls_per_battle": 30.09,
+  "input_tokens_per_battle": 59324.95,
+  "usd_per_battle": 0.00593249,
+  "benchmark_usd_per_battle": 0.014834320000000002,
+  "usd": 2.076681,
+  "usd_added_to_cap": 3.4566959740000076,
+  "usd_total_on_cap": 4.637921180000012
+}

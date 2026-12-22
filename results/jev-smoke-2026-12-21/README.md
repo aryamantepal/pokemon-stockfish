@@ -19,4 +19,4 @@ On the same seeds, `annotated` won five battles that `bare` lost and none went t
 
 Every decision was the model's own: no fallbacks, illegal choices, API errors, timeouts or random moves in 20 battles, and the option picked was always the action played. Replies took about 155 ms on average. The cap counted $0.031 at Jev's full price.
 
-This says nothing about Porimon, which has not been played.
+This says nothing about Porimon, which Jev has not played.

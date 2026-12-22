@@ -1,13 +1,15 @@
-# Decision models against Porimon
+# Decision models as battle agents
 
-A decision model scores a fixed list of options and returns a probability for each. `agents/jev` (Jev, [#224](https://github.com/aryamantepal/pokemon-stockfish/issues/224)) and `agents/gemini_decision` (Gemini Decision 1 and 2, [#225](https://github.com/aryamantepal/pokemon-stockfish/issues/225)) play the option with the highest probability. **Neither has played Porimon yet.** Against Alakazam, 100 battles each on the same seeds:
+A decision model scores a fixed list of options and returns a probability for each. `agents/jev` (Jev, [#224](https://github.com/aryamantepal/pokemon-stockfish/issues/224)) and `agents/gemini_decision` (Gemini Decision 1 and 2, [#225](https://github.com/aryamantepal/pokemon-stockfish/issues/225)) play the option with the highest probability. Against Alakazam, 100 battles each on the same seeds:
 
 | | `bare` | `annotated` |
 |---|---|---|
 | [Gemini Decision 2](../results/gemini2-alakazam-2026-12-21/README.md) | 55% | 70% |
 | [Jev](../results/jev-alakazam-2026-12-21/README.md) | 12% | 44% |
 
-Head to head with `annotated` options, [Gemini won 7 of 10 against Jev](../results/gemini2-jev-2026-12-21/README.md), too few battles to call. Gemini Decision 1 has not been run.
+[Gemini Decision 2 with `annotated` options](../results/gemini2-followup-2026-12-21/README.md) then won 36 of 100 against Mewtwo (95% interval 27% to 46%), 68 against Jev (58% to 76%) and 72 against Porimon (63% to 80%). It has not beaten the no-LLM search.
+
+Not run: Gemini Decision 1, Jev against Porimon, and `bare` options against anyone but Alakazam.
 
 Both share `agents/decision/base.py`. The model gets the position and battle log Porimon gets, without Porimon's damage report. `bare` options are names only. `annotated` options add damage range, type effectiveness, KO chance, speed order and the opponent's best attack. If a call fails or the pick was not offered, `HeuristicBot` plays the turn and it is counted.
 

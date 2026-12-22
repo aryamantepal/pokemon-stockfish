@@ -35,4 +35,4 @@ There were no fallbacks, illegal choices, API errors, timeouts or random moves i
 
 `probe/` (2 battles) ran while the API key was on the free tier and hit its limit of 50,000 input tokens a minute, so `HeuristicBot` played 4 of its 37 decisions. `probe-paid/` (2 battles) repeated it on the paid tier with no errors. After that the client's retries went from 4 to 6, to outlast a one-minute limit; no run needed them. Neither probe counts towards the result.
 
-This says nothing about Porimon, which has not been played. Gemini Decision 1 has not been run.
+This says nothing about Porimon; the [follow-up](../gemini2-followup-2026-12-21/README.md) plays it, Mewtwo and Jev. Gemini Decision 1 has not been run.
