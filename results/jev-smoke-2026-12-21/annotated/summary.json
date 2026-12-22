@@ -1,0 +1,59 @@
+{
+  "model": "jev-1.16.0",
+  "options": "annotated",
+  "benchmark": "v0-heuristic",
+  "commit": "5ce5ec68050f-dirty",
+  "format": "gen9randombattlelongtimer",
+  "seed": 224,
+  "first_battle": 1,
+  "matches_asked": 10,
+  "stalled_battles": 0,
+  "stopped": "",
+  "overall": {
+    "wins": 5,
+    "battles": 10,
+    "rate": 0.5,
+    "wilson95": [
+      0.2366,
+      0.7634
+    ]
+  },
+  "p1": {
+    "wins": 1,
+    "battles": 5,
+    "rate": 0.2,
+    "wilson95": [
+      0.0362,
+      0.6245
+    ]
+  },
+  "p2": {
+    "wins": 4,
+    "battles": 5,
+    "rate": 0.8,
+    "wilson95": [
+      0.3755,
+      0.9638
+    ]
+  },
+  "decisions": 237,
+  "fallback_decisions": 0,
+  "illegal_choices": 0,
+  "api_errors": 0,
+  "timeouts": 0,
+  "agent_exceptions": 0,
+  "random_moves": 0,
+  "benchmark_fallback_battles": 0,
+  "models_reported": [
+    "jev-1.16.0"
+  ],
+  "latency_mean_ms": 153.0,
+  "latency_p95_ms": 238.8,
+  "calls_per_battle": 23.2,
+  "input_tokens_per_battle": 47900.3,
+  "usd_per_battle": 0.0020119,
+  "benchmark_usd_per_battle": 0.0,
+  "usd": 0.020119,
+  "usd_added_to_cap": 0.02011812600000001,
+  "usd_total_on_cap": 0.031065972000000008
+}

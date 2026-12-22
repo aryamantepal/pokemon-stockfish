@@ -122,7 +122,7 @@ def main() -> None:
         "--replay-dir",
         type=str,
         default=None,
-        help="Save each fast-sim match as a Pokémon Showdown replay (.html) in this directory.",
+        help="Save each match as a Pokémon Showdown replay (.html) in this directory (--engine fast-sim or local).",
     )
     parser.add_argument(
         "--seed",
@@ -164,8 +164,8 @@ def main() -> None:
     args = parser.parse_args()
     _configure_logging()
 
-    if args.replay_dir and args.engine != "fast-sim":
-        parser.error("--replay-dir is only supported with --engine fast-sim")
+    if args.replay_dir and args.engine == "showdown":
+        parser.error("--replay-dir is only supported with --engine fast-sim or local")
     if args.workers is not None and args.engine != "local":
         parser.error("--workers is only supported with --engine local")
     if args.workers is not None and args.workers < 1:
@@ -225,6 +225,7 @@ def main() -> None:
                 log_sides=("challenger", "benchmark") if args.log_sides == "both" else (args.log_sides,),
                 strict_fallbacks=args.no_fallback,
                 first_battle=args.first_battle,
+                replay_dir=args.replay_dir,
             )
         elif args.engine == "showdown":
             from arena.runner import load_team, run_showdown_tournament

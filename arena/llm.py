@@ -88,6 +88,10 @@ PROVIDERS: dict[str, Provider] = {
     "anthropic": Provider("anthropic", "ANTHROPIC_API_KEY", "ANTHROPIC_BASE_URL", "https://api.anthropic.com", False),
     # The local Codex CLI on the maintainer's ChatGPT plan: no key and no per-call bill (``CodexTransport``)
     "codex": Provider("codex", None, "CODEX_BIN", "codex", True),
+    # Decision models: they score fixed options instead of chatting, through ``arena.decisions.DecisionClient``
+    "typesafe": Provider("typesafe", "TYPESAFE_API_KEY", "TYPESAFE_BASE_URL", "https://api.typesafe.ai/v1", False),
+    # Has a free tier, but a key on a billed project pays, so the cap counts every call at the paid price
+    "gemini": Provider("gemini", "GEMINI_API_KEY", "GEMINI_BASE_URL", "https://generativelanguage.googleapis.com", False),
 }
 
 
@@ -119,6 +123,11 @@ PRICES: dict[tuple[str, str], Price] = {
     ("anthropic", "claude-haiku-5-5"): Price(0.10, 0.50),  # prompts up to 100k tokens
     ("anthropic", "claude-sonnet-5-5"): Price(2.00, 10.00),
     ("anthropic", "claude-opus-5-5"): Price(4.00, 20.00),
+    # Decision models bill input only. Checked 2026-12-21. jev-1.16.0 is half price until 2026-12-31; this is the full price.
+    ("typesafe", "jev-1.16.0"): Price(0.042, 0.0),
+    ("typesafe", "jev-1.14.0"): Price(0.042, 0.0),
+    ("gemini", "gemini-decision-1"): Price(0.10, 0.0),
+    ("gemini", "gemini-decision-2"): Price(0.10, 0.0),
 }
 
 
@@ -177,6 +186,8 @@ class DailyBudget:
     Several processes can share one file, such as parallel benchmark runs: ``add`` takes a file
     lock, adds to the total on disk and writes it back, and ``exhausted`` reads that total, so
     the cap covers them together."""
+
+    label = "daily budget"
 
     def __init__(
         self, path: str | Path, max_usd: float = DEFAULT_DAILY_USD, max_tokens: int = DEFAULT_DAILY_TOKENS,
@@ -237,6 +248,9 @@ class DailyBudget:
             self._roll()
             return self._tokens
 
+    def _save_failed(self) -> None:
+        """A daily budget goes on with the count in memory."""
+
     def exhausted(self) -> bool:
         with self._lock:
             self._refresh()
@@ -260,10 +274,74 @@ class DailyBudget:
                     os.replace(tmp, self.path)
             except OSError as e:  # the count stays in memory; a paid reply must not turn into a crash
                 logger.error("Couldn't save the LLM budget in %s: %s", self.path, e)
+                self._save_failed()
                 if not counted:
                     self._roll()
                     self._usd += usd
                     self._tokens += tokens
+
+
+class TotalBudget(DailyBudget):
+    """A dollar cap that never resets, shared by every process and run that uses the same file.
+
+    ``ARENA_LLM_TOTAL_USD`` and ``ARENA_LLM_TOTAL_PATH`` make every ``LLMClient`` use one in place of its own daily
+    budget, so a cap can cover both seats of a battle, all workers and later runs. Unlike ``DailyBudget`` it refuses
+    calls when the file can't be read or written, since the spending of the other processes is then unknown. A call
+    already under way when the cap is reached still finishes, so the total can pass the cap by one call per process."""
+
+    label = "total budget"
+
+    def __init__(self, path: str | Path, max_usd: float):
+        if max_usd <= 0:
+            raise LLMConfigError("a total budget needs a cap above 0")
+        super().__init__(path, max_usd=max_usd, max_tokens=0)
+
+    @classmethod
+    def from_total_env(cls, env: Mapping[str, str]) -> Optional["TotalBudget"]:
+        cap, path = env.get("ARENA_LLM_TOTAL_USD", "").strip(), env.get("ARENA_LLM_TOTAL_PATH", "").strip()
+        if not cap and not path:
+            return None
+        if not (cap and path):
+            raise LLMConfigError("set both ARENA_LLM_TOTAL_USD and ARENA_LLM_TOTAL_PATH, or neither")
+        return cls(path, _env_number(env, "ARENA_LLM_TOTAL_USD", 0.0))
+
+    def _roll(self) -> None:
+        self._day = "total"
+
+    def _load(self) -> None:
+        self._broken = self._unreadable()
+
+    def _unreadable(self) -> bool:
+        try:
+            self._refresh()
+            return False
+        except OSError as e:
+            logger.error("%s; no more calls are allowed on it", e)
+            return True
+
+    def _refresh(self) -> None:
+        """Raises ``OSError`` when the file is damaged or has gone, so ``add`` never writes over it."""
+        self._roll()
+        try:
+            data = json.loads(self.path.read_text(encoding="utf-8"))
+            if data["date"] != "total":
+                raise ValueError("a daily budget's file")
+            usd, tokens = float(data["usd"]), int(data["tokens"])
+        except FileNotFoundError:
+            if self._usd > 0:
+                raise OSError(f"the total LLM budget {self.path} has gone") from None
+            return
+        except (ValueError, KeyError, TypeError) as e:
+            raise OSError(f"the total LLM budget {self.path} can't be read: {e!r}") from None
+        self._usd, self._tokens = max(self._usd, usd), max(self._tokens, tokens)
+
+    def exhausted(self) -> bool:
+        with self._lock:
+            self._broken = self._broken or self._unreadable()
+            return self._broken or self._usd >= self.max_usd
+
+    def _save_failed(self) -> None:
+        self._broken = True
 
 
 @dataclass(frozen=True)
@@ -577,7 +655,9 @@ class LLMClient:
                 raise LLMConfigError(f"{spec.key_variable} is not set (put it in .env.local)")
         self.base_url = (env.get(spec.url_variable, "").strip() or spec.default_url).rstrip("/")
         self.log_dir = Path(log_dir or env.get("ARENA_LLM_LOG_DIR", "").strip() or DEFAULT_LOG_DIR)
-        self.budget = budget if budget is not None else DailyBudget.from_env(self.log_dir / f"budget-{_UNSAFE.sub('_', agent)}.json", env)
+        if budget is None:
+            budget = TotalBudget.from_total_env(env) or DailyBudget.from_env(self.log_dir / f"budget-{_UNSAFE.sub('_', agent)}.json", env)
+        self.budget = budget
         self.tracer = tracer if tracer is not None else tracer_from_env(env)
         if transport is None and provider == "anthropic":
             try:
@@ -640,7 +720,7 @@ class LLMClient:
         ``response_format``."""
         if self.budget.exhausted():
             raise BudgetExhausted(
-                f"daily budget used up: ${self.budget.spent_usd:.2f} of ${self.budget.max_usd:.2f}, "
+                f"{self.budget.label} used up: ${self.budget.spent_usd:.2f} of ${self.budget.max_usd:.2f}, "
                 f"{self.budget.spent_tokens} of {self.budget.max_tokens} tokens"
             )
         payload: dict[str, Any] = {"model": self.model, "messages": list(messages), **extra}
@@ -710,8 +790,8 @@ class LLMClient:
         try:
             with self._lock:
                 path.parent.mkdir(parents=True, exist_ok=True)
-                with open(path, "a", encoding="utf-8") as f:
-                    f.write(json.dumps(record) + "\n")
+                with open(path, "ab", buffering=0) as f:  # one write, so two agents' lines in one file never mix
+                    f.write((json.dumps(record) + "\n").encode())
         except OSError as e:
             logger.error("Couldn't write the LLM log %s: %s", path, e)
 
@@ -780,7 +860,7 @@ class LLMAgent(BaseAgent):
 
     def choose_action(self, state: BattleState) -> Action:
         if self.llm.budget_exhausted:
-            return self._play_fallback(state, "daily budget used up")
+            return self._play_fallback(state, f"{getattr(getattr(self.llm, 'budget', None), 'label', 'budget')} used up")
         try:
             return self.decide(state)
         except LLMError as e:

@@ -223,7 +223,7 @@ class Seat:
 @dataclass
 class BattleResult:
     battle_id: str
-    record: Dict[str, Any]
+    record: Dict[str, Any]  # with the benchmark's calls, tokens and cost as ``benchmark_llm_*`` when it is an LLM agent
     challenger_clock: Dict[str, Any]
     benchmark_clock: Dict[str, Any]
     challenger_invalid: int
@@ -336,6 +336,8 @@ def play_battle(
     theirs_clock = benchmark.pop_battle_clock(battle_id)
     record = battle_record(battle_id, battle_format, challenger, benchmark.name, outcome, turns, ours_clock,
                            battle_fallbacks(challenger, benchmark, battle_id))
+    theirs_fields = benchmark.end_battle(battle_id, _outcome(theirs.battle))
+    record.update({f"benchmark_{name}": value for name, value in theirs_fields.items()})
     return BattleResult(
         battle_id=battle_id, record=record, challenger_clock=ours_clock, benchmark_clock=theirs_clock,
         challenger_invalid=ours.invalid_actions, benchmark_invalid=theirs.invalid_actions,
@@ -389,7 +391,7 @@ def _play_index(index: int) -> Optional[BattleResult]:
             w["host"], w["challenger"], w["benchmark"], index=index, battle_format=c["battle_format"], seed=c["seed"],
             challenger_team=c["challenger_team"], benchmark_team=c["benchmark_team"],
             battle_timeout_seconds=c["battle_timeout_seconds"], pool=w["pool"],
-            decision_log=w["log"],
+            decision_log=w["log"], keep_protocol=c["replays"],
         )
     except LookaheadFallbackError:
         raise  # --no-fallback: the run stops, the battle is not dropped
@@ -427,6 +429,7 @@ def run_local_tournament(
     log_sides: Sequence[str] = ("challenger",),
     strict_fallbacks: bool = False,
     first_battle: int = 1,
+    replay_dir: Optional[str] = None,
 ) -> ArenaStatistics:
     """Plays ``matches`` battles between two agents (a keyword or path, as ``load_agent_from_path`` takes)
     on ``workers`` processes, each with a process per agent, and returns the same statistics
@@ -439,7 +442,8 @@ def run_local_tournament(
     default, logs nothing. With ``strict_fallbacks``, a lookahead agent's fall back to the fast sim raises
     ``LookaheadFallbackError`` in the worker and stops the run. ``first_battle`` numbers the first battle (1 by
     default); a battle's number fixes its sides and, with ``seed``, its seeds, so a run from ``first_battle`` N plays
-    the same battles as numbers N onwards of a run from 1."""
+    the same battles as numbers N onwards of a run from 1. ``replay_dir`` gets a Showdown replay page per finished
+    battle, ``<battle id>.html``, from the challenger's view (the opponent's HP is a percentage)."""
     if is_fixed_team_format(battle_format) and not (challenger_team and benchmark_team):
         raise ValueError(f"{battle_format} needs a team for both sides (Showdown export format)")
     if not available():
@@ -449,7 +453,7 @@ def run_local_tournament(
         timeout_seconds=timeout_seconds, reset_timeout_seconds=reset_timeout_seconds,
         battle_timeout_seconds=battle_timeout_seconds, challenger_team=challenger_team, benchmark_team=benchmark_team,
         decision_log=decision_log, log_sides=tuple(log_sides), run=None,
-        strict_fallbacks=strict_fallbacks,
+        strict_fallbacks=strict_fallbacks, replays=replay_dir is not None,
     )
     if decision_log:
         from arena.decision_log import new_run_id
@@ -475,6 +479,8 @@ def run_local_tournament(
                 continue
             results.append(result)
             writer.write(result.record)
+            if replay_dir is not None:
+                _save_replay(replay_dir, result, names, battle_format)
             if on_result is not None:
                 on_result(result)
     except BaseException:
@@ -482,6 +488,28 @@ def run_local_tournament(
         raise
     executor.shutdown()
     return summarize(names, results, stalled)
+
+
+def _save_replay(directory: str, result: BattleResult, names: Tuple[str, str], battle_format: str) -> None:
+    """Writes one battle's replay page. A page that can't be written is logged; the battle still counts."""
+    from arena.replay import write_replay
+
+    shown = dict(zip(NAMES, names))
+    if names[0] == names[1]:  # the client tells the players apart by name
+        shown = {NAMES[0]: f"{names[0]} (challenger)", NAMES[1]: f"{names[1]} (benchmark)"}
+    lines = []
+    for line in result.protocol:
+        parts = line.split("|")
+        if len(parts) > 3 and parts[1] == "player":
+            parts[3] = shown.get(parts[3], parts[3])
+        elif len(parts) > 2 and parts[1] == "win":
+            parts[2] = shown.get(parts[2], parts[2])
+        lines.append("|".join(parts))
+    p1, p2 = shown.values() if int(result.battle_id.rsplit("-", 1)[1]) % 2 else reversed(shown.values())
+    try:
+        write_replay(directory, result.battle_id, lines, p1, p2, battle_format)
+    except OSError as e:
+        logger.error("Couldn't save the replay of %s in %s: %s", result.battle_id, directory, e)
 
 
 def summarize(names: Tuple[str, str], results: List[BattleResult], stalled: int = 0) -> ArenaStatistics:

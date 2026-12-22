@@ -2,12 +2,15 @@ import re
 import subprocess
 import sys
 
+import pytest
+
 from agents.random.agent import RandomBot
 from agents.v0_heuristic.agent import HeuristicBot
 from arena.replay import ProtocolLog, render_replay_html, showdown_species, write_replay
 from arena.runner import run_tournament
 from arena.sim import BattleSimulator
 from pkmn_engine.bosses import get_boss, list_bosses
+from pkmn_engine.showdown_sim import available
 from pkmn_engine.state import PokemonState
 
 HP_RE = re.compile(r"^(?:\d+/\d+(?: \w+)?|0 fnt)$")
@@ -120,3 +123,17 @@ def test_cli_rejects_replays_with_showdown_engine(tmp_path):
     )
     assert result.returncode != 0
     assert "--replay-dir is only supported" in result.stderr
+
+
+@pytest.mark.skipif(not available(), reason="needs node and a built Showdown (scripts/setup_showdown.sh)")
+def test_the_local_engine_saves_replays(tmp_path):
+    from arena.local import run_local_tournament
+
+    stats = run_local_tournament("max-power", "random", matches=2, workers=1, seed=5, replay_dir=str(tmp_path))
+    pages = {p.name: p.read_text() for p in tmp_path.iterdir()}
+    assert sorted(pages) == ["battle-gen9randombattle-1.html", "battle-gen9randombattle-2.html"]
+    first, second = pages["battle-gen9randombattle-1.html"], pages["battle-gen9randombattle-2.html"]
+    ours, theirs = stats.challenger_name, stats.benchmark_name
+    assert f"{ours} vs. {theirs}</title>" in first and f"|player|p1|{ours}|" in first
+    assert f"{theirs} vs. {ours}</title>" in second and f"|player|p2|{ours}|" in second
+    assert all("|turn|1" in page and "|win|" in page and "ChallengerBot" not in page for page in pages.values())
