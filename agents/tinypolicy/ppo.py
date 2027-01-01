@@ -632,6 +632,11 @@ def _init_models(args: argparse.Namespace) -> Tuple[TinyPolicyNet, Optional[Tiny
     critic = None
     if args.separate_critic:
         critic, _, _ = load_checkpoint(args.init)
+        if getattr(args, "reset_critic_head", False):
+            torch.manual_seed(args.seed + 100_003)
+            for layer in critic.value_head.modules():
+                if isinstance(layer, torch.nn.Linear):
+                    layer.reset_parameters()
     return net, ref, critic, vocabs
 
 
@@ -784,6 +789,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                    help="outcome-bce (legacy #178), sparse (+1/0/-1 MSE), or shaped (potential-based shaping + MSE)")
     p.add_argument("--shaping-coef", type=float, default=1.0, help="scale on potential-based shaping reward")
     p.add_argument("--separate-critic", action="store_true", help="use a decoupled critic network for value estimation")
+    p.add_argument("--reset-critic-head", action="store_true",
+                   help="reinitialize the separate critic value_head when fine-tuning a BCE BC checkpoint with MSE shaping")
     p.add_argument("--kl-coef", type=float, default=0.05)
     p.add_argument("--entropy-coef", type=float, default=0.003)
     p.add_argument("--target-kl", type=float, default=0.03)

@@ -284,3 +284,22 @@ def test_parse_bot_mix():
     with pytest.raises(ValueError):
         parse_bot_mix("random:0.7,max-power:0.5")
 
+
+def test_reset_critic_head_keeps_trunk_and_resets_value_head(tmp_path, vocabs):
+    import argparse
+    from agents.tinypolicy import ppo
+
+    init_ckpt = tmp_path / "bc.pt"
+    base = small_net(vocabs, seed=7)
+    save_checkpoint(init_ckpt, base, vocabs)
+    args = argparse.Namespace(
+        from_scratch=False, init=init_ckpt, kl_coef=0.02, separate_critic=True,
+        reset_critic_head=True, seed=123,
+    )
+    net, ref, critic, _ = ppo._init_models(args)
+    assert ref is not None and critic is not None
+    # Trunk weights match BC init; value_head weights were freshly reset
+    assert torch.equal(critic.mon_in.weight, net.mon_in.weight)
+    assert not torch.equal(critic.value_head[0].weight, net.value_head[0].weight)
+
+
