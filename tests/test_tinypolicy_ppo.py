@@ -11,7 +11,8 @@ torch = pytest.importorskip("torch")
 from agents.tinypolicy import encoder as enc  # noqa: E402
 from agents.tinypolicy.model import ModelConfig, TinyPolicyNet, save_checkpoint  # noqa: E402
 from agents.tinypolicy.ppo import (  # noqa: E402
-    OUTCOME_REWARD, Population, PolicyAgent, PPOConfig, Trajectory, build_batch, gae, ppo_update,
+    OUTCOME_REWARD, SIGNED_OUTCOME, Population, PolicyAgent, PPOConfig, Trajectory,
+    battle_potential, build_batch, gae, gae_shaped, parse_bot_mix, ppo_update, resolve_device, step_rewards,
 )
 from agents.tinypolicy.vocab import Vocabs  # noqa: E402
 from arena.decision_log import read_decisions, state_from_dict  # noqa: E402
@@ -192,3 +193,113 @@ def test_update_ignores_dropout_so_the_ratio_starts_at_one(vocabs, states):
     diag = ppo_update(net, net, torch.optim.AdamW(net.parameters(), lr=0.0), batch, PPOConfig(lr=0.0),
                       torch.device("cpu"))
     assert diag["approx_kl"] == pytest.approx(0.0, abs=1e-5)
+
+
+def test_pbrs_step_rewards_telescope_exactly():
+    potentials = [0.0, 0.12, -0.05, 0.35, 0.62]
+    gamma = 0.99
+    coef = 1.0
+    for outcome, r_term in SIGNED_OUTCOME.items():
+        rewards = step_rewards(potentials, outcome, gamma=gamma, reward_mode="shaped", shaping_coef=coef)
+        discounted = sum((gamma ** t) * r for t, r in enumerate(rewards))
+        expected = (gamma ** (len(potentials) - 1)) * r_term - coef * potentials[0]
+        assert discounted == pytest.approx(expected, abs=1e-9)
+    # Non-zero initial potential still telescopes identically to gamma^(T-1)*R - c*Phi_0
+    potentials_nz = [0.25, -0.1, 0.4]
+    rewards_nz = step_rewards(potentials_nz, "loss", gamma=0.95, reward_mode="shaped", shaping_coef=0.5)
+    discounted_nz = sum((0.95 ** t) * r for t, r in enumerate(rewards_nz))
+    assert discounted_nz == pytest.approx((0.95 ** 2) * (-1.0) - 0.5 * 0.25, abs=1e-9)
+
+
+def test_gae_shaped_matches_mc_and_one_step_td():
+    values = [0.1, -0.2, 0.4]
+    potentials = [0.0, 0.2, 0.5]
+    gamma = 0.99
+    # Sparse mode with lam=1 -> exact discounted return - V(s_t)
+    adv_s, tgt_s = gae_shaped(values, potentials, "win", gamma=gamma, lam=1.0, reward_mode="sparse")
+    assert tgt_s == pytest.approx([gamma ** 2, gamma, 1.0], abs=1e-9)
+    assert adv_s == pytest.approx([t - v for t, v in zip(tgt_s, values)], abs=1e-9)
+    # Shaped mode with lam=0 -> exact 1-step TD error
+    rewards = step_rewards(potentials, "win", gamma=gamma, reward_mode="shaped", shaping_coef=1.0)
+    adv_0, _ = gae_shaped(values, potentials, "win", gamma=gamma, lam=0.0, reward_mode="shaped")
+    assert adv_0[0] == pytest.approx(rewards[0] + gamma * values[1] - values[0], abs=1e-9)
+    assert adv_0[1] == pytest.approx(rewards[1] + gamma * values[2] - values[1], abs=1e-9)
+    assert adv_0[2] == pytest.approx(rewards[2] - values[2], abs=1e-9)
+
+
+def test_battle_potential_bounds_and_sign(states):
+    for s in states[:50]:
+        p = battle_potential(s)
+        assert -1.0 <= p <= 1.0
+    # First turn of a battle starts near symmetric full HP
+    assert abs(battle_potential(states[0])) < 0.25
+
+
+def test_separate_critic_isolates_policy_and_critic_updates(vocabs, states):
+    actor = small_net(vocabs, seed=10)
+    critic = small_net(vocabs, seed=20)
+    encoder = enc.Encoder(vocabs)
+    agent = PolicyAgent(actor, encoder, critic=critic, record=True, seed=4)
+    agent.reset("sep")
+    for state in states[:30]:
+        agent.choose_action(state)
+    steps = agent.drain()
+    # Recorded value must match critic, not actor
+    x0, _ = encoder.encode_with_slots(states[0])
+    with torch.no_grad():
+        _, c_val = critic(torch.from_numpy(x0).unsqueeze(0))
+    assert steps[0].value == pytest.approx(float(c_val[0]), abs=1e-4)
+
+    batch = build_batch([Trajectory("v0-heuristic", "win", 30, steps)], 0.95, gamma=0.99, reward_mode="shaped")
+    assert batch is not None and batch.old_value is not None
+
+    actor_before = [p.clone() for p in actor.parameters()]
+    critic_before = [p.clone() for p in critic.parameters()]
+    opt = torch.optim.AdamW(actor.parameters(), lr=1e-3)
+    copt = torch.optim.AdamW(critic.parameters(), lr=1e-3)
+    # Warmup step: only critic should move, actor must stay bit-for-bit identical
+    warm_cfg = PPOConfig(lr=1e-3, policy_coef=0.0, entropy_coef=0.0, kl_coef=0.0, reward_mode="shaped",
+                         separate_critic=True, epochs=2, minibatch=16)
+    diag = ppo_update(actor, None, opt, batch, warm_cfg, torch.device("cpu"), critic=critic, critic_opt=copt)
+    assert all(torch.equal(a, b) for a, b in zip(actor_before, actor.parameters()))
+    assert any(not torch.equal(a, b) for a, b in zip(critic_before, critic.parameters()))
+    assert math.isfinite(diag["value"]) and math.isfinite(diag["explained_var"])
+
+    # Full update on auto device (MPS on Apple Silicon, else CPU)
+    device = resolve_device("auto")
+    actor.to(device)
+    critic.to(device)
+    opt = torch.optim.AdamW(actor.parameters(), lr=1e-3)
+    copt = torch.optim.AdamW(critic.parameters(), lr=1e-3)
+    full_cfg = PPOConfig(lr=1e-3, policy_coef=1.0, entropy_coef=0.01, kl_coef=0.0, reward_mode="shaped",
+                         separate_critic=True, target_kl=1.0, epochs=2, minibatch=16)
+    diag2 = ppo_update(actor, None, opt, batch, full_cfg, device, critic=critic, critic_opt=copt)
+    assert all(math.isfinite(v) for v in diag2.values())
+
+
+def test_parse_bot_mix():
+    assert parse_bot_mix("random:0.15, max-power:0.25, v0-heuristic:0.30") == {
+        "random": 0.15, "max-power": 0.25, "v0-heuristic": 0.30,
+    }
+    with pytest.raises(ValueError):
+        parse_bot_mix("random:0.7,max-power:0.5")
+
+
+def test_reset_critic_head_keeps_trunk_and_resets_value_head(tmp_path, vocabs):
+    import argparse
+    from agents.tinypolicy import ppo
+
+    init_ckpt = tmp_path / "bc.pt"
+    base = small_net(vocabs, seed=7)
+    save_checkpoint(init_ckpt, base, vocabs)
+    args = argparse.Namespace(
+        from_scratch=False, init=init_ckpt, kl_coef=0.02, separate_critic=True,
+        reset_critic_head=True, seed=123,
+    )
+    net, ref, critic, _ = ppo._init_models(args)
+    assert ref is not None and critic is not None
+    # Trunk weights match BC init; value_head weights were freshly reset
+    assert torch.equal(critic.mon_in.weight, net.mon_in.weight)
+    assert not torch.equal(critic.value_head[0].weight, net.value_head[0].weight)
+
+
